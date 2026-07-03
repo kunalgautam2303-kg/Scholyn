@@ -1,5 +1,5 @@
 /* ==========================================================
-   USSC Connect
+   Scholyn
    Exam Details
 ========================================================== */
 
@@ -45,7 +45,7 @@ async function loadExamJSON(fileName) {
 }
 
 function renderExam(exam) {
-    document.title = `${exam.name} Exam Guide | USSC Connect`;
+    document.title = `${exam.name} Exam Guide | Scholyn`;
 
     setText("examDomain", exam.domain);
     setText("examName", exam.name);
@@ -105,7 +105,7 @@ function renderAdmissionOptions(items) {
         ? values.map(item => `
             <article class="mini-card admission-card">
                 <i class="bi bi-mortarboard-fill"></i>
-                <h3>${item}</h3>
+                <h3>${escapeHTML(item)}</h3>
             </article>
         `).join("")
         : '<article class="mini-card"><h3>Admission pathways will be updated soon.</h3></article>';
@@ -117,7 +117,7 @@ function renderChips(containerId, items) {
     if (!container) return;
 
     container.innerHTML = normalizeItems(items)
-        .map(item => `<span class="info-chip">${item}</span>`)
+        .map(item => `<span class="info-chip">${escapeHTML(item)}</span>`)
         .join("");
 }
 
@@ -129,7 +129,7 @@ function renderTimeline(containerId, items) {
     container.innerHTML = normalizeItems(items).map((item, index) => `
         <div class="timeline-item">
             <span>${index + 1}</span>
-            <p>${item}</p>
+            <p>${escapeHTML(item)}</p>
         </div>
     `).join("");
 }
@@ -142,7 +142,7 @@ function renderTips(containerId, items) {
     container.innerHTML = normalizeItems(items).map(item => `
         <article class="mini-card">
             <i class="bi bi-check-circle-fill"></i>
-            <h3>${item}</h3>
+            <h3>${escapeHTML(item)}</h3>
         </article>
     `).join("");
 }
@@ -158,9 +158,9 @@ function renderRelatedCareers(careers) {
         ? values.map(career => `
             <article class="mini-card related-card">
                 <i class="bi bi-compass-fill"></i>
-                <h3>${career.name}</h3>
-                <p>${career.domainName}</p>
-                <a href="${career.href}">
+                <h3>${escapeHTML(career.name)}</h3>
+                <p>${escapeHTML(career.domainName)}</p>
+                <a href="${escapeAttribute(career.href)}">
                     View Career
                     <i class="bi bi-arrow-right"></i>
                 </a>
@@ -179,6 +179,19 @@ function setText(id, value) {
 
 function normalizeItems(items) {
     return Array.isArray(items) ? items.filter(Boolean) : [];
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function escapeAttribute(value) {
+    return escapeHTML(value).replace(/`/g, "&#096;");
 }
 
 function showExamError(message) {

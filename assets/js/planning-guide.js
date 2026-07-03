@@ -1,5 +1,5 @@
 /* ==========================================================
-   USSC Connect
+   Scholyn
    Planning Guide Details
 ========================================================== */
 
@@ -76,7 +76,7 @@ const psychometricQuestions = [
             {
                 value: "people",
                 label: "People interaction",
-                description: "I like teamwork, public interaction, counselling, teaching or client-facing work.",
+                description: "I like teamwork, public interaction, counseling, teaching or client-facing work.",
                 advice: "You may enjoy careers where communication and empathy matter as much as subject knowledge.",
                 courseTags: ["BA Psychology", "B.Ed", "BBA", "LL.B"],
                 careerTags: ["Psychologist", "Teacher", "Lawyer", "Manager"],
@@ -150,6 +150,300 @@ const psychometricQuestions = [
                 courseTags: ["Liberal Arts", "B.Voc", "B.Des", "BBA"],
                 careerTags: ["Designer", "Manager", "Media Professional", "Entrepreneur"],
                 examTags: ["CUET", "Institute Specific Admissions"]
+            }
+        ]
+    },
+    {
+        id: "learningStyle",
+        title: "How do you learn difficult topics best?",
+        options: [
+            {
+                value: "practice",
+                label: "By solving many problems",
+                description: "Practice, repetition and examples help me understand.",
+                advice: "Problem-practice learning supports exam-heavy and technical pathways. Use previous papers, mock tests and timed practice.",
+                courseTags: ["B.Tech", "B.Sc", "B.Com", "CA Foundation"],
+                careerTags: ["Engineer", "Data Analyst", "Chartered Accountant", "Researcher"],
+                examTags: ["JEE Main", "NEET UG", "CUET", "CA Foundation"]
+            },
+            {
+                value: "visual",
+                label: "By seeing diagrams or examples",
+                description: "Charts, models, videos, maps and visuals make ideas clear.",
+                advice: "Visual learning can support design, architecture, medicine, geography, media and product-thinking pathways.",
+                courseTags: ["B.Des", "B.Arch", "MBBS", "Animation"],
+                careerTags: ["Designer", "Architect", "Doctor", "Animator"],
+                examTags: ["UCEED", "NATA", "NEET UG", "NID DAT"]
+            },
+            {
+                value: "discussion",
+                label: "By discussing and explaining",
+                description: "I understand better when I talk through the idea.",
+                advice: "Discussion-based learning supports law, psychology, teaching, management, media and public-facing careers.",
+                courseTags: ["LL.B", "BA Psychology", "BBA", "BA Journalism"],
+                careerTags: ["Lawyer", "Psychologist", "Teacher", "Manager"],
+                examTags: ["CLAT", "CUET", "IPMAT"]
+            },
+            {
+                value: "project",
+                label: "By making a project",
+                description: "I learn best when I create something real.",
+                advice: "Project-based learning supports portfolio, entrepreneurship, technology and applied-skill pathways.",
+                courseTags: ["B.Des", "BCA", "B.Voc", "B.Tech"],
+                careerTags: ["Product Designer", "Developer", "Entrepreneur", "UI Designer"],
+                examTags: ["UCEED", "CUET", "Institute Specific Admissions"]
+            }
+        ]
+    },
+    {
+        id: "motivation",
+        title: "What motivates you most in a career?",
+        options: [
+            {
+                value: "impact",
+                label: "Making a difference",
+                description: "I want my work to help people or society.",
+                advice: "Impact motivation fits healthcare, education, policy, psychology, law, social work and sustainability pathways.",
+                courseTags: ["MBBS", "BA Psychology", "LL.B", "Social Work"],
+                careerTags: ["Doctor", "Psychologist", "Lawyer", "Policy Analyst"],
+                examTags: ["NEET UG", "CUET", "CLAT"]
+            },
+            {
+                value: "income",
+                label: "Financial growth",
+                description: "I want strong income and career growth.",
+                advice: "Income motivation needs realistic comparison of fees, time, competition, placement data and long-term specialization.",
+                courseTags: ["B.Tech", "BBA", "B.Com", "MBA"],
+                careerTags: ["Software Engineer", "Business Manager", "CA", "Investment Banker"],
+                examTags: ["JEE Main", "CUET", "CAT", "CA Foundation"]
+            },
+            {
+                value: "mastery",
+                label: "Becoming excellent at a skill",
+                description: "I enjoy depth, practice and becoming very good at something.",
+                advice: "Mastery motivation fits research, coding, design, medicine, sports, music and other specialization-heavy careers.",
+                courseTags: ["B.Sc", "B.Tech", "B.Des", "MBBS"],
+                careerTags: ["Researcher", "Developer", "Designer", "Surgeon"],
+                examTags: ["JEE Main", "NEET UG", "UCEED", "CUET"]
+            },
+            {
+                value: "freedom",
+                label: "Independence and flexibility",
+                description: "I want options to build, freelance, consult or start something.",
+                advice: "Freedom motivation fits entrepreneurship, design, media, consulting, technology and independent professional routes.",
+                courseTags: ["BBA", "B.Des", "Mass Communication", "BCA"],
+                careerTags: ["Entrepreneur", "Consultant", "Designer", "Content Creator"],
+                examTags: ["CUET", "UCEED", "IPMAT"]
+            }
+        ]
+    },
+    {
+        id: "aptitudeConfidence",
+        title: "Which ability do people often appreciate in you?",
+        options: [
+            {
+                value: "logic",
+                label: "Logic and numbers",
+                description: "I can spot patterns, calculate or reason clearly.",
+                advice: "Logic strength supports quantitative, technology, finance, analytics and research routes.",
+                courseTags: ["B.Tech", "B.Stat", "Economics", "BCA"],
+                careerTags: ["Data Scientist", "Engineer", "Economist", "Analyst"],
+                examTags: ["JEE Main", "CUET", "IPMAT"]
+            },
+            {
+                value: "language",
+                label: "Language and expression",
+                description: "I can explain, write, debate or present well.",
+                advice: "Language strength supports law, media, teaching, policy, management, psychology and communication roles.",
+                courseTags: ["LL.B", "BA Journalism", "BA English", "BBA"],
+                careerTags: ["Lawyer", "Journalist", "Teacher", "Brand Manager"],
+                examTags: ["CLAT", "CUET", "AILET"]
+            },
+            {
+                value: "empathy",
+                label: "Understanding people",
+                description: "I notice feelings, needs and group dynamics.",
+                advice: "Empathy strength supports counseling, medicine, teaching, HR, law, social impact and customer-facing careers.",
+                courseTags: ["BA Psychology", "B.Ed", "MBBS", "BBA"],
+                careerTags: ["Counselor", "Doctor", "Teacher", "HR Manager"],
+                examTags: ["CUET", "NEET UG", "CTET"]
+            },
+            {
+                value: "imagination",
+                label: "Ideas and imagination",
+                description: "I can think of new concepts, stories, designs or solutions.",
+                advice: "Imagination strength supports design, entrepreneurship, media, architecture, writing and innovation roles.",
+                courseTags: ["B.Des", "B.Arch", "BFA", "Mass Communication"],
+                careerTags: ["Designer", "Architect", "Writer", "Creative Director"],
+                examTags: ["UCEED", "NATA", "NIFT Entrance", "CUET"]
+            }
+        ]
+    },
+    {
+        id: "decisionPressure",
+        title: "What is influencing your decision most right now?",
+        options: [
+            {
+                value: "self",
+                label: "My own interest",
+                description: "I am trying to choose what genuinely fits me.",
+                advice: "Good. Now validate interest with daily work, course eligibility, internships and real examples before finalizing.",
+                courseTags: ["Liberal Arts", "B.Des", "B.Tech", "BBA"],
+                careerTags: ["Designer", "Engineer", "Manager", "Researcher"],
+                examTags: ["CUET", "JEE Main", "UCEED"]
+            },
+            {
+                value: "marks",
+                label: "My marks or subject scores",
+                description: "I am deciding based on what I score well in.",
+                advice: "Marks are useful but incomplete. Compare marks with interest, learning style and long-term course demands.",
+                courseTags: ["B.Sc", "B.Com", "BA", "BCA"],
+                careerTags: ["Analyst", "Accountant", "Teacher", "Developer"],
+                examTags: ["CUET", "Institute Specific Admissions"]
+            },
+            {
+                value: "family",
+                label: "Family or peer expectations",
+                description: "People around me strongly prefer one option.",
+                advice: "Use a comparison table with facts: eligibility, exams, fees, years, career scope and backup routes. This makes discussion calmer.",
+                courseTags: ["MBBS", "B.Tech", "LL.B", "B.Com"],
+                careerTags: ["Doctor", "Engineer", "Lawyer", "CA"],
+                examTags: ["NEET UG", "JEE Main", "CLAT", "CUET"]
+            },
+            {
+                value: "confusion",
+                label: "Confusion and too many options",
+                description: "I need a shortlist before I can choose.",
+                advice: "Shortlist three options only: one strong-fit, one practical-fit and one backup. Compare them side-by-side.",
+                courseTags: ["CUET Courses", "B.Voc", "BBA", "B.Des"],
+                careerTags: ["Manager", "Designer", "Media Professional", "Entrepreneur"],
+                examTags: ["CUET", "Institute Specific Admissions"]
+            }
+        ]
+    },
+    {
+        id: "riskPreference",
+        title: "What kind of career risk can you handle?",
+        options: [
+            {
+                value: "stable",
+                label: "I prefer stable and structured paths",
+                description: "Clear eligibility, exams and job routes feel better.",
+                advice: "Structured paths fit regulated professions, government routes, teaching, finance and established degree pathways.",
+                courseTags: ["MBBS", "B.Ed", "B.Com", "LL.B"],
+                careerTags: ["Doctor", "Teacher", "CA", "Civil Servant"],
+                examTags: ["NEET UG", "CUET", "CLAT", "UPSC"]
+            },
+            {
+                value: "moderate",
+                label: "I can handle some uncertainty",
+                description: "I want growth but also a backup plan.",
+                advice: "Moderate risk fits engineering, management, design-tech, economics and flexible university routes.",
+                courseTags: ["B.Tech", "BBA", "Economics", "B.Des"],
+                careerTags: ["Engineer", "Manager", "Economist", "Product Designer"],
+                examTags: ["JEE Main", "CUET", "UCEED", "IPMAT"]
+            },
+            {
+                value: "creativeRisk",
+                label: "I can handle portfolio/freelance uncertainty",
+                description: "I am okay proving myself through work and projects.",
+                advice: "Portfolio-risk paths need consistent output, internships, networking and proof of skill.",
+                courseTags: ["B.Des", "BFA", "Mass Communication", "Animation"],
+                careerTags: ["Designer", "Filmmaker", "Animator", "Content Creator"],
+                examTags: ["UCEED", "NIFT Entrance", "NID DAT", "CUET"]
+            },
+            {
+                value: "entrepreneurial",
+                label: "I like building something new",
+                description: "I can handle ambiguity, experiments and ownership.",
+                advice: "Entrepreneurial risk fits business, technology, product, media and consulting routes. Learn finance, sales and execution.",
+                courseTags: ["BBA", "B.Tech", "BCA", "B.Des"],
+                careerTags: ["Entrepreneur", "Product Manager", "Consultant", "Developer"],
+                examTags: ["CUET", "IPMAT", "JEE Main"]
+            }
+        ]
+    },
+    {
+        id: "workOutput",
+        title: "What kind of output would you like to produce?",
+        options: [
+            {
+                value: "solutions",
+                label: "Solutions, systems or products",
+                description: "I want to build tools, systems, machines, apps or processes.",
+                advice: "Solution output supports engineering, computing, product, operations and architecture pathways.",
+                courseTags: ["B.Tech", "BCA", "B.Arch", "Product Design"],
+                careerTags: ["Engineer", "Developer", "Architect", "Product Manager"],
+                examTags: ["JEE Main", "NATA", "UCEED", "CUET"]
+            },
+            {
+                value: "careOutcomes",
+                label: "Health, wellbeing or learning outcomes",
+                description: "I want people to feel better, learn better or live better.",
+                advice: "Care output supports medicine, psychology, education, nutrition, public health and counseling pathways.",
+                courseTags: ["MBBS", "BA Psychology", "B.Ed", "Nutrition"],
+                careerTags: ["Doctor", "Psychologist", "Teacher", "Dietitian"],
+                examTags: ["NEET UG", "CUET", "CTET"]
+            },
+            {
+                value: "decisions",
+                label: "Decisions, strategy or business results",
+                description: "I want to improve organizations, money, operations or growth.",
+                advice: "Decision output supports management, commerce, economics, finance, consulting and entrepreneurship.",
+                courseTags: ["BBA", "B.Com", "Economics", "MBA"],
+                careerTags: ["Business Manager", "Financial Analyst", "Consultant", "Entrepreneur"],
+                examTags: ["CUET", "IPMAT", "CAT", "CA Foundation"]
+            },
+            {
+                value: "stories",
+                label: "Stories, visuals or public messages",
+                description: "I want to create content, campaigns, designs or experiences.",
+                advice: "Story output supports design, media, journalism, film, branding, animation and communication roles.",
+                courseTags: ["Mass Communication", "B.Des", "BFA", "Animation"],
+                careerTags: ["Journalist", "Graphic Designer", "Filmmaker", "Brand Strategist"],
+                examTags: ["CUET", "NIFT Entrance", "NID DAT", "UCEED"]
+            }
+        ]
+    },
+    {
+        id: "supportNeed",
+        title: "What support do you need before deciding?",
+        options: [
+            {
+                value: "eligibility",
+                label: "Eligibility and exam clarity",
+                description: "I need to know subjects, exams and admission rules.",
+                advice: "Your next step is an eligibility map: course, required subjects, entrance exams, official links and counseling route.",
+                courseTags: ["B.Tech", "MBBS", "LL.B", "B.Des"],
+                careerTags: ["Engineer", "Doctor", "Lawyer", "Designer"],
+                examTags: ["JEE Main", "NEET UG", "CLAT", "UCEED"]
+            },
+            {
+                value: "comparison",
+                label: "Comparison between options",
+                description: "I need to compare two or three routes side-by-side.",
+                advice: "Use a comparison matrix: fit, eligibility, course cost, exam difficulty, placements, future scope, work lifestyle and backup routes.",
+                courseTags: ["BBA", "B.Com", "BCA", "Liberal Arts"],
+                careerTags: ["Manager", "CA", "Developer", "Policy Analyst"],
+                examTags: ["CUET", "IPMAT", "CA Foundation"]
+            },
+            {
+                value: "mentor",
+                label: "A counselor or mentor conversation",
+                description: "I want someone to help me interpret the options.",
+                advice: "Bring your shortlist, marks, interests and family questions to a counselor. A good session should end with next actions.",
+                courseTags: ["Career Counseling", "Planning Session"],
+                careerTags: ["Counselor", "Teacher", "Mentor"],
+                examTags: ["CUET", "Institute Specific Admissions"]
+            },
+            {
+                value: "experience",
+                label: "Real exposure or projects",
+                description: "I need to try the field before choosing.",
+                advice: "Use mini projects, shadowing, internships, webinars, open days or portfolio tasks to test your interest.",
+                courseTags: ["B.Des", "B.Tech", "Mass Communication", "BBA"],
+                careerTags: ["Designer", "Developer", "Journalist", "Entrepreneur"],
+                examTags: ["UCEED", "JEE Main", "CUET"]
             }
         ]
     }
@@ -243,8 +537,8 @@ const interactiveTools = {
                         value: "medical",
                         label: "Medical / healthcare",
                         description: "MBBS, BDS, nursing, pharmacy, public health or allied health.",
-                        resultTitle: "Your plan should start with NEET/CUET and counselling clarity.",
-                        resultText: "Map NEET UG, AIIMS-linked routes, CUET and healthcare course options. Keep counselling documents and backup health programs ready."
+                        resultTitle: "Your plan should start with NEET/CUET and counseling clarity.",
+                        resultText: "Map NEET UG, AIIMS-linked routes, CUET and healthcare course options. Keep counseling documents and backup health programs ready."
                     },
                     {
                         value: "engineering",
@@ -289,7 +583,7 @@ const interactiveTools = {
                         value: "choosing",
                         label: "Choosing colleges",
                         description: "I need to compare options after results.",
-                        advice: "Compare fees, accreditation, placements, safety, internships, location, scholarship and counselling rules."
+                        advice: "Compare fees, accreditation, placements, safety, internships, location, scholarship and counseling rules."
                     }
                 ]
             }
@@ -380,7 +674,7 @@ const interactiveTools = {
                         label: "MBBS / BDS / health courses",
                         description: "Medical, dental, AYUSH or healthcare admission.",
                         resultTitle: "Your main exam route is NEET UG.",
-                        resultText: "Use the NEET UG official page, check eligibility, prepare Physics/Chemistry/Biology and understand MCC/state counselling."
+                        resultText: "Use the NEET UG official page, check eligibility, prepare Physics/Chemistry/Biology and understand MCC/state counseling."
                     },
                     {
                         value: "btech",
@@ -413,7 +707,7 @@ const interactiveTools = {
                         value: "oneYear",
                         label: "One year or more",
                         description: "I can build fundamentals slowly.",
-                        advice: "Use a three-phase plan: syllabus completion, mixed practice, then mocks and counselling research."
+                        advice: "Use a three-phase plan: syllabus completion, mixed practice, then mocks and counseling research."
                     },
                     {
                         value: "sixMonths",
@@ -473,7 +767,7 @@ async function loadGuideJSON() {
 }
 
 function renderGuide(guide) {
-    document.title = `${guide.title} | USSC Connect`;
+    document.title = `${guide.title} | Scholyn`;
 
     setText("guideCrumb", guide.title);
     setText("guideEyebrow", guide.eyebrow);
@@ -641,6 +935,7 @@ function renderInteractiveResult(tool) {
                 `).join("")}
             </div>
         ` : ""}
+        ${tool.title === "Career Comparison Studio" ? renderComparisonScorecard(selectedOptions) : ""}
         <div class="interactive-tag-panel">
             ${renderResultTagGroup("Course Tags", courseTags, "index.html?search=")}
             ${renderResultTagGroup("Career Tags", careerTags, "index.html?search=")}
@@ -653,6 +948,37 @@ function renderInteractiveResult(tool) {
                     <i class="bi bi-arrow-right"></i>
                 </a>
             `).join("")}
+        </div>
+    `;
+}
+
+function renderComparisonScorecard(options) {
+    const selectedLabels = options.map(option => option.label).join(", ");
+    const rows = [
+        ["Daily Work Fit", "Compare what the career actually does every day, not only the title."],
+        ["Eligibility", "Check required subjects, degree, entrance exam, licensing and minimum marks."],
+        ["Cost & Time", "Compare years of study, tuition, coaching, portfolio costs and internship time."],
+        ["Admissions", "Compare exam difficulty, seats, cut-off pressure, counseling route and backup options."],
+        ["Career Outcomes", "Compare salary range, placements, demand, growth and industry stability."],
+        ["Future Scope", "Compare AI impact, specialization options, global mobility and long-term relevance."],
+        ["Lifestyle", "Compare work hours, stress, travel, public interaction, fieldwork and flexibility."]
+    ];
+
+    return `
+        <div class="comparison-scorecard">
+            <div>
+                <span>Comparison Scorecard</span>
+                <h4>Use this before choosing between two careers</h4>
+                <p>Your answers emphasized: ${escapeHTML(selectedLabels)}. Now compare shortlisted careers on these factors.</p>
+            </div>
+            <div class="comparison-score-grid">
+                ${rows.map(row => `
+                    <article>
+                        <strong>${escapeHTML(row[0])}</strong>
+                        <p>${escapeHTML(row[1])}</p>
+                    </article>
+                `).join("")}
+            </div>
         </div>
     `;
 }

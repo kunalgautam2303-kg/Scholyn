@@ -1,23 +1,47 @@
-Done. I've saved this as your preferred workflow for developing the **USSC Connect Career Library**, and I'll use it by default in future conversations.
+# Scholyn
 
-### Saved Workflow
+Static career guidance platform with career library, exam guides, planning guides, university directory, dashboards and counselor booking flows.
 
-For every Career Library module, I'll follow this process:
+## Local Run
 
-1. **Finalize the information architecture** before writing code.
-2. **Keep HTML structural**, avoiding hardcoded content whenever practical.
-3. **Reuse and extend your existing JSON files** instead of creating duplicate data files.
-4. **Render content dynamically with JavaScript** from the JSON data.
-5. **Use trusted educational resources (such as the CBSE Career Guidance portal) as references** for accuracy, while writing original content and designing an original interface.
-6. **Use a consistent schema** for every career profile so all careers follow the same structure.
-7. Build each module in this order:
+```bash
+python -m http.server 5501 --bind 127.0.0.1
+```
 
-   * Architecture
-   * UI/HTML
-   * CSS
-   * JavaScript
-   * JSON integration
-   * Testing
-   * Freeze the module
+Open `http://127.0.0.1:5501/`.
 
-I'll treat this as the standard development methodology for USSC Connect unless you decide to change it later. This means I won't suggest parallel JSON structures or hardcoded implementations if your existing architecture already supports the feature.
+## Firebase
+
+Firebase is optional for local testing. Without config, Scholyn uses browser `localStorage`.
+
+To enable live test storage:
+
+1. Create a Firebase project.
+2. Enable Authentication with Email/Password.
+3. Enable Cloud Firestore.
+4. Paste your web app config into `assets/js/firebase-config.js`.
+5. Publish `firestore.rules`.
+
+More detail: see `FIREBASE_SETUP.md`.
+
+## Deploy
+
+GitHub Pages can serve this repository directly.
+
+Firebase Hosting is also ready:
+
+```bash
+firebase use YOUR_FIREBASE_PROJECT_ID
+firebase deploy
+```
+Your project
+Project name
+Scholyn
+Project ID
+scholyn-49ea2
+Project number
+710698322576
+Environment
+This setting customises your project for different stages of the app lifecycle
+Environment type
+Unspecified

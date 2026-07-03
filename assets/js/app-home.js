@@ -1,5 +1,5 @@
 /* ==========================================================
-   USSC Connect
+   Scholyn
    Homepage
    app-home.js
    Part 1
@@ -226,7 +226,13 @@ async function loadHomeSearchIndex() {
 
         try {
 
-            const universityResponse = await fetch("data/universities.json");
+            let universityResponse = await fetch("data/universities.json");
+
+            if (!universityResponse.ok) {
+
+                universityResponse = await fetch("data/university-index.json");
+
+            }
 
             if (universityResponse.ok) {
 
@@ -235,6 +241,7 @@ async function loadHomeSearchIndex() {
 
                     id: university.id,
                     name: university.name,
+                    aliases: university.aliases || [],
                     domainName: `${university.city}, ${university.state}`,
                     kind: university.type && university.type.includes("College") ? "College" : "University",
                     href: `universities/details.html?id=${encodeURIComponent(university.id)}`,
@@ -243,8 +250,15 @@ async function loadHomeSearchIndex() {
                         university.type,
                         university.city,
                         university.state,
+                        ...(university.aliases || []),
                         ...(university.streams || []),
-                        ...(university.entranceExams || [])
+                        ...(university.entranceExams || []),
+                        ...(university.programs || []).flatMap(program => [
+                            program.name,
+                            program.stream,
+                            program.level,
+                            program.eligibility
+                        ])
                     ].join(" ")
 
                 }));
@@ -300,18 +314,28 @@ function renderSearchSuggestions(input, results) {
     }
 
     const matches = homeSearchIndex
-        .filter(career => {
+        .map(career => {
 
             const name = career.name.toLowerCase();
             const domain = career.domainName.toLowerCase();
+            const aliases = career.aliases || [];
+            const aliasText = aliases.join(" ").toLowerCase();
             const searchText = (career.searchableText || "").toLowerCase();
+            let score = 0;
 
-            return name.startsWith(query) ||
-                name.includes(query) ||
-                domain.includes(query) ||
-                searchText.includes(query);
+            if (aliases.some(alias => alias.toLowerCase() === query)) score += 24;
+            if (name.startsWith(query)) score += 18;
+            if (name.includes(query)) score += 14;
+            if (aliases.some(alias => alias.toLowerCase().startsWith(query))) score += 12;
+            if (aliasText.includes(query)) score += 9;
+            if (domain.includes(query)) score += 5;
+            if (searchText.includes(query)) score += 3;
 
+            return { career, score };
         })
+        .filter(entry => entry.score > 0)
+        .sort((first, second) => second.score - first.score)
+        .map(entry => entry.career)
         .slice(0, 8);
 
     if (matches.length === 0) {
@@ -363,10 +387,13 @@ function findInstitutionSearchMatch(query) {
         if (!["University", "College"].includes(item.kind)) return false;
 
         const name = item.name.toLowerCase();
+        const aliases = item.aliases || [];
         const looksLikeInstitution = institutionWords.some(word => normalizedQuery.includes(word));
 
         return name === normalizedQuery ||
+            aliases.some(alias => alias.toLowerCase() === normalizedQuery) ||
             name.startsWith(normalizedQuery) ||
+            aliases.some(alias => alias.toLowerCase().startsWith(normalizedQuery)) ||
             (looksLikeInstitution && name.includes(normalizedQuery));
 
     });
@@ -495,7 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 /* ==========================================================
-   USSC Connect
+   Scholyn
    Homepage
    app-home.js
    Part 2
@@ -514,25 +541,25 @@ if (continueGrid) {
     const continueCards = [
 
         {
-            icon: "🎨",
+            icon: '<i class="bi bi-palette-fill"></i>',
             title: "Design Careers",
             tag: "Creative"
         },
 
         {
-            icon: "💻",
+            icon: '<i class="bi bi-pc-display"></i>',
             title: "Technology Careers",
             tag: "Trending"
         },
 
         {
-            icon: "⚕️",
+            icon: '<i class="bi bi-heart-pulse-fill"></i>',
             title: "Healthcare Careers",
             tag: "Popular"
         },
 
         {
-            icon: "📈",
+            icon: '<i class="bi bi-graph-up-arrow"></i>',
             title: "Business Careers",
             tag: "Management"
         }
@@ -691,7 +718,7 @@ if (expertGrid) {
 
     const experts = [
 
-        "Career Counsellor",
+        "Career Counselor",
         "Design Mentor",
         "Education Consultant"
 
@@ -730,7 +757,7 @@ if (expertGrid) {
 
                 <div>
 
-                    <strong>4.9★</strong>
+                    <strong>4.9/5</strong>
 
                     <span>Rating</span>
 
@@ -804,6 +831,6 @@ sections.forEach(section => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("USSC Connect Homepage Loaded Successfully");
+    console.log("Scholyn Homepage Loaded Successfully");
 
 });

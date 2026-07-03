@@ -1,5 +1,5 @@
 /* ==========================================================
-   USSC Connect
+   Scholyn
    Career Library
 ========================================================== */
 
@@ -37,15 +37,6 @@ const domainIconMap = {
     "cybersecurity-ethical-hacking": "bi-shield-lock-fill"
 };
 
-const featuredExamIds = [
-    "jee-main",
-    "neet-ug",
-    "cuet",
-    "clat",
-    "nata",
-    "aiims-exams"
-];
-
 document.addEventListener("DOMContentLoaded", initializeCareerLibrary);
 
 async function initializeCareerLibrary() {
@@ -63,16 +54,12 @@ async function initializeCareerLibrary() {
         applyLibraryViewMode(selectedDomainId);
         renderCategories();
         renderCareers(selectedDomainId, initialSearch);
-        renderGuides();
-        renderExams();
         initializeLibrarySearch(initialSearch);
     }
     catch (error) {
         console.error(error);
         renderError("categoryGrid", "Unable to load Career Library.");
         renderError("careerGrid", "Career data is not available right now.");
-        renderError("guideGrid", "Career guides are not available right now.");
-        renderError("examGrid", "Exam guides are not available right now.");
     }
 }
 
@@ -103,11 +90,8 @@ async function hydrateLibraryData() {
 
     careerLibraryState.careers = careerGroups.flat();
 
-    const guideData = await loadLibraryJSON("planning-guides.json", { optional: true });
-    careerLibraryState.guides = Array.isArray(guideData.guides) ? guideData.guides : [];
-
-    const examData = await loadLibraryJSON("exams.json", { optional: true });
-    careerLibraryState.exams = Array.isArray(examData.exams) ? examData.exams : [];
+    careerLibraryState.guides = [];
+    careerLibraryState.exams = [];
 }
 
 async function loadLibraryJSON(fileName, options = {}) {
@@ -157,7 +141,7 @@ function applyLibraryViewMode(selectedDomainId) {
         if (heroTitle) heroTitle.textContent = "Explore Careers with Confidence";
         if (heroText) {
             heroText.textContent =
-                "Discover careers, entrance exams, career guides and trusted educational resources in one place. Every career profile is designed to help students make informed academic and career decisions.";
+                "Discover career domains, career profiles, eligibility, skills, education pathways, salaries and future scope in one focused career library.";
         }
         if (breadcrumbCurrent) breadcrumbCurrent.textContent = "Career Library";
         if (viewAllCareerLink) {
@@ -168,12 +152,12 @@ function applyLibraryViewMode(selectedDomainId) {
     }
 
     window.scrollTo(0, 0);
-    document.title = `${selectedDomain.name} Careers | USSC Connect`;
+    document.title = `${selectedDomain.name} Careers | Scholyn`;
 
     if (heroTitle) heroTitle.textContent = `${selectedDomain.name} Careers`;
     if (heroText) {
         heroText.textContent =
-            `Explore ${selectedDomain.name.toLowerCase()} careers, eligibility, skills, entrance exams and future opportunities in one focused career pathway page.`;
+            `Explore ${selectedDomain.name.toLowerCase()} careers, eligibility, skills, education pathways and future opportunities in one focused career pathway page.`;
     }
     if (breadcrumbCurrent) breadcrumbCurrent.textContent = selectedDomain.name;
     if (viewAllCareerLink) {
@@ -308,7 +292,7 @@ function updateCareerSectionTitle(selectedDomain, careerCount, initialSearch = "
     if (!selectedDomain && initialSearch) {
         title.textContent = "Search Results";
         description.textContent =
-            `Showing matching careers, guides and exams for "${initialSearch}".`;
+            `Showing matching careers and categories for "${initialSearch}".`;
         return;
     }
 
@@ -321,7 +305,7 @@ function updateCareerSectionTitle(selectedDomain, careerCount, initialSearch = "
 
     title.textContent = `${selectedDomain.name} Careers`;
     description.textContent =
-        `Explore ${careerCount} career profiles in ${selectedDomain.name}, including eligibility, skills, entrance exams and future scope.`;
+        `Explore ${careerCount} career profiles in ${selectedDomain.name}, including eligibility, skills, education pathways and future scope.`;
 }
 
 function getFeaturedCareers() {
@@ -395,98 +379,6 @@ function getCareerSearchScore(career, query) {
     if (fullText.includes(query)) return 8;
 
     return 99;
-}
-
-function renderGuides() {
-    const grid = document.getElementById("guideGrid");
-
-    if (!grid) return;
-
-    grid.innerHTML = "";
-
-    if (careerLibraryState.guides.length === 0) {
-        renderEmpty("guideGrid", "Planning guides are not available right now.");
-        return;
-    }
-
-    careerLibraryState.guides.slice(0, 4).forEach(guide => {
-        const card = document.createElement("article");
-
-        card.className = "guide-card library-item";
-        card.dataset.searchText = normalizeSearchText([
-            guide.title,
-            guide.description,
-            guide.eyebrow
-        ]);
-
-        card.innerHTML = `
-            <div class="guide-icon">
-                <i class="bi ${getGuideIcon(guide.id)}"></i>
-            </div>
-            <h3>${escapeHTML(guide.title)}</h3>
-            <p>${escapeHTML(guide.description)}</p>
-            <a href="guide.html?guide=${encodeURIComponent(guide.id)}">
-                Open Tool
-                <i class="bi bi-arrow-right"></i>
-            </a>
-        `;
-
-        card.addEventListener("click", (event) => {
-            if (event.target.closest("a")) return;
-            window.location.href = `guide.html?guide=${encodeURIComponent(guide.id)}`;
-        });
-
-        grid.appendChild(card);
-    });
-}
-
-function renderExams() {
-    const grid = document.getElementById("examGrid");
-
-    if (!grid) return;
-
-    grid.innerHTML = "";
-
-    const featuredExams = featuredExamIds
-        .map(id => careerLibraryState.exams.find(exam => exam.id === id))
-        .filter(Boolean);
-    const exams = featuredExams.length > 0
-        ? featuredExams
-        : careerLibraryState.exams.slice(0, 6);
-
-    if (exams.length === 0) {
-        renderEmpty("examGrid", "Exam guides are not available right now.");
-        return;
-    }
-
-    exams.forEach(exam => {
-        const card = document.createElement("article");
-
-        card.className = "exam-card library-item";
-        card.dataset.searchText = normalizeSearchText([
-            exam.name,
-            exam.description,
-            exam.domain,
-            exam.category
-        ]);
-
-        card.innerHTML = `
-            <span class="career-tag">${escapeHTML(exam.domain || "Entrance Exam")}</span>
-            <h3>${escapeHTML(exam.name)}</h3>
-            <p>${escapeHTML(trimText(exam.description, 145))}</p>
-            <a href="exam.html?exam=${encodeURIComponent(exam.id)}">
-                View Exam Guide
-                <i class="bi bi-arrow-right"></i>
-            </a>
-        `;
-
-        card.addEventListener("click", (event) => {
-            if (event.target.closest("a")) return;
-            window.location.href = `exam.html?exam=${encodeURIComponent(exam.id)}`;
-        });
-
-        grid.appendChild(card);
-    });
 }
 
 function initializeLibrarySearch(initialSearch) {
@@ -606,22 +498,7 @@ function getLibrarySearchIndex() {
         href: `index.html?domain=${encodeURIComponent(domain.id)}`,
         searchText: normalizeSearchText([domain.name, domain.description])
     }));
-    const guideItems = careerLibraryState.guides.map(guide => ({
-        type: "Planning Guide",
-        title: guide.title,
-        subtitle: guide.description,
-        href: `guide.html?guide=${encodeURIComponent(guide.id)}`,
-        searchText: normalizeSearchText([guide.title, guide.description, guide.eyebrow])
-    }));
-    const examItems = careerLibraryState.exams.map(exam => ({
-        type: "Exam",
-        title: exam.name,
-        subtitle: exam.domain || "Entrance exam",
-        href: `exam.html?exam=${encodeURIComponent(exam.id)}`,
-        searchText: normalizeSearchText([exam.name, exam.description, exam.domain, exam.category])
-    }));
-
-    return [...careerItems, ...domainItems, ...guideItems, ...examItems];
+    return [...careerItems, ...domainItems];
 }
 
 function createLibrarySearchResults(input) {
@@ -656,7 +533,7 @@ function renderLibrarySuggestions(input, results, searchIndex) {
         .slice(0, 10);
 
     if (!matches.length) {
-        results.innerHTML = '<button type="button" class="live-search-empty">No matching careers, domains, guides or exams found</button>';
+        results.innerHTML = '<button type="button" class="live-search-empty">No matching careers or domains found</button>';
         results.classList.add("active");
         return;
     }
@@ -688,7 +565,7 @@ function updateLibrarySearchTitle(query, visibleCount) {
         if (title) title.textContent = "Search Results";
         if (description) {
             description.textContent =
-                `${visibleCount} matching careers, guides, exams or categories found for "${query}".`;
+                `${visibleCount} matching careers or categories found for "${query}".`;
         }
         return;
     }
@@ -742,8 +619,8 @@ function toggleSearchEmptyState(query, visibleCount) {
     empty.className = "empty-state";
     empty.innerHTML = `
         <i class="bi bi-search"></i>
-        <h3>No matching careers, guides or exams found.</h3>
-        <p>Try searching by domain, exam, eligibility or career name.</p>
+        <h3>No matching careers found.</h3>
+        <p>Try searching by domain, eligibility, skill or career name.</p>
     `;
 
     section.appendChild(empty);

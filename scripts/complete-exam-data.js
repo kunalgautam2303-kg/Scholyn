@@ -29,13 +29,23 @@ const domainLabels = {
     design: "Design",
     law: "Law",
     management: "Management",
+    finance: "Commerce & Finance",
     "commerce-finance": "Commerce & Finance",
     psychology: "Psychology",
     "ai-data-science": "AI & Data Science",
     "media-communication": "Media & Communication",
     architecture: "Architecture",
     education: "Education",
-    sports: "Sports"
+    sports: "Sports",
+    "agriculture-environment": "Agriculture & Environment",
+    "humanities-social-sciences": "Humanities & Social Sciences",
+    "hospitality-tourism": "Hospitality & Tourism",
+    "pure-sciences-research": "Pure Sciences & Research",
+    "performing-arts": "Performing Arts",
+    "defence-public-services": "Defence & Public Services",
+    "vocational-skills": "Vocational & Skilled Careers",
+    "computer-applications-it": "Computer Applications & IT",
+    "cybersecurity-ethical-hacking": "Cybersecurity & Ethical Hacking"
 };
 
 const templates = {
@@ -128,6 +138,87 @@ const templates = {
         pattern: "Aptitude test, writing task, interview, portfolio or institute-specific assessment.",
         acceptedBy: ["Media institutes", "Film schools", "Communication schools", "Participating universities"],
         admissionOptions: ["Journalism and mass communication programs", "Film/TV/radio/media diploma programs", "Advertising, PR or digital media pathways", "Institute interview or portfolio selection where applicable"]
+    },
+    "agriculture-environment": {
+        overview: "Agriculture and environment entrance pathway used for admission into agricultural science, food, sustainability and allied programs.",
+        eligibility: "Usually Class 12 with relevant science or agriculture subjects. Exact eligibility depends on the state, university and program.",
+        level: "Undergraduate / postgraduate depending on the exam",
+        subjects: ["Biology", "Agriculture", "Chemistry", "Physics", "Mathematics", "General aptitude"],
+        pattern: "State, university or national tests generally assess science/agriculture knowledge and aptitude. Counselling rules vary by authority.",
+        acceptedBy: ["Agricultural universities", "State agriculture colleges", "Food technology institutes", "Environmental science programs"],
+        admissionOptions: ["B.Sc Agriculture", "B.Tech Food Technology", "Horticulture, forestry, fisheries and dairy programs", "Agribusiness and sustainability programs"]
+    },
+    "humanities-social-sciences": {
+        overview: "Humanities, civil services and social-science selection pathway used for public administration, policy, history, sociology and allied careers.",
+        eligibility: "Eligibility varies by exam. Class 12 is used for undergraduate admission routes, while civil/public-service exams usually require graduation.",
+        level: "Undergraduate / recruitment / postgraduate depending on the route",
+        subjects: ["General Studies", "Current Affairs", "Indian Polity", "History", "Geography", "Economy", "Reasoning"],
+        pattern: "May include prelims, mains, interview, written aptitude tests or university admission stages depending on the route.",
+        acceptedBy: ["Central services", "State services", "Public policy programs", "Humanities and social-science departments"],
+        admissionOptions: ["Civil service and public administration routes", "Policy and governance programs", "B.A. / M.A. humanities and social-science courses", "Research and development-sector pathways"]
+    },
+    "hospitality-tourism": {
+        overview: "Hospitality and tourism entrance pathway used for hotel management, culinary arts, travel and guest-experience programs.",
+        eligibility: "Usually Class 12 or equivalent for undergraduate hospitality programs, with English or other subject rules as notified.",
+        level: "Undergraduate / postgraduate depending on the exam",
+        subjects: ["Numerical ability", "Reasoning", "English language", "General knowledge", "Service aptitude"],
+        pattern: "Objective aptitude test, counselling and institute allotment depending on the official admission cycle.",
+        acceptedBy: ["Hotel management institutes", "Hospitality universities", "Culinary programs", "Tourism and service-management institutes"],
+        admissionOptions: ["B.Sc Hospitality and Hotel Administration", "BBA or diploma hospitality programs", "Culinary arts pathways", "Travel, tourism and event-management programs"]
+    },
+    "pure-sciences-research": {
+        overview: "Pure science and research entrance pathway used for BS-MS, integrated MSc, research-oriented science and national institute programs.",
+        eligibility: "Usually Class 12 with science subjects. Exact subject, marks, age and attempt rules are notified by the exam authority.",
+        level: "Undergraduate / integrated science",
+        subjects: ["Physics", "Chemistry", "Mathematics", "Biology", "Scientific reasoning"],
+        pattern: "Computer-based or objective science test covering multiple science subjects, followed by counselling or merit-based seat allotment.",
+        acceptedBy: ["IISERs", "NISER", "CEBS", "Science universities", "Research-oriented institutes"],
+        admissionOptions: ["BS-MS dual degree", "Integrated MSc programs", "Research-linked undergraduate science programs", "Biology, chemistry, physics and mathematics pathways"]
+    },
+    "performing-arts": {
+        overview: "Performing arts admission pathway using auditions, portfolio review, practical performance and institute-specific admission processes.",
+        eligibility: "Eligibility varies by institution and course. Class 12 may be enough for undergraduate programs; advanced programs may need prior training or graduation.",
+        level: "Undergraduate / diploma / postgraduate depending on the institution",
+        subjects: ["Practical performance", "Voice or movement", "Theatre/music/dance knowledge", "Interview", "Portfolio or repertoire"],
+        pattern: "Audition, practical test, workshop, interview, written awareness test or portfolio review depending on the institute.",
+        acceptedBy: ["Drama schools", "Music and dance institutions", "Performing arts universities", "Film and theatre programs"],
+        admissionOptions: ["Acting and theatre programs", "Dance and choreography programs", "Music performance programs", "Stagecraft, direction and production programs"]
+    },
+    "defence-public-services": {
+        overview: "Defence and public-service examination route used for armed forces, civil services, central government and state government careers.",
+        eligibility: "Eligibility depends on the exam and entry level. Defence entries may require Class 12 or graduation, age limits and medical fitness; public-service exams usually require graduation.",
+        level: "Class 12 / graduate recruitment depending on the exam",
+        subjects: ["General Ability", "Mathematics", "English", "General Studies", "Current Affairs", "Reasoning"],
+        pattern: "Usually includes written examination and further selection such as SSB, interview, physical/medical tests, mains or document verification.",
+        acceptedBy: ["Indian Armed Forces", "UPSC services", "Staff Selection Commission posts", "State government services", "Public-sector recruitment bodies"],
+        admissionOptions: ["Officer entry routes", "Civil services and allied services", "Central government recruitment", "State administrative and police services", "Defence academies and training institutions"]
+    },
+    "vocational-skills": {
+        overview: "Vocational and skill-development route used for diploma, ITI, B.Voc, NSQF-aligned qualifications and job-ready technical training.",
+        eligibility: "Eligibility commonly starts after Class 10 or Class 12 depending on the trade, diploma or degree. State and institute rules vary.",
+        level: "Certificate / diploma / undergraduate skill degree",
+        subjects: ["Trade theory", "Practical skill", "Applied mathematics", "Employability skills", "Safety and workshop practice"],
+        pattern: "Admission may be merit-based, entrance-based or counselling-based. Certification may include practical assessment and theory examination.",
+        acceptedBy: ["ITIs", "Polytechnics", "Skill universities", "B.Voc colleges", "NSQF-aligned training providers"],
+        admissionOptions: ["ITI trades", "Diploma engineering and applied technical programs", "B.Voc programs", "Apprenticeships", "NSQF-aligned certificate pathways"]
+    },
+    "computer-applications-it": {
+        overview: "Computer applications and IT entrance pathway used for BCA, MCA, software, cloud, networking and application-development programs.",
+        eligibility: "Class 12 is usually required for BCA routes; MCA national/state routes usually require a relevant bachelor's degree with mathematics criteria.",
+        level: "Undergraduate / postgraduate depending on the exam",
+        subjects: ["Mathematics", "Computer awareness", "Logical reasoning", "Analytical ability", "English"],
+        pattern: "Objective computer-based or state/institute admission test followed by counselling or merit-list process.",
+        acceptedBy: ["NITs", "IIITs", "Computer application departments", "IT universities", "Private and state colleges"],
+        admissionOptions: ["BCA", "MCA", "B.Sc Computer Science", "Software and IT programs", "Cloud, networking and database pathways"]
+    },
+    "cybersecurity-ethical-hacking": {
+        overview: "Cybersecurity certification or admission route used for cyber defence, ethical hacking, digital forensics and information-security careers.",
+        eligibility: "Eligibility varies from beginner certificates after Class 12 to advanced professional certifications requiring IT/security experience.",
+        level: "Certificate / diploma / undergraduate / professional certification",
+        subjects: ["Networking", "Operating systems", "Cybersecurity fundamentals", "Ethical hacking", "Digital forensics", "Risk and compliance"],
+        pattern: "May include online modules, proctored certification exams, lab/practical assessment or institute admission tests.",
+        acceptedBy: ["Cybersecurity training bodies", "IT institutes", "Professional certification providers", "Universities", "Employers using security credentials"],
+        admissionOptions: ["Cybersecurity certificate programs", "Ethical hacking and digital forensics courses", "BCA/B.Tech cyber specializations", "Professional security certifications"]
     }
 };
 
@@ -502,7 +593,12 @@ const additionalExamNames = [
     "INI-SS",
     "AIIMS B.Sc Nursing",
     "AIIMS M.Sc Nursing",
-    "NORCET"
+    "GMAT",
+    "GPAT",
+    "Institute Entrance",
+    "NORCET",
+    "State Pharmacy Entrance",
+    "State Polytechnic Entrance"
 ];
 
 Object.assign(overrides, {
@@ -549,6 +645,487 @@ Object.assign(overrides, {
         syllabus: ["Nursing subjects", "General awareness", "Aptitude", "Reasoning", "Professional knowledge"],
         examPattern: "Computer-based recruitment test. The latest notification gives exact question distribution, qualifying criteria and recruitment process.",
         acceptedBy: ["AIIMS", "Participating central medical institutions", "Nursing Officer recruitment panels"]
+    }
+});
+
+Object.assign(officialWebsites, {
+    AFCAT: "https://afcat.cdac.in/",
+    Auditions: "https://nsd.gov.in/delhi/",
+    "B.Voc Admissions": "https://www.ugc.gov.in/pdfnews/8508026_guidelines-on-b-voc_final.pdf",
+    CDS: "https://upsc.gov.in/",
+    "Civil Services Exam": "https://upsc.gov.in/",
+    "Cybersecurity Certifications": "https://www.nielit.gov.in/",
+    "IISER Aptitude Test": "https://www.iiseradmission.in/",
+    GMAT: "https://www.mba.com/exams/gmat-exam",
+    GPAT: "https://exams.nta.ac.in/GPAT/",
+    "ITI Admissions": "https://dgt.gov.in/",
+    "Institute Entrance": "https://cbsecareerguidance.in/",
+    "NCHM JEE": "https://nchm.gov.in/",
+    NDA: "https://upsc.gov.in/",
+    NEST: "https://www.nestexam.in/",
+    "NIMCET for MCA": "https://nimcet.admissions.nic.in/",
+    "NSQF Certifications": "https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/",
+    "Polytechnic Entrance Tests": "https://www.aicte-india.org/",
+    "SSC Exams": "https://ssc.gov.in/",
+    "State Agriculture Entrance Tests": "https://icar.nta.nic.in/",
+    "State Pharmacy Entrance": "https://www.pci.nic.in/",
+    "State Polytechnic Entrance": "https://www.aicte-india.org/",
+    "State PSC": "https://upsc.gov.in/",
+    "State Public Service Exams": "https://upsc.gov.in/",
+    "UPSC CSE": "https://upsc.gov.in/"
+});
+
+Object.assign(overrides, {
+    AFCAT: {
+        category: "defence-public-services",
+        fullName: "Air Force Common Admission Test",
+        level: "Graduate officer entry",
+        mode: "Computer-based test followed by AFSB and medical assessment",
+        frequency: "Usually twice a year as notified by the Indian Air Force",
+        overview: "AFCAT is the Indian Air Force officer-entry examination for flying branch and ground duty branches, except entries handled through NDA, CDS and other special routes.",
+        eligibility: "Eligibility depends on branch. Candidates usually need graduation or engineering qualifications, age limits, nationality requirements and medical fitness as specified in the AFCAT notification.",
+        syllabus: ["English", "General Awareness", "Numerical Ability", "Reasoning and Military Aptitude", "Engineering Knowledge Test where applicable"],
+        examPattern: "AFCAT is conducted as an online objective test. Shortlisted candidates go through Air Force Selection Board stages, document verification and medical examination before final merit.",
+        admissionOptions: [
+            "Flying Branch officer entry where notified",
+            "Ground Duty Technical branches for eligible engineering graduates",
+            "Ground Duty Non-Technical branches such as administration, logistics, accounts and education where notified",
+            "Indian Air Force training academy entry based on written score, AFSB performance, medical fitness and merit"
+        ],
+        applicationProcess: [
+            "Open the AFCAT official portal and read the current advertisement.",
+            "Confirm branch-wise age, education and medical eligibility.",
+            "Register, fill the form and upload required documents.",
+            "Download admit card and appear for the online test.",
+            "Attend AFSB, medical examination and final merit/allotment if shortlisted."
+        ],
+        preparationTips: [
+            "Practice speed-based English, reasoning and numerical ability daily.",
+            "Revise defence awareness, current affairs and basic science.",
+            "For technical entries, revise core engineering fundamentals.",
+            "Prepare for AFSB through communication, group tasks and officer-like qualities.",
+            "Maintain physical fitness and keep documents ready early."
+        ],
+        acceptedBy: ["Indian Air Force", "Air Force Academy", "Flying Branch entries", "Ground Duty Technical and Non-Technical branches"]
+    },
+    Auditions: {
+        category: "performing-arts",
+        fullName: "Performing Arts Audition and Practical Admission Route",
+        level: "Undergraduate / diploma / postgraduate depending on institute",
+        mode: "Audition, practical test, workshop, portfolio or interview",
+        frequency: "Varies by institute and admission cycle",
+        overview: "Auditions are used by performing arts schools and departments to assess acting, theatre, dance, music, voice, movement and stage potential.",
+        eligibility: "Eligibility depends on the institute and program. Students may need Class 12, graduation, prior training, a portfolio, repertoire, performance video or language requirements.",
+        syllabus: ["Prepared performance", "Improvisation", "Voice and speech", "Movement or dance", "Music or rhythm", "Interview and portfolio discussion"],
+        examPattern: "The process may include a recorded submission, live audition, written awareness test, workshop, group performance, interview and medical/fitness checks for movement-heavy programs.",
+        admissionOptions: [
+            "Acting, theatre and dramatic arts programs",
+            "Dance and choreography programs",
+            "Music performance and vocal programs",
+            "Stagecraft, direction, production and arts-management programs",
+            "Film, television and performing arts diploma pathways"
+        ],
+        applicationProcess: [
+            "Shortlist institutes and read the latest audition notice.",
+            "Prepare required monologues, songs, dance pieces, portfolio or video links.",
+            "Submit application, documents and media files before the deadline.",
+            "Attend audition/workshop/interview rounds as scheduled.",
+            "Confirm admission, fees and training requirements only through the official institute."
+        ],
+        preparationTips: [
+            "Prepare two contrasting pieces to show range and control.",
+            "Practice voice, breath, movement and stage presence every day.",
+            "Record practice videos and review expression, timing and clarity.",
+            "Read plays, watch performances and build cultural awareness.",
+            "Keep portfolio, certificates and performance links organized."
+        ],
+        acceptedBy: ["Drama schools", "Performing arts universities", "Music and dance institutes", "Film and theatre departments"]
+    },
+    "B.Voc Admissions": {
+        category: "vocational-skills",
+        fullName: "Bachelor of Vocation Admissions",
+        level: "Undergraduate skill-based degree",
+        mode: "Merit, entrance or institute counselling depending on college",
+        overview: "B.Voc is a skill-based undergraduate degree structure aligned with vocational job roles and NSQF-style outcomes. Admission is handled by the offering university or college.",
+        eligibility: "Usually Class 12 or equivalent. Some programs may accept vocational/ITI/diploma backgrounds or require specific subjects as per the institution.",
+        syllabus: ["General education", "Vocational skill modules", "Industry practice", "On-the-job training", "Communication and employability"],
+        examPattern: "Many B.Voc admissions are merit or counselling based; some institutions use aptitude tests, interviews or practical assessment.",
+        admissionOptions: [
+            "B.Voc in retail, banking, healthcare, media, IT, tourism or manufacturing specializations",
+            "Diploma or advanced diploma exit pathways where offered",
+            "Apprenticeship and industry-linked skill programs",
+            "Skill-university and college-based vocational degrees"
+        ],
+        acceptedBy: ["Universities offering B.Voc", "Colleges with UGC skill-based programs", "Skill universities", "Industry-linked vocational departments"]
+    },
+    GMAT: {
+        category: "management",
+        fullName: "Graduate Management Admission Test",
+        level: "Postgraduate management",
+        mode: "Computer-based management aptitude test",
+        overview: "GMAT is a management admission test used by many Indian and international business schools for MBA, management and business analytics pathways.",
+        eligibility: "Eligibility is set by each accepting business school. Candidates should check target institute requirements for graduation, work experience, score validity and application process.",
+        syllabus: ["Quantitative reasoning", "Verbal reasoning", "Data insights", "Analytical writing where applicable", "Business-school readiness"],
+        examPattern: "GMAT is a computer-based aptitude assessment. The exact section structure, score scale and test delivery rules should be checked from the official GMAT page.",
+        admissionOptions: [
+            "MBA and PGDM programs accepting GMAT scores",
+            "International business-school programs",
+            "Executive MBA and one-year MBA routes where accepted",
+            "Business analytics and management specialization programs"
+        ],
+        acceptedBy: ["Business schools", "MBA programs", "Executive management programs", "International management institutes"]
+    },
+    GPAT: {
+        category: "medicine",
+        fullName: "Graduate Pharmacy Aptitude Test",
+        level: "Postgraduate pharmacy",
+        mode: "Computer-based test",
+        overview: "GPAT is a postgraduate pharmacy entrance route used for M.Pharm and allied pharmacy admissions at participating institutions.",
+        eligibility: "Candidates generally need a B.Pharm degree or equivalent pharmacy qualification and must satisfy the latest official eligibility rules.",
+        syllabus: ["Pharmaceutics", "Pharmaceutical chemistry", "Pharmacology", "Pharmacognosy", "Pharmaceutical analysis", "Biochemistry and microbiology"],
+        examPattern: "The exam pattern is notified by the conducting authority and generally assesses core pharmacy knowledge through objective questions.",
+        admissionOptions: [
+            "M.Pharm programs",
+            "Postgraduate pharmacy specializations",
+            "Pharmaceutical research and industry pathways",
+            "Participating pharmacy college admissions"
+        ],
+        acceptedBy: ["Pharmacy colleges", "Participating universities", "Postgraduate pharmacy programs"]
+    },
+    "Institute Entrance": {
+        category: "general",
+        fullName: "Institute-specific Entrance or Admission Process",
+        level: "Course-dependent",
+        mode: "Varies by institution",
+        overview: "Institute Entrance is a generic route for colleges or universities that run their own admission test, interview, portfolio review, counselling or merit-list process.",
+        eligibility: "Eligibility depends on the course and institution. Students must confirm subjects, marks, age, portfolio, interview and document rules from the official admission page.",
+        syllabus: ["Course-specific aptitude", "Subject knowledge", "General awareness", "Interview or portfolio where applicable", "Official admission instructions"],
+        examPattern: "The pattern may be an aptitude test, subject test, interview, counselling process, studio test, portfolio review or merit list depending on the institution.",
+        admissionOptions: [
+            "University-specific undergraduate admissions",
+            "Institute-specific postgraduate admissions",
+            "Design, management, law, media or technical institute selection routes",
+            "Merit list, counselling, interview or portfolio-based admissions"
+        ],
+        acceptedBy: ["Individual colleges", "Private universities", "Autonomous institutes", "Course-specific admission cells"]
+    },
+    CDS: {
+        category: "defence-public-services",
+        fullName: "Combined Defence Services Examination",
+        level: "Graduate officer entry",
+        mode: "Written examination followed by SSB interview and medical examination",
+        frequency: "Usually twice a year as notified by UPSC",
+        overview: "CDS is conducted by UPSC for graduate entry into Indian Military Academy, Indian Naval Academy, Air Force Academy and Officers Training Academy.",
+        eligibility: "Candidates need graduation or equivalent qualifications. Branch-specific subject, age, marital-status and physical/medical criteria are notified by UPSC.",
+        syllabus: ["English", "General Knowledge", "Elementary Mathematics", "Officer aptitude", "Current affairs"],
+        examPattern: "IMA, INA and AFA routes generally include English, General Knowledge and Elementary Mathematics papers. OTA route generally includes English and General Knowledge. SSB and medical stages follow written qualification.",
+        admissionOptions: [
+            "Indian Military Academy officer training",
+            "Indian Naval Academy officer training",
+            "Air Force Academy officer training",
+            "Officers Training Academy short-service commission routes"
+        ],
+        acceptedBy: ["Indian Army", "Indian Navy", "Indian Air Force", "UPSC defence officer entry"]
+    },
+    "Civil Services Exam": {
+        category: "humanities-social-sciences",
+        fullName: "Civil Services Examination",
+        level: "Graduate recruitment",
+        mode: "Preliminary examination, main examination and personality test",
+        frequency: "Usually once a year as notified by UPSC",
+        overview: "The Civil Services Examination is the national recruitment process for IAS, IPS, IFS and other central civil services. It is conducted by UPSC.",
+        eligibility: "Candidates usually need a bachelor's degree and must satisfy nationality, age, attempt and category rules in the official notification.",
+        syllabus: ["Current affairs", "Indian history and culture", "Geography", "Polity and governance", "Economy", "Environment", "Science and technology", "Ethics", "Optional subject"],
+        examPattern: "The route includes objective prelims, descriptive mains papers and a personality test. Final service allocation depends on marks, rank, preferences, category and vacancies.",
+        admissionOptions: [
+            "Indian Administrative Service and allied civil services",
+            "Indian Police Service and other security/administrative services",
+            "Indian Foreign Service",
+            "Central Group A and Group B services",
+            "Policy, governance and public-administration career pathways"
+        ],
+        acceptedBy: ["UPSC", "Government of India civil services", "All India Services", "Central civil services"]
+    },
+    "Cybersecurity Certifications": {
+        category: "cybersecurity-ethical-hacking",
+        fullName: "Cybersecurity and Ethical Hacking Certification Routes",
+        level: "Certificate / diploma / professional certification",
+        mode: "Online, lab-based, proctored or institute-specific assessment",
+        overview: "Cybersecurity certifications validate skills in networking, ethical hacking, security operations, cloud security, forensics and risk management.",
+        eligibility: "Beginner certifications may be open after Class 12 or graduation. Advanced certifications may require IT/security experience, labs or prior credentials.",
+        syllabus: ["Networking", "Linux and operating systems", "Security fundamentals", "Ethical hacking", "Threat analysis", "Digital forensics", "Cloud security"],
+        examPattern: "Patterns vary widely. Some use MCQs, some use practical labs, some use online modules and some combine project work with proctored tests.",
+        admissionOptions: [
+            "Cybersecurity certificate programs",
+            "Ethical hacking and penetration testing certifications",
+            "Digital forensics and incident response courses",
+            "Security operations, cloud security and network security pathways",
+            "Cybersecurity specializations in BCA, B.Tech or diploma programs"
+        ],
+        acceptedBy: ["NIELIT and public skilling platforms", "Cybersecurity training providers", "Universities with cyber programs", "Employers recognizing security credentials"]
+    },
+    "IISER Aptitude Test": {
+        category: "pure-sciences-research",
+        fullName: "IISER Aptitude Test",
+        level: "Undergraduate / integrated science",
+        mode: "Computer-based test",
+        frequency: "Usually once a year",
+        overview: "The IISER Aptitude Test is used for admission to IISER science programs as notified by the IISER admissions portal.",
+        eligibility: "Candidates need Class 12 or equivalent science eligibility and must satisfy the latest IISER admission criteria, subject requirements and category rules.",
+        syllabus: ["Biology", "Chemistry", "Mathematics", "Physics"],
+        examPattern: "The test assesses Class 11 and Class 12 level science across Biology, Chemistry, Mathematics and Physics. The exact question count, marks and counselling rules are published in the information brochure.",
+        admissionOptions: [
+            "BS-MS dual degree programs at IISERs",
+            "Research-oriented undergraduate science education",
+            "Integrated science pathways in biology, chemistry, mathematics, physics and interdisciplinary sciences",
+            "IISER campus seat allotment based on rank, preferences and rules"
+        ],
+        acceptedBy: ["IISER Berhampur", "IISER Bhopal", "IISER Kolkata", "IISER Mohali", "IISER Pune", "IISER Thiruvananthapuram", "IISER Tirupati"]
+    },
+    "ITI Admissions": {
+        category: "vocational-skills",
+        fullName: "Industrial Training Institute Admissions",
+        level: "Certificate / trade training",
+        mode: "State counselling, merit or entrance depending on state",
+        overview: "ITI admissions lead to trade-based technical training under the vocational training ecosystem. Processes are usually run by state skill/technical education departments.",
+        eligibility: "Many trades are available after Class 8, Class 10 or Class 12 depending on trade and state rules. Age, reservation and domicile rules vary.",
+        syllabus: ["Trade theory", "Workshop calculation", "Engineering drawing", "Practical trade skill", "Employability skills", "Safety"],
+        examPattern: "Admission may be merit-based or counselling-based. Training includes practical assessment and trade tests as per the trade and training authority.",
+        admissionOptions: [
+            "Electrician, fitter, welder, machinist and mechanical trades",
+            "Computer operator, electronics and IT trades",
+            "Automotive, refrigeration, plumbing and construction trades",
+            "Apprenticeship and industry entry pathways"
+        ],
+        acceptedBy: ["Government ITIs", "Private ITIs", "State skill departments", "DGT-aligned training ecosystem"]
+    },
+    "NCHM JEE": {
+        category: "hospitality-tourism",
+        fullName: "National Council for Hotel Management Joint Entrance Examination",
+        level: "Undergraduate hospitality",
+        mode: "Computer-based test",
+        frequency: "Usually once a year",
+        overview: "NCHM JEE is the national hotel-management entrance route for admission to hospitality and hotel-administration programs through NCHMCT and participating institutes.",
+        eligibility: "Usually Class 12 or equivalent with English as a subject, plus age/category rules as notified for the admission year.",
+        syllabus: ["Numerical ability", "Analytical aptitude", "Reasoning", "English language", "General knowledge", "Current affairs", "Service sector aptitude"],
+        examPattern: "The exam is generally an objective computer-based test followed by counselling and institute allotment through the official admission process.",
+        admissionOptions: [
+            "B.Sc Hospitality and Hotel Administration",
+            "Hospitality administration programs under NCHMCT-affiliated institutes",
+            "Hotel operations, food production, front office and service pathways",
+            "Culinary, tourism and guest-experience career routes"
+        ],
+        acceptedBy: ["NCHMCT-affiliated IHMs", "Participating hotel-management institutes", "Hospitality and hotel-administration programs"]
+    },
+    NDA: {
+        category: "defence-public-services",
+        fullName: "National Defence Academy and Naval Academy Examination",
+        level: "Class 12 officer entry",
+        mode: "Written examination followed by SSB interview and medical examination",
+        frequency: "Usually twice a year as notified by UPSC",
+        overview: "NDA/NA is conducted by UPSC for Class 12-level entry into National Defence Academy and Naval Academy officer-training routes.",
+        eligibility: "Candidates must meet age, nationality, gender, marital status, education and physical/medical standards. Mathematics and Physics/Chemistry requirements apply for some wings as notified.",
+        syllabus: ["Mathematics", "English", "General Knowledge", "Science", "History", "Geography", "Current events", "Officer aptitude"],
+        examPattern: "The written exam includes Mathematics and General Ability Test papers. Shortlisted candidates attend SSB interview and medical examination before final merit.",
+        admissionOptions: [
+            "National Defence Academy officer training for Army, Navy and Air Force wings",
+            "Naval Academy route where notified",
+            "Armed forces officer career after training and commissioning"
+        ],
+        acceptedBy: ["National Defence Academy", "Indian Naval Academy", "UPSC defence entry process", "Indian Armed Forces"]
+    },
+    NEST: {
+        category: "pure-sciences-research",
+        fullName: "National Entrance Screening Test",
+        level: "Undergraduate / integrated MSc",
+        mode: "Computer-based test",
+        frequency: "Usually once a year",
+        overview: "NEST is used for admission to integrated science programs at NISER Bhubaneswar and UM-DAE CEBS Mumbai.",
+        eligibility: "Candidates need Class 12 science eligibility and must meet age, marks, category and subject rules in the latest NEST brochure.",
+        syllabus: ["Biology", "Chemistry", "Mathematics", "Physics"],
+        examPattern: "The test covers core science subjects and uses the marking/section rules notified for the current year. Admission follows rank, seat availability and counselling rules.",
+        admissionOptions: [
+            "Integrated MSc programs at NISER Bhubaneswar",
+            "Integrated MSc programs at UM-DAE CEBS Mumbai",
+            "Research-oriented physics, chemistry, biology and mathematics pathways",
+            "Science research careers leading toward postgraduate and doctoral study"
+        ],
+        acceptedBy: ["NISER Bhubaneswar", "UM-DAE CEBS Mumbai", "Participating science research programs"]
+    },
+    "NIMCET for MCA": {
+        category: "computer-applications-it",
+        fullName: "NIT MCA Common Entrance Test",
+        level: "Postgraduate MCA",
+        mode: "Computer-based test",
+        frequency: "Usually once a year",
+        overview: "NIMCET is the national-level entrance test for admission to MCA programs at participating NITs and some IIITs.",
+        eligibility: "Candidates usually need a bachelor's degree with mathematics/statistics or a related requirement as notified, plus qualifying marks and category rules.",
+        syllabus: ["Mathematics", "Analytical ability and logical reasoning", "Computer awareness", "General English"],
+        examPattern: "NIMCET is a computer-based test. Admission is based on rank, choices and counselling rules for participating institutes.",
+        admissionOptions: [
+            "MCA programs at participating NITs",
+            "MCA programs at participating IIITs where notified",
+            "Software development, database, cloud, networking and IT career pathways",
+            "Postgraduate computer applications education"
+        ],
+        acceptedBy: ["Participating NITs", "Participating IIITs", "MCA admission counselling"]
+    },
+    "NSQF Certifications": {
+        category: "vocational-skills",
+        fullName: "National Skills Qualification Framework Aligned Certifications",
+        level: "Skill certificate levels",
+        mode: "Training assessment, practical test or certification process",
+        overview: "NSQF-aligned certifications organize skill qualifications by competency levels and learning outcomes across vocational sectors.",
+        eligibility: "Eligibility depends on the qualification level, job role and training provider. Some routes are open after school; others require prior training or work experience.",
+        syllabus: ["Job role competencies", "Practical skill tasks", "Safety", "Employability skills", "Trade theory", "Assessment standards"],
+        examPattern: "Assessment may include theory, viva, practical demonstration, workplace assessment or digital testing depending on the qualification pack.",
+        admissionOptions: [
+            "Short-term skilling certificates",
+            "Sector Skill Council job-role certifications",
+            "B.Voc or diploma pathways with NSQF alignment",
+            "Apprenticeship and employability-linked training"
+        ],
+        acceptedBy: ["Skill training providers", "Sector Skill Councils", "NSQF-aligned programs", "Employers using skill qualification levels"]
+    },
+    "Polytechnic Entrance Tests": {
+        category: "vocational-skills",
+        fullName: "State Polytechnic Entrance and Diploma Admission Tests",
+        level: "Diploma after Class 10 or Class 12",
+        mode: "State entrance, merit list or counselling depending on state",
+        overview: "Polytechnic entrance tests and counselling routes are used for admission into diploma engineering, technology and applied technical programs.",
+        eligibility: "Usually Class 10 with mathematics and science for first-year diploma entry; Class 12 or ITI/diploma rules may apply for lateral entry as notified by each state.",
+        syllabus: ["Mathematics", "Science", "Reasoning", "English", "General aptitude"],
+        examPattern: "Pattern varies by state. Some states conduct objective entrance tests, while others use qualifying-exam merit and counselling.",
+        admissionOptions: [
+            "Diploma in civil, mechanical, electrical, electronics, computer and allied engineering",
+            "Diploma in pharmacy or applied technical programs where offered",
+            "Lateral-entry pathways toward B.Tech/B.E.",
+            "State government and private polytechnic college admission"
+        ],
+        acceptedBy: ["State polytechnic colleges", "Government polytechnics", "Private diploma institutes", "State technical education boards"]
+    },
+    "SSC Exams": {
+        category: "defence-public-services",
+        fullName: "Staff Selection Commission Examinations",
+        level: "Class 10 / Class 12 / graduate recruitment depending on exam",
+        mode: "Computer-based tests with skill, physical or document stages where applicable",
+        frequency: "Multiple exams across the year as notified by SSC",
+        overview: "SSC conducts central government recruitment examinations such as CGL, CHSL, MTS, JE, GD Constable, Stenographer and Selection Post.",
+        eligibility: "Eligibility depends on the exam. Routes may require Class 10, Class 12, graduation, technical diploma/degree, age limits and physical standards for some posts.",
+        syllabus: ["General Intelligence and Reasoning", "Quantitative Aptitude", "English", "General Awareness", "Subject knowledge for technical posts"],
+        examPattern: "SSC exams generally use computer-based tiers. Some posts include descriptive papers, skill tests, typing tests, physical tests, medical tests and document verification.",
+        admissionOptions: [
+            "Central government clerical, assistant and inspector-level posts through CGL/CHSL/MTS routes",
+            "Junior Engineer and technical recruitment routes",
+            "Constable GD and other uniformed-force recruitment routes",
+            "Stenographer, translator and selection-post recruitment pathways"
+        ],
+        acceptedBy: ["Staff Selection Commission", "Central government departments", "CAPFs and other notified organizations", "Technical and non-technical government posts"]
+    },
+    "State Pharmacy Entrance": {
+        category: "medicine",
+        fullName: "State Pharmacy Entrance and Counselling Routes",
+        level: "Undergraduate / postgraduate pharmacy depending on state",
+        mode: "State entrance, merit list or counselling depending on authority",
+        overview: "State pharmacy entrance routes are used for B.Pharm, D.Pharm, Pharm.D, M.Pharm and allied pharmacy admissions in state institutions and participating private colleges.",
+        eligibility: "Eligibility varies by course. B.Pharm and Pharm.D routes commonly require Class 12 with science subjects, while M.Pharm requires a pharmacy degree and may use GPAT or state criteria.",
+        syllabus: ["Physics", "Chemistry", "Biology or Mathematics", "Pharmacy basics for PG routes", "State counselling rules"],
+        examPattern: "Some states use entrance tests and others use merit/counselling. Students should check the current state pharmacy admission authority and target college.",
+        admissionOptions: [
+            "B.Pharm",
+            "D.Pharm",
+            "Pharm.D",
+            "M.Pharm where state counselling applies",
+            "State pharmacy college admissions"
+        ],
+        acceptedBy: ["State pharmacy colleges", "Private pharmacy institutes", "State counselling authorities", "Participating universities"]
+    },
+    "State Polytechnic Entrance": {
+        category: "vocational-skills",
+        fullName: "State Polytechnic Entrance",
+        level: "Diploma after Class 10 or Class 12",
+        mode: "State entrance, merit list or counselling depending on state",
+        overview: "State Polytechnic Entrance routes are used for admission to diploma engineering, technology and applied technical programs through state technical education boards.",
+        eligibility: "Usually Class 10 with mathematics and science for first-year diploma entry. Class 12, ITI or diploma rules may apply for lateral-entry routes.",
+        syllabus: ["Mathematics", "Science", "Reasoning", "English", "General aptitude"],
+        examPattern: "Pattern varies by state. It may be an objective entrance test or a merit/counselling process based on qualifying examination marks.",
+        admissionOptions: [
+            "Diploma engineering programs",
+            "Applied technical diploma programs",
+            "Government and private polytechnic admissions",
+            "Lateral-entry pathways to B.Tech/B.E. where allowed"
+        ],
+        acceptedBy: ["State polytechnics", "Government diploma colleges", "Private polytechnic institutes", "State technical education boards"]
+    },
+    "State Agriculture Entrance Tests": {
+        category: "agriculture-environment",
+        fullName: "State Agriculture University Entrance Tests",
+        level: "Undergraduate / postgraduate agriculture",
+        mode: "State entrance, university entrance, CUET/ICAR route or counselling depending on state",
+        overview: "State agriculture entrance tests and counselling processes admit students to agriculture, horticulture, forestry, fisheries, dairy, food technology and allied programs.",
+        eligibility: "Usually Class 12 with science/agriculture subjects for undergraduate programs. State domicile, category, marks and subject rules vary.",
+        syllabus: ["Physics", "Chemistry", "Biology", "Mathematics", "Agriculture", "General aptitude"],
+        examPattern: "State patterns vary. Students should check the target state agriculture university or counselling authority for subject choice, marks and counselling rules.",
+        admissionOptions: [
+            "B.Sc Agriculture and allied science programs",
+            "Horticulture, forestry, fisheries and dairy technology programs",
+            "Food technology and agricultural engineering pathways where offered",
+            "State agriculture university and affiliated college admissions"
+        ],
+        acceptedBy: ["State agricultural universities", "Agriculture colleges", "Horticulture and forestry colleges", "Food and dairy technology institutes"]
+    },
+    "State PSC": {
+        category: "humanities-social-sciences",
+        fullName: "State Public Service Commission Examinations",
+        level: "Graduate recruitment",
+        mode: "Prelims, mains and interview or state-notified pattern",
+        overview: "State PSC examinations recruit officers and staff for state administrative, police, revenue, education and allied services.",
+        eligibility: "Usually graduation for state civil service exams, plus age, domicile/language/category rules as notified by the state commission.",
+        syllabus: ["State-specific general studies", "Indian polity", "History", "Geography", "Economy", "Current affairs", "Reasoning", "Optional subjects where applicable"],
+        examPattern: "Most state PSC routes include prelims, mains and interview, but exact papers, language requirements and marking rules vary by state.",
+        admissionOptions: [
+            "State administrative services",
+            "State police and revenue services",
+            "State education, cooperative, labour or allied services",
+            "Local governance and public administration careers"
+        ],
+        acceptedBy: ["State Public Service Commissions", "State government departments", "State civil services"]
+    },
+    "State Public Service Exams": {
+        category: "humanities-social-sciences",
+        fullName: "State Public Service Examinations",
+        level: "Graduate recruitment",
+        mode: "State-notified recruitment examination",
+        overview: "State public service exams are conducted by individual state commissions for state government services and administrative roles.",
+        eligibility: "Usually graduation, with state-specific age, language, domicile and reservation rules. Students must read the exact state notification.",
+        syllabus: ["State current affairs", "Indian and state history", "Polity", "Geography", "Economy", "General science", "Aptitude"],
+        examPattern: "Pattern varies by state, but commonly includes preliminary screening, descriptive mains and interview/personality test.",
+        admissionOptions: [
+            "State civil service officer roles",
+            "State police, revenue and administrative services",
+            "State departmental officer posts",
+            "Policy, governance and district-administration pathways"
+        ],
+        acceptedBy: ["State PSCs", "State government departments", "Public administration services"]
+    },
+    "UPSC CSE": {
+        category: "humanities-social-sciences",
+        fullName: "Union Public Service Commission Civil Services Examination",
+        level: "Graduate recruitment",
+        mode: "Prelims, mains and personality test",
+        frequency: "Usually once a year",
+        overview: "UPSC CSE is the national civil services examination for IAS, IPS, IFS and other central services. It is one of India's major public-service recruitment routes.",
+        eligibility: "Candidates usually need a bachelor's degree and must meet UPSC rules on age, attempts, nationality and category relaxation.",
+        syllabus: ["General Studies", "CSAT", "Essay", "Indian heritage and history", "Governance", "Economy", "Environment", "Ethics", "Optional subject"],
+        examPattern: "The exam has objective prelims, descriptive mains and personality test. Final allocation depends on total marks, service preference, rank, category and vacancies.",
+        admissionOptions: [
+            "Indian Administrative Service",
+            "Indian Police Service",
+            "Indian Foreign Service",
+            "Indian Revenue Service and other central services",
+            "Policy, governance, diplomacy and public administration careers"
+        ],
+        acceptedBy: ["UPSC", "Government of India", "All India Services", "Central civil services"]
     }
 });
 

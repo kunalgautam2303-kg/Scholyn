@@ -14,11 +14,18 @@ const SOURCE_URLS = {
 
 const writeJSON = (fileName, data) => {
     fs.mkdirSync(dataDir, { recursive: true });
+    const isLargeGeneratedFile = ["universities.json", "university-details.json"].includes(fileName);
     fs.writeFileSync(
         path.join(dataDir, fileName),
-        `${JSON.stringify(data, null, 2)}\n`,
+        `${JSON.stringify(data, null, isLargeGeneratedFile ? 0 : 2)}\n`,
         "utf8"
     );
+};
+
+const readJSONIfExists = (fileName) => {
+    const filePath = path.join(dataDir, fileName);
+    if (!fs.existsSync(filePath)) return null;
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
 };
 
 const slugify = (value) => String(value)
@@ -47,9 +54,9 @@ const decodeHTML = (value) => String(value || "")
     .replace(/&rdquo;/g, "\"")
     .replace(/&ndash;/g, "-")
     .replace(/&mdash;/g, "-")
-    .replace(/[–—]/g, "-")
-    .replace(/[“”]/g, "\"")
-    .replace(/[‘’]/g, "'")
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/[\u201c\u201d]/g, "\"")
+    .replace(/[\u2018\u2019]/g, "'")
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -242,6 +249,643 @@ const institutions = [
     ["ignou", "Indira Gandhi National Open University", "Central University", "New Delhi", "Delhi", "https://www.ignou.ac.in/", "https://ignouadmission.samarth.edu.in/", ["Arts", "Science", "Commerce", "Management", "Education"], "Open university offering distance and online learning programs across disciplines."]
 ];
 
+const designProgramSet = [
+    {
+        level: "UG",
+        name: "B.Des / Undergraduate Design Programs",
+        stream: "Design",
+        duration: "4 years",
+        eligibility: "Class 12; design aptitude test, portfolio, interview or institute criteria as notified",
+        entranceExams: ["UCEED", "NID DAT", "NIFT Entrance", "Institute Entrance"]
+    },
+    {
+        level: "PG",
+        name: "M.Des / Postgraduate Design Programs",
+        stream: "Design",
+        duration: "2 years",
+        eligibility: "Relevant bachelor's degree; CEED, portfolio, interview or institute criteria as notified",
+        entranceExams: ["CEED", "NID DAT", "Institute Entrance"]
+    },
+    {
+        level: "Diploma",
+        name: "Design Diploma / Professional Certificate",
+        stream: "Design",
+        duration: "Variable",
+        eligibility: "Course-specific eligibility; check the official admission page",
+        entranceExams: ["Institute Entrance"]
+    }
+];
+
+const courseProgram = (level, name, stream, duration, eligibility, entranceExams, specializations = [], sourceUrl = "") => ({
+    level,
+    name,
+    stream,
+    duration,
+    eligibility,
+    entranceExams,
+    specializations,
+    sourceUrl
+});
+
+const admissionExam = (name, appliesTo, mode, pattern, syllabus, officialUrl) => ({
+    name,
+    appliesTo,
+    mode,
+    pattern,
+    syllabus,
+    officialUrl
+});
+
+const feeItem = (program, amount, frequency, note, sourceUrl) => ({
+    program,
+    amount,
+    frequency,
+    note,
+    sourceUrl
+});
+
+const admissionProfile = (entranceExams, selectionProcess, feeStructure) => ({
+    entranceExams,
+    selectionProcess,
+    feeStructure
+});
+
+const feeStructure = (title, sourceUrl, note, items = []) => ({
+    title,
+    sourceUrl,
+    note,
+    items
+});
+
+const uditPrograms = [
+    courseProgram("UG", "B.Des. Communication Design", "Design", "4 years", "Class 12; UDIT admission process, portfolio/aptitude interaction as notified", ["Institute Entrance"], ["Graphic Design", "Brand Communication", "Digital Media"], "https://www.udit.edu.in/"),
+    courseProgram("UG", "B.Des. Animation Film Design", "Design", "4 years", "Class 12; UDIT admission process as notified", ["Institute Entrance"], ["Animation Film Design", "Storytelling", "Motion Design"], "https://www.udit.edu.in/"),
+    courseProgram("PG", "M.Des. Communication Design", "Design", "2 years", "Relevant bachelor's degree; UDIT admission process as notified", ["Institute Entrance"], ["Communication Design", "Graphic Design", "Digital Media"], "https://www.udit.edu.in/"),
+    courseProgram("PG Diploma", "PG Diploma in Graphic Design", "Design", "Variable", "Graduation or course-specific eligibility as notified by UDIT", ["Institute Entrance"], ["Graphic Design", "Visual Communication"], "https://www.udit.edu.in/"),
+    courseProgram("UG", "B.Des. Product Design", "Design", "4 years", "Class 12; UDIT admission process as notified", ["Institute Entrance"], ["Product Design", "Service Design", "Design Strategy"], "https://www.udit.edu.in/"),
+    courseProgram("UG", "B.Des. Interior Architecture and Design", "Design", "4 years", "Class 12; UDIT admission process as notified", ["Institute Entrance"], ["Interior Architecture", "Spatial Design"], "https://www.udit.edu.in/"),
+    courseProgram("UG", "B.Des. Fashion Design", "Design", "4 years", "Class 12; UDIT admission process as notified", ["Institute Entrance"], ["Fashion Design", "Apparel Design"], "https://www.udit.edu.in/"),
+    courseProgram("UG", "B.Des. Fashion Communication", "Design", "4 years", "Class 12; UDIT admission process as notified", ["Institute Entrance"], ["Fashion Communication", "Styling", "Visual Merchandising"], "https://www.udit.edu.in/"),
+    courseProgram("UG", "BBA Luxury & Fashion Management", "Management", "4 years", "Class 12; UDIT admission process as notified", ["Institute Entrance"], ["Luxury Business", "Fashion Management", "Retail"], "https://www.udit.edu.in/department-of-fashion-management/bba-luxury-fashion-management/"),
+    courseProgram("PG", "MBA Luxury & Fashion Management", "Management", "2 years", "Graduation; UDIT admission process as notified", ["Institute Entrance"], ["Luxury Management", "Fashion Business"], "https://www.udit.edu.in/department-of-technology-and-management/"),
+    courseProgram("UG", "B.Tech Computer Science & Design", "Computer Applications", "4 years", "Class 12 PCM; program availability/admission should be confirmed on official UDIT notifications", ["Institute Entrance"], ["Computer Science", "Design", "Technology"], "https://www.udit.edu.in/department-of-technology-and-management/"),
+    courseProgram("UG", "B.Tech Computer Science & AI", "Computer Applications", "4 years", "Class 12 PCM; program availability/admission should be confirmed on official UDIT notifications", ["Institute Entrance"], ["Artificial Intelligence", "Computer Science"], "https://www.udit.edu.in/department-of-technology-and-management/")
+];
+
+const pearlPrograms = [
+    courseProgram("UG", "B.Des. Communication Design", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Graphics", "Animation", "UI/UX", "Gaming"], "https://www.pearlacademy.com/programs/communication-design"),
+    courseProgram("UG", "B.Des. Fashion Communication", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Fashion Communication", "Styling", "Brand Communication"], "https://www.pearlacademy.com/programs"),
+    courseProgram("UG", "B.Des. Product Design", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Product Design", "Industrial Design"], "https://www.pearlacademy.com/programs/product"),
+    courseProgram("UG", "B.Des. Interior Architectural Design", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Interior Design", "Spatial Design"], "https://www.pearlacademy.com/programs"),
+    courseProgram("UG", "B.Des. Fashion Design", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Fashion Design", "Apparel Design"], "https://www.pearlacademy.com/programs"),
+    courseProgram("UG", "B.Des. Fashion Styling", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Fashion Styling", "Image Design"], "https://www.pearlacademy.com/programs"),
+    courseProgram("UG", "B.Des. Textile Design", "Design", "4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Textile Design", "Surface Design"], "https://www.pearlacademy.com/programs"),
+    courseProgram("PG", "M.Des. Communication Design", "Design", "2 years", "Graduation; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Communication Design", "Game Design", "Extended Reality"], "https://www.pearlacademy.com/programs/communication-design"),
+    courseProgram("PG", "M.Des. Product Design", "Design", "2 years", "Graduation; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Product Design"], "https://www.pearlacademy.com/programs/product"),
+    courseProgram("UG", "BBA Fashion and Lifestyle Business Management", "Management", "3-4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Fashion Business", "Lifestyle Business"], "https://www.pearlacademy.com/admissions/fee-structure"),
+    courseProgram("UG", "BBA Global Luxury Brand Management", "Management", "3-4 years", "Class 12; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["Luxury Brand Management"], "https://www.pearlacademy.com/admissions/fee-structure"),
+    courseProgram("PG", "MBA AI for Business", "Management", "2 years", "Graduation; Pearl Academy admission process as notified", ["Pearl Academy Entrance", "Institute Entrance"], ["AI for Business"], "https://www.pearlacademy.com/admissions/fee-structure")
+];
+
+const wudPrograms = [
+    courseProgram("UG", "B.Des. UX & Digital Product Design", "Design", "4 years", "Class 12; WUD admission process as notified", ["WUD DAT", "Institute Entrance"], ["UX Design", "Digital Product Design"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Des. Product Design", "Design", "4 years", "Class 12; WUD admission process as notified", ["WUD DAT", "Institute Entrance"], ["Product Design"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Des. Transportation Design", "Design", "4 years", "Class 12; WUD admission process as notified", ["WUD DAT", "Institute Entrance"], ["Transportation Design"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Des. Interior Architecture & Design", "Design", "4 years", "Class 12; WUD admission process as notified", ["WUD DAT", "Institute Entrance"], ["Interior Architecture"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Des. Animation & Game Design", "Design", "4 years", "Class 12; WUD admission process as notified", ["WUD DAT", "Institute Entrance"], ["Animation", "Game Design"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Des. Fashion Design", "Design", "4 years", "Class 12; WUD admission process as notified", ["WUD DAT", "Institute Entrance"], ["Fashion Design"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Tech Computer Science & Design", "Computer Applications", "4 years", "Class 12 PCM; WUD admission process as notified", ["Institute Entrance"], ["Computer Science", "Design"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "BBA Design Strategy & Management", "Management", "3 years", "Class 12; WUD admission process as notified", ["Institute Entrance"], ["Design Strategy", "Management"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "B.Arch Architecture", "Architecture", "5 years", "Class 12 with Mathematics; NATA/JEE Paper 2 or notified route", ["NATA", "JEE Main Paper 2", "Institute Entrance"], ["Architecture"], "https://worlduniversityofdesign.ac.in/programmes.php"),
+    courseProgram("UG", "BVA Creative Painting / Digital Drawing & Illustration", "Arts", "4 years", "Class 12; WUD admission process as notified", ["Institute Entrance"], ["Creative Painting", "Digital Drawing", "Illustration"], "https://worlduniversityofdesign.ac.in/programmes.php")
+];
+
+const uidPrograms = [
+    courseProgram("UG", "B.Design (Hons.) Visual Communication", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Visual Communication", "Branding", "Motion Design"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Product & Service Design", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Product Design", "Service Design"], "https://uid.edu.in/bachelors-of-product-and-service-design-course/"),
+    courseProgram("UG", "B.Design (Hons.) Transportation & Mobility Design", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Transportation Design", "Mobility Design"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Interaction Design", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Interaction Design", "UX Design"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Digital Design", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Digital Design"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Game Art", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Game Art"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Game Design & Game Programming", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Game Design", "Game Programming"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Interior Architecture & Design", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Interior Architecture"], "https://uid.edu.in/"),
+    courseProgram("UG", "B.Design (Hons.) Animation & Film Making", "Design", "4 years", "Class 12; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Animation", "Film Making"], "https://uid.edu.in/"),
+    courseProgram("PG", "M.Design Product & Service Design", "Design", "2 years", "Relevant bachelor's degree; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Product Design", "Service Design"], "https://uid.edu.in/"),
+    courseProgram("PG", "M.Design Communication Design", "Design", "2 years", "Relevant bachelor's degree; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Communication Design"], "https://uid.edu.in/"),
+    courseProgram("PG", "M.Design Interior Architecture & Design", "Design", "2 years", "Relevant bachelor's degree; UID admission process as notified", ["UID DAT", "Institute Entrance"], ["Interior Architecture"], "https://uid.edu.in/")
+];
+
+const dseuPrograms = [
+    courseProgram("Diploma", "Diploma in Architecture", "Polytechnic", "3 years", "Class 10; DSEU diploma admission rules", ["DSEU Admission Process"], ["Architecture"], "https://dseu.ac.in/Courses/Diploma"),
+    courseProgram("Diploma", "Diploma in Automobile Engineering", "Polytechnic", "3 years", "Class 10; DSEU diploma admission rules", ["DSEU Admission Process"], ["Automobile Engineering"], "https://dseu.ac.in/Courses/Diploma"),
+    courseProgram("Diploma", "Diploma in Chemical Engineering", "Polytechnic", "3 years", "Class 10; DSEU diploma admission rules", ["DSEU Admission Process"], ["Chemical Engineering"], "https://dseu.ac.in/Courses/Diploma"),
+    courseProgram("Diploma", "Diploma in Civil Engineering", "Polytechnic", "3 years", "Class 10; DSEU diploma admission rules", ["DSEU Admission Process"], ["Civil Engineering"], "https://dseu.ac.in/Courses/Diploma"),
+    courseProgram("Diploma", "Diploma in Printing Technology", "Polytechnic", "3 years", "Class 10; DSEU diploma admission rules", ["DSEU Admission Process"], ["Printing Technology"], "https://dseu.ac.in/"),
+    courseProgram("UG Diploma", "UG Diploma in Electronics System Design & Manufacturing", "Engineering", "Variable", "Class 12; DSEU UG admission rules", ["DSEU Admission Process"], ["Electronics System Design", "Manufacturing"], "https://dseu.ac.in/Courses/ug"),
+    courseProgram("UG Diploma", "UG Diploma in Beauty and Wellness", "Vocational", "Variable", "Class 12; DSEU UG admission rules", ["DSEU Admission Process"], ["Beauty", "Wellness"], "https://dseu.ac.in/Courses/ug"),
+    courseProgram("UG Diploma", "UG Diploma in Hotel Management", "Hospitality", "Variable", "Class 12; DSEU UG admission rules", ["DSEU Admission Process"], ["Hotel Management"], "https://dseu.ac.in/Courses/ug"),
+    courseProgram("UG", "B.Tech Programs", "Engineering", "4 years", "Class 12 PCM; DSEU UG/B.Tech admission rules", ["JEE Main", "DSEU Admission Process"], ["Engineering"], "https://dseu.ac.in/Admission"),
+    courseProgram("PG", "Postgraduate Programs", "Management", "1-2 years", "Graduation; DSEU PG admission rules", ["DSEU Admission Process"], ["Applied Skills", "Management"], "https://dseu.ac.in/Courses")
+];
+
+const mitIdPrograms = [
+    courseProgram("UG", "B.Des Product Design", "Design", "4 years", "Class 12; MITID DAT and studio test/interview as notified", ["MITID DAT", "Institute Entrance"], ["Product Design"], "https://www.mitid.edu.in/courses/"),
+    courseProgram("UG", "B.Des Animation Design", "Design", "4 years", "Class 12; MITID DAT and studio test/interview as notified", ["MITID DAT", "Institute Entrance"], ["Animation Design"], "https://www.mitid.edu.in/courses/"),
+    courseProgram("UG", "B.Des Interior Space and Furniture Design", "Design", "4 years", "Class 12; MITID DAT and studio test/interview as notified", ["MITID DAT", "Institute Entrance"], ["Interior Design", "Furniture Design"], "https://www.mitid.edu.in/courses/"),
+    courseProgram("UG", "B.Des Graphic Design / Communication Design", "Design", "4 years", "Class 12; MITID DAT and studio test/interview as notified", ["MITID DAT", "Institute Entrance"], ["Graphic Design", "Communication Design"], "https://www.mitid.edu.in/courses/"),
+    courseProgram("UG", "B.Des Fashion Design", "Design", "4 years", "Class 12; MITID DAT and studio test/interview as notified", ["MITID DAT", "Institute Entrance"], ["Fashion Design"], "https://www.mitid.edu.in/admission/admission-process/"),
+    courseProgram("PG", "M.Des User Experience Design", "Design", "2 years", "Relevant bachelor's degree; MITID DAT/admission process as notified", ["MITID DAT", "Institute Entrance"], ["UX Design", "Interaction Design"], "https://www.mitid.edu.in/courses/user-experience-design-colleges-in-pune/"),
+    courseProgram("PG", "M.Des Design Programs", "Design", "2 years", "Relevant bachelor's degree; MITID DAT/admission process as notified", ["MITID DAT", "Institute Entrance"], ["Industrial Design", "Communication Design", "Experience Design", "Fashion Design"], "https://www.mitid.edu.in/courses/")
+];
+
+const srishtiPrograms = [
+    courseProgram("UG", "B.Des Business Services and Systems Design", "Design", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Service Design", "Systems Design"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("UG", "B.Des Creative and Applied Computation", "Computer Applications", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Creative Coding", "Applied Computation"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("UG", "B.Des Human Centered Design", "Design", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Human Centered Design", "Interaction Design"], "https://srishtimanipalinstitute.in/academics-overview/programs-courses/4-year-ug-professional-program/human-centered-design/"),
+    courseProgram("UG", "B.Des Industrial Arts and Design Practices", "Design", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Industrial Arts", "Design Practices"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("UG", "B.Des Information Arts and Information Design Practices", "Design", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Information Arts", "Information Design"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("UG", "B.Des Spatial Design", "Design", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Spatial Design"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("UG", "B.Des Visual Communication & Strategic Branding", "Design", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Visual Communication", "Strategic Branding"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("UG", "BFA Contemporary Arts Practice", "Arts", "4 years", "Class 12; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Contemporary Arts"], "https://srishtimanipalinstitute.in/"),
+    courseProgram("PG", "M.Des Design Led Innovation", "Design", "2 years", "Relevant bachelor's degree; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Design Led Innovation"], "https://srishtimanipalinstitute.in/academics-overview/programs-courses/2-year-pg-professional-program/design-led-innovation-m-des/"),
+    courseProgram("PG", "M.Des Information Arts and Information Design Practices", "Design", "2 years", "Relevant bachelor's degree; Srishti Manipal admission process as notified", ["SMI Admission Process", "Institute Entrance"], ["Information Design", "Practice-led Research"], "https://srishtimanipalinstitute.in/academics-overview/programs-courses/2-year-pg-professional-program/information-arts-and-information-design-practices-m-des/")
+];
+
+const iicdPrograms = [
+    courseProgram("UG", "B.Des Crafts & Design", "Design", "4 years", "Class 12; IICD admission process as notified", ["IICD Entrance", "Institute Entrance"], ["Soft Material Design", "Hard Material Design", "Fired Material Design", "Fashion Clothing Design", "Crafts Communication", "Jewellery Design", "Interior Design"], "https://www.iicd.ac.in/4-years-b-des-in-crafts-design/"),
+    courseProgram("PG", "M.Des Crafts & Design", "Design", "2 years", "Graduation from design/architecture or related field as notified by IICD", ["IICD Entrance", "Institute Entrance"], ["Soft Material Design", "Hard Material Design", "Fired Material Design", "Fashion Clothing Design", "Crafts Communication", "Jewellery Design"], "https://www.iicd.ac.in/2-years-m-des-in-crafts-design/"),
+    courseProgram("PG", "M.Voc Crafts & Design", "Design", "3 years", "Graduation from non-design background as notified by IICD", ["IICD Entrance", "Institute Entrance"], ["Soft Material Design", "Hard Material Design", "Fired Material Design", "Fashion Clothing Design", "Crafts Communication", "Jewellery Design"], "https://www.iicd.ac.in/design-course/")
+];
+
+const uditAdmissionProfile = admissionProfile(
+    [
+        admissionExam("UDIT Design Aptitude Test (U-DAT)", "School of Design UG and PG", "Online + campus", "Online application, U-DAT entrance test, portfolio evaluation and personal interview.", ["Design aptitude", "Portfolio evaluation", "Personal interview", "Official UDIT admission instructions"], "https://www.udit.edu.in/admissions/"),
+        admissionExam("UDIT Management Aptitude Test (U-MAT)", "School of Management UG and PG", "Online + campus", "Online application, U-MAT entrance test, portfolio/profile evaluation where applicable and personal interview.", ["Management aptitude", "Profile evaluation", "Personal interview", "Official UDIT admission instructions"], "https://www.udit.edu.in/admissions/")
+    ],
+    [
+        "Complete the online application.",
+        "Appear for U-DAT for design programs or U-MAT for management programs.",
+        "Complete portfolio evaluation and personal interview.",
+        "Confirm admission and fee schedule from the official offer/admission communication."
+    ],
+    feeStructure("UDIT programme fee structure", "https://www.udit.edu.in/admissions/", "UDIT publishes School of Design and School of Management fee structures from its official admissions page. Verify the current fee PDF/page before applying.", [
+        feeItem("School of Design programs", "See official fee PDF", "Academic year / program-wise", "Official admissions page links the School of Design fee structure PDF.", "https://www.udit.edu.in/admissions/"),
+        feeItem("School of Management programs", "See official fee structure", "Academic year / program-wise", "Official admissions page links the School of Management fee structure.", "https://www.udit.edu.in/admissions/")
+    ])
+);
+
+const pearlAdmissionProfile = admissionProfile(
+    [
+        admissionExam("Pearl Academy GPT + DAT", "Bachelor's and master's fashion, interiors, product and communication design programs", "Online written examination + online personal interview", "GPT + DAT exam of 90 minutes followed by 30 minutes of personal interview and portfolio showcase. No negative marking is stated on the official page.", ["General Proficiency Test", "Design Aptitude Test", "Portfolio showcase", "Personal interview"], "https://www.pearlacademy.com/admissions/entrance-exam"),
+        admissionExam("Pearl Academy GPT", "Bachelor's and master's business programs", "Online written examination + online personal interview", "GPT exam of 60 minutes followed by 30 minutes of personal interview. BBA applicants with 60% or above in board examination may qualify directly for interview as per official pathway.", ["General Proficiency Test", "Personal interview", "Business program readiness"], "https://www.pearlacademy.com/admissions/entrance-exam"),
+        admissionExam("NIFT / NID / UCEED exemption route", "Shortlisted design applicants", "Direct interview pathway", "Applicants shortlisted in NIFT, NID or UCEED may be exempted from Pearl's written exam and qualify directly for personal interview.", ["NIFT/NID/UCEED shortlist", "Personal interview", "Portfolio discussion"], "https://www.pearlacademy.com/admissions/entrance-exam")
+    ],
+    [
+        "Submit application through the official Pearl Academy admissions portal.",
+        "Appear for GPT + DAT for fashion/design programs or GPT for business programs unless eligible for an exemption route.",
+        "Attend personal interview and portfolio showcase/discussion.",
+        "Confirm program, campus and fee details from the official offer/admission portal."
+    ],
+    feeStructure("Pearl Academy fee structure", "https://www.pearlacademy.com/admissions/fee-structure", "Pearl publishes programme-wise fee structure on its official admissions fee page. Amounts vary by program, campus and admission year.", [
+        feeItem("Bachelor's and master's programs", "See official programme fee table", "Program/campus-wise", "Use the official Pearl fee page for current programme-wise amounts.", "https://www.pearlacademy.com/admissions/fee-structure"),
+        feeItem("11-month professional certificate programs", "INR 4,44,778", "Program fee including GST", "Official fee page lists this amount for selected professional certificate programs.", "https://www.pearlacademy.com/admissions/fee-structure")
+    ])
+);
+
+const wudAdmissionProfile = admissionProfile(
+    [
+        admissionExam("WUDAT / WUD Aptitude Test", "UG and PG design, fashion and communication programs", "Online aptitude test", "Fill admission form, appear for aptitude test, then attend campus interview with creative evidence/portfolio where relevant.", ["General aptitude", "Logical reasoning", "Vocabulary", "Observation power", "Program aptitude"], "https://worlduniversityofdesign.ac.in/admission-procedure.php"),
+        admissionExam("DAT / PG-DAT", "Design, fashion and communication programs", "Aptitude test + interview", "WUD identifies DAT and PG-DAT for design, fashion and communication admissions.", ["Design aptitude", "General IQ", "Logical reasoning", "Observation"], "https://worlduniversityofdesign.ac.in/FAQ.php"),
+        admissionExam("AAT / GAT routes", "Art and management programs", "Aptitude test + interview", "WUD identifies AAT/PG-AAT for art and GAT/PG-GAT for management programs.", ["Art aptitude", "General aptitude", "Program interview"], "https://worlduniversityofdesign.ac.in/FAQ.php"),
+        admissionExam("UCEED / CEED / NID / NIFT direct portfolio route", "Qualified design applicants", "Portfolio/interview route", "Qualified UCEED, CEED, NID and NIFT applicants may directly appear in the interview-portfolio round as per WUD admission information.", ["Valid exam qualification", "Portfolio", "Interview"], "https://worlduniversityofdesign.ac.in/admission-procedure.php")
+    ],
+    [
+        "Fill the WUD admission form and pay the application fee.",
+        "Appear for the relevant aptitude test unless eligible for the direct portfolio route.",
+        "Attend campus interview and present creative evidence/portfolio where required.",
+        "Accept the admission offer and verify fee/hostel details from official admission communication."
+    ],
+    feeStructure("World University of Design fee structure 2026-27", "https://worlduniversityofdesign.ac.in/fee.php", "WUD publishes annual and total fee amounts by degree on its official fee page. Hostel, mess, transport and personal materials may be extra.", [
+        feeItem("B.Des all specializations", "INR 3,68,000 per year; INR 14,72,000 total", "Annual / 4-year total", "Official WUD 2026-27 fee structure.", "https://worlduniversityofdesign.ac.in/fee.php"),
+        feeItem("B.Des Animation & Game Design", "INR 4,02,500 per year; INR 16,10,000 total", "Annual / 4-year total", "Official WUD 2026-27 fee structure.", "https://worlduniversityofdesign.ac.in/fee.php"),
+        feeItem("B.Tech", "INR 3,68,000 per year; INR 14,72,000 total", "Annual / 4-year total", "Official WUD 2026-27 fee structure.", "https://worlduniversityofdesign.ac.in/fee.php"),
+        feeItem("BBA", "INR 1,78,500 per year; INR 5,35,500 total", "Annual / 3-year total", "Official WUD 2026-27 fee structure.", "https://worlduniversityofdesign.ac.in/fee.php"),
+        feeItem("B.Arch", "INR 2,26,800 per year; INR 11,34,000 total", "Annual / 5-year total", "Official WUD 2026-27 fee structure.", "https://worlduniversityofdesign.ac.in/fee.php"),
+        feeItem("M.Des", "INR 4,02,500 per year; INR 8,05,000 total", "Annual / 2-year total", "Official WUD 2026-27 fee structure.", "https://worlduniversityofdesign.ac.in/fee.php"),
+        feeItem("Admission charges", "Application INR 2,000; registration INR 20,000; refundable security INR 10,000", "One-time", "Official WUD admission charges.", "https://worlduniversityofdesign.ac.in/fee.php")
+    ])
+);
+
+const uidAdmissionProfile = admissionProfile(
+    [
+        admissionExam("UID DAT", "B.Design and M.Design applicants", "AI-proctored online examination from home", "Tier I UID DAT is 100 marks. Tier II is Situation Test plus Portfolio Evaluation offline, or Portfolio Evaluation plus Personal Interview online.", ["Design aptitude", "Situation test", "Portfolio evaluation", "Personal interview"], "https://uid.edu.in/admission/")
+    ],
+    [
+        "Apply through UID's official admissions page.",
+        "Clear Tier I UID DAT.",
+        "Complete Tier II evaluation: ST + PE offline or PE + PI online.",
+        "Meet minimum 50% aggregate in the last qualifying examination."
+    ],
+    feeStructure("UID official fee and scholarship information", "https://uid.edu.in/admission/", "UID publishes admission and scholarship information officially; programme/campus fee amounts should be confirmed through official brochure/admission communication.", [
+        feeItem("UID programs", "See official brochure/admission communication", "Program/campus-wise", "Verify current fee amount through UID's official admissions team or brochure.", "https://uid.edu.in/admission/")
+    ])
+);
+
+const dseuAdmissionProfile = admissionProfile(
+    [
+        admissionExam("DSEU Admission Process", "Diploma, UG diploma, UG and PG programs", "Official DSEU/Samarth admission portal", "DSEU uses official admission/registration portals and information bulletins. Program routes vary by diploma, UG, B.Tech and PG category.", ["Information bulletin", "Eligibility verification", "Program/campus preference", "Official registration portal"], "https://www.dseu.ac.in/Admission"),
+        admissionExam("JEE Main / notified route", "B.Tech programs where applicable", "Counselling/admission route as notified", "B.Tech admission route should be verified from DSEU's current admission notification and portal.", ["PCM eligibility", "Entrance/counselling notification", "Official admission portal"], "https://www.dseu.ac.in/Admission")
+    ],
+    [
+        "Read the current DSEU admission cycle/information bulletin.",
+        "Register on the official portal for the relevant program category.",
+        "Complete document verification, preference/choice submission and fee payment as notified.",
+        "Track official DSEU notices for vacant seats, payment windows and counselling updates."
+    ],
+    feeStructure("DSEU fee details", "https://www.dseu.ac.in/Admission", "DSEU fee amounts vary by program and cycle. The official information bulletin/admission portal should be used for current fee details.", [
+        feeItem("DSEU programs", "See official information bulletin", "Program-wise", "Use DSEU's official admission page and information bulletin for current fee tables.", "https://www.dseu.ac.in/Admission")
+    ])
+);
+
+const mitIdAdmissionProfile = admissionProfile(
+    [
+        admissionExam("MITID DAT", "B.Des and B.Des Fashion Design", "Computer-based MCQ, subjective computer-based section and offline drawing test at assigned centres", "Phase 1 MITID DAT, followed by Phase 2 studio test and personal interview for shortlisted candidates.", ["Design inclination using visual clues and general awareness", "Analytical questions based on scientific understanding", "Logical thinking", "Communication skills", "Personality trends", "Drawing test"], "https://www.mitid.edu.in/admission/admissions-guidelines/"),
+        admissionExam("MITID DAT / portfolio routes", "M.Des and selected postgraduate programs", "DAT / SOP / portfolio / interview depending on program", "MITID postgraduate design admissions use DAT and second-phase evaluation as notified by the institute.", ["Design aptitude", "Studio test", "Portfolio", "Personal interview"], "https://www.mitid.edu.in/admission/admission-process-for-mdes/")
+    ],
+    [
+        "Register for MITID DAT on the official DAT portal.",
+        "Pay application fee: INR 3,000 for Indian applicants and INR 4,500 for NRI/PIO/OCI/foreign applicants as listed on MITID's admission process page.",
+        "Appear for MITID DAT.",
+        "Shortlisted candidates attend studio test and personal interview at MITID Pune."
+    ],
+    feeStructure("MIT Institute of Design fees and scholarship", "https://www.mitid.edu.in/admission/fees-and-scholarship/", "MITID publishes fee schedules and scholarship information on its official admissions pages. Confirm the current program-specific fee PDF/table before applying.", [
+        feeItem("MITID application fee", "INR 3,000 Indian applicants; INR 4,500 NRI/PIO/OCI/foreign applicants", "One-time application fee", "Amount shown on MITID admission process page.", "https://www.mitid.edu.in/admission/admission-process/"),
+        feeItem("B.Des / M.Des / diploma fees", "See official fee table/PDF", "Program-wise", "Use MITID fees and scholarship page/current fee PDF for exact program amounts.", "https://www.mitid.edu.in/admission/fees-and-scholarship/")
+    ])
+);
+
+const srishtiAdmissionProfile = admissionProfile(
+    [
+        admissionExam("SMEAT / MET-SMEAT", "UG, PG, PGDP and PhD programs as notified", "Entrance test; mode and schedule as per admission round", "Applicants must take Test 1 and Test 2. Test papers/tasks specify submission guidelines; applicants should follow official SMEAT instructions and selection protocols.", ["Test 1", "Test 2", "Art/design practice tasks", "Portfolio/course preference", "Program-specific protocols"], "https://srishtimanipalinstitute.in/admissions/admissions-process/")
+    ],
+    [
+        "Apply through the official Srishti Manipal application portal.",
+        "Choose courses in order of preference within the application.",
+        "Take Test 1 and Test 2 / SMEAT as required.",
+        "Follow program-specific selection protocols, interview/task instructions and official communication."
+    ],
+    feeStructure("Srishti Manipal fee details", "https://srishtimanipalinstitute.in/admissions/fee-details/", "Srishti Manipal publishes detailed fee schedule PDFs by program category and applicant category on its official fee details page.", [
+        feeItem("B.Des / BFA undergraduate professional program", "Download official 2026-27 fee PDF", "Program category-wise", "Official fee page provides downloadable fee schedule for General and Foreign/NRI categories.", "https://srishtimanipalinstitute.in/admissions/fee-details/"),
+        feeItem("M.Des postgraduate professional program", "Download official 2026-27 fee PDF", "Program category-wise", "Official fee page provides downloadable fee schedule.", "https://srishtimanipalinstitute.in/admissions/fee-details/")
+    ])
+);
+
+const iicdAdmissionProfile = admissionProfile(
+    [
+        admissionExam("IICD Entrance Test", "B.Des, M.Des and M.Voc craft/design programs", "Online entrance test + online personal interview", "Common evaluation includes SOP, Observation and Reflection photo essay, Awareness about Crafts and Design, Portfolio of Creative Work and Personal Interview.", ["Statement of Purpose", "Observation and Reflection photo essay", "Awareness about Crafts and Design", "Portfolio", "Personal interview"], "https://www.iicd.ac.in/admission-guidelines/")
+    ],
+    [
+        "Submit IICD admission form through the official admissions portal.",
+        "Complete online entrance test/submissions as per admit card cum question paper.",
+        "Attend online personal interview with portfolio/creative work.",
+        "Check admission letter for final fee payment, hostel details, documents and commencement schedule."
+    ],
+    feeStructure("IICD fee structure 2026-27", "https://www.iicd.ac.in/b-des-4-years-program-fees/", "IICD publishes program-wise fee pages and states that fees may be revised with prior notice.", [
+        feeItem("B.Des Indian and SAARC nationals", "Semester totals without hostel: INR 1,82,600 first semester; INR 1,56,600 to INR 1,62,600 later semesters", "Semester-wise", "Includes tuition, library/studio, mediclaim where applicable, activity, exam and one-time fee components as listed officially.", "https://www.iicd.ac.in/b-des-4-years-program-fees/"),
+        feeItem("B.Des hostel and mess", "INR 72,000 first semester; mostly INR 62,000 later semesters", "Semester-wise", "Official page lists hostel, mess and hostel security components.", "https://www.iicd.ac.in/b-des-4-years-program-fees/"),
+        feeItem("IICD application fee", "INR 1,750 Indian/SAARC; INR 3,500 foreign nationals", "One-time application fee", "Listed in IICD 2026 admission prospectus and official admission materials.", "https://www.iicd.ac.in/admission-guidelines/")
+    ])
+);
+
+const additionalCuratedInstitutions = [
+    {
+        id: "udit-iiad",
+        name: "UDIT - University of Design, Innovation and Technology",
+        aliases: ["IIAD", "Indian Institute of Art and Design", "University of Design Innovation and Technology", "University of Design Innovation Technology", "UDIT University"],
+        type: "Private University",
+        city: "Gurugram",
+        state: "Haryana",
+        officialWebsite: "https://www.udit.edu.in/",
+        admissionsWebsite: "https://www.udit.edu.in/",
+        streams: ["Design", "Management", "Computer Applications"],
+        entranceExams: ["U-DAT", "U-MAT", "Portfolio Evaluation", "Personal Interview"],
+        programs: uditPrograms,
+        admissionProfile: uditAdmissionProfile,
+        source: "Official UDIT website",
+        sourceUrl: "https://www.udit.edu.in/",
+        summary: "UDIT, formerly known through the IIAD design education ecosystem, offers design, management and technology-linked creative programs for students interested in future-facing design careers."
+    },
+    {
+        id: "ims-design-innovation-academy",
+        name: "IMS Design and Innovation Academy",
+        aliases: ["IMS DIA", "Design and Innovation Academy Noida", "DIA Noida"],
+        type: "Private Design Institute",
+        city: "Noida",
+        state: "Uttar Pradesh",
+        officialWebsite: "https://diaindia.co.in/",
+        admissionsWebsite: "https://diaindia.co.in/",
+        streams: ["Design", "Media", "Management"],
+        programs: designProgramSet,
+        source: "Official/industry-listed IMS Design and Innovation Academy links",
+        sourceUrl: "https://diaindia.co.in/",
+        summary: "IMS Design and Innovation Academy in Noida offers design-focused programs across fashion, interior, communication, jewellery, accessory and related creative disciplines."
+    },
+    {
+        id: "world-university-of-design",
+        name: "World University of Design",
+        aliases: ["WUD", "World University of Design Sonipat"],
+        type: "Private University",
+        city: "Sonipat",
+        state: "Haryana",
+        officialWebsite: "https://worlduniversityofdesign.ac.in/",
+        admissionsWebsite: "https://worlduniversityofdesign.ac.in/",
+        streams: ["Design", "Architecture", "Media", "Management", "Arts"],
+        entranceExams: ["WUDAT", "DAT", "PG-DAT", "AAT", "GAT", "NATA", "JEE Main Paper 2", "UCEED", "CEED", "NID DAT", "NIFT Entrance"],
+        programs: wudPrograms,
+        admissionProfile: wudAdmissionProfile,
+        source: "Official World University of Design website",
+        sourceUrl: "https://worlduniversityofdesign.ac.in/",
+        summary: "World University of Design is a creative-domain university offering design, fashion, communication, visual arts, architecture and related programs."
+    },
+    {
+        id: "uid-gandhinagar",
+        name: "Unitedworld Institute of Design",
+        aliases: ["UID", "UID Ahmedabad", "UID Gandhinagar", "United World Institute of Design", "Karnavati University UID"],
+        type: "Private Design Institute",
+        city: "Gandhinagar",
+        state: "Gujarat",
+        officialWebsite: "https://uid.edu.in/",
+        admissionsWebsite: "https://uid.edu.in/",
+        streams: ["Design", "Media", "Arts"],
+        entranceExams: ["UID DAT", "Situation Test", "Portfolio Evaluation", "Personal Interview"],
+        programs: uidPrograms,
+        admissionProfile: uidAdmissionProfile,
+        source: "Official Unitedworld Institute of Design website",
+        sourceUrl: "https://uid.edu.in/",
+        summary: "Unitedworld Institute of Design is a design institute with undergraduate and postgraduate programs across design specializations."
+    },
+    {
+        id: "uid-delhi-ncr",
+        name: "Unitedworld Institute of Design - NCR",
+        aliases: ["UID NCR", "UID Delhi NCR", "United World Institute of Design NCR", "UID School of Design GD Goenka"],
+        type: "Private Design Institute",
+        city: "Sohna",
+        state: "Haryana",
+        officialWebsite: "https://uid.edu.in/ncr/",
+        admissionsWebsite: "https://uid.edu.in/ncr/",
+        streams: ["Design", "Media", "Arts"],
+        entranceExams: ["UID DAT", "Situation Test", "Portfolio Evaluation", "Personal Interview"],
+        programs: uidPrograms,
+        admissionProfile: uidAdmissionProfile,
+        source: "Official UID NCR website",
+        sourceUrl: "https://uid.edu.in/ncr/",
+        summary: "UID NCR is the Delhi NCR campus of Unitedworld Institute of Design associated with GD Goenka University, offering design-focused programs."
+    },
+    {
+        id: "dseu",
+        name: "Delhi Skill and Entrepreneurship University",
+        aliases: ["DSEU", "DSUID", "Delhi Skill University", "Delhi Skill and Entrepreneurship University Design"],
+        type: "State University",
+        city: "New Delhi",
+        state: "Delhi",
+        officialWebsite: "https://dseu.ac.in/",
+        admissionsWebsite: "https://dseu.ac.in/Courses/ug",
+        streams: ["Design", "Engineering", "Management", "Computer Applications", "Polytechnic"],
+        entranceExams: ["DSEU Admission Process", "JEE Main", "Official Counselling"],
+        programs: dseuPrograms,
+        admissionProfile: dseuAdmissionProfile,
+        source: "Official Delhi Skill and Entrepreneurship University website",
+        sourceUrl: "https://dseu.ac.in/",
+        summary: "Delhi Skill and Entrepreneurship University offers skill-focused diploma, undergraduate and applied programs across design, technology, management and entrepreneurship-linked areas."
+    },
+    {
+        id: "pearl-academy-delhi-west",
+        name: "Pearl Academy Delhi West",
+        aliases: ["Pearl Academy", "Pearl Delhi West", "Pearl Academy Rajouri Garden"],
+        type: "Private Design Institute",
+        city: "New Delhi",
+        state: "Delhi",
+        officialWebsite: "https://www.pearlacademy.com/",
+        admissionsWebsite: "https://www.pearlacademy.com/admissions/",
+        streams: ["Design", "Media", "Management"],
+        entranceExams: ["Pearl Academy GPT", "Pearl Academy DAT", "NIFT", "NID DAT", "UCEED", "Portfolio Interview"],
+        programs: pearlPrograms,
+        admissionProfile: pearlAdmissionProfile,
+        source: "Official Pearl Academy website",
+        sourceUrl: "https://www.pearlacademy.com/",
+        summary: "Pearl Academy Delhi West offers design, fashion, interiors, communication, product, media and business-linked creative programs."
+    },
+    {
+        id: "pearl-academy-delhi-south",
+        name: "Pearl Academy Delhi South",
+        aliases: ["Pearl Academy South Delhi", "Pearl Delhi South"],
+        type: "Private Design Institute",
+        city: "New Delhi",
+        state: "Delhi",
+        officialWebsite: "https://www.pearlacademy.com/",
+        admissionsWebsite: "https://www.pearlacademy.com/admissions/",
+        streams: ["Design", "Media", "Management"],
+        entranceExams: ["Pearl Academy GPT", "Pearl Academy DAT", "NIFT", "NID DAT", "UCEED", "Portfolio Interview"],
+        programs: pearlPrograms,
+        admissionProfile: pearlAdmissionProfile,
+        source: "Official Pearl Academy website",
+        sourceUrl: "https://www.pearlacademy.com/",
+        summary: "Pearl Academy Delhi South is a Pearl Academy campus for design, fashion, communication, interiors and creative business programs."
+    },
+    {
+        id: "pearl-academy-mumbai",
+        name: "Pearl Academy Mumbai",
+        aliases: ["Pearl Mumbai"],
+        type: "Private Design Institute",
+        city: "Mumbai",
+        state: "Maharashtra",
+        officialWebsite: "https://www.pearlacademy.com/",
+        admissionsWebsite: "https://www.pearlacademy.com/admissions/",
+        streams: ["Design", "Media", "Management"],
+        entranceExams: ["Pearl Academy GPT", "Pearl Academy DAT", "NIFT", "NID DAT", "UCEED", "Portfolio Interview"],
+        programs: pearlPrograms,
+        admissionProfile: pearlAdmissionProfile,
+        source: "Official Pearl Academy website",
+        sourceUrl: "https://www.pearlacademy.com/",
+        summary: "Pearl Academy Mumbai offers creative programs in design, fashion, communication, interiors, product and business-linked areas."
+    },
+    {
+        id: "pearl-academy-jaipur",
+        name: "Pearl Academy Jaipur",
+        aliases: ["Pearl Jaipur"],
+        type: "Private Design Institute",
+        city: "Jaipur",
+        state: "Rajasthan",
+        officialWebsite: "https://www.pearlacademy.com/",
+        admissionsWebsite: "https://www.pearlacademy.com/admissions/",
+        streams: ["Design", "Media", "Management"],
+        entranceExams: ["Pearl Academy GPT", "Pearl Academy DAT", "NIFT", "NID DAT", "UCEED", "Portfolio Interview"],
+        programs: pearlPrograms,
+        admissionProfile: pearlAdmissionProfile,
+        source: "Official Pearl Academy website",
+        sourceUrl: "https://www.pearlacademy.com/",
+        summary: "Pearl Academy Jaipur offers design, fashion, communication, interiors and creative business programs."
+    },
+    {
+        id: "pearl-academy-bengaluru",
+        name: "Pearl Academy Bengaluru",
+        aliases: ["Pearl Bengaluru", "Pearl Bangalore"],
+        type: "Private Design Institute",
+        city: "Bengaluru",
+        state: "Karnataka",
+        officialWebsite: "https://www.pearlacademy.com/",
+        admissionsWebsite: "https://www.pearlacademy.com/admissions/",
+        streams: ["Design", "Media", "Management"],
+        entranceExams: ["Pearl Academy GPT", "Pearl Academy DAT", "NIFT", "NID DAT", "UCEED", "Portfolio Interview"],
+        programs: pearlPrograms,
+        admissionProfile: pearlAdmissionProfile,
+        source: "Official Pearl Academy website",
+        sourceUrl: "https://www.pearlacademy.com/",
+        summary: "Pearl Academy Bengaluru offers creative programs across design, fashion, communication, interiors and related domains."
+    },
+    {
+        id: "mit-institute-of-design",
+        name: "MIT Institute of Design",
+        aliases: ["MIT ID", "MITID Pune", "MIT Institute of Design Pune"],
+        type: "Private Design Institute",
+        city: "Pune",
+        state: "Maharashtra",
+        officialWebsite: "https://www.mitid.edu.in/",
+        admissionsWebsite: "https://www.mitid.edu.in/admissions/",
+        streams: ["Design", "Media", "Management"],
+        entranceExams: ["MITID DAT", "Studio Test", "Personal Interview", "CAT", "MAT", "XAT", "CEED"],
+        programs: mitIdPrograms,
+        admissionProfile: mitIdAdmissionProfile,
+        source: "Official MIT Institute of Design website",
+        sourceUrl: "https://www.mitid.edu.in/",
+        summary: "MIT Institute of Design offers undergraduate and postgraduate design programs across product, communication, user experience, fashion, animation and related disciplines."
+    },
+    {
+        id: "srishti-manipal-institute",
+        name: "Srishti Manipal Institute of Art, Design and Technology",
+        aliases: ["Srishti", "Srishti Manipal", "Srishti Institute of Art Design and Technology"],
+        type: "Private Design Institute",
+        city: "Bengaluru",
+        state: "Karnataka",
+        officialWebsite: "https://srishtimanipalinstitute.in/",
+        admissionsWebsite: "https://srishtimanipalinstitute.in/admissions/",
+        streams: ["Design", "Media", "Arts"],
+        entranceExams: ["SMEAT", "MET-SMEAT", "Test 1", "Test 2", "Interview"],
+        programs: srishtiPrograms,
+        admissionProfile: srishtiAdmissionProfile,
+        source: "Official Srishti Manipal Institute website",
+        sourceUrl: "https://srishtimanipalinstitute.in/",
+        summary: "Srishti Manipal Institute of Art, Design and Technology offers art, design, media and creative technology programs."
+    },
+    {
+        id: "isdi-mumbai",
+        name: "ISDI School of Design and Innovation",
+        aliases: ["ISDI", "ISDI Mumbai", "Indian School of Design and Innovation"],
+        type: "Private Design Institute",
+        city: "Mumbai",
+        state: "Maharashtra",
+        officialWebsite: "https://www.isdi.in/",
+        admissionsWebsite: "https://www.isdi.in/",
+        streams: ["Design", "Management", "Media"],
+        programs: designProgramSet,
+        source: "Official ISDI website",
+        sourceUrl: "https://www.isdi.in/",
+        summary: "ISDI School of Design and Innovation offers design and innovation-led programs in Mumbai across creative disciplines."
+    },
+    {
+        id: "iicd-jaipur",
+        name: "Indian Institute of Crafts and Design",
+        aliases: ["IICD", "IICD Jaipur", "Indian Institute of Crafts & Design"],
+        type: "Government Design Institute",
+        city: "Jaipur",
+        state: "Rajasthan",
+        officialWebsite: "https://www.iicd.ac.in/",
+        admissionsWebsite: "https://www.iicd.ac.in/",
+        streams: ["Design", "Arts"],
+        entranceExams: ["IICD Entrance Test", "Portfolio", "Personal Interview", "UCEED", "CEED", "NIFT", "NID DAT"],
+        programs: iicdPrograms,
+        admissionProfile: iicdAdmissionProfile,
+        source: "Official IICD website",
+        sourceUrl: "https://www.iicd.ac.in/",
+        summary: "Indian Institute of Crafts and Design offers undergraduate, postgraduate and diploma programs in crafts and design."
+    },
+    {
+        id: "anant-national-university",
+        name: "Anant National University",
+        aliases: ["AnantU", "Anant National University Ahmedabad"],
+        type: "Private University",
+        city: "Ahmedabad",
+        state: "Gujarat",
+        officialWebsite: "https://anu.edu.in/",
+        admissionsWebsite: "https://anu.edu.in/admissions/",
+        streams: ["Design", "Architecture", "Arts", "Management"],
+        programs: designProgramSet,
+        source: "Official Anant National University website",
+        sourceUrl: "https://anu.edu.in/",
+        summary: "Anant National University offers design, architecture, climate, built environment and creative programs."
+    },
+    {
+        id: "avantika-university",
+        name: "Avantika University",
+        aliases: ["Avantika Design University", "Avantika University Ujjain"],
+        type: "Private University",
+        city: "Ujjain",
+        state: "Madhya Pradesh",
+        officialWebsite: "https://www.avantikauniversity.edu.in/",
+        admissionsWebsite: "https://www.avantikauniversity.edu.in/admissions.php",
+        streams: ["Design", "Engineering", "Management", "Computer Applications"],
+        programs: designProgramSet,
+        source: "Official Avantika University website",
+        sourceUrl: "https://www.avantikauniversity.edu.in/",
+        summary: "Avantika University offers design, engineering, management and innovation-led programs with a design-thinking focus."
+    },
+    {
+        id: "upes-school-of-design",
+        name: "UPES School of Design",
+        aliases: ["UPES Design", "School of Design UPES"],
+        type: "Private University School",
+        city: "Dehradun",
+        state: "Uttarakhand",
+        officialWebsite: "https://www.upes.ac.in/school-of-design",
+        admissionsWebsite: "https://www.upes.ac.in/admissions",
+        streams: ["Design", "Media", "Computer Applications"],
+        programs: designProgramSet,
+        source: "Official UPES website",
+        sourceUrl: "https://www.upes.ac.in/school-of-design",
+        summary: "UPES School of Design offers design programs across product, transportation, interaction, communication, fashion and related areas."
+    },
+    {
+        id: "arch-college-of-design-business",
+        name: "ARCH College of Design and Business",
+        aliases: ["ARCH Jaipur", "ARCH Academy of Design"],
+        type: "Private Design Institute",
+        city: "Jaipur",
+        state: "Rajasthan",
+        officialWebsite: "https://www.archedu.org/",
+        admissionsWebsite: "https://www.archedu.org/admission",
+        streams: ["Design", "Management"],
+        programs: designProgramSet,
+        source: "Official ARCH College website",
+        sourceUrl: "https://www.archedu.org/",
+        summary: "ARCH College of Design and Business offers design and creative business programs in Jaipur."
+    },
+    {
+        id: "jd-institute-of-fashion-technology",
+        name: "JD Institute of Fashion Technology",
+        aliases: ["JD Institute", "JD Fashion Technology"],
+        type: "Private Design Institute",
+        city: "New Delhi",
+        state: "Delhi",
+        officialWebsite: "https://jdinstitute.co/",
+        admissionsWebsite: "https://jdinstitute.co/admissions/",
+        streams: ["Design", "Media", "Management"],
+        programs: designProgramSet,
+        source: "Official JD Institute website",
+        sourceUrl: "https://jdinstitute.co/",
+        summary: "JD Institute of Fashion Technology offers fashion, interior, jewellery, communication and creative design programs across campuses."
+    }
+];
+
 const toPrograms = (streams) => streams.flatMap(stream => (streamTemplates[stream] || streamTemplates.Arts)
     .map(([level, name, duration, eligibility]) => ({
         level,
@@ -305,6 +949,7 @@ const createInstitutionRecord = (record) => {
     return {
         id: record.id || slugify(`${record.name}-${state}`),
         name: record.name,
+        aliases: Array.from(new Set(record.aliases || [])),
         type: record.type || "College",
         city,
         district: record.district || "",
@@ -330,6 +975,7 @@ const createInstitutionRecord = (record) => {
         streams,
         entranceExams: record.entranceExams || getEntranceExams(streams),
         programs,
+        admissionProfile: record.admissionProfile || undefined,
         scholarships: record.scholarships || "Scholarships, fee waivers or financial aid may be available as per official institutional rules.",
         hostel: record.hostel || "Hostel/campus facilities vary by campus and program. Check the official website or official regulator source for latest details.",
         placement: record.placement || "Placement and internship details vary by department and program. Check official placement/admission pages.",
@@ -338,22 +984,31 @@ const createInstitutionRecord = (record) => {
     };
 };
 
-const curatedInstitutions = institutions.map(([id, name, type, city, state, officialWebsite, admissionsWebsite, streams, summary]) => createInstitutionRecord({
-    id,
-    name,
-    type,
-    city,
-    state,
-    officialWebsite,
-    admissionsWebsite,
-    officialWebsiteLabel: "Official Website",
-    admissionsWebsiteLabel: "Admission Page",
-    source: "Official institution website and public higher-education references",
-    sourceUrl: officialWebsite,
-    verificationStatus: "Official institution/admission link added",
-    streams,
-    summary
-}));
+const curatedInstitutions = [
+    ...institutions.map(([id, name, type, city, state, officialWebsite, admissionsWebsite, streams, summary]) => createInstitutionRecord({
+        id,
+        name,
+        type,
+        city,
+        state,
+        officialWebsite,
+        admissionsWebsite,
+        officialWebsiteLabel: "Official Website",
+        admissionsWebsiteLabel: "Admission Page",
+        source: "Official institution website and public higher-education references",
+        sourceUrl: officialWebsite,
+        verificationStatus: "Official institution/admission link added",
+        streams,
+        summary
+    })),
+    ...additionalCuratedInstitutions.map(record => createInstitutionRecord({
+        ...record,
+        officialWebsiteLabel: record.officialWebsiteLabel || "Official Website",
+        admissionsWebsiteLabel: record.admissionsWebsiteLabel || "Admission Page",
+        verificationStatus: record.verificationStatus || "Official/curated design institute link added",
+        sourceCategory: record.sourceCategory || "Curated Design Institutes"
+    }))
+];
 
 const fetchText = async (url) => {
     const response = await fetch(url);
@@ -405,7 +1060,7 @@ const getCollegeNameAndCity = (collegeText) => {
         .replace(/\b\d{3}\s?\d{3}\b/g, "")
         .replace(/\([^)]*\)/g, "")
         .replace(/dist\.?|district|dt\.?/ig, "")
-        .replace(/[-–]/g, " ")
+        .replace(/[-\u2013\u2014]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 
@@ -427,7 +1082,7 @@ const importUgcAutonomousColleges = async () => {
             const streams = inferStreams(parsed.name);
 
             return createInstitutionRecord({
-                id: `ugc-autonomous-${slugify(`${parsed.name}-${state}`)}`,
+                id: `ugc-autonomous-${slugify(`${parsed.name}-${parsed.city}-${state}`)}`,
                 name: parsed.name,
                 type: "Autonomous College",
                 city: parsed.city,
@@ -463,6 +1118,73 @@ const getMedicalCollegeType = (management) => {
     if (/private|trust|society|self/.test(text)) return "Private Medical College";
     if (/gov|government|state|central|municipal/.test(text)) return "Government Medical College";
     return "Medical College";
+};
+
+const getAicteType = (name, group) => {
+    const text = String(name || "").toLowerCase();
+    if (/polytechnic|diploma/.test(text)) return /govt|government/.test(text) ? "Government Polytechnic" : "Polytechnic College";
+    if (/management|business|mba|pgdm/.test(text)) return "Management Institute";
+    if (/architecture|planning/.test(text)) return "Architecture College";
+    if (/hotel|hospitality|catering/.test(text)) return "Hotel Management Institute";
+    if (/pharmacy|pharmaceutical/.test(text)) return "Pharmacy College";
+    if (/computer|mca|information technology|informatics/.test(text)) return "Computer Applications Institute";
+    if (/engineering|technology|technical|institute of tech/.test(text)) return /govt|government/.test(text) ? "Government Engineering College" : "Engineering College";
+    if (group === "Group-4") return "Degree College";
+    return "AICTE Approved Institution";
+};
+
+const getAicteStreams = (name, group) => {
+    const inferred = inferStreams(name, []);
+    if (group === "Group-4" && !inferred.includes("Arts")) {
+        inferred.push("Arts", "Science", "Commerce");
+    }
+    if (!inferred.length) {
+        inferred.push("Engineering", "Management", "Computer Applications");
+    }
+    return Array.from(new Set(inferred)).slice(0, 7);
+};
+
+const importAicteInstitutions = () => {
+    const data = readJSONIfExists("source-aicte-institutions.json");
+    if (!data || !Array.isArray(data.institutions)) return [];
+
+    return data.institutions.map(row => {
+        const name = titleCase(row.name);
+        const state = titleCase(row.state);
+        const city = titleCase(row.city || row.district || state);
+        const streams = getAicteStreams(name, row.userGroup);
+        const type = getAicteType(name, row.userGroup);
+
+        return createInstitutionRecord({
+            id: `aicte-${slugify(row.aictePermanentId || `${name}-${state}`)}`,
+            name,
+            type,
+            city,
+            district: titleCase(row.district || ""),
+            state,
+            officialWebsite: SOURCE_URLS.aicteApprovedInstitutions,
+            admissionsWebsite: SOURCE_URLS.aicteApprovedInstitutions,
+            officialWebsiteLabel: "AICTE Source",
+            admissionsWebsiteLabel: "AICTE Approval Record",
+            source: "AICTE Groupwise Bifurcation of Institutions for Approval Process 2025-26",
+            sourceUrl: SOURCE_URLS.aicteApprovedInstitutions,
+            sourceCategory: "AICTE Approved Institutions",
+            verificationStatus: "Listed in AICTE approval process 2025-26",
+            streams,
+            summary: `${name} is listed in AICTE's approval process 2025-26 institution list. Students should verify current admissions, affiliation, courses and approvals on the institute, affiliating university and AICTE sources.`,
+            highlights: [
+                `AICTE-listed institution in ${city}, ${state}`,
+                `AICTE permanent id: ${row.aictePermanentId}`,
+                `AICTE user group: ${row.userGroup}`
+            ],
+            metadata: {
+                aictePermanentId: row.aictePermanentId,
+                aicteSrNo: row.srNo,
+                aicteRegion: row.region,
+                aicteUserGroup: row.userGroup
+            }
+        });
+    });
 };
 
 const importNmcMedicalColleges = async () => {
@@ -528,7 +1250,7 @@ const mergeInstitutions = (groups) => {
     const seen = new Set();
 
     groups.flat().forEach(institution => {
-        const key = slugify(`${institution.name}-${institution.state}`);
+        const key = slugify(`${institution.name}-${institution.state}-${institution.city}`);
         if (seen.has(key)) return;
         seen.add(key);
         merged.push(institution);
@@ -539,6 +1261,56 @@ const mergeInstitutions = (groups) => {
         if (stateCompare !== 0) return stateCompare;
         return first.name.localeCompare(second.name);
     });
+};
+
+const detailProgramSources = new Set([
+    "Curated",
+    "Curated Design Institutes",
+    "NMC MBBS Colleges"
+]);
+
+const toUniversityIndexRecord = (institution) => {
+    const record = {
+        id: institution.id,
+        name: institution.name,
+        aliases: institution.aliases,
+        type: institution.type,
+        city: institution.city,
+        state: institution.state,
+        officialWebsite: institution.officialWebsite,
+        admissionsWebsite: institution.admissionsWebsite,
+        officialWebsiteLabel: institution.officialWebsiteLabel,
+        admissionsWebsiteLabel: institution.admissionsWebsiteLabel,
+        sourceCategory: institution.sourceCategory,
+        streams: institution.streams,
+        entranceExams: institution.entranceExams,
+        programCount: (institution.programs || []).length,
+        lastReviewed: institution.lastReviewed
+    };
+
+    if (detailProgramSources.has(institution.sourceCategory)) {
+        record.programs = institution.programs || [];
+    }
+
+    if (detailProgramSources.has(institution.sourceCategory)) {
+        record.summary = institution.summary;
+        record.source = institution.source;
+        record.verificationStatus = institution.verificationStatus;
+        record.scholarships = institution.scholarships;
+        record.hostel = institution.hostel;
+        record.placement = institution.placement;
+    }
+
+    Object.keys(record).forEach(key => {
+        if (record[key] === "" || record[key] === null || typeof record[key] === "undefined") {
+            delete record[key];
+        }
+        if (Array.isArray(record[key]) && !record[key].length) {
+            delete record[key];
+        }
+    });
+
+    return record;
 };
 
 const build = async () => {
@@ -558,6 +1330,14 @@ const build = async () => {
         console.log(`Imported NMC MBBS colleges: ${nmcMedicalColleges.length}`);
     } catch (error) {
         console.warn(`NMC MBBS import skipped: ${error.message}`);
+    }
+
+    try {
+        const aicteInstitutions = importAicteInstitutions();
+        sourceGroups.push(aicteInstitutions);
+        console.log(`Imported AICTE approved institutions: ${aicteInstitutions.length}`);
+    } catch (error) {
+        console.warn(`AICTE import skipped: ${error.message}`);
     }
 
     const universities = mergeInstitutions(sourceGroups);
@@ -580,7 +1360,7 @@ const build = async () => {
         {
             name: "AICTE Approved Institutions 2025-26",
             url: SOURCE_URLS.aicteApprovedInstitutions,
-            status: "Next bulk import source"
+            status: "Imported from official PDF snapshot"
         },
         {
             name: "AISHE Institutional Directory",
@@ -589,11 +1369,18 @@ const build = async () => {
         }
     ];
 
-    writeJSON("universities.json", {
+    writeJSON("university-details.json", {
         generatedAt: "2026-07-02",
         coverageNote: "This directory is built from official/public sources. Regulator records may provide an official source link even when a college's own website is not present in the source data.",
         sources,
         universities
+    });
+
+    writeJSON("universities.json", {
+        generatedAt: "2026-07-02",
+        coverageNote: "Lightweight university and college index for search/listing cards. Full detail records are kept in university-details.json.",
+        sources,
+        universities: universities.map(toUniversityIndexRecord)
     });
 
     console.log(`University directory data written: ${universities.length} institutions.`);

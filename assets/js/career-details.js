@@ -1,5 +1,5 @@
 /* ==========================================================
-   USSC Connect
+   Scholyn
    Career Details
 ========================================================== */
 
@@ -73,7 +73,7 @@ async function loadDetailsJSON(fileName) {
 }
 
 function renderCareerDetails(career, domain, allCareers) {
-    document.title = `${career.name} | USSC Connect`;
+    document.title = `${career.name} | Scholyn`;
 
     setText("careerDomain", domain.name);
     setText("careerName", career.name);
@@ -100,24 +100,71 @@ function renderCareerDetails(career, domain, allCareers) {
     renderRelatedCareers(career, domain, allCareers);
 }
 
-function initializeDetailActions(career, domain) {
+async function initializeDetailActions(career, domain) {
     const saveButton = document.getElementById("saveCareerBtn");
     const shareButton = document.querySelector(".hero-buttons .btn-outline");
     const compareButton = document.querySelectorAll(".hero-buttons .btn-outline")[1];
+    const backend = await waitForScholynBackend();
+    const session = backend?.getCurrentSession ? await backend.getCurrentSession() : readStoredSession();
+    const careerEntry = {
+        id: career.id,
+        name: career.name,
+        domainId: domain.id,
+        domainName: domain.name,
+        url: window.location.href,
+        savedAt: new Date().toISOString()
+    };
 
     if (saveButton) {
-        saveButton.addEventListener("click", () => {
-            saveButton.classList.toggle("is-saved");
-            saveButton.innerHTML = saveButton.classList.contains("is-saved")
-                ? '<i class="bi bi-bookmark-fill"></i> Saved'
-                : '<i class="bi bi-bookmark"></i> Save Career';
+        let isSaved = isCareerSaved(session, career.id);
+        updateSaveButton(saveButton, isSaved);
+
+        saveButton.addEventListener("click", async () => {
+            const currentBackend = await waitForScholynBackend();
+            const currentSession = currentBackend?.getCurrentSession
+                ? await currentBackend.getCurrentSession()
+                : readStoredSession();
+
+            if (!currentSession) {
+                window.location.href = `../auth/login.html?redirect=${encodeURIComponent(window.location.href)}`;
+                return;
+            }
+
+            if (currentSession.needsProfile || !currentSession.role) {
+                window.location.href = `../auth/role-selection.html?completeProfile=1&redirect=${encodeURIComponent(window.location.href)}`;
+                return;
+            }
+
+            saveButton.disabled = true;
+
+            try {
+                if (isSaved && currentBackend?.removeCareer) {
+                    await currentBackend.removeCareer(career.id);
+                    syncSavedCareerToDashboard(careerEntry, false, currentSession);
+                    isSaved = false;
+                }
+                else if (currentBackend?.saveCareer) {
+                    await currentBackend.saveCareer(careerEntry);
+                    syncSavedCareerToDashboard(careerEntry, true, currentSession);
+                    isSaved = true;
+                }
+
+                updateSaveButton(saveButton, isSaved);
+            }
+            catch (error) {
+                console.warn("Could not save career", error);
+                saveButton.innerHTML = '<i class="bi bi-exclamation-circle"></i> Try Again';
+            }
+            finally {
+                saveButton.disabled = false;
+            }
         });
     }
 
     if (shareButton) {
         shareButton.addEventListener("click", async () => {
             const shareData = {
-                title: `${career.name} | USSC Connect`,
+                title: `${career.name} | Scholyn`,
                 text: `Explore ${career.name} in ${domain.name}.`,
                 url: window.location.href
             };
@@ -139,20 +186,116 @@ function initializeDetailActions(career, domain) {
     }
 }
 
+function updateSaveButton(button, isSaved) {
+    button.classList.toggle("is-saved", isSaved);
+    button.innerHTML = isSaved
+        ? '<i class="bi bi-bookmark-fill"></i> Saved'
+        : '<i class="bi bi-bookmark"></i> Save Career';
+}
+
+function isCareerSaved(session, careerId) {
+    const savedCareers = normalizeSavedCareers(session?.profile?.savedCareers);
+    return savedCareers.some(item => item.id === careerId);
+}
+
+function normalizeSavedCareers(items) {
+    if (!Array.isArray(items)) return [];
+
+    return items
+        .map(item => {
+            if (!item) return null;
+            if (typeof item === "string") {
+                return {
+                    id: slugify(item),
+                    name: item
+                };
+            }
+            return {
+                id: item.id || slugify(item.name),
+                name: item.name || item.title || "Saved Career",
+                domainId: item.domainId || "",
+                domainName: item.domainName || "",
+                url: item.url || ""
+            };
+        })
+        .filter(Boolean);
+}
+
+function syncSavedCareerToDashboard(careerEntry, shouldSave, session) {
+    try {
+        const key = "scholynDashboardStore.v1";
+        const store = JSON.parse(localStorage.getItem(key) || "null");
+        if (!store || !Array.isArray(store.students)) return;
+
+        const studentId = session.uid || store.activeStudentId;
+        let student = store.students.find(item => item.id === studentId);
+
+        if (!student) {
+            student = {
+                id: studentId,
+                name: session.displayName || session.email || "Student",
+                email: session.email || "",
+                classLevel: session.profile?.studentClass || "",
+                stream: session.profile?.stream || "",
+                schoolId: "",
+                counselorId: "",
+                interests: [],
+                savedCareers: [],
+                savedUniversities: [],
+                personalNotes: [],
+                psychometricStatus: "Not purchased"
+            };
+            store.students.unshift(student);
+        }
+
+        store.activeStudentId = student.id;
+        const savedCareers = normalizeSavedCareers(student.savedCareers);
+        student.savedCareers = shouldSave
+            ? [careerEntry, ...savedCareers.filter(item => item.id !== careerEntry.id)]
+            : savedCareers.filter(item => item.id !== careerEntry.id);
+
+        localStorage.setItem(key, JSON.stringify(store));
+    }
+    catch (error) {
+        console.warn("Could not sync saved career to dashboard store", error);
+    }
+}
+
+async function waitForScholynBackend() {
+    if (window.ScholynFirebase) return window.ScholynFirebase;
+
+    return new Promise(resolve => {
+        const timeout = window.setTimeout(() => resolve(window.ScholynFirebase), 1200);
+        window.addEventListener("scholyn-firebase-ready", () => {
+            window.clearTimeout(timeout);
+            resolve(window.ScholynFirebase);
+        }, { once: true });
+    });
+}
+
+function readStoredSession() {
+    try {
+        return JSON.parse(localStorage.getItem("scholynPrototypeSession") || "null");
+    }
+    catch (error) {
+        return null;
+    }
+}
+
 function renderEducationPath(path) {
     const container = document.getElementById("educationPath");
 
     if (!container) return;
 
     const steps = String(path || "Class 12 / Graduation / Skill Building / Career Entry")
-        .split(/->|â†’|→/)
+        .split(/->|\u2192/)
         .map(step => step.trim())
         .filter(Boolean);
 
     container.innerHTML = steps.map((step, index) => `
         <div class="timeline-item">
             <span>${index + 1}</span>
-            <p>${step}</p>
+            <p>${escapeHTML(step)}</p>
         </div>
     `).join("");
 }
@@ -165,7 +308,7 @@ function renderChips(containerId, items) {
     const values = normalizeItems(items);
 
     container.innerHTML = values.length > 0
-        ? values.map(item => `<span class="info-chip">${item}</span>`).join("")
+        ? values.map(item => `<span class="info-chip">${escapeHTML(item)}</span>`).join("")
         : '<span class="info-chip">Information will be updated soon.</span>';
 }
 
@@ -179,8 +322,8 @@ function renderExamLinks(containerId, items) {
     container.innerHTML = values.length > 0
         ? values.map(item => `
             <a class="info-chip exam-chip"
-               href="exam.html?exam=${slugify(item)}">
-                ${item}
+               href="exam.html?exam=${encodeURIComponent(slugify(item))}">
+                ${escapeHTML(item)}
                 <i class="bi bi-arrow-right"></i>
             </a>
         `).join("")
@@ -198,7 +341,7 @@ function renderCards(containerId, items, iconClass) {
         ? values.map(item => `
             <article class="mini-card">
                 <i class="bi ${iconClass}"></i>
-                <h3>${item}</h3>
+                <h3>${escapeHTML(item)}</h3>
             </article>
         `).join("")
         : '<article class="mini-card"><h3>Information will be updated soon.</h3></article>';
@@ -212,7 +355,7 @@ function renderList(containerId, items) {
     const values = normalizeItems(items);
 
     container.innerHTML = values.length > 0
-        ? values.map(item => `<li>${item}</li>`).join("")
+        ? values.map(item => `<li>${escapeHTML(item)}</li>`).join("")
         : "<li>Information will be updated soon.</li>";
 }
 
@@ -240,8 +383,8 @@ function renderRelatedCareers(career, domain, allCareers) {
         return `
             <article class="mini-card related-card">
                 <i class="bi bi-compass-fill"></i>
-                <h3>${name}</h3>
-                <a href="${href}">
+                <h3>${escapeHTML(name)}</h3>
+                <a href="${escapeAttribute(href)}">
                     Explore
                     <i class="bi bi-arrow-right"></i>
                 </a>
@@ -276,6 +419,19 @@ function slugify(value) {
         .replace(/&/g, "and")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function escapeAttribute(value) {
+    return escapeHTML(value).replace(/`/g, "&#096;");
 }
 
 function getSalaryValue(salary, key) {

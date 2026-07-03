@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsProfile(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow create, read, update: if ownsProfile(userId);
+      allow delete: if false;
+    }
+
+    match /adminProfiles/{userId} {
+      allow create, read, update: if ownsProfile(userId);
+      allow delete: if false;
+    }
+
+    match /studentProfiles/{userId} {
+      allow create, read, update: if ownsProfile(userId);
+      allow delete: if false;
+    }
+
+    match /schoolProfiles/{userId} {
+      allow create, read, update: if ownsProfile(userId);
+      allow delete: if false;
+    }
+
+    match /counselorProfiles/{userId} {
+      allow create, read, update: if ownsProfile(userId);
+      allow delete: if false;
+    }
+
+    match /universityProfiles/{userId} {
+      allow create, read, update: if ownsProfile(userId);
+      allow delete: if false;
+    }
+
+    match /dashboardStores/{storeId} {
+      allow read, write: if signedIn();
+    }
+
+    match /counselorRequests/{requestId} {
+      allow create: if true;
+      allow read, update: if signedIn();
+      allow delete: if false;
+    }
+
+    match /careerSessions/{sessionId} {
+      allow create: if true;
+      allow read, update: if signedIn();
+      allow delete: if false;
+    }
+
+    match /onboardingRequests/{requestId} {
+      allow create: if signedIn();
+      allow read, update: if signedIn();
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

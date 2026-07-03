@@ -1,6 +1,17 @@
 {
   "exams": [
     {
+      "id": "afcat",
+      "name": "AFCAT",
+      "fullName": "Air Force Common Admission Test",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Graduate officer entry",
+      "mode": "Computer-based test followed by AFSB and medical assessment",
+      "officialWebsite": "https://afcat.cdac.in/",
+      "description": "AFCAT is the Indian Air Force officer-entry examination for flying branch and ground duty branches, except entries handled through NDA, CDS and other special routes."
+    },
+    {
       "id": "aiims-b-sc-nursing",
       "name": "AIIMS B.Sc Nursing",
       "fullName": "AIIMS B.Sc Nursing Entrance Examination",
@@ -45,11 +56,33 @@
       "description": "AILET Law entrance pathway used for admission into integrated law degrees, LL.B. programs and legal education institutions."
     },
     {
+      "id": "auditions",
+      "name": "Auditions",
+      "fullName": "Performing Arts Audition and Practical Admission Route",
+      "category": "performing-arts",
+      "domain": "Performing Arts",
+      "level": "Undergraduate / diploma / postgraduate depending on institute",
+      "mode": "Audition, practical test, workshop, portfolio or interview",
+      "officialWebsite": "https://nsd.gov.in/delhi/",
+      "description": "Auditions are used by performing arts schools and departments to assess acting, theatre, dance, music, voice, movement and stage potential."
+    },
+    {
+      "id": "b-voc-admissions",
+      "name": "B.Voc Admissions",
+      "fullName": "Bachelor of Vocation Admissions",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Undergraduate skill-based degree",
+      "mode": "Merit, entrance or institute counselling depending on college",
+      "officialWebsite": "https://www.ugc.gov.in/pdfnews/8508026_guidelines-on-b-voc_final.pdf",
+      "description": "B.Voc is a skill-based undergraduate degree structure aligned with vocational job roles and NSQF-style outcomes. Admission is handled by the offering university or college."
+    },
+    {
       "id": "bank-exams",
       "name": "Bank Exams",
       "fullName": "Banking Recruitment Examinations",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Recruitment",
       "mode": "Objective recruitment tests",
       "officialWebsite": "https://www.ibps.in/",
@@ -71,7 +104,7 @@
       "name": "CA Foundation",
       "fullName": "Chartered Accountancy Foundation",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Foundation",
       "mode": "Professional examination",
       "officialWebsite": "https://www.icai.org/",
@@ -87,6 +120,17 @@
       "mode": "Computer-based test",
       "officialWebsite": "https://iimcat.ac.in/",
       "description": "CAT Management entrance pathway used for admission into BBA, integrated management, MBA and PGDM programs."
+    },
+    {
+      "id": "cds",
+      "name": "CDS",
+      "fullName": "Combined Defence Services Examination",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Graduate officer entry",
+      "mode": "Written examination followed by SSB interview and medical examination",
+      "officialWebsite": "https://upsc.gov.in/",
+      "description": "CDS is conducted by UPSC for graduate entry into Indian Military Academy, Indian Naval Academy, Air Force Academy and Officers Training Academy."
     },
     {
       "id": "ceed",
@@ -115,11 +159,22 @@
       "name": "CFA",
       "fullName": "Chartered Financial Analyst Program",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Professional certification",
       "mode": "Professional examination",
       "officialWebsite": "https://www.cfainstitute.org/programs/cfa-program",
       "description": "CFA Commerce, finance or professional certification pathway used for accounting, banking, markets and advisory careers."
+    },
+    {
+      "id": "civil-services-exam",
+      "name": "Civil Services Exam",
+      "fullName": "Civil Services Examination",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "Preliminary examination, main examination and personality test",
+      "officialWebsite": "https://upsc.gov.in/",
+      "description": "The Civil Services Examination is the national recruitment process for IAS, IPS, IFS and other central civil services. It is conducted by UPSC."
     },
     {
       "id": "clat",
@@ -137,7 +192,7 @@
       "name": "CMA Foundation",
       "fullName": "Cost and Management Accountancy Foundation",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Foundation",
       "mode": "Professional examination",
       "officialWebsite": "https://icmai.in/",
@@ -159,7 +214,7 @@
       "name": "CPA",
       "fullName": "Certified Public Accountant Examination",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Professional certification",
       "mode": "Professional examination",
       "officialWebsite": "https://nasba.org/",
@@ -170,7 +225,7 @@
       "name": "CS Executive Entrance",
       "fullName": "Company Secretary Executive Entrance Test",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Foundation / executive entrance",
       "mode": "Professional entrance test",
       "officialWebsite": "https://www.icsi.edu/",
@@ -199,11 +254,22 @@
       "description": "CUET is a common entrance test used by central universities and other participating universities for admission to undergraduate or postgraduate programs, depending on the CUET version and course."
     },
     {
+      "id": "cybersecurity-certifications",
+      "name": "Cybersecurity Certifications",
+      "fullName": "Cybersecurity and Ethical Hacking Certification Routes",
+      "category": "cybersecurity-ethical-hacking",
+      "domain": "Cybersecurity & Ethical Hacking",
+      "level": "Certificate / diploma / professional certification",
+      "mode": "Online, lab-based, proctored or institute-specific assessment",
+      "officialWebsite": "https://www.nielit.gov.in/",
+      "description": "Cybersecurity certifications validate skills in networking, ethical hacking, security operations, cloud security, forensics and risk management."
+    },
+    {
       "id": "frm",
       "name": "FRM",
       "fullName": "Financial Risk Manager Certification",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Professional certification",
       "mode": "Professional examination",
       "officialWebsite": "https://www.garp.org/frm",
@@ -243,6 +309,28 @@
       "description": "GATE Psychology (selected programs) General entrance pathway used by universities or institutes for admission into one or more academic programs."
     },
     {
+      "id": "gmat",
+      "name": "GMAT",
+      "fullName": "Graduate Management Admission Test",
+      "category": "management",
+      "domain": "Management",
+      "level": "Postgraduate management",
+      "mode": "Computer-based management aptitude test",
+      "officialWebsite": "https://www.mba.com/exams/gmat-exam",
+      "description": "GMAT is a management admission test used by many Indian and international business schools for MBA, management and business analytics pathways."
+    },
+    {
+      "id": "gpat",
+      "name": "GPAT",
+      "fullName": "Graduate Pharmacy Aptitude Test",
+      "category": "medicine",
+      "domain": "Medicine & Healthcare",
+      "level": "Postgraduate pharmacy",
+      "mode": "Computer-based test",
+      "officialWebsite": "https://exams.nta.ac.in/GPAT/",
+      "description": "GPAT is a postgraduate pharmacy entrance route used for M.Pharm and allied pharmacy admissions at participating institutions."
+    },
+    {
       "id": "icar-aieea",
       "name": "ICAR AIEEA",
       "fullName": "ICAR All India Entrance Examination for Admission",
@@ -265,6 +353,17 @@
       "description": "IIMC Entrance Media and communication entrance pathway used for journalism, film, public relations and digital media programs."
     },
     {
+      "id": "iiser-aptitude-test",
+      "name": "IISER Aptitude Test",
+      "fullName": "IISER Aptitude Test",
+      "category": "pure-sciences-research",
+      "domain": "Pure Sciences & Research",
+      "level": "Undergraduate / integrated science",
+      "mode": "Computer-based test",
+      "officialWebsite": "https://www.iiseradmission.in/",
+      "description": "The IISER Aptitude Test is used for admission to IISER science programs as notified by the IISER admissions portal."
+    },
+    {
       "id": "ini-cet",
       "name": "INI CET",
       "fullName": "Institute of National Importance Combined Entrance Test",
@@ -285,6 +384,17 @@
       "mode": "Computer-based test",
       "officialWebsite": "https://www.aiimsexams.ac.in/",
       "description": "INI-SS is conducted for admission to super-specialty courses such as DM, MCh and MD Hospital Administration at AIIMS and other participating Institutes of National Importance."
+    },
+    {
+      "id": "institute-entrance",
+      "name": "Institute Entrance",
+      "fullName": "Institute-specific Entrance or Admission Process",
+      "category": "general",
+      "domain": "General",
+      "level": "Course-dependent",
+      "mode": "Varies by institution",
+      "officialWebsite": "https://cbsecareerguidance.in/",
+      "description": "Institute Entrance is a generic route for colleges or universities that run their own admission test, interview, portfolio review, counselling or merit-list process."
     },
     {
       "id": "institute-specific",
@@ -318,6 +428,17 @@
       "mode": "Aptitude test",
       "officialWebsite": "https://www.iimidr.ac.in/",
       "description": "IPMAT Management entrance pathway used for admission into BBA, integrated management, MBA and PGDM programs."
+    },
+    {
+      "id": "iti-admissions",
+      "name": "ITI Admissions",
+      "fullName": "Industrial Training Institute Admissions",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Certificate / trade training",
+      "mode": "State counselling, merit or entrance depending on state",
+      "officialWebsite": "https://dgt.gov.in/",
+      "description": "ITI admissions lead to trade-based technical training under the vocational training ecosystem. Processes are usually run by state skill/technical education departments."
     },
     {
       "id": "jee-advanced",
@@ -408,6 +529,28 @@
       "description": "NATA assesses aptitude for admission to B.Arch programs by testing architectural awareness, visual reasoning, drawing, observation, logical thinking and mathematics-related ability."
     },
     {
+      "id": "nchm-jee",
+      "name": "NCHM JEE",
+      "fullName": "National Council for Hotel Management Joint Entrance Examination",
+      "category": "hospitality-tourism",
+      "domain": "Hospitality & Tourism",
+      "level": "Undergraduate hospitality",
+      "mode": "Computer-based test",
+      "officialWebsite": "https://nchm.gov.in/",
+      "description": "NCHM JEE is the national hotel-management entrance route for admission to hospitality and hotel-administration programs through NCHMCT and participating institutes."
+    },
+    {
+      "id": "nda",
+      "name": "NDA",
+      "fullName": "National Defence Academy and Naval Academy Examination",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Class 12 officer entry",
+      "mode": "Written examination followed by SSB interview and medical examination",
+      "officialWebsite": "https://upsc.gov.in/",
+      "description": "NDA/NA is conducted by UPSC for Class 12-level entry into National Defence Academy and Naval Academy officer-training routes."
+    },
+    {
       "id": "neet",
       "name": "NEET",
       "fullName": "National Eligibility cum Entrance Test",
@@ -439,6 +582,17 @@
       "mode": "Offline pen-and-paper objective test",
       "officialWebsite": "https://neet.nta.nic.in/",
       "description": "NEET UG is the common national entrance examination for undergraduate medical education, including MBBS, BDS and other notified medical courses in participating institutions. AIIMS MBBS admission is also through NEET UG; there is no separate AIIMS MBBS entrance exam."
+    },
+    {
+      "id": "nest",
+      "name": "NEST",
+      "fullName": "National Entrance Screening Test",
+      "category": "pure-sciences-research",
+      "domain": "Pure Sciences & Research",
+      "level": "Undergraduate / integrated MSc",
+      "mode": "Computer-based test",
+      "officialWebsite": "https://www.nestexam.in/",
+      "description": "NEST is used for admission to integrated science programs at NISER Bhubaneswar and UM-DAE CEBS Mumbai."
     },
     {
       "id": "net-jrf",
@@ -474,11 +628,22 @@
       "description": "NIFT Entrance Design entrance pathway used for admission into design, fashion, communication, product and creative programs."
     },
     {
+      "id": "nimcet-for-mca",
+      "name": "NIMCET for MCA",
+      "fullName": "NIT MCA Common Entrance Test",
+      "category": "computer-applications-it",
+      "domain": "Computer Applications & IT",
+      "level": "Postgraduate MCA",
+      "mode": "Computer-based test",
+      "officialWebsite": "https://nimcet.admissions.nic.in/",
+      "description": "NIMCET is the national-level entrance test for admission to MCA programs at participating NITs and some IIITs."
+    },
+    {
       "id": "nism-certifications",
       "name": "NISM Certifications",
       "fullName": "National Institute of Securities Markets Certifications",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Certification",
       "mode": "Certification examination",
       "officialWebsite": "https://www.nism.ac.in/certification/",
@@ -507,6 +672,17 @@
       "description": "NORCET is used for recruitment of Nursing Officers in AIIMS and participating institutions."
     },
     {
+      "id": "nsqf-certifications",
+      "name": "NSQF Certifications",
+      "fullName": "National Skills Qualification Framework Aligned Certifications",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Skill certificate levels",
+      "mode": "Training assessment, practical test or certification process",
+      "officialWebsite": "https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/",
+      "description": "NSQF-aligned certifications organize skill qualifications by competency levels and learning outcomes across vocational sectors."
+    },
+    {
       "id": "physical-education-tests",
       "name": "Physical Education Tests",
       "fullName": "Physical Education Entrance Tests",
@@ -516,6 +692,17 @@
       "mode": "Physical, written and practical assessment",
       "officialWebsite": "https://www.lnipe.edu.in/",
       "description": "Physical Education Tests Sports entrance, trial or physical test pathway used for sports science, physical education, coaching and athlete development careers."
+    },
+    {
+      "id": "polytechnic-entrance-tests",
+      "name": "Polytechnic Entrance Tests",
+      "fullName": "State Polytechnic Entrance and Diploma Admission Tests",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Diploma after Class 10 or Class 12",
+      "mode": "State entrance, merit list or counselling depending on state",
+      "officialWebsite": "https://www.aicte-india.org/",
+      "description": "Polytechnic entrance tests and counselling routes are used for admission into diploma engineering, technology and applied technical programs."
     },
     {
       "id": "private-design-tests",
@@ -584,6 +771,28 @@
       "description": "SRMJEEE Engineering entrance pathway used for admission into technology, engineering and applied science programs."
     },
     {
+      "id": "ssc-exams",
+      "name": "SSC Exams",
+      "fullName": "Staff Selection Commission Examinations",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Class 10 / Class 12 / graduate recruitment depending on exam",
+      "mode": "Computer-based tests with skill, physical or document stages where applicable",
+      "officialWebsite": "https://ssc.gov.in/",
+      "description": "SSC conducts central government recruitment examinations such as CGL, CHSL, MTS, JE, GD Constable, Stenographer and Selection Post."
+    },
+    {
+      "id": "state-agriculture-entrance-tests",
+      "name": "State Agriculture Entrance Tests",
+      "fullName": "State Agriculture University Entrance Tests",
+      "category": "agriculture-environment",
+      "domain": "Agriculture & Environment",
+      "level": "Undergraduate / postgraduate agriculture",
+      "mode": "State entrance, university entrance, CUET/ICAR route or counselling depending on state",
+      "officialWebsite": "https://icar.nta.nic.in/",
+      "description": "State agriculture entrance tests and counselling processes admit students to agriculture, horticulture, forestry, fisheries, dairy, food technology and allied programs."
+    },
+    {
       "id": "state-law-entrance-tests",
       "name": "State Law Entrance Tests",
       "fullName": "State Law Entrance Tests",
@@ -593,6 +802,50 @@
       "mode": "State-specific legal education entrance tests",
       "officialWebsite": "https://cbsecareerguidance.in/",
       "description": "State Law Entrance Tests Law entrance pathway used for admission into integrated law degrees, LL.B. programs and legal education institutions."
+    },
+    {
+      "id": "state-pharmacy-entrance",
+      "name": "State Pharmacy Entrance",
+      "fullName": "State Pharmacy Entrance and Counselling Routes",
+      "category": "medicine",
+      "domain": "Medicine & Healthcare",
+      "level": "Undergraduate / postgraduate pharmacy depending on state",
+      "mode": "State entrance, merit list or counselling depending on authority",
+      "officialWebsite": "https://www.pci.nic.in/",
+      "description": "State pharmacy entrance routes are used for B.Pharm, D.Pharm, Pharm.D, M.Pharm and allied pharmacy admissions in state institutions and participating private colleges."
+    },
+    {
+      "id": "state-polytechnic-entrance",
+      "name": "State Polytechnic Entrance",
+      "fullName": "State Polytechnic Entrance",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Diploma after Class 10 or Class 12",
+      "mode": "State entrance, merit list or counselling depending on state",
+      "officialWebsite": "https://www.aicte-india.org/",
+      "description": "State Polytechnic Entrance routes are used for admission to diploma engineering, technology and applied technical programs through state technical education boards."
+    },
+    {
+      "id": "state-psc",
+      "name": "State PSC",
+      "fullName": "State Public Service Commission Examinations",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "Prelims, mains and interview or state-notified pattern",
+      "officialWebsite": "https://upsc.gov.in/",
+      "description": "State PSC examinations recruit officers and staff for state administrative, police, revenue, education and allied services."
+    },
+    {
+      "id": "state-public-service-exams",
+      "name": "State Public Service Exams",
+      "fullName": "State Public Service Examinations",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "State-notified recruitment examination",
+      "officialWebsite": "https://upsc.gov.in/",
+      "description": "State public service exams are conducted by individual state commissions for state government services and administrative roles."
     },
     {
       "id": "tet",
@@ -637,6 +890,17 @@
       "mode": "Institution-specific tests",
       "officialWebsite": "https://cuet.nta.nic.in/",
       "description": "University Entrance Tests General entrance pathway used by universities or institutes for admission into one or more academic programs."
+    },
+    {
+      "id": "upsc-cse",
+      "name": "UPSC CSE",
+      "fullName": "Union Public Service Commission Civil Services Examination",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "Prelims, mains and personality test",
+      "officialWebsite": "https://upsc.gov.in/",
+      "description": "UPSC CSE is the national civil services examination for IAS, IPS, IFS and other central services. It is one of India's major public-service recruitment routes."
     },
     {
       "id": "viteee",

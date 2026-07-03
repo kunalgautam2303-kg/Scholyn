@@ -1,6 +1,139 @@
 {
   "exams": [
     {
+      "id": "afcat",
+      "name": "AFCAT",
+      "fullName": "Air Force Common Admission Test",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Graduate officer entry",
+      "mode": "Computer-based test followed by AFSB and medical assessment",
+      "frequency": "Usually twice a year as notified by the Indian Air Force",
+      "officialWebsite": "https://afcat.cdac.in/",
+      "overview": "AFCAT is the Indian Air Force officer-entry examination for flying branch and ground duty branches, except entries handled through NDA, CDS and other special routes.",
+      "eligibility": "Eligibility depends on branch. Candidates usually need graduation or engineering qualifications, age limits, nationality requirements and medical fitness as specified in the AFCAT notification.",
+      "syllabus": [
+        "English",
+        "General Awareness",
+        "Numerical Ability",
+        "Reasoning and Military Aptitude",
+        "Engineering Knowledge Test where applicable"
+      ],
+      "examPattern": "AFCAT is conducted as an online objective test. Shortlisted candidates go through Air Force Selection Board stages, document verification and medical examination before final merit.",
+      "admissionOptions": [
+        "Flying Branch officer entry where notified",
+        "Ground Duty Technical branches for eligible engineering graduates",
+        "Ground Duty Non-Technical branches such as administration, logistics, accounts and education where notified",
+        "Indian Air Force training academy entry based on written score, AFSB performance, medical fitness and merit"
+      ],
+      "applicationProcess": [
+        "Open the AFCAT official portal and read the current advertisement.",
+        "Confirm branch-wise age, education and medical eligibility.",
+        "Register, fill the form and upload required documents.",
+        "Download admit card and appear for the online test.",
+        "Attend AFSB, medical examination and final merit/allotment if shortlisted."
+      ],
+      "preparationTips": [
+        "Practice speed-based English, reasoning and numerical ability daily.",
+        "Revise defence awareness, current affairs and basic science.",
+        "For technical entries, revise core engineering fundamentals.",
+        "Prepare for AFSB through communication, group tasks and officer-like qualities.",
+        "Maintain physical fitness and keep documents ready early."
+      ],
+      "acceptedBy": [
+        "Indian Air Force",
+        "Air Force Academy",
+        "Flying Branch entries",
+        "Ground Duty Technical and Non-Technical branches"
+      ],
+      "relatedCareers": [
+        {
+          "id": "army-officer",
+          "name": "Army Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=army-officer"
+        },
+        {
+          "id": "navy-officer",
+          "name": "Navy Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=navy-officer"
+        },
+        {
+          "id": "air-force-officer",
+          "name": "Air Force Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=air-force-officer"
+        },
+        {
+          "id": "police-officer",
+          "name": "Police Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=police-officer"
+        },
+        {
+          "id": "ias-officer",
+          "name": "IAS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ias-officer"
+        },
+        {
+          "id": "ips-officer",
+          "name": "IPS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ips-officer"
+        },
+        {
+          "id": "ifs-officer",
+          "name": "IFS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ifs-officer"
+        },
+        {
+          "id": "defence-scientist",
+          "name": "Defence Scientist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=defence-scientist"
+        },
+        {
+          "id": "paramilitary-officer",
+          "name": "Paramilitary Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=paramilitary-officer"
+        },
+        {
+          "id": "disaster-management-specialist",
+          "name": "Disaster Management Specialist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=disaster-management-specialist"
+        },
+        {
+          "id": "intelligence-analyst",
+          "name": "Intelligence Analyst",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=intelligence-analyst"
+        },
+        {
+          "id": "fire-safety-officer",
+          "name": "Fire Safety Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=fire-safety-officer"
+        }
+      ]
+    },
+    {
       "id": "aiims-b-sc-nursing",
       "name": "AIIMS B.Sc Nursing",
       "fullName": "AIIMS B.Sc Nursing Entrance Examination",
@@ -331,11 +464,279 @@
       ]
     },
     {
+      "id": "auditions",
+      "name": "Auditions",
+      "fullName": "Performing Arts Audition and Practical Admission Route",
+      "category": "performing-arts",
+      "domain": "Performing Arts",
+      "level": "Undergraduate / diploma / postgraduate depending on institute",
+      "mode": "Audition, practical test, workshop, portfolio or interview",
+      "frequency": "Varies by institute and admission cycle",
+      "officialWebsite": "https://nsd.gov.in/delhi/",
+      "overview": "Auditions are used by performing arts schools and departments to assess acting, theatre, dance, music, voice, movement and stage potential.",
+      "eligibility": "Eligibility depends on the institute and program. Students may need Class 12, graduation, prior training, a portfolio, repertoire, performance video or language requirements.",
+      "syllabus": [
+        "Prepared performance",
+        "Improvisation",
+        "Voice and speech",
+        "Movement or dance",
+        "Music or rhythm",
+        "Interview and portfolio discussion"
+      ],
+      "examPattern": "The process may include a recorded submission, live audition, written awareness test, workshop, group performance, interview and medical/fitness checks for movement-heavy programs.",
+      "admissionOptions": [
+        "Acting, theatre and dramatic arts programs",
+        "Dance and choreography programs",
+        "Music performance and vocal programs",
+        "Stagecraft, direction, production and arts-management programs",
+        "Film, television and performing arts diploma pathways"
+      ],
+      "applicationProcess": [
+        "Shortlist institutes and read the latest audition notice.",
+        "Prepare required monologues, songs, dance pieces, portfolio or video links.",
+        "Submit application, documents and media files before the deadline.",
+        "Attend audition/workshop/interview rounds as scheduled.",
+        "Confirm admission, fees and training requirements only through the official institute."
+      ],
+      "preparationTips": [
+        "Prepare two contrasting pieces to show range and control.",
+        "Practice voice, breath, movement and stage presence every day.",
+        "Record practice videos and review expression, timing and clarity.",
+        "Read plays, watch performances and build cultural awareness.",
+        "Keep portfolio, certificates and performance links organized."
+      ],
+      "acceptedBy": [
+        "Drama schools",
+        "Performing arts universities",
+        "Music and dance institutes",
+        "Film and theatre departments"
+      ],
+      "relatedCareers": [
+        {
+          "id": "actor",
+          "name": "Actor",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=actor"
+        },
+        {
+          "id": "theatre-artist",
+          "name": "Theatre Artist",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=theatre-artist"
+        },
+        {
+          "id": "dancer",
+          "name": "Dancer",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=dancer"
+        },
+        {
+          "id": "choreographer",
+          "name": "Choreographer",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=choreographer"
+        },
+        {
+          "id": "musician",
+          "name": "Musician",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=musician"
+        },
+        {
+          "id": "singer",
+          "name": "Singer",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=singer"
+        },
+        {
+          "id": "music-producer",
+          "name": "Music Producer",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=music-producer"
+        },
+        {
+          "id": "sound-designer",
+          "name": "Sound Designer",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=sound-designer"
+        },
+        {
+          "id": "theatre-director",
+          "name": "Theatre Director",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=theatre-director"
+        },
+        {
+          "id": "performing-arts-teacher",
+          "name": "Performing Arts Teacher",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=performing-arts-teacher"
+        },
+        {
+          "id": "voice-artist",
+          "name": "Voice Artist",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=voice-artist"
+        },
+        {
+          "id": "stage-manager",
+          "name": "Stage Manager",
+          "domainId": "performing-arts",
+          "domainName": "Performing Arts",
+          "href": "details.html?domain=performing-arts&career=stage-manager"
+        }
+      ]
+    },
+    {
+      "id": "b-voc-admissions",
+      "name": "B.Voc Admissions",
+      "fullName": "Bachelor of Vocation Admissions",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Undergraduate skill-based degree",
+      "mode": "Merit, entrance or institute counselling depending on college",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://www.ugc.gov.in/pdfnews/8508026_guidelines-on-b-voc_final.pdf",
+      "overview": "B.Voc is a skill-based undergraduate degree structure aligned with vocational job roles and NSQF-style outcomes. Admission is handled by the offering university or college.",
+      "eligibility": "Usually Class 12 or equivalent. Some programs may accept vocational/ITI/diploma backgrounds or require specific subjects as per the institution.",
+      "syllabus": [
+        "General education",
+        "Vocational skill modules",
+        "Industry practice",
+        "On-the-job training",
+        "Communication and employability"
+      ],
+      "examPattern": "Many B.Voc admissions are merit or counselling based; some institutions use aptitude tests, interviews or practical assessment.",
+      "admissionOptions": [
+        "B.Voc in retail, banking, healthcare, media, IT, tourism or manufacturing specializations",
+        "Diploma or advanced diploma exit pathways where offered",
+        "Apprenticeship and industry-linked skill programs",
+        "Skill-university and college-based vocational degrees"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Universities offering B.Voc",
+        "Colleges with UGC skill-based programs",
+        "Skill universities",
+        "Industry-linked vocational departments"
+      ],
+      "relatedCareers": [
+        {
+          "id": "electrician",
+          "name": "Electrician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=electrician"
+        },
+        {
+          "id": "plumber",
+          "name": "Plumber",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=plumber"
+        },
+        {
+          "id": "automotive-technician",
+          "name": "Automotive Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=automotive-technician"
+        },
+        {
+          "id": "hvac-technician",
+          "name": "HVAC Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=hvac-technician"
+        },
+        {
+          "id": "welder",
+          "name": "Welder",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=welder"
+        },
+        {
+          "id": "solar-panel-technician",
+          "name": "Solar Panel Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=solar-panel-technician"
+        },
+        {
+          "id": "beauty-and-wellness-professional",
+          "name": "Beauty and Wellness Professional",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=beauty-and-wellness-professional"
+        },
+        {
+          "id": "retail-associate",
+          "name": "Retail Associate",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=retail-associate"
+        },
+        {
+          "id": "logistics-assistant",
+          "name": "Logistics Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=logistics-assistant"
+        },
+        {
+          "id": "medical-assistant",
+          "name": "Medical Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=medical-assistant"
+        },
+        {
+          "id": "lab-assistant",
+          "name": "Lab Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=lab-assistant"
+        },
+        {
+          "id": "graphic-production-operator",
+          "name": "Graphic Production Operator",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=graphic-production-operator"
+        }
+      ]
+    },
+    {
       "id": "bank-exams",
       "name": "Bank Exams",
       "fullName": "Banking Recruitment Examinations",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Recruitment",
       "mode": "Objective recruitment tests",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -567,7 +968,7 @@
       "name": "CA Foundation",
       "fullName": "Chartered Accountancy Foundation",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Foundation",
       "mode": "Professional examination",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -830,6 +1231,139 @@
       ]
     },
     {
+      "id": "cds",
+      "name": "CDS",
+      "fullName": "Combined Defence Services Examination",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Graduate officer entry",
+      "mode": "Written examination followed by SSB interview and medical examination",
+      "frequency": "Usually twice a year as notified by UPSC",
+      "officialWebsite": "https://upsc.gov.in/",
+      "overview": "CDS is conducted by UPSC for graduate entry into Indian Military Academy, Indian Naval Academy, Air Force Academy and Officers Training Academy.",
+      "eligibility": "Candidates need graduation or equivalent qualifications. Branch-specific subject, age, marital-status and physical/medical criteria are notified by UPSC.",
+      "syllabus": [
+        "English",
+        "General Knowledge",
+        "Elementary Mathematics",
+        "Officer aptitude",
+        "Current affairs"
+      ],
+      "examPattern": "IMA, INA and AFA routes generally include English, General Knowledge and Elementary Mathematics papers. OTA route generally includes English and General Knowledge. SSB and medical stages follow written qualification.",
+      "admissionOptions": [
+        "Indian Military Academy officer training",
+        "Indian Naval Academy officer training",
+        "Air Force Academy officer training",
+        "Officers Training Academy short-service commission routes"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Indian Army",
+        "Indian Navy",
+        "Indian Air Force",
+        "UPSC defence officer entry"
+      ],
+      "relatedCareers": [
+        {
+          "id": "army-officer",
+          "name": "Army Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=army-officer"
+        },
+        {
+          "id": "navy-officer",
+          "name": "Navy Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=navy-officer"
+        },
+        {
+          "id": "air-force-officer",
+          "name": "Air Force Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=air-force-officer"
+        },
+        {
+          "id": "police-officer",
+          "name": "Police Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=police-officer"
+        },
+        {
+          "id": "ias-officer",
+          "name": "IAS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ias-officer"
+        },
+        {
+          "id": "ips-officer",
+          "name": "IPS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ips-officer"
+        },
+        {
+          "id": "ifs-officer",
+          "name": "IFS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ifs-officer"
+        },
+        {
+          "id": "defence-scientist",
+          "name": "Defence Scientist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=defence-scientist"
+        },
+        {
+          "id": "paramilitary-officer",
+          "name": "Paramilitary Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=paramilitary-officer"
+        },
+        {
+          "id": "disaster-management-specialist",
+          "name": "Disaster Management Specialist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=disaster-management-specialist"
+        },
+        {
+          "id": "intelligence-analyst",
+          "name": "Intelligence Analyst",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=intelligence-analyst"
+        },
+        {
+          "id": "fire-safety-officer",
+          "name": "Fire Safety Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=fire-safety-officer"
+        }
+      ]
+    },
+    {
       "id": "ceed",
       "name": "CEED",
       "fullName": "Common Entrance Examination for Design",
@@ -1023,7 +1557,7 @@
       "name": "CFA",
       "fullName": "Chartered Financial Analyst Program",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Professional certification",
       "mode": "Professional examination",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -1149,6 +1683,144 @@
           "domainId": "commerce-finance",
           "domainName": "Commerce & Finance",
           "href": "details.html?domain=commerce-finance&career=banking-professional"
+        }
+      ]
+    },
+    {
+      "id": "civil-services-exam",
+      "name": "Civil Services Exam",
+      "fullName": "Civil Services Examination",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "Preliminary examination, main examination and personality test",
+      "frequency": "Usually once a year as notified by UPSC",
+      "officialWebsite": "https://upsc.gov.in/",
+      "overview": "The Civil Services Examination is the national recruitment process for IAS, IPS, IFS and other central civil services. It is conducted by UPSC.",
+      "eligibility": "Candidates usually need a bachelor's degree and must satisfy nationality, age, attempt and category rules in the official notification.",
+      "syllabus": [
+        "Current affairs",
+        "Indian history and culture",
+        "Geography",
+        "Polity and governance",
+        "Economy",
+        "Environment",
+        "Science and technology",
+        "Ethics",
+        "Optional subject"
+      ],
+      "examPattern": "The route includes objective prelims, descriptive mains papers and a personality test. Final service allocation depends on marks, rank, preferences, category and vacancies.",
+      "admissionOptions": [
+        "Indian Administrative Service and allied civil services",
+        "Indian Police Service and other security/administrative services",
+        "Indian Foreign Service",
+        "Central Group A and Group B services",
+        "Policy, governance and public-administration career pathways"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "UPSC",
+        "Government of India civil services",
+        "All India Services",
+        "Central civil services"
+      ],
+      "relatedCareers": [
+        {
+          "id": "sociologist",
+          "name": "Sociologist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=sociologist"
+        },
+        {
+          "id": "political-scientist",
+          "name": "Political Scientist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=political-scientist"
+        },
+        {
+          "id": "historian",
+          "name": "Historian",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=historian"
+        },
+        {
+          "id": "archaeologist",
+          "name": "Archaeologist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=archaeologist"
+        },
+        {
+          "id": "anthropologist",
+          "name": "Anthropologist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=anthropologist"
+        },
+        {
+          "id": "civil-services-officer",
+          "name": "Civil Services Officer",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=civil-services-officer"
+        },
+        {
+          "id": "public-policy-analyst",
+          "name": "Public Policy Analyst",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=public-policy-analyst"
+        },
+        {
+          "id": "social-worker",
+          "name": "Social Worker",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=social-worker"
+        },
+        {
+          "id": "international-relations-specialist",
+          "name": "International Relations Specialist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=international-relations-specialist"
+        },
+        {
+          "id": "economist",
+          "name": "Economist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=economist"
+        },
+        {
+          "id": "geographer",
+          "name": "Geographer",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=geographer"
+        },
+        {
+          "id": "linguist",
+          "name": "Linguist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=linguist"
         }
       ]
     },
@@ -1289,7 +1961,7 @@
       "name": "CMA Foundation",
       "fullName": "Cost and Management Accountancy Foundation",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Foundation",
       "mode": "Professional examination",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -1521,7 +2193,7 @@
       "name": "CPA",
       "fullName": "Certified Public Accountant Examination",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Professional certification",
       "mode": "Professional examination",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -1655,7 +2327,7 @@
       "name": "CS Executive Entrance",
       "fullName": "Company Secretary Executive Entrance Test",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Foundation / executive entrance",
       "mode": "Professional entrance test",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -2019,11 +2691,147 @@
       ]
     },
     {
+      "id": "cybersecurity-certifications",
+      "name": "Cybersecurity Certifications",
+      "fullName": "Cybersecurity and Ethical Hacking Certification Routes",
+      "category": "cybersecurity-ethical-hacking",
+      "domain": "Cybersecurity & Ethical Hacking",
+      "level": "Certificate / diploma / professional certification",
+      "mode": "Online, lab-based, proctored or institute-specific assessment",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://www.nielit.gov.in/",
+      "overview": "Cybersecurity certifications validate skills in networking, ethical hacking, security operations, cloud security, forensics and risk management.",
+      "eligibility": "Beginner certifications may be open after Class 12 or graduation. Advanced certifications may require IT/security experience, labs or prior credentials.",
+      "syllabus": [
+        "Networking",
+        "Linux and operating systems",
+        "Security fundamentals",
+        "Ethical hacking",
+        "Threat analysis",
+        "Digital forensics",
+        "Cloud security"
+      ],
+      "examPattern": "Patterns vary widely. Some use MCQs, some use practical labs, some use online modules and some combine project work with proctored tests.",
+      "admissionOptions": [
+        "Cybersecurity certificate programs",
+        "Ethical hacking and penetration testing certifications",
+        "Digital forensics and incident response courses",
+        "Security operations, cloud security and network security pathways",
+        "Cybersecurity specializations in BCA, B.Tech or diploma programs"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "NIELIT and public skilling platforms",
+        "Cybersecurity training providers",
+        "Universities with cyber programs",
+        "Employers recognizing security credentials"
+      ],
+      "relatedCareers": [
+        {
+          "id": "cybersecurity-analyst",
+          "name": "Cybersecurity Analyst",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=cybersecurity-analyst"
+        },
+        {
+          "id": "ethical-hacker",
+          "name": "Ethical Hacker",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=ethical-hacker"
+        },
+        {
+          "id": "security-architect",
+          "name": "Security Architect",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=security-architect"
+        },
+        {
+          "id": "security-operations-center-analyst",
+          "name": "Security Operations Center Analyst",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=security-operations-center-analyst"
+        },
+        {
+          "id": "digital-forensics-investigator",
+          "name": "Digital Forensics Investigator",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=digital-forensics-investigator"
+        },
+        {
+          "id": "cloud-security-engineer",
+          "name": "Cloud Security Engineer",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=cloud-security-engineer"
+        },
+        {
+          "id": "application-security-engineer",
+          "name": "Application Security Engineer",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=application-security-engineer"
+        },
+        {
+          "id": "network-security-engineer",
+          "name": "Network Security Engineer",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=network-security-engineer"
+        },
+        {
+          "id": "malware-analyst",
+          "name": "Malware Analyst",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=malware-analyst"
+        },
+        {
+          "id": "cyber-law-consultant",
+          "name": "Cyber Law Consultant",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=cyber-law-consultant"
+        },
+        {
+          "id": "incident-response-analyst",
+          "name": "Incident Response Analyst",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=incident-response-analyst"
+        },
+        {
+          "id": "penetration-tester",
+          "name": "Penetration Tester",
+          "domainId": "cybersecurity-ethical-hacking",
+          "domainName": "Cybersecurity & Ethical Hacking",
+          "href": "details.html?domain=cybersecurity-ethical-hacking&career=penetration-tester"
+        }
+      ]
+    },
+    {
       "id": "frm",
       "name": "FRM",
       "fullName": "Financial Risk Manager Certification",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Professional certification",
       "mode": "Professional examination",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -2475,6 +3283,102 @@
       ]
     },
     {
+      "id": "gmat",
+      "name": "GMAT",
+      "fullName": "Graduate Management Admission Test",
+      "category": "management",
+      "domain": "Management",
+      "level": "Postgraduate management",
+      "mode": "Computer-based management aptitude test",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://www.mba.com/exams/gmat-exam",
+      "overview": "GMAT is a management admission test used by many Indian and international business schools for MBA, management and business analytics pathways.",
+      "eligibility": "Eligibility is set by each accepting business school. Candidates should check target institute requirements for graduation, work experience, score validity and application process.",
+      "syllabus": [
+        "Quantitative reasoning",
+        "Verbal reasoning",
+        "Data insights",
+        "Analytical writing where applicable",
+        "Business-school readiness"
+      ],
+      "examPattern": "GMAT is a computer-based aptitude assessment. The exact section structure, score scale and test delivery rules should be checked from the official GMAT page.",
+      "admissionOptions": [
+        "MBA and PGDM programs accepting GMAT scores",
+        "International business-school programs",
+        "Executive MBA and one-year MBA routes where accepted",
+        "Business analytics and management specialization programs"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Business schools",
+        "MBA programs",
+        "Executive management programs",
+        "International management institutes"
+      ],
+      "relatedCareers": []
+    },
+    {
+      "id": "gpat",
+      "name": "GPAT",
+      "fullName": "Graduate Pharmacy Aptitude Test",
+      "category": "medicine",
+      "domain": "Medicine & Healthcare",
+      "level": "Postgraduate pharmacy",
+      "mode": "Computer-based test",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://exams.nta.ac.in/GPAT/",
+      "overview": "GPAT is a postgraduate pharmacy entrance route used for M.Pharm and allied pharmacy admissions at participating institutions.",
+      "eligibility": "Candidates generally need a B.Pharm degree or equivalent pharmacy qualification and must satisfy the latest official eligibility rules.",
+      "syllabus": [
+        "Pharmaceutics",
+        "Pharmaceutical chemistry",
+        "Pharmacology",
+        "Pharmacognosy",
+        "Pharmaceutical analysis",
+        "Biochemistry and microbiology"
+      ],
+      "examPattern": "The exam pattern is notified by the conducting authority and generally assesses core pharmacy knowledge through objective questions.",
+      "admissionOptions": [
+        "M.Pharm programs",
+        "Postgraduate pharmacy specializations",
+        "Pharmaceutical research and industry pathways",
+        "Participating pharmacy college admissions"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Pharmacy colleges",
+        "Participating universities",
+        "Postgraduate pharmacy programs"
+      ],
+      "relatedCareers": []
+    },
+    {
       "id": "icar-aieea",
       "name": "ICAR AIEEA",
       "fullName": "ICAR All India Entrance Examination for Admission",
@@ -2527,6 +3431,83 @@
           "domainId": "medicine",
           "domainName": "Medicine",
           "href": "details.html?domain=medicine&career=veterinarian"
+        },
+        {
+          "id": "agricultural-scientist",
+          "name": "Agricultural Scientist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=agricultural-scientist"
+        },
+        {
+          "id": "agronomist",
+          "name": "Agronomist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=agronomist"
+        },
+        {
+          "id": "horticulturist",
+          "name": "Horticulturist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=horticulturist"
+        },
+        {
+          "id": "food-technologist",
+          "name": "Food Technologist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=food-technologist"
+        },
+        {
+          "id": "dairy-technologist",
+          "name": "Dairy Technologist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=dairy-technologist"
+        },
+        {
+          "id": "fisheries-scientist",
+          "name": "Fisheries Scientist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=fisheries-scientist"
+        },
+        {
+          "id": "forestry-officer",
+          "name": "Forestry Officer",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=forestry-officer"
+        },
+        {
+          "id": "soil-scientist",
+          "name": "Soil Scientist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=soil-scientist"
+        },
+        {
+          "id": "farm-management-specialist",
+          "name": "Farm Management Specialist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=farm-management-specialist"
+        },
+        {
+          "id": "agri-business-manager",
+          "name": "Agri-Business Manager",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=agri-business-manager"
+        },
+        {
+          "id": "plant-breeder",
+          "name": "Plant Breeder",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=plant-breeder"
         }
       ]
     },
@@ -2660,6 +3641,141 @@
           "domainId": "media-communication",
           "domainName": "Media & Communication",
           "href": "details.html?domain=media-communication&career=media-planner"
+        }
+      ]
+    },
+    {
+      "id": "iiser-aptitude-test",
+      "name": "IISER Aptitude Test",
+      "fullName": "IISER Aptitude Test",
+      "category": "pure-sciences-research",
+      "domain": "Pure Sciences & Research",
+      "level": "Undergraduate / integrated science",
+      "mode": "Computer-based test",
+      "frequency": "Usually once a year",
+      "officialWebsite": "https://www.iiseradmission.in/",
+      "overview": "The IISER Aptitude Test is used for admission to IISER science programs as notified by the IISER admissions portal.",
+      "eligibility": "Candidates need Class 12 or equivalent science eligibility and must satisfy the latest IISER admission criteria, subject requirements and category rules.",
+      "syllabus": [
+        "Biology",
+        "Chemistry",
+        "Mathematics",
+        "Physics"
+      ],
+      "examPattern": "The test assesses Class 11 and Class 12 level science across Biology, Chemistry, Mathematics and Physics. The exact question count, marks and counselling rules are published in the information brochure.",
+      "admissionOptions": [
+        "BS-MS dual degree programs at IISERs",
+        "Research-oriented undergraduate science education",
+        "Integrated science pathways in biology, chemistry, mathematics, physics and interdisciplinary sciences",
+        "IISER campus seat allotment based on rank, preferences and rules"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "IISER Berhampur",
+        "IISER Bhopal",
+        "IISER Kolkata",
+        "IISER Mohali",
+        "IISER Pune",
+        "IISER Thiruvananthapuram",
+        "IISER Tirupati"
+      ],
+      "relatedCareers": [
+        {
+          "id": "physicist",
+          "name": "Physicist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=physicist"
+        },
+        {
+          "id": "chemist",
+          "name": "Chemist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=chemist"
+        },
+        {
+          "id": "mathematician",
+          "name": "Mathematician",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=mathematician"
+        },
+        {
+          "id": "statistician",
+          "name": "Statistician",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=statistician"
+        },
+        {
+          "id": "biologist",
+          "name": "Biologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=biologist"
+        },
+        {
+          "id": "microbiologist",
+          "name": "Microbiologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=microbiologist"
+        },
+        {
+          "id": "biochemist",
+          "name": "Biochemist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=biochemist"
+        },
+        {
+          "id": "zoologist",
+          "name": "Zoologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=zoologist"
+        },
+        {
+          "id": "botanist",
+          "name": "Botanist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=botanist"
+        },
+        {
+          "id": "geologist",
+          "name": "Geologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=geologist"
+        },
+        {
+          "id": "astronomer",
+          "name": "Astronomer",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=astronomer"
+        },
+        {
+          "id": "environmental-researcher",
+          "name": "Environmental Researcher",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=environmental-researcher"
         }
       ]
     },
@@ -2821,6 +3937,54 @@
       "relatedCareers": []
     },
     {
+      "id": "institute-entrance",
+      "name": "Institute Entrance",
+      "fullName": "Institute-specific Entrance or Admission Process",
+      "category": "general",
+      "domain": "General",
+      "level": "Course-dependent",
+      "mode": "Varies by institution",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://cbsecareerguidance.in/",
+      "overview": "Institute Entrance is a generic route for colleges or universities that run their own admission test, interview, portfolio review, counselling or merit-list process.",
+      "eligibility": "Eligibility depends on the course and institution. Students must confirm subjects, marks, age, portfolio, interview and document rules from the official admission page.",
+      "syllabus": [
+        "Course-specific aptitude",
+        "Subject knowledge",
+        "General awareness",
+        "Interview or portfolio where applicable",
+        "Official admission instructions"
+      ],
+      "examPattern": "The pattern may be an aptitude test, subject test, interview, counselling process, studio test, portfolio review or merit list depending on the institution.",
+      "admissionOptions": [
+        "University-specific undergraduate admissions",
+        "Institute-specific postgraduate admissions",
+        "Design, management, law, media or technical institute selection routes",
+        "Merit list, counselling, interview or portfolio-based admissions"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Individual colleges",
+        "Private universities",
+        "Autonomous institutes",
+        "Course-specific admission cells"
+      ],
+      "relatedCareers": []
+    },
+    {
       "id": "institute-specific",
       "name": "Institute Specific",
       "fullName": "Institute-specific Admission Process",
@@ -2931,11 +4095,88 @@
       ],
       "relatedCareers": [
         {
+          "id": "biomedical-engineer",
+          "name": "Biomedical Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=biomedical-engineer"
+        },
+        {
+          "id": "telecommunication-engineer",
+          "name": "Telecommunication Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=telecommunication-engineer"
+        },
+        {
+          "id": "structural-engineer",
+          "name": "Structural Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=structural-engineer"
+        },
+        {
+          "id": "geotechnical-engineer",
+          "name": "Geotechnical Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=geotechnical-engineer"
+        },
+        {
+          "id": "energy-engineer",
+          "name": "Energy Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=energy-engineer"
+        },
+        {
+          "id": "nuclear-engineer",
+          "name": "Nuclear Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=nuclear-engineer"
+        },
+        {
+          "id": "textile-engineer",
+          "name": "Textile Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=textile-engineer"
+        },
+        {
+          "id": "food-technology-engineer",
+          "name": "Food Technology Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=food-technology-engineer"
+        },
+        {
+          "id": "ceramic-engineer",
+          "name": "Ceramic Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=ceramic-engineer"
+        },
+        {
+          "id": "instrumentation-engineer",
+          "name": "Instrumentation Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=instrumentation-engineer"
+        },
+        {
           "id": "emergency-medical-technician",
           "name": "Emergency Medical Technician",
           "domainId": "medicine",
           "domainName": "Medicine",
           "href": "details.html?domain=medicine&career=emergency-medical-technician"
+        },
+        {
+          "id": "clinical-research-associate",
+          "name": "Clinical Research Associate",
+          "domainId": "medicine",
+          "domainName": "Medicine",
+          "href": "details.html?domain=medicine&career=clinical-research-associate"
         }
       ]
     },
@@ -3069,6 +4310,140 @@
           "domainId": "management",
           "domainName": "Management",
           "href": "details.html?domain=management&career=retail-manager"
+        }
+      ]
+    },
+    {
+      "id": "iti-admissions",
+      "name": "ITI Admissions",
+      "fullName": "Industrial Training Institute Admissions",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Certificate / trade training",
+      "mode": "State counselling, merit or entrance depending on state",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://dgt.gov.in/",
+      "overview": "ITI admissions lead to trade-based technical training under the vocational training ecosystem. Processes are usually run by state skill/technical education departments.",
+      "eligibility": "Many trades are available after Class 8, Class 10 or Class 12 depending on trade and state rules. Age, reservation and domicile rules vary.",
+      "syllabus": [
+        "Trade theory",
+        "Workshop calculation",
+        "Engineering drawing",
+        "Practical trade skill",
+        "Employability skills",
+        "Safety"
+      ],
+      "examPattern": "Admission may be merit-based or counselling-based. Training includes practical assessment and trade tests as per the trade and training authority.",
+      "admissionOptions": [
+        "Electrician, fitter, welder, machinist and mechanical trades",
+        "Computer operator, electronics and IT trades",
+        "Automotive, refrigeration, plumbing and construction trades",
+        "Apprenticeship and industry entry pathways"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Government ITIs",
+        "Private ITIs",
+        "State skill departments",
+        "DGT-aligned training ecosystem"
+      ],
+      "relatedCareers": [
+        {
+          "id": "electrician",
+          "name": "Electrician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=electrician"
+        },
+        {
+          "id": "plumber",
+          "name": "Plumber",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=plumber"
+        },
+        {
+          "id": "automotive-technician",
+          "name": "Automotive Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=automotive-technician"
+        },
+        {
+          "id": "hvac-technician",
+          "name": "HVAC Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=hvac-technician"
+        },
+        {
+          "id": "welder",
+          "name": "Welder",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=welder"
+        },
+        {
+          "id": "solar-panel-technician",
+          "name": "Solar Panel Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=solar-panel-technician"
+        },
+        {
+          "id": "beauty-and-wellness-professional",
+          "name": "Beauty and Wellness Professional",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=beauty-and-wellness-professional"
+        },
+        {
+          "id": "retail-associate",
+          "name": "Retail Associate",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=retail-associate"
+        },
+        {
+          "id": "logistics-assistant",
+          "name": "Logistics Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=logistics-assistant"
+        },
+        {
+          "id": "medical-assistant",
+          "name": "Medical Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=medical-assistant"
+        },
+        {
+          "id": "lab-assistant",
+          "name": "Lab Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=lab-assistant"
+        },
+        {
+          "id": "graphic-production-operator",
+          "name": "Graphic Production Operator",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=graphic-production-operator"
         }
       ]
     },
@@ -4131,6 +5506,275 @@
       ]
     },
     {
+      "id": "nchm-jee",
+      "name": "NCHM JEE",
+      "fullName": "National Council for Hotel Management Joint Entrance Examination",
+      "category": "hospitality-tourism",
+      "domain": "Hospitality & Tourism",
+      "level": "Undergraduate hospitality",
+      "mode": "Computer-based test",
+      "frequency": "Usually once a year",
+      "officialWebsite": "https://nchm.gov.in/",
+      "overview": "NCHM JEE is the national hotel-management entrance route for admission to hospitality and hotel-administration programs through NCHMCT and participating institutes.",
+      "eligibility": "Usually Class 12 or equivalent with English as a subject, plus age/category rules as notified for the admission year.",
+      "syllabus": [
+        "Numerical ability",
+        "Analytical aptitude",
+        "Reasoning",
+        "English language",
+        "General knowledge",
+        "Current affairs",
+        "Service sector aptitude"
+      ],
+      "examPattern": "The exam is generally an objective computer-based test followed by counselling and institute allotment through the official admission process.",
+      "admissionOptions": [
+        "B.Sc Hospitality and Hotel Administration",
+        "Hospitality administration programs under NCHMCT-affiliated institutes",
+        "Hotel operations, food production, front office and service pathways",
+        "Culinary, tourism and guest-experience career routes"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "NCHMCT-affiliated IHMs",
+        "Participating hotel-management institutes",
+        "Hospitality and hotel-administration programs"
+      ],
+      "relatedCareers": [
+        {
+          "id": "hotel-manager",
+          "name": "Hotel Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=hotel-manager"
+        },
+        {
+          "id": "chef",
+          "name": "Chef",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=chef"
+        },
+        {
+          "id": "food-and-beverage-manager",
+          "name": "Food and Beverage Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=food-and-beverage-manager"
+        },
+        {
+          "id": "front-office-manager",
+          "name": "Front Office Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=front-office-manager"
+        },
+        {
+          "id": "travel-consultant",
+          "name": "Travel Consultant",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=travel-consultant"
+        },
+        {
+          "id": "tour-manager",
+          "name": "Tour Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=tour-manager"
+        },
+        {
+          "id": "event-manager",
+          "name": "Event Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=event-manager"
+        },
+        {
+          "id": "airline-cabin-crew",
+          "name": "Airline Cabin Crew",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=airline-cabin-crew"
+        },
+        {
+          "id": "hospitality-entrepreneur",
+          "name": "Hospitality Entrepreneur",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=hospitality-entrepreneur"
+        },
+        {
+          "id": "resort-manager",
+          "name": "Resort Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=resort-manager"
+        },
+        {
+          "id": "cruise-line-professional",
+          "name": "Cruise Line Professional",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=cruise-line-professional"
+        },
+        {
+          "id": "housekeeping-manager",
+          "name": "Housekeeping Manager",
+          "domainId": "hospitality-tourism",
+          "domainName": "Hospitality & Tourism",
+          "href": "details.html?domain=hospitality-tourism&career=housekeeping-manager"
+        }
+      ]
+    },
+    {
+      "id": "nda",
+      "name": "NDA",
+      "fullName": "National Defence Academy and Naval Academy Examination",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Class 12 officer entry",
+      "mode": "Written examination followed by SSB interview and medical examination",
+      "frequency": "Usually twice a year as notified by UPSC",
+      "officialWebsite": "https://upsc.gov.in/",
+      "overview": "NDA/NA is conducted by UPSC for Class 12-level entry into National Defence Academy and Naval Academy officer-training routes.",
+      "eligibility": "Candidates must meet age, nationality, gender, marital status, education and physical/medical standards. Mathematics and Physics/Chemistry requirements apply for some wings as notified.",
+      "syllabus": [
+        "Mathematics",
+        "English",
+        "General Knowledge",
+        "Science",
+        "History",
+        "Geography",
+        "Current events",
+        "Officer aptitude"
+      ],
+      "examPattern": "The written exam includes Mathematics and General Ability Test papers. Shortlisted candidates attend SSB interview and medical examination before final merit.",
+      "admissionOptions": [
+        "National Defence Academy officer training for Army, Navy and Air Force wings",
+        "Naval Academy route where notified",
+        "Armed forces officer career after training and commissioning"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "National Defence Academy",
+        "Indian Naval Academy",
+        "UPSC defence entry process",
+        "Indian Armed Forces"
+      ],
+      "relatedCareers": [
+        {
+          "id": "army-officer",
+          "name": "Army Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=army-officer"
+        },
+        {
+          "id": "navy-officer",
+          "name": "Navy Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=navy-officer"
+        },
+        {
+          "id": "air-force-officer",
+          "name": "Air Force Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=air-force-officer"
+        },
+        {
+          "id": "police-officer",
+          "name": "Police Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=police-officer"
+        },
+        {
+          "id": "ias-officer",
+          "name": "IAS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ias-officer"
+        },
+        {
+          "id": "ips-officer",
+          "name": "IPS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ips-officer"
+        },
+        {
+          "id": "ifs-officer",
+          "name": "IFS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ifs-officer"
+        },
+        {
+          "id": "defence-scientist",
+          "name": "Defence Scientist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=defence-scientist"
+        },
+        {
+          "id": "paramilitary-officer",
+          "name": "Paramilitary Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=paramilitary-officer"
+        },
+        {
+          "id": "disaster-management-specialist",
+          "name": "Disaster Management Specialist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=disaster-management-specialist"
+        },
+        {
+          "id": "intelligence-analyst",
+          "name": "Intelligence Analyst",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=intelligence-analyst"
+        },
+        {
+          "id": "fire-safety-officer",
+          "name": "Fire Safety Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=fire-safety-officer"
+        }
+      ]
+    },
+    {
       "id": "neet",
       "name": "NEET",
       "fullName": "National Eligibility cum Entrance Test",
@@ -4410,6 +6054,137 @@
           "domainId": "medicine",
           "domainName": "Medicine",
           "href": "details.html?domain=medicine&career=radiographer"
+        }
+      ]
+    },
+    {
+      "id": "nest",
+      "name": "NEST",
+      "fullName": "National Entrance Screening Test",
+      "category": "pure-sciences-research",
+      "domain": "Pure Sciences & Research",
+      "level": "Undergraduate / integrated MSc",
+      "mode": "Computer-based test",
+      "frequency": "Usually once a year",
+      "officialWebsite": "https://www.nestexam.in/",
+      "overview": "NEST is used for admission to integrated science programs at NISER Bhubaneswar and UM-DAE CEBS Mumbai.",
+      "eligibility": "Candidates need Class 12 science eligibility and must meet age, marks, category and subject rules in the latest NEST brochure.",
+      "syllabus": [
+        "Biology",
+        "Chemistry",
+        "Mathematics",
+        "Physics"
+      ],
+      "examPattern": "The test covers core science subjects and uses the marking/section rules notified for the current year. Admission follows rank, seat availability and counselling rules.",
+      "admissionOptions": [
+        "Integrated MSc programs at NISER Bhubaneswar",
+        "Integrated MSc programs at UM-DAE CEBS Mumbai",
+        "Research-oriented physics, chemistry, biology and mathematics pathways",
+        "Science research careers leading toward postgraduate and doctoral study"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "NISER Bhubaneswar",
+        "UM-DAE CEBS Mumbai",
+        "Participating science research programs"
+      ],
+      "relatedCareers": [
+        {
+          "id": "physicist",
+          "name": "Physicist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=physicist"
+        },
+        {
+          "id": "chemist",
+          "name": "Chemist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=chemist"
+        },
+        {
+          "id": "mathematician",
+          "name": "Mathematician",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=mathematician"
+        },
+        {
+          "id": "statistician",
+          "name": "Statistician",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=statistician"
+        },
+        {
+          "id": "biologist",
+          "name": "Biologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=biologist"
+        },
+        {
+          "id": "microbiologist",
+          "name": "Microbiologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=microbiologist"
+        },
+        {
+          "id": "biochemist",
+          "name": "Biochemist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=biochemist"
+        },
+        {
+          "id": "zoologist",
+          "name": "Zoologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=zoologist"
+        },
+        {
+          "id": "botanist",
+          "name": "Botanist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=botanist"
+        },
+        {
+          "id": "geologist",
+          "name": "Geologist",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=geologist"
+        },
+        {
+          "id": "astronomer",
+          "name": "Astronomer",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=astronomer"
+        },
+        {
+          "id": "environmental-researcher",
+          "name": "Environmental Researcher",
+          "domainId": "pure-sciences-research",
+          "domainName": "Pure Sciences & Research",
+          "href": "details.html?domain=pure-sciences-research&career=environmental-researcher"
         }
       ]
     },
@@ -4813,11 +6588,142 @@
       ]
     },
     {
+      "id": "nimcet-for-mca",
+      "name": "NIMCET for MCA",
+      "fullName": "NIT MCA Common Entrance Test",
+      "category": "computer-applications-it",
+      "domain": "Computer Applications & IT",
+      "level": "Postgraduate MCA",
+      "mode": "Computer-based test",
+      "frequency": "Usually once a year",
+      "officialWebsite": "https://nimcet.admissions.nic.in/",
+      "overview": "NIMCET is the national-level entrance test for admission to MCA programs at participating NITs and some IIITs.",
+      "eligibility": "Candidates usually need a bachelor's degree with mathematics/statistics or a related requirement as notified, plus qualifying marks and category rules.",
+      "syllabus": [
+        "Mathematics",
+        "Analytical ability and logical reasoning",
+        "Computer awareness",
+        "General English"
+      ],
+      "examPattern": "NIMCET is a computer-based test. Admission is based on rank, choices and counselling rules for participating institutes.",
+      "admissionOptions": [
+        "MCA programs at participating NITs",
+        "MCA programs at participating IIITs where notified",
+        "Software development, database, cloud, networking and IT career pathways",
+        "Postgraduate computer applications education"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Participating NITs",
+        "Participating IIITs",
+        "MCA admission counselling"
+      ],
+      "relatedCareers": [
+        {
+          "id": "bca-developer",
+          "name": "BCA Developer",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=bca-developer"
+        },
+        {
+          "id": "web-developer",
+          "name": "Web Developer",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=web-developer"
+        },
+        {
+          "id": "mobile-app-developer",
+          "name": "Mobile App Developer",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=mobile-app-developer"
+        },
+        {
+          "id": "cloud-computing-specialist",
+          "name": "Cloud Computing Specialist",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=cloud-computing-specialist"
+        },
+        {
+          "id": "network-administrator",
+          "name": "Network Administrator",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=network-administrator"
+        },
+        {
+          "id": "database-administrator",
+          "name": "Database Administrator",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=database-administrator"
+        },
+        {
+          "id": "systems-analyst",
+          "name": "Systems Analyst",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=systems-analyst"
+        },
+        {
+          "id": "it-support-specialist",
+          "name": "IT Support Specialist",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=it-support-specialist"
+        },
+        {
+          "id": "devops-engineer",
+          "name": "DevOps Engineer",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=devops-engineer"
+        },
+        {
+          "id": "qa-tester",
+          "name": "QA Tester",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=qa-tester"
+        },
+        {
+          "id": "ui-developer",
+          "name": "UI Developer",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=ui-developer"
+        },
+        {
+          "id": "erp-consultant",
+          "name": "ERP Consultant",
+          "domainId": "computer-applications-it",
+          "domainName": "Computer Applications & IT",
+          "href": "details.html?domain=computer-applications-it&career=erp-consultant"
+        }
+      ]
+    },
+    {
       "id": "nism-certifications",
       "name": "NISM Certifications",
       "fullName": "National Institute of Securities Markets Certifications",
       "category": "finance",
-      "domain": "General",
+      "domain": "Commerce & Finance",
       "level": "Certification",
       "mode": "Certification examination",
       "frequency": "Usually once a year or as announced by the conducting body",
@@ -5127,6 +7033,140 @@
       "relatedCareers": []
     },
     {
+      "id": "nsqf-certifications",
+      "name": "NSQF Certifications",
+      "fullName": "National Skills Qualification Framework Aligned Certifications",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Skill certificate levels",
+      "mode": "Training assessment, practical test or certification process",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/",
+      "overview": "NSQF-aligned certifications organize skill qualifications by competency levels and learning outcomes across vocational sectors.",
+      "eligibility": "Eligibility depends on the qualification level, job role and training provider. Some routes are open after school; others require prior training or work experience.",
+      "syllabus": [
+        "Job role competencies",
+        "Practical skill tasks",
+        "Safety",
+        "Employability skills",
+        "Trade theory",
+        "Assessment standards"
+      ],
+      "examPattern": "Assessment may include theory, viva, practical demonstration, workplace assessment or digital testing depending on the qualification pack.",
+      "admissionOptions": [
+        "Short-term skilling certificates",
+        "Sector Skill Council job-role certifications",
+        "B.Voc or diploma pathways with NSQF alignment",
+        "Apprenticeship and employability-linked training"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Skill training providers",
+        "Sector Skill Councils",
+        "NSQF-aligned programs",
+        "Employers using skill qualification levels"
+      ],
+      "relatedCareers": [
+        {
+          "id": "electrician",
+          "name": "Electrician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=electrician"
+        },
+        {
+          "id": "plumber",
+          "name": "Plumber",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=plumber"
+        },
+        {
+          "id": "automotive-technician",
+          "name": "Automotive Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=automotive-technician"
+        },
+        {
+          "id": "hvac-technician",
+          "name": "HVAC Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=hvac-technician"
+        },
+        {
+          "id": "welder",
+          "name": "Welder",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=welder"
+        },
+        {
+          "id": "solar-panel-technician",
+          "name": "Solar Panel Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=solar-panel-technician"
+        },
+        {
+          "id": "beauty-and-wellness-professional",
+          "name": "Beauty and Wellness Professional",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=beauty-and-wellness-professional"
+        },
+        {
+          "id": "retail-associate",
+          "name": "Retail Associate",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=retail-associate"
+        },
+        {
+          "id": "logistics-assistant",
+          "name": "Logistics Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=logistics-assistant"
+        },
+        {
+          "id": "medical-assistant",
+          "name": "Medical Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=medical-assistant"
+        },
+        {
+          "id": "lab-assistant",
+          "name": "Lab Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=lab-assistant"
+        },
+        {
+          "id": "graphic-production-operator",
+          "name": "Graphic Production Operator",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=graphic-production-operator"
+        }
+      ]
+    },
+    {
       "id": "physical-education-tests",
       "name": "Physical Education Tests",
       "fullName": "Physical Education Entrance Tests",
@@ -5256,6 +7296,139 @@
           "domainId": "sports",
           "domainName": "Sports",
           "href": "details.html?domain=sports&career=strength-and-conditioning-coach"
+        }
+      ]
+    },
+    {
+      "id": "polytechnic-entrance-tests",
+      "name": "Polytechnic Entrance Tests",
+      "fullName": "State Polytechnic Entrance and Diploma Admission Tests",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Diploma after Class 10 or Class 12",
+      "mode": "State entrance, merit list or counselling depending on state",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://www.aicte-india.org/",
+      "overview": "Polytechnic entrance tests and counselling routes are used for admission into diploma engineering, technology and applied technical programs.",
+      "eligibility": "Usually Class 10 with mathematics and science for first-year diploma entry; Class 12 or ITI/diploma rules may apply for lateral entry as notified by each state.",
+      "syllabus": [
+        "Mathematics",
+        "Science",
+        "Reasoning",
+        "English",
+        "General aptitude"
+      ],
+      "examPattern": "Pattern varies by state. Some states conduct objective entrance tests, while others use qualifying-exam merit and counselling.",
+      "admissionOptions": [
+        "Diploma in civil, mechanical, electrical, electronics, computer and allied engineering",
+        "Diploma in pharmacy or applied technical programs where offered",
+        "Lateral-entry pathways toward B.Tech/B.E.",
+        "State government and private polytechnic college admission"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "State polytechnic colleges",
+        "Government polytechnics",
+        "Private diploma institutes",
+        "State technical education boards"
+      ],
+      "relatedCareers": [
+        {
+          "id": "electrician",
+          "name": "Electrician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=electrician"
+        },
+        {
+          "id": "plumber",
+          "name": "Plumber",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=plumber"
+        },
+        {
+          "id": "automotive-technician",
+          "name": "Automotive Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=automotive-technician"
+        },
+        {
+          "id": "hvac-technician",
+          "name": "HVAC Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=hvac-technician"
+        },
+        {
+          "id": "welder",
+          "name": "Welder",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=welder"
+        },
+        {
+          "id": "solar-panel-technician",
+          "name": "Solar Panel Technician",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=solar-panel-technician"
+        },
+        {
+          "id": "beauty-and-wellness-professional",
+          "name": "Beauty and Wellness Professional",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=beauty-and-wellness-professional"
+        },
+        {
+          "id": "retail-associate",
+          "name": "Retail Associate",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=retail-associate"
+        },
+        {
+          "id": "logistics-assistant",
+          "name": "Logistics Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=logistics-assistant"
+        },
+        {
+          "id": "medical-assistant",
+          "name": "Medical Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=medical-assistant"
+        },
+        {
+          "id": "lab-assistant",
+          "name": "Lab Assistant",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=lab-assistant"
+        },
+        {
+          "id": "graphic-production-operator",
+          "name": "Graphic Production Operator",
+          "domainId": "vocational-skills",
+          "domainName": "Vocational & Skilled Careers",
+          "href": "details.html?domain=vocational-skills&career=graphic-production-operator"
         }
       ]
     },
@@ -5897,6 +8070,273 @@
       ]
     },
     {
+      "id": "ssc-exams",
+      "name": "SSC Exams",
+      "fullName": "Staff Selection Commission Examinations",
+      "category": "defence-public-services",
+      "domain": "Defence & Public Services",
+      "level": "Class 10 / Class 12 / graduate recruitment depending on exam",
+      "mode": "Computer-based tests with skill, physical or document stages where applicable",
+      "frequency": "Multiple exams across the year as notified by SSC",
+      "officialWebsite": "https://ssc.gov.in/",
+      "overview": "SSC conducts central government recruitment examinations such as CGL, CHSL, MTS, JE, GD Constable, Stenographer and Selection Post.",
+      "eligibility": "Eligibility depends on the exam. Routes may require Class 10, Class 12, graduation, technical diploma/degree, age limits and physical standards for some posts.",
+      "syllabus": [
+        "General Intelligence and Reasoning",
+        "Quantitative Aptitude",
+        "English",
+        "General Awareness",
+        "Subject knowledge for technical posts"
+      ],
+      "examPattern": "SSC exams generally use computer-based tiers. Some posts include descriptive papers, skill tests, typing tests, physical tests, medical tests and document verification.",
+      "admissionOptions": [
+        "Central government clerical, assistant and inspector-level posts through CGL/CHSL/MTS routes",
+        "Junior Engineer and technical recruitment routes",
+        "Constable GD and other uniformed-force recruitment routes",
+        "Stenographer, translator and selection-post recruitment pathways"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "Staff Selection Commission",
+        "Central government departments",
+        "CAPFs and other notified organizations",
+        "Technical and non-technical government posts"
+      ],
+      "relatedCareers": [
+        {
+          "id": "army-officer",
+          "name": "Army Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=army-officer"
+        },
+        {
+          "id": "navy-officer",
+          "name": "Navy Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=navy-officer"
+        },
+        {
+          "id": "air-force-officer",
+          "name": "Air Force Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=air-force-officer"
+        },
+        {
+          "id": "police-officer",
+          "name": "Police Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=police-officer"
+        },
+        {
+          "id": "ias-officer",
+          "name": "IAS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ias-officer"
+        },
+        {
+          "id": "ips-officer",
+          "name": "IPS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ips-officer"
+        },
+        {
+          "id": "ifs-officer",
+          "name": "IFS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ifs-officer"
+        },
+        {
+          "id": "defence-scientist",
+          "name": "Defence Scientist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=defence-scientist"
+        },
+        {
+          "id": "paramilitary-officer",
+          "name": "Paramilitary Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=paramilitary-officer"
+        },
+        {
+          "id": "disaster-management-specialist",
+          "name": "Disaster Management Specialist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=disaster-management-specialist"
+        },
+        {
+          "id": "intelligence-analyst",
+          "name": "Intelligence Analyst",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=intelligence-analyst"
+        },
+        {
+          "id": "fire-safety-officer",
+          "name": "Fire Safety Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=fire-safety-officer"
+        }
+      ]
+    },
+    {
+      "id": "state-agriculture-entrance-tests",
+      "name": "State Agriculture Entrance Tests",
+      "fullName": "State Agriculture University Entrance Tests",
+      "category": "agriculture-environment",
+      "domain": "Agriculture & Environment",
+      "level": "Undergraduate / postgraduate agriculture",
+      "mode": "State entrance, university entrance, CUET/ICAR route or counselling depending on state",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://icar.nta.nic.in/",
+      "overview": "State agriculture entrance tests and counselling processes admit students to agriculture, horticulture, forestry, fisheries, dairy, food technology and allied programs.",
+      "eligibility": "Usually Class 12 with science/agriculture subjects for undergraduate programs. State domicile, category, marks and subject rules vary.",
+      "syllabus": [
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Mathematics",
+        "Agriculture",
+        "General aptitude"
+      ],
+      "examPattern": "State patterns vary. Students should check the target state agriculture university or counselling authority for subject choice, marks and counselling rules.",
+      "admissionOptions": [
+        "B.Sc Agriculture and allied science programs",
+        "Horticulture, forestry, fisheries and dairy technology programs",
+        "Food technology and agricultural engineering pathways where offered",
+        "State agriculture university and affiliated college admissions"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "State agricultural universities",
+        "Agriculture colleges",
+        "Horticulture and forestry colleges",
+        "Food and dairy technology institutes"
+      ],
+      "relatedCareers": [
+        {
+          "id": "agricultural-scientist",
+          "name": "Agricultural Scientist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=agricultural-scientist"
+        },
+        {
+          "id": "agronomist",
+          "name": "Agronomist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=agronomist"
+        },
+        {
+          "id": "horticulturist",
+          "name": "Horticulturist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=horticulturist"
+        },
+        {
+          "id": "food-technologist",
+          "name": "Food Technologist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=food-technologist"
+        },
+        {
+          "id": "dairy-technologist",
+          "name": "Dairy Technologist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=dairy-technologist"
+        },
+        {
+          "id": "fisheries-scientist",
+          "name": "Fisheries Scientist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=fisheries-scientist"
+        },
+        {
+          "id": "forestry-officer",
+          "name": "Forestry Officer",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=forestry-officer"
+        },
+        {
+          "id": "soil-scientist",
+          "name": "Soil Scientist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=soil-scientist"
+        },
+        {
+          "id": "farm-management-specialist",
+          "name": "Farm Management Specialist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=farm-management-specialist"
+        },
+        {
+          "id": "agri-business-manager",
+          "name": "Agri-Business Manager",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=agri-business-manager"
+        },
+        {
+          "id": "plant-breeder",
+          "name": "Plant Breeder",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=plant-breeder"
+        },
+        {
+          "id": "seed-technologist",
+          "name": "Seed Technologist",
+          "domainId": "agriculture-environment",
+          "domainName": "Agriculture & Environment",
+          "href": "details.html?domain=agriculture-environment&career=seed-technologist"
+        }
+      ]
+    },
+    {
       "id": "state-law-entrance-tests",
       "name": "State Law Entrance Tests",
       "fullName": "State Law Entrance Tests",
@@ -5998,6 +8438,372 @@
           "domainId": "law",
           "domainName": "Law",
           "href": "details.html?domain=law&career=litigation-specialist"
+        }
+      ]
+    },
+    {
+      "id": "state-pharmacy-entrance",
+      "name": "State Pharmacy Entrance",
+      "fullName": "State Pharmacy Entrance and Counselling Routes",
+      "category": "medicine",
+      "domain": "Medicine & Healthcare",
+      "level": "Undergraduate / postgraduate pharmacy depending on state",
+      "mode": "State entrance, merit list or counselling depending on authority",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://www.pci.nic.in/",
+      "overview": "State pharmacy entrance routes are used for B.Pharm, D.Pharm, Pharm.D, M.Pharm and allied pharmacy admissions in state institutions and participating private colleges.",
+      "eligibility": "Eligibility varies by course. B.Pharm and Pharm.D routes commonly require Class 12 with science subjects, while M.Pharm requires a pharmacy degree and may use GPAT or state criteria.",
+      "syllabus": [
+        "Physics",
+        "Chemistry",
+        "Biology or Mathematics",
+        "Pharmacy basics for PG routes",
+        "State counselling rules"
+      ],
+      "examPattern": "Some states use entrance tests and others use merit/counselling. Students should check the current state pharmacy admission authority and target college.",
+      "admissionOptions": [
+        "B.Pharm",
+        "D.Pharm",
+        "Pharm.D",
+        "M.Pharm where state counselling applies",
+        "State pharmacy college admissions"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "State pharmacy colleges",
+        "Private pharmacy institutes",
+        "State counselling authorities",
+        "Participating universities"
+      ],
+      "relatedCareers": []
+    },
+    {
+      "id": "state-polytechnic-entrance",
+      "name": "State Polytechnic Entrance",
+      "fullName": "State Polytechnic Entrance",
+      "category": "vocational-skills",
+      "domain": "Vocational & Skilled Careers",
+      "level": "Diploma after Class 10 or Class 12",
+      "mode": "State entrance, merit list or counselling depending on state",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://www.aicte-india.org/",
+      "overview": "State Polytechnic Entrance routes are used for admission to diploma engineering, technology and applied technical programs through state technical education boards.",
+      "eligibility": "Usually Class 10 with mathematics and science for first-year diploma entry. Class 12, ITI or diploma rules may apply for lateral-entry routes.",
+      "syllabus": [
+        "Mathematics",
+        "Science",
+        "Reasoning",
+        "English",
+        "General aptitude"
+      ],
+      "examPattern": "Pattern varies by state. It may be an objective entrance test or a merit/counselling process based on qualifying examination marks.",
+      "admissionOptions": [
+        "Diploma engineering programs",
+        "Applied technical diploma programs",
+        "Government and private polytechnic admissions",
+        "Lateral-entry pathways to B.Tech/B.E. where allowed"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "State polytechnics",
+        "Government diploma colleges",
+        "Private polytechnic institutes",
+        "State technical education boards"
+      ],
+      "relatedCareers": []
+    },
+    {
+      "id": "state-psc",
+      "name": "State PSC",
+      "fullName": "State Public Service Commission Examinations",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "Prelims, mains and interview or state-notified pattern",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://upsc.gov.in/",
+      "overview": "State PSC examinations recruit officers and staff for state administrative, police, revenue, education and allied services.",
+      "eligibility": "Usually graduation for state civil service exams, plus age, domicile/language/category rules as notified by the state commission.",
+      "syllabus": [
+        "State-specific general studies",
+        "Indian polity",
+        "History",
+        "Geography",
+        "Economy",
+        "Current affairs",
+        "Reasoning",
+        "Optional subjects where applicable"
+      ],
+      "examPattern": "Most state PSC routes include prelims, mains and interview, but exact papers, language requirements and marking rules vary by state.",
+      "admissionOptions": [
+        "State administrative services",
+        "State police and revenue services",
+        "State education, cooperative, labour or allied services",
+        "Local governance and public administration careers"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "State Public Service Commissions",
+        "State government departments",
+        "State civil services"
+      ],
+      "relatedCareers": [
+        {
+          "id": "army-officer",
+          "name": "Army Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=army-officer"
+        },
+        {
+          "id": "navy-officer",
+          "name": "Navy Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=navy-officer"
+        },
+        {
+          "id": "air-force-officer",
+          "name": "Air Force Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=air-force-officer"
+        },
+        {
+          "id": "police-officer",
+          "name": "Police Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=police-officer"
+        },
+        {
+          "id": "ias-officer",
+          "name": "IAS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ias-officer"
+        },
+        {
+          "id": "ips-officer",
+          "name": "IPS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ips-officer"
+        },
+        {
+          "id": "ifs-officer",
+          "name": "IFS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ifs-officer"
+        },
+        {
+          "id": "defence-scientist",
+          "name": "Defence Scientist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=defence-scientist"
+        },
+        {
+          "id": "paramilitary-officer",
+          "name": "Paramilitary Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=paramilitary-officer"
+        },
+        {
+          "id": "disaster-management-specialist",
+          "name": "Disaster Management Specialist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=disaster-management-specialist"
+        },
+        {
+          "id": "intelligence-analyst",
+          "name": "Intelligence Analyst",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=intelligence-analyst"
+        },
+        {
+          "id": "fire-safety-officer",
+          "name": "Fire Safety Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=fire-safety-officer"
+        }
+      ]
+    },
+    {
+      "id": "state-public-service-exams",
+      "name": "State Public Service Exams",
+      "fullName": "State Public Service Examinations",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "State-notified recruitment examination",
+      "frequency": "Usually once a year or as announced by the conducting body",
+      "officialWebsite": "https://upsc.gov.in/",
+      "overview": "State public service exams are conducted by individual state commissions for state government services and administrative roles.",
+      "eligibility": "Usually graduation, with state-specific age, language, domicile and reservation rules. Students must read the exact state notification.",
+      "syllabus": [
+        "State current affairs",
+        "Indian and state history",
+        "Polity",
+        "Geography",
+        "Economy",
+        "General science",
+        "Aptitude"
+      ],
+      "examPattern": "Pattern varies by state, but commonly includes preliminary screening, descriptive mains and interview/personality test.",
+      "admissionOptions": [
+        "State civil service officer roles",
+        "State police, revenue and administrative services",
+        "State departmental officer posts",
+        "Policy, governance and district-administration pathways"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "State PSCs",
+        "State government departments",
+        "Public administration services"
+      ],
+      "relatedCareers": [
+        {
+          "id": "sociologist",
+          "name": "Sociologist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=sociologist"
+        },
+        {
+          "id": "political-scientist",
+          "name": "Political Scientist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=political-scientist"
+        },
+        {
+          "id": "historian",
+          "name": "Historian",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=historian"
+        },
+        {
+          "id": "archaeologist",
+          "name": "Archaeologist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=archaeologist"
+        },
+        {
+          "id": "anthropologist",
+          "name": "Anthropologist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=anthropologist"
+        },
+        {
+          "id": "civil-services-officer",
+          "name": "Civil Services Officer",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=civil-services-officer"
+        },
+        {
+          "id": "public-policy-analyst",
+          "name": "Public Policy Analyst",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=public-policy-analyst"
+        },
+        {
+          "id": "social-worker",
+          "name": "Social Worker",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=social-worker"
+        },
+        {
+          "id": "international-relations-specialist",
+          "name": "International Relations Specialist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=international-relations-specialist"
+        },
+        {
+          "id": "economist",
+          "name": "Economist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=economist"
+        },
+        {
+          "id": "geographer",
+          "name": "Geographer",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=geographer"
+        },
+        {
+          "id": "linguist",
+          "name": "Linguist",
+          "domainId": "humanities-social-sciences",
+          "domainName": "Humanities & Social Sciences",
+          "href": "details.html?domain=humanities-social-sciences&career=linguist"
         }
       ]
     },
@@ -6451,6 +9257,76 @@
       ],
       "relatedCareers": [
         {
+          "id": "biomedical-engineer",
+          "name": "Biomedical Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=biomedical-engineer"
+        },
+        {
+          "id": "telecommunication-engineer",
+          "name": "Telecommunication Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=telecommunication-engineer"
+        },
+        {
+          "id": "structural-engineer",
+          "name": "Structural Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=structural-engineer"
+        },
+        {
+          "id": "geotechnical-engineer",
+          "name": "Geotechnical Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=geotechnical-engineer"
+        },
+        {
+          "id": "energy-engineer",
+          "name": "Energy Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=energy-engineer"
+        },
+        {
+          "id": "nuclear-engineer",
+          "name": "Nuclear Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=nuclear-engineer"
+        },
+        {
+          "id": "textile-engineer",
+          "name": "Textile Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=textile-engineer"
+        },
+        {
+          "id": "food-technology-engineer",
+          "name": "Food Technology Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=food-technology-engineer"
+        },
+        {
+          "id": "ceramic-engineer",
+          "name": "Ceramic Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=ceramic-engineer"
+        },
+        {
+          "id": "instrumentation-engineer",
+          "name": "Instrumentation Engineer",
+          "domainId": "engineering",
+          "domainName": "Engineering",
+          "href": "details.html?domain=engineering&career=instrumentation-engineer"
+        },
+        {
           "id": "radiographer",
           "name": "Radiographer",
           "domainId": "medicine",
@@ -6458,81 +9334,149 @@
           "href": "details.html?domain=medicine&career=radiographer"
         },
         {
-          "id": "data-scientist",
-          "name": "Data Scientist",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=data-scientist"
+          "id": "clinical-research-associate",
+          "name": "Clinical Research Associate",
+          "domainId": "medicine",
+          "domainName": "Medicine",
+          "href": "details.html?domain=medicine&career=clinical-research-associate"
+        }
+      ]
+    },
+    {
+      "id": "upsc-cse",
+      "name": "UPSC CSE",
+      "fullName": "Union Public Service Commission Civil Services Examination",
+      "category": "humanities-social-sciences",
+      "domain": "Humanities & Social Sciences",
+      "level": "Graduate recruitment",
+      "mode": "Prelims, mains and personality test",
+      "frequency": "Usually once a year",
+      "officialWebsite": "https://upsc.gov.in/",
+      "overview": "UPSC CSE is the national civil services examination for IAS, IPS, IFS and other central services. It is one of India's major public-service recruitment routes.",
+      "eligibility": "Candidates usually need a bachelor's degree and must meet UPSC rules on age, attempts, nationality and category relaxation.",
+      "syllabus": [
+        "General Studies",
+        "CSAT",
+        "Essay",
+        "Indian heritage and history",
+        "Governance",
+        "Economy",
+        "Environment",
+        "Ethics",
+        "Optional subject"
+      ],
+      "examPattern": "The exam has objective prelims, descriptive mains and personality test. Final allocation depends on total marks, service preference, rank, category and vacancies.",
+      "admissionOptions": [
+        "Indian Administrative Service",
+        "Indian Police Service",
+        "Indian Foreign Service",
+        "Indian Revenue Service and other central services",
+        "Policy, governance, diplomacy and public administration careers"
+      ],
+      "applicationProcess": [
+        "Check the latest official notification.",
+        "Confirm eligibility for the selected course or institution.",
+        "Register online and fill the application form.",
+        "Upload required documents and pay the application fee.",
+        "Download admit card and follow exam-day instructions."
+      ],
+      "preparationTips": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "acceptedBy": [
+        "UPSC",
+        "Government of India",
+        "All India Services",
+        "Central civil services"
+      ],
+      "relatedCareers": [
+        {
+          "id": "army-officer",
+          "name": "Army Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=army-officer"
         },
         {
-          "id": "artificial-intelligence-engineer",
-          "name": "Artificial Intelligence Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=artificial-intelligence-engineer"
+          "id": "navy-officer",
+          "name": "Navy Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=navy-officer"
         },
         {
-          "id": "machine-learning-engineer",
-          "name": "Machine Learning Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=machine-learning-engineer"
+          "id": "air-force-officer",
+          "name": "Air Force Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=air-force-officer"
         },
         {
-          "id": "data-analyst",
-          "name": "Data Analyst",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=data-analyst"
+          "id": "police-officer",
+          "name": "Police Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=police-officer"
         },
         {
-          "id": "business-intelligence-analyst",
-          "name": "Business Intelligence Analyst",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=business-intelligence-analyst"
+          "id": "ias-officer",
+          "name": "IAS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ias-officer"
         },
         {
-          "id": "data-engineer",
-          "name": "Data Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=data-engineer"
+          "id": "ips-officer",
+          "name": "IPS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ips-officer"
         },
         {
-          "id": "nlp-engineer",
-          "name": "NLP Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=nlp-engineer"
+          "id": "ifs-officer",
+          "name": "IFS Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=ifs-officer"
         },
         {
-          "id": "computer-vision-engineer",
-          "name": "Computer Vision Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=computer-vision-engineer"
+          "id": "defence-scientist",
+          "name": "Defence Scientist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=defence-scientist"
         },
         {
-          "id": "ai-product-manager",
-          "name": "AI Product Manager",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=ai-product-manager"
+          "id": "paramilitary-officer",
+          "name": "Paramilitary Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=paramilitary-officer"
         },
         {
-          "id": "robotics-ai-engineer",
-          "name": "Robotics AI Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=robotics-ai-engineer"
+          "id": "disaster-management-specialist",
+          "name": "Disaster Management Specialist",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=disaster-management-specialist"
         },
         {
-          "id": "deep-learning-engineer",
-          "name": "Deep Learning Engineer",
-          "domainId": "ai-data-science",
-          "domainName": "AI & Data Science",
-          "href": "details.html?domain=ai-data-science&career=deep-learning-engineer"
+          "id": "intelligence-analyst",
+          "name": "Intelligence Analyst",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=intelligence-analyst"
+        },
+        {
+          "id": "fire-safety-officer",
+          "name": "Fire Safety Officer",
+          "domainId": "defence-public-services",
+          "domainName": "Defence & Public Services",
+          "href": "details.html?domain=defence-public-services&career=fire-safety-officer"
         }
       ]
     },

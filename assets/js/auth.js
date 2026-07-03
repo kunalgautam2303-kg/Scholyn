@@ -1,5 +1,6 @@
 "use strict";
 
+<<<<<<< Updated upstream
 (() => {
     const FIREBASE_VERSION = "10.12.5";
     const scriptUrl = document.currentScript ? document.currentScript.src : new URL("../assets/js/auth.js", window.location.href).href;
@@ -425,3 +426,732 @@
         return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 })();
+=======
+document.addEventListener("DOMContentLoaded", () => {
+    wirePasswordToggles();
+    wireConditionalFields();
+    wireRoleSelectionLinks();
+    wireGoogleSignIn();
+    setupProfileCompletionMode();
+
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", async event => {
+            const action = form.getAttribute("action");
+
+            if (action && action !== "#") return;
+
+            event.preventDefault();
+            await handleAuthSubmit(form);
+        });
+    });
+});
+
+const authRoutes = {
+    loginForm: "../index.html",
+    adminRegisterForm: "../index.html",
+    studentRegisterForm: "../index.html",
+    schoolRegisterForm: "../index.html",
+    counselorRegisterForm: "../index.html"
+};
+
+const AUTH_DASHBOARD_STORE_KEY = "scholynDashboardStore.v1";
+const AUTH_DEMO_SCHOOL = {
+    id: "school-dps-dwarka",
+    name: "Delhi Public School Dwarka",
+    schoolCode: "SCH-4728",
+    approvalStatus: "Approved",
+    subscription: "Free - Career Fair Eligible",
+    counselorIds: ["counselor-ria"]
+};
+
+async function handleAuthSubmit(form) {
+    setFormBusy(form, true);
+
+    try {
+        await handlePrototypeSubmit(form);
+    }
+    catch (error) {
+        showFormMessage(form, formatAuthError(error));
+    }
+    finally {
+        setFormBusy(form, false);
+    }
+}
+
+function wireGoogleSignIn() {
+    document.querySelectorAll(".google-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+            const form = button.closest("form") || document.getElementById("loginForm");
+            if (!form) return;
+
+            setButtonBusy(button, true, "Opening Google...");
+
+            try {
+                const backend = await getScholynBackend();
+
+                if (!backend?.signInWithGoogle) {
+                    throw new Error("Google sign-in is not available on this setup.");
+                }
+
+                const session = await backend.signInWithGoogle();
+                savePrototypeSession(form, session);
+                window.location.href = getRouteForSession("loginForm", session);
+            }
+            catch (error) {
+                showFormMessage(form, formatAuthError(error));
+            }
+            finally {
+                setButtonBusy(button, false);
+            }
+        });
+    });
+}
+
+async function handlePrototypeSubmit(form) {
+    const backend = await getScholynBackend();
+
+    if (form.id === "forgotPasswordForm") {
+        const identifier = getFieldValue(form, ["resetIdentifier", "email"]);
+        await backend.sendPasswordReset(identifier);
+        showFormMessage(form, "Password reset link sent. Please check your email or mobile.");
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 900);
+        return;
+    }
+
+    let session;
+
+    if (form.id === "loginForm") {
+        session = await backend.signIn({
+            email: getFieldValue(form, ["email"]),
+            password: getFieldValue(form, ["password"])
+        });
+    }
+    else {
+        validatePasswordConfirmation(form);
+        const role = getRoleFromForm(form.id);
+        if (!role) {
+            throw new Error("This account type is not available. Scholyn login supports Admin, School, School Counselor and Student only.");
+        }
+        const profile = await prepareProfileForRole(role, collectProfile(form), backend);
+        if (await shouldCompleteExistingProfile(form, backend)) {
+            session = await backend.completeProfile({
+                role,
+                profile
+            });
+        }
+        else {
+            session = await backend.registerUser({
+                role,
+                email: getPrimaryEmail(form),
+                password: getFieldValue(form, ["password"]),
+                profile
+            });
+        }
+    }
+
+    const target = getRouteForSession(form.id, session);
+    syncRegistrationToLocalStore(session);
+    sendSafeRegistrationCopy(session);
+    savePrototypeSession(form, session);
+    window.location.href = target;
+}
+
+function savePrototypeSession(form, session = {}) {
+    try {
+        const isLogin = form.id === "loginForm";
+        const profile = isLogin ? (session.profile || {}) : collectProfile(form);
+        const role = session.role || (!isLogin ? getRoleFromForm(form.id) : "");
+        const payload = {
+            formId: form.id,
+            createdAt: new Date().toISOString(),
+            uid: session.uid || "",
+            role,
+            provider: session.provider || "local",
+            displayName: session.displayName || getDisplayName(profile),
+            email: session.email || getPrimaryEmail(form),
+            schoolName: profile.schoolName || session.profile?.schoolName || "",
+            universityName: profile.universityName || session.profile?.universityName || "",
+            subscriptionStatus: session.subscriptionStatus || session.profile?.subscriptionStatus || getDefaultSubscriptionStatus(role),
+            needsProfile: Boolean(session.needsProfile || !role),
+            profile: {
+                ...(session.profile || {}),
+                ...profile
+            }
+        };
+
+        localStorage.setItem("scholynPrototypeSession", JSON.stringify(payload));
+    }
+    catch (error) {
+        console.warn("Could not save Scholyn session", error);
+    }
+}
+
+function getRoleFromForm(formId) {
+    const roles = {
+        adminRegisterForm: "admin",
+        studentRegisterForm: "student",
+        schoolRegisterForm: "school",
+        counselorRegisterForm: "counselor",
+        loginForm: ""
+    };
+
+    return roles[formId] || "";
+}
+
+function getRouteForSession(formId, session = {}) {
+    const requestedRedirect = getRequestedRedirect();
+
+    if (session.needsProfile || !session.role) {
+        const url = new URL("role-selection.html", window.location.href);
+        url.searchParams.set("completeProfile", "1");
+        if (requestedRedirect) url.searchParams.set("redirect", requestedRedirect);
+        return url.href;
+    }
+
+    return authRoutes[formId] || "../index.html";
+}
+
+async function shouldCompleteExistingProfile(form, backend) {
+    if (!isRegisterForm(form)) return false;
+    if (!backend?.completeProfile) return false;
+    if (new URLSearchParams(window.location.search).get("completeProfile") !== "1") return false;
+
+    const session = backend.getCurrentSession ? await backend.getCurrentSession() : readStoredSession();
+    return Boolean(session?.uid);
+}
+
+function isRegisterForm(form) {
+    return [
+        "adminRegisterForm",
+        "studentRegisterForm",
+        "schoolRegisterForm",
+        "counselorRegisterForm"
+    ].includes(form.id);
+}
+
+function getRequestedRedirect() {
+    const redirect = new URLSearchParams(window.location.search).get("redirect");
+    if (!redirect) return "";
+
+    try {
+        const url = new URL(redirect, window.location.href);
+        if (url.origin !== window.location.origin) return "";
+        return url.href;
+    }
+    catch (error) {
+        return "";
+    }
+}
+
+function collectProfile(form) {
+    const profile = {};
+
+    form.querySelectorAll("input, select, textarea").forEach(field => {
+        if (!field.id || field.type === "password" || field.type === "checkbox") return;
+        profile[field.id] = field.value.trim();
+    });
+
+    profile.role = getRoleFromForm(form.id);
+    profile.displayName = getDisplayName(profile);
+    return profile;
+}
+
+async function prepareProfileForRole(role, profile, backend) {
+    if (role === "admin") {
+        return {
+            ...profile,
+            accountStatus: "active",
+            subscriptionStatus: "active"
+        };
+    }
+
+    if (role === "school") {
+        return {
+            ...profile,
+            fullname: profile.principalName || profile.fullname || profile.schoolName,
+            displayName: profile.schoolName || profile.displayName,
+            accountStatus: "pending-approval",
+            approvalStatus: "Pending Approval",
+            subscriptionStatus: "pending-approval",
+            pricingModel: "Free next year if at least one Scholyn Career Fair is conducted in the academic year; otherwise Rs 5,000 annual platform fee.",
+            schoolCode: "",
+            careerFairCount: 0
+        };
+    }
+
+    if (role === "counselor" || role === "student") {
+        const school = await getApprovedSchoolByCode(profile.schoolCode, backend);
+        if (!school) {
+            throw new Error("School code not found or not approved yet. Please ask your school for the approved Scholyn school code.");
+        }
+
+        return {
+            ...profile,
+            schoolCode: normalizeSchoolCode(profile.schoolCode),
+            schoolId: school.id,
+            schoolName: school.name,
+            accountStatus: "active",
+            subscriptionStatus: role === "student" ? "free" : "school-linked",
+            counselorType: role === "counselor" ? "school" : undefined,
+            organizationType: role === "counselor" ? "school" : undefined,
+            classLevel: profile.studentClass || profile.classLevel || "",
+            studentClass: profile.studentClass || profile.classLevel || "",
+            stream: profile.stream || ""
+        };
+    }
+
+    return profile;
+}
+
+function getDefaultSubscriptionStatus(role) {
+    if (role === "admin") return "active";
+    if (role === "student") return "free";
+    if (role === "school") return "pending-approval";
+    if (role === "counselor") return "school-linked";
+    return "pending-profile";
+}
+
+function getPrimaryEmail(form) {
+    return getFieldValue(form, ["email", "officialEmail", "schoolEmail"]);
+}
+
+function getDisplayName(profile) {
+    return profile.fullname || profile.principalName || profile.schoolName || profile.email || profile.officialEmail || profile.schoolEmail || "Scholyn User";
+}
+
+async function getApprovedSchoolByCode(code, backend) {
+    const normalizedCode = normalizeSchoolCode(code);
+    if (!normalizedCode) return null;
+
+    const store = getAuthDashboardStore();
+    const localSchool = (store.schools || []).find(school =>
+        normalizeSchoolCode(school.schoolCode) === normalizedCode &&
+        String(school.approvalStatus || "Approved").toLowerCase().includes("approved")
+    ) || null;
+
+    if (localSchool) return localSchool;
+
+    try {
+        if (backend?.getDashboardStore) {
+            const cloudStore = await backend.getDashboardStore();
+            const cloudSchool = (cloudStore?.schools || []).find(school =>
+                normalizeSchoolCode(school.schoolCode) === normalizedCode &&
+                String(school.approvalStatus || "Approved").toLowerCase().includes("approved")
+            ) || null;
+
+            if (cloudSchool) {
+                localStorage.setItem(AUTH_DASHBOARD_STORE_KEY, JSON.stringify({
+                    ...getAuthDashboardStore(),
+                    ...cloudStore
+                }));
+                return cloudSchool;
+            }
+        }
+    }
+    catch (error) {
+        console.warn("Could not validate school code from Firebase", error);
+    }
+
+    return null;
+}
+
+function normalizeSchoolCode(code) {
+    return String(code || "").trim().toUpperCase();
+}
+
+function getAuthDashboardStore() {
+    const defaults = getAuthDefaultStore();
+
+    try {
+        const stored = JSON.parse(localStorage.getItem(AUTH_DASHBOARD_STORE_KEY) || "null");
+        if (stored && Array.isArray(stored.schools)) {
+            const hasDemoSchool = stored.schools.some(school => normalizeSchoolCode(school.schoolCode) === AUTH_DEMO_SCHOOL.schoolCode);
+            if (!hasDemoSchool) stored.schools.unshift({ ...AUTH_DEMO_SCHOOL });
+            return { ...defaults, ...stored };
+        }
+    }
+    catch (error) {
+        console.warn("Could not read dashboard store for school code validation", error);
+    }
+
+    localStorage.setItem(AUTH_DASHBOARD_STORE_KEY, JSON.stringify(defaults));
+    return defaults;
+}
+
+function getApprovedSchoolByCodeLocal(code) {
+    const normalizedCode = normalizeSchoolCode(code);
+    const store = getAuthDashboardStore();
+    return (store.schools || []).find(school =>
+        normalizeSchoolCode(school.schoolCode) === normalizedCode &&
+        String(school.approvalStatus || "Approved").toLowerCase().includes("approved")
+    ) || null;
+}
+
+function getAuthDefaultStore() {
+    return {
+        activeSchoolId: AUTH_DEMO_SCHOOL.id,
+        activeCounselorId: "counselor-ria",
+        activeStudentId: "student-aanya",
+        schools: [{ ...AUTH_DEMO_SCHOOL }],
+        counselors: [
+            {
+                id: "counselor-ria",
+                name: "Ria Mehra",
+                email: "ria.mehra@dpsdwarka.edu",
+                mobile: "",
+                schoolId: AUTH_DEMO_SCHOOL.id,
+                schoolCode: AUTH_DEMO_SCHOOL.schoolCode,
+                type: "School Counselor",
+                canManagePrivateStudents: true
+            }
+        ],
+        students: [],
+        careerFairs: [],
+        workshopRequests: [],
+        counselorNotes: [],
+        roadmaps: [],
+        followups: [],
+        counselingBookings: [],
+        supportTickets: [],
+        notifications: [],
+        payments: []
+    };
+}
+
+function syncRegistrationToLocalStore(session = {}) {
+    if (!session?.role || !session.uid) return;
+
+    const store = getAuthDashboardStore();
+    const profile = session.profile || {};
+    const now = new Date().toISOString();
+
+    if (session.role === "school") {
+        upsertAuthRecord(store.schools, {
+            id: session.uid,
+            name: profile.schoolName || session.displayName || "School",
+            principalName: profile.principalName || profile.fullname || "",
+            careerCounselorName: profile.careerCounselorName || "",
+            email: session.email || profile.email || "",
+            mobile: profile.mobile || "",
+            website: profile.website || "",
+            address: profile.address || "",
+            studentCount: profile.studentCount || "",
+            schoolCode: profile.schoolCode || "",
+            approvalStatus: profile.approvalStatus || "Pending Approval",
+            subscription: "Pending Approval",
+            careerFairCount: Number(profile.careerFairCount || 0),
+            counselorIds: [],
+            registeredAt: profile.createdAt || now
+        });
+    }
+
+    if (session.role === "counselor") {
+        const school = getApprovedSchoolByCodeLocal(profile.schoolCode);
+        const counselor = {
+            id: session.uid,
+            name: profile.fullname || session.displayName || "School Counselor",
+            email: session.email || profile.email || "",
+            mobile: profile.mobile || "",
+            schoolId: profile.schoolId || school?.id || "",
+            schoolCode: normalizeSchoolCode(profile.schoolCode),
+            schoolName: profile.schoolName || school?.name || "",
+            type: "School Counselor",
+            accountStatus: "Active",
+            canManagePrivateStudents: false,
+            registeredAt: now
+        };
+        upsertAuthRecord(store.counselors, counselor);
+        const linkedSchool = store.schools.find(item => item.id === counselor.schoolId);
+        if (linkedSchool) {
+            linkedSchool.counselorIds = Array.isArray(linkedSchool.counselorIds) ? linkedSchool.counselorIds : [];
+            if (!linkedSchool.counselorIds.includes(counselor.id)) linkedSchool.counselorIds.push(counselor.id);
+        }
+    }
+
+    if (session.role === "student") {
+        const school = getApprovedSchoolByCodeLocal(profile.schoolCode);
+        const schoolCounselor = (store.counselors || []).find(item => item.schoolId === (profile.schoolId || school?.id));
+        upsertAuthRecord(store.students, {
+            id: session.uid,
+            name: profile.fullname || session.displayName || "Student",
+            email: session.email || profile.email || "",
+            mobile: profile.mobile || "",
+            classLevel: profile.studentClass || profile.classLevel || "",
+            stream: profile.stream || "",
+            schoolId: profile.schoolId || school?.id || "",
+            schoolCode: normalizeSchoolCode(profile.schoolCode),
+            schoolName: profile.schoolName || school?.name || "",
+            counselorId: schoolCounselor?.id || "",
+            accountStatus: "Active",
+            savedCareers: [],
+            savedUniversities: [],
+            savedExams: [],
+            personalNotes: [],
+            registeredAt: now
+        });
+    }
+
+    localStorage.setItem(AUTH_DASHBOARD_STORE_KEY, JSON.stringify(store));
+}
+
+function upsertAuthRecord(list, record) {
+    const index = list.findIndex(item => item.id === record.id);
+    if (index >= 0) list[index] = { ...list[index], ...record };
+    else list.unshift(record);
+}
+
+function sendSafeRegistrationCopy(session = {}) {
+    const endpoint = window.SCHOLYN_SHEETS_WEBHOOK_URL || "";
+    if (!endpoint || !session?.role) return;
+
+    const profile = session.profile || {};
+    const payload = {
+        type: "registration",
+        date: new Date().toISOString(),
+        role: session.role,
+        name: session.displayName || profile.fullname || profile.schoolName || "",
+        mobile: profile.mobile || "",
+        email: session.email || profile.email || "",
+        school: profile.schoolName || "",
+        schoolCode: profile.schoolCode || "",
+        status: profile.approvalStatus || profile.accountStatus || "Active"
+    };
+
+    fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+    }).catch(error => {
+        console.warn("Could not send Google Sheet copy", error);
+    });
+}
+
+function validatePasswordConfirmation(form) {
+    const password = getFieldValue(form, ["password"]);
+    const confirmPassword = getFieldValue(form, ["confirmPassword"]);
+
+    if (confirmPassword && password !== confirmPassword) {
+        throw new Error("Password and confirm password do not match.");
+    }
+}
+
+function getFieldValue(form, ids) {
+    for (const id of ids) {
+        const field = form.querySelector(`#${id}`);
+        if (field && field.value.trim()) return field.value.trim();
+    }
+
+    return "";
+}
+
+function showFormMessage(form, message) {
+    let note = form.querySelector(".form-message");
+
+    if (!note) {
+        note = document.createElement("p");
+        note.className = "form-message";
+        form.appendChild(note);
+    }
+
+    note.textContent = message;
+}
+
+function formatAuthError(error) {
+    const message = String(error?.message || error || "");
+    const code = String(error?.code || "");
+    const combined = `${code} ${message}`.toLowerCase();
+
+    if (combined.includes("api-key-not-valid")) {
+        return "Firebase rejected this API key. Copy the latest Web app config from Firebase Console > Project settings > General, then check that the API key restriction allows localhost and your GitHub Pages domain.";
+    }
+
+    if (combined.includes("unauthorized-domain")) {
+        return "Firebase login is blocked for this domain. Add localhost, 127.0.0.1 and your GitHub Pages domain in Firebase Authentication > Settings > Authorized domains.";
+    }
+
+    if (combined.includes("permission-denied") || combined.includes("missing or insufficient permissions")) {
+        return "Firebase login worked, but Firestore rules blocked profile saving. Publish the Firestore rules from this project in Firebase Console > Firestore Database > Rules.";
+    }
+
+    if (combined.includes("auth/invalid-credential") || combined.includes("auth/user-not-found") || combined.includes("auth/wrong-password")) {
+        return "No account found with these login details. Please create a new account first.";
+    }
+
+    if (combined.includes("auth/email-already-in-use")) {
+        return "This email already has a Scholyn account. Try logging in. If the first signup was interrupted, use the same password and this page will finish setup.";
+    }
+
+    if (combined.includes("auth/weak-password")) {
+        return "Please use a stronger password with at least 6 characters.";
+    }
+
+    return message || "Something went wrong. Please try again.";
+}
+
+function setFormBusy(form, isBusy) {
+    const button = form.querySelector("button[type='submit']");
+    if (!button) return;
+
+    if (!button.dataset.originalText) {
+        button.dataset.originalText = button.textContent.trim();
+    }
+
+    button.disabled = isBusy;
+    button.textContent = isBusy ? "Please wait..." : button.dataset.originalText;
+}
+
+function setButtonBusy(button, isBusy, busyText = "Please wait...") {
+    if (!button) return;
+
+    if (!button.dataset.originalText) {
+        button.dataset.originalText = button.textContent.trim();
+    }
+
+    button.disabled = isBusy;
+    button.textContent = isBusy ? busyText : button.dataset.originalText;
+}
+
+function wireRoleSelectionLinks() {
+    if (!document.querySelector(".role-grid")) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const isCompletion = params.get("completeProfile") === "1";
+    const redirect = params.get("redirect") || "";
+
+    if (isCompletion) {
+        const heading = document.querySelector(".auth-heading h2");
+        const copy = document.querySelector(".auth-heading p");
+        const brandCopy = document.querySelector(".brand p");
+
+        if (heading) heading.textContent = "Complete Your Profile";
+        if (copy) copy.textContent = "Choose how you want to use Scholyn. This unlocks the correct dashboard and premium access rules.";
+        if (brandCopy) brandCopy.textContent = "Finish account setup";
+    }
+
+    document.querySelectorAll(".role-grid a[href]").forEach(link => {
+        const url = new URL(link.getAttribute("href"), window.location.href);
+        if (isCompletion) url.searchParams.set("completeProfile", "1");
+        if (redirect) url.searchParams.set("redirect", redirect);
+        link.setAttribute("href", url.pathname.split("/").pop() + url.search);
+    });
+}
+
+async function setupProfileCompletionMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("completeProfile") !== "1") return;
+
+    const form = document.querySelector("form");
+    if (!form || !isRegisterForm(form)) return;
+
+    const backend = await getScholynBackend();
+    const session = backend?.getCurrentSession ? await backend.getCurrentSession() : readStoredSession();
+
+    if (!session?.uid) {
+        window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        return;
+    }
+
+    const heading = document.querySelector(".auth-heading h2");
+    const copy = document.querySelector(".auth-heading p");
+    const button = form.querySelector("button[type='submit']");
+    const emailField = form.querySelector("#email, #officialEmail, #schoolEmail");
+
+    if (heading) heading.textContent = `Complete ${getReadableRole(getRoleFromForm(form.id))} Profile`;
+    if (copy) copy.textContent = "Your login is ready. Add your role details so Scholyn can open the correct dashboard.";
+    if (button) button.textContent = "Complete Profile";
+
+    if (emailField && session.email && !emailField.value) {
+        emailField.value = session.email;
+        emailField.readOnly = true;
+    }
+
+    form.querySelectorAll("#password, #confirmPassword").forEach(field => {
+        field.required = false;
+        const group = field.closest(".form-group");
+        if (group) group.style.display = "none";
+    });
+}
+
+function getReadableRole(role) {
+    const labels = {
+        admin: "Admin",
+        student: "Student",
+        school: "School",
+        counselor: "School Counselor"
+    };
+    return labels[role] || "Account";
+}
+
+function readStoredSession() {
+    try {
+        return JSON.parse(localStorage.getItem("scholynPrototypeSession") || "null");
+    }
+    catch (error) {
+        return null;
+    }
+}
+
+async function getScholynBackend() {
+    if (window.ScholynFirebase) return window.ScholynFirebase;
+
+    return new Promise(resolve => {
+        const timeout = window.setTimeout(() => {
+            resolve(window.ScholynFirebase);
+        }, 1200);
+
+        window.addEventListener("scholyn-firebase-ready", () => {
+            window.clearTimeout(timeout);
+            resolve(window.ScholynFirebase);
+        }, { once: true });
+    });
+}
+
+function wirePasswordToggles() {
+    document.querySelectorAll(".password-toggle").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = button.parentElement?.querySelector("input");
+            const icon = button.querySelector("i");
+
+            if (!input) return;
+
+            const shouldShow = input.type === "password";
+            input.type = shouldShow ? "text" : "password";
+
+            if (icon) {
+                icon.className = shouldShow ? "bi bi-eye-slash" : "bi bi-eye";
+            }
+        });
+    });
+}
+
+function wireConditionalFields() {
+    const studentClass = document.getElementById("studentClass");
+    const streamField = document.getElementById("streamField");
+    const organizationType = document.getElementById("organizationType");
+    const schoolField = document.getElementById("schoolField");
+    const universityField = document.getElementById("universityField");
+
+    if (studentClass && streamField) {
+        const updateStream = () => {
+            const needsStream = ["11", "12"].includes(studentClass.value);
+            streamField.style.display = needsStream ? "" : "none";
+        };
+
+        studentClass.addEventListener("change", updateStream);
+        updateStream();
+    }
+
+    if (organizationType && schoolField && universityField) {
+        const updateOrganization = () => {
+            const value = organizationType.value;
+            schoolField.style.display = value === "school" ? "" : "none";
+            universityField.style.display = value === "university" ? "" : "none";
+        };
+
+        organizationType.addEventListener("change", updateOrganization);
+        updateOrganization();
+    }
+}
+>>>>>>> Stashed changes
