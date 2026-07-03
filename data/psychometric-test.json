@@ -1,0 +1,87 @@
+{
+  "test": {
+    "id": "scholyn-career-discovery-assessment",
+    "title": "Scholyn Career Discovery Assessment",
+    "version": "1.0",
+    "purpose": "Original Scholyn student guidance assessment for orientation style, interest clusters, personality indicators, learning preferences and stream/career suggestions.",
+    "disclaimer": "This is a guidance and reflection tool, not a clinical psychological diagnosis. Results should be discussed with a qualified school counselor before final academic or career decisions.",
+    "scale": [
+      { "value": 1, "label": "Strongly Disagree" },
+      { "value": 2, "label": "Disagree" },
+      { "value": 3, "label": "Not Sure" },
+      { "value": 4, "label": "Agree" },
+      { "value": 5, "label": "Strongly Agree" }
+    ]
+  },
+  "dimensions": {
+    "orientation": {
+      "administrative": { "name": "Administrative Orientation", "summary": "You prefer organised, structured and rule-based work. You are comfortable with records, planning, data, files, timelines and step-by-step execution.", "suggestions": ["Commerce", "Management", "Business Analytics", "Finance", "Public Administration", "Operations", "Law support roles"] },
+      "people": { "name": "People Orientation", "summary": "You enjoy understanding people, helping, teaching, persuading, leading or resolving human problems.", "suggestions": ["Psychology", "Education", "Counselling", "Management", "Law", "Media", "Hospitality", "Human Resources"] },
+      "creative": { "name": "Creative Orientation", "summary": "You prefer expression, imagination, originality, design, communication and open-ended problem solving.", "suggestions": ["Design", "Media", "Architecture", "Liberal Arts", "Fine Arts", "Communication", "Fashion", "Content"] },
+      "investigative": { "name": "Investigative Orientation", "summary": "You enjoy analysis, research, scientific thinking, abstract concepts and solving complex problems through evidence.", "suggestions": ["Engineering", "Medicine", "Pure Sciences", "Data Science", "Research", "Forensics", "Mathematics", "Biotechnology"] }
+    },
+    "interests": {
+      "science": { "name": "Science & Health", "summary": "Interest in biology, chemistry, health, medicine, environment, scientific explanation and life sciences.", "suggestions": ["Medicine", "Pharmacy", "Biotechnology", "Nursing", "Allied Health", "Environmental Science", "Pure Sciences"] },
+      "technology": { "name": "Technology & Engineering", "summary": "Interest in machines, coding, systems, design of solutions, mathematics, computers and applied technology.", "suggestions": ["Engineering", "Computer Science", "AI", "Cybersecurity", "Robotics", "Architecture", "Data Science"] },
+      "commerce": { "name": "Business & Commerce", "summary": "Interest in markets, finance, business models, entrepreneurship, accounting, economics and organisational growth.", "suggestions": ["Commerce", "Finance", "Management", "Economics", "Actuarial Science", "Business Analytics"] },
+      "humanities": { "name": "Humanities & Social Sciences", "summary": "Interest in society, politics, history, law, language, human behaviour, public policy and social impact.", "suggestions": ["Law", "Psychology", "Political Science", "Sociology", "Public Policy", "Civil Services", "Liberal Arts"] },
+      "creativeMedia": { "name": "Creative, Design & Media", "summary": "Interest in design, visual communication, storytelling, film, branding, digital content, fashion, art or aesthetics.", "suggestions": ["Design", "Media", "Journalism", "Animation", "Fashion", "Communication Design", "Film", "Advertising"] }
+    },
+    "personality": {
+      "leadership": { "name": "Leadership & Initiative", "summary": "You prefer taking ownership, organising others, making decisions and creating momentum." },
+      "resilience": { "name": "Resilience & Perseverance", "summary": "You can stay consistent, manage setbacks and continue working toward long-term goals." },
+      "detail": { "name": "Detail Orientation", "summary": "You notice errors, organise information and prefer accuracy before finalising work." },
+      "communication": { "name": "Communication Confidence", "summary": "You are comfortable explaining ideas, presenting, writing, persuading or discussing viewpoints." },
+      "innovation": { "name": "Innovation & Curiosity", "summary": "You like exploring new ideas, questioning assumptions and trying different solutions." }
+    }
+  },
+  "questions": [
+    { "id": "q1", "text": "I enjoy arranging information, schedules, notes or records in a clear structure.", "dimension": "orientation", "key": "administrative" },
+    { "id": "q2", "text": "I like helping people understand their problems and possible solutions.", "dimension": "orientation", "key": "people" },
+    { "id": "q3", "text": "I enjoy creating something original, visual, written or expressive.", "dimension": "orientation", "key": "creative" },
+    { "id": "q4", "text": "I like analysing why something happens and finding evidence-based answers.", "dimension": "orientation", "key": "investigative" },
+    { "id": "q5", "text": "I prefer tasks that have rules, steps and a clear method.", "dimension": "orientation", "key": "administrative" },
+    { "id": "q6", "text": "I feel energised when I work with teams, groups or people-facing activities.", "dimension": "orientation", "key": "people" },
+    { "id": "q7", "text": "I like open-ended tasks where there can be more than one correct answer.", "dimension": "orientation", "key": "creative" },
+    { "id": "q8", "text": "I enjoy solving puzzles, research questions, calculations or technical problems.", "dimension": "orientation", "key": "investigative" },
+    { "id": "q9", "text": "Biology, chemistry, health or environmental topics interest me.", "dimension": "interests", "key": "science" },
+    { "id": "q10", "text": "I am curious about coding, machines, AI, apps, robotics or technology systems.", "dimension": "interests", "key": "technology" },
+    { "id": "q11", "text": "I like understanding business, money, markets, entrepreneurship or economics.", "dimension": "interests", "key": "commerce" },
+    { "id": "q12", "text": "I enjoy studying people, society, law, politics, history or culture.", "dimension": "interests", "key": "humanities" },
+    { "id": "q13", "text": "I am drawn to design, media, storytelling, fashion, art or visual communication.", "dimension": "interests", "key": "creativeMedia" },
+    { "id": "q14", "text": "I would enjoy a career related to hospitals, health care, biology or life sciences.", "dimension": "interests", "key": "science" },
+    { "id": "q15", "text": "I would enjoy building digital products, solving technical problems or working with data.", "dimension": "interests", "key": "technology" },
+    { "id": "q16", "text": "I would enjoy managing projects, businesses, finances or organisations.", "dimension": "interests", "key": "commerce" },
+    { "id": "q17", "text": "I would enjoy careers where I study human behaviour, rights, policy, education or social change.", "dimension": "interests", "key": "humanities" },
+    { "id": "q18", "text": "I would enjoy careers where presentation, branding, design or content matter.", "dimension": "interests", "key": "creativeMedia" },
+    { "id": "q19", "text": "I often take initiative when a task needs planning or leadership.", "dimension": "personality", "key": "leadership" },
+    { "id": "q20", "text": "I continue working even when the first attempt fails.", "dimension": "personality", "key": "resilience" },
+    { "id": "q21", "text": "I notice small details that others may miss.", "dimension": "personality", "key": "detail" },
+    { "id": "q22", "text": "I can explain my ideas clearly in speaking or writing.", "dimension": "personality", "key": "communication" },
+    { "id": "q23", "text": "I like experimenting with new methods or unusual ideas.", "dimension": "personality", "key": "innovation" },
+    { "id": "q24", "text": "I am comfortable making decisions after comparing options.", "dimension": "personality", "key": "leadership" },
+    { "id": "q25", "text": "I can manage pressure before exams, presentations or deadlines.", "dimension": "personality", "key": "resilience" },
+    { "id": "q26", "text": "I prefer checking work carefully before submitting it.", "dimension": "personality", "key": "detail" },
+    { "id": "q27", "text": "I enjoy discussions, debates, presentations or counselling-style conversations.", "dimension": "personality", "key": "communication" },
+    { "id": "q28", "text": "I am curious about future careers that may not be common today.", "dimension": "personality", "key": "innovation" },
+    { "id": "q29", "text": "I like maths, logic, statistics or structured problem solving.", "dimension": "interests", "key": "technology" },
+    { "id": "q30", "text": "I like reading, writing, languages, psychology, sociology or political ideas.", "dimension": "interests", "key": "humanities" },
+    { "id": "q31", "text": "I enjoy planning budgets, comparing prices, tracking numbers or understanding profit.", "dimension": "interests", "key": "commerce" },
+    { "id": "q32", "text": "I enjoy sketching, photography, editing, design software, music, theatre or creative projects.", "dimension": "interests", "key": "creativeMedia" },
+    { "id": "q33", "text": "I enjoy lab work, nature, health awareness, medicine or scientific discovery.", "dimension": "interests", "key": "science" },
+    { "id": "q34", "text": "I prefer practical work where I can build, test or improve something.", "dimension": "orientation", "key": "investigative" },
+    { "id": "q35", "text": "I like guiding classmates, juniors or friends when they are confused.", "dimension": "orientation", "key": "people" },
+    { "id": "q36", "text": "I like making presentations, posters, videos or visual explanations.", "dimension": "orientation", "key": "creative" },
+    { "id": "q37", "text": "I can maintain notes, checklists and deadlines without frequent reminders.", "dimension": "orientation", "key": "administrative" },
+    { "id": "q38", "text": "I prefer career options where I can keep learning new technology or new knowledge.", "dimension": "personality", "key": "innovation" },
+    { "id": "q39", "text": "I am comfortable asking questions when I do not understand something.", "dimension": "personality", "key": "communication" },
+    { "id": "q40", "text": "I am willing to work consistently for a long-term goal even if progress is slow.", "dimension": "personality", "key": "resilience" }
+  ],
+  "streamRules": [
+    { "stream": "Science PCM", "matchKeys": ["technology", "investigative", "innovation"], "description": "Suitable if the student enjoys mathematics, technology, engineering, architecture, data, AI or technical problem solving." },
+    { "stream": "Science PCB", "matchKeys": ["science", "investigative", "resilience"], "description": "Suitable if the student enjoys biology, health sciences, medicine, pharmacy, biotechnology, psychology or life science pathways." },
+    { "stream": "Commerce", "matchKeys": ["commerce", "administrative", "detail", "leadership"], "description": "Suitable if the student enjoys business, finance, economics, accounting, analytics, management or entrepreneurship." },
+    { "stream": "Humanities", "matchKeys": ["humanities", "people", "communication"], "description": "Suitable if the student enjoys people, society, law, policy, psychology, history, language, media or public affairs." },
+    { "stream": "Design / Liberal / Creative Pathways", "matchKeys": ["creativeMedia", "creative", "innovation", "communication"], "description": "Suitable if the student enjoys design, media, communication, liberal arts, storytelling, visual work or interdisciplinary study." }
+  ]
+}
