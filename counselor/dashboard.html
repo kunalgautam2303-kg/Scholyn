@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Counselor Dashboard | USSC Connect</title>
+    <title>Counselor Dashboard | USSC Connect</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,54 +23,9 @@
             <a href="../careers/exams.html"><i class="bi bi-journal-check"></i> Exam Library</a>
             <a href="../index.html"><i class="bi bi-house-fill"></i> Home</a>
         </nav>
-        <div class="suite-sidebar-card"><strong>Counselor Focus</strong><p>Turn student answers into clear action plans, parent notes and follow-up tasks.</p></div>
     </aside>
-    <main class="suite-main">
-        <header class="suite-topbar">
-            <label class="suite-search"><i class="bi bi-search"></i><input data-suite-search type="text" placeholder="Search students, cases, sessions..."></label>
-            <div class="suite-user"><div class="suite-avatar">CG</div><div><strong>Career Guide</strong><span>Counselling panel</span></div></div>
-        </header>
-        <div class="suite-content">
-            <section class="suite-hero">
-                <div class="suite-hero-card">
-                    <span class="suite-badge premium"><i class="bi bi-gem"></i> Premium Counselor Dashboard</span>
-                    <h1>Manage student cases, session notes, psychometric signals and career roadmaps.</h1>
-                    <p>This workspace helps counselors review student interests, create action plans, assign career research, and share clear next steps with students, parents and schools.</p>
-                    <div class="suite-actions">
-                        <a class="suite-btn" href="../careers/guide.html?guide=compare-careers"><i class="bi bi-columns-gap"></i> Use Comparison Tool</a>
-                        <a class="suite-btn secondary" href="javascript:void(0)" data-suite-action="Premium access" data-suite-message="Counselor Dashboard is a premium workspace for verified counselors."><i class="bi bi-lock-fill"></i> Premium Access</a>
-                    </div>
-                    <div class="premium-access-card"><strong><i class="bi bi-gem"></i> Premium workspace</strong><p>Designed for verified counselors to manage cases, sessions, reports and student roadmaps.</p></div>
-                </div>
-                <aside class="suite-panel">
-                    <h2>Priority Cases</h2>
-                    <div class="suite-timeline">
-                        <article><i class="bi bi-exclamation-circle"></i><div><strong>Class 10 stream conflict</strong><span>Student split between PCM and Humanities.</span></div></article>
-                        <article><i class="bi bi-journal-medical"></i><div><strong>NEET backup plan</strong><span>Needs allied health options.</span></div></article>
-                        <article><i class="bi bi-palette"></i><div><strong>Design portfolio review</strong><span>UCEED/NID/NIFT pathway discussion.</span></div></article>
-                    </div>
-                </aside>
-            </section>
-            <section class="suite-stats">
-                <article class="suite-stat"><i class="bi bi-chat-square-text"></i><strong>32</strong><span>Sessions this month</span></article>
-                <article class="suite-stat"><i class="bi bi-clipboard-check"></i><strong>18</strong><span>Open roadmaps</span></article>
-                <article class="suite-stat"><i class="bi bi-person-video3"></i><strong>7</strong><span>Parent meetings</span></article>
-                <article class="suite-stat"><i class="bi bi-check-circle"></i><strong>84%</strong><span>Follow-up completion</span></article>
-            </section>
-            <section class="suite-section">
-                <div class="suite-section-head">
-                    <div><h2>Counseling Workbench</h2><p>Interactive case management for counselors.</p></div>
-                    <div class="suite-tabs" data-tab-group data-tab-target="#counselorWorkbench"><button class="active" data-tab-filter="all">All</button><button data-tab-filter="case">Cases</button><button data-tab-filter="session">Sessions</button><button data-tab-filter="resource">Resources</button></div>
-                </div>
-                <div id="counselorWorkbench" class="suite-grid">
-                    <article class="suite-card" data-category="case" data-search-item="student case career roadmap psychometric interest"><div class="suite-card-icon"><i class="bi bi-folder2-open"></i></div><h3>Student Case Files</h3><p>Review student profile, interest signals, subject comfort, family notes and next actions.</p><span class="suite-premium-lock"><i class="bi bi-lock-fill"></i> Premium</span><button data-suite-action="Premium module" data-suite-message="Case files are available for premium counselor accounts.">Open cases <i class="bi bi-arrow-right"></i></button></article>
-                    <article class="suite-card" data-category="session" data-search-item="session scheduler counseling parent meeting"><div class="suite-card-icon"><i class="bi bi-calendar2-check"></i></div><h3>Session Scheduler</h3><p>Schedule student counseling, group workshops, parent meetings and follow-up sessions.</p><span class="suite-premium-lock"><i class="bi bi-lock-fill"></i> Premium</span><button data-suite-action="Premium module" data-suite-message="Scheduler is available for premium counselor accounts.">Schedule <i class="bi bi-arrow-right"></i></button></article>
-                    <article class="suite-card" data-category="resource" data-search-item="career library exam guides planning guides cbse reference"><div class="suite-card-icon"><i class="bi bi-book-half"></i></div><h3>Guidance Resources</h3><p>Open career profiles, planning tools and exam pages during live counselling sessions.</p><a href="../careers/index.html">Open resources <i class="bi bi-arrow-right"></i></a></article>
-                </div>
-            </section>
-        </div>
-    </main>
+    <main class="suite-main"><header class="suite-topbar"><label class="suite-search"><i class="bi bi-search"></i><input data-suite-search type="text" placeholder="Search dashboard..."></label><div class="suite-user"><div class="suite-avatar">CG</div><div><strong>Workspace</strong><span>Protected</span></div></div></header><div class="suite-content"></div></main>
 </div>
-<script src="../assets/js/dashboard-suite.js"></script>
+<script src="../assets/js/auth.js" data-dashboard-guard="true"></script>
 </body>
 </html>
