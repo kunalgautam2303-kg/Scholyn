@@ -9,12 +9,16 @@ document.addEventListener("DOMContentLoaded", initializeCareerDetails);
 
 async function initializeCareerDetails() {
     const params = new URLSearchParams(window.location.search);
-    const domainId = params.get("domain");
-    const careerId = params.get("career") || params.get("id");
+    let domainId = params.get("domain");
+    let careerId = params.get("career") || params.get("id");
 
     if (!domainId || !careerId) {
-        showDetailsError("Career details not found.");
-        return;
+        domainId = "engineering";
+        careerId = "computer-science-engineer";
+        const url = new URL(window.location.href);
+        url.searchParams.set("domain", domainId);
+        url.searchParams.set("career", careerId);
+        window.history.replaceState({}, "", url.toString());
     }
 
     try {
@@ -222,55 +226,16 @@ function normalizeSavedCareers(items) {
 }
 
 function syncSavedCareerToDashboard(careerEntry, shouldSave, session) {
-    try {
-        const key = "scholynDashboardStore.v1";
-        const store = JSON.parse(localStorage.getItem(key) || "null");
-        if (!store || !Array.isArray(store.students)) return;
+    const storeKey = "usscConnectDashboardStore.v1";
+    const store = JSON.parse(localStorage.getItem(storeKey) || "{}");
+    const userKey = session?.uid || session?.email || "guest";
+    const userStore = store[userKey] || {};
+    const saved = Array.isArray(userStore.savedCareers) ? userStore.savedCareers : [];
+    const filtered = saved.filter(item => item.id !== careerEntry.id);
 
-        const studentId = session.uid || store.activeStudentId;
-        let student = store.students.find(item => item.id === studentId);
-
-        if (!student) {
-            student = {
-                id: studentId,
-                name: session.displayName || session.email || "Student",
-                email: session.email || "",
-                classLevel: session.profile?.studentClass || "",
-                stream: session.profile?.stream || "",
-                schoolId: "",
-                counselorId: "",
-                interests: [],
-                savedCareers: [],
-                savedUniversities: [],
-                personalNotes: [],
-                psychometricStatus: "Not purchased"
-            };
-            store.students.unshift(student);
-        }
-
-        store.activeStudentId = student.id;
-        const savedCareers = normalizeSavedCareers(student.savedCareers);
-        student.savedCareers = shouldSave
-            ? [careerEntry, ...savedCareers.filter(item => item.id !== careerEntry.id)]
-            : savedCareers.filter(item => item.id !== careerEntry.id);
-
-        localStorage.setItem(key, JSON.stringify(store));
-    }
-    catch (error) {
-        console.warn("Could not sync saved career to dashboard store", error);
-    }
-}
-
-async function waitForScholynBackend() {
-    if (window.ScholynFirebase) return window.ScholynFirebase;
-
-    return new Promise(resolve => {
-        const timeout = window.setTimeout(() => resolve(window.ScholynFirebase), 1200);
-        window.addEventListener("scholyn-firebase-ready", () => {
-            window.clearTimeout(timeout);
-            resolve(window.ScholynFirebase);
-        }, { once: true });
-    });
+    userStore.savedCareers = shouldSave ? [careerEntry, ...filtered] : filtered;
+    store[userKey] = userStore;
+    localStorage.setItem(storeKey, JSON.stringify(store));
 }
 
 function readStoredSession() {
@@ -282,16 +247,36 @@ function readStoredSession() {
     }
 }
 
+function waitForScholynBackend() {
+    if (window.ScholynFirebase) return Promise.resolve(window.ScholynFirebase);
+    return new Promise(resolve => {
+        const timeout = setTimeout(() => resolve(window.ScholynFirebase || null), 800);
+        window.addEventListener("scholyn-firebase-ready", () => {
+            clearTimeout(timeout);
+            resolve(window.ScholynFirebase || null);
+        }, { once: true });
+    });
+}
+
+function getSalaryRange(salary) {
+    if (!salary) return "Varies";
+    return `${salary.fresher || "--"} to ${salary.seniorLevel || "--"}`;
+}
+
+function getSalaryValue(salary, key) {
+    return salary?.[key] || "--";
+}
+
+function getShortEducation(career) {
+    if (!career.educationPath) return career.eligibility || "--";
+    return career.educationPath.split("→")[0] || career.eligibility;
+}
+
 function renderEducationPath(path) {
     const container = document.getElementById("educationPath");
-
     if (!container) return;
 
-    const steps = String(path || "Class 12 / Graduation / Skill Building / Career Entry")
-        .split(/->|\u2192/)
-        .map(step => step.trim())
-        .filter(Boolean);
-
+    const steps = String(path || "").split("→").map(item => item.trim()).filter(Boolean);
     container.innerHTML = steps.map((step, index) => `
         <div class="timeline-item">
             <span>${index + 1}</span>
@@ -302,178 +287,81 @@ function renderEducationPath(path) {
 
 function renderChips(containerId, items) {
     const container = document.getElementById(containerId);
-
     if (!container) return;
 
-    const values = normalizeItems(items);
-
-    container.innerHTML = values.length > 0
-        ? values.map(item => `<span class="info-chip">${escapeHTML(item)}</span>`).join("")
-        : '<span class="info-chip">Information will be updated soon.</span>';
+    container.innerHTML = (items || [])
+        .map(item => `<span>${escapeHTML(item)}</span>`)
+        .join("");
 }
 
 function renderExamLinks(containerId, items) {
-    const container = document.getElementById(containerId);
-
-    if (!container) return;
-
-    const values = normalizeItems(items);
-
-    container.innerHTML = values.length > 0
-        ? values.map(item => `
-            <a class="info-chip exam-chip"
-               href="exam.html?exam=${encodeURIComponent(slugify(item))}">
-                ${escapeHTML(item)}
-                <i class="bi bi-arrow-right"></i>
-            </a>
-        `).join("")
-        : '<span class="info-chip">Information will be updated soon.</span>';
+    renderChips(containerId, items);
 }
 
 function renderCards(containerId, items, iconClass) {
     const container = document.getElementById(containerId);
-
     if (!container) return;
 
-    const values = normalizeItems(items);
-
-    container.innerHTML = values.length > 0
-        ? values.map(item => `
-            <article class="mini-card">
-                <i class="bi ${iconClass}"></i>
-                <h3>${escapeHTML(item)}</h3>
-            </article>
-        `).join("")
-        : '<article class="mini-card"><h3>Information will be updated soon.</h3></article>';
+    container.innerHTML = (items || [])
+        .map(item => `
+            <div class="info-card">
+                <i class="bi ${iconClass || "bi-arrow-right-circle"}"></i>
+                <h4>${escapeHTML(item)}</h4>
+            </div>
+        `)
+        .join("");
 }
 
 function renderList(containerId, items) {
     const container = document.getElementById(containerId);
-
     if (!container) return;
 
-    const values = normalizeItems(items);
-
-    container.innerHTML = values.length > 0
-        ? values.map(item => `<li>${escapeHTML(item)}</li>`).join("")
-        : "<li>Information will be updated soon.</li>";
+    container.innerHTML = (items || [])
+        .map(item => `<li>${escapeHTML(item)}</li>`)
+        .join("");
 }
 
 function renderRelatedCareers(career, domain, allCareers) {
-    const relatedNames = normalizeItems(career.relatedCareers);
-    const related = relatedNames.length > 0
-        ? relatedNames
-        : allCareers
-            .filter(item => item.id !== career.id)
-            .slice(0, 3)
-            .map(item => item.name);
-
     const container = document.getElementById("relatedCareerGrid");
-
     if (!container) return;
 
-    container.innerHTML = related.map(name => {
-        const matchingCareer = allCareers.find(
-            item => item.name.toLowerCase() === name.toLowerCase()
-        );
-        const href = matchingCareer
-            ? `details.html?domain=${domain.id}&career=${matchingCareer.id}`
-            : `index.html?domain=${domain.id}`;
+    const related = (allCareers || [])
+        .filter(item => item.id !== career.id)
+        .slice(0, 4);
 
-        return `
-            <article class="mini-card related-card">
-                <i class="bi bi-compass-fill"></i>
-                <h3>${escapeHTML(name)}</h3>
-                <a href="${escapeAttribute(href)}">
-                    Explore
-                    <i class="bi bi-arrow-right"></i>
-                </a>
-            </article>
-        `;
-    }).join("");
-}
-
-function setText(id, value) {
-    const element = document.getElementById(id);
-
-    if (!element) return;
-
-    element.textContent = value || "Information will be updated soon.";
-}
-
-function normalizeItems(items) {
-    if (Array.isArray(items)) {
-        return items.filter(Boolean);
-    }
-
-    if (typeof items === "string" && items.trim()) {
-        return [items.trim()];
-    }
-
-    return [];
-}
-
-function slugify(value) {
-    return String(value || "")
-        .toLowerCase()
-        .replace(/&/g, "and")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-}
-
-function escapeHTML(value) {
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
-function escapeAttribute(value) {
-    return escapeHTML(value).replace(/`/g, "&#096;");
-}
-
-function getSalaryValue(salary, key) {
-    if (!salary) {
-        return "--";
-    }
-
-    if (typeof salary === "string") {
-        return salary;
-    }
-
-    return salary[key] || "--";
-}
-
-function getSalaryRange(salary) {
-    if (!salary) {
-        return "--";
-    }
-
-    if (typeof salary === "string") {
-        return salary;
-    }
-
-    return [salary.fresher, salary.midLevel, salary.seniorLevel]
-        .filter(Boolean)
-        .join(" / ");
-}
-
-function getShortEducation(career) {
-    if (career.eligibility) {
-        return career.eligibility;
-    }
-
-    if (career.educationPath) {
-        return career.educationPath;
-    }
-
-    return "Education path included";
+    container.innerHTML = related.map(item => `
+        <a href="details.html?domain=${domain.id}&career=${item.id}" class="career-card">
+            <h3>${escapeHTML(item.name)}</h3>
+            <p>${escapeHTML(item.overview || "Explore this related career path.")}</p>
+            <span>View Career <i class="bi bi-arrow-right"></i></span>
+        </a>
+    `).join("");
 }
 
 function showDetailsError(message) {
     setText("careerName", "Career Not Found");
     setText("careerOverview", message);
     setText("overviewText", message);
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value || "--";
+}
+
+function slugify(value) {
+    return String(value || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+}
+
+function escapeHTML(value) {
+    return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
