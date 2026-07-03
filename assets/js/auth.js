@@ -4,8 +4,8 @@
     const FIREBASE_VERSION = "10.12.5";
     const scriptUrl = document.currentScript ? document.currentScript.src : new URL("../assets/js/auth.js", window.location.href).href;
     const isGuard = document.currentScript?.dataset.dashboardGuard === "true" || document.body.classList.contains("suite-body");
-    const moduleUrl = (fileName) => new URL(fileName, scriptUrl).href;
-    const firebaseUrl = (packageName) => `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/${packageName}.js`;
+    const moduleUrl = fileName => new URL(fileName, scriptUrl).href;
+    const firebaseUrl = packageName => `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/${packageName}.js`;
 
     let auth;
     let db;
@@ -14,12 +14,11 @@
     let collections;
 
     const redirects = {
-        student: "../student/dashboard.html",
+        admin: "../dashboard/dashboard.html",
         school: "../school/dashboard.html",
+        schoolCounselor: "../counselor/dashboard.html",
         counselor: "../counselor/dashboard.html",
-        counsellor: "../counselor/dashboard.html",
-        university: "../university/dashboard.html",
-        admin: "../dashboard/dashboard.html"
+        student: "../student/dashboard.html"
     };
 
     document.addEventListener("DOMContentLoaded", async () => {
@@ -57,11 +56,17 @@
         db = firestoreModule.getFirestore(app);
         authApi = authModule;
         firestoreApi = firestoreModule;
-        collections = configModule.firebaseCollections || { users: "users", dashboardStores: "dashboardStores" };
+        collections = configModule.firebaseCollections || {
+            users: "users",
+            schools: "schools",
+            students: "students",
+            counselors: "counselors",
+            dashboardStores: "dashboardStores"
+        };
     }
 
     function guardDashboard() {
-        authApi.onAuthStateChanged(auth, async (user) => {
+        authApi.onAuthStateChanged(auth, async user => {
             if (!user) {
                 const loginUrl = new URL("../auth/login.html", window.location.href);
                 loginUrl.searchParams.set("next", window.location.href);
@@ -93,8 +98,8 @@
         const path = location.pathname.toLowerCase();
         if (path.includes("/student/")) return "student";
         if (path.includes("/school/dashboard") || path.includes("/school-connect/")) return "school";
-        if (path.includes("/counselor/")) return "counselor";
-        if (path.includes("/university/dashboard") || path.includes("/university-connect/")) return "university";
+        if (path.includes("/counselor/")) return "schoolCounselor";
+        if (path.includes("/dashboard/")) return "admin";
         return "";
     }
 
@@ -136,13 +141,11 @@
         const studentForm = document.getElementById("studentRegisterForm");
         const counselorForm = document.getElementById("counsellorRegisterForm");
         const schoolForm = document.getElementById("schoolRegisterForm");
-        const universityForm = document.getElementById("universityRegisterForm");
 
         if (loginForm) loginForm.addEventListener("submit", login);
-        if (studentForm) studentForm.addEventListener("submit", (event) => register(event, "student"));
-        if (counselorForm) counselorForm.addEventListener("submit", (event) => register(event, "counselor"));
-        if (schoolForm) schoolForm.addEventListener("submit", (event) => register(event, "school"));
-        if (universityForm) universityForm.addEventListener("submit", (event) => register(event, "university"));
+        if (studentForm) studentForm.addEventListener("submit", event => registerStudent(event));
+        if (counselorForm) counselorForm.addEventListener("submit", event => registerCounselor(event));
+        if (schoolForm) schoolForm.addEventListener("submit", event => registerSchool(event));
     }
 
     async function login(event) {
@@ -164,45 +167,144 @@
         }
     }
 
-    async function register(event, role) {
+    async function registerSchool(event) {
         event.preventDefault();
         const form = event.currentTarget;
-        const email = role === "school" ? value("schoolEmail") : role === "university" ? value("officialEmail") : value("email");
-        const password = value("password");
-        if (password !== value("confirmPassword")) {
-            showMessage("Password and confirm password do not match.", "error");
-            return;
-        }
+        if (value("password") !== value("confirmPassword")) return showMessage("Password and confirm password do not match.", "error");
+        setBusy(form, true, "Submitting school registration...");
 
-        setBusy(form, true, "Creating account...");
         try {
-            const result = await authApi.createUserWithEmailAndPassword(auth, email, password);
-            const profile = buildProfile(result.user.uid, email, role);
+            const email = value("schoolEmail") || value("email");
+            const result = await authApi.createUserWithEmailAndPassword(auth, email, value("password"));
+            const schoolCode = createSchoolCode();
+            const profile = {
+                uid: result.user.uid,
+                role: "school",
+                email,
+                displayName: value("schoolName"),
+                institutionName: value("schoolName"),
+                principalName: value("principalName"),
+                counselorName: value("counselorName"),
+                mobile: value("mobile"),
+                website: value("website"),
+                address: value("address"),
+                numberOfStudents: value("numberOfStudents"),
+                schoolCode,
+                status: "pending_approval",
+                subscriptionStatus: "free_if_career_fair_completed",
+                createdAt: firestoreApi.serverTimestamp(),
+                updatedAt: firestoreApi.serverTimestamp()
+            };
             await authApi.updateProfile(result.user, { displayName: profile.displayName });
             await saveProfile(profile);
             await seedDashboardStore(profile);
-            redirectByRole(role);
+            redirectByRole("school");
         }
         catch (error) {
             console.error(error);
-            showMessage("Could not create account. Check email, password and Firestore rules.", "error");
+            showMessage("Could not submit school registration. Check Firebase rules.", "error");
         }
         finally {
             setBusy(form, false);
         }
     }
 
-    function buildProfile(uid, email, role) {
-        const base = { uid, email, role, subscriptionStatus: role === "student" ? "free" : "pending_activation", createdAt: firestoreApi.serverTimestamp(), updatedAt: firestoreApi.serverTimestamp() };
-        if (role === "student") return { ...base, displayName: value("fullname"), name: value("fullname"), mobile: value("mobile"), classLevel: value("studentClass"), stream: value("stream"), schoolName: value("schoolName"), city: value("city"), state: value("state"), careerInterest: value("careerInterest") };
-        if (role === "school") return { ...base, displayName: value("schoolName"), institutionName: value("schoolName"), mobile: value("mobile"), contactPerson: value("contactPerson"), designation: value("designation"), city: value("city"), state: value("state"), board: value("board") };
-        if (role === "university") return { ...base, displayName: value("universityName"), institutionName: value("universityName"), mobile: value("mobile"), contactPerson: value("contactPerson"), designation: value("designation"), city: value("city"), state: value("state"), universityType: value("universityType") };
-        return { ...base, displayName: value("fullname"), name: value("fullname"), mobile: value("mobile"), designation: value("designation"), experience: value("experience"), organizationType: value("organizationType"), schoolName: value("schoolName"), universityName: value("universityName"), city: value("city"), state: value("state"), linkedin: value("linkedin"), website: value("website"), about: value("about") };
+    async function registerCounselor(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (value("password") !== value("confirmPassword")) return showMessage("Password and confirm password do not match.", "error");
+        setBusy(form, true, "Creating counselor account...");
+
+        try {
+            const school = await findSchoolByCode(value("schoolCode"));
+            if (!school) throw new Error("Invalid school code");
+            const result = await authApi.createUserWithEmailAndPassword(auth, value("email"), value("password"));
+            const profile = {
+                uid: result.user.uid,
+                role: "schoolCounselor",
+                email: value("email"),
+                displayName: value("fullname"),
+                name: value("fullname"),
+                mobile: value("mobile"),
+                schoolId: school.uid,
+                schoolName: school.institutionName,
+                schoolCode: school.schoolCode,
+                status: "active",
+                createdAt: firestoreApi.serverTimestamp(),
+                updatedAt: firestoreApi.serverTimestamp()
+            };
+            await authApi.updateProfile(result.user, { displayName: profile.displayName });
+            await saveProfile(profile);
+            await seedDashboardStore(profile);
+            redirectByRole("schoolCounselor");
+        }
+        catch (error) {
+            console.error(error);
+            showMessage("Invalid school code or Firebase permissions.", "error");
+        }
+        finally {
+            setBusy(form, false);
+        }
+    }
+
+    async function registerStudent(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (value("password") !== value("confirmPassword")) return showMessage("Password and confirm password do not match.", "error");
+        setBusy(form, true, "Creating student account...");
+
+        try {
+            const school = await findSchoolByCode(value("schoolCode"));
+            if (!school) throw new Error("Invalid school code");
+            const result = await authApi.createUserWithEmailAndPassword(auth, value("email"), value("password"));
+            const profile = {
+                uid: result.user.uid,
+                role: "student",
+                email: value("email"),
+                displayName: value("fullname"),
+                name: value("fullname"),
+                mobile: value("mobile"),
+                classLevel: value("studentClass"),
+                stream: value("stream"),
+                schoolId: school.uid,
+                schoolName: school.institutionName,
+                schoolCode: school.schoolCode,
+                status: "active",
+                subscriptionStatus: "school_linked",
+                createdAt: firestoreApi.serverTimestamp(),
+                updatedAt: firestoreApi.serverTimestamp()
+            };
+            await authApi.updateProfile(result.user, { displayName: profile.displayName });
+            await saveProfile(profile);
+            await seedDashboardStore(profile);
+            redirectByRole("student");
+        }
+        catch (error) {
+            console.error(error);
+            showMessage("Invalid school code or Firebase permissions.", "error");
+        }
+        finally {
+            setBusy(form, false);
+        }
+    }
+
+    async function findSchoolByCode(schoolCode) {
+        const cleanCode = schoolCode.trim().toUpperCase();
+        if (!cleanCode) return null;
+        const q = firestoreApi.query(
+            firestoreApi.collection(db, collections.schools),
+            firestoreApi.where("schoolCode", "==", cleanCode),
+            firestoreApi.limit(1)
+        );
+        const snap = await firestoreApi.getDocs(q);
+        if (snap.empty) return null;
+        return snap.docs[0].data();
     }
 
     async function saveProfile(profile) {
         await firestoreApi.setDoc(firestoreApi.doc(db, collections.users, profile.uid), profile, { merge: true });
-        const collection = normalizeRole(profile.role) === "counselor" ? "counselors" : `${normalizeRole(profile.role)}s`;
+        const role = normalizeRole(profile.role);
+        const collection = role === "schoolCounselor" ? collections.counselors : role === "student" ? collections.students : role === "school" ? collections.schools : collections.users;
         await firestoreApi.setDoc(firestoreApi.doc(db, collection, profile.uid), profile, { merge: true });
     }
 
@@ -210,13 +312,13 @@
         const id = profile.uid.slice(0, 8);
         const store = {
             activeStudentId: `student-${id}`,
-            activeSchoolId: `school-${id}`,
+            activeSchoolId: profile.schoolId || `school-${id}`,
             activeCounselorId: `counselor-${id}`,
-            activeUniversityId: `university-${id}`,
-            schools: [{ id: `school-${id}`, name: profile.institutionName || profile.schoolName || "Linked School Pending", board: profile.board || "", city: profile.city || "", website: "", contactPerson: profile.contactPerson || "", subscription: "Pending Activation", counselorIds: [`counselor-${id}`] }],
-            counselors: [{ id: `counselor-${id}`, name: profile.name || "Counselor Pending", email: profile.email, type: "Counselor", schoolId: profile.role === "counselor" ? "" : `school-${id}`, canManagePrivateStudents: true }],
-            students: [{ id: `student-${id}`, name: profile.name || "Student Profile Pending", email: profile.email, classLevel: profile.classLevel || "", stream: profile.stream || profile.careerInterest || "", schoolId: profile.role === "student" ? `school-${id}` : "", counselorId: `counselor-${id}`, interests: profile.careerInterest ? [profile.careerInterest] : [], savedCareers: [], savedUniversities: [], personalNotes: [], psychometricStatus: "Not purchased" }],
-            universities: [{ id: `university-${id}`, name: profile.institutionName || profile.universityName || "University Profile Pending", city: profile.city || "", website: "", overview: "Complete the profile after activation.", subscription: "Pending Activation" }],
+            activeUniversityId: "",
+            schools: [{ id: profile.schoolId || `school-${id}`, name: profile.institutionName || profile.schoolName || "Linked School", board: "", city: "", website: profile.website || "", contactPerson: profile.principalName || "", subscription: "Free when one Scholyn Career Fair is completed each academic year", counselorIds: [`counselor-${id}`] }],
+            counselors: [{ id: `counselor-${id}`, name: profile.name || profile.counselorName || "School Counselor", email: profile.email, type: "School Counselor", schoolId: profile.schoolId || `school-${id}`, canManagePrivateStudents: false }],
+            students: [{ id: `student-${id}`, name: profile.name || "Student", email: profile.email, classLevel: profile.classLevel || "", stream: profile.stream || "", schoolId: profile.schoolId || `school-${id}`, counselorId: `counselor-${id}`, interests: [], savedCareers: [], savedUniversities: [], personalNotes: [], psychometricStatus: "Not purchased" }],
+            universities: [],
             programs: [], careerFairs: [], fairApplications: [], workshopRequests: [], workshopProposals: [], counselorNotes: [], roadmaps: [], universityRecommendations: [], followups: [], broadcasts: []
         };
         await firestoreApi.setDoc(firestoreApi.doc(db, collections.dashboardStores, profile.uid), { ownerUid: profile.uid, role: profile.role, updatedAt: firestoreApi.serverTimestamp(), store }, { merge: true });
@@ -231,17 +333,19 @@
         const next = new URLSearchParams(location.search).get("next");
         if (next) {
             const url = new URL(next, location.href);
-            if (url.origin === location.origin) {
-                location.href = url.href;
-                return;
-            }
+            if (url.origin === location.origin) return location.href = url.href;
         }
         location.href = redirects[normalizeRole(role)] || "../student/dashboard.html";
     }
 
     function normalizeRole(role) {
-        const value = String(role || "").toLowerCase();
-        return value === "counsellor" ? "counselor" : value;
+        const value = String(role || "").trim().toLowerCase();
+        if (value === "counsellor" || value === "counselor" || value === "schoolcounselor" || value === "school-counselor") return "schoolCounselor";
+        return value;
+    }
+
+    function createSchoolCode() {
+        return `SCH-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
     function value(id) {
@@ -283,7 +387,7 @@
             loader.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f8fafc;color:#0f172a;font-family:Poppins,Arial,sans-serif;text-align:center;padding:24px;";
             document.body.appendChild(loader);
         }
-        loader.innerHTML = `<div><strong style="display:block;font-size:18px;margin-bottom:8px;">USSC Connect</strong><span>${escapeHTML(message)}</span></div>`;
+        loader.innerHTML = `<div><strong style="display:block;font-size:18px;margin-bottom:8px;">Scholyn</strong><span>${escapeHTML(message)}</span></div>`;
         loader.style.display = "flex";
     }
 
@@ -301,17 +405,6 @@
     }
 
     function setupConditionalFields() {
-        const organizationType = document.getElementById("organizationType");
-        const schoolField = document.getElementById("schoolField");
-        const universityField = document.getElementById("universityField");
-        if (organizationType) {
-            const toggle = () => {
-                if (schoolField) schoolField.style.display = organizationType.value === "school" ? "block" : "none";
-                if (universityField) universityField.style.display = organizationType.value === "university" ? "block" : "none";
-            };
-            organizationType.addEventListener("change", toggle);
-            toggle();
-        }
         const studentClass = document.getElementById("studentClass");
         const streamField = document.getElementById("streamField");
         if (studentClass && streamField) {
