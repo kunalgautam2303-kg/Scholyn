@@ -29,6 +29,7 @@ async function load40(file) {
 function render40(career, domain) {
   const old = document.getElementById("career40Sections");
   if (old) old.remove();
+  document.body.classList.add("has-career-40");
   const wrap = document.createElement("div");
   wrap.id = "career40Sections";
   wrap.innerHTML = sections40(career, domain).map((s, i) => section40(i + 1, s[0], s[1])).join("");
@@ -98,6 +99,7 @@ function arr(v) { if (!v) return []; if (Array.isArray(v)) return v.map(x => typ
 function arrObj(v) { return Array.isArray(v) ? v : []; }
 function splitPath(v) { return String(v || "Class 12 -> Relevant Degree -> Internship -> Entry Role -> Growth").split(/->|→/).map(x => x.trim()).filter(Boolean); }
 function title40(v) { return String(v).replace(/([A-Z])/g," $1").replace(/[-_]/g," ").replace(/^./, c => c.toUpperCase()); }
+function toTitle(v) { return title40(v); }
 function defDuration(d) { return d.id === "engineering" ? "4 years for B.Tech/B.E.; 2 years for M.Tech/M.E." : "Depends on course level"; }
 function defStream(d) { return d.id === "engineering" ? "Science with PCM" : "Depends on eligibility"; }
 function defDaily(c) { return [`Research and plan work related to ${c.name}.`, "Use tools and methods to solve practical problems.", "Coordinate with teams and stakeholders.", "Document work and improve quality."]; }
