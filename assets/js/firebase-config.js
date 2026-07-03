@@ -1,4 +1,4 @@
-export const firebaseConfig = {
+window.SCHOLYN_FIREBASE_CONFIG = {
     apiKey: "PASTE_VALUE_HERE",
     authDomain: "PASTE_VALUE_HERE",
     projectId: "PASTE_VALUE_HERE",
@@ -7,11 +7,17 @@ export const firebaseConfig = {
     appId: "PASTE_VALUE_HERE"
 };
 
-export const firebaseCollections = {
+window.SCHOLYN_FIREBASE_COLLECTIONS = {
     users: "users",
-    students: "students",
     schools: "schools",
     counselors: "counselors",
-    universities: "universities",
+    students: "students",
+    counselingBookings: "counselingBookings",
+    careerFairRequests: "careerFairRequests",
+    workshopRequests: "workshopRequests",
+    payments: "payments",
+    supportTickets: "supportTickets",
     dashboardStores: "dashboardStores"
 };
+
+window.SCHOLYN_REGISTRATION_WEBHOOK_URL = "";
