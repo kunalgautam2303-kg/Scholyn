@@ -1,10 +1,10 @@
 window.SCHOLYN_FIREBASE_CONFIG = {
-    apiKey: "PASTE_VALUE_HERE",
-    authDomain: "PASTE_VALUE_HERE",
-    projectId: "PASTE_VALUE_HERE",
-    storageBucket: "PASTE_VALUE_HERE",
-    messagingSenderId: "PASTE_VALUE_HERE",
-    appId: "PASTE_VALUE_HERE"
+    apiKey: "AIzaSyCVzZqCluhd2okliZVQdCIYcKbeSNde1EQ",
+    authDomain: "scholyn-49ea2.firebaseapp.com",
+    projectId: "scholyn-49ea2",
+    storageBucket: "scholyn-49ea2.firebasestorage.app",
+    messagingSenderId: "710698322576",
+    appId: "1:710698322576:web:cd7993486c6c793ce5a615"
 };
 
 window.SCHOLYN_FIREBASE_COLLECTIONS = {
