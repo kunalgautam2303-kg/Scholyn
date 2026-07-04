@@ -3,13 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scholyn Home</title>
+<title>Scholyn | Career Guidance Management for Schools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/app-home.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/premium-ui.css">
+<link rel="stylesheet" href="assets/css/scholyn-polish.css">
 </head>
 <body>
-<h1>Scholyn Home</h1>
+<header class="header">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><img src="assets/images/logo.png" alt="Scholyn Logo"></div>
+      <div class="logo-info"><h2>Scholyn</h2><span>Career Guidance Management</span></div>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="careers/index.html">Career Library</a>
+      <a href="universities/index.html">College Library</a>
+      <a href="careers/exams.html">Exam Library</a>
+      <a href="assessment/index.html">Career Assessment</a>
+      <a href="counselor-academy/index.html">Counselor Academy</a>
+    </nav>
+    <a href="auth/login.html" class="btn-primary desktop-btn"><i class="bi bi-person-lock"></i> Login</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-wrapper">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="bi bi-star-fill"></i> The complete career guidance platform for schools</span>
+      <h1>Career Guidance Management <span>for Schools</span></h1>
+      <p>Scholyn helps schools manage student guidance, counselor workflows, career resources, psychometric reports, and more. Built for schools to support every student’s future.</p>
+      <div class="hero-search">
+        <i class="bi bi-search"></i>
+        <input id="heroSearch" type="text" placeholder="Search careers, courses, exams and more...">
+        <button id="heroSearchBtn" type="button">Search</button>
+      </div>
+      <div class="hero-actions">
+        <a href="assessment/index.html" class="btn-primary"><i class="bi bi-bar-chart-line-fill"></i> Take Career Assessment <i class="bi bi-arrow-right"></i></a>
+        <a href="counselor-academy/index.html" class="btn-outline"><i class="bi bi-mortarboard"></i> Open Counselor Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="trusted-users">
+        <div class="trusted-text"><strong>Secure & Compliant</strong><span>Student data is safe and privacy-first</span></div>
+        <div class="trusted-text"><strong>School-First Platform</strong><span>Designed for schools, counselors & students</span></div>
+        <div class="trusted-text"><strong>Actionable Insights</strong><span>Reports that drive better decisions</span></div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-header">
+        <div><h3>Scholyn Workflow</h3><span>Powering every step of school counseling</span></div>
+        <i class="bi bi-patch-check-fill verified"></i>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><i class="bi bi-buildings"></i><h2>School</h2><p>Manage profiles, students, resources, subscriptions and exams.</p></div>
+        <div class="stat-card"><i class="bi bi-person-workspace"></i><h2>Counselor</h2><p>View students, notes, roadmaps, meetings and guidance activities.</p></div>
+        <div class="stat-card"><i class="bi bi-mortarboard"></i><h2>Student</h2><p>Explore careers, assessments, recommended paths and learning resources.</p></div>
+        <div class="stat-card"><i class="bi bi-file-earmark-bar-graph"></i><h2>Reports</h2><p>Access analytics, insights and institutional reports with actionable data.</p></div>
+      </div>
+      <div class="panel-footer"><i class="bi bi-shield-check"></i><div><strong>Role-based access for security and clarity</strong><p>Each role gets the right access to the right data.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quick-actions">
+  <div class="container">
+    <div class="section-title"><div><span><i class="bi bi-compass"></i> Explore without login</span><h2>Explore resources designed for every future</h2><p>Students can browse major libraries before creating an account.</p></div></div>
+    <div class="quick-grid">
+      <article class="quick-card"><div class="quick-icon"><i class="bi bi-briefcase"></i></div><div><h3>Career Library</h3><p>Discover careers, job roles, requirements, skills, salary insights and growth trends.</p><a href="careers/index.html" class="btn-outline">Explore Library <i class="bi bi-arrow-right"></i></a></div></article>
+      <article class="quick-card"><div class="quick-icon"><i class="bi bi-buildings"></i></div><div><h3>College Library</h3><p>Explore top colleges, programs, cutoffs, fees, placements and admission guidance.</p><a href="universities/index.html" class="btn-outline">Explore Library <i class="bi bi-arrow-right"></i></a></div></article>
+      <article class="quick-card"><div class="quick-icon"><i class="bi bi-bullseye"></i></div><div><h3>Career Assessment</h3><p>Take scientifically designed assessments and get personalized career insights.</p><a href="assessment/index.html" class="btn-outline">Take Assessment <i class="bi bi-arrow-right"></i></a></div></article>
+      <article class="quick-card"><div class="quick-icon"><i class="bi bi-book"></i></div><div><h3>Counselor Academy</h3><p>Advance your skills with expert courses, certifications and best practices.</p><a href="counselor-academy/index.html" class="btn-outline">Open Academy <i class="bi bi-arrow-right"></i></a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-content"><span>School Partnership</span><h2>Partner with Scholyn for a future-ready institution</h2><p>Join schools using Scholyn to empower students, streamline counseling and deliver measurable outcomes.</p></div>
+      <div class="cta-buttons"><a href="auth/register-school.html" class="btn-primary"><i class="bi bi-building-add"></i> Register School</a><a href="auth/login.html" class="btn-outline"><i class="bi bi-person"></i> Login</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo"><img src="assets/images/logo.png" alt="Scholyn Logo"><div><h3>Scholyn</h3><span>Career Guidance Management Platform for Schools</span></div></div><p>Schools own student data. Students stay connected to their school counselor. Scholyn provides career resources and expert support when needed.</p></div>
+      <div><h4>Resources</h4><a href="careers/index.html">Career Library</a><a href="universities/index.html">College Library</a><a href="assessment/index.html">Career Assessment</a><a href="counselor-academy/index.html">Counselor Academy</a></div>
+      <div><h4>Accounts</h4><a href="auth/login.html">Login</a><a href="auth/register-school.html">School Registration</a><a href="auth/register-counselor.html">Counselor Registration</a><a href="auth/register-student.html">Student Registration</a></div>
+      <div><h4>Company</h4><a href="#footer">About Scholyn</a><a href="#footer">Contact</a><a href="#footer">Privacy Policy</a><a href="#footer">Terms</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Scholyn. All Rights Reserved.</p></div>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+<script src="assets/js/app-home.js"></script>
 </body>
 </html>
