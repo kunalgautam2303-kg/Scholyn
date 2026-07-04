@@ -1,5 +1,33 @@
 "use strict";
 
+const sharedDetailFiles40 = {
+  "allied-medicine": ["medicine-details.json"],
+  "life-science-environment": ["pure-sciences-research-details.json", "medicine-details.json"],
+  "computer-application-it": ["computer-applications-it-details.json", "ai-data-science-details.json"],
+  "data-science-artificial-intelligence": ["ai-data-science-details.json"],
+  "commerce-accounts": ["finance-details.json", "commerce-finance-details.json"],
+  "finance-banking": ["finance-details.json"],
+  "education-training": ["education-details.json"],
+  "hotel-management": ["hospitality-tourism-details.json"],
+  defense: ["defence-public-services-details.json"],
+  "ethical-hacking": ["cybersecurity-ethical-hacking-details.json"],
+  "food-agriculture": ["agriculture-environment-details.json"],
+  "animation-graphics": ["media-details.json", "performing-arts-details.json"],
+  "film-making": ["media-details.json", "performing-arts-details.json"],
+  "marketing-advertising": ["media-details.json", "management-details.json"]
+};
+
+const careerAliases40 = {
+  "medical-lab-technologist": ["medical-laboratory-technologist"],
+  "medical-laboratory-technologist": ["medical-lab-technologist"],
+  "radiology-technologist": ["radiographer"],
+  radiographer: ["radiology-technologist"],
+  "speech-language-therapist": ["speech-therapist"],
+  "speech-therapist": ["speech-language-therapist"],
+  "emergency-medical-technician-emt": ["emergency-medical-technician"],
+  "lab-technician": ["medical-laboratory-technologist", "medical-lab-technologist"]
+};
+
 document.addEventListener("DOMContentLoaded", initCareer40);
 
 async function initCareer40() {
@@ -8,15 +36,16 @@ async function initCareer40() {
   const careerId = p.get("career") || p.get("id") || "computer-science-engineer";
   try {
     const domains = await load40("careers.json");
-    const domain = (domains.domains || []).find(d => d.id === domainId) || { id: domainId, name: domainId, file: `${domainId}.json` };
+    const domain = (domains.domains || []).find(d => d.id === domainId) || { id: domainId, name: toTitle40(domainId), file: `${domainId}.json` };
     const list = await load40(domain.file).catch(() => ({ careers: [] }));
-    const listCareer = (list.careers || []).find(c => c.id === careerId) || null;
-    const auto = makeAutoCareer40(listCareer || { id: careerId, name: toTitle(careerId) }, domain, list.careers || []);
-    const normal = await load40(domain.file.replace(".json", "-details.json")).catch(() => ({ careers: [] }));
+    const listCareers = list.careers || [];
+    const listCareer = listCareers.find(c => c.id === careerId) || null;
+    const detailCareers = await loadDetailsForDomain40(domain);
+    const base = findMatchingDetail40(listCareer || { id: careerId, name: toTitle40(careerId) }, detailCareers) || {};
     const premium = await load40(`${domainId}-premium-details.json`).catch(() => ({ careers: [] }));
-    const base = (normal.careers || []).find(c => c.id === careerId) || {};
-    const rich = (premium.careers || []).find(c => c.id === careerId) || {};
-    const career = { ...auto, ...base, ...rich, id: careerId, name: rich.name || base.name || listCareer?.name || auto.name || toTitle(careerId) };
+    const rich = findMatchingDetail40(listCareer || { id: careerId, name: toTitle40(careerId) }, premium.careers || []) || {};
+    const auto = makeAutoCareer40(listCareer || base || { id: careerId, name: toTitle40(careerId) }, domain, listCareers);
+    const career = { ...auto, ...base, ...rich, id: careerId, name: listCareer?.name || rich.name || base.name || auto.name || toTitle40(careerId) };
     render40(career, domain);
   } catch (error) {
     console.warn("40 section renderer failed", error);
@@ -29,8 +58,30 @@ async function load40(file) {
   return res.json();
 }
 
+async function loadDetailsForDomain40(domain) {
+  const primary = domain.file.replace(".json", "-details.json");
+  const files = [...new Set([primary, ...(sharedDetailFiles40[domain.id] || [])])];
+  const loaded = await Promise.all(files.map(file => load40(file).catch(() => ({ careers: [] }))));
+  const careers = [];
+  loaded.forEach(data => {
+    (data.careers || []).forEach(career => {
+      if (!careers.some(item => item.id === career.id)) careers.push(career);
+    });
+  });
+  return careers;
+}
+
+function findMatchingDetail40(career, details) {
+  if (!career || !Array.isArray(details)) return null;
+  const ids = new Set([career.id, ...(careerAliases40[career.id] || [])].filter(Boolean));
+  const byId = details.find(item => ids.has(item.id));
+  if (byId) return byId;
+  const name = normalizeName40(career.name);
+  return details.find(item => normalizeName40(item.name) === name) || null;
+}
+
 function makeAutoCareer40(career, domain, allCareers) {
-  const name = career?.name || toTitle(career?.id || "career");
+  const name = career?.name || toTitle40(career?.id || "career");
   const t = getAutoTemplate40(domain);
   const related = (allCareers || []).filter(x => x.id !== career?.id).slice(0, 4).map(x => x.name);
   return {
@@ -86,6 +137,7 @@ function makeAutoCareer40(career, domain, allCareers) {
       { question: "Which stream is recommended?", answer: t.recommendedStream },
       { question: "Is this career future-ready?", answer: t.futureScope }
     ],
+    videos: ["Official institute videos", "Career talks", "Skill-building lectures"],
     books: t.books,
     certifications: t.certifications,
     portfolioGuide: [`Build 3-5 projects related to ${name}.`, "Document process and outcome.", "Add internships and certificates."],
@@ -127,18 +179,14 @@ function getAutoTemplate40(domain) {
     certifications: ["NPTEL/SWAYAM courses", "Tool certifications", "Industry workshops", "Internship certificates"],
     workEnvironment: "Professional workplaces, institutions, consultancies, startups, field locations or hybrid teams depending on the role."
   };
-  if (id.includes("engineering") || id.includes("computer") || id.includes("data-science") || id.includes("ethical-hacking") || id.includes("maths")) return merge40(base, { overview: "is a technical career focused on systems, data, computing, analysis, problem solving and innovation.", recommendedStream: "Science with PCM or Mathematics; Computer Science is helpful where available.", eligibility: "Class 12 with Mathematics is strongly recommended; PCM is required for most engineering routes.", educationPath: "Class 12 with Mathematics/PCM -> B.Tech/B.Sc/BCA or relevant degree -> Projects -> Internship -> Technical role", salary: { fresher: "₹4-10 LPA", midLevel: "₹10-25 LPA", seniorLevel: "₹25-80+ LPA" }, entranceExams: ["JEE Main", "JEE Advanced", "BITSAT", "VITEEE", "CUET"], topColleges: ["IIT Bombay", "IIT Delhi", "IIT Madras", "NIT Trichy", "BITS Pilani", "IIIT Hyderabad"], recruiters: ["Google", "Microsoft", "Amazon", "TCS", "Infosys", "Accenture"], skills: ["Mathematics", "Coding", "Logical Reasoning", "Problem Solving", "Data Analysis"], softwareUsed: ["Python", "Excel", "GitHub", "SQL", "Cloud platforms"], subjectsStudied: ["Mathematics", "Programming", "Data Structures", "Systems", "Projects"] });
-  if (id.includes("medicine") || id.includes("life-science") || id.includes("food-agriculture") || id.includes("geography")) return merge40(base, { overview: "is a science-linked career focused on health, life systems, environment, diagnostics, research and public wellbeing.", recommendedStream: "Science with PCB for healthcare and life science; Science/Geography for environment and geospatial routes.", eligibility: "Class 12 with PCB is preferred for health and life science routes; some environmental routes accept other streams.", educationPath: "Class 12 with PCB/Science -> Relevant degree -> Lab/field/clinical exposure -> Internship -> Specialist role", salary: { fresher: "₹3-7 LPA", midLevel: "₹7-18 LPA", seniorLevel: "₹18-50+ LPA" }, entranceExams: ["NEET UG", "CUET", "ICAR AIEEA", "University Entrance Tests"], topColleges: ["AIIMS Delhi", "CMC Vellore", "Delhi University", "IARI Delhi", "BHU", "Manipal Academy"], skills: ["Scientific Thinking", "Observation", "Lab Skills", "Empathy", "Data Handling"], softwareUsed: ["Excel", "Lab systems", "GIS tools", "Research databases", "Statistical tools"], subjectsStudied: ["Biology", "Chemistry", "Research Methods", "Public Health", "Environment"] });
-  if (id.includes("design") || id.includes("animation") || id.includes("applied-arts") || id.includes("architecture") || id.includes("film") || id.includes("marketing")) return merge40(base, { overview: "is a creative career focused on visual thinking, storytelling, user needs, aesthetics, communication and practical execution.", recommendedStream: "Any stream for most creative fields; Mathematics is required for architecture.", eligibility: "Class 12 in any stream; portfolio and entrance exams may be required for design, architecture, media or arts programs.", educationPath: "Class 12 -> Portfolio/Entrance preparation -> Relevant degree/diploma -> Projects -> Internship -> Creative role", salary: { fresher: "₹3-7 LPA", midLevel: "₹7-18 LPA", seniorLevel: "₹18-50+ LPA" }, entranceExams: ["NID DAT", "UCEED", "NIFT Entrance", "NATA", "CUET"], topColleges: ["NID Ahmedabad", "NIFT Delhi", "IIT Bombay IDC", "CEPT University", "Srishti Manipal"], recruiters: ["Design studios", "Media houses", "Advertising agencies", "Product companies", "Startups"], skills: ["Creativity", "Design Thinking", "Visual Communication", "Storytelling", "Research"], softwareUsed: ["Adobe Creative Cloud", "Figma", "Canva", "Blender", "AutoCAD"], subjectsStudied: ["Design Fundamentals", "Visual Communication", "History", "Studio Practice", "Portfolio"] });
-  if (id.includes("law") || id.includes("civil-services") || id.includes("defense") || id.includes("international-relations")) return merge40(base, { overview: "is a public-service and governance-linked career focused on law, policy, administration, security, rights and national or global affairs.", recommendedStream: "Humanities is useful, but Science and Commerce students can also enter many pathways.", eligibility: "Class 12 in any stream for many routes; defence and civil service pathways may have age, fitness and exam rules.", educationPath: "Class 12 -> Relevant degree or entrance route -> Preparation/training -> Internship or selection process -> Public service/legal role", salary: { fresher: "₹4-10 LPA", midLevel: "₹10-25 LPA", seniorLevel: "₹25-70+ LPA" }, entranceExams: ["CLAT", "AILET", "UPSC CSE", "NDA", "CDS", "CUET"], topColleges: ["NLSIU Bengaluru", "NLU Delhi", "Delhi University", "JNU", "National Defence Academy"], recruiters: ["Government bodies", "Courts", "Law firms", "Armed forces", "Think tanks"], skills: ["Reasoning", "Writing", "Current Affairs", "Leadership", "Ethics"], subjectsStudied: ["Political Science", "Law", "History", "Economics", "International Affairs"] });
-  if (id.includes("commerce") || id.includes("finance") || id.includes("economics") || id.includes("management") || id.includes("entrepreneurship") || id.includes("distribution")) return merge40(base, { overview: "is a business career focused on money, markets, operations, strategy, decision making, growth and organizational performance.", recommendedStream: "Commerce is preferred for finance and accounts; any stream can enter many management routes.", eligibility: "Class 12 Commerce is useful, but many management and business programs are open to all streams.", educationPath: "Class 12 -> B.Com/BBA/Economics/Relevant degree -> Internship -> Certifications or MBA optional -> Business role", salary: { fresher: "₹3-8 LPA", midLevel: "₹8-22 LPA", seniorLevel: "₹22-70+ LPA" }, entranceExams: ["CUET", "CA Foundation", "CMA Foundation", "IPMAT", "CAT"], topColleges: ["SRCC", "Hindu College", "St. Xavier's College", "Christ University", "IIM Indore", "NMIMS"], recruiters: ["Deloitte", "EY", "KPMG", "PwC", "HDFC Bank", "Amazon"], skills: ["Numeracy", "Business Awareness", "Data Analysis", "Communication", "Leadership"], softwareUsed: ["Excel", "Tally/ERP", "Power BI", "CRM tools", "Accounting software"], subjectsStudied: ["Accounting", "Economics", "Business Studies", "Finance", "Marketing"] });
-  if (id.includes("education") || id.includes("language")) return merge40(base, { overview: "is an education and communication career focused on learning, training, language, mentoring and human development.", recommendedStream: "Any stream depending on subject specialization; Humanities is useful for language and education pathways.", eligibility: "Class 12 followed by graduation; B.Ed, D.El.Ed, language certification, NET or specialization may be required for some roles.", educationPath: "Class 12 -> Graduation -> Teaching/language/training qualification -> Internship/practice -> Education or language role", salary: { fresher: "₹2.5-6 LPA", midLevel: "₹6-15 LPA", seniorLevel: "₹15-35+ LPA" }, entranceExams: ["CUET", "CTET", "TET", "NET/JRF", "University Entrance Tests"], topColleges: ["Delhi University", "Jamia Millia Islamia", "EFLU Hyderabad", "TISS", "BHU"], recruiters: ["Schools", "Colleges", "EdTech companies", "Publishing houses", "Training organizations"], skills: ["Communication", "Teaching", "Listening", "Writing", "Patience"], subjectsStudied: ["Pedagogy", "Language", "Psychology", "Assessment", "Curriculum"] });
-  if (id.includes("aviation") || id.includes("cabin-crew") || id.includes("hotel") || id.includes("culinary")) return merge40(base, { overview: "is a service and hospitality career focused on customer experience, safety, operations, travel, food or guest satisfaction.", recommendedStream: "Any stream; English communication and personality development are important.", eligibility: "Class 12 in any stream; some roles require fitness, communication standards, hospitality training or licensing.", educationPath: "Class 12 -> Relevant diploma/degree/training -> Practical exposure -> Internship/selection -> Service or operations role", salary: { fresher: "₹2.5-6 LPA", midLevel: "₹6-15 LPA", seniorLevel: "₹15-45+ LPA" }, entranceExams: ["NCHM JEE", "CUET", "Aviation Institute Tests", "Airline Selection Process"], topColleges: ["IHM Pusa", "Welcomgroup Graduate School", "Christ University", "Amity University"], recruiters: ["Airlines", "Hotels", "Restaurants", "Cruise lines", "Airport operators"], skills: ["Communication", "Grooming", "Customer Service", "Safety Awareness", "Teamwork"], subjectsStudied: ["Hospitality Operations", "Food Production", "Customer Service", "Safety", "Communication"] });
+  if (id.includes("medicine") || id.includes("life-science") || id.includes("food-agriculture") || id.includes("geography")) return merge40(base, { overview: "is a science-linked healthcare career focused on patient care, diagnostics, rehabilitation, life systems, environment, research and public wellbeing.", recommendedStream: "Science with PCB for healthcare and life science; Science/Geography for environment and geospatial routes.", eligibility: "Class 12 with PCB is preferred for health and life science routes; some allied health courses may have institute-specific requirements.", educationPath: "Class 12 with PCB/Science -> Relevant allied health degree/diploma -> Clinical/lab/field exposure -> Internship -> Specialist role", salary: { fresher: "₹3-7 LPA", midLevel: "₹7-18 LPA", seniorLevel: "₹18-50+ LPA" }, entranceExams: ["NEET UG", "CUET", "University Entrance Tests", "Institute Admission Process"], topColleges: ["AIIMS Delhi", "CMC Vellore", "Manipal Academy", "Jamia Hamdard", "Delhi University", "BHU"], recruiters: ["Hospitals", "Diagnostics labs", "Research institutes", "Rehabilitation centres", "Healthcare companies"], skills: ["Scientific Thinking", "Observation", "Patient Care", "Lab/Clinical Skills", "Data Handling"], softwareUsed: ["Excel", "Lab systems", "Hospital information systems", "Research databases", "Statistical tools"], subjectsStudied: ["Biology", "Anatomy", "Physiology", "Clinical Practice", "Research Methods"], careerOpportunities: ["Clinical Practice", "Diagnostics", "Rehabilitation", "Research", "Public Health"] });
   return base;
 }
 
 function merge40(base, override) { return { ...base, ...override, skillsRequired: { ...base.skillsRequired, ...(override.skillsRequired || {}) }, eligibilityDetailed: { ...base.eligibilityDetailed, ...(override.eligibilityDetailed || {}) }, streamSelection: { ...base.streamSelection, ...(override.streamSelection || {}) } }; }
 function slug40(v) { return String(v || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function normalizeName40(v) { return String(v || "").toLowerCase().replace(/&/g, "and").replace(/technologist/g, "technician").replace(/laboratory/g, "lab").replace(/[^a-z0-9]+/g, " ").trim(); }
+function toTitle40(v) { return String(v || "").replace(/([A-Z])/g, " $1").replace(/[-_]/g, " ").replace(/^./, c => c.toUpperCase()); }
 
 function render40(career, domain) {
   const old = document.getElementById("career40Sections");
@@ -148,13 +196,13 @@ function render40(career, domain) {
   wrap.id = "career40Sections";
   wrap.innerHTML = sections40(career, domain).map((s, i) => section40(i + 1, s[0], s[1])).join("");
   const before = document.querySelector(".career-cta") || document.querySelector(".page-footer");
-  before.parentNode.insertBefore(wrap, before);
+  if (before?.parentNode) before.parentNode.insertBefore(wrap, before);
 }
 
 function sections40(c, d) {
   return [
     ["Career Overview", grid40([["What is this career?", c.overview || `${c.name} is a professional career in ${d.name}.`], ["What professionals do", listText40(c.dailyWork || defDaily(c))], ["Why this career matters", c.whyChoose || "It helps industries solve problems and create value."], ["Industries", chips40(c.industriesHiring || c.careerOpportunities || defIndustries(d))]])],
-    ["Quick Snapshot", grid40([["Career Category", d.name], ["Duration", c.duration || defDuration(d)], ["Recommended Stream", c.recommendedStream || defStream(d)], ["Difficulty Level", c.difficultyLevel || "Moderate to High"], ["Future Demand", c.futureDemand || c.futureScope || "Strong with right skills"], ["AI Impact", c.aiImpact || "AI will change workflows and increase skill expectations"], ["Starting Salary", c.salary?.fresher || c.quickSnapshot?.startingSalary || "Varies"], ["Experienced Salary", c.salary?.seniorLevel || c.quickSnapshot?.experiencedSalary || "Can grow with expertise"], ["Global Opportunities", c.globalOpportunities || c.quickSnapshot?.globalOpportunities || "Available for strong profiles"]])],
+    ["Quick Snapshot", grid40([["Career Category", d.name], ["Duration", c.duration || defDuration(d)], ["Recommended Stream", c.recommendedStream || defStream(d)], ["Difficulty Level", c.difficultyLevel || "Moderate to High"], ["Future Demand", c.futureDemand || c.futureScope || "Strong with right skills"], ["AI Impact", c.aiImpact || "AI will change workflows and increase skill expectations"], ["Starting Salary", c.salary?.fresher || "Varies"], ["Experienced Salary", c.salary?.seniorLevel || "Can grow with expertise"], ["Global Opportunities", c.globalOpportunities || "Available for strong profiles"]])],
     ["Is This Career Right For You?", grid40([["Ideal if you", listText40(c.rightFit?.idealIfYou || defIdeal(c))], ["May not be ideal if", listText40(c.rightFit?.mayNotBeIdealIf || defNotIdeal())]])],
     ["Career Summary", note40(c.careerSummary || c.overview || `${c.name} combines learning, practical exposure and professional growth.`)],
     ["Daily Work", list40(c.dailyWork || defDaily(c))],
@@ -204,7 +252,7 @@ function listText40(items) { return list40(items); }
 function chips40(items) { return `<div class="premium-chips">${arr(items).map(x => `<span class="premium-chip">${esc(x)}</span>`).join("")}</div>`; }
 function note40(text) { return `<div class="premium-note">${esc(text)}</div>`; }
 function steps40(items) { return `<div class="premium-timeline">${arr(items).map((x,i) => `<div class="premium-step"><b>${i+1}</b><div>${esc(x)}</div></div>`).join("")}</div>`; }
-function object40(obj) { if (!obj || typeof obj !== "object" || Array.isArray(obj)) return ""; return grid40(Object.entries(obj).map(([k,v]) => [title40(k), Array.isArray(v) ? listText40(v) : String(v)])); }
+function object40(obj) { if (!obj || typeof obj !== "object" || Array.isArray(obj)) return ""; return grid40(Object.entries(obj).map(([k,v]) => [toTitle40(k), Array.isArray(v) ? listText40(v) : String(v)])); }
 function opportunities40(items) { if (Array.isArray(items) && items[0] && typeof items[0] === "object") return grid40(items.map(x => [x.title || x.name, x.description || x.summary || ""])); return cards40(items); }
 function exams40(items) { return `<table class="premium-table"><thead><tr><th>Exam</th><th>Purpose</th><th>Website</th></tr></thead><tbody>${arrObj(items).map(x => `<tr><td>${esc(x.name || x)}</td><td>${esc(x.purpose || "Admission route")}</td><td>${x.officialWebsite ? `<a class="premium-link" href="${esc(x.officialWebsite)}" target="_blank" rel="noopener">Open</a>` : "Update soon"}</td></tr>`).join("")}</tbody></table>`; }
 function faqs40(items) { return grid40(arrObj(items).map(x => [x.question || x.q, x.answer || x.a || "Update soon"])); }
@@ -212,8 +260,6 @@ function resources40(items) { return `<div class="premium-grid">${arrObj(items).
 function arr(v) { if (!v) return []; if (Array.isArray(v)) return v.map(x => typeof x === "string" ? x : x.name || x.title || x.label || JSON.stringify(x)); if (typeof v === "string") return v.split(/\n|;|,/).map(x => x.trim()).filter(Boolean); return []; }
 function arrObj(v) { return Array.isArray(v) ? v : []; }
 function splitPath(v) { return String(v || "Class 12 -> Relevant Degree -> Internship -> Entry Role -> Growth").split(/->|→/).map(x => x.trim()).filter(Boolean); }
-function title40(v) { return String(v).replace(/([A-Z])/g," $1").replace(/[-_]/g," ").replace(/^./, c => c.toUpperCase()); }
-function toTitle(v) { return title40(v); }
 function defDuration(d) { return d.id === "engineering" ? "4 years for B.Tech/B.E.; 2 years for M.Tech/M.E." : "Depends on course level"; }
 function defStream(d) { return d.id === "engineering" ? "Science with PCM" : "Depends on eligibility"; }
 function defDaily(c) { return [`Research and plan work related to ${c.name}.`, "Use tools and methods to solve practical problems.", "Coordinate with teams and stakeholders.", "Document work and improve quality."]; }
