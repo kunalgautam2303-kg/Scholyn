@@ -3,6 +3,7 @@
 window.ScholynPsychometricUI = (() => {
   let assessmentData = null;
   let activeSectionIndex = 0;
+  const answers = {};
 
   function render(data) {
     assessmentData = data;
@@ -57,17 +58,20 @@ window.ScholynPsychometricUI = (() => {
 
     document.querySelectorAll(".psy-tab").forEach(button => {
       button.addEventListener("click", () => {
+        captureVisibleAnswers();
         activeSectionIndex = Number(button.dataset.index);
         renderActiveSection();
       });
     });
 
     document.getElementById("prevSectionBtn").addEventListener("click", () => {
+      captureVisibleAnswers();
       activeSectionIndex = Math.max(0, activeSectionIndex - 1);
       renderActiveSection();
     });
 
     document.getElementById("nextSectionBtn").addEventListener("click", () => {
+      captureVisibleAnswers();
       activeSectionIndex = Math.min(data.sections.length - 1, activeSectionIndex + 1);
       renderActiveSection();
     });
@@ -83,6 +87,11 @@ window.ScholynPsychometricUI = (() => {
 
     document.querySelectorAll(".psy-tab").forEach((button, index) => {
       button.classList.toggle("active", index === activeSectionIndex);
+      const sectionId = assessmentData.sections[index].id;
+      const isComplete = assessmentData.questions
+        .filter(question => question.section === sectionId)
+        .every(question => Boolean(answers[question.id]));
+      button.classList.toggle("complete", isComplete);
     });
 
     document.getElementById("assessmentSection").innerHTML = `
@@ -108,7 +117,7 @@ window.ScholynPsychometricUI = (() => {
         <div class="${question.type === "ability" ? "option-row" : "scale-row"}">
           ${options.map(option => `
             <label class="${question.type === "ability" ? "choice-option" : "scale-option"}">
-              <input type="radio" name="${question.id}" value="${escapeHTML(option)}">
+              <input type="radio" name="${question.id}" value="${escapeHTML(option)}" ${answers[question.id] === String(option) ? "checked" : ""}>
               <span>${escapeHTML(option)}</span>
             </label>
           `).join("")}
@@ -117,19 +126,24 @@ window.ScholynPsychometricUI = (() => {
     `;
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    const answers = {};
-    const missing = [];
-
+  function captureVisibleAnswers() {
+    if (!assessmentData) return;
     assessmentData.questions.forEach(question => {
       const selected = document.querySelector(`input[name="${question.id}"]:checked`);
-      if (!selected) missing.push(question.id);
-      answers[question.id] = selected ? selected.value : "";
+      if (selected) answers[question.id] = selected.value;
     });
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    captureVisibleAnswers();
+
+    const missing = assessmentData.questions.filter(question => !answers[question.id]);
 
     if (missing.length > 0) {
+      const firstMissing = assessmentData.sections.findIndex(section => missing[0].section === section.id);
+      if (firstMissing >= 0) activeSectionIndex = firstMissing;
+      renderActiveSection();
       alert("Please answer all questions before generating the report.");
       return;
     }
