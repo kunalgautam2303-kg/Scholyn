@@ -16,25 +16,61 @@ const careerLibraryState = {
 const domainIconMap = {
     engineering: "bi-cpu-fill",
     medicine: "bi-heart-pulse-fill",
+    "allied-medicine": "bi-heart-pulse-fill",
     design: "bi-palette-fill",
     law: "bi-bank2",
     management: "bi-briefcase-fill",
     "ai-data-science": "bi-robot",
+    "data-science-artificial-intelligence": "bi-robot",
     "commerce-finance": "bi-cash-coin",
+    "commerce-accounts": "bi-cash-coin",
     psychology: "bi-person-heart",
     "media-communication": "bi-camera-video-fill",
     architecture: "bi-buildings-fill",
     education: "bi-mortarboard-fill",
+    "education-training": "bi-mortarboard-fill",
     sports: "bi-trophy-fill",
     "agriculture-environment": "bi-tree-fill",
     "humanities-social-sciences": "bi-people-fill",
     "hospitality-tourism": "bi-cup-hot-fill",
+    "hotel-management": "bi-cup-hot-fill",
     "pure-sciences-research": "bi-flask",
     "performing-arts": "bi-music-note-beamed",
     "defence-public-services": "bi-shield-fill-check",
+    defense: "bi-shield-fill-check",
     "vocational-skills": "bi-tools",
     "computer-applications-it": "bi-pc-display",
-    "cybersecurity-ethical-hacking": "bi-shield-lock-fill"
+    "computer-application-it": "bi-pc-display",
+    "cybersecurity-ethical-hacking": "bi-shield-lock-fill",
+    "ethical-hacking": "bi-shield-lock-fill"
+};
+
+const sharedDetailFilesByDomain = {
+    "allied-medicine": ["medicine-details.json"],
+    "computer-application-it": ["computer-applications-it-details.json", "ai-data-science-details.json"],
+    "data-science-artificial-intelligence": ["ai-data-science-details.json"],
+    "commerce-accounts": ["finance-details.json", "commerce-finance-details.json"],
+    "finance-banking": ["finance-details.json"],
+    "education-training": ["education-details.json"],
+    "hotel-management": ["hospitality-tourism-details.json"],
+    defense: ["defence-public-services-details.json"],
+    "ethical-hacking": ["cybersecurity-ethical-hacking-details.json"],
+    "food-agriculture": ["agriculture-environment-details.json"],
+    "life-science-environment": ["pure-sciences-research-details.json", "medicine-details.json"],
+    "animation-graphics": ["media-details.json", "performing-arts-details.json"],
+    "film-making": ["media-details.json", "performing-arts-details.json"],
+    "marketing-advertising": ["media-details.json", "management-details.json"]
+};
+
+const careerIdAliases = {
+    "medical-lab-technologist": ["medical-laboratory-technologist"],
+    "radiology-technologist": ["radiographer"],
+    "radiographer": ["radiology-technologist"],
+    "medical-laboratory-technologist": ["medical-lab-technologist"],
+    "speech-language-therapist": ["speech-therapist"],
+    "speech-therapist": ["speech-language-therapist"],
+    "emergency-medical-technician-emt": ["emergency-medical-technician"],
+    "lab-technician": ["medical-laboratory-technologist", "medical-lab-technologist"]
 };
 
 document.addEventListener("DOMContentLoaded", initializeCareerLibrary);
@@ -67,13 +103,12 @@ async function hydrateLibraryData() {
     const careerGroups = await Promise.all(
         careerLibraryState.domains.map(async (domain) => {
             const listData = await loadLibraryJSON(domain.file);
-            const detailsFile = domain.file.replace(".json", "-details.json");
-            const detailData = await loadLibraryJSON(detailsFile, { optional: true });
+            const detailData = await loadCareerDetailsForDomain(domain);
             const detailCareers = detailData.careers || [];
             const listCareers = listData.careers || [];
 
             return listCareers.map((career) => {
-                const detail = detailCareers.find(item => item.id === career.id) || {};
+                const detail = findMatchingCareerDetail(career, detailCareers) || {};
 
                 return {
                     ...career,
@@ -89,9 +124,49 @@ async function hydrateLibraryData() {
     );
 
     careerLibraryState.careers = careerGroups.flat();
-
     careerLibraryState.guides = [];
     careerLibraryState.exams = [];
+}
+
+async function loadCareerDetailsForDomain(domain) {
+    const files = getDetailFilesForDomain(domain);
+    const loaded = await Promise.all(files.map(file => loadLibraryJSON(file, { optional: true })));
+    const careers = [];
+
+    loaded.forEach(data => {
+        (data.careers || []).forEach(career => {
+            if (!careers.some(item => item.id === career.id)) {
+                careers.push(career);
+            }
+        });
+    });
+
+    return {
+        domain: loaded.find(data => data.domain)?.domain || domain.name,
+        description: loaded.find(data => data.description)?.description || domain.description,
+        careers
+    };
+}
+
+function getDetailFilesForDomain(domain) {
+    const primary = domain.file.replace(".json", "-details.json");
+    const shared = sharedDetailFilesByDomain[domain.id] || [];
+    return [...new Set([primary, ...shared])];
+}
+
+function findMatchingCareerDetail(career, detailCareers) {
+    if (!career || !Array.isArray(detailCareers)) return null;
+
+    const ids = new Set([
+        career.id,
+        ...(careerIdAliases[career.id] || [])
+    ].filter(Boolean));
+
+    const byId = detailCareers.find(item => ids.has(item.id));
+    if (byId) return byId;
+
+    const normalizedCareerName = normalizeCareerName(career.name);
+    return detailCareers.find(item => normalizeCareerName(item.name) === normalizedCareerName) || null;
 }
 
 async function loadLibraryJSON(fileName, options = {}) {
@@ -122,9 +197,7 @@ async function loadLibraryJSON(fileName, options = {}) {
 }
 
 function applyLibraryViewMode(selectedDomainId) {
-    const selectedDomain = careerLibraryState.domains.find(
-        domain => domain.id === selectedDomainId
-    );
+    const selectedDomain = careerLibraryState.domains.find(domain => domain.id === selectedDomainId);
     const categoriesSection = document.querySelector(".career-categories");
     const heroTitle = document.querySelector(".career-hero h1");
     const heroText = document.querySelector(".career-hero p");
@@ -191,21 +264,12 @@ function renderCategories() {
 
         card.innerHTML = `
             <span class="category-badge">${count} Careers</span>
-            <div class="category-icon">
-                <i class="bi ${getDomainIcon(domain.id)}"></i>
-            </div>
+            <div class="category-icon"><i class="bi ${getDomainIcon(domain.id)}"></i></div>
             <h3>${escapeHTML(domain.name)}</h3>
             <p>${escapeHTML(domain.description)}</p>
             <div class="category-footer">
-                <span class="category-count">
-                    <i class="bi bi-grid-3x3-gap"></i>
-                    Explore Domain
-                </span>
-                <a class="category-arrow"
-                   href="index.html?domain=${encodeURIComponent(domain.id)}"
-                   aria-label="Explore ${escapeHTML(domain.name)}">
-                    <i class="bi bi-arrow-right"></i>
-                </a>
+                <span class="category-count"><i class="bi bi-grid-3x3-gap"></i> Explore Domain</span>
+                <a class="category-arrow" href="index.html?domain=${encodeURIComponent(domain.id)}" aria-label="Explore ${escapeHTML(domain.name)}"><i class="bi bi-arrow-right"></i></a>
             </div>
         `;
 
@@ -223,10 +287,7 @@ function renderCareers(selectedDomainId, initialSearch = "") {
 
     if (!grid) return;
 
-    const selectedDomain = careerLibraryState.domains.find(
-        domain => domain.id === selectedDomainId
-    );
-
+    const selectedDomain = careerLibraryState.domains.find(domain => domain.id === selectedDomainId);
     const searchQuery = initialSearch.trim().toLowerCase();
     const careers = selectedDomain
         ? careerLibraryState.careers.filter(career => career.domainId === selectedDomain.id)
@@ -235,7 +296,6 @@ function renderCareers(selectedDomainId, initialSearch = "") {
             : getFeaturedCareers();
 
     updateCareerSectionTitle(selectedDomain, careers.length, initialSearch);
-
     grid.innerHTML = "";
 
     if (careers.length === 0) {
@@ -264,19 +324,10 @@ function renderCareers(selectedDomainId, initialSearch = "") {
             <h3>${escapeHTML(career.name)}</h3>
             <p>${escapeHTML(getCareerSummary(career))}</p>
             <div class="career-meta">
-                <span>
-                    <i class="bi bi-mortarboard"></i>
-                    ${escapeHTML(getShortEligibility(career))}
-                </span>
-                <span>
-                    <i class="bi bi-graph-up-arrow"></i>
-                    ${escapeHTML(getShortFutureScope(career))}
-                </span>
+                <span><i class="bi bi-mortarboard"></i> ${escapeHTML(getShortEligibility(career))}</span>
+                <span><i class="bi bi-graph-up-arrow"></i> ${escapeHTML(getShortFutureScope(career))}</span>
             </div>
-            <a href="details.html?domain=${encodeURIComponent(career.domainId)}&career=${encodeURIComponent(career.id)}">
-                View Career
-                <i class="bi bi-arrow-right"></i>
-            </a>
+            <a href="details.html?domain=${encodeURIComponent(career.domainId)}&career=${encodeURIComponent(career.id)}">View Career <i class="bi bi-arrow-right"></i></a>
         `;
 
         grid.appendChild(card);
@@ -291,8 +342,7 @@ function updateCareerSectionTitle(selectedDomain, careerCount, initialSearch = "
 
     if (!selectedDomain && initialSearch) {
         title.textContent = "Search Results";
-        description.textContent =
-            `Showing matching careers and categories for "${initialSearch}".`;
+        description.textContent = `Showing matching careers and categories for "${initialSearch}".`;
         return;
     }
 
@@ -310,9 +360,7 @@ function updateCareerSectionTitle(selectedDomain, careerCount, initialSearch = "
 
 function getFeaturedCareers() {
     const careersByDomain = careerLibraryState.domains
-        .map(domain => careerLibraryState.careers.filter(
-            career => career.domainId === domain.id
-        ))
+        .map(domain => careerLibraryState.careers.filter(career => career.domainId === domain.id))
         .filter(careers => careers.length > 0);
     const featured = [];
     let index = 0;
@@ -322,7 +370,6 @@ function getFeaturedCareers() {
 
         careersByDomain.forEach(careers => {
             if (featured.length >= 12) return;
-
             if (careers[index]) {
                 featured.push(careers[index]);
                 addedInRound = true;
@@ -338,27 +385,16 @@ function getFeaturedCareers() {
 
 function getSearchMatchedCareers(query) {
     return careerLibraryState.careers
-        .map(career => ({
-            career,
-            score: getCareerSearchScore(career, query)
-        }))
+        .map(career => ({ career, score: getCareerSearchScore(career, query) }))
         .filter(item => item.score < 99)
-        .sort((a, b) =>
-            a.score - b.score ||
-            a.career.name.localeCompare(b.career.name)
-        )
+        .sort((a, b) => a.score - b.score || a.career.name.localeCompare(b.career.name))
         .map(item => item.career);
 }
 
 function getCareerSearchScore(career, query) {
     const name = String(career.name || "").toLowerCase();
     const domain = String(career.domainName || "").toLowerCase();
-    const primaryText = normalizeSearchText([
-        career.name,
-        career.domainName,
-        career.skills,
-        career.entranceExams
-    ]);
+    const primaryText = normalizeSearchText([career.name, career.domainName, career.skills, career.entranceExams]);
     const fullText = normalizeSearchText([
         career.name,
         career.domainName,
@@ -377,7 +413,6 @@ function getCareerSearchScore(career, query) {
     if (domain.includes(query)) return 3;
     if (primaryText.includes(query)) return 4;
     if (fullText.includes(query)) return 8;
-
     return 99;
 }
 
@@ -406,25 +441,16 @@ function initializeLibrarySearch(initialSearch) {
         let visibleCount = 0;
 
         items.forEach(item => {
-            const isVisible =
-                query.length === 0 ||
-                item.dataset.searchText.includes(query);
-
+            const isVisible = query.length === 0 || item.dataset.searchText.includes(query);
             item.classList.toggle("is-hidden", !isVisible);
-
             if (isVisible) visibleCount += 1;
         });
 
         updateLibrarySearchTitle(rawQuery, visibleCount);
         toggleSearchEmptyState(rawQuery, visibleCount);
 
-        if (updateUrl) {
-            updateLibrarySearchUrl(rawQuery);
-        }
-
-        if (shouldScroll) {
-            scrollToLibraryResults(rawQuery, visibleCount);
-        }
+        if (updateUrl) updateLibrarySearchUrl(rawQuery);
+        if (shouldScroll) scrollToLibraryResults(rawQuery, visibleCount);
     };
 
     const searchIndex = getLibrarySearchIndex();
@@ -438,7 +464,6 @@ function initializeLibrarySearch(initialSearch) {
 
     [searchInput, headerSearch].forEach(input => {
         if (!input) return;
-
         const results = createLibrarySearchResults(input);
         suggestionMap.set(input, results);
 
@@ -446,9 +471,7 @@ function initializeLibrarySearch(initialSearch) {
             syncSearch(input.value);
             renderLibrarySuggestions(input, results, searchIndex);
         });
-        input.addEventListener("focus", () => {
-            renderLibrarySuggestions(input, results, searchIndex);
-        });
+        input.addEventListener("focus", () => renderLibrarySuggestions(input, results, searchIndex));
         input.addEventListener("keydown", (event) => {
             if (event.key === "Enter") {
                 event.preventDefault();
@@ -466,14 +489,10 @@ function initializeLibrarySearch(initialSearch) {
     }
 
     document.addEventListener("click", event => {
-        if (!event.target.closest(".search-wrapper")) {
-            hideLibrarySuggestions();
-        }
+        if (!event.target.closest(".search-wrapper")) hideLibrarySuggestions();
     });
 
-    if (initialSearch) {
-        syncSearch(initialSearch);
-    }
+    if (initialSearch) syncSearch(initialSearch);
 }
 
 function getLibrarySearchIndex() {
@@ -482,14 +501,7 @@ function getLibrarySearchIndex() {
         title: career.name,
         subtitle: career.domainName,
         href: `details.html?domain=${encodeURIComponent(career.domainId)}&career=${encodeURIComponent(career.id)}`,
-        searchText: normalizeSearchText([
-            career.name,
-            career.domainName,
-            career.overview,
-            career.eligibility,
-            career.skills,
-            career.entranceExams
-        ])
+        searchText: normalizeSearchText([career.name, career.domainName, career.overview, career.eligibility, career.skills, career.entranceExams])
     }));
     const domainItems = careerLibraryState.domains.map(domain => ({
         type: "Domain",
@@ -508,7 +520,6 @@ function createLibrarySearchResults(input) {
 
     const wrapper = document.createElement("div");
     const results = document.createElement("div");
-
     wrapper.className = "search-wrapper";
     results.className = "live-search-results";
 
@@ -548,31 +559,21 @@ function renderLibrarySuggestions(input, results, searchIndex) {
 }
 
 function hideLibrarySuggestions() {
-    document
-        .querySelectorAll(".live-search-results")
-        .forEach(results => results.classList.remove("active"));
+    document.querySelectorAll(".live-search-results").forEach(results => results.classList.remove("active"));
 }
 
 function updateLibrarySearchTitle(query, visibleCount) {
-    const selectedDomain = careerLibraryState.domains.find(
-        domain => domain.id === careerLibraryState.selectedDomainId
-    );
+    const selectedDomain = careerLibraryState.domains.find(domain => domain.id === careerLibraryState.selectedDomainId);
 
     if (query) {
         const title = document.querySelector(".featured-careers .section-title h2");
         const description = document.querySelector(".featured-careers .section-title p");
-
         if (title) title.textContent = "Search Results";
-        if (description) {
-            description.textContent =
-                `${visibleCount} matching careers or categories found for "${query}".`;
-        }
+        if (description) description.textContent = `${visibleCount} matching careers or categories found for "${query}".`;
         return;
     }
 
-    updateCareerSectionTitle(selectedDomain, selectedDomain
-        ? countCareersForDomain(selectedDomain.id)
-        : getFeaturedCareers().length);
+    updateCareerSectionTitle(selectedDomain, selectedDomain ? countCareersForDomain(selectedDomain.id) : getFeaturedCareers().length);
 }
 
 function updateLibrarySearchUrl(query) {
@@ -584,9 +585,7 @@ function updateLibrarySearchUrl(query) {
     }
     else {
         url.searchParams.delete("search");
-        if (careerLibraryState.selectedDomainId) {
-            url.searchParams.set("domain", careerLibraryState.selectedDomainId);
-        }
+        if (careerLibraryState.selectedDomainId) url.searchParams.set("domain", careerLibraryState.selectedDomainId);
     }
 
     window.history.replaceState({}, "", url.toString());
@@ -594,24 +593,16 @@ function updateLibrarySearchUrl(query) {
 
 function scrollToLibraryResults(query, visibleCount) {
     const empty = document.getElementById("librarySearchEmpty");
-    const target = query && visibleCount === 0
-        ? empty
-        : document.querySelector(".featured-careers");
-
-    if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const target = query && visibleCount === 0 ? empty : document.querySelector(".featured-careers");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function toggleSearchEmptyState(query, visibleCount) {
     const existing = document.getElementById("librarySearchEmpty");
-
     if (existing) existing.remove();
-
     if (!query || visibleCount > 0) return;
 
     const section = document.querySelector(".featured-careers .container");
-
     if (!section) return;
 
     const empty = document.createElement("div");
@@ -622,95 +613,60 @@ function toggleSearchEmptyState(query, visibleCount) {
         <h3>No matching careers found.</h3>
         <p>Try searching by domain, eligibility, skill or career name.</p>
     `;
-
     section.appendChild(empty);
 }
 
 function countCareersForDomain(domainId) {
-    return careerLibraryState.careers.filter(
-        career => career.domainId === domainId
-    ).length;
+    return careerLibraryState.careers.filter(career => career.domainId === domainId).length;
 }
 
 function getDomainIcon(domainId) {
     return domainIconMap[domainId] || "bi-journal-bookmark-fill";
 }
 
-function getGuideIcon(guideId) {
-    const icons = {
-        "choose-after-class-10": "bi-signpost-split-fill",
-        "plan-after-class-12": "bi-mortarboard-fill",
-        "compare-careers": "bi-columns-gap",
-        "entrance-exam-planning": "bi-journal-check"
-    };
-
-    return icons[guideId] || "bi-compass-fill";
-}
-
 function getCareerSummary(career) {
-    if (career.overview) {
-        return trimText(career.overview, 125);
-    }
-
+    if (career.overview) return trimText(career.overview, 125);
     return "Explore eligibility, education path, entrance exams, skills and future opportunities for this career.";
 }
 
 function getShortEligibility(career) {
-    return trimText(
-        career.eligibility || "Eligibility guide included",
-        58
-    );
+    return trimText(career.eligibility || "Eligibility guide included", 58);
 }
 
 function getShortFutureScope(career) {
-    return trimText(
-        career.futureScope || "Future scope available",
-        62
-    );
+    return trimText(career.futureScope || "Future scope available", 62);
 }
 
 function trimText(value, limit) {
     const text = String(value || "").trim();
-
-    if (text.length <= limit) {
-        return text;
-    }
-
+    if (text.length <= limit) return text;
     return `${text.slice(0, limit).trim()}...`;
 }
 
 function normalizeSearchText(value) {
-    return value
-        .flat()
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
+    return value.flat().filter(Boolean).join(" ").toLowerCase();
+}
+
+function normalizeCareerName(value) {
+    return String(value || "")
+        .toLowerCase()
+        .replace(/&/g, "and")
+        .replace(/technologist/g, "technician")
+        .replace(/laboratory/g, "lab")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
 }
 
 function renderEmpty(containerId, message) {
     const container = document.getElementById(containerId);
-
     if (!container) return;
-
-    container.innerHTML = `
-        <div class="empty-state">
-            <i class="bi bi-search"></i>
-            <h3>${escapeHTML(message)}</h3>
-        </div>
-    `;
+    container.innerHTML = `<div class="empty-state"><i class="bi bi-search"></i><h3>${escapeHTML(message)}</h3></div>`;
 }
 
 function renderError(containerId, message) {
     const container = document.getElementById(containerId);
-
     if (!container) return;
-
-    container.innerHTML = `
-        <div class="empty-state">
-            <i class="bi bi-exclamation-circle"></i>
-            <h3>${escapeHTML(message)}</h3>
-        </div>
-    `;
+    container.innerHTML = `<div class="empty-state"><i class="bi bi-exclamation-circle"></i><h3>${escapeHTML(message)}</h3></div>`;
 }
 
 function escapeHTML(value) {
