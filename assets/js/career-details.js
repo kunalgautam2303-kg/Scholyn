@@ -51,7 +51,7 @@ async function initializeCareerDetails() {
 
     try {
         const domain = await getDomain(domainId);
-        const listData = await loadDetailsJSON(domain.file);
+        const listData = await loadJSON(domain.file);
         const listCareers = listData.careers || [];
         const detailData = await loadCareerDetailsForDomain(domain);
         const detailCareers = detailData.careers || [];
@@ -63,8 +63,8 @@ async function initializeCareerDetails() {
             return;
         }
 
-        const autoCareer = makeCompleteCareerDetail(listCareer || detailCareer, domain, listCareers);
-        const mergedCareer = {
+        const autoCareer = makeFallbackCareer(listCareer || detailCareer, domain, listCareers);
+        const career = {
             ...autoCareer,
             ...detailCareer,
             id: careerId,
@@ -72,10 +72,9 @@ async function initializeCareerDetails() {
         };
         const allCareers = mergeCareerLists(listCareers, detailCareers, domain);
 
-        renderCareerDetails(mergedCareer, domain, allCareers);
-        initializeDetailActions(mergedCareer, domain);
+        renderCareerDetails(career, domain, allCareers);
+        initializeDetailActions(career, domain);
     }
-
     catch (error) {
         console.error(error);
         showDetailsError("Unable to load this career profile.");
@@ -83,35 +82,22 @@ async function initializeCareerDetails() {
 }
 
 async function getDomain(domainId) {
-    const data = await loadDetailsJSON("careers.json");
+    const data = await loadJSON("careers.json");
     const domain = (data.domains || []).find(item => item.id === domainId);
-
-    if (!domain) {
-        throw new Error(`Unknown domain: ${domainId}`);
-    }
-
+    if (!domain) throw new Error(`Unknown domain: ${domainId}`);
     return domain;
 }
 
-async function loadDetailsJSON(fileName) {
+async function loadJSON(fileName) {
     const response = await fetch(`../data/${fileName}`);
-
-    if (!response.ok) {
-        throw new Error(`Unable to load ${fileName}`);
-    }
-
+    if (!response.ok) throw new Error(`Unable to load ${fileName}`);
     const text = await response.text();
-
-    if (!text.trim()) {
-        return {};
-    }
-
-    return JSON.parse(text);
+    return text.trim() ? JSON.parse(text) : {};
 }
 
 async function loadOptionalJSON(fileName) {
     try {
-        return await loadDetailsJSON(fileName);
+        return await loadJSON(fileName);
     }
     catch (error) {
         console.warn(`Optional career detail file missing or invalid: ${fileName}`);
@@ -147,24 +133,18 @@ function getDetailFilesForDomain(domain) {
 
 function findMatchingCareerDetail(career, detailCareers) {
     if (!career || !Array.isArray(detailCareers)) return null;
-
-    const ids = new Set([
-        career.id,
-        ...(careerIdAliases[career.id] || [])
-    ].filter(Boolean));
-
+    const ids = new Set([career.id, ...(careerIdAliases[career.id] || [])].filter(Boolean));
     const byId = detailCareers.find(item => ids.has(item.id));
     if (byId) return byId;
-
-    const normalizedCareerName = normalizeCareerName(career.name);
-    return detailCareers.find(item => normalizeCareerName(item.name) === normalizedCareerName) || null;
+    const name = normalizeCareerName(career.name);
+    return detailCareers.find(item => normalizeCareerName(item.name) === name) || null;
 }
 
 function mergeCareerLists(listCareers, detailCareers, domain) {
     const merged = (listCareers || []).map(item => {
         const detail = findMatchingCareerDetail(item, detailCareers) || {};
         return {
-            ...makeCompleteCareerDetail(item, domain, listCareers),
+            ...makeFallbackCareer(item, domain, listCareers),
             ...detail,
             id: item.id,
             name: item.name
@@ -174,7 +154,7 @@ function mergeCareerLists(listCareers, detailCareers, domain) {
     (detailCareers || []).forEach(item => {
         if (!merged.some(career => career.id === item.id)) {
             merged.push({
-                ...makeCompleteCareerDetail(item, domain, listCareers),
+                ...makeFallbackCareer(item, domain, listCareers),
                 ...item
             });
         }
@@ -183,7 +163,7 @@ function mergeCareerLists(listCareers, detailCareers, domain) {
     return merged;
 }
 
-function makeCompleteCareerDetail(career, domain, allListCareers) {
+function makeFallbackCareer(career, domain, allListCareers) {
     const name = career?.name || toTitle(career?.id || "career");
     const template = getDomainTemplate(domain);
     const relatedCareers = (allListCareers || [])
@@ -210,56 +190,7 @@ function makeCompleteCareerDetail(career, domain, allListCareers) {
         recruiters: template.recruiters,
         pros: template.pros,
         cons: template.cons,
-        relatedCareers,
-        duration: template.duration,
-        recommendedStream: template.recommendedStream,
-        difficultyLevel: template.difficultyLevel,
-        futureDemand: template.futureDemand,
-        dailyWork: template.dailyWork(name),
-        keyResponsibilities: template.keyResponsibilities(name),
-        specializations: template.specializations(name),
-        industriesHiring: template.industriesHiring,
-        eligibilityDetailed: template.eligibilityDetailed,
-        streamSelection: template.streamSelection,
-        entranceExamDetails: template.entranceExams.map(exam => ({
-            name: exam,
-            purpose: "Admission, eligibility or professional progression route",
-            officialWebsite: ""
-        })),
-        topCollegesIndia: template.topColleges,
-        topCollegesAbroad: template.topCollegesAbroad,
-        scholarships: template.scholarships,
-        skillsRequired: template.skillsRequired,
-        softwareUsed: template.softwareUsed,
-        subjectsStudied: template.subjectsStudied,
-        salaryDetailed: template.salary,
-        globalSalary: template.globalSalary,
-        careerGrowth: template.careerGrowth(name),
-        workEnvironmentDetailed: [template.workEnvironment, "Projects, deadlines, teamwork and continuous learning are common in this pathway."],
-        aiImpactDetailed: [template.aiImpact, "Students should learn digital tools and focus on judgement, ethics, creativity and domain expertise."],
-        futureScopeDetailed: [template.futureScope, "The best outcomes come from strong fundamentals, internships, projects and professional networking."],
-        prosDetailed: template.pros,
-        challengesDetailed: template.cons,
-        similarCareers: relatedCareers,
-        successStories: [`Students can enter ${name} through the right course, internships, portfolio or project work, and steady skill building.`],
-        latestTrends: template.latestTrends,
-        faqs: [
-            { question: `What is ${name}?`, answer: `${name} ${template.overview}` },
-            { question: "Which stream is recommended?", answer: template.recommendedStream },
-            { question: "Is this career future-ready?", answer: template.futureScope }
-        ],
-        videos: ["Official college and institute videos", "Career talks by professionals", "Skill-building lectures and webinars"],
-        books: template.books,
-        certifications: template.certifications,
-        portfolioGuide: template.portfolioGuide(name),
-        internshipOpportunities: template.internshipOpportunities,
-        studyResources: [
-            { label: "Career Library", url: "index.html" },
-            { label: "College Library", url: "../universities/index.html" },
-            { label: "Exam Library", url: "exams.html" }
-        ],
-        counselorNotes: "Counselors should check aptitude, subject fit, financial planning, family expectations, academic performance and long-term motivation before recommending this pathway.",
-        relatedScholynResources: ["Career Library", "College Library", "Exam Library", "Career Assessment", "Counselor Dashboard"]
+        relatedCareers
     };
 }
 
@@ -279,70 +210,34 @@ function getDomainTemplate(domain) {
         skills: ["Communication", "Problem Solving", "Research", "Digital Literacy", "Teamwork", "Professional Ethics"],
         entranceExams: ["CUET", "University Entrance Tests", "Institute Admission Process"],
         topColleges: ["Leading central universities", "State universities", "Private universities", "Specialized institutes"],
-        topCollegesAbroad: ["University of Oxford", "University of Cambridge", "National University of Singapore", "University of Toronto"],
         careerOpportunities: ["Specialist", "Consultant", "Research Associate", "Coordinator", "Manager"],
         recruiters: ["Private companies", "Startups", "Consulting firms", "Government bodies", "Research organisations"],
         pros: ["Multiple pathways", "Scope for specialization", "Transferable skills", "Growing demand"],
-        cons: ["Competition", "Continuous learning required", "Early career uncertainty"],
-        duration: "3–4 years for undergraduate study; higher study depends on specialization",
-        recommendedStream: "Depends on course eligibility; check the institution before applying.",
-        difficultyLevel: "Moderate to High",
-        futureDemand: "Strong with the right skills and specialization",
-        industriesHiring: [name, "Consulting", "Research", "Education", "Government", "Private sector"],
-        scholarships: ["Merit scholarships", "Need-based aid", "Government scholarships", "Institute financial aid"],
-        skillsRequired: { core: ["Domain knowledge", "Analytical thinking", "Communication"], technical: ["Digital tools", "Research tools", "Presentation tools"], personal: ["Discipline", "Curiosity", "Adaptability"] },
-        softwareUsed: ["Excel", "Presentation tools", "Research tools", `${name} specific tools`],
-        subjectsStudied: ["Core domain subjects", "Projects", "Professional skills", "Ethics", "Digital tools"],
-        globalSalary: "International salaries vary by country, role, skills, employer and work authorization.",
-        latestTrends: ["AI-assisted work", "Digital transformation", "Sustainability", "Skill-based hiring", "Global collaboration"],
-        books: ["Introductory textbooks", "Industry case studies", "Skill development books"],
-        certifications: ["NPTEL/SWAYAM courses", "Tool certifications", "Industry workshops", "Internship certificates"],
-        internshipOpportunities: ["Apply through college placement cells", "Build project proof before applying", "Use internships, volunteering and live projects"],
-        eligibilityDetailed: { class12: "Complete Class 12 from a recognized board.", undergraduate: "Choose a relevant undergraduate degree or diploma.", postgraduate: "Higher study is useful for specialization and senior roles." },
-        streamSelection: { science: "Useful for technical and research-linked routes.", commerce: "Useful for business, finance and management-linked routes.", humanities: "Useful for communication, policy, design, social science and service-linked routes." },
-        dailyWork: careerName => [`Research and plan work related to ${careerName}.`, "Use professional tools and methods.", "Coordinate with teams, clients or stakeholders.", "Document work and improve outcomes."],
-        keyResponsibilities: careerName => [`Understand requirements for ${careerName}.", "Apply subject knowledge to practical tasks.", "Maintain quality, deadlines and ethical standards.", "Present outcomes clearly."],
-        specializations: careerName => [careerName, `${name} Research`, `${name} Consulting`, `${name} Operations`],
-        careerGrowth: careerName => ["Student", "Intern", `Entry-level ${careerName}`, "Specialist", "Manager/Lead", "Senior Expert or Entrepreneur"],
-        portfolioGuide: careerName => [`Build 3–5 projects related to ${careerName}.`, "Document your process and final outcomes.", "Add internships, certificates and measurable achievements."]
+        cons: ["Competition", "Continuous learning required", "Early career uncertainty"]
     };
 
-    const overrides = getTemplateOverrides(id);
-    return mergeTemplate(base, overrides);
-}
-
-function getTemplateOverrides(id) {
     if (id.includes("medicine") || id.includes("life-science") || id.includes("food-agriculture") || id.includes("geography")) {
         return {
+            ...base,
             overview: "is a science-linked healthcare career focused on patient care, diagnostics, rehabilitation, life systems, environment, research and public wellbeing.",
             whyChoose: "meaningful work, social impact, research scope and steady demand in health, science and sustainability sectors.",
             eligibility: "Class 12 with PCB is preferred for health and life science routes; some allied health courses may have institute-specific requirements.",
             educationPath: "Class 12 with PCB/Science → Relevant allied health degree/diploma → Clinical/lab/field exposure → Internship → Specialist role",
-            recommendedStream: "Science with PCB for healthcare and life science; Science/Geography for environment and geospatial routes.",
+            workEnvironment: "Hospitals, diagnostic centres, rehabilitation centres, research labs, public health teams and healthcare companies.",
             salary: { fresher: "₹3–7 LPA", midLevel: "₹7–18 LPA", seniorLevel: "₹18–50+ LPA" },
             entranceExams: ["NEET UG", "CUET", "University Entrance Tests", "Institute Admission Process"],
             topColleges: ["AIIMS Delhi", "CMC Vellore", "Manipal Academy", "Jamia Hamdard", "Delhi University", "BHU"],
             recruiters: ["Hospitals", "Diagnostics labs", "Research institutes", "Rehabilitation centres", "Healthcare companies", "Government departments"],
             skills: ["Scientific Thinking", "Observation", "Patient Care", "Lab/Clinical Skills", "Data Handling", "Ethics"],
-            softwareUsed: ["Excel", "Lab information systems", "Hospital information systems", "Research databases", "Statistical tools"],
-            subjectsStudied: ["Biology", "Anatomy", "Physiology", "Clinical Practice", "Research Methods", "Healthcare Ethics"]
+            careerOpportunities: ["Clinical Practice", "Diagnostics", "Rehabilitation", "Research", "Public Health"]
         };
     }
 
-    return {};
-}
-
-function mergeTemplate(base, override) {
-    const merged = { ...base, ...override };
-    merged.skillsRequired = { ...base.skillsRequired, ...(override.skillsRequired || {}) };
-    merged.eligibilityDetailed = { ...base.eligibilityDetailed, ...(override.eligibilityDetailed || {}) };
-    merged.streamSelection = { ...base.streamSelection, ...(override.streamSelection || {}) };
-    return merged;
+    return base;
 }
 
 function renderCareerDetails(career, domain, allCareers) {
     document.title = `${career.name} | Scholyn`;
-
     setText("careerDomain", domain.name);
     setText("careerName", career.name);
     setText("careerOverview", career.overview);
@@ -356,7 +251,6 @@ function renderCareerDetails(career, domain, allCareers) {
     setText("salaryFresher", getSalaryValue(career.salary, "fresher"));
     setText("salaryMid", getSalaryValue(career.salary, "midLevel"));
     setText("salarySenior", getSalaryValue(career.salary, "seniorLevel"));
-
     renderEducationPath(career.educationPath);
     renderChips("skillsGrid", career.skills);
     renderExamLinks("entranceExamGrid", career.entranceExams);
@@ -372,13 +266,9 @@ async function initializeDetailActions(career, domain) {
     const saveButton = document.getElementById("saveCareerBtn");
     const shareButton = document.querySelector(".hero-buttons .btn-outline");
     const compareButton = document.querySelectorAll(".hero-buttons .btn-outline")[1];
-    const backend = await waitForScholynBackend();
-    const session = backend?.getCurrentSession ? await backend.getCurrentSession() : readStoredSession();
     const careerEntry = { id: career.id, name: career.name, domainId: domain.id, domainName: domain.name, url: window.location.href, savedAt: new Date().toISOString() };
 
     if (saveButton) {
-        let isSaved = isCareerSaved(session, career.id);
-        updateSaveButton(saveButton, isSaved);
         saveButton.addEventListener("click", async () => {
             const currentBackend = await waitForScholynBackend();
             const currentSession = currentBackend?.getCurrentSession ? await currentBackend.getCurrentSession() : readStoredSession();
@@ -386,39 +276,15 @@ async function initializeDetailActions(career, domain) {
                 window.location.href = `../auth/login.html?redirect=${encodeURIComponent(window.location.href)}`;
                 return;
             }
-            if (currentSession.needsProfile || !currentSession.role) {
-                window.location.href = `../auth/role-selection.html?completeProfile=1&redirect=${encodeURIComponent(window.location.href)}`;
-                return;
-            }
-            saveButton.disabled = true;
-            try {
-                if (isSaved && currentBackend?.removeCareer) {
-                    await currentBackend.removeCareer(career.id);
-                    syncSavedCareerToDashboard(careerEntry, false, currentSession);
-                    isSaved = false;
-                }
-                else if (currentBackend?.saveCareer) {
-                    await currentBackend.saveCareer(careerEntry);
-                    syncSavedCareerToDashboard(careerEntry, true, currentSession);
-                    isSaved = true;
-                }
-                updateSaveButton(saveButton, isSaved);
-            }
-            catch (error) {
-                console.warn("Could not save career", error);
-                saveButton.innerHTML = '<i class="bi bi-exclamation-circle"></i> Try Again';
-            }
-            finally {
-                saveButton.disabled = false;
-            }
+            syncSavedCareerToDashboard(careerEntry, true, currentSession);
+            saveButton.innerHTML = '<i class="bi bi-bookmark-fill"></i> Saved';
         });
     }
 
     if (shareButton) {
         shareButton.addEventListener("click", async () => {
-            const shareData = { title: `${career.name} | Scholyn`, text: `Explore ${career.name} in ${domain.name}.`, url: window.location.href };
             if (navigator.share) {
-                await navigator.share(shareData);
+                await navigator.share({ title: `${career.name} | Scholyn`, text: `Explore ${career.name} in ${domain.name}.`, url: window.location.href });
                 return;
             }
             await navigator.clipboard.writeText(window.location.href);
@@ -431,25 +297,6 @@ async function initializeDetailActions(career, domain) {
             window.location.href = `index.html?domain=${domain.id}`;
         });
     }
-}
-
-function updateSaveButton(button, isSaved) {
-    button.classList.toggle("is-saved", isSaved);
-    button.innerHTML = isSaved ? '<i class="bi bi-bookmark-fill"></i> Saved' : '<i class="bi bi-bookmark"></i> Save Career';
-}
-
-function isCareerSaved(session, careerId) {
-    const savedCareers = normalizeSavedCareers(session?.profile?.savedCareers);
-    return savedCareers.some(item => item.id === careerId);
-}
-
-function normalizeSavedCareers(items) {
-    if (!Array.isArray(items)) return [];
-    return items.map(item => {
-        if (!item) return null;
-        if (typeof item === "string") return { id: slugify(item), name: item };
-        return { id: item.id || slugify(item.name), name: item.name || item.title || "Saved Career", domainId: item.domainId || "", domainName: item.domainName || "", url: item.url || "" };
-    }).filter(Boolean);
 }
 
 function syncSavedCareerToDashboard(careerEntry, shouldSave, session) {
@@ -477,11 +324,7 @@ function waitForScholynBackend() {
     });
 }
 
-function getSalaryRange(salary) {
-    if (!salary) return "Varies";
-    return `${salary.fresher || "--"} to ${salary.seniorLevel || "--"}`;
-}
-
+function getSalaryRange(salary) { return salary ? `${salary.fresher || "--"} to ${salary.seniorLevel || "--"}` : "Varies"; }
 function getSalaryValue(salary, key) { return salary?.[key] || "--"; }
 function getShortEducation(career) { return career.educationPath ? career.educationPath.split(/→|->/)[0] || career.eligibility : career.eligibility || "--"; }
 
@@ -497,43 +340,26 @@ function renderChips(containerId, items) {
     if (!container) return;
     container.innerHTML = (items || []).map(item => `<span>${escapeHTML(item)}</span>`).join("");
 }
-
 function renderExamLinks(containerId, items) { renderChips(containerId, items); }
-
 function renderCards(containerId, items, iconClass) {
     const container = document.getElementById(containerId);
     if (!container) return;
     container.innerHTML = (items || []).map(item => `<div class="info-card"><i class="bi ${iconClass || "bi-arrow-right-circle"}"></i><h4>${escapeHTML(item)}</h4></div>`).join("");
 }
-
 function renderList(containerId, items) {
     const container = document.getElementById(containerId);
     if (!container) return;
     container.innerHTML = (items || []).map(item => `<li>${escapeHTML(item)}</li>`).join("");
 }
-
 function renderRelatedCareers(career, domain, allCareers) {
     const container = document.getElementById("relatedCareerGrid");
     if (!container) return;
     const related = (allCareers || []).filter(item => item.id !== career.id).slice(0, 4);
     container.innerHTML = related.map(item => `<a href="details.html?domain=${domain.id}&career=${item.id}" class="career-card"><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.overview || "Explore this related career path.")}</p><span>View Career <i class="bi bi-arrow-right"></i></span></a>`).join("");
 }
-
-function showDetailsError(message) {
-    setText("careerName", "Career Not Found");
-    setText("careerOverview", message);
-    setText("overviewText", message);
-}
-
-function setText(id, value) {
-    const element = document.getElementById(id);
-    if (element) element.textContent = value || "--";
-}
-
-function normalizeCareerName(value) {
-    return String(value || "").toLowerCase().replace(/&/g, "and").replace(/technologist/g, "technician").replace(/laboratory/g, "lab").replace(/[^a-z0-9]+/g, " ").trim();
-}
-
+function showDetailsError(message) { setText("careerName", "Career Not Found"); setText("careerOverview", message); setText("overviewText", message); }
+function setText(id, value) { const element = document.getElementById(id); if (element) element.textContent = value || "--"; }
+function normalizeCareerName(value) { return String(value || "").toLowerCase().replace(/&/g, "and").replace(/technologist/g, "technician").replace(/laboratory/g, "lab").replace(/[^a-z0-9]+/g, " ").trim(); }
 function toTitle(value) { return String(value || "").replace(/[-_]+/g, " ").replace(/\b\w/g, char => char.toUpperCase()); }
 function slugify(value) { return String(value || "").toLowerCase().trim().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
 function escapeHTML(value) { return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
