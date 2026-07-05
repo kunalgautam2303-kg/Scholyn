@@ -170,77 +170,82 @@ CAREER LIBRARY HERO
 
         <div class="career-hero-content">
 
-            <span class="hero-badge">
+            <div class="career-hero-main">
 
-                <i class="bi bi-stars"></i>
+                <span class="hero-badge">
 
-                Explore - Learn - Plan
+                    <i class="bi bi-stars"></i>
 
-            </span>
+                    Explore - Learn - Plan
 
-            <h1>
+                </span>
 
-                Explore Careers with Confidence
+                <h1>
 
-            </h1>
+                    Explore Careers with Confidence
 
-            <p>
+                </h1>
 
-                Discover career domains, career profiles, eligibility, skills, education pathways, salaries and future scope in one focused career library.
+                <p>
 
-            </p>
+                    Discover career domains, detailed profiles, eligibility, skills, education pathways, salaries and future scope in one focused career library.
 
-            <!-- Search -->
+                </p>
 
-            <div class="career-search">
+                <div class="career-search">
 
-    <i class="bi bi-search"></i>
+                    <i class="bi bi-search"></i>
 
-    <input
-        id="careerSearch"
-        type="text"
-        placeholder="Search careers or domains...">
+                    <input
+                        id="careerSearch"
+                        type="text"
+                        placeholder="Search careers or domains...">
 
-    <button
-        id="careerSearchBtn"
-        type="button">
+                    <button
+                        id="careerSearchBtn"
+                        type="button">
 
-        Search
+                        Search
 
-    </button>
+                    </button>
 
-</div>
+                </div>
 
-<div class="hero-actions">
+                <div class="popular-searches">
 
-    <a href="../index.html"
-       class="btn-secondary">
+                    <span>Popular</span>
 
-        Back to Home
+                    <a href="index.html?domain=engineering">Engineering</a>
 
-    </a>
+                    <a href="index.html?domain=allied-medicine">Allied Medicine</a>
 
-</div>
+                    <a href="index.html?domain=design">Design</a>
 
-            </div>
+                    <a href="index.html?domain=law">Law</a>
 
-            <!-- Popular Searches -->
+                    <a href="index.html?domain=management">Management</a>
 
-            <div class="popular-searches">
-
-                <span>Popular Searches</span>
-
-                <a href="index.html?domain=engineering">Engineering</a>
-
-                <a href="index.html?domain=allied-medicine">Allied Medicine</a>
-
-                <a href="index.html?domain=design">Design</a>
-
-                <a href="index.html?domain=law">Law</a>
-
-                <a href="index.html?domain=management">Management</a>
+                </div>
 
             </div>
+
+            <aside class="career-hero-card">
+
+                <span>Career Library Includes</span>
+
+                <div class="library-points">
+
+                    <div><i class="bi bi-diagram-3"></i><strong>Career domains</strong><small>Organised by student interest areas</small></div>
+
+                    <div><i class="bi bi-list-check"></i><strong>Detailed profiles</strong><small>Eligibility, skills, scope and pathway</small></div>
+
+                    <div><i class="bi bi-compass"></i><strong>Decision support</strong><small>Useful for students and counselors</small></div>
+
+                </div>
+
+                <a href="../index.html" class="back-home-link">Back to Home <i class="bi bi-arrow-right"></i></a>
+
+            </aside>
 
         </div>
 
@@ -318,56 +323,25 @@ POPULAR CAREERS
 
             <div>
 
-                <span>Most Explored</span>
+                <span>Explore Careers</span>
 
-                <h2>Featured Careers</h2>
+                <h2>Popular Career Profiles</h2>
 
                 <p>
 
-                    Explore a mixed selection of careers across
-                    engineering, medicine, design, law, management
-                    and other domains.
+                    Start with commonly explored careers and compare your options.
 
                 </p>
 
             </div>
 
-            <a href="#careerGrid">
-
-                Browse Careers
-
-                <i class="bi bi-arrow-right"></i>
-
-            </a>
-
         </div>
 
-        <!-- Dynamic Career Grid -->
-
-        <div
-    class="career-grid"
-    id="careerGrid">
-
-    <div class="loading-state">
-
-        <i class="bi bi-arrow-repeat"></i>
-
-        <p>
-
-            Loading Featured Careers...
-
-        </p>
-
-    </div>
-
-</div>
+        <div id="careerGrid" class="career-grid"></div>
 
     </div>
 
 </section>
-<!-- =========================================================
-JAVASCRIPT
-========================================================= -->
 
 <script src="../assets/js/career-library.js"></script>
 
