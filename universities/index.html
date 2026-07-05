@@ -29,14 +29,9 @@
                 <a href="../index.html">Home</a>
                 <a href="../careers/index.html">Career Library</a>
                 <a href="index.html" class="active">University Directory</a>
-                <a href="../careers/guide.html?guide=compare-careers">Career Assessment</a>
+                <a href="../assessment/index.html">Career Assessment</a>
                 <a href="../university-connect/index.html">University Connect</a>
             </nav>
-
-            <div class="uni-header-search">
-                <i class="bi bi-search"></i>
-                <input id="headerUniversitySearch" type="search" placeholder="Search colleges, courses, states...">
-            </div>
         </div>
     </header>
 
@@ -77,26 +72,10 @@
 
         <section class="uni-stats-band" aria-label="Directory summary">
             <div class="uni-shell uni-stat-grid">
-                <article>
-                    <i class="bi bi-bank"></i>
-                    <span id="institutionCount">0</span>
-                    <small>Institutions</small>
-                </article>
-                <article>
-                    <i class="bi bi-journal-text"></i>
-                    <span id="programCount">0</span>
-                    <small>Program entries</small>
-                </article>
-                <article>
-                    <i class="bi bi-geo-alt"></i>
-                    <span id="stateCount">0</span>
-                    <small>States covered</small>
-                </article>
-                <article>
-                    <i class="bi bi-grid-3x3-gap"></i>
-                    <span id="streamCount">0</span>
-                    <small>Streams</small>
-                </article>
+                <article><i class="bi bi-bank"></i><span id="institutionCount">0</span><small>Institutions</small></article>
+                <article><i class="bi bi-journal-text"></i><span id="programCount">0</span><small>Program entries</small></article>
+                <article><i class="bi bi-geo-alt"></i><span id="stateCount">0</span><small>States covered</small></article>
+                <article><i class="bi bi-grid-3x3-gap"></i><span id="streamCount">0</span><small>Streams</small></article>
             </div>
         </section>
 
@@ -114,16 +93,9 @@
                 </div>
 
                 <div id="universityGrid" class="university-grid" aria-live="polite">
-                    <div class="uni-loading">
-                        <i class="bi bi-arrow-repeat"></i>
-                        Loading university directory...
-                    </div>
+                    <div class="uni-loading"><i class="bi bi-arrow-repeat"></i> Loading university directory...</div>
                 </div>
-                <div class="uni-load-row">
-                    <button id="loadMoreUniversities" class="uni-load-more" type="button" hidden>
-                        Load More Institutions
-                    </button>
-                </div>
+                <div class="uni-load-row"><button id="loadMoreUniversities" class="uni-load-more" type="button" hidden>Load More Institutions</button></div>
                 <div id="universityEmpty" class="uni-empty" hidden>
                     <i class="bi bi-search"></i>
                     <h3>No institution found</h3>
