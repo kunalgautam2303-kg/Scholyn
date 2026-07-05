@@ -7,6 +7,8 @@ const SCHOLYN_ROLE_ROUTES = {
     student: "../student/dashboard.html"
 };
 
+const SCHOLYN_REGISTRATION_LOG_KEY = "scholynRegistrationLog.v1";
+
 window.addEventListener("DOMContentLoaded", () => {
     setupPasswordToggles();
     setupClassStreamToggle();
@@ -37,6 +39,7 @@ async function handleSubmit(event, form) {
             const role = getRoleForForm(form.id);
             const profile = buildProfile(role);
             session = await backend.registerUser({ role, email: getPrimaryEmail(role), password: field("password"), profile });
+            saveRegistrationLog(role, profile, session);
             sendRegistrationCopy(role, profile, session);
         }
         saveSession(session);
@@ -59,12 +62,40 @@ function getRoleForForm(formId) {
 
 function buildProfile(role) {
     if (role === "school") {
-        return { role, displayName: field("schoolName"), schoolName: field("schoolName"), principalName: field("principalName"), careerCounselorName: field("careerCounselorName") || field("counselorName"), email: field("email") || field("schoolEmail"), mobile: field("mobile"), website: field("website"), address: field("address"), numberOfStudents: field("numberOfStudents") || field("studentCount"), schoolCode: createSchoolCode(), approvalStatus: "pending_approval", subscriptionStatus: "free_after_career_fair" };
+        const schoolCode = createSchoolCode();
+        return {
+            role,
+            displayName: field("schoolName"),
+            schoolName: field("schoolName"),
+            principalName: field("principalName"),
+            careerCounselorName: field("careerCounselorName") || field("counselorName"),
+            email: field("email") || field("schoolEmail"),
+            mobile: field("mobile"),
+            website: field("website"),
+            address: field("address"),
+            city: field("city"),
+            state: field("state"),
+            board: field("board"),
+            numberOfStudents: field("numberOfStudents") || field("studentCount"),
+            schoolCode,
+            approvalStatus: "pending_approval",
+            subscriptionStatus: "free_after_career_fair"
+        };
     }
     const schoolCode = field("schoolCode").toUpperCase();
+    const associatedSchoolName = field("associatedSchoolName") || field("schoolName");
     if (!schoolCode) throw new Error("School Code is required.");
-    if (role === "counselor") return { role, displayName: field("fullname") || field("name"), name: field("fullname") || field("name"), email: field("email"), mobile: field("mobile"), schoolCode, status: "active" };
-    return { role, displayName: field("fullname") || field("name"), name: field("fullname") || field("name"), email: field("email"), mobile: field("mobile"), classLevel: field("studentClass") || field("classLevel"), stream: field("stream"), schoolCode, status: "active" };
+    if (!associatedSchoolName) throw new Error("Associated School Name is required.");
+    if (role === "counselor") {
+        return { role, displayName: field("fullname") || field("name"), name: field("fullname") || field("name"), designation: field("designation"), email: field("email"), mobile: field("mobile"), schoolCode, associatedSchoolName, status: "active" };
+    }
+    return { role, displayName: field("fullname") || field("name"), name: field("fullname") || field("name"), email: field("email"), mobile: field("mobile"), parentMobile: field("parentMobile"), classLevel: field("studentClass") || field("classLevel"), stream: getStudentStream(), schoolCode, associatedSchoolName, status: "active" };
+}
+
+function getStudentStream() {
+    const classLevel = field("studentClass") || field("classLevel");
+    const needsStream = ["11", "12", "Class 11", "Class 12"].includes(classLevel);
+    return needsStream ? field("stream") : "Not Applicable";
 }
 
 function getPrimaryEmail(role) { return role === "school" ? (field("email") || field("schoolEmail")) : field("email"); }
@@ -100,11 +131,18 @@ function createLocalBackend() {
     };
 }
 
+function saveRegistrationLog(role, profile, session) {
+    const entry = { date: new Date().toISOString(), uid: session?.uid || "", role, name: profile.name || profile.schoolName || profile.displayName || "", email: profile.email || "", mobile: profile.mobile || "", schoolName: profile.schoolName || profile.associatedSchoolName || "", schoolCode: profile.schoolCode || "", classLevel: profile.classLevel || "", stream: profile.stream || "", status: profile.approvalStatus || profile.status || "active" };
+    const records = JSON.parse(localStorage.getItem(SCHOLYN_REGISTRATION_LOG_KEY) || "[]");
+    records.unshift(entry);
+    localStorage.setItem(SCHOLYN_REGISTRATION_LOG_KEY, JSON.stringify(records));
+}
+
 function saveSession(session) { localStorage.setItem("scholynPrototypeSession", JSON.stringify({ ...session, savedAt: new Date().toISOString() })); }
-function sendRegistrationCopy(role, profile, session) { const webhook = window.SCHOLYN_REGISTRATION_WEBHOOK_URL || ""; if (!webhook) return; fetch(webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: new Date().toISOString(), role, uid: session?.uid || "", name: profile.name || profile.schoolName || profile.displayName || "", email: profile.email || "", mobile: profile.mobile || "", school: profile.schoolName || "", schoolCode: profile.schoolCode || "", status: profile.approvalStatus || profile.status || "active" }) }).catch(() => {}); }
+function sendRegistrationCopy(role, profile, session) { const webhook = window.SCHOLYN_REGISTRATION_WEBHOOK_URL || ""; if (!webhook) return; fetch(webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: new Date().toISOString(), role, uid: session?.uid || "", name: profile.name || profile.schoolName || profile.displayName || "", email: profile.email || "", mobile: profile.mobile || "", school: profile.schoolName || profile.associatedSchoolName || "", schoolCode: profile.schoolCode || "", classLevel: profile.classLevel || "", stream: profile.stream || "", status: profile.approvalStatus || profile.status || "active" }) }).catch(() => {}); }
 function setupGoogleButtons() { document.querySelectorAll(".google-btn").forEach(button => button.addEventListener("click", async () => { const form = button.closest("form") || document.getElementById("loginForm"); try { const backend = await getBackend(); const session = await backend.signInWithGoogle(); saveSession(session); window.location.href = getRedirectUrl(session); } catch (error) { showMessage(form, error.message || "Google login is not available yet."); } })); }
 function setupPasswordToggles() { document.querySelectorAll(".password-toggle").forEach(button => button.addEventListener("click", () => { const input = button.closest(".input-box")?.querySelector("input[type='password'], input[type='text']"); if (input) input.type = input.type === "password" ? "text" : "password"; })); }
-function setupClassStreamToggle() { const classInput = document.getElementById("studentClass") || document.getElementById("classLevel"); const streamField = document.getElementById("streamField"); if (!classInput || !streamField) return; const toggle = () => streamField.style.display = ["11", "12", "Class 11", "Class 12"].includes(classInput.value) ? "block" : "none"; classInput.addEventListener("change", toggle); toggle(); }
+function setupClassStreamToggle() { const classInput = document.getElementById("studentClass") || document.getElementById("classLevel"); const streamField = document.getElementById("streamField"); if (!classInput || !streamField) return; const toggle = () => { const show = ["11", "12", "Class 11", "Class 12"].includes(classInput.value); streamField.style.display = show ? "flex" : "none"; if (!show && document.getElementById("stream")) document.getElementById("stream").value = ""; }; classInput.addEventListener("change", toggle); toggle(); }
 function requireMatchingPasswords() { const password = field("password"); const confirm = field("confirmPassword"); if (confirm && password !== confirm) throw new Error("Password and confirm password do not match."); }
 function field(id) { return document.getElementById(id)?.value.trim() || ""; }
 function setBusy(form, busy) { const button = form?.querySelector("button[type='submit']"); if (!button) return; if (busy) { button.dataset.defaultText = button.textContent.trim(); button.disabled = true; button.textContent = "Please wait..."; } else { button.disabled = false; button.textContent = button.dataset.defaultText || button.textContent; } }
