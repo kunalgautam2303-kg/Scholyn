@@ -99,6 +99,12 @@ function enrichAssessment(data) {
   Object.entries(aptitudeNames).forEach(([key, name]) => data.dimensions.aptitude[key] = data.dimensions.aptitude[key] || { name, summary: `${name} aptitude indicator.` });
   extraAptitude.forEach(item => addAbility(data, ...item));
 
+  const eqNames = {
+    proSocialBehavior: ["Pro Social Behavior", "Shows helpfulness, cooperation and social responsibility."],
+    emotionalSelfEfficacy: ["Emotional Self Efficacy", "Believes one can handle emotional situations effectively."]
+  };
+  Object.entries(eqNames).forEach(([key, value]) => data.dimensions.eq[key] = data.dimensions.eq[key] || { name: value[0], summary: value[1] });
+
   const eqPairs = [
     ["proSocialBehavior", "I willingly help others when I see they are struggling.", "I avoid helping others even when it would cost me very little."],
     ["empathy", "I can understand another person's viewpoint even when I disagree.", "I find it difficult to notice when someone is upset."],
