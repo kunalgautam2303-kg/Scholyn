@@ -17,18 +17,17 @@ async function runGate(){
 }
 
 function modeFromPath(){
- const p=location.pathname.toLowerCase().replace(/\\/g,"/");
- if(p.includes("/student/")||p.includes("/school/dashboard")||p.includes("/counselor/")||p.includes("/school-connect/")||p.includes("/dashboard/")) return "protected";
+ const p=location.pathname.toLowerCase().replace(/\/g,"/");
+ if(p.includes("/student/")||p.includes("/school/dashboard")||p.includes("/counselor/")||p.includes("/dashboard/")) return "protected";
  if(p.endsWith("/")||p.endsWith("/index.html")) return "home";
  return "public";
 }
 
 function rolesForPath(pathname){
- const p=String(pathname||"").toLowerCase().replace(/\\/g,"/");
+ const p=String(pathname||"").toLowerCase().replace(/\/g,"/");
  if(p.includes("/student/")) return ["student","admin"];
  if(p.includes("/school/dashboard")) return ["school","admin"];
  if(p.includes("/counselor/")) return ["counselor","admin"];
- if(p.includes("/school-connect/")) return ["school","counselor","admin"];
  if(p.includes("/dashboard/")) return ["admin"];
  return [];
 }
@@ -66,7 +65,7 @@ function setupHome(session){
  }
 }
 
-function isProtected(h){return ["student/dashboard.html","school/dashboard.html","counselor/dashboard.html","school-connect/index.html","dashboard/dashboard.html"].some(x=>h.includes(x));}
+function isProtected(h){return ["student/dashboard.html","school/dashboard.html","counselor/dashboard.html","dashboard/dashboard.html"].some(x=>h.includes(x));}
 function dashboardFor(role){return rel({admin:"dashboard/dashboard.html",school:"school/dashboard.html",counselor:"counselor/dashboard.html",student:"student/dashboard.html"}[role]||"student/dashboard.html");}
 function loginUrl(){const u=new URL(rel("auth/login.html"));u.searchParams.set("next",location.href);return u.href;}
 function rel(path){return new URL(path, location.origin+location.pathname.replace(/[^/]*$/,"")).href;}
