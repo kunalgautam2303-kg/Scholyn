@@ -213,14 +213,6 @@
 
     }
 
-    /* The access-model explainer is useful on larger screens but adds
-       unnecessary vertical scrolling and confusion on phones. */
-    .hero-panel{
-
-        display:none !important;
-
-    }
-
 }
 
 /* ==========================================================
@@ -439,6 +431,12 @@
         align-items:center;
 
         justify-content:center;
+
+    }
+
+    .hero-panel{
+
+        display:none !important;
 
     }
 
