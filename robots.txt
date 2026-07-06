@@ -1,28 +1,16 @@
 User-agent: *
 Allow: /
+
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /student/
+Disallow: /school/dashboard
+Disallow: /counselor/dashboard
 Disallow: /assessment/
 Disallow: /counselor-academy/
-Disallow: /dashboard/
-Disallow: /school/
-Disallow: /student/
-Disallow: /counselor/
+Disallow: /school-connect/
+Disallow: /university-connect/
+Disallow: /careers/guides.html
+Disallow: /careers/guide.html
 
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /assessment/
-Disallow: /counselor-academy/
-Disallow: /dashboard/
-Disallow: /school/
-Disallow: /student/
-Disallow: /counselor/
-
-User-agent: GPTBot
-Allow: /
-Disallow: /assessment/
-Disallow: /counselor-academy/
-Disallow: /dashboard/
-Disallow: /school/
-Disallow: /student/
-Disallow: /counselor/
-
-Sitemap: https://kunalgautamsa2303.github.io/CareerGuide/sitemap.xml
+Sitemap: https://scholyn.in/sitemap.xml
