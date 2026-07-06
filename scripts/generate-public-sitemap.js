@@ -34,6 +34,8 @@ add(`${ROOT}/`, "1.00");
 add(`${ROOT}/careers/index.html`, "0.95");
 add(`${ROOT}/careers/exams.html`, "0.95");
 add(`${ROOT}/universities/index.html`, "0.95");
+add(`${ROOT}/faq/`, "0.94");
+add(`${ROOT}/faq/index.html`, "0.94");
 add(`${ROOT}/campus/index.html`, "0.70");
 
 const careersIndex = readJSON("careers.json");
@@ -55,6 +57,12 @@ const exams = readJSON("exams.json");
 (exams?.exams || []).forEach(exam => {
   const id = exam.id || slugify(exam.name);
   if (id) add(`${ROOT}/careers/exam.html?exam=${encodeURIComponent(id)}`, "0.80");
+});
+
+const faqs = readJSON("faqs.json");
+(faqs?.faqs || []).forEach(faq => {
+  const id = faq.id || slugify(faq.question);
+  if (id) add(`${ROOT}/faq/answer.html?id=${encodeURIComponent(id)}`, "0.78");
 });
 
 ["universities.json", "university-index.json", "university-details.json"].forEach(file => {
