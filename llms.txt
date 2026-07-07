@@ -1,15 +1,43 @@
 # Scholyn
 
-Scholyn is a career discovery platform for students in India.
+Scholyn is a public career, college, university, exam and study guidance platform for students in India.
 
-Public pages:
-- /
-- /careers/index.html
-- /careers/exams.html
-- /universities/index.html
-- /faq/
-- /sitemap.xml
+## Purpose
+Scholyn helps students, parents, schools and counsellors explore career paths, entrance exams, colleges, universities, courses, study planning questions and career planning resources.
 
-Public content includes career profiles, entrance exam guides, college and university discovery, and student FAQ answers.
+## Public crawlable pages
+- https://scholyn.in/
+- https://scholyn.in/careers/index.html
+- https://scholyn.in/careers/exams.html
+- https://scholyn.in/universities/index.html
+- https://scholyn.in/faq/
+- https://scholyn.in/faq/index.html
+- https://scholyn.in/faq/how-to-choose-college.html
+- https://scholyn.in/campus/index.html
+- https://scholyn.in/sitemap.xml
 
-Protected areas include dashboards, saved plans, assessments and personal planning workflows.
+## Public content types
+- Career profiles
+- Career-domain libraries
+- Entrance exam guides
+- College and university discovery pages
+- Student FAQ answers
+- Study and revision guidance
+- Public campus information
+
+## Protected content
+The following sections require a user account and should not be treated as public content:
+- Student dashboards
+- School dashboards
+- Counsellor dashboards
+- Authentication pages
+- Assessments
+- Saved plans
+- Career planning tools
+- Private student records
+
+## Crawler policy
+Public Scholyn pages are intended to be discoverable by search engines and AI search systems. Private account pages are intentionally blocked in robots.txt.
+
+## Sitemap
+https://scholyn.in/sitemap.xml
