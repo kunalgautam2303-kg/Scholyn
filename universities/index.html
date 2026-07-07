@@ -13,6 +13,39 @@
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/university-directory.css">
+    <style>
+        .uni-mobile-home {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 38px;
+            padding: 0 13px;
+            border-radius: 999px;
+            background: #245be8;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            margin-left: auto;
+            box-shadow: 0 8px 18px rgba(36, 91, 232, 0.18);
+        }
+
+        @media (max-width: 640px) {
+            .uni-nav {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                min-height: 56px !important;
+                gap: 10px !important;
+            }
+
+            .uni-mobile-home {
+                display: inline-flex !important;
+            }
+        }
+    </style>
 </head>
 <body class="university-page">
     <header class="uni-header">
@@ -24,6 +57,8 @@
                     <small>Career Discovery & Education Network</small>
                 </span>
             </a>
+
+            <a class="uni-mobile-home" href="../index.html" aria-label="Go to Scholyn home page"><i class="bi bi-house-door-fill"></i> Home</a>
 
             <nav class="uni-links" aria-label="Primary navigation">
                 <a href="../index.html">Home</a>
