@@ -40,6 +40,12 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /loginRecords/{recordId} {
+      allow create: if signedIn();
+      allow read, update: if signedIn();
+      allow delete: if false;
+    }
+
     match /dashboardStores/{storeId} {
       allow read, write: if signedIn();
     }
