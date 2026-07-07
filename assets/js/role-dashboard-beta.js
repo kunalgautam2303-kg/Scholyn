@@ -7,7 +7,32 @@ function enhanceRoleDashboard() {
   if (!root) return;
   formatDashboardStatus();
   bindBetterCopyButtons();
+  addProfileLinking(root.dataset.role);
   if (root.dataset.role === "school") addSchoolBetaFlow();
+}
+
+function addProfileLinking(role) {
+  const session = readBetaSession();
+  const profile = session?.profile || {};
+  if (!session || profile.schoolCode) return;
+  if (!["student", "counselor"].includes(role)) return;
+  const card = document.querySelector(".role-card");
+  if (!card || document.getElementById("betaSchoolLinkForm")) return;
+  card.insertAdjacentHTML("beforeend", `<form class="link-form" id="betaSchoolLinkForm"><input id="betaSchoolCode" placeholder="School Code"><input id="betaSchoolName" placeholder="School Name" value="${escapeBeta(profile.associatedSchoolName || "")}"><button class="role-btn">Apply School Code</button></form>`);
+  document.getElementById("betaSchoolLinkForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const code = document.getElementById("betaSchoolCode").value.trim().toUpperCase();
+    const name = document.getElementById("betaSchoolName").value.trim();
+    if (!code || !name) return alert("Enter school code and school name.");
+    const nextProfile = { ...profile, schoolCode: code, associatedSchoolName: name, schoolLinkStatus: "linked" };
+    const nextSession = { ...session, profile: nextProfile };
+    localStorage.setItem("scholynPrototypeSession", JSON.stringify(nextSession));
+    const users = readBetaUsers();
+    const index = users.findIndex(user => user.uid === nextSession.uid || user.email === nextSession.email);
+    if (index >= 0) users[index] = nextSession;
+    localStorage.setItem("scholynAuthUsers.v1", JSON.stringify(users));
+    location.reload();
+  });
 }
 
 function addSchoolBetaFlow() {
@@ -26,8 +51,8 @@ function addSchoolBetaFlow() {
     <div class="section-head"><div><h2>Beta Testing Flow</h2><p>Test Scholyn from school registration to linked counselor and student dashboards.</p></div></div>
     <div class="beta-grid">
       <article class="beta-card done"><h3>1. School Created</h3><p>School code is active: <strong>${escapeBeta(code)}</strong></p></article>
-      <article class="beta-card ${counselors ? "done" : "todo"}"><h3>2. Counselor Linked</h3><p>${counselors ? `${counselors} counselor account linked.` : "Register counselor using this school code."}</p><a href="../auth/register-counselor.html">Register Counselor</a></article>
-      <article class="beta-card ${students ? "done" : "todo"}"><h3>3. Student Linked</h3><p>${students ? `${students} student account linked.` : "Register student using this code or link later."}</p><a href="../auth/register-student.html">Register Student</a></article>
+      <article class="beta-card ${counselors ? "done" : "todo"}"><h3>2. Counselor Linked</h3><p>${counselors ? `${counselors} counselor account linked.` : "Register counselor first. The code can be linked from their dashboard."}</p><a href="../auth/register-counselor.html">Register Counselor</a></article>
+      <article class="beta-card ${students ? "done" : "todo"}"><h3>3. Student Linked</h3><p>${students ? `${students} student account linked.` : "Register student first. The code can be linked from their dashboard."}</p><a href="../auth/register-student.html">Register Student</a></article>
     </div>`;
   firstSection.parentNode.insertBefore(section, firstSection);
 }
