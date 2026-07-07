@@ -3,6 +3,8 @@
    Base Styles v3.0
 ========================================================== */
 
+@import url("mobile-compact.css");
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;text-size-adjust:100%}
 body{font-family:var(--font-family);font-size:var(--fs-base);color:var(--text);background:radial-gradient(circle at top right,rgba(36,87,230,.08),transparent 34%),var(--background);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
