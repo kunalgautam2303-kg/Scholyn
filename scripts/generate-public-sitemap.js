@@ -41,14 +41,19 @@ add(`${ROOT}/campus/index.html`, "0.70");
 const careersIndex = readJSON("careers.json");
 (careersIndex?.domains || []).forEach(domain => {
   if (!domain.id) return;
-  add(`${ROOT}/careers/index.html?domain=${encodeURIComponent(domain.id)}`, "0.90");
+  add(`${ROOT}/careers/index.html?domain=${encodeURIComponent(domain.id)}`, "0.70");
+  add(`${ROOT}/career-domains/${encodeURIComponent(domain.id)}/`, "0.88");
 
   const files = [domain.file, domain.file?.replace(".json", "-details.json")].filter(Boolean);
+  const seen = new Set();
   files.forEach(file => {
     const data = readJSON(file);
     (data?.careers || []).forEach(career => {
       const id = career.id || slugify(career.name);
-      if (id) add(`${ROOT}/careers/details.html?domain=${encodeURIComponent(domain.id)}&career=${encodeURIComponent(id)}`, "0.82");
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      add(`${ROOT}/careers/${encodeURIComponent(id)}/`, "0.86");
+      add(`${ROOT}/careers/details.html?domain=${encodeURIComponent(domain.id)}&career=${encodeURIComponent(id)}`, "0.64");
     });
   });
 });
@@ -56,13 +61,17 @@ const careersIndex = readJSON("careers.json");
 const exams = readJSON("exams.json");
 (exams?.exams || []).forEach(exam => {
   const id = exam.id || slugify(exam.name);
-  if (id) add(`${ROOT}/careers/exam.html?exam=${encodeURIComponent(id)}`, "0.80");
+  if (!id) return;
+  add(`${ROOT}/exams/${encodeURIComponent(id)}/`, "0.84");
+  add(`${ROOT}/careers/exam.html?exam=${encodeURIComponent(id)}`, "0.62");
 });
 
 const faqs = readJSON("faqs.json");
 (faqs?.faqs || []).forEach(faq => {
   const id = faq.id || slugify(faq.question);
-  if (id) add(`${ROOT}/faq/answer.html?id=${encodeURIComponent(id)}`, "0.78");
+  if (!id) return;
+  add(`${ROOT}/questions/${encodeURIComponent(id)}/`, "0.82");
+  add(`${ROOT}/faq/answer.html?id=${encodeURIComponent(id)}`, "0.60");
 });
 
 ["universities.json", "university-index.json", "university-details.json"].forEach(file => {
@@ -70,7 +79,10 @@ const faqs = readJSON("faqs.json");
   const records = data?.universities || data?.institutions || data?.colleges || [];
   records.forEach(item => {
     const id = item.id || slugify(item.name || item.institutionName || item.universityName);
-    if (id) add(`${ROOT}/universities/details.html?id=${encodeURIComponent(id)}`, "0.76");
+    if (!id) return;
+    add(`${ROOT}/universities/${encodeURIComponent(id)}/`, "0.80");
+    add(`${ROOT}/colleges/${encodeURIComponent(id)}/`, "0.78");
+    add(`${ROOT}/universities/details.html?id=${encodeURIComponent(id)}`, "0.58");
   });
 });
 
