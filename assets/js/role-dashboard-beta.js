@@ -17,7 +17,7 @@ function addProfileLinking(role) {
   if (!session || profile.schoolCode) return;
   if (!["student", "counselor"].includes(role)) return;
   const card = document.querySelector(".role-card");
-  if (!card || document.getElementById("betaSchoolLinkForm")) return;
+  if (!card || document.getElementById("schoolLinkForm") || document.getElementById("betaSchoolLinkForm")) return;
   card.insertAdjacentHTML("beforeend", `<form class="link-form" id="betaSchoolLinkForm"><input id="betaSchoolCode" placeholder="School Code"><input id="betaSchoolName" placeholder="School Name" value="${escapeBeta(profile.associatedSchoolName || "")}"><button class="role-btn">Apply School Code</button></form>`);
   document.getElementById("betaSchoolLinkForm").addEventListener("submit", event => {
     event.preventDefault();
