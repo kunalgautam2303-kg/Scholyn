@@ -9,8 +9,8 @@ Disallow: /assessment/
 Disallow: /counselor-academy/
 Disallow: /school-connect/
 Disallow: /university-connect/
-Disallow: /careers/guides.html
-Disallow: /careers/guide.html
+Disallow: /api/
+Disallow: /*?*
 
 User-agent: GPTBot
 Allow: /
@@ -23,8 +23,8 @@ Disallow: /assessment/
 Disallow: /counselor-academy/
 Disallow: /school-connect/
 Disallow: /university-connect/
-Disallow: /careers/guides.html
-Disallow: /careers/guide.html
+Disallow: /api/
+Disallow: /*?*
 
 User-agent: ChatGPT-User
 Allow: /
@@ -40,8 +40,8 @@ Disallow: /assessment/
 Disallow: /counselor-academy/
 Disallow: /school-connect/
 Disallow: /university-connect/
-Disallow: /careers/guides.html
-Disallow: /careers/guide.html
+Disallow: /api/
+Disallow: /*?*
 
 User-agent: *
 Allow: /
@@ -54,7 +54,8 @@ Disallow: /assessment/
 Disallow: /counselor-academy/
 Disallow: /school-connect/
 Disallow: /university-connect/
-Disallow: /careers/guides.html
-Disallow: /careers/guide.html
+Disallow: /api/
+Disallow: /*?*
 
+Sitemap: https://scholyn.in/sitemap_index.xml
 Sitemap: https://scholyn.in/sitemap.xml
