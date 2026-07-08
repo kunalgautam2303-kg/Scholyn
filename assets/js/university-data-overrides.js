@@ -9,7 +9,11 @@
     ];
     const overrideFiles = [
         "../data/institution-overrides.json",
-        "../data/institution-overrides-design-batch-1.json"
+        "../data/institution-overrides-design-batch-1.json",
+        "../data/institution-overrides-design-batch-2.json",
+        "../data/institution-overrides-design-batch-3.json",
+        "../data/institution-overrides-design-batch-4.json",
+        "../data/institution-overrides-design-batch-5.json"
     ];
     let overrideCache = null;
 
