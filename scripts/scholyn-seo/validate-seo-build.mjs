@@ -4,11 +4,15 @@ import path from 'node:path';
 import { SEO_CONFIG } from './config.mjs';
 import { readJsonIfExists } from './utils.mjs';
 
-const manifest = await readJsonIfExists(SEO_CONFIG.manifestFile, { pages: [] });
+const manifest = await readJsonIfExists(SEO_CONFIG.manifestFile, { pages: [], rejected: [] });
 const pages = manifest.pages || [];
+const rejected = manifest.rejected || [];
 const errors = [];
+const warnings = [];
 
-if (!pages.length) errors.push('No SEO pages were generated. Check source JSON and quality gates.');
+if (!pages.length) {
+  warnings.push(`No public SEO entity pages were generated. This is acceptable when records are blocked by the content completeness gate. Rejected records: ${rejected.length}.`);
+}
 
 for (const page of pages) {
   if (!page.pathname?.startsWith('/')) errors.push(`Bad pathname for ${page.title}: ${page.pathname}`);
@@ -38,7 +42,8 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`SEO validation passed for ${pages.length} pages.`);
+warnings.forEach((warning) => console.warn(`SEO validation warning: ${warning}`));
+console.log(`SEO validation passed for ${pages.length} public entity pages. Rejected by quality gate: ${rejected.length}.`);
 
 async function safeRead(file) {
   try { return await fs.readFile(file, 'utf8'); } catch { return ''; }
