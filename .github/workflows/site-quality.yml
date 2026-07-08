@@ -9,6 +9,7 @@ on:
       - "data/**"
       - "scripts/**"
       - "universities/**"
+      - "robots.txt"
       - "package.json"
       - ".github/workflows/site-quality.yml"
   push:
@@ -18,6 +19,7 @@ on:
       - "data/**"
       - "scripts/**"
       - "universities/**"
+      - "robots.txt"
       - "package.json"
       - ".github/workflows/site-quality.yml"
 
@@ -44,6 +46,9 @@ jobs:
 
       - name: Build public SEO output
         run: npm run build
+
+      - name: Validate crawl access
+        run: npm run seo:crawl
 
       - name: Validate SEO build
         run: npm run seo:validate
