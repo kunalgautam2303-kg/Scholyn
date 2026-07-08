@@ -1,0 +1,110 @@
+{
+  "status": "active",
+  "version": "2026-07-08",
+  "goal": "Build Scholyn towards coverage of every currently operating and officially recognised higher-education college, university and institute in India.",
+  "rule": "Do not manually guess institution details. Use state-wise, regulator-wise and course-wise ingestion from official sources. Publish only approved records.",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "National registry base",
+      "target": "Create internal registry-only records for all institutions from AISHE, UGC and regulator sources.",
+      "status": "not-started",
+      "outputs": ["institution id", "official name", "state", "district", "city", "institution type", "official website", "regulator source", "registry status"]
+    },
+    {
+      "phase": 2,
+      "name": "Universities first",
+      "target": "Central, state, private, deemed-to-be, open and specialised universities.",
+      "status": "in-progress",
+      "outputs": ["courses", "eligibility", "admission process", "official fee source", "scholarship link", "accreditation", "official links"]
+    },
+    {
+      "phase": 3,
+      "name": "Institutes of National Importance and national institute groups",
+      "target": "IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, FDDI and similar national groups.",
+      "status": "in-progress",
+      "outputs": ["campus records", "programmes", "entrance route", "admission link", "fee link", "review status"]
+    },
+    {
+      "phase": 4,
+      "name": "Technical and professional colleges",
+      "target": "AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.",
+      "status": "not-started",
+      "outputs": ["approval status", "courses", "intake where available", "official fee source", "counselling route"]
+    },
+    {
+      "phase": 5,
+      "name": "Affiliated colleges by state",
+      "target": "Government, aided, private, autonomous and affiliated colleges across all states and union territories.",
+      "status": "not-started",
+      "outputs": ["affiliating university", "courses", "admission route", "fee source", "NAAC/NBA where applicable"]
+    },
+    {
+      "phase": 6,
+      "name": "Publication quality pass",
+      "target": "Move records from registry-only/source-limited to approved only after all page sections are complete.",
+      "status": "ongoing",
+      "outputs": ["approved reviewStatus", "lastVerifiedAt", "nextReviewAt", "sitemap inclusion"]
+    }
+  ],
+  "stateOrder": [
+    "Delhi",
+    "Uttar Pradesh",
+    "Haryana",
+    "Rajasthan",
+    "Maharashtra",
+    "Karnataka",
+    "Tamil Nadu",
+    "Telangana",
+    "Gujarat",
+    "Madhya Pradesh",
+    "West Bengal",
+    "Kerala",
+    "Punjab",
+    "Odisha",
+    "Bihar",
+    "Assam",
+    "Andhra Pradesh",
+    "Uttarakhand",
+    "Himachal Pradesh",
+    "Jharkhand",
+    "Chhattisgarh",
+    "Jammu and Kashmir",
+    "Goa",
+    "Tripura",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Sikkim",
+    "Arunachal Pradesh",
+    "Chandigarh",
+    "Puducherry",
+    "Ladakh",
+    "Andaman and Nicobar Islands",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Lakshadweep"
+  ],
+  "currentManualBatches": [
+    "data/institution-overrides.json",
+    "data/institution-overrides-design-batch-1.json",
+    "data/institution-overrides-design-batch-2.json",
+    "data/institution-overrides-design-batch-3.json",
+    "data/institution-overrides-design-batch-4.json",
+    "data/institution-overrides-design-batch-5.json",
+    "data/institution-overrides-design-batch-6.json",
+    "data/institution-overrides-design-batch-7.json",
+    "data/institution-overrides-design-batch-8.json",
+    "data/institution-overrides-design-batch-9.json"
+  ],
+  "nextBatches": [
+    "NIFT remaining campuses if any current official campus is missing",
+    "FDDI remaining campuses after official source cross-check",
+    "IIT design and architecture-linked pages",
+    "NID remaining official campus/course verification",
+    "Delhi NCR design, architecture and management institutions",
+    "UGC central universities",
+    "UGC Delhi, Haryana, Uttar Pradesh, Rajasthan private and state universities",
+    "AICTE Delhi NCR approved technical institutions"
+  ]
+}
