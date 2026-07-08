@@ -5,7 +5,19 @@ import { SEO_CONFIG } from './config.mjs';
 import { ensureDir, readJsonIfExists, writeFileSafe } from './utils.mjs';
 
 const manifest = await readJsonIfExists(SEO_CONFIG.manifestFile, { pages: [] });
-const pages = (manifest.pages || []).filter((page) => page.indexable && page.url && !page.url.includes('?'));
+const generatedPages = (manifest.pages || []).filter((page) => page.indexable && page.url && !page.url.includes('?'));
+const staticPages = [
+  {
+    type: 'static',
+    title: 'Scholyn Home',
+    pathname: '/',
+    url: `${SEO_CONFIG.siteUrl}/`,
+    outputFile: path.join(SEO_CONFIG.outputDir, 'index.html'),
+    lastmod: new Date().toISOString().slice(0, 10),
+    indexable: true
+  }
+];
+const pages = [...staticPages, ...generatedPages];
 const byType = groupBy(pages, (page) => page.type || 'misc');
 const sitemapFiles = [];
 
@@ -21,7 +33,7 @@ for (const [type, typePages] of Object.entries(byType)) {
 
 await writeFileSafe(path.join(SEO_CONFIG.outputDir, 'sitemap_index.xml'), sitemapIndexXml(sitemapFiles));
 await writeFileSafe(path.join(SEO_CONFIG.outputDir, 'sitemap.xml'), sitemapIndexXml(sitemapFiles));
-console.log(`Sitemap index generated with ${sitemapFiles.length} child sitemaps and ${pages.length} URLs.`);
+console.log(`Sitemap index generated with ${sitemapFiles.length} child sitemaps and ${pages.length} URLs. Entity URLs that passed Step 2 gate: ${generatedPages.length}.`);
 
 function groupBy(items, fn) {
   return items.reduce((acc, item) => {
