@@ -15,7 +15,7 @@
       "phase": 2,
       "name": "Universities first",
       "target": "Central, state, private, deemed-to-be, open and specialised universities.",
-      "status": "in-progress-large-state-packs-added",
+      "status": "in-progress-four-large-state-packs-added",
       "outputs": ["courses", "eligibility", "admission process", "official fee source", "scholarship link", "accreditation", "official links"]
     },
     {
@@ -64,12 +64,13 @@
     {"name": "ICAR national agriculture/allied deemed-university institutes", "count": 4, "auditFile": "data/icar-national-agriculture-institutes-coverage-audit.json", "status": "registry-complete-source-limited"},
     {"name": "Public state university large pack 1", "count": 60, "auditFile": "data/public-state-university-large-pack-audit.json", "status": "large-pack-added-source-limited"},
     {"name": "Public state university large pack 2", "count": 60, "auditFile": "data/public-state-university-large-pack-2-audit.json", "status": "large-pack-added-source-limited"},
-    {"name": "Public state university large pack 3", "count": 60, "auditFile": "data/public-state-university-large-pack-3-audit.json", "status": "large-pack-added-source-limited"}
+    {"name": "Public state university large pack 3", "count": 60, "auditFile": "data/public-state-university-large-pack-3-audit.json", "status": "large-pack-added-source-limited"},
+    {"name": "Public state university large pack 4", "count": 60, "auditFile": "data/public-state-university-large-pack-4-audit.json", "status": "large-pack-added-source-limited"}
   ],
   "activeBatchFamilies": [
     "data/institution-overrides.json",
     "data/institution-overrides-design-batch-1.json through data/institution-overrides-design-batch-10.json",
-    "data/institution-overrides-universities-batch-1.json through data/institution-overrides-universities-batch-19.json",
+    "data/institution-overrides-universities-batch-1.json through data/institution-overrides-universities-batch-20.json",
     "data/institution-overrides-institutes-batch-1.json through data/institution-overrides-institutes-batch-19.json"
   ],
   "stateOrder": [
@@ -111,7 +112,7 @@
     "Lakshadweep"
   ],
   "nextBatches": [
-    "Public state university large pack 4 for remaining northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science state universities",
+    "Public state university residual verification pack for any remaining northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science state universities not yet captured",
     "UGC private university registry by state, starting with Uttar Pradesh, Rajasthan, Haryana, Gujarat, Madhya Pradesh and Maharashtra",
     "UGC deemed-to-be university registry by state",
     "FDDI campuses after official source cross-check",
