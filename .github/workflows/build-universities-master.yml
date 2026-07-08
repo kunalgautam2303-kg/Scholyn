@@ -6,6 +6,7 @@ on:
     paths:
       - "data/institution-overrides*.json"
       - "scripts/build-universities-master.mjs"
+      - "scripts/validate-institution-data.mjs"
       - "package.json"
 
 permissions:
@@ -22,6 +23,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Validate institution source data
+        run: npm run data:validate
 
       - name: Generate universities master data
         run: npm run data:universities
