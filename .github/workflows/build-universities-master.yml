@@ -7,6 +7,7 @@ on:
       - "data/institution-overrides*.json"
       - "scripts/build-universities-master.mjs"
       - "scripts/validate-institution-data.mjs"
+      - "scripts/check-deprecated-university-sources.mjs"
       - "package.json"
 
 permissions:
@@ -23,6 +24,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Check deprecated university sources
+        run: npm run data:check-sources
 
       - name: Validate institution source data
         run: npm run data:validate
