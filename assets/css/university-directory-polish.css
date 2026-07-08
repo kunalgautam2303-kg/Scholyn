@@ -1,0 +1,403 @@
+/* Scholyn college/university directory polish: fixes cramped cards and detail pages. */
+.university-grid {
+    align-items: stretch;
+}
+
+.university-card {
+    min-height: 430px;
+    padding: 22px;
+    gap: 10px;
+}
+
+.university-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.university-card p {
+    margin: 0;
+    color: #44546c;
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.uni-card-type,
+.uni-aliases,
+.uni-location {
+    display: block;
+}
+
+.uni-card-type {
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.uni-aliases {
+    margin-top: -2px;
+    color: #64748b;
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+.uni-location {
+    color: #475569;
+    font-size: 0.86rem;
+    line-height: 1.4;
+}
+
+.uni-location i {
+    margin-right: 4px;
+    color: #245be8;
+}
+
+.uni-streams {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 8px;
+}
+
+.uni-stream-chip {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eef5ff;
+    color: #245be8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.uni-card-meta {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px !important;
+    margin: 14px 0 10px !important;
+}
+
+.uni-card-meta div {
+    min-width: 0;
+    padding: 10px;
+    border-radius: 12px;
+    background: #f8fbff;
+    border: 1px solid #e2eaf4;
+}
+
+.uni-card-meta strong,
+.uni-card-meta small {
+    display: block;
+    line-height: 1.25;
+}
+
+.uni-card-meta strong {
+    margin-bottom: 4px;
+    color: #071329;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.uni-card-meta small {
+    color: #66738a;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.uni-card-actions {
+    margin-top: auto !important;
+}
+
+.uni-card-actions a:first-child {
+    background: #245be8;
+    color: #ffffff;
+}
+
+.uni-card-actions a:last-child {
+    border: 1px solid #d7e1ef;
+    background: #ffffff;
+    color: #245be8;
+}
+
+.uni-detail-main {
+    background: #f5f8fc;
+}
+
+.uni-detail-hero {
+    padding: 30px 0 26px;
+    background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+    border-bottom: 1px solid #e2eaf4;
+}
+
+.uni-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #245be8;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.uni-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.uni-detail-title,
+.uni-detail-card,
+.uni-info-block,
+.uni-side-card {
+    border: 1px solid #dce5f1;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(20, 37, 63, 0.05);
+}
+
+.uni-detail-title,
+.uni-detail-card {
+    padding: 24px;
+}
+
+.uni-detail-title h1 {
+    margin: 12px 0 10px;
+    max-width: 880px;
+    color: #071329;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+}
+
+.uni-detail-title p {
+    max-width: 850px;
+    margin: 0 0 14px;
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.uni-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.uni-detail-actions a,
+.detail-source a,
+.program-source-link,
+.exam-guide-link,
+.fee-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #245be8;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.uni-detail-actions a {
+    padding: 11px 13px;
+    border: 1px solid #d7e1ef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.uni-detail-card h2,
+.uni-side-card h2 {
+    margin: 0 0 12px;
+    color: #071329;
+    font-size: 1.05rem;
+}
+
+.detail-source {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.detail-source a {
+    justify-content: space-between;
+    padding: 12px;
+    border: 1px solid #e2eaf4;
+    border-radius: 12px;
+    background: #f8fbff;
+}
+
+.uni-detail-section {
+    padding: 30px 0 60px;
+}
+
+.uni-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 22px;
+    align-items: start;
+}
+
+.uni-detail-content {
+    display: grid;
+    gap: 22px;
+}
+
+.uni-info-block,
+.uni-side-card {
+    padding: 22px;
+}
+
+.uni-section-head.compact {
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.uni-section-head.compact h2 {
+    margin: 9px 0 6px;
+    font-size: 1.45rem;
+}
+
+.program-grid,
+.admission-steps,
+.admission-profile-grid,
+.fee-structure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.program-card,
+.admission-step,
+.admission-profile-card,
+.fee-card {
+    padding: 16px;
+    border: 1px solid #e2eaf4;
+    border-radius: 16px;
+    background: #f9fbff;
+}
+
+.program-card h3,
+.admission-step h3,
+.admission-profile-card h3,
+.fee-card h3 {
+    margin: 7px 0 8px;
+    color: #071329;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+.program-card span,
+.admission-profile-card span,
+.fee-card span {
+    color: #245be8;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.program-card p,
+.admission-step p,
+.admission-profile-card p,
+.fee-card p {
+    margin: 7px 0;
+    color: #475569;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.program-specializations,
+.profile-chip-list,
+.inline-exam-links,
+.detail-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.program-specializations span,
+.profile-chip-list span,
+.inline-exam-link,
+.detail-chip-list a {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: #eef5ff;
+    color: #245be8;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admission-profile-card.wide,
+.fee-card.wide {
+    grid-column: 1 / -1;
+}
+
+.quick-facts,
+.student-notes {
+    display: grid;
+    gap: 12px;
+}
+
+.quick-facts div,
+.student-notes div {
+    padding: 12px;
+    border: 1px solid #e2eaf4;
+    border-radius: 12px;
+    background: #f8fbff;
+}
+
+.quick-facts strong,
+.quick-facts span,
+.student-notes strong,
+.student-notes span {
+    display: block;
+}
+
+.quick-facts strong,
+.student-notes strong {
+    margin-bottom: 4px;
+    color: #071329;
+    font-size: 0.78rem;
+}
+
+.quick-facts span,
+.student-notes span {
+    color: #475569;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+@media (max-width: 1040px) {
+    .university-grid,
+    .uni-detail-grid,
+    .uni-detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .university-card {
+        min-height: 0;
+    }
+
+    .uni-card-meta,
+    .program-grid,
+    .admission-steps,
+    .admission-profile-grid,
+    .fee-structure-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .uni-detail-title,
+    .uni-detail-card,
+    .uni-info-block,
+    .uni-side-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+}
