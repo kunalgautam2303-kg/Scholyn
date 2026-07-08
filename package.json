@@ -10,7 +10,8 @@
     "data:universities": "npm run data:check-sources && npm run data:validate && node scripts/build-universities-master.mjs && npm run data:coverage",
     "seo:pages": "node scripts/scholyn-seo/generate-pages.mjs",
     "seo:sitemaps": "node scripts/scholyn-seo/generate-sitemaps.mjs",
-    "seo:build": "npm run data:universities && npm run seo:pages && npm run seo:sitemaps",
+    "seo:crawl": "node scripts/validate-crawl-access.mjs",
+    "seo:build": "npm run data:universities && npm run seo:pages && npm run seo:sitemaps && npm run seo:crawl",
     "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs",
     "build": "npm run seo:build"
   }
