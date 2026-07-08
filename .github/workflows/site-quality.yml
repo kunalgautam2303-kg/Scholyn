@@ -1,0 +1,59 @@
+name: Site quality checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "assets/**"
+      - "careers/**"
+      - "data/**"
+      - "scripts/**"
+      - "universities/**"
+      - "package.json"
+      - ".github/workflows/site-quality.yml"
+  push:
+    paths:
+      - "assets/**"
+      - "careers/**"
+      - "data/**"
+      - "scripts/**"
+      - "universities/**"
+      - "package.json"
+      - ".github/workflows/site-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check deprecated data sources
+        run: npm run data:check-sources
+
+      - name: Validate institution data
+        run: npm run data:validate
+
+      - name: Build public SEO output
+        run: npm run build
+
+      - name: Validate SEO build
+        run: npm run seo:validate
+
+      - name: Ensure generated files are committed
+        run: |
+          if git diff --quiet -- data/universities.json data/institution-coverage-report.json sitemap.xml careers exams questions courses compare universities; then
+            echo "Generated public files are in sync."
+            exit 0
+          fi
+          echo "Generated public files are out of sync. Run npm run build and commit the updated output."
+          git status --short
+          exit 1
