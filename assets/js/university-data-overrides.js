@@ -7,6 +7,10 @@
         "../data/university-index.json",
         "../data/university-details.json"
     ];
+    const overrideFiles = [
+        "../data/institution-overrides.json",
+        "../data/institution-overrides-design-batch-1.json"
+    ];
     let overrideCache = null;
 
     window.fetch = async function scholynFetchWithInstitutionOverrides(input, init) {
@@ -46,15 +50,22 @@
     async function readOverrideJson() {
         if (overrideCache) return overrideCache;
 
-        try {
-            const response = await originalFetch("../data/institution-overrides.json", { cache: "no-store" });
-            if (!response.ok) throw new Error(`Overrides failed with ${response.status}`);
-            overrideCache = await response.json();
-        } catch (error) {
-            console.warn("Scholyn: institution overrides could not be read", error);
-            overrideCache = { universities: [] };
+        const merged = { universities: [] };
+
+        for (const file of overrideFiles) {
+            try {
+                const response = await originalFetch(file, { cache: "no-store" });
+                if (!response.ok) continue;
+                const parsed = await response.json();
+                if (Array.isArray(parsed?.universities)) {
+                    merged.universities.push(...parsed.universities);
+                }
+            } catch (error) {
+                console.warn(`Scholyn: institution override file could not be read: ${file}`, error);
+            }
         }
 
+        overrideCache = merged;
         return overrideCache;
     }
 
