@@ -1,0 +1,45 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-08",
+  "coverageType": "iit-registry",
+  "targetCountReference": "23 IITs used as the current working registry target; periodically check against official IIT/MoE sources.",
+  "coverageRule": "IIT records can exist in Scholyn as registry/source-limited records. Public SEO publication remains blocked until each IIT has verified course pages, official fee/prospectus links, admission routes, placement-source context and full content-completeness coverage.",
+  "sourceFiles": [
+    "data/institution-overrides-institutes-batch-1.json"
+  ],
+  "coveredRegistryIds": [
+    "iit-kharagpur",
+    "iit-bombay",
+    "iit-madras",
+    "iit-kanpur",
+    "iit-delhi",
+    "iit-guwahati",
+    "iit-roorkee",
+    "iit-ropar",
+    "iit-bhubaneswar",
+    "iit-gandhinagar",
+    "iit-hyderabad",
+    "iit-jodhpur",
+    "iit-patna",
+    "iit-indore",
+    "iit-mandi",
+    "iit-bhu-varanasi",
+    "iit-palakkad",
+    "iit-tirupati",
+    "iit-ism-dhanbad",
+    "iit-bhilai",
+    "iit-goa",
+    "iit-jammu",
+    "iit-dharwad"
+  ],
+  "registryCount": 23,
+  "publicationStatus": "registry complete, public publication pending verification",
+  "nextVerificationWork": [
+    "Cross-check all IIT records against official IIT/MoE references.",
+    "Attach official UG/PG/PhD course pages for each IIT.",
+    "Attach official fee/prospectus/admission links for each programme family.",
+    "Add JoSAA/JEE Advanced, GATE, JAM, CEED and institute-specific admission context where applicable.",
+    "Attach official placement report/source context with year and cohort where available.",
+    "Only then change eligible records from source-limited to approved."
+  ]
+}
