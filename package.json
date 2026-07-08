@@ -1,0 +1,13 @@
+{
+  "name": "scholyn-career-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seo:pages": "node scripts/scholyn-seo/generate-pages.mjs",
+    "seo:sitemaps": "node scripts/scholyn-seo/generate-sitemaps.mjs",
+    "seo:build": "npm run seo:pages && npm run seo:sitemaps",
+    "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs",
+    "build": "npm run seo:build"
+  }
+}
