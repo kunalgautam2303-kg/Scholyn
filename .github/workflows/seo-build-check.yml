@@ -1,0 +1,21 @@
+name: Scholyn SEO Build Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  seo-build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm run seo:build
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+      - run: npm run seo:validate
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
