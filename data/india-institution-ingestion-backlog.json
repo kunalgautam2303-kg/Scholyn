@@ -2,41 +2,41 @@
   "status": "active",
   "version": "2026-07-08",
   "goal": "Build Scholyn towards coverage of every currently operating and officially recognised higher-education college, university and institute in India.",
-  "rule": "Do not manually guess institution details. Use state-wise, regulator-wise and course-wise ingestion from official sources. Publish only approved records.",
+  "rule": "Use official regulator, government, university and institute sources. Public indexing is allowed for index-first university and institute registry records, but records remain source-limited internally until official programme, admission, fee, accreditation, seat and outcome-source details are verified.",
   "phases": [
     {
       "phase": 1,
       "name": "National registry base",
-      "target": "Create internal registry-only records for all institutions from AISHE, UGC and regulator sources.",
-      "status": "not-started",
+      "target": "Create internal registry records for all institutions from AISHE, UGC and regulator sources.",
+      "status": "in-progress",
       "outputs": ["institution id", "official name", "state", "district", "city", "institution type", "official website", "regulator source", "registry status"]
     },
     {
       "phase": 2,
       "name": "Universities first",
       "target": "Central, state, private, deemed-to-be, open and specialised universities.",
-      "status": "in-progress",
+      "status": "in-progress-large-state-packs-added",
       "outputs": ["courses", "eligibility", "admission process", "official fee source", "scholarship link", "accreditation", "official links"]
     },
     {
       "phase": 3,
       "name": "Institutes of National Importance and national institute groups",
-      "target": "IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, FDDI and similar national groups.",
-      "status": "in-progress",
+      "target": "IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, NLU, SPA, NIPER, ICAR national institutes and similar national groups.",
+      "status": "registry-bases-added-for-major-groups",
       "outputs": ["campus records", "programmes", "entrance route", "admission link", "fee link", "review status"]
     },
     {
       "phase": 4,
       "name": "Technical and professional colleges",
       "target": "AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.",
-      "status": "not-started",
+      "status": "queued-after-university-registry",
       "outputs": ["approval status", "courses", "intake where available", "official fee source", "counselling route"]
     },
     {
       "phase": 5,
       "name": "Affiliated colleges by state",
       "target": "Government, aided, private, autonomous and affiliated colleges across all states and union territories.",
-      "status": "not-started",
+      "status": "queued-after-regulator-ingestion",
       "outputs": ["affiliating university", "courses", "admission route", "fee source", "NAAC/NBA where applicable"]
     },
     {
@@ -46,6 +46,31 @@
       "status": "ongoing",
       "outputs": ["approved reviewStatus", "lastVerifiedAt", "nextReviewAt", "sitemap inclusion"]
     }
+  ],
+  "completedRegistryLayers": [
+    {"name": "Central Universities", "count": 57, "auditFile": "data/central-university-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "IIT", "count": 23, "auditFile": "data/iit-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "NIT", "count": 31, "auditFile": "data/nit-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "IIIT", "count": 25, "auditFile": "data/iiit-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "IIM", "count": 21, "auditFile": "data/iim-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "IISER", "count": 7, "auditFile": "data/iiser-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "AIIMS", "count": 20, "auditFile": "data/aiims-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "NIFT", "count": 19, "auditFile": "data/nift-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "NID", "count": 7, "auditFile": "data/nid-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "National Law Universities", "count": 27, "auditFile": "data/nlu-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "Schools of Planning and Architecture", "count": 3, "auditFile": "data/spa-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "National medical institutes outside AIIMS", "count": 4, "auditFile": "data/national-medical-institutes-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "NIPER", "count": 7, "auditFile": "data/niper-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "ICAR national agriculture/allied deemed-university institutes", "count": 4, "auditFile": "data/icar-national-agriculture-institutes-coverage-audit.json", "status": "registry-complete-source-limited"},
+    {"name": "Public state university large pack 1", "count": 60, "auditFile": "data/public-state-university-large-pack-audit.json", "status": "large-pack-added-source-limited"},
+    {"name": "Public state university large pack 2", "count": 60, "auditFile": "data/public-state-university-large-pack-2-audit.json", "status": "large-pack-added-source-limited"},
+    {"name": "Public state university large pack 3", "count": 60, "auditFile": "data/public-state-university-large-pack-3-audit.json", "status": "large-pack-added-source-limited"}
+  ],
+  "activeBatchFamilies": [
+    "data/institution-overrides.json",
+    "data/institution-overrides-design-batch-1.json through data/institution-overrides-design-batch-10.json",
+    "data/institution-overrides-universities-batch-1.json through data/institution-overrides-universities-batch-19.json",
+    "data/institution-overrides-institutes-batch-1.json through data/institution-overrides-institutes-batch-19.json"
   ],
   "stateOrder": [
     "Delhi",
@@ -85,26 +110,24 @@
     "Dadra and Nagar Haveli and Daman and Diu",
     "Lakshadweep"
   ],
-  "currentManualBatches": [
-    "data/institution-overrides.json",
-    "data/institution-overrides-design-batch-1.json",
-    "data/institution-overrides-design-batch-2.json",
-    "data/institution-overrides-design-batch-3.json",
-    "data/institution-overrides-design-batch-4.json",
-    "data/institution-overrides-design-batch-5.json",
-    "data/institution-overrides-design-batch-6.json",
-    "data/institution-overrides-design-batch-7.json",
-    "data/institution-overrides-design-batch-8.json",
-    "data/institution-overrides-design-batch-9.json"
-  ],
   "nextBatches": [
-    "NIFT remaining campuses if any current official campus is missing",
-    "FDDI remaining campuses after official source cross-check",
-    "IIT design and architecture-linked pages",
-    "NID remaining official campus/course verification",
-    "Delhi NCR design, architecture and management institutions",
-    "UGC central universities",
-    "UGC Delhi, Haryana, Uttar Pradesh, Rajasthan private and state universities",
-    "AICTE Delhi NCR approved technical institutions"
+    "Public state university large pack 4 for remaining northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science state universities",
+    "UGC private university registry by state, starting with Uttar Pradesh, Rajasthan, Haryana, Gujarat, Madhya Pradesh and Maharashtra",
+    "UGC deemed-to-be university registry by state",
+    "FDDI campuses after official source cross-check",
+    "NMC medical colleges from official approved college list",
+    "BCI law colleges from official approval/source lists",
+    "PCI pharmacy colleges from official approval/source lists",
+    "INC nursing institutions from official approval/source lists",
+    "COA architecture institutions from official approval/source lists",
+    "NCTE teacher education institutions from official approval/source lists",
+    "AICTE technical institutions by state after university registry stabilization",
+    "State-wise affiliated college ingestion after regulator-backed college lists are ready"
+  ],
+  "qualityControls": [
+    "scripts/validate-institution-data.mjs checks institution override files before master generation.",
+    "npm run data:universities now runs data validation before building data/universities.json.",
+    "The GitHub workflow validates institution source data before committing generated master data.",
+    "Duplicate public pages must be avoided by merging records or setting duplicate markers indexable=false."
   ]
 }
