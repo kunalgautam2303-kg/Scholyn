@@ -195,30 +195,30 @@ function comparisonPage(item) {
     sections: [
       { heading: "Direct comparison", html: `<p>${esc(item.summary)}</p>` },
       { heading: `When ${item.a} may fit`, html: `<p>Choose this option when its eligibility, learning style, admission route and career outcome match your strengths and goals.</p>` },
-      { heading: `When ${item.b} may fit`, html: `<p>Choose this option when its structure, depth, future pathway and required preparation are more suitable for your plan.</p>` }
+      { heading: `When ${item.b} may fit`, html: `<p>Choose this option when its subject fit, long-term scope, entrance route and college options suit your profile better.</p>` }
     ],
     ctaLinks: item.links.map(link => ({ href: link, label: link.includes("exam") ? "Exam guide" : link.includes("course") ? "Course guide" : "Related page" }))
   }));
 }
 
-function universityPage(item, type = "universities") {
+function universityPage(item) {
   const id = item.id || slug(item.name || item.institutionName || item.universityName);
   const name = item.name || item.institutionName || item.universityName || id;
-  write(path.join(repoRoot, type, id, "index.html"), page({
+  write(path.join(repoRoot, "universities", id, "index.html"), page({
     title: `${name} Guide | Scholyn`,
     description: `Explore ${name}: courses, streams, admission routes and official links on Scholyn.`,
-    canonical: `${ROOT_URL}/${type}/${id}/`,
+    canonical: `${ROOT_URL}/universities/${id}/`,
     h1: name,
-    label: type === "colleges" ? "College Guide" : "University Guide",
-    lead: item.description || `Explore ${name} with Scholyn's public college and university discovery pages.`,
+    label: "University Guide",
+    lead: item.description || item.summary || `Explore ${name} with Scholyn's public university and institution discovery pages.`,
     sections: [
-      { heading: "Institution overview", html: `<p>${esc(item.description || `${name} is listed in the Scholyn college and university directory.`)}</p>` },
+      { heading: "Institution overview", html: `<p>${esc(item.description || item.summary || `${name} is listed in the Scholyn university and institution directory.`)}</p>` },
       { heading: "Location and type", html: `<p><strong>Location:</strong> ${esc([item.city, item.state].filter(Boolean).join(", ") || "Check official website")}<br><strong>Type:</strong> ${esc(item.type || "Institution")}</p>` },
       { heading: "Before applying", html: list(["Check official admission page", "Verify course eligibility", "Compare fees and scholarship options", "Review entrance exam or merit route"]) }
     ],
     ctaLinks: [
       { href: `/universities/details.html?id=${encodeURIComponent(id)}`, label: "Detailed institution page" },
-      { href: "/universities/index.html", label: "College library" },
+      { href: "/universities/index.html", label: "University library" },
       { href: "/questions/how-to-choose-college/", label: "How to choose college" }
     ]
   }));
@@ -243,14 +243,8 @@ const careersIndex = readJSON("careers.json");
 staticCourses.forEach(coursePage);
 staticComparisons.forEach(comparisonPage);
 
-["universities.json", "university-index.json", "university-details.json"].forEach(file => {
-  const data = readJSON(file);
-  const records = data?.universities || data?.institutions || data?.colleges || [];
-  records.forEach(item => {
-    if (!item) return;
-    universityPage(item, "universities");
-    universityPage(item, "colleges");
-  });
-});
+(readJSON("universities.json")?.universities || [])
+  .filter(item => item && item.indexable !== false)
+  .forEach(universityPage);
 
-console.log("Generated clean public pages for careers, exams, questions, courses, comparisons and available institutions.");
+console.log("Generated clean public pages for careers, exams, questions, courses, comparisons and public university records.");
