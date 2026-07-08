@@ -1,0 +1,182 @@
+import { SEO_CONFIG } from './config.mjs';
+import { absoluteUrl, escapeHtml, isExternalUrl, normalizeArray, publicPathFor, toDisplayTitle } from './utils.mjs';
+import { getEntityTitle, getMetaDescription, sectionValue } from './content-quality.mjs';
+
+export function renderEntityPage(type, entity, allCollections) {
+  const title = getEntityTitle(entity);
+  const collection = SEO_CONFIG.collections[type];
+  const pathname = publicPathFor(collection.prefix, entity.slug);
+  const canonical = absoluteUrl(SEO_CONFIG.siteUrl, pathname);
+  const metaDescription = getMetaDescription(entity) || `${title} guide on ${SEO_CONFIG.siteName}: eligibility, pathway, exams, courses, FAQs and verified guidance.`;
+  const lastReviewed = entity.lastReviewedAt || entity.lastVerifiedAt || entity.updatedAt || new Date().toISOString().slice(0, 10);
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: toDisplayTitle(type), url: `${collection.prefix}/` },
+    { name: title, url: pathname }
+  ];
+
+  const body = type === 'questions' ? renderQuestionPage(entity, allCollections) : renderStandardEntityPage(type, entity, allCollections);
+
+  return `<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)} | ${escapeHtml(SEO_CONFIG.siteName)}</title>
+  <meta name="description" content="${escapeHtml(metaDescription)}">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escapeHtml(title)} | ${escapeHtml(SEO_CONFIG.siteName)}">
+  <meta property="og:description" content="${escapeHtml(metaDescription)}">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+  <meta name="twitter:card" content="summary">
+  ${jsonLdTag(breadcrumbJsonLd(breadcrumbs))}
+  ${jsonLdTag(organizationJsonLd())}
+  ${jsonLdTag(articleJsonLd(entity, canonical, metaDescription))}
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <style>.seo-page{max-width:1120px;margin:0 auto;padding:32px 20px 64px;font-family:Poppins,system-ui,sans-serif;color:#0f172a;line-height:1.65}.seo-grid{display:grid;grid-template-columns:minmax(0,1fr)300px;gap:32px}.seo-card{border:1px solid #e2e8f0;border-radius:18px;padding:20px;background:#fff}.seo-muted{color:#64748b}.seo-direct{font-size:1.05rem;border-left:4px solid #2563eb;padding:16px 18px;background:#f8fafc;border-radius:12px}.seo-breadcrumbs{font-size:.92rem;color:#64748b;margin-bottom:16px}.seo-breadcrumbs a{color:#475569;text-decoration:none}.seo-section{margin:30px 0}.seo-section h2{font-size:1.35rem;margin:0 0 12px}.seo-list{padding-left:22px}.seo-chip-list{display:flex;flex-wrap:wrap;gap:10px}.seo-chip{display:inline-flex;border:1px solid #cbd5e1;border-radius:999px;padding:7px 12px;text-decoration:none;color:#0f172a;background:#fff}.seo-source a{word-break:break-word}@media(max-width:860px){.seo-grid{grid-template-columns:1fr}.seo-page{padding:22px 16px 48px}}</style>
+</head>
+<body>
+  <main class="seo-page">
+    ${renderBreadcrumbs(breadcrumbs)}
+    <article class="seo-grid">
+      <div>
+        <header>
+          <p class="seo-muted">${escapeHtml(toDisplayTitle(type))} Guide</p>
+          <h1>${escapeHtml(title)}</h1>
+          <p class="seo-muted">Last reviewed: <time datetime="${escapeHtml(lastReviewed)}">${escapeHtml(lastReviewed)}</time></p>
+        </header>
+        ${body}
+      </div>
+      <aside class="seo-card" aria-label="Related Scholyn links">
+        <h2>Related guidance</h2>
+        ${renderRelatedLinks(entity, allCollections)}
+      </aside>
+    </article>
+  </main>
+</body>
+</html>`;
+}
+
+function renderQuestionPage(entity, allCollections) {
+  return `
+    ${renderSection('Direct answer', entity.directAnswer || entity.answer || entity.summary, 'direct')}
+    ${renderSection('Who this applies to', sectionValue(entity, 'appliesTo'))}
+    ${renderSection('Step-by-step explanation', sectionValue(entity, 'steps'))}
+    ${renderSection('Exceptions', sectionValue(entity, 'exceptions'))}
+    ${renderSection('India-specific context', sectionValue(entity, 'indiaContext'))}
+    ${renderSection('Examples', sectionValue(entity, 'examples'))}
+    ${renderSection('Common mistakes', sectionValue(entity, 'mistakes'))}
+    ${renderSection('Related careers, exams and colleges', renderRelatedLinks(entity, allCollections), 'html')}
+    ${renderFaqs(entity)}
+    ${renderSources(entity)}
+  `;
+}
+
+function renderStandardEntityPage(type, entity) {
+  const sections = SEO_CONFIG.collections[type].requiredSections || [];
+  const visible = sections
+    .filter((section) => !['sources', 'officialLinks', 'faqs'].includes(section))
+    .map((section) => renderSection(toDisplayTitle(section), sectionValue(entity, section)))
+    .join('\n');
+
+  return `
+    ${renderSection('Overview', sectionValue(entity, 'overview') || entity.summary || entity.description, 'direct')}
+    ${visible}
+    ${renderFaqs(entity)}
+    ${renderSources(entity)}
+  `;
+}
+
+function renderSection(title, value, mode = 'auto') {
+  if (!value) return '';
+  if (mode === 'html') return `<section class="seo-section"><h2>${escapeHtml(title)}</h2>${value}</section>`;
+  if (mode === 'direct') return `<section class="seo-section"><h2>${escapeHtml(title)}</h2><div class="seo-direct">${renderValue(value)}</div></section>`;
+  return `<section class="seo-section"><h2>${escapeHtml(title)}</h2>${renderValue(value)}</section>`;
+}
+
+function renderValue(value) {
+  if (Array.isArray(value)) return `<ul class="seo-list">${value.map((item) => `<li>${renderValueInline(item)}</li>`).join('')}</ul>`;
+  if (typeof value === 'object') {
+    const rows = Object.entries(value || {}).filter(([, item]) => item !== null && item !== undefined && String(item).trim?.() !== '');
+    if (!rows.length) return '';
+    return `<div class="seo-card">${rows.map(([key, item]) => `<p><strong>${escapeHtml(toDisplayTitle(key))}:</strong> ${renderValueInline(item)}</p>`).join('')}</div>`;
+  }
+  const text = String(value);
+  if (/<[a-z][\s\S]*>/i.test(text)) return text;
+  return `<p>${escapeHtml(text)}</p>`;
+}
+
+function renderValueInline(value) {
+  if (Array.isArray(value)) return value.map(renderValueInline).join(', ');
+  if (typeof value === 'object') return escapeHtml(Object.values(value || {}).filter(Boolean).join(' - '));
+  return escapeHtml(value);
+}
+
+function renderFaqs(entity) {
+  const faqs = normalizeArray(entity.faqs || entity.faq || entity.relatedQuestions).filter(Boolean);
+  if (!faqs.length) return '';
+  return `<section class="seo-section"><h2>FAQs</h2>${faqs.map((faq) => {
+    if (typeof faq === 'string') return `<details><summary>${escapeHtml(faq)}</summary></details>`;
+    return `<details><summary>${escapeHtml(faq.question || faq.title || 'Question')}</summary>${renderValue(faq.answer || faq.response || '')}</details>`;
+  }).join('')}</section>`;
+}
+
+function renderSources(entity) {
+  const sources = normalizeArray(entity.sources || entity.sourceUrl || entity.officialLinks || entity.officialSources).filter(Boolean);
+  if (!sources.length) return '<section class="seo-section seo-source"><h2>Sources</h2><p class="seo-muted">Source verification should be added before this page is treated as final.</p></section>';
+  return `<section class="seo-section seo-source"><h2>Verified sources</h2><ul class="seo-list">${sources.map((source) => {
+    const url = typeof source === 'string' ? source : source.url || source.href || source.sourceUrl;
+    const label = typeof source === 'string' ? source : source.name || source.title || url;
+    if (!url) return '';
+    return `<li><a href="${escapeHtml(url)}" rel="nofollow noopener" target="_blank">${escapeHtml(label)}</a></li>`;
+  }).join('')}</ul></section>`;
+}
+
+function renderRelatedLinks(entity, allCollections) {
+  const fields = ['relatedCareers', 'relatedExams', 'relatedCourses', 'relatedColleges', 'relatedUniversities', 'relatedQuestions', 'courses', 'entranceExams', 'examsAccepted', 'participatingInstitutions', 'comparisons'];
+  const links = [];
+  for (const field of fields) {
+    for (const item of normalizeArray(entity[field])) {
+      const label = typeof item === 'string' ? item : item?.title || item?.name || item?.question;
+      const href = typeof item === 'object' && item?.url ? item.url : inferRelatedHref(label, allCollections);
+      if (label && href) links.push({ label, href });
+    }
+  }
+  const unique = [...new Map(links.map((link) => [`${link.href}|${link.label}`, link])).values()].slice(0, 18);
+  if (!unique.length) return '<p class="seo-muted">Related links will appear after this entity is connected to the content graph.</p><p><a href="/careers/index.html">Career Library</a></p>';
+  return `<div class="seo-chip-list">${unique.map((link) => `<a class="seo-chip" href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`).join('')}</div>`;
+}
+
+function inferRelatedHref(label, allCollections) {
+  if (!label) return '';
+  if (isExternalUrl(label)) return label;
+  const normalized = String(label).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  for (const [type, records] of Object.entries(allCollections || {})) {
+    const match = records.find((record) => record.slug === normalized || String(record.title || record.name || record.question || '').toLowerCase() === String(label).toLowerCase());
+    if (match) return publicPathFor(SEO_CONFIG.collections[type].prefix, match.slug);
+  }
+  return '';
+}
+
+function renderBreadcrumbs(items) {
+  return `<nav class="seo-breadcrumbs" aria-label="Breadcrumb">${items.map((item, index) => index === items.length - 1 ? `<span>${escapeHtml(item.name)}</span>` : `<a href="${escapeHtml(item.url)}">${escapeHtml(item.name)}</a> / `).join('')}</nav>`;
+}
+
+function breadcrumbJsonLd(items) {
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: absoluteUrl(SEO_CONFIG.siteUrl, item.url) })) };
+}
+
+function organizationJsonLd() {
+  return { '@context': 'https://schema.org', '@type': 'Organization', name: SEO_CONFIG.owner.name, url: SEO_CONFIG.siteUrl, logo: absoluteUrl(SEO_CONFIG.siteUrl, SEO_CONFIG.owner.logo) };
+}
+
+function articleJsonLd(entity, canonical, description) {
+  return { '@context': 'https://schema.org', '@type': 'Article', headline: getEntityTitle(entity), description, mainEntityOfPage: canonical, dateModified: entity.lastReviewedAt || entity.lastVerifiedAt || entity.updatedAt || new Date().toISOString().slice(0, 10), author: { '@type': 'Organization', name: SEO_CONFIG.owner.name }, publisher: { '@type': 'Organization', name: SEO_CONFIG.owner.name } };
+}
+
+function jsonLdTag(object) {
+  return `<script type="application/ld+json">${JSON.stringify(object).replace(/</g, '\\u003c')}</script>`;
+}
