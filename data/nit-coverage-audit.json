@@ -7,7 +7,8 @@
   "sourceFiles": [
     "data/institution-overrides-institutes-batch-2.json",
     "data/institution-overrides-institutes-batch-3.json",
-    "data/institution-overrides-institutes-batch-4.json"
+    "data/institution-overrides-institutes-batch-4.json",
+    "data/institution-overrides-institutes-batch-5.json"
   ],
   "coveredRegistryIds": [
     "nit-agartala",
@@ -39,14 +40,13 @@
     "nit-tiruchirappalli",
     "nit-uttarakhand",
     "nit-warangal",
-    "nit-andhra-pradesh"
+    "nit-andhra-pradesh",
+    "vnit-nagpur"
   ],
-  "registryCount": 30,
-  "knownIssue": "This audit currently has 30 IDs. Re-check against the official NIT Council/MoE list before marking NIT registry complete. The missing/ambiguous item should be identified and added after official verification.",
-  "publicationStatus": "registry in progress, public publication pending verification",
+  "registryCount": 31,
+  "publicationStatus": "registry complete, public publication pending verification",
   "nextVerificationWork": [
     "Cross-check all NIT records against official NIT Council/MoE references.",
-    "Identify and add any missing current NIT record.",
     "Attach official UG/PG/PhD course pages for each NIT.",
     "Attach official fee/prospectus/admission links for each programme family.",
     "Add JoSAA/JEE Main, CSAB, GATE, JAM, NIMCET and institute-specific admission context where applicable.",
