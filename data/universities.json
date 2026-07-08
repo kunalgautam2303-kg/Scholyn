@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "generatedAt": null,
+    "generatedBy": "scripts/build-universities-master.mjs",
+    "institutionCount": 0,
+    "note": "Run npm run data:universities to generate this master file from curated institution override batches. The live app also merges batch data through assets/js/university-data-overrides.js until this file is generated."
+  },
+  "universities": []
+}
