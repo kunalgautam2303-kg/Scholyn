@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "data:universities": "node scripts/build-universities-master.mjs",
     "seo:pages": "node scripts/scholyn-seo/generate-pages.mjs",
     "seo:sitemaps": "node scripts/scholyn-seo/generate-sitemaps.mjs",
-    "seo:build": "npm run seo:pages && npm run seo:sitemaps",
+    "seo:build": "npm run data:universities && npm run seo:pages && npm run seo:sitemaps",
     "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs",
     "build": "npm run seo:build"
   }
