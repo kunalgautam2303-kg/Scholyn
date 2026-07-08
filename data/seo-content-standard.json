@@ -1,0 +1,30 @@
+{
+  "status": "active",
+  "principle": "Publish fewer strong pages. Do not publish thin or unverified pages just to increase URL count.",
+  "minimumPublicPageRules": {
+    "canonicalUrl": "Required. Clean slash URL. No ?id= for indexable pages.",
+    "sourceUrl": "Required for final factual claims and official facts.",
+    "lastVerifiedAt": "Required for final factual records.",
+    "reviewStatus": "Use approved for final publication; draft and needs-review are excluded.",
+    "internalLinks": "Each public page should link to relevant Scholyn entity pages when available.",
+    "structuredData": "BreadcrumbList broadly; Article where editorial; Organization/WebSite globally. Use other schema only if visible content qualifies."
+  },
+  "careerPageRequiredSections": [
+    "overview", "eligibility", "subjects", "pathway", "degrees", "entranceExams", "skills", "salary", "workEnvironment", "specializations", "employers", "futureScope", "aiImpact", "alternatives", "faqs", "sources"
+  ],
+  "examPageRequiredSections": [
+    "overview", "eligibility", "dates", "syllabus", "pattern", "application", "fees", "preparation", "cutoffs", "counselling", "participatingInstitutions", "mistakes", "faqs", "sources"
+  ],
+  "collegeUniversityPageRequiredSections": [
+    "overview", "courses", "eligibility", "admissions", "examsAccepted", "fees", "scholarships", "location", "accreditation", "placements", "facilities", "comparisons", "faqs", "officialLinks"
+  ],
+  "coursePageRequiredSections": [
+    "overview", "eligibility", "duration", "subjects", "admissionProcess", "entranceExams", "careerOptions", "topColleges", "fees", "salary", "futureScope", "faqs", "sources"
+  ],
+  "questionPageRequiredSections": [
+    "directAnswer", "appliesTo", "steps", "exceptions", "indiaContext", "examples", "mistakes", "relatedLinks", "sources", "lastReviewedAt", "relatedQuestions"
+  ],
+  "freshnessFields": [
+    "sourceUrl", "sourceType", "lastVerifiedAt", "nextReviewAt", "reviewStatus"
+  ]
+}
