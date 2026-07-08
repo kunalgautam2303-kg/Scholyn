@@ -1,0 +1,17 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-08",
+  "coverageType": "deemed-to-be-university-pack-1-national-and-multidisciplinary",
+  "targetCountReference": "25 deemed-to-be university registry records covering public, private, research, multidisciplinary, health-science, engineering, management and design-oriented institutions.",
+  "coverageRule": "Index-first registry publication is allowed, but records remain source-limited until current UGC deemed-to-be status, official website, campus, programme, admissions, fees, accreditation, seats and outcome-source details are verified.",
+  "sourceFiles": ["data/institution-overrides-deemed-universities-batch-1.json"],
+  "registryCount": 25,
+  "publicationStatus": "public-indexable-source-limited",
+  "caution": "This is not final verified admissions or counselling data. Deemed-to-be university status, off-campus permissions, programme approvals and admission routes must be checked from current UGC/regulator and institutional sources before approved publication.",
+  "nextVerificationWork": [
+    "Run scripts/validate-institution-data.mjs to check ids, source URLs and duplicate public names.",
+    "Regenerate data/universities.json and data/institution-coverage-report.json through npm run data:universities.",
+    "Cross-check each record against current UGC deemed-to-be university lists and official institution websites.",
+    "Add official admissions, fee, accreditation, seat, scholarship and outcome-source links before approved status."
+  ]
+}
