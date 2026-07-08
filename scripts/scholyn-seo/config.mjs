@@ -11,7 +11,8 @@ export const SEO_CONFIG = {
     requireLastVerifiedAt: envFlag('SCHOLYN_REQUIRE_LAST_VERIFIED_AT', true),
     requireOfficialCourseSource: envFlag('SCHOLYN_REQUIRE_OFFICIAL_COURSE_SOURCE', true),
     requireOfficialFeeSource: envFlag('SCHOLYN_REQUIRE_OFFICIAL_FEE_SOURCE', true),
-    allowUnverifiedFeesText: 'Fee not verified from official source yet'
+    allowUnverifiedFeesText: 'Fee not verified from official source yet',
+    indexFirstCollections: envList('SCHOLYN_INDEX_FIRST_COLLECTIONS', ['careers', 'exams', 'universities'])
   },
   owner: {
     name: 'Scholyn',
@@ -85,4 +86,10 @@ function envFlag(name, fallback) {
   const value = process.env[name];
   if (value === undefined) return fallback;
   return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());
+}
+
+function envList(name, fallback) {
+  const value = process.env[name];
+  if (!value) return fallback;
+  return String(value).split(',').map((item) => item.trim()).filter(Boolean);
 }
