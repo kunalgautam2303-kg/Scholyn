@@ -8,9 +8,19 @@
         "../data/university-details.json"
     ];
     const overrideFiles = ["../data/institution-overrides.json"];
-    for (let batchNumber = 1; batchNumber <= 20; batchNumber += 1) {
-        overrideFiles.push(`../data/institution-overrides-design-batch-${batchNumber}.json`);
+    const batchPrefixes = [
+        "institution-overrides-design-batch",
+        "institution-overrides-universities-batch",
+        "institution-overrides-institutes-batch",
+        "institution-overrides-colleges-batch"
+    ];
+
+    for (const prefix of batchPrefixes) {
+        for (let batchNumber = 1; batchNumber <= 50; batchNumber += 1) {
+            overrideFiles.push(`../data/${prefix}-${batchNumber}.json`);
+        }
     }
+
     let overrideCache = null;
 
     window.fetch = async function scholynFetchWithInstitutionOverrides(input, init) {
