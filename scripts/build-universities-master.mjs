@@ -60,17 +60,19 @@ if (skippedFiles.length) console.log(`Skipped missing/empty files: ${skippedFile
 if (duplicateIds.size) console.log(`Merged duplicate institution ids: ${Array.from(duplicateIds).sort().join(", ")}`);
 
 function getInstitutionSourceFiles() {
-  const files = readdirSync(dataDir)
-    .filter(fileName => /^institution-overrides(?:-design-batch-\d+)?\.json$/.test(fileName))
-    .sort((first, second) => getFileRank(first) - getFileRank(second));
-
-  return files;
+  return readdirSync(dataDir)
+    .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
+    .sort((first, second) => getFileRank(first) - getFileRank(second) || first.localeCompare(second));
 }
 
 function getFileRank(fileName) {
   if (fileName === "institution-overrides.json") return 0;
-  const match = fileName.match(/design-batch-(\d+)/);
-  return match ? Number(match[1]) : 9999;
+  const batchMatch = fileName.match(/batch-(\d+)/);
+  if (batchMatch) return Number(batchMatch[1]);
+  if (fileName.includes("universities")) return 1000;
+  if (fileName.includes("institutes")) return 2000;
+  if (fileName.includes("colleges")) return 3000;
+  return 9000;
 }
 
 function deepMerge(base, update) {
