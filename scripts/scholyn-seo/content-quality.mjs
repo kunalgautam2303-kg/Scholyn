@@ -3,6 +3,7 @@ import { normalizeArray, pick, wordCount } from './utils.mjs';
 
 const OFFICIAL_SOURCE_TYPES = new Set(['official', 'official-page', 'official-pdf', 'college-official', 'university-official', 'exam-authority', 'regulator']);
 const FINAL_REVIEW_STATUSES = new Set(['approved', 'verified', 'published', 'final']);
+const INDEX_FIRST_COLLECTIONS = new Set(SEO_CONFIG.qualityGate.indexFirstCollections || []);
 
 export function getEntityTitle(entity) {
   return String(pick(entity, ['title', 'name', 'career', 'examName', 'collegeName', 'universityName', 'courseName', 'question'], '')).trim();
@@ -135,22 +136,32 @@ export function qualityReport(type, entity, collectionConfig) {
   const explicitlyDraft = entity.indexable === false || entity.noindex === true || reviewStatus === 'draft' || reviewStatus === 'needs-review';
   const approvedStatusOk = FINAL_REVIEW_STATUSES.has(reviewStatus);
   const minimumWords = Number(process.env.SCHOLYN_MIN_WORDS || collectionConfig.minWordCount || 80);
+  const indexFirst = INDEX_FIRST_COLLECTIONS.has(type);
 
   const errors = [];
+  const warnings = [];
+  const addBlockingOrWarning = (message) => {
+    if (indexFirst) warnings.push(message);
+    else errors.push(message);
+  };
+
   if (!title) errors.push('Missing title/name/question');
   if (!slug) errors.push('Missing slug/id');
   if (slug && slug.includes('?')) errors.push('Slug must not contain query parameters');
-  if (SEO_CONFIG.qualityGate.enforceSources && !sourceOk) errors.push('Missing source URL');
-  if (SEO_CONFIG.qualityGate.enforceSources && !officialSourceOk) errors.push('Missing official source URL');
-  if (contentWords < minimumWords) errors.push(`Content is thin: ${contentWords} words; minimum is ${minimumWords}`);
-  if (SEO_CONFIG.qualityGate.enforceSections && missingSections.length) errors.push(`Missing required sections: ${missingSections.join(', ')}`);
-  if (SEO_CONFIG.qualityGate.requireApprovedStatus && !approvedStatusOk) errors.push('reviewStatus must be approved, verified, published, or final');
-  if (SEO_CONFIG.qualityGate.requireLastVerifiedAt && !entity.lastVerifiedAt) errors.push('Missing lastVerifiedAt');
-  if (explicitlyDraft) errors.push('Marked draft/noindex/needs-review');
+  if (SEO_CONFIG.qualityGate.enforceSources && !sourceOk) addBlockingOrWarning('Missing source URL');
+  if (SEO_CONFIG.qualityGate.enforceSources && !officialSourceOk) addBlockingOrWarning('Missing official source URL');
+  if (contentWords < minimumWords) addBlockingOrWarning(`Content is thin: ${contentWords} words; minimum is ${minimumWords}`);
+  if (SEO_CONFIG.qualityGate.enforceSections && missingSections.length) addBlockingOrWarning(`Missing required sections: ${missingSections.join(', ')}`);
+  if (SEO_CONFIG.qualityGate.requireApprovedStatus && !approvedStatusOk) addBlockingOrWarning('reviewStatus must be approved, verified, published, or final');
+  if (SEO_CONFIG.qualityGate.requireLastVerifiedAt && !entity.lastVerifiedAt) addBlockingOrWarning('Missing lastVerifiedAt');
+  if (explicitlyDraft) addBlockingOrWarning('Marked draft/noindex/needs-review');
 
   if (['colleges', 'universities'].includes(type)) {
     const courseGate = hasOfficialCourseAndFeeSources(entity);
-    if (!courseGate.ok) errors.push(...courseGate.errors);
+    if (!courseGate.ok) {
+      if (indexFirst) warnings.push(...courseGate.errors);
+      else errors.push(...courseGate.errors);
+    }
   }
 
   if (type === 'courses') {
@@ -159,7 +170,7 @@ export function qualityReport(type, entity, collectionConfig) {
     if (SEO_CONFIG.qualityGate.requireOfficialFeeSource && hasValue(feeValue) && !validHttpUrl(feeSource)) errors.push('Course fee exists but official fee source URL is missing');
   }
 
-  return { type, title, slug, contentWords, missingSections, sourceOk, officialSourceOk, approvedStatusOk, publishable: errors.length === 0, errors };
+  return { type, title, slug, contentWords, missingSections, sourceOk, officialSourceOk, approvedStatusOk, publishable: errors.length === 0, errors, warnings, indexFirst };
 }
 
 function normalizeSource(source) {
