@@ -15,7 +15,7 @@
       "phase": 2,
       "name": "Universities first",
       "target": "Central, state, private, deemed-to-be, open and specialised universities.",
-      "status": "in-progress-four-large-state-packs-and-private-pack-1-added",
+      "status": "in-progress-four-large-state-packs-and-private-packs-1-2-added",
       "outputs": ["courses", "eligibility", "admission process", "official fee source", "scholarship link", "accreditation", "official links"]
     },
     {
@@ -66,13 +66,14 @@
     {"name": "Public state university large pack 2", "count": 60, "auditFile": "data/public-state-university-large-pack-2-audit.json", "status": "large-pack-added-source-limited"},
     {"name": "Public state university large pack 3", "count": 60, "auditFile": "data/public-state-university-large-pack-3-audit.json", "status": "large-pack-added-source-limited"},
     {"name": "Public state university large pack 4", "count": 60, "auditFile": "data/public-state-university-large-pack-4-audit.json", "status": "large-pack-added-source-limited"},
-    {"name": "UGC private university pack 1", "count": 60, "auditFile": "data/private-university-pack-1-audit.json", "status": "registry-added-source-limited"}
+    {"name": "UGC private university pack 1", "count": 60, "auditFile": "data/private-university-pack-1-audit.json", "status": "registry-added-source-limited"},
+    {"name": "UGC private university pack 2", "count": 30, "auditFile": "data/private-university-pack-2-audit.json", "status": "registry-added-source-limited"}
   ],
   "activeBatchFamilies": [
     "data/institution-overrides.json",
     "data/institution-overrides-design-batch-1.json through data/institution-overrides-design-batch-10.json",
     "data/institution-overrides-universities-batch-1.json through data/institution-overrides-universities-batch-20.json",
-    "data/institution-overrides-private-universities-batch-1.json",
+    "data/institution-overrides-private-universities-batch-1.json through data/institution-overrides-private-universities-batch-2.json",
     "data/institution-overrides-institutes-batch-1.json through data/institution-overrides-institutes-batch-19.json"
   ],
   "stateOrder": [
@@ -115,7 +116,7 @@
   ],
   "nextBatches": [
     "Public state university residual verification pack for any remaining northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science state universities not yet captured",
-    "UGC private university registry pack 2 by state, continuing with Madhya Pradesh, Maharashtra, Karnataka, Tamil Nadu, Chhattisgarh, Odisha and northeastern states",
+    "UGC private university registry pack 3, continuing with remaining Karnataka, Tamil Nadu, Chhattisgarh, Odisha and northeastern states",
     "UGC deemed-to-be university registry by state",
     "FDDI campuses after official source cross-check",
     "NMC medical colleges from official approved college list",
