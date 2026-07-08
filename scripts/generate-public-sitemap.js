@@ -67,17 +67,15 @@ const careersIndex = readJSON("careers.json");
 staticCourses.forEach(id => add(`${ROOT}/courses/${encodeURIComponent(id)}/`, "0.80"));
 staticComparisons.forEach(id => add(`${ROOT}/compare/${encodeURIComponent(id)}/`, "0.78"));
 
-["universities.json", "university-index.json", "university-details.json"].forEach(file => {
-  const data = readJSON(file);
-  const records = data?.universities || data?.institutions || data?.colleges || [];
-  records.forEach(item => {
+const universityMaster = readJSON("universities.json");
+(universityMaster?.universities || [])
+  .filter(item => item && item.indexable !== false)
+  .forEach(item => {
     const id = item.id || slugify(item.name || item.institutionName || item.universityName);
     if (!id) return;
     add(`${ROOT}/universities/${encodeURIComponent(id)}/`, "0.80");
-    add(`${ROOT}/colleges/${encodeURIComponent(id)}/`, "0.78");
     add(`${ROOT}/universities/details.html?id=${encodeURIComponent(id)}`, "0.56");
   });
-});
 
 const body = [...urls.entries()].map(([loc, priority]) => `  <url><loc>${escapeXml(loc)}</loc><priority>${priority}</priority></url>`).join("\n");
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
