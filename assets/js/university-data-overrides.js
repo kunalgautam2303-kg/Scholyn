@@ -7,30 +7,18 @@
         "../data/university-index.json",
         "../data/university-details.json"
     ];
-    const overrideFiles = [
-        "../data/institution-overrides.json",
-        "../data/institution-overrides-design-batch-1.json",
-        "../data/institution-overrides-design-batch-2.json",
-        "../data/institution-overrides-design-batch-3.json",
-        "../data/institution-overrides-design-batch-4.json",
-        "../data/institution-overrides-design-batch-5.json",
-        "../data/institution-overrides-design-batch-6.json"
-    ];
+    const overrideFiles = ["../data/institution-overrides.json"];
+    for (let batchNumber = 1; batchNumber <= 20; batchNumber += 1) {
+        overrideFiles.push(`../data/institution-overrides-design-batch-${batchNumber}.json`);
+    }
     let overrideCache = null;
 
     window.fetch = async function scholynFetchWithInstitutionOverrides(input, init) {
         const url = typeof input === "string" ? input : input?.url || "";
         const shouldOverride = targetFiles.some(file => url.endsWith(file));
+        if (!shouldOverride) return originalFetch(input, init);
 
-        if (!shouldOverride) {
-            return originalFetch(input, init);
-        }
-
-        const [baseData, overrideData] = await Promise.all([
-            readBaseJson(input, init),
-            readOverrideJson()
-        ]);
-
+        const [baseData, overrideData] = await Promise.all([readBaseJson(input, init), readOverrideJson()]);
         const merged = mergeUniversityData(baseData, overrideData);
         return new Response(JSON.stringify(merged), {
             status: 200,
@@ -54,22 +42,17 @@
 
     async function readOverrideJson() {
         if (overrideCache) return overrideCache;
-
         const merged = { universities: [] };
-
         for (const file of overrideFiles) {
             try {
                 const response = await originalFetch(file, { cache: "no-store" });
                 if (!response.ok) continue;
                 const parsed = await response.json();
-                if (Array.isArray(parsed?.universities)) {
-                    merged.universities.push(...parsed.universities);
-                }
+                if (Array.isArray(parsed?.universities)) merged.universities.push(...parsed.universities);
             } catch (error) {
                 console.warn(`Scholyn: institution override file could not be read: ${file}`, error);
             }
         }
-
         overrideCache = merged;
         return overrideCache;
     }
@@ -78,17 +61,12 @@
         const baseList = Array.isArray(baseData?.universities) ? baseData.universities : [];
         const overrideList = Array.isArray(overrideData?.universities) ? overrideData.universities : [];
         const byId = new Map();
-
-        baseList.forEach(item => {
-            if (item?.id) byId.set(item.id, item);
-        });
-
+        baseList.forEach(item => { if (item?.id) byId.set(item.id, item); });
         overrideList.forEach(item => {
             if (!item?.id) return;
             const existing = byId.get(item.id) || {};
             byId.set(item.id, deepMerge(existing, item));
         });
-
         const mergedList = Array.from(byId.values());
         return {
             ...baseData,
@@ -103,18 +81,12 @@
 
     function deepMerge(base, update) {
         const result = { ...base, ...update };
-
         Object.keys(update || {}).forEach(key => {
             const baseValue = base?.[key];
             const updateValue = update?.[key];
-
-            if (Array.isArray(updateValue)) {
-                result[key] = updateValue;
-            } else if (isPlainObject(baseValue) && isPlainObject(updateValue)) {
-                result[key] = deepMerge(baseValue, updateValue);
-            }
+            if (Array.isArray(updateValue)) result[key] = updateValue;
+            else if (isPlainObject(baseValue) && isPlainObject(updateValue)) result[key] = deepMerge(baseValue, updateValue);
         });
-
         return result;
     }
 
