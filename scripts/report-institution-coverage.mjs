@@ -1,0 +1,110 @@
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, "..");
+const dataDir = path.join(rootDir, "data");
+const outputPath = path.join(dataDir, "institution-coverage-report.json");
+const masterPath = path.join(dataDir, "universities.json");
+
+const sourceFiles = readdirSync(dataDir)
+  .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
+  .sort(sortSourceFiles);
+
+const sourceRecords = [];
+const sourceFileStats = [];
+const idSources = new Map();
+
+for (const fileName of sourceFiles) {
+  const filePath = path.join(dataDir, fileName);
+  const parsed = JSON.parse(readFileSync(filePath, "utf8"));
+  const records = Array.isArray(parsed.universities) ? parsed.universities : [];
+
+  sourceFileStats.push({
+    file: fileName,
+    count: records.length,
+    status: parsed.meta?.status || "unknown",
+    category: parsed.meta?.category || inferCategory(fileName)
+  });
+
+  records.forEach(record => {
+    if (!record?.id) return;
+    sourceRecords.push({ ...record, sourceFile: fileName });
+    const sources = idSources.get(record.id) || [];
+    sources.push(fileName);
+    idSources.set(record.id, sources);
+  });
+}
+
+const master = existsSync(masterPath) ? JSON.parse(readFileSync(masterPath, "utf8")) : null;
+const publicMasterRecords = Array.isArray(master?.universities) ? master.universities : [];
+const internalOnlyMasterRecords = Array.isArray(master?.internalOnlyUniversities) ? master.internalOnlyUniversities : [];
+const duplicateIds = Array.from(idSources.entries())
+  .filter(([, sources]) => new Set(sources).size > 1)
+  .map(([id, sources]) => ({ id, sources: Array.from(new Set(sources)).sort() }))
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+const report = {
+  status: "active",
+  generatedAt: new Date().toISOString(),
+  generatedBy: "scripts/report-institution-coverage.mjs",
+  sourceFileCount: sourceFiles.length,
+  rawSourceRecordCount: sourceRecords.length,
+  uniqueSourceRecordCount: idSources.size,
+  publicMasterRecordCount: publicMasterRecords.length,
+  internalOnlyMasterRecordCount: internalOnlyMasterRecords.length,
+  duplicateIdCount: duplicateIds.length,
+  sourceFiles: sourceFileStats,
+  byState: countBy(publicMasterRecords, item => item.state || "Unknown"),
+  byType: countBy(publicMasterRecords, item => item.type || "Unknown"),
+  byCategory: countBy(publicMasterRecords, item => item.category || "Uncategorised"),
+  byReviewStatus: countBy(publicMasterRecords, item => item.reviewStatus || "unknown"),
+  byIndexableFlag: {
+    public: publicMasterRecords.length,
+    internalOnly: internalOnlyMasterRecords.length
+  },
+  duplicateIds,
+  notes: [
+    "Counts are generated from curated institution override files and the generated master data file.",
+    "Public master records are eligible for public directory and sitemap use unless later blocked by SEO quality rules.",
+    "Internal-only records are preserved for coverage tracking but should not create public pages.",
+    "Source-limited records still need official programme, admission, fee, accreditation, seat and outcome-source enrichment."
+  ]
+};
+
+writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+console.log(`Generated data/institution-coverage-report.json with ${report.publicMasterRecordCount} public records and ${report.internalOnlyMasterRecordCount} internal-only records.`);
+
+function countBy(records, selector) {
+  return Object.fromEntries(
+    Array.from(records.reduce((map, record) => {
+      const key = selector(record);
+      map.set(key, (map.get(key) || 0) + 1);
+      return map;
+    }, new Map()).entries()).sort((first, second) => first[0].localeCompare(second[0]))
+  );
+}
+
+function inferCategory(fileName) {
+  if (fileName.includes("design")) return "design";
+  if (fileName.includes("universities")) return "universities";
+  if (fileName.includes("institutes")) return "institutes";
+  if (fileName.includes("colleges")) return "colleges";
+  return "general";
+}
+
+function sortSourceFiles(first, second) {
+  return getFileRank(first) - getFileRank(second) || first.localeCompare(second);
+}
+
+function getFileRank(fileName) {
+  if (fileName === "institution-overrides.json") return 0;
+  const batchMatch = fileName.match(/batch-(\d+)/);
+  if (batchMatch) return Number(batchMatch[1]);
+  if (fileName.includes("universities")) return 1000;
+  if (fileName.includes("institutes")) return 2000;
+  if (fileName.includes("colleges")) return 3000;
+  return 9000;
+}
