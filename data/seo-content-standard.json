@@ -1,30 +1,155 @@
 {
   "status": "active",
-  "principle": "Publish fewer strong pages. Do not publish thin or unverified pages just to increase URL count.",
-  "minimumPublicPageRules": {
+  "version": "2026-07-08-step-2",
+  "principle": "Publish fewer strong pages. Do not publish thin, unsourced, unreviewed, or unofficially verified pages just to increase URL count.",
+  "publicationGate": {
     "canonicalUrl": "Required. Clean slash URL. No ?id= for indexable pages.",
-    "sourceUrl": "Required for final factual claims and official facts.",
-    "lastVerifiedAt": "Required for final factual records.",
-    "reviewStatus": "Use approved for final publication; draft and needs-review are excluded.",
+    "minimumWordCount": {
+      "careers": 450,
+      "exams": 500,
+      "colleges": 650,
+      "universities": 650,
+      "courses": 450,
+      "questions": 250,
+      "compare": 400,
+      "guides": 500
+    },
+    "reviewStatus": "Required. Use approved, verified, published, or final. Draft and needs-review are blocked from sitemap generation.",
+    "lastVerifiedAt": "Required for factual public pages in YYYY-MM-DD format.",
+    "officialSourceRequired": true,
     "internalLinks": "Each public page should link to relevant Scholyn entity pages when available.",
-    "structuredData": "BreadcrumbList broadly; Article where editorial; Organization/WebSite globally. Use other schema only if visible content qualifies."
+    "structuredData": "Use BreadcrumbList broadly; Article where editorial; Organization/WebSite globally. Use other schema only if visible content qualifies.",
+    "sitemapRule": "Only canonical, public, indexable, approved records that pass this standard can enter sitemap files."
   },
   "careerPageRequiredSections": [
-    "overview", "eligibility", "subjects", "pathway", "degrees", "entranceExams", "skills", "salary", "workEnvironment", "specializations", "employers", "futureScope", "aiImpact", "alternatives", "faqs", "sources"
+    "overview",
+    "eligibility",
+    "subjects",
+    "pathway",
+    "degrees",
+    "entranceExams",
+    "skills",
+    "salary",
+    "workEnvironment",
+    "specializations",
+    "employers",
+    "futureScope",
+    "aiImpact",
+    "alternatives",
+    "faqs",
+    "relatedCareers",
+    "sources"
   ],
   "examPageRequiredSections": [
-    "overview", "eligibility", "dates", "syllabus", "pattern", "application", "fees", "preparation", "cutoffs", "counselling", "participatingInstitutions", "mistakes", "faqs", "sources"
+    "overview",
+    "eligibility",
+    "dates",
+    "syllabus",
+    "pattern",
+    "application",
+    "fees",
+    "preparation",
+    "cutoffs",
+    "counselling",
+    "participatingInstitutions",
+    "mistakes",
+    "faqs",
+    "sources"
   ],
   "collegeUniversityPageRequiredSections": [
-    "overview", "courses", "eligibility", "admissions", "examsAccepted", "fees", "scholarships", "location", "accreditation", "placements", "facilities", "comparisons", "faqs", "officialLinks"
+    "overview",
+    "coursesOffered",
+    "eligibility",
+    "admissions",
+    "examsAccepted",
+    "fees",
+    "scholarships",
+    "location",
+    "accreditation",
+    "placements",
+    "facilities",
+    "comparisons",
+    "faqs",
+    "officialLinks"
   ],
   "coursePageRequiredSections": [
-    "overview", "eligibility", "duration", "subjects", "admissionProcess", "entranceExams", "careerOptions", "topColleges", "fees", "salary", "futureScope", "faqs", "sources"
+    "overview",
+    "eligibility",
+    "duration",
+    "subjects",
+    "admissionProcess",
+    "entranceExams",
+    "collegesOffering",
+    "fees",
+    "careerOptions",
+    "salary",
+    "futureScope",
+    "faqs",
+    "sources"
   ],
   "questionPageRequiredSections": [
-    "directAnswer", "appliesTo", "steps", "exceptions", "indiaContext", "examples", "mistakes", "relatedLinks", "sources", "lastReviewedAt", "relatedQuestions"
+    "directAnswer",
+    "appliesTo",
+    "steps",
+    "exceptions",
+    "indiaContext",
+    "examples",
+    "mistakes",
+    "relatedLinks",
+    "sources",
+    "lastReviewedAt",
+    "relatedQuestions"
   ],
   "freshnessFields": [
-    "sourceUrl", "sourceType", "lastVerifiedAt", "nextReviewAt", "reviewStatus"
+    "sourceUrl",
+    "sourceType",
+    "lastVerifiedAt",
+    "nextReviewAt",
+    "reviewStatus"
+  ],
+  "officialCourseAndFeeStandard": {
+    "rule": "Courses offered and fees for colleges/universities must come only from official institution, regulator, admission, prospectus, or fee pages.",
+    "requiredForEachCourse": [
+      "courseName",
+      "level",
+      "duration",
+      "eligibility",
+      "courseSourceUrl",
+      "annualFee or totalFee",
+      "feeSourceUrl",
+      "lastVerifiedAt",
+      "reviewStatus"
+    ],
+    "feeFallback": "If fee is not verified from an official source, do not publish the fee on an indexable page. Use 'Fee not verified from official source yet' only in draft/non-indexed records.",
+    "sampleCourseObject": {
+      "courseName": "B.Des Fashion Design",
+      "level": "UG",
+      "duration": "4 years",
+      "eligibility": "Class 12 from a recognized board",
+      "annualFee": "Official annual fee only",
+      "totalFee": "Official total fee only",
+      "courseSourceUrl": "https://official-college-domain.edu/course-page",
+      "feeSourceUrl": "https://official-college-domain.edu/fee-page",
+      "sourceType": "official",
+      "lastVerifiedAt": "YYYY-MM-DD",
+      "reviewStatus": "approved"
+    }
+  },
+  "sourceTypesAllowedForFinalPublication": [
+    "official",
+    "official-page",
+    "official-pdf",
+    "college-official",
+    "university-official",
+    "exam-authority",
+    "regulator"
+  ],
+  "blockedFromPublication": [
+    "competitor-only data",
+    "blog-only fee data",
+    "unverified brochure screenshots",
+    "AI-generated fee estimates",
+    "old admission cycle data without lastVerifiedAt",
+    "records without official URLs"
   ]
 }
