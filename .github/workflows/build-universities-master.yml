@@ -8,6 +8,7 @@ on:
       - "scripts/build-universities-master.mjs"
       - "scripts/validate-institution-data.mjs"
       - "scripts/check-deprecated-university-sources.mjs"
+      - "scripts/report-institution-coverage.mjs"
       - "package.json"
 
 permissions:
@@ -31,17 +32,17 @@ jobs:
       - name: Validate institution source data
         run: npm run data:validate
 
-      - name: Generate universities master data
+      - name: Generate universities master data and coverage report
         run: npm run data:universities
 
-      - name: Commit generated master file
+      - name: Commit generated master files
         run: |
-          if git diff --quiet -- data/universities.json; then
-            echo "data/universities.json is already up to date."
+          if git diff --quiet -- data/universities.json data/institution-coverage-report.json; then
+            echo "Generated institution data files are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/universities.json
-          git commit -m "Generate universities master data"
+          git add data/universities.json data/institution-coverage-report.json
+          git commit -m "Generate institution master data"
           git push
