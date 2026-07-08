@@ -7,8 +7,8 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
 const blockedPatterns = [
-  "university-index.json",
-  "university-details.json"
+  "university-index" + ".json",
+  "university-details" + ".json"
 ];
 
 const ignoredDirs = new Set([
@@ -20,7 +20,8 @@ const ignoredDirs = new Set([
 ]);
 
 const ignoredFiles = new Set([
-  "CHANGELOG.md"
+  "CHANGELOG.md",
+  path.relative(rootDir, __filename)
 ]);
 
 const textExtensions = new Set([
