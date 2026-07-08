@@ -91,6 +91,9 @@
         addBatchFiles(files, "institution-overrides-design-batch", 10);
         addBatchFiles(files, "institution-overrides-universities-batch", 20);
         addBatchFiles(files, "institution-overrides-private-universities-batch", 3);
+        addBatchFiles(files, "institution-overrides-deemed-universities-batch", 1);
+        addBatchFiles(files, "institution-overrides-fddi-institutes-batch", 1);
+        addBatchFiles(files, "institution-overrides-medical-colleges-batch", 1);
         addBatchFiles(files, "institution-overrides-institutes-batch", 19);
         return files;
     }
