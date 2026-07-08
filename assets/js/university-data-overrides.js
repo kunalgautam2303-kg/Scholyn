@@ -13,7 +13,8 @@
         "../data/institution-overrides-design-batch-2.json",
         "../data/institution-overrides-design-batch-3.json",
         "../data/institution-overrides-design-batch-4.json",
-        "../data/institution-overrides-design-batch-5.json"
+        "../data/institution-overrides-design-batch-5.json",
+        "../data/institution-overrides-design-batch-6.json"
     ];
     let overrideCache = null;
 
