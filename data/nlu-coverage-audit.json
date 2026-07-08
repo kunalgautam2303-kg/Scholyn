@@ -1,0 +1,52 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-08",
+  "coverageType": "nlu-registry",
+  "targetCountReference": "27 admission-facing National Law University / NLU campus records used as the current working registry target. Public references also mention Sikkim National Law University separately; keep it pending until official operational/admission status is verified.",
+  "coverageRule": "NLU records can be publicly indexable under Scholyn's index-first SEO rule for universities and institutes, but they remain source-limited internally until official course, admission, fee, seat and placement-source details are verified.",
+  "sourceFiles": [
+    "data/institution-overrides-universities-batch-5.json",
+    "data/institution-overrides-universities-batch-6.json",
+    "data/institution-overrides-universities-batch-7.json"
+  ],
+  "coveredRegistryIds": [
+    "national-law-school-of-india-university",
+    "nalsar-university-of-law",
+    "national-law-institute-university-bhopal",
+    "wb-national-university-of-juridical-sciences",
+    "national-law-university-jodhpur",
+    "gujarat-national-law-university",
+    "gnlu-silvassa-campus",
+    "hidayatullah-national-law-university",
+    "dr-ram-manohar-lohiya-national-law-university",
+    "national-university-of-advanced-legal-studies",
+    "rajiv-gandhi-national-university-of-law",
+    "chanakya-national-law-university",
+    "national-law-university-odisha",
+    "damodaram-sanjivayya-national-law-university",
+    "national-university-of-study-and-research-in-law",
+    "national-law-university-and-judicial-academy-assam",
+    "tamil-nadu-national-law-university",
+    "maharashtra-national-law-university-mumbai",
+    "maharashtra-national-law-university-nagpur",
+    "maharashtra-national-law-university-aurangabad",
+    "himachal-pradesh-national-law-university",
+    "dharmashastra-national-law-university",
+    "dr-br-ambedkar-national-law-university",
+    "national-law-university-tripura",
+    "national-law-university-meghalaya",
+    "dr-rajendra-prasad-national-law-university",
+    "national-law-university-delhi"
+  ],
+  "registryCount": 27,
+  "publicationStatus": "registry complete for admission-facing NLU set, index-first publication allowed, details still pending enrichment",
+  "knownCaution": "Sikkim National Law University is referenced in some public university lists but is not added to the public registry yet. Add it only after official website, admission status and programme operation are verified.",
+  "nextVerificationWork": [
+    "Cross-check all NLU records against official university, CLAT Consortium, AILET/NLU Delhi, NLU Meghalaya and Bar Council of India sources.",
+    "Attach official BA LLB/BBA LLB/BCom LLB, LLM, PhD and diploma programme pages where applicable.",
+    "Attach official fee/prospectus/admission links for each programme family.",
+    "Add CLAT, AILET, NLSAT, UAT/PAT/PET and institute-specific admission context where applicable.",
+    "Attach official seat matrix, reservation, domicile and placement/source context where available.",
+    "Move records from source-limited to approved after official details are complete."
+  ]
+}
