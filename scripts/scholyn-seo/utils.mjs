@@ -63,7 +63,9 @@ export function pick(entity, keys, fallback = '') {
 
 export function absoluteUrl(siteUrl, pathname) {
   const cleanPath = `/${String(pathname || '').replace(/^\/+/, '')}`;
-  return `${siteUrl}${cleanPath}`.replace(/\/?$/, cleanPath === '/' ? '/' : '/');
+  if (cleanPath === '/') return `${siteUrl}/`;
+  if (/\.[a-z0-9]{1,8}$/i.test(cleanPath)) return `${siteUrl}${cleanPath}`;
+  return `${siteUrl}${cleanPath}`.replace(/\/?$/, '/');
 }
 
 export function publicPathFor(prefix, slug) {
