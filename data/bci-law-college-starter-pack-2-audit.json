@@ -1,0 +1,19 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-09",
+  "coverageType": "bci-law-college-starter-pack-2",
+  "targetCountReference": "40 additional law college, law faculty and law school registry records for College Library public discovery expansion.",
+  "coverageRule": "Index-first registry publication is allowed, but records remain source-limited until current Bar Council of India approval, university affiliation, course approval, intake, admissions, counselling and fee details are verified from official sources.",
+  "sourceFiles": ["data/institution-overrides-law-colleges-batch-2.json"],
+  "registryCount": 40,
+  "publicationStatus": "public-indexable-source-limited",
+  "officialPrimarySource": "https://www.barcouncilofindia.org/",
+  "caution": "This is a law-college registry starter pack, not final verified admission, BCI approval, intake or fee data. Students must verify current BCI approval, affiliating university, course status, admission route, intake, fees and reservation rules from official BCI, university and college sources before applying.",
+  "nextVerificationWork": [
+    "Run scripts/validate-institution-data.mjs to check ids, source URLs and duplicate names.",
+    "Regenerate data/universities.json and data/institution-coverage-report.json through npm run data:universities.",
+    "Cross-check every record against the current Bar Council of India legal education approval/source lists and affiliating university pages.",
+    "Add official college websites, affiliation details, approved law programme names, intake where available, admission links and fee-source links before approved status.",
+    "Continue with BCI law college pack 3 or move to PCI pharmacy college starter pack 1 after duplicate and state coverage review."
+  ]
+}
