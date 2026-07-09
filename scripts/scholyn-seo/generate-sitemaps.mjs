@@ -47,11 +47,13 @@ const staticPages = [
 ];
 const pages = [...staticPages, ...generatedPages];
 const byType = groupBy(pages, (page) => page.type || 'misc');
+const requiredSitemapTypes = ['static', ...Object.keys(SEO_CONFIG.collections)];
 const sitemapFiles = [];
 
 await ensureDir(SEO_CONFIG.outputDir);
 
-for (const [type, typePages] of Object.entries(byType)) {
+for (const type of requiredSitemapTypes) {
+  const typePages = byType[type] || [];
   const fileName = `sitemap-${type}.xml`;
   const filePath = path.join(SEO_CONFIG.outputDir, fileName);
   await assertStaticFilesExist(typePages);
