@@ -83,6 +83,9 @@ console.log(`Indexable pages without canonicals: ${missingCanonicals.length}`);
 if (missingLinks.length || jsonErrors.length || placeholderLinks.length || duplicateTitles.length || missingDescriptions.length || missingCanonicals.length) {
   for (const item of missingLinks.slice(0, 50)) console.error(`- ${item.file} -> ${item.raw} (${item.reason})`);
   for (const item of jsonErrors.slice(0, 50)) console.error(`- ${item.file} -> ${item.message}`);
+  for (const item of duplicateTitles.slice(0, 20)) console.error(`- duplicate title "${item.title}" -> ${item.files.join(', ')}`);
+  for (const item of missingDescriptions.slice(0, 50)) console.error(`- weak description -> ${item.file}`);
+  for (const item of missingCanonicals.slice(0, 50)) console.error(`- missing canonical -> ${item.file}`);
   process.exit(1);
 }
 
