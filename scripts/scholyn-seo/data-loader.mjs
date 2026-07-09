@@ -106,7 +106,9 @@ function normalizeRecord(entity, type) {
     employers: entity.employers || entity.recruiters,
     alternatives: entity.alternatives || entity.relatedCareers || entity.pros,
     sourceUrl: entity.sourceUrl || entity.officialWebsite || entity.website,
-    lastReviewedAt: entity.lastReviewedAt || entity.lastVerifiedAt || entity.updatedAt
+    sourceType: entity.sourceType || entity.sourceCategory,
+    lastReviewedAt: entity.lastReviewedAt || entity.lastReviewed || entity.lastVerifiedAt || entity.updatedAt,
+    nextReviewAt: entity.nextReviewAt
   };
 
   if (type === 'careers') {
