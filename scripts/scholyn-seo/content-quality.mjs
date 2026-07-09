@@ -3,7 +3,7 @@ import { normalizeArray, pick, wordCount } from './utils.mjs';
 
 const OFFICIAL_SOURCE_TYPES = new Set(['official', 'official-page', 'official-pdf', 'college-official', 'university-official', 'exam-authority', 'regulator']);
 const FINAL_REVIEW_STATUSES = new Set(['approved', 'verified', 'published', 'final']);
-const INDEX_FIRST_COLLECTIONS = new Set(SEO_CONFIG.qualityGate.indexFirstCollections || []);
+const BLOCKED_REVIEW_STATUSES = new Set(['draft', 'needs-review', 'needs-official-fee-verification', 'source-limited', 'retired']);
 
 export function getEntityTitle(entity) {
   return String(pick(entity, ['title', 'name', 'career', 'examName', 'collegeName', 'universityName', 'courseName', 'question'], '')).trim();
@@ -36,7 +36,15 @@ export function hasOfficialSources(entity) {
 }
 
 export function extractSources(entity) {
-  const rawSources = normalizeArray(entity.sources || entity.sourceUrl || entity.officialLinks || entity.officialSources || entity.references);
+  const rawSources = [
+    ...normalizeArray(entity.sources),
+    ...normalizeArray(entity.officialLinks),
+    ...normalizeArray(entity.officialSources),
+    ...normalizeArray(entity.references)
+  ];
+  if (entity.sourceUrl) rawSources.push({ url: entity.sourceUrl, sourceType: entity.sourceType || entity.sourceCategory, name: entity.sourceName || entity.sourceCategory || entity.sourceUrl });
+  if (entity.officialWebsite) rawSources.push({ url: entity.officialWebsite, sourceType: 'official-page', name: 'Official website' });
+  if (entity.admissionsWebsite) rawSources.push({ url: entity.admissionsWebsite, sourceType: 'official-page', name: 'Official admissions website' });
   const sources = rawSources.map(normalizeSource).filter((source) => source.url);
 
   for (const course of getCoursesOffered(entity)) {
@@ -44,7 +52,7 @@ export function extractSources(entity) {
     if (course.feeSourceUrl) sources.push(normalizeSource({ url: course.feeSourceUrl, sourceType: 'official', name: `${course.courseName || 'Course'} official fee page` }));
   }
 
-  return sources;
+  return [...new Map(sources.map((source) => [source.url, source])).values()];
 }
 
 export function extractSourceUrls(entity) {
@@ -133,35 +141,35 @@ export function qualityReport(type, entity, collectionConfig) {
   const sourceOk = hasSources(entity);
   const officialSourceOk = hasOfficialSources(entity);
   const reviewStatus = String(entity.reviewStatus || '').toLowerCase();
-  const explicitlyDraft = entity.indexable === false || entity.noindex === true || reviewStatus === 'draft' || reviewStatus === 'needs-review';
+  const explicitlyDraft = entity.indexable === false || entity.noindex === true || BLOCKED_REVIEW_STATUSES.has(reviewStatus);
   const approvedStatusOk = FINAL_REVIEW_STATUSES.has(reviewStatus);
   const minimumWords = Number(process.env.SCHOLYN_MIN_WORDS || collectionConfig.minWordCount || 80);
-  const indexFirst = INDEX_FIRST_COLLECTIONS.has(type);
+  const sources = extractSources(entity);
+  const typedOfficialSourceOk = sources.some((source) => source.isOfficial && OFFICIAL_SOURCE_TYPES.has(source.sourceType));
 
   const errors = [];
   const warnings = [];
-  const addBlockingOrWarning = (message) => {
-    if (indexFirst) warnings.push(message);
-    else errors.push(message);
-  };
 
   if (!title) errors.push('Missing title/name/question');
   if (!slug) errors.push('Missing slug/id');
   if (slug && slug.includes('?')) errors.push('Slug must not contain query parameters');
-  if (SEO_CONFIG.qualityGate.enforceSources && !sourceOk) addBlockingOrWarning('Missing source URL');
-  if (SEO_CONFIG.qualityGate.enforceSources && !officialSourceOk) addBlockingOrWarning('Missing official source URL');
-  if (contentWords < minimumWords) addBlockingOrWarning(`Content is thin: ${contentWords} words; minimum is ${minimumWords}`);
-  if (SEO_CONFIG.qualityGate.enforceSections && missingSections.length) addBlockingOrWarning(`Missing required sections: ${missingSections.join(', ')}`);
-  if (SEO_CONFIG.qualityGate.requireApprovedStatus && !approvedStatusOk) addBlockingOrWarning('reviewStatus must be approved, verified, published, or final');
-  if (SEO_CONFIG.qualityGate.requireLastVerifiedAt && !entity.lastVerifiedAt) addBlockingOrWarning('Missing lastVerifiedAt');
-  if (explicitlyDraft) addBlockingOrWarning('Marked draft/noindex/needs-review');
+  if (SEO_CONFIG.qualityGate.enforceSources && !sourceOk) errors.push('Missing source URL');
+  if (SEO_CONFIG.qualityGate.enforceSources && !officialSourceOk) errors.push('Missing official source URL');
+  if (SEO_CONFIG.qualityGate.enforceSources && !typedOfficialSourceOk) errors.push('Official sources must include an allowed sourceType');
+  if (contentWords < minimumWords) errors.push(`Content is thin: ${contentWords} words; minimum is ${minimumWords}`);
+  if (SEO_CONFIG.qualityGate.enforceSections && missingSections.length) errors.push(`Missing required sections: ${missingSections.join(', ')}`);
+  if (SEO_CONFIG.qualityGate.requireApprovedStatus && !approvedStatusOk) errors.push('reviewStatus must be approved, verified, published, or final');
+  if (SEO_CONFIG.qualityGate.requireLastVerifiedAt && !entity.lastVerifiedAt) errors.push('Missing lastVerifiedAt');
+  if (!entity.nextReviewAt) errors.push('Missing nextReviewAt');
+  if (entity.lastVerifiedAt && !validIsoDate(entity.lastVerifiedAt)) errors.push('lastVerifiedAt must use YYYY-MM-DD');
+  if (entity.nextReviewAt && !validIsoDate(entity.nextReviewAt)) errors.push('nextReviewAt must use YYYY-MM-DD');
+  if (validIsoDate(entity.nextReviewAt) && entity.nextReviewAt < today()) errors.push(`Freshness review is overdue since ${entity.nextReviewAt}`);
+  if (validIsoDate(entity.nextReviewAt) && daysUntil(entity.nextReviewAt) <= 14) warnings.push(`Freshness review is due within 14 days on ${entity.nextReviewAt}`);
+  if (explicitlyDraft) errors.push('Marked draft/noindex/blocked review status');
 
   if (['colleges', 'universities'].includes(type)) {
     const courseGate = hasOfficialCourseAndFeeSources(entity);
-    if (!courseGate.ok) {
-      if (indexFirst) warnings.push(...courseGate.errors);
-      else errors.push(...courseGate.errors);
-    }
+    if (!courseGate.ok) errors.push(...courseGate.errors);
   }
 
   if (type === 'courses') {
@@ -170,12 +178,23 @@ export function qualityReport(type, entity, collectionConfig) {
     if (SEO_CONFIG.qualityGate.requireOfficialFeeSource && hasValue(feeValue) && !validHttpUrl(feeSource)) errors.push('Course fee exists but official fee source URL is missing');
   }
 
-  return { type, title, slug, contentWords, missingSections, sourceOk, officialSourceOk, approvedStatusOk, publishable: errors.length === 0, errors, warnings, indexFirst };
+  if (type === 'questions') {
+    const directAnswerWords = wordCount(sectionValue(entity, 'directAnswer') || '');
+    const relatedCount = normalizeArray(entity.relatedQuestions).filter(Boolean).length;
+    const minDirect = SEO_CONFIG.qualityGate.questionDirectAnswerMinWords;
+    const maxDirect = SEO_CONFIG.qualityGate.questionDirectAnswerMaxWords;
+    if (directAnswerWords < minDirect || directAnswerWords > maxDirect) errors.push(`Direct answer must be ${minDirect}-${maxDirect} words; found ${directAnswerWords}`);
+    if (relatedCount < SEO_CONFIG.qualityGate.questionRelatedMin || relatedCount > SEO_CONFIG.qualityGate.questionRelatedMax) {
+      errors.push(`relatedQuestions must contain ${SEO_CONFIG.qualityGate.questionRelatedMin}-${SEO_CONFIG.qualityGate.questionRelatedMax} items; found ${relatedCount}`);
+    }
+  }
+
+  return { type, title, slug, contentWords, missingSections, sourceOk, officialSourceOk, typedOfficialSourceOk, approvedStatusOk, publishable: errors.length === 0, errors, warnings };
 }
 
 function normalizeSource(source) {
   if (typeof source === 'string') {
-    return { url: validHttpUrl(source) ? source : '', name: source, sourceType: 'unknown', isOfficial: true };
+    return { url: validHttpUrl(source) ? source : '', name: source, sourceType: 'unknown', isOfficial: false };
   }
   const url = source?.url || source?.href || source?.sourceUrl || source?.officialUrl || '';
   const sourceType = String(source?.sourceType || source?.type || '').toLowerCase();
@@ -189,6 +208,18 @@ function normalizeSource(source) {
 
 function validHttpUrl(value) {
   return /^https?:\/\//i.test(String(value || '').trim());
+}
+
+function validIsoDate(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+}
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function daysUntil(value) {
+  return Math.ceil((Date.parse(`${value}T00:00:00Z`) - Date.now()) / 86400000);
 }
 
 function hasValue(value) {
