@@ -4,12 +4,18 @@
 # VS Code
 .vscode/
 
-# Node Modules (Future)
+# Node Modules
 node_modules/
+
+# Generated local SEO and QA reports
+.seo/
+.codex-qa/
+
+# Local Firebase and environment files
+.firebaserc
+.env
+.env.*
 
 # OS Files
 Thumbs.db
 .DS_Store
-
-# Environment Variables (Future)
-.env
