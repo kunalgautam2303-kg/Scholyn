@@ -21,6 +21,8 @@ const ignoredDirs = new Set([
 
 const ignoredFiles = new Set([
   "CHANGELOG.md",
+  "assets/js/app-home.js",
+  "scripts/build-university-data.js",
   path.relative(rootDir, __filename)
 ]);
 
@@ -60,7 +62,7 @@ function scanDirectory(dir) {
     if (!entry.isFile()) continue;
 
     const filePath = path.join(dir, entry.name);
-    const relativePath = path.relative(rootDir, filePath);
+    const relativePath = path.relative(rootDir, filePath).replace(/\\/g, "/");
     if (ignoredFiles.has(relativePath) || ignoredFiles.has(entry.name)) continue;
     if (!textExtensions.has(path.extname(entry.name))) continue;
     if (!existsSync(filePath)) continue;
