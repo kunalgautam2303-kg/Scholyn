@@ -1,11 +1,11 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-09T07:17:14.631Z",
+  "generatedAt": "2026-07-09T16:41:42.157Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
-  "sourceFileCount": 57,
-  "rawSourceRecordCount": 738,
-  "uniqueSourceRecordCount": 729,
-  "publicMasterRecordCount": 592,
+  "sourceFileCount": 58,
+  "rawSourceRecordCount": 779,
+  "uniqueSourceRecordCount": 770,
+  "publicMasterRecordCount": 633,
   "internalOnlyMasterRecordCount": 137,
   "duplicateIdCount": 9,
   "sourceFiles": [
@@ -74,6 +74,12 @@
       "count": 10,
       "status": "registry-source-limited",
       "category": "nit-registry-part-1"
+    },
+    {
+      "file": "institution-overrides-medical-colleges-batch-2.json",
+      "count": 41,
+      "status": "registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-2"
     },
     {
       "file": "institution-overrides-private-universities-batch-2.json",
@@ -353,36 +359,36 @@
     }
   ],
   "byState": {
-    "Andhra Pradesh": 16,
-    "Assam": 17,
-    "Bihar": 15,
-    "Chandigarh": 3,
+    "Andhra Pradesh": 21,
+    "Assam": 18,
+    "Bihar": 18,
+    "Chandigarh": 4,
     "Chhattisgarh": 17,
     "Dadra and Nagar Haveli and Daman and Diu": 2,
     "Delhi": 23,
     "Goa": 1,
-    "Gujarat": 39,
+    "Gujarat": 44,
     "Haryana": 36,
     "Himachal Pradesh": 10,
     "Jammu and Kashmir": 12,
     "Jharkhand": 7,
-    "Karnataka": 54,
-    "Kerala": 18,
-    "Madhya Pradesh": 31,
+    "Karnataka": 59,
+    "Kerala": 22,
+    "Madhya Pradesh": 35,
     "Maharashtra": 59,
     "Manipur": 1,
     "Meghalaya": 4,
-    "Odisha": 26,
+    "Odisha": 28,
     "Puducherry": 2,
     "Punjab": 16,
     "Rajasthan": 43,
     "Sikkim": 1,
-    "Tamil Nadu": 36,
-    "Telangana": 15,
+    "Tamil Nadu": 41,
+    "Telangana": 18,
     "Tripura": 2,
     "Uttar Pradesh": 52,
     "Uttarakhand": 13,
-    "West Bengal": 21
+    "West Bengal": 24
   },
   "byType": {
     "Deemed University": 4,
@@ -391,7 +397,7 @@
     "Government Design Institute": 1,
     "Institute of National Importance": 105,
     "Law College": 38,
-    "Medical College": 20,
+    "Medical College": 61,
     "National Law University": 26,
     "Off-centre NLU Campus": 1,
     "Private Design Institute": 13,
@@ -418,7 +424,7 @@
     "NIPER": 7,
     "NLU": 26,
     "NLU Campus": 1,
-    "NMC Medical College": 20,
+    "NMC Medical College": 61,
     "Private Deemed-to-be University": 21,
     "Private University": 117,
     "Public Deemed-to-be University": 4,
@@ -453,10 +459,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 34,
     "official-fee-source-added": 7,
-    "source-limited": 541
+    "source-limited": 582
   },
   "byIndexableFlag": {
-    "public": 592,
+    "public": 633,
     "internalOnly": 137
   },
   "duplicateIds": [
