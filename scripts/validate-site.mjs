@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, '..');
+const ignoredDirs = new Set(['.git', '.seo', 'node_modules']);
+const externalPrefixes = ['http:', 'https:', 'mailto:', 'tel:', 'javascript:', 'data:', '#'];
+const htmlFiles = await walk(root, (file) => file.endsWith('.html'));
+const jsonFiles = await walk(root, (file) => file.endsWith('.json'));
+const missingLinks = [];
+const jsonErrors = [];
+const placeholderLinks = [];
+const pageMetadata = [];
+
+for (const file of htmlFiles) {
+  const html = await fs.readFile(file, 'utf8');
+  const isNoindex = /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '');
+  const description = decode(html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)/i)?.[1]?.trim() || '');
+  const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)/i)?.[1] || '';
+  pageMetadata.push({ file: relative(file), title, description, canonical, isNoindex });
+
+  const attrPattern = /\b(?:href|src)=["']([^"']+)["']/g;
+  let match;
+  while ((match = attrPattern.exec(html))) {
+    const raw = decode(match[1].trim());
+    if (!raw || externalPrefixes.some((prefix) => raw.startsWith(prefix))) continue;
+    if (raw === '#') placeholderLinks.push({ file: relative(file), raw });
+    const clean = raw.split('#')[0].split('?')[0];
+    if (!clean) continue;
+    const resolved = clean.startsWith('/')
+      ? path.resolve(root, `.${clean}`)
+      : path.resolve(path.dirname(file), clean);
+    if (!isInsideRoot(resolved)) {
+      missingLinks.push({ file: relative(file), raw, reason: 'outside project' });
+      continue;
+    }
+    if (!(await existsAsPublicPath(resolved))) missingLinks.push({ file: relative(file), raw, reason: 'missing' });
+  }
+}
+
+for (const file of jsonFiles) {
+  try {
+    const text = (await fs.readFile(file, 'utf8')).trim();
+    if (text) JSON.parse(text);
+  } catch (error) {
+    jsonErrors.push({ file: relative(file), message: error.message });
+  }
+}
+
+const indexablePages = pageMetadata.filter((page) => !page.isNoindex);
+const duplicateTitles = [...groupBy(indexablePages.filter((page) => page.title), (page) => page.title).entries()]
+  .filter(([, pages]) => pages.length > 1)
+  .map(([title, pages]) => ({ title, files: pages.map((page) => page.file) }));
+const missingDescriptions = indexablePages.filter((page) => page.description.length < 40 || page.description.length > 180);
+const missingCanonicals = indexablePages.filter((page) => !page.canonical);
+const report = {
+  generatedAt: new Date().toISOString(),
+  htmlFiles: htmlFiles.length,
+  jsonFiles: jsonFiles.length,
+  indexablePages: indexablePages.length,
+  noindexPages: pageMetadata.length - indexablePages.length,
+  missingLinks,
+  jsonErrors,
+  placeholderLinks,
+  duplicateTitles,
+  missingDescriptions,
+  missingCanonicals
+};
+
+await fs.mkdir(path.join(root, '.seo'), { recursive: true });
+await fs.writeFile(path.join(root, '.seo', 'site-validation.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+
+console.log(`Site validation: ${htmlFiles.length} HTML, ${jsonFiles.length} JSON, ${indexablePages.length} indexable, ${report.noindexPages} noindex.`);
+console.log(`Missing local links/assets: ${missingLinks.length}`);
+console.log(`JSON parse errors: ${jsonErrors.length}`);
+console.log(`Duplicate indexable titles: ${duplicateTitles.length}`);
+console.log(`Indexable pages with weak descriptions: ${missingDescriptions.length}`);
+console.log(`Indexable pages without canonicals: ${missingCanonicals.length}`);
+
+if (missingLinks.length || jsonErrors.length || placeholderLinks.length || duplicateTitles.length || missingDescriptions.length || missingCanonicals.length) {
+  for (const item of missingLinks.slice(0, 50)) console.error(`- ${item.file} -> ${item.raw} (${item.reason})`);
+  for (const item of jsonErrors.slice(0, 50)) console.error(`- ${item.file} -> ${item.message}`);
+  process.exit(1);
+}
+
+async function walk(dir, matcher, files = []) {
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory() && ignoredDirs.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walk(full, matcher, files);
+    else if (matcher(full)) files.push(full);
+  }
+  return files;
+}
+
+async function existsAsPublicPath(value) {
+  try {
+    const stat = await fs.stat(value);
+    if (stat.isFile()) return true;
+    if (stat.isDirectory()) {
+      await fs.access(path.join(value, 'index.html'));
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function isInsideRoot(value) {
+  const relativePath = path.relative(root, value);
+  return relativePath === '' || (!relativePath.startsWith('..') && !path.isAbsolute(relativePath));
+}
+
+function relative(file) {
+  return path.relative(root, file).replace(/\\/g, '/');
+}
+
+function decode(value) {
+  return String(value).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'");
+}
+
+function groupBy(items, selector) {
+  const map = new Map();
+  for (const item of items) {
+    const key = selector(item);
+    map.set(key, [...(map.get(key) || []), item]);
+  }
+  return map;
+}
