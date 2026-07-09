@@ -8,11 +8,16 @@
     "data:check-sources": "node scripts/check-deprecated-university-sources.mjs",
     "data:coverage": "node scripts/report-institution-coverage.mjs",
     "data:universities": "npm run data:check-sources && npm run data:validate && node scripts/build-universities-master.mjs && npm run data:coverage",
+    "site:validate": "node scripts/validate-site.mjs",
+    "site:syntax": "node scripts/validate-js-syntax.mjs",
     "seo:pages": "node scripts/scholyn-seo/generate-pages.mjs",
+    "seo:deindex": "node scripts/scholyn-seo/deindex-unapproved-pages.mjs",
     "seo:sitemaps": "node scripts/scholyn-seo/generate-sitemaps.mjs",
+    "seo:reports": "node scripts/scholyn-seo/generate-operations-reports.mjs",
     "seo:crawl": "node scripts/validate-crawl-access.mjs",
-    "seo:build": "npm run data:universities && npm run seo:pages && npm run seo:sitemaps && npm run seo:crawl",
+    "seo:build": "npm run data:universities && npm run seo:pages && npm run seo:deindex && npm run seo:sitemaps && npm run seo:reports && npm run seo:crawl",
     "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs",
-    "build": "npm run seo:build"
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test"
   }
 }
