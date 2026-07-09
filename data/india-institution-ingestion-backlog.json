@@ -1,6 +1,6 @@
 {
   "status": "active",
-  "version": "2026-07-08",
+  "version": "2026-07-09",
   "goal": "Build Scholyn towards coverage of every currently operating and officially recognised higher-education college, university and institute in India.",
   "rule": "Use official regulator, government, university and institute sources. Public indexing is allowed for index-first university and institute registry records, but records remain source-limited internally until official programme, admission, fee, accreditation, seat and outcome-source details are verified.",
   "phases": [
@@ -29,7 +29,7 @@
       "phase": 4,
       "name": "Technical and professional colleges",
       "target": "AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.",
-      "status": "nmc-starter-pack-added-remaining-regulator-lists-queued",
+      "status": "nmc-and-bci-starter-packs-added-remaining-regulator-lists-queued",
       "outputs": ["approval status", "courses", "intake where available", "official fee source", "counselling route"]
     },
     {
@@ -71,7 +71,8 @@
     {"name": "UGC private university pack 3", "count": 27, "auditFile": "data/private-university-pack-3-audit.json", "status": "registry-added-source-limited"},
     {"name": "Deemed-to-be university pack 1", "count": 25, "auditFile": "data/deemed-university-pack-1-audit.json", "status": "registry-added-source-limited"},
     {"name": "FDDI institute campus pack", "count": 12, "auditFile": "data/fddi-institute-campus-pack-audit.json", "status": "registry-added-source-limited"},
-    {"name": "NMC medical college starter pack 1", "count": 20, "auditFile": "data/nmc-medical-college-starter-pack-audit.json", "status": "registry-added-source-limited"}
+    {"name": "NMC medical college starter pack 1", "count": 20, "auditFile": "data/nmc-medical-college-starter-pack-audit.json", "status": "registry-added-source-limited"},
+    {"name": "BCI law college starter pack 1", "count": 38, "auditFile": "data/bci-law-college-starter-pack-1-audit.json", "status": "registry-added-source-limited"}
   ],
   "activeBatchFamilies": [
     "data/institution-overrides.json",
@@ -81,6 +82,7 @@
     "data/institution-overrides-deemed-universities-batch-1.json",
     "data/institution-overrides-fddi-institutes-batch-1.json",
     "data/institution-overrides-medical-colleges-batch-1.json",
+    "data/institution-overrides-law-colleges-batch-1.json",
     "data/institution-overrides-institutes-batch-1.json through data/institution-overrides-institutes-batch-19.json"
   ],
   "stateOrder": [
@@ -126,7 +128,7 @@
     "UGC private university residual pack for remaining northeastern and state-specific private universities not yet captured",
     "UGC deemed-to-be university registry pack 2 by state",
     "NMC medical colleges pack 2 from official approved college list",
-    "BCI law colleges from official approval/source lists",
+    "BCI law colleges pack 2 from official approval/source lists",
     "PCI pharmacy colleges from official approval/source lists",
     "INC nursing institutions from official approval/source lists",
     "COA architecture institutions from official approval/source lists",
