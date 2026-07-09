@@ -54,7 +54,7 @@ function buildPremiumHTML(career, domain) {
     sections.push(section("Industries Hiring", renderChips(career.industriesHiring || career.careerOpportunities)));
     sections.push(section("Eligibility", renderEligibility(career)));
     sections.push(section("Step-by-Step Career Roadmap", renderRoadmap(career)));
-    sections.push(section("Stream Selection", renderStreamSelection(career, domain))));
+    sections.push(section("Stream Selection", renderStreamSelection(career, domain)));
     sections.push(section("Entrance Exam Details", renderExamDetails(career)));
     sections.push(section("Top Colleges in India", renderCards(career.topCollegesIndia || career.topColleges)));
     sections.push(section("Top Colleges Abroad", renderCards(career.topCollegesAbroad)));
