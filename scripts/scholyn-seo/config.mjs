@@ -12,7 +12,30 @@ export const SEO_CONFIG = {
     requireOfficialCourseSource: envFlag('SCHOLYN_REQUIRE_OFFICIAL_COURSE_SOURCE', true),
     requireOfficialFeeSource: envFlag('SCHOLYN_REQUIRE_OFFICIAL_FEE_SOURCE', true),
     allowUnverifiedFeesText: 'Fee not verified from official source yet',
-    indexFirstCollections: envList('SCHOLYN_INDEX_FIRST_COLLECTIONS', ['careers', 'exams', 'universities'])
+    minimumPublicEntityPages: Number(process.env.SCHOLYN_MIN_PUBLIC_PAGES || 1),
+    questionDirectAnswerMinWords: 40,
+    questionDirectAnswerMaxWords: 80,
+    questionRelatedMin: 3,
+    questionRelatedMax: 6
+  },
+  freshness: {
+    careers: 365,
+    exams: 30,
+    colleges: 90,
+    universities: 90,
+    courses: 90,
+    questions: 180,
+    compare: 180,
+    guides: 180
+  },
+  productionTargets: {
+    careers: 200,
+    exams: 150,
+    courses: 200,
+    universities: 150,
+    questions: 250,
+    compare: 50,
+    total: 1000
   },
   owner: {
     name: 'Scholyn',
@@ -70,7 +93,7 @@ export const SEO_CONFIG = {
     },
     guides: {
       prefix: '/guides',
-      files: ['guides.json', 'editorial-guides.json'],
+      files: ['guides.json', 'editorial-guides.json', 'planning-guides.json'],
       listKeys: ['guides', 'editorialGuides', 'items', 'records', 'data'],
       minWordCount: 900,
       requiredSections: ['summary', 'body', 'sources', 'lastReviewedAt']
@@ -86,10 +109,4 @@ function envFlag(name, fallback) {
   const value = process.env[name];
   if (value === undefined) return fallback;
   return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());
-}
-
-function envList(name, fallback) {
-  const value = process.env[name];
-  if (!value) return fallback;
-  return String(value).split(',').map((item) => item.trim()).filter(Boolean);
 }
