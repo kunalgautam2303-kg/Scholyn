@@ -6,65 +6,105 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function ownsProfile(userId) {
+    function owns(userId) {
       return signedIn() && request.auth.uid == userId;
     }
 
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isSelfServiceRole(role) {
+      return role in ['student', 'school', 'counselor'];
+    }
+
+    function storedRole(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role;
+    }
+
+    function ownsRecord() {
+      return signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    function createsOwnedRecord() {
+      return signedIn() && request.resource.data.ownerUid == request.auth.uid;
+    }
+
     match /users/{userId} {
-      allow create, read, update: if ownsProfile(userId);
+      allow create: if owns(userId)
+        && request.resource.data.uid == request.auth.uid
+        && isSelfServiceRole(request.resource.data.role);
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (
+        owns(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && isSelfServiceRole(resource.data.role)
+      );
       allow delete: if false;
     }
 
     match /adminProfiles/{userId} {
-      allow create, read, update: if ownsProfile(userId);
+      allow read, create, update: if isAdmin();
       allow delete: if false;
     }
 
     match /studentProfiles/{userId} {
-      allow create, read, update: if ownsProfile(userId);
+      allow create: if owns(userId) && storedRole(userId) == 'student';
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && storedRole(userId) == 'student');
       allow delete: if false;
     }
 
     match /schoolProfiles/{userId} {
-      allow create, read, update: if ownsProfile(userId);
+      allow create: if owns(userId) && storedRole(userId) == 'school';
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && storedRole(userId) == 'school');
       allow delete: if false;
     }
 
     match /counselorProfiles/{userId} {
-      allow create, read, update: if ownsProfile(userId);
+      allow create: if owns(userId) && storedRole(userId) == 'counselor';
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && storedRole(userId) == 'counselor');
       allow delete: if false;
     }
 
     match /universityProfiles/{userId} {
-      allow create, read, update: if ownsProfile(userId);
-      allow delete: if false;
+      allow read, write: if false;
     }
 
     match /loginRecords/{recordId} {
-      allow create: if signedIn();
-      allow read, update: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin() || ownsRecord();
+      allow update, delete: if false;
+    }
+
+    match /dashboardStores/{userId} {
+      allow create: if owns(userId) && createsOwnedRecord();
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && resource.data.ownerUid == request.auth.uid && request.resource.data.ownerUid == request.auth.uid);
       allow delete: if false;
     }
 
-    match /dashboardStores/{storeId} {
-      allow read, write: if signedIn();
-    }
-
     match /counselorRequests/{requestId} {
-      allow create: if true;
-      allow read, update: if signedIn();
+      allow create: if createsOwnedRecord();
+      allow read: if isAdmin() || ownsRecord();
+      allow update: if isAdmin() || (ownsRecord() && request.resource.data.ownerUid == request.auth.uid);
       allow delete: if false;
     }
 
     match /careerSessions/{sessionId} {
-      allow create: if true;
-      allow read, update: if signedIn();
+      allow create: if createsOwnedRecord();
+      allow read: if isAdmin() || ownsRecord();
+      allow update: if isAdmin() || (ownsRecord() && request.resource.data.ownerUid == request.auth.uid);
       allow delete: if false;
     }
 
     match /onboardingRequests/{requestId} {
-      allow create: if signedIn();
-      allow read, update: if signedIn();
+      allow create: if createsOwnedRecord();
+      allow read: if isAdmin() || ownsRecord();
+      allow update: if isAdmin() || (ownsRecord() && request.resource.data.ownerUid == request.auth.uid);
       allow delete: if false;
     }
 
