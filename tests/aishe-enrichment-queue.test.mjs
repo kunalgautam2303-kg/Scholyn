@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import test from 'node:test';
 
 const queuePath = 'data/aishe/enrichment-queue.json';
+const summaryPath = 'data/aishe/enrichment-queue-summary.json';
 
 async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
@@ -85,9 +86,25 @@ test('enrichment queue remains deterministically ordered and reports tier totals
   }
 });
 
-test('queue generator prohibits fuzzy libraries and generated output stages the queue', async () => {
-  const [builder, staging, workflow] = await Promise.all([
+test('compact operations summary matches the full queue and caps previews', async () => {
+  const [queue, summary] = await Promise.all([readJson(queuePath), readJson(summaryPath)]);
+
+  assert.equal(summary.status, 'operations-summary-only');
+  assert.deepEqual(summary.counts, queue.counts);
+  assert.deepEqual(summary.signalCounts, queue.signalCounts);
+  assert.deepEqual(summary.missingFieldCounts, queue.missingFieldCounts);
+  assert.deepEqual(summary.finalization, queue.finalization);
+  assert.ok(summary.topPriority.length <= summary.previewLimits.topPriority);
+  assert.ok(summary.ambiguousPreview.length <= summary.previewLimits.ambiguous);
+  assert.ok(summary.unmatchedPublicPreview.length <= summary.previewLimits.unmatchedPublic);
+  assert.deepEqual(summary.topPriority.map(record => record.curatedId), (queue.matched || []).slice(0, summary.previewLimits.topPriority).map(record => record.curatedId));
+  assert.ok(summary.unmatchedPublicPreview.every(record => (queue.unmatched || []).some(item => item.public && item.curatedId === record.curatedId)));
+});
+
+test('queue generator prohibits fuzzy libraries and generated output stages both queue artifacts', async () => {
+  const [builder, summarizer, staging, workflow] = await Promise.all([
     fs.readFile('scripts/build-aishe-enrichment-queue.mjs', 'utf8'),
+    fs.readFile('scripts/summarize-aishe-enrichment-queue.mjs', 'utf8'),
     fs.readFile('scripts/stage-generated-output.sh', 'utf8'),
     fs.readFile('.github/workflows/sync-generated-output-pr.yml', 'utf8')
   ]);
@@ -96,7 +113,10 @@ test('queue generator prohibits fuzzy libraries and generated output stages the 
   assert.match(builder, /exact-aishe-code/);
   assert.match(builder, /exact-official-website-host/);
   assert.match(builder, /exact-normalized-name-state/);
+  assert.match(summarizer, /enrichment-queue-summary\.json/);
   assert.match(staging, /data\/aishe\/enrichment-queue\.json/);
+  assert.match(staging, /data\/aishe\/enrichment-queue-summary\.json/);
   assert.match(workflow, /build-aishe-enrichment-queue\.mjs/);
+  assert.match(workflow, /summarize-aishe-enrichment-queue\.mjs/);
   assert.match(workflow, /aishe-enrichment-queue\.test\.mjs/);
 });
