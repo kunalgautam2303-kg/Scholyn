@@ -130,6 +130,7 @@ function normalizeRecord(entity, type) {
     normalized.officialLinks ||= [
       entity.officialWebsite && { name: entity.officialWebsiteLabel || 'Official website', url: entity.officialWebsite, sourceType: 'official-page' },
       entity.admissionsWebsite && { name: entity.admissionsWebsiteLabel || 'Official admissions website', url: entity.admissionsWebsite, sourceType: 'official-page' },
+      entity.regulatorSourceUrl && { name: entity.regulatorSourceLabel || entity.sourceLabel || 'Regulator source', url: entity.regulatorSourceUrl, sourceType: 'regulator' },
       ...normalizeObjects(entity.regulatorSources)
     ].filter(Boolean);
   }
