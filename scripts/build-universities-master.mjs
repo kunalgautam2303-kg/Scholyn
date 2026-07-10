@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mergeInstitutionRecords, sortInstitutionSourceFiles } from "./institution-data-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,7 +34,7 @@ for (const fileName of sourceFiles) {
   for (const item of universities) {
     if (!item?.id) continue;
     if (byId.has(item.id)) duplicateIds.add(item.id);
-    byId.set(item.id, deepMerge(byId.get(item.id) || {}, item));
+    byId.set(item.id, mergeInstitutionRecords(byId.get(item.id) || {}, item));
   }
 }
 
@@ -45,6 +46,7 @@ const output = {
   meta: {
     generatedAt: new Date().toISOString(),
     generatedBy: "scripts/build-universities-master.mjs",
+    mergePolicy: "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     sourceFiles,
     skippedFiles,
     duplicateIds: Array.from(duplicateIds).sort(),
@@ -65,40 +67,9 @@ if (duplicateIds.size) console.log(`Merged duplicate institution ids: ${Array.fr
 function getInstitutionSourceFiles() {
   return readdirSync(dataDir)
     .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
-    .sort((first, second) => getFileRank(first) - getFileRank(second) || first.localeCompare(second));
-}
-
-function getFileRank(fileName) {
-  if (fileName === "institution-overrides.json") return 0;
-  const batchMatch = fileName.match(/batch-(\d+)/);
-  if (batchMatch) return Number(batchMatch[1]);
-  if (fileName.includes("universities")) return 1000;
-  if (fileName.includes("institutes")) return 2000;
-  if (fileName.includes("colleges")) return 3000;
-  return 9000;
+    .sort(sortInstitutionSourceFiles);
 }
 
 function sortByName(first, second) {
   return String(first.name || "").localeCompare(String(second.name || ""));
-}
-
-function deepMerge(base, update) {
-  const result = { ...base, ...update };
-
-  Object.keys(update || {}).forEach(key => {
-    const baseValue = base?.[key];
-    const updateValue = update?.[key];
-
-    if (Array.isArray(updateValue)) {
-      result[key] = updateValue;
-    } else if (isPlainObject(baseValue) && isPlainObject(updateValue)) {
-      result[key] = deepMerge(baseValue, updateValue);
-    }
-  });
-
-  return result;
-}
-
-function isPlainObject(value) {
-  return value && typeof value === "object" && !Array.isArray(value);
 }

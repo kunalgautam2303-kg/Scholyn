@@ -6,9 +6,12 @@ on:
     paths:
       - "data/institution-overrides*.json"
       - "scripts/build-universities-master.mjs"
+      - "scripts/report-institution-coverage.mjs"
+      - "scripts/institution-data-utils.mjs"
+      - "scripts/check-institution-build-freshness.mjs"
       - "scripts/validate-institution-data.mjs"
       - "scripts/check-deprecated-university-sources.mjs"
-      - "scripts/report-institution-coverage.mjs"
+      - "tests/institution-data.test.mjs"
       - "package.json"
 
 permissions:
@@ -26,14 +29,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Check deprecated university sources
-        run: npm run data:check-sources
-
-      - name: Validate institution source data
-        run: npm run data:validate
-
-      - name: Generate universities master data and coverage report
+      - name: Validate and generate institution master data
         run: npm run data:universities
+
+      - name: Run institution data tests
+        run: node --test tests/institution-data.test.mjs
 
       - name: Commit generated master files
         run: |

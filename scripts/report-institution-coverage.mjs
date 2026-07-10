@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { describeInstitutionSourceFile, sortInstitutionSourceFiles } from "./institution-data-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,7 +12,7 @@ const masterPath = path.join(dataDir, "universities.json");
 
 const sourceFiles = readdirSync(dataDir)
   .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
-  .sort(sortSourceFiles);
+  .sort(sortInstitutionSourceFiles);
 
 const sourceRecords = [];
 const sourceFileStats = [];
@@ -21,12 +22,16 @@ for (const fileName of sourceFiles) {
   const filePath = path.join(dataDir, fileName);
   const parsed = JSON.parse(readFileSync(filePath, "utf8"));
   const records = Array.isArray(parsed.universities) ? parsed.universities : [];
+  const descriptor = describeInstitutionSourceFile(fileName);
 
   sourceFileStats.push({
     file: fileName,
     count: records.length,
     status: parsed.meta?.status || "unknown",
-    category: parsed.meta?.category || inferCategory(fileName)
+    category: parsed.meta?.category || inferCategory(fileName),
+    sourceFamily: descriptor.family,
+    mergePriority: descriptor.priority,
+    batch: descriptor.batch
   });
 
   records.forEach(record => {
@@ -43,13 +48,14 @@ const publicMasterRecords = Array.isArray(master?.universities) ? master.univers
 const internalOnlyMasterRecords = Array.isArray(master?.internalOnlyUniversities) ? master.internalOnlyUniversities : [];
 const duplicateIds = Array.from(idSources.entries())
   .filter(([, sources]) => new Set(sources).size > 1)
-  .map(([id, sources]) => ({ id, sources: Array.from(new Set(sources)).sort() }))
+  .map(([id, sources]) => ({ id, sources: Array.from(new Set(sources)).sort(sortInstitutionSourceFiles) }))
   .sort((a, b) => a.id.localeCompare(b.id));
 
 const report = {
   status: "active",
   generatedAt: new Date().toISOString(),
   generatedBy: "scripts/report-institution-coverage.mjs",
+  mergePolicy: master?.meta?.mergePolicy || "See scripts/institution-data-utils.mjs",
   sourceFileCount: sourceFiles.length,
   rawSourceRecordCount: sourceRecords.length,
   uniqueSourceRecordCount: idSources.size,
@@ -70,7 +76,8 @@ const report = {
     "Counts are generated from curated institution override files and the generated master data file.",
     "Public master records are eligible for public directory and sitemap use unless later blocked by SEO quality rules.",
     "Internal-only records are preserved for coverage tracking but should not create public pages.",
-    "Source-limited records still need official programme, admission, fee, accreditation, seat and outcome-source enrichment."
+    "Source-limited records still need official programme, admission, fee, accreditation, seat and outcome-source enrichment.",
+    "Generic registry sources are merged before specialist institute and professional-college sources so richer specialist data is not overwritten by a later-numbered generic batch."
   ]
 };
 
@@ -93,18 +100,4 @@ function inferCategory(fileName) {
   if (fileName.includes("institutes")) return "institutes";
   if (fileName.includes("colleges")) return "colleges";
   return "general";
-}
-
-function sortSourceFiles(first, second) {
-  return getFileRank(first) - getFileRank(second) || first.localeCompare(second);
-}
-
-function getFileRank(fileName) {
-  if (fileName === "institution-overrides.json") return 0;
-  const batchMatch = fileName.match(/batch-(\d+)/);
-  if (batchMatch) return Number(batchMatch[1]);
-  if (fileName.includes("universities")) return 1000;
-  if (fileName.includes("institutes")) return 2000;
-  if (fileName.includes("colleges")) return 3000;
-  return 9000;
 }
