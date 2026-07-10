@@ -13,10 +13,11 @@
 - Added corrected COA architecture institution starter packs 2 and 3 from exact official directory serial sequences.
 - Added COA architecture institution starter pack 4 with 40 source-limited records covering official directory serials 122 through 161.
 - Added COA architecture institution starter pack 5 with 40 source-limited Maharashtra records covering official directory serials 162 through 201.
+- Added COA architecture institution starter pack 6 with 40 source-limited records across Maharashtra, Meghalaya, Madhya Pradesh, Mizoram, Odisha and Punjab covering official directory serials 202 through 241.
 - Added `data/coa-architecture-directory-config.json` and audited seed files for deterministic COA pack materialization.
 - Added `scripts/materialize-coa-architecture-packs.mjs` to generate COA source packs and audits before validation.
 - Added `data/coa-architecture-directory-sequence-correction-audit.json` documenting the manual mapping defect, root cause and prevention controls.
-- Added five-pack COA tests covering exact directory serials, the India-only Dubai exclusion, state distributions, 200 unique code-to-ID mappings and volatile-claim exclusions.
+- Added six-pack COA tests covering exact directory serials, the India-only Dubai exclusion, state distributions, 240 unique code-to-ID mappings and volatile-claim exclusions.
 - Added `data/pci-pharmacy-source-access-audit.json` to block pharmacy-college ingestion until the official PCI approved-institution source is reliably retrievable.
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator registry sources.
 - Added automated tests for medical, law and architecture pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack specialist-institution collisions.
@@ -32,9 +33,9 @@
 - COA source identity is controlled by official directory serial plus COA institution code rather than inferred from institution name alone.
 - The generated-output staging workflow now commits materialized COA pack and audit files alongside master data, coverage reports, public pages and sitemaps.
 - Regulator fallback links are no longer presented as an institution's official website; the directory labels NMC, UGC, AICTE, BCI, eCOA/COA and other regulator sources explicitly.
-- The institution detail fallback loader now covers all ten medical-college packs, all three law-college packs including the Tamil Nadu companion file, and COA architecture packs 1 through 5.
+- The institution detail fallback loader now covers all ten medical-college packs, all three law-college packs including the Tamil Nadu companion file, and COA architecture packs 1 through 6.
 - Medical pack integrity tests now cover packs 4 through 10 and canonical public names across all ten medical packs.
-- Architecture integrity tests now enforce exact directory ranges, documented exclusions, unique COA code-to-ID mappings, affiliation context and omission of unverified approval periods, intake, fees and outcomes across 200 architecture source records.
+- Architecture integrity tests now enforce exact directory ranges, documented exclusions, unique COA code-to-ID mappings, affiliation context and omission of unverified approval periods, intake, fees and outcomes across 240 architecture source records.
 - Corrected the previously missing COA pack 2 release through a fresh validated pull request and added an independent file-presence test to prevent recurrence.
 - Corrected COA packs 2 and 3 after official-directory review found code-to-institution mapping drift caused by manual transcription.
 - Corrected a release-control gap where medical packs 5 and 6 had been added to the master data but emergency detail fallback and specialist-pack tests still stopped at pack 4.

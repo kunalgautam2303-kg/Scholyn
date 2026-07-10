@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T11:47:31.553Z",
+  "generatedAt": "2026-07-10T11:54:10.184Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 74,
-  "rawSourceRecordCount": 1376,
-  "uniqueSourceRecordCount": 1354,
-  "publicMasterRecordCount": 1216,
+  "sourceFileCount": 75,
+  "rawSourceRecordCount": 1416,
+  "uniqueSourceRecordCount": 1393,
+  "publicMasterRecordCount": 1255,
   "internalOnlyMasterRecordCount": 138,
-  "duplicateIdCount": 21,
+  "duplicateIdCount": 22,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -675,6 +675,15 @@
       "sourceFamily": "professionalInstitutions",
       "mergePriority": 420,
       "batch": 5
+    },
+    {
+      "file": "institution-overrides-architecture-institutions-batch-6.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-6",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 6
     }
   ],
   "byState": {
@@ -694,14 +703,14 @@
     "Jharkhand": 15,
     "Karnataka": 131,
     "Kerala": 65,
-    "Madhya Pradesh": 48,
-    "Maharashtra": 146,
+    "Madhya Pradesh": 60,
+    "Maharashtra": 156,
     "Manipur": 1,
-    "Meghalaya": 4,
-    "Mizoram": 1,
-    "Odisha": 48,
+    "Meghalaya": 5,
+    "Mizoram": 2,
+    "Odisha": 55,
     "Puducherry": 4,
-    "Punjab": 27,
+    "Punjab": 35,
     "Rajasthan": 58,
     "Sikkim": 1,
     "Tamil Nadu": 99,
@@ -712,12 +721,12 @@
     "West Bengal": 52
   },
   "byType": {
-    "Architecture Institution": 200,
+    "Architecture Institution": 240,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
     "Government Design Institute": 1,
-    "Institute of National Importance": 104,
+    "Institute of National Importance": 103,
     "Law College": 106,
     "Medical College": 378,
     "National Law University": 26,
@@ -737,7 +746,7 @@
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
-    "COA Architecture Institution": 200,
+    "COA Architecture Institution": 240,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -774,7 +783,7 @@
     "Public State University": 142,
     "Public State Veterinary University": 8,
     "Public State Women University": 5,
-    "SPA": 2,
+    "SPA": 1,
     "Uncategorised": 43
   },
   "byReviewStatus": {
@@ -782,10 +791,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1170
+    "source-limited": 1209
   },
   "byIndexableFlag": {
-    "public": 1216,
+    "public": 1255,
     "internalOnly": 138
   },
   "duplicateIds": [
@@ -907,6 +916,13 @@
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
         "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "school-of-planning-and-architecture-bhopal",
+      "sources": [
+        "institution-overrides-institutes-batch-16.json",
+        "institution-overrides-architecture-institutions-batch-6.json"
       ]
     },
     {
