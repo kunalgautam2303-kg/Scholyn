@@ -11,10 +11,12 @@ materialized_files=(
   "data/institution-overrides-architecture-institutions-batch-3.json"
   "data/institution-overrides-architecture-institutions-batch-4.json"
   "data/institution-overrides-architecture-institutions-batch-5.json"
+  "data/institution-overrides-architecture-institutions-batch-6.json"
   "data/coa-architecture-institution-starter-pack-2-audit.json"
   "data/coa-architecture-institution-starter-pack-3-audit.json"
   "data/coa-architecture-institution-starter-pack-4-audit.json"
   "data/coa-architecture-institution-starter-pack-5-audit.json"
+  "data/coa-architecture-institution-starter-pack-6-audit.json"
 )
 
 optional_directories=(
