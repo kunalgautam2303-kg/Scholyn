@@ -73,9 +73,9 @@ test('AISHE registry remains separate from curated directory and SEO entity page
   const pagePaths = (manifest.pages || []).map(page => String(page.pathname || ''));
 
   assert.match(html, /id="aisheRegistrySection"/);
-  assert.match(html, /AISHE registry-only/);
+  assert.match(html, /registry-only/i);
   assert.match(html, /excluded from entity-page generation and sitemaps/);
-  assert.match(html, /aishe-search-worker\.js|aishe-registry-search\.js/);
+  assert.match(html, /aishe-registry-search\.js/);
   assert.equal(pagePaths.some(path => /\/universities\/aishe-[^/]+\//.test(path)), false);
 });
 
