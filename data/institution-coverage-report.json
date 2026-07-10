@@ -1,12 +1,12 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T11:37:03.282Z",
+  "generatedAt": "2026-07-10T11:47:31.553Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 73,
-  "rawSourceRecordCount": 1336,
-  "uniqueSourceRecordCount": 1314,
-  "publicMasterRecordCount": 1176,
+  "sourceFileCount": 74,
+  "rawSourceRecordCount": 1376,
+  "uniqueSourceRecordCount": 1354,
+  "publicMasterRecordCount": 1216,
   "internalOnlyMasterRecordCount": 138,
   "duplicateIdCount": 21,
   "sourceFiles": [
@@ -666,6 +666,15 @@
       "sourceFamily": "professionalInstitutions",
       "mergePriority": 420,
       "batch": 4
+    },
+    {
+      "file": "institution-overrides-architecture-institutions-batch-5.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-5",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 5
     }
   ],
   "byState": {
@@ -686,7 +695,7 @@
     "Karnataka": 131,
     "Kerala": 65,
     "Madhya Pradesh": 48,
-    "Maharashtra": 106,
+    "Maharashtra": 146,
     "Manipur": 1,
     "Meghalaya": 4,
     "Mizoram": 1,
@@ -703,7 +712,7 @@
     "West Bengal": 52
   },
   "byType": {
-    "Architecture Institution": 160,
+    "Architecture Institution": 200,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
@@ -728,7 +737,7 @@
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
-    "COA Architecture Institution": 160,
+    "COA Architecture Institution": 200,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -773,10 +782,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1130
+    "source-limited": 1170
   },
   "byIndexableFlag": {
-    "public": 1176,
+    "public": 1216,
     "internalOnly": 138
   },
   "duplicateIds": [
