@@ -23,13 +23,15 @@ const firebaseCollections = {
     ...(window.SCHOLYN_FIREBASE_COLLECTIONS || {})
 };
 
-window.ScholynFirebase = createLocalFirebaseService();
+const localDevelopment = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+purgeLegacyLocalPasswords();
+window.ScholynFirebase = localDevelopment ? createLocalFirebaseService() : null;
 
 if (hasUsableFirebaseConfig(firebaseConfig)) {
     initializeFirebaseService();
 }
 else {
-    announceFirebaseReady(false, "local");
+    announceFirebaseReady(false, localDevelopment ? "local-test" : "unavailable");
 }
 
 async function initializeFirebaseService() {
@@ -76,8 +78,9 @@ async function initializeFirebaseService() {
         announceFirebaseReady(true, "firebase");
     }
     catch (error) {
-        console.warn("Firebase could not be initialized. Using local fallback.", error);
-        announceFirebaseReady(false, "local");
+        console.warn("Firebase could not be initialized.", error);
+        window.ScholynFirebase = localDevelopment ? createLocalFirebaseService() : null;
+        announceFirebaseReady(false, localDevelopment ? "local-test" : "unavailable");
     }
 }
 
@@ -97,6 +100,7 @@ function createCloudFirebaseService(context) {
         isEnabled: () => true,
 
         async registerUser({ role, email, password, profile }) {
+            assertSelfServiceRole(role);
             if (!email || !password) {
                 throw new Error("Email and password are required.");
             }
@@ -155,6 +159,7 @@ function createCloudFirebaseService(context) {
         },
 
         async completeProfile({ role, profile }) {
+            assertSelfServiceRole(role);
             const user = auth.currentUser || await waitForAuthUser(authModule, auth);
 
             if (!user) {
@@ -166,6 +171,7 @@ function createCloudFirebaseService(context) {
             await authModule.updateProfile(user, { displayName }).catch(() => {});
 
             const existingProfile = await getUserProfileSafely(this, user.uid, email) || {};
+            assertSelfServiceRole(role, existingProfile.role);
             const payload = sanitizeForFirestore({
                 ...existingProfile,
                 ...profile,
@@ -369,14 +375,19 @@ function createCloudFirebaseService(context) {
         },
 
         async saveDashboardStore(store) {
-            await setDoc(doc(db, firebaseCollections.dashboardStores, "main"), {
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login to save dashboard data.");
+            await setDoc(doc(db, firebaseCollections.dashboardStores, session.uid), {
                 ...sanitizeForFirestore(store),
+                ownerUid: session.uid,
                 updatedAt: serverTimestamp()
             }, { merge: true });
         },
 
         async getDashboardStore() {
-            const snapshot = await getDoc(doc(db, firebaseCollections.dashboardStores, "main"));
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login to load dashboard data.");
+            const snapshot = await getDoc(doc(db, firebaseCollections.dashboardStores, session.uid));
             if (!snapshot.exists()) return null;
             const data = normalizeFirestoreData(snapshot.data());
             delete data.updatedAt;
@@ -384,8 +395,11 @@ function createCloudFirebaseService(context) {
         },
 
         async saveCounselorRequest(payload) {
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before requesting guidance.");
             const request = sanitizeForFirestore({
                 ...payload,
+                ownerUid: session.uid,
                 createdAt: serverTimestamp(),
                 localCreatedAt: payload.createdAt || new Date().toISOString()
             });
@@ -401,8 +415,11 @@ function createCloudFirebaseService(context) {
         },
 
         async saveRecord(collectionName, payload) {
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before saving account data.");
             await addDoc(collection(db, collectionName), sanitizeForFirestore({
                 ...payload,
+                ownerUid: session.uid,
                 createdAt: serverTimestamp()
             }));
         }
@@ -415,6 +432,7 @@ function createLocalFirebaseService() {
         isEnabled: () => false,
 
         async registerUser({ role, email, password, profile }) {
+            assertSelfServiceRole(role);
             const users = readLocalList(LOCAL_AUTH_USERS_KEY);
             const existingIndex = users.findIndex(user => user.email?.toLowerCase() === String(email || "").toLowerCase());
 
@@ -428,7 +446,6 @@ function createLocalFirebaseService() {
                 uid,
                 role,
                 email,
-                password,
                 displayName,
                 subscriptionStatus: getDefaultSubscriptionStatus(role),
                 profile: {
@@ -447,7 +464,9 @@ function createLocalFirebaseService() {
         },
 
         async completeProfile({ role, profile }) {
+            assertSelfServiceRole(role);
             const session = await this.getCurrentSession();
+            assertSelfServiceRole(role, session?.role);
             const email = session?.email || profile.email || profile.officialEmail || profile.schoolEmail || "";
             const uid = session?.uid || createLocalId("user");
             const displayName = profile.displayName || profile.fullname || profile.schoolName || profile.universityName || email || "Scholyn User";
@@ -491,16 +510,12 @@ function createLocalFirebaseService() {
             return user;
         },
 
-        async signIn({ email, password }) {
+        async signIn({ email }) {
             const users = readLocalList(LOCAL_AUTH_USERS_KEY);
             const user = users.find(item => item.email?.toLowerCase() === String(email || "").toLowerCase());
 
             if (!user) {
                 throw new Error("No account found for this email. Please create a new account first.");
-            }
-
-            if (user.password && password && user.password !== password) {
-                throw new Error("Incorrect password for local test account.");
             }
 
             saveLocalSession(user);
@@ -572,12 +587,16 @@ function createLocalFirebaseService() {
         },
 
         async saveDashboardStore(store) {
-            localStorage.setItem(LOCAL_DASHBOARD_STORE_KEY, JSON.stringify(store));
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login to save dashboard data.");
+            localStorage.setItem(`${LOCAL_DASHBOARD_STORE_KEY}.${session.uid}`, JSON.stringify({ ...store, ownerUid: session.uid }));
         },
 
         async getDashboardStore() {
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login to load dashboard data.");
             try {
-                return JSON.parse(localStorage.getItem(LOCAL_DASHBOARD_STORE_KEY) || "null");
+                return JSON.parse(localStorage.getItem(`${LOCAL_DASHBOARD_STORE_KEY}.${session.uid}`) || "null");
             }
             catch (error) {
                 return null;
@@ -585,16 +604,20 @@ function createLocalFirebaseService() {
         },
 
         async saveCounselorRequest(payload) {
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before requesting guidance.");
             const key = payload.actionType === "message" ? LOCAL_COUNSELOR_MESSAGE_KEY : LOCAL_COUNSELOR_BOOKING_KEY;
             const items = readLocalList(key);
-            items.unshift(payload);
+            items.unshift({ ...payload, ownerUid: session.uid });
             localStorage.setItem(key, JSON.stringify(items));
         },
 
         async saveRecord(collectionName, payload) {
+            const session = await this.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before saving account data.");
             const key = `scholynCollection.${collectionName}.v1`;
             const items = readLocalList(key);
-            items.unshift({ ...payload, id: payload.id || createLocalId(collectionName) });
+            items.unshift({ ...payload, ownerUid: session.uid, id: payload.id || createLocalId(collectionName) });
             localStorage.setItem(key, JSON.stringify(items));
         }
     };
@@ -732,6 +755,7 @@ function mergeSavedCareer(items, career) {
 }
 
 function upsertLocalUser(session) {
+    const { password, passwordHash, salt, ...safeSession } = session || {};
     const users = readLocalList(LOCAL_AUTH_USERS_KEY);
     const existingIndex = users.findIndex(user =>
         user.uid === session.uid ||
@@ -739,13 +763,14 @@ function upsertLocalUser(session) {
     );
 
     if (existingIndex >= 0) {
+        const { password: oldPassword, passwordHash: oldHash, salt: oldSalt, ...safeExisting } = users[existingIndex] || {};
         users[existingIndex] = {
-            ...users[existingIndex],
-            ...session
+            ...safeExisting,
+            ...safeSession
         };
     }
     else {
-        users.unshift(session);
+        users.unshift(safeSession);
     }
 
     localStorage.setItem(LOCAL_AUTH_USERS_KEY, JSON.stringify(users));
@@ -771,10 +796,39 @@ function getRoleCollection(role) {
 }
 
 function saveLocalSession(session) {
+    const { password, passwordHash, salt, ...safeSession } = session || {};
     localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({
-        ...withoutFirestoreSentinels(session),
+        ...withoutFirestoreSentinels(safeSession),
         createdAt: new Date().toISOString()
     }));
+}
+
+function assertSelfServiceRole(role, existingRole = "") {
+    const normalized = String(role || "").toLowerCase();
+    const current = String(existingRole || "").toLowerCase();
+    if (!["student", "school", "counselor"].includes(normalized)) {
+        throw new Error("This account role requires administrator provisioning.");
+    }
+    if (current && current !== normalized) {
+        throw new Error("Account roles cannot be changed from the browser.");
+    }
+}
+
+function purgeLegacyLocalPasswords() {
+    try {
+        const users = JSON.parse(localStorage.getItem(LOCAL_AUTH_USERS_KEY) || "[]");
+        if (!Array.isArray(users)) return;
+        const cleaned = users.map(({ password, passwordHash, salt, ...user }) => user);
+        localStorage.setItem(LOCAL_AUTH_USERS_KEY, JSON.stringify(cleaned));
+        const session = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
+        if (session) {
+            const { password, passwordHash, salt, ...safeSession } = session;
+            localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(safeSession));
+        }
+    }
+    catch (error) {
+        console.warn("Could not clean legacy local test credentials.", error);
+    }
 }
 
 function readLocalList(key) {
