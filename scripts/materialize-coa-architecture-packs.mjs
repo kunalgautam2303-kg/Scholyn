@@ -90,6 +90,7 @@ for (const seedFile of seedFiles) {
       "affiliation key resolves through the audited config",
       "code-specific affiliation overrides are applied where configured",
       "code-specific canonical ID overrides merge university rows where configured",
+      "code-specific canonical display-name overrides disambiguate same-name campuses while retaining source aliases",
       "India-only scope",
       "volatile approval, intake, fee and outcome claims omitted",
       "deterministic generated source and audit output"
@@ -112,18 +113,20 @@ function materializeRow(row, seedFile, index) {
   if (!Array.isArray(row) || row.length < 6) {
     throw new Error(`${seedFile}: row ${index + 1} must contain serial, code, name, city, state and affiliation key.`);
   }
-  const [serial, code, name, city, state, affiliationKey, explicitId] = row;
+  const [serial, code, sourceName, city, state, affiliationKey, explicitId] = row;
   const affiliation = config.affiliationOverridesByCode?.[code] || config.affiliations?.[affiliationKey];
+  const canonicalName = config.nameOverridesByCode?.[code] || sourceName;
   if (!affiliation) throw new Error(`${seedFile}: unknown affiliation key ${affiliationKey} at row ${index + 1}.`);
   if (!Number.isInteger(serial) || serial < 1) throw new Error(`${seedFile}: invalid serial at row ${index + 1}.`);
   if (!/^[A-Z]{2,3}\d+[A-Z]?$/.test(String(code))) throw new Error(`${seedFile}: invalid COA code ${code}.`);
-  if (![name, city, state].every(value => typeof value === "string" && value.trim())) {
+  if (![sourceName, canonicalName, city, state].every(value => typeof value === "string" && value.trim())) {
     throw new Error(`${seedFile}: missing identity or location field at row ${index + 1}.`);
   }
 
   return {
-    id: config.idOverridesByCode?.[code] || explicitId || slugify(name),
-    name,
+    id: config.idOverridesByCode?.[code] || explicitId || slugify(canonicalName),
+    name: canonicalName,
+    ...(canonicalName !== sourceName ? { aliases: [sourceName] } : {}),
     type: "Architecture Institution",
     category: "COA Architecture Institution",
     city,
