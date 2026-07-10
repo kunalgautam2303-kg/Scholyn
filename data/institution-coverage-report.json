@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T09:08:39.939Z",
+  "generatedAt": "2026-07-10T09:21:20.129Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 63,
-  "rawSourceRecordCount": 936,
-  "uniqueSourceRecordCount": 919,
-  "publicMasterRecordCount": 781,
+  "sourceFileCount": 64,
+  "rawSourceRecordCount": 976,
+  "uniqueSourceRecordCount": 957,
+  "publicMasterRecordCount": 819,
   "internalOnlyMasterRecordCount": 138,
-  "duplicateIdCount": 16,
+  "duplicateIdCount": 18,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -542,6 +542,15 @@
       "batch": 4
     },
     {
+      "file": "institution-overrides-medical-colleges-batch-5.json",
+      "count": 40,
+      "status": "registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-5",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 5
+    },
+    {
       "file": "institution-overrides-law-colleges-batch-1.json",
       "count": 38,
       "status": "registry-source-limited",
@@ -579,7 +588,7 @@
     }
   ],
   "byState": {
-    "Andhra Pradesh": 23,
+    "Andhra Pradesh": 39,
     "Arunachal Pradesh": 1,
     "Assam": 23,
     "Bihar": 25,
@@ -594,7 +603,7 @@
     "Jammu and Kashmir": 16,
     "Jharkhand": 11,
     "Karnataka": 76,
-    "Kerala": 25,
+    "Kerala": 33,
     "Madhya Pradesh": 48,
     "Maharashtra": 63,
     "Manipur": 1,
@@ -606,7 +615,7 @@
     "Rajasthan": 58,
     "Sikkim": 1,
     "Tamil Nadu": 69,
-    "Telangana": 22,
+    "Telangana": 36,
     "Tripura": 3,
     "Uttar Pradesh": 54,
     "Uttarakhand": 20,
@@ -619,7 +628,7 @@
     "Government Design Institute": 1,
     "Institute of National Importance": 105,
     "Law College": 106,
-    "Medical College": 141,
+    "Medical College": 179,
     "National Law University": 26,
     "Off-centre NLU Campus": 1,
     "Private Design Institute": 13,
@@ -646,7 +655,7 @@
     "NIPER": 7,
     "NLU": 26,
     "NLU Campus": 1,
-    "NMC Medical College": 141,
+    "NMC Medical College": 179,
     "Private Deemed-to-be University": 21,
     "Private University": 117,
     "Public Deemed-to-be University": 4,
@@ -681,10 +690,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 735
+    "source-limited": 773
   },
   "byIndexableFlag": {
-    "public": 781,
+    "public": 819,
     "internalOnly": 138
   },
   "duplicateIds": [
@@ -781,10 +790,24 @@
       ]
     },
     {
+      "id": "government-medical-college-kottayam",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-2.json",
+        "institution-overrides-medical-colleges-batch-5.json"
+      ]
+    },
+    {
       "id": "jogesh-chandra-chaudhuri-law-college",
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
         "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "siddhartha-medical-college-vijayawada",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-2.json",
+        "institution-overrides-medical-colleges-batch-5.json"
       ]
     },
     {
