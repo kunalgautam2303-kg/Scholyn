@@ -1,12 +1,12 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T12:07:40.693Z",
+  "generatedAt": "2026-07-10T12:11:57.511Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 77,
-  "rawSourceRecordCount": 1496,
-  "uniqueSourceRecordCount": 1473,
-  "publicMasterRecordCount": 1335,
+  "sourceFileCount": 78,
+  "rawSourceRecordCount": 1536,
+  "uniqueSourceRecordCount": 1513,
+  "publicMasterRecordCount": 1375,
   "internalOnlyMasterRecordCount": 138,
   "duplicateIdCount": 22,
   "sourceFiles": [
@@ -702,6 +702,15 @@
       "sourceFamily": "professionalInstitutions",
       "mergePriority": 420,
       "batch": 8
+    },
+    {
+      "file": "institution-overrides-architecture-institutions-batch-9.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-9",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 9
     }
   ],
   "byState": {
@@ -732,14 +741,14 @@
     "Rajasthan": 71,
     "Sikkim": 1,
     "Tamil Nadu": 155,
-    "Telangana": 40,
+    "Telangana": 49,
     "Tripura": 3,
-    "Uttar Pradesh": 79,
-    "Uttarakhand": 25,
-    "West Bengal": 52
+    "Uttar Pradesh": 99,
+    "Uttarakhand": 28,
+    "West Bengal": 60
   },
   "byType": {
-    "Architecture Institution": 320,
+    "Architecture Institution": 360,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
@@ -764,7 +773,7 @@
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
-    "COA Architecture Institution": 320,
+    "COA Architecture Institution": 360,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -809,10 +818,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1289
+    "source-limited": 1329
   },
   "byIndexableFlag": {
-    "public": 1335,
+    "public": 1375,
     "internalOnly": 138
   },
   "duplicateIds": [
