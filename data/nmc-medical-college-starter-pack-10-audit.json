@@ -1,0 +1,19 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/institution-overrides-medical-colleges-batch-10.json",
+  "recordCount": 40,
+  "stateCounts": {"Odisha":15,"Haryana":8,"Punjab":7,"Uttarakhand":5,"Jharkhand":3,"Himachal Pradesh":2},
+  "sources": [
+    {"authority":"Directorate of Medical Education and Training, Government of Odisha","url":"https://dmetodisha.gov.in/","role":"state medical-education discovery source"},
+    {"authority":"Directorate of Medical Education and Research, Government of Haryana","url":"https://dmer.haryana.gov.in/","role":"state medical-education discovery source"},
+    {"authority":"Baba Farid University of Health Sciences, Punjab","url":"https://bfuhs.ac.in/","role":"health-university and counselling discovery source"},
+    {"authority":"H.N.B. Uttarakhand Medical Education University","url":"https://hnbumu.ac.in/","role":"health-university affiliation and counselling source"},
+    {"authority":"Department of Health, Medical Education and Family Welfare, Government of Jharkhand","url":"https://jharkhand.gov.in/health","role":"state medical-education discovery source"},
+    {"authority":"Atal Medical and Research University, Himachal Pradesh","url":"https://amruhp.ac.in/","role":"state health-university and counselling source"},
+    {"authority":"National Medical Commission","url":"https://www.nmc.org.in/information-desk/college-and-course-search/","role":"required regulator re-verification source"}
+  ],
+  "publicationControls": {"indexFirstDiscovery":true,"reviewStatus":"source-limited","officialInstitutionWebsiteRequiredForEnrichment":true,"nmcRecognitionVerificationRequired":true,"programmeAndIntakeVerificationRequired":true,"feeAndCounsellingVerificationRequired":true},
+  "omittedClaims": ["recognition status","approved intake or seat count","fees","bond or stipend","attached hospital capacity","rankings","placements","institution website claims not independently verified"],
+  "qualityChecks": ["exactly 40 unique record IDs","state distribution 15/8/7/5/3/2","no unverified officialWebsite field","NMC regulator source present on every record","volatile claims prohibited by automated tests","canonical public names checked across medical packs 1 through 10","detail fallback loads medical packs 1 through 10"]
+}

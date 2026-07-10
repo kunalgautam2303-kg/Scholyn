@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-const medicalPackFiles = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(number => `data/institution-overrides-medical-colleges-batch-${number}.json`);
+const medicalPackFiles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(number => `data/institution-overrides-medical-colleges-batch-${number}.json`);
 const lawPackFiles = [
   "data/institution-overrides-law-colleges-batch-1.json",
   "data/institution-overrides-law-colleges-batch-2.json",
@@ -16,7 +16,8 @@ const medicalPackExpectations = new Map([
   [6, { Assam: 8, Karnataka: 16, Maharashtra: 16 }],
   [7, { "Tamil Nadu": 15, Gujarat: 15, "Uttar Pradesh": 10 }],
   [8, { "Tamil Nadu": 15, Gujarat: 10, "Uttar Pradesh": 15 }],
-  [9, { "West Bengal": 24, Chhattisgarh: 10, "Jammu and Kashmir": 6 }]
+  [9, { "West Bengal": 24, Chhattisgarh: 10, "Jammu and Kashmir": 6 }],
+  [10, { Odisha: 15, Haryana: 8, Punjab: 7, Uttarakhand: 5, Jharkhand: 3, "Himachal Pradesh": 2 }]
 ]);
 
 for (const [packNumber, expectedStateCounts] of medicalPackExpectations) {
@@ -101,7 +102,7 @@ test("source-limited law pack 3 does not make volatile claims", async () => {
   prohibitedKeys.forEach(key => assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent until official verification`));
 });
 
-test("public medical college names use one canonical id across all nine medical packs", async () => {
+test("public medical college names use one canonical id across all ten medical packs", async () => {
   const collisions = await findPublicNameCollisions(medicalPackFiles);
   assert.deepEqual(collisions, []);
 });
@@ -129,7 +130,7 @@ test("directory labels regulator fallbacks and detail fallback covers current me
   assert.match(transparency, /\["nmc\.org\.in", "NMC Registry"\]/);
   assert.match(transparency, /officialIsRegistryFallback/);
   assert.match(transparency, /Source & Verification/);
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-medical-colleges-batch", 9\)/);
+  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-medical-colleges-batch", 10\)/);
   assert.match(fallback, /addBatchFiles\(files, "institution-overrides-law-colleges-batch", 3\)/);
   assert.match(fallback, /institution-overrides-law-colleges-batch-3-tamil-nadu\.json/);
 });
