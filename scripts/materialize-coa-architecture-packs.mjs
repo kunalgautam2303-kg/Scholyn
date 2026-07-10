@@ -88,6 +88,7 @@ for (const seedFile of seedFiles) {
       "unique COA institution code in every materialized pack",
       "unique directory serial in every materialized pack",
       "affiliation key resolves through the audited config",
+      "code-specific affiliation overrides are applied where configured",
       "India-only scope",
       "volatile approval, intake, fee and outcome claims omitted",
       "deterministic generated source and audit output"
@@ -111,7 +112,7 @@ function materializeRow(row, seedFile, index) {
     throw new Error(`${seedFile}: row ${index + 1} must contain serial, code, name, city, state and affiliation key.`);
   }
   const [serial, code, name, city, state, affiliationKey, explicitId] = row;
-  const affiliation = config.affiliations?.[affiliationKey];
+  const affiliation = config.affiliationOverridesByCode?.[code] || config.affiliations?.[affiliationKey];
   if (!affiliation) throw new Error(`${seedFile}: unknown affiliation key ${affiliationKey} at row ${index + 1}.`);
   if (!Number.isInteger(serial) || serial < 1) throw new Error(`${seedFile}: invalid serial at row ${index + 1}.`);
   if (!/^[A-Z]{2,3}\d+[A-Z]?$/.test(String(code))) throw new Error(`${seedFile}: invalid COA code ${code}.`);
@@ -144,7 +145,7 @@ function materializeRow(row, seedFile, index) {
 }
 
 function formatPack(pack) {
-  const lines = [`${JSON.stringify({ meta: pack.meta }).slice(0, -1)},\"universities\":[`];
+  const lines = [`${JSON.stringify({ meta: pack.meta }).slice(0, -1)},"universities":[`];
   pack.universities.forEach((record, index) => {
     lines.push(`${JSON.stringify(record)}${index < pack.universities.length - 1 ? "," : ""}`);
   });
