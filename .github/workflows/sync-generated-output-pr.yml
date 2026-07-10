@@ -5,6 +5,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - "data/institution-overrides*.json"
+      - "data/coa-architecture-directory-*.json"
       - "assets/js/university-directory.js"
       - "assets/js/university-source-transparency.js"
       - "assets/js/university-detail-fallback.js"
@@ -16,10 +17,12 @@ on:
       - "scripts/check-institution-build-freshness.mjs"
       - "scripts/validate-institution-data.mjs"
       - "scripts/check-deprecated-university-sources.mjs"
+      - "scripts/materialize-coa-architecture-packs.mjs"
       - "scripts/stage-generated-output.sh"
       - "scripts/scholyn-seo/**"
       - "tests/institution-data.test.mjs"
       - "tests/institution-directory-sources.test.mjs"
+      - "tests/architecture-registry-packs.test.mjs"
       - "tests/generated-output-staging.test.mjs"
       - "tests/seo-system.test.mjs"
       - "package.json"
