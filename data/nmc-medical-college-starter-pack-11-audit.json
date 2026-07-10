@@ -1,0 +1,58 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/institution-overrides-medical-colleges-batch-11.json",
+  "recordCount": 40,
+  "stateCounts": {"Uttar Pradesh": 40},
+  "sourceSequence": {
+    "officialRegistry": "Atal Bihari Vajpayee Medical University Uttar Pradesh affiliated-college registry",
+    "registryUrl": "https://abvmuup.edu.in/affiliated-college.php",
+    "includedSerials": "1-42 excluding 3 and 23",
+    "excludedSerials": [
+      {"serial": 3, "institution": "Sanjay Gandhi Postgraduate Institute of Medical Sciences", "reason": "ABVMU registry does not list MBBS"},
+      {"serial": 23, "institution": "Post Graduate Institute of Child Health", "reason": "ABVMU registry does not list MBBS"}
+    ]
+  },
+  "regulatorReverification": {
+    "authority": "National Medical Commission",
+    "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+    "requiredBeforeEnrichment": true
+  },
+  "packComposition": {
+    "purpose": "Add new ABVMU MBBS discovery records and enrich already-covered Uttar Pradesh medical colleges through existing canonical Scholyn IDs.",
+    "canonicalIdReuse": true,
+    "duplicatePublicPagesAllowed": false
+  },
+  "publicationControls": {
+    "reviewStatus": "source-limited",
+    "officialWebsiteVerificationStatus": "pending",
+    "indexFirstDiscovery": true,
+    "currentNmcRecognitionVerificationRequired": true,
+    "programmeAndIntakeVerificationRequired": true,
+    "feeAndCounsellingVerificationRequired": true,
+    "hospitalAndOutcomeVerificationRequired": true
+  },
+  "omittedClaims": [
+    "seat count or approved intake displayed by ABVMU",
+    "current NMC recognition status",
+    "fees",
+    "bond amount",
+    "stipend",
+    "hospital bed capacity",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ],
+  "qualityChecks": [
+    "exactly 40 records",
+    "exact registry order with serials 3 and 23 excluded",
+    "all records are Uttar Pradesh MBBS discovery entries",
+    "canonical IDs reused for previously covered colleges",
+    "ABVMU source present on every record",
+    "NMC regulator source present on every record",
+    "no unverified officialWebsite field",
+    "volatile claims prohibited by automated tests",
+    "cross-pack canonical-name and ID validation",
+    "detail fallback extended through medical pack 11"
+  ]
+}
