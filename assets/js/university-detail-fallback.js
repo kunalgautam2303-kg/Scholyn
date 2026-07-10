@@ -111,6 +111,10 @@
         addBatchFiles(files, "institution-overrides-law-colleges-batch", 3);
         files.push("../data/institution-overrides-law-colleges-batch-3-tamil-nadu.json");
         addBatchFiles(files, "institution-overrides-architecture-institutions-batch", 1);
+        files.push(
+            "../data/institution-overrides-architecture-institutions-batch-2.json",
+            "../data/institution-overrides-architecture-institutions-batch-3.json"
+        );
         addBatchFiles(files, "institution-overrides-institutes-batch", 19);
         return files;
     }
