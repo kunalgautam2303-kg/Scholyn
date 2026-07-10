@@ -11,8 +11,15 @@
 - Added a dedicated audit file for NMC pack 3, including omitted-claim safeguards and the required official-verification pass.
 - Added NMC medical college starter pack 4 with 40 source-limited records across Madhya Pradesh, Rajasthan, Bihar and Odisha.
 - Added an NMC pack 4 audit that records source strength by state, omitted claims and the required institution-level verification pass.
+- Added NMC medical college starter pack 5 with 40 source-limited records across Andhra Pradesh, Kerala and Telangana.
+- Added an NMC pack 5 audit covering state-source strength, omitted claims and required NMC and institution-level verification.
+- Added NMC medical college starter pack 6 with 40 source-limited records across Assam, Karnataka and Maharashtra.
+- Added an NMC pack 6 audit covering state-source strength, omitted claims and required NMC and institution-level verification.
+- Added NMC medical college starter pack 7 with 40 source-limited records across Tamil Nadu, Gujarat and Uttar Pradesh.
+- Added an NMC pack 7 audit covering state-source strength, omitted claims, seven-pack canonical-name checks and detail-fallback coverage.
 - Added BCI law college starter pack 3 with 40 source-limited affiliated-college records: 27 from Tamil Nadu Dr. Ambedkar Law University and 13 from Karnataka State Law University.
 - Added a BCI pack 3 audit covering source strength, omitted claims, canonical-name controls and institution-level verification requirements.
+- Added `data/pci-pharmacy-source-access-audit.json` to block pharmacy-college ingestion until the official PCI approved-institution source is reliably retrievable.
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator registry sources.
 - Added automated tests for medical and law pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack specialist-college slug collisions.
 - Added a pull-request generated-output synchronization workflow that builds, validates and commits derived institution master, coverage, page and sitemap files to the source branch before merge.
@@ -24,9 +31,12 @@
 - Empty values in later source files no longer erase populated values from earlier verified records.
 - The institution GitHub workflow now validates, generates, checks freshness and runs institution-specific tests before committing generated outputs.
 - Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI and other regulator sources explicitly.
-- The institution detail fallback loader now covers all four medical-college packs and all three law-college packs, including the Tamil Nadu companion file.
+- The institution detail fallback loader now covers all seven medical-college packs and all three law-college packs, including the Tamil Nadu companion file.
+- Medical pack integrity tests now cover packs 4 through 7 and canonical public names across all seven medical packs.
+- Corrected a release-control gap where packs 5 and 6 had been added to the master data but the emergency detail fallback and specialist-pack tests still stopped at pack 4.
 - Medical and law college tests now enforce one canonical public name and ID across all active specialist packs.
 - The former combined Chennai Dr. Ambedkar Government Law College record is now internal-only and explicitly superseded by the current Pattarai Perambudur and Pudupakkam campus records.
+- PCI pharmacy-college ingestion is formally blocked instead of falling back to an aggregator for regulator approval evidence.
 - Pull-request quality checks report generated drift without failing valid source changes; the dedicated same-branch sync workflow owns pre-merge generated-output commits, and the main workflow remains a recovery safeguard.
 - Consolidated the duplicate School of Excellence in Law, Tamil Nadu Dr. Ambedkar Law University entry under one canonical institution ID so both earlier law batches merge into one public record.
 

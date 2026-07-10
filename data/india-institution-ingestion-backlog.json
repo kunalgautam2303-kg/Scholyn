@@ -7,7 +7,7 @@
     {"phase":1,"name":"National registry base","target":"Create internal registry records for all institutions from AISHE, UGC and regulator sources.","status":"in-progress","outputs":["institution id","official name","state","district","city","institution type","official website","regulator source","registry status"]},
     {"phase":2,"name":"Universities first","target":"Central, state, private, deemed-to-be, open and specialised universities.","status":"in-progress-four-large-state-packs-private-packs-1-3-and-deemed-pack-1-added","outputs":["courses","eligibility","admission process","official fee source","scholarship link","accreditation","official links"]},
     {"phase":3,"name":"Institutes of National Importance and national institute groups","target":"IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, NLU, SPA, FDDI, NIPER, ICAR national institutes and similar national groups.","status":"registry-bases-added-for-major-groups-including-fddi","outputs":["campus records","programmes","entrance route","admission link","fee link","review status"]},
-    {"phase":4,"name":"Technical and professional colleges","target":"AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.","status":"nmc-pack-4-bci-pack-3-added-remaining-regulator-lists-queued","outputs":["approval status","courses","intake where available","official fee source","counselling route"]},
+    {"phase":4,"name":"Technical and professional colleges","target":"AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.","status":"nmc-pack-7-bci-pack-3-added-pci-source-blocked-remaining-regulator-lists-queued","outputs":["approval status","courses","intake where available","official fee source","counselling route"]},
     {"phase":5,"name":"Affiliated colleges by state","target":"Government, aided, private, autonomous and affiliated colleges across all states and union territories.","status":"queued-after-regulator-ingestion","outputs":["affiliating university","courses","admission route","fee source","NAAC/NBA where applicable"]},
     {"phase":6,"name":"Publication quality pass","target":"Move records from registry-only/source-limited to approved only after all page sections are complete.","status":"ongoing","outputs":["approved reviewStatus","lastVerifiedAt","nextReviewAt","sitemap inclusion"]}
   ],
@@ -39,9 +39,15 @@
     {"name":"NMC medical college starter pack 2","count":40,"auditFile":"data/nmc-medical-college-starter-pack-2-audit.json","status":"registry-added-source-limited"},
     {"name":"NMC medical college starter pack 3","count":40,"auditFile":"data/nmc-medical-college-starter-pack-3-audit.json","status":"registry-added-source-limited"},
     {"name":"NMC medical college starter pack 4","count":40,"auditFile":"data/nmc-medical-college-starter-pack-4-audit.json","status":"registry-added-source-limited"},
+    {"name":"NMC medical college starter pack 5","count":40,"auditFile":"data/nmc-medical-college-starter-pack-5-audit.json","status":"registry-added-source-limited"},
+    {"name":"NMC medical college starter pack 6","count":40,"auditFile":"data/nmc-medical-college-starter-pack-6-audit.json","status":"registry-added-source-limited"},
+    {"name":"NMC medical college starter pack 7","count":40,"auditFile":"data/nmc-medical-college-starter-pack-7-audit.json","status":"registry-added-source-limited"},
     {"name":"BCI law college starter pack 1","count":38,"auditFile":"data/bci-law-college-starter-pack-1-audit.json","status":"registry-added-source-limited"},
     {"name":"BCI law college starter pack 2","count":40,"auditFile":"data/bci-law-college-starter-pack-2-audit.json","status":"registry-added-source-limited"},
     {"name":"BCI law college starter pack 3","count":40,"auditFile":"data/bci-law-college-starter-pack-3-audit.json","status":"registry-added-source-limited"}
+  ],
+  "blockedSources": [
+    {"name":"PCI pharmacy approved-institution registry","regulator":"Pharmacy Council of India","status":"blocked-official-source-access","auditFile":"data/pci-pharmacy-source-access-audit.json","rule":"Do not replace the unavailable official approval source with an aggregator list."}
   ],
   "activeBatchFamilies": [
     "data/institution-overrides.json",
@@ -50,7 +56,7 @@
     "data/institution-overrides-private-universities-batch-1.json through data/institution-overrides-private-universities-batch-3.json",
     "data/institution-overrides-deemed-universities-batch-1.json",
     "data/institution-overrides-fddi-institutes-batch-1.json",
-    "data/institution-overrides-medical-colleges-batch-1.json through data/institution-overrides-medical-colleges-batch-4.json",
+    "data/institution-overrides-medical-colleges-batch-1.json through data/institution-overrides-medical-colleges-batch-7.json",
     "data/institution-overrides-law-colleges-batch-1.json through data/institution-overrides-law-colleges-batch-3.json plus data/institution-overrides-law-colleges-batch-3-tamil-nadu.json",
     "data/institution-overrides-institutes-batch-1.json through data/institution-overrides-institutes-batch-19.json"
   ],
@@ -59,12 +65,12 @@
     "Public state university residual verification pack for any remaining northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science state universities not yet captured",
     "UGC private university residual pack for remaining northeastern and state-specific private universities not yet captured",
     "UGC deemed-to-be university registry pack 2 by state",
-    "NMC medical colleges residual pack 5 from current regulator and state government sources, followed by individual recognition, intake and affiliation verification",
-    "PCI pharmacy colleges pack 1 from official approval/source lists",
+    "NMC medical colleges residual pack 8 from current regulator and state government sources, followed by individual recognition, intake and affiliation verification",
     "INC nursing institutions from official approval/source lists",
     "COA architecture institutions from official approval/source lists",
     "NCTE teacher education institutions from official approval/source lists",
     "BCI law colleges pack 4 from additional current university affiliation and regulator sources",
+    "PCI pharmacy colleges pack 1 only after the official approved-institution source is reliably retrievable",
     "AICTE technical institutions by state after university registry stabilization",
     "State-wise affiliated college ingestion after regulator-backed college lists are ready"
   ],
@@ -74,7 +80,9 @@
     "npm run data:universities runs source checking, validation, master generation, coverage reporting and freshness validation.",
     "The GitHub workflow validates institution source data and tests merge precedence before committing generated master data.",
     "Medical and law batch tests enforce canonical public names across all active specialist packs.",
+    "Medical pack integrity tests cover packs 4 through 7 and the runtime detail fallback covers packs 1 through 7.",
     "Superseded public institution records must be retained as non-public migration markers with explicit replacement IDs.",
+    "Blocked official sources require a dated source-access audit and must never be replaced by an aggregator as approval evidence.",
     "Duplicate public pages must be avoided by merging records or setting duplicate markers indexable=false.",
     "Private, deemed, medical and professional college records must remain source-limited until current UGC/regulator/state listing and compliance status are verified."
   ]

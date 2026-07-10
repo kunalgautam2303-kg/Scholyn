@@ -1,12 +1,12 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T09:32:42.663Z",
+  "generatedAt": "2026-07-10T09:47:26.196Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 65,
-  "rawSourceRecordCount": 1016,
-  "uniqueSourceRecordCount": 996,
-  "publicMasterRecordCount": 858,
+  "sourceFileCount": 66,
+  "rawSourceRecordCount": 1056,
+  "uniqueSourceRecordCount": 1036,
+  "publicMasterRecordCount": 898,
   "internalOnlyMasterRecordCount": 138,
   "duplicateIdCount": 19,
   "sourceFiles": [
@@ -560,6 +560,15 @@
       "batch": 6
     },
     {
+      "file": "institution-overrides-medical-colleges-batch-7.json",
+      "count": 40,
+      "status": "registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-7",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 7
+    },
+    {
       "file": "institution-overrides-law-colleges-batch-1.json",
       "count": 38,
       "status": "registry-source-limited",
@@ -606,7 +615,7 @@
     "Dadra and Nagar Haveli and Daman and Diu": 2,
     "Delhi": 24,
     "Goa": 2,
-    "Gujarat": 44,
+    "Gujarat": 59,
     "Haryana": 41,
     "Himachal Pradesh": 14,
     "Jammu and Kashmir": 16,
@@ -623,10 +632,10 @@
     "Punjab": 20,
     "Rajasthan": 58,
     "Sikkim": 1,
-    "Tamil Nadu": 69,
+    "Tamil Nadu": 84,
     "Telangana": 36,
     "Tripura": 3,
-    "Uttar Pradesh": 54,
+    "Uttar Pradesh": 64,
     "Uttarakhand": 20,
     "West Bengal": 28
   },
@@ -637,7 +646,7 @@
     "Government Design Institute": 1,
     "Institute of National Importance": 105,
     "Law College": 106,
-    "Medical College": 218,
+    "Medical College": 258,
     "National Law University": 26,
     "Off-centre NLU Campus": 1,
     "Private Design Institute": 13,
@@ -664,7 +673,7 @@
     "NIPER": 7,
     "NLU": 26,
     "NLU Campus": 1,
-    "NMC Medical College": 218,
+    "NMC Medical College": 258,
     "Private Deemed-to-be University": 21,
     "Private University": 117,
     "Public Deemed-to-be University": 4,
@@ -699,10 +708,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 812
+    "source-limited": 852
   },
   "byIndexableFlag": {
-    "public": 858,
+    "public": 898,
     "internalOnly": 138
   },
   "duplicateIds": [
