@@ -14,6 +14,7 @@ test("generated-output staging succeeds when optional directories are missing", 
   try {
     await writeFile(path.join(fixture, "data", "universities.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, "data", "aishe", "enrichment-queue.json"), '{"matched":["updated"]}\n');
     await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":["updated"]}\n');
     await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex>updated</sitemapindex>\n");
 
@@ -22,6 +23,7 @@ test("generated-output staging succeeds when optional directories are missing", 
 
     assert.deepEqual(staged, [
       ".seo/seo-manifest.json",
+      "data/aishe/enrichment-queue.json",
       "data/institution-coverage-report.json",
       "data/universities.json",
       "sitemap.xml"
@@ -52,12 +54,13 @@ test("generated-output staging captures deleted generated directories and sitema
 
 async function createFixture({ includeGeneratedDirectory = false } = {}) {
   const fixture = await mkdtemp(path.join(os.tmpdir(), "scholyn-generated-stage-"));
-  await mkdir(path.join(fixture, "data"), { recursive: true });
+  await mkdir(path.join(fixture, "data", "aishe"), { recursive: true });
   await mkdir(path.join(fixture, ".seo"), { recursive: true });
   await mkdir(path.join(fixture, "scripts"), { recursive: true });
   await copyFile(stagingScript, path.join(fixture, "scripts", "stage-generated-output.sh"));
   await writeFile(path.join(fixture, "data", "universities.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":1}\n');
+  await writeFile(path.join(fixture, "data", "aishe", "enrichment-queue.json"), '{"matched":[]}\n');
   await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":[]}\n');
   await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex></sitemapindex>\n");
 

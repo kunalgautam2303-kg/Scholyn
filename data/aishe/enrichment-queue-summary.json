@@ -1,0 +1,3215 @@
+{
+  "status": "operations-summary-only",
+  "generatedAt": "2026-07-10T14:26:10.952Z",
+  "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
+  "sourceQueue": "data/aishe/enrichment-queue.json",
+  "sourceBoundary": {
+    "aisheSource": {
+      "name": "AISHE Higher Education Institution Directory",
+      "owner": "Department of Higher Education, Ministry of Education, Government of India",
+      "url": "https://dashboard.aishe.gov.in/hedirectory/",
+      "latestClosedSurvey": 2024,
+      "retrievedAt": "2026-07-09T10:46:46.283Z",
+      "semantics": "Live AISHE-registered directory entries; not a claim that every field was submitted or verified in a final survey report."
+    },
+    "curatedSource": "data/universities.json",
+    "matchingPolicy": "Only exact AISHE code, exact normalized official website host, or exact normalized name plus state can create a candidate match. Fuzzy matching is prohibited.",
+    "publicationPolicy": "Queue generation never changes public records, reviewStatus, indexable status, entity pages or sitemaps."
+  },
+  "counts": {
+    "curatedRecords": 1416,
+    "aisheRegistryRecords": 71841,
+    "exactMatchedCuratedRecords": 600,
+    "ambiguousCuratedRecords": 188,
+    "unmatchedCuratedRecords": 628,
+    "publicMatchedRecords": 600,
+    "priorityP0": 135,
+    "priorityP1": 460,
+    "priorityP2": 5,
+    "priorityP3": 0,
+    "ambiguousQueueEntries": 177
+  },
+  "signalCounts": {
+    "exact-normalized-name-state": 384,
+    "exact-official-website-host": 349
+  },
+  "missingFieldCounts": {
+    "contactOrLocationDetails": 600,
+    "facilities": 600,
+    "nextReviewAt": 600,
+    "officialFeeSource": 600,
+    "placementsOrOutcomes": 596,
+    "scholarships": 596,
+    "admissionProcess": 590,
+    "coursesOrProgrammes": 590,
+    "officialAdmissionsLink": 590,
+    "accreditationOrApproval": 386,
+    "officialWebsite": 239
+  },
+  "finalization": {
+    "duplicateAisheCodesQuarantined": 9,
+    "policy": "A single AISHE identity cannot remain matched to more than one curated Scholyn record."
+  },
+  "previewLimits": {
+    "topPriority": 50,
+    "ambiguous": 25,
+    "unmatchedPublic": 25
+  },
+  "topPriority": [
+    {
+      "curatedId": "school-of-planning-and-architecture-bhopal",
+      "curatedName": "School of Planning and Architecture Bhopal",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-0626",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 244,
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify the institution official website and identity before any field enrichment."
+    },
+    {
+      "curatedId": "adichunchanagiri-university",
+      "curatedName": "Adichunchanagiri University",
+      "curatedState": "Karnataka",
+      "aisheCode": "U-0971",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "ahmedabad-university",
+      "curatedName": "Ahmedabad University",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-0122",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-bhopal",
+      "curatedName": "All India Institute of Medical Sciences Bhopal",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-0687",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-guwahati",
+      "curatedName": "All India Institute of Medical Sciences Guwahati",
+      "curatedState": "Assam",
+      "aisheCode": "U-1107",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-jodhpur",
+      "curatedName": "All India Institute of Medical Sciences Jodhpur",
+      "curatedState": "Rajasthan",
+      "aisheCode": "U-0689",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-madurai",
+      "curatedName": "All India Institute of Medical Sciences Madurai",
+      "curatedState": "Tamil Nadu",
+      "aisheCode": "U-1304",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-mangalagiri",
+      "curatedName": "All India Institute of Medical Sciences Mangalagiri",
+      "curatedState": "Andhra Pradesh",
+      "aisheCode": "U-0961",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-nagpur",
+      "curatedName": "All India Institute of Medical Sciences Nagpur",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-1051",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-new-delhi",
+      "curatedName": "All India Institute of Medical Sciences New Delhi",
+      "curatedState": "Delhi",
+      "aisheCode": "U-0096",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-patna",
+      "curatedName": "All India Institute of Medical Sciences Patna",
+      "curatedState": "Bihar",
+      "aisheCode": "U-0686",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-raipur",
+      "curatedName": "All India Institute of Medical Sciences Raipur",
+      "curatedState": "Chhattisgarh",
+      "aisheCode": "U-0690",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-rajkot",
+      "curatedName": "All India Institute of Medical Sciences Rajkot",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-1191",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "aiims-rishikesh",
+      "curatedName": "All India Institute of Medical Sciences Rishikesh",
+      "curatedState": "Uttarakhand",
+      "aisheCode": "U-0691",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "asbm-university",
+      "curatedName": "ASBM University",
+      "curatedState": "Odisha",
+      "aisheCode": "U-1110",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "ashoka-university",
+      "curatedName": "Ashoka University",
+      "curatedState": "Haryana",
+      "aisheCode": "U-0744",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "assam-science-and-technology-university",
+      "curatedName": "Assam Science and Technology University",
+      "curatedState": "Assam",
+      "aisheCode": "U-0673",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "atal-medical-and-research-university",
+      "curatedName": "Atal Medical and Research University",
+      "curatedState": "Himachal Pradesh",
+      "aisheCode": "U-1136",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "atlas-skilltech-university",
+      "curatedName": "ATLAS SkillTech University",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-1145",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "bikash-bharati-law-college",
+      "curatedName": "Bikash Bharati Law College",
+      "curatedState": "West Bengal",
+      "aisheCode": "C-11980",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "binod-bihari-mahto-koyalanchal-university",
+      "curatedName": "Binod Bihari Mahto Koyalanchal University",
+      "curatedState": "Jharkhand",
+      "aisheCode": "U-0978",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "bml-munjal-university",
+      "curatedName": "BML Munjal University",
+      "curatedState": "Haryana",
+      "aisheCode": "U-0735",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "cluster-university-srinagar",
+      "curatedName": "Cluster University Srinagar",
+      "curatedState": "Jammu and Kashmir",
+      "aisheCode": "U-0909",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "cooch-behar-panchanan-barma-university",
+      "curatedName": "Cooch Behar Panchanan Barma University",
+      "curatedState": "West Bengal",
+      "aisheCode": "U-0787",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "cotton-university",
+      "curatedName": "Cotton University",
+      "curatedState": "Assam",
+      "aisheCode": "U-0675",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "damodaram-sanjivayya-national-law-university",
+      "curatedName": "Damodaram Sanjivayya National Law University",
+      "curatedState": "Andhra Pradesh",
+      "aisheCode": "U-0002",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "dayananda-sagar-university",
+      "curatedName": "Dayananda Sagar University",
+      "curatedState": "Karnataka",
+      "aisheCode": "U-0856",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "delhi-pharmaceutical-sciences-and-research-university",
+      "curatedName": "Delhi Pharmaceutical Sciences and Research University",
+      "curatedState": "Delhi",
+      "aisheCode": "U-0853",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "delhi-technological-university",
+      "curatedName": "Delhi Technological University",
+      "curatedState": "Delhi",
+      "aisheCode": "U-0098",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "dhanalakshmi-srinivasan-university",
+      "curatedName": "Dhanalakshmi Srinivasan University",
+      "curatedState": "Tamil Nadu",
+      "aisheCode": "U-1141",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "dhanamanjuri-university",
+      "curatedName": "Dhanamanjuri University",
+      "curatedState": "Manipur",
+      "aisheCode": "U-1058",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "dharmashastra-national-law-university",
+      "curatedName": "Dharmashastra National Law University",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-0958",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "dr-br-ambedkar-national-law-university",
+      "curatedName": "Dr. B. R. Ambedkar National Law University",
+      "curatedState": "Haryana",
+      "aisheCode": "U-1070",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "dr-rajendra-prasad-national-law-university",
+      "curatedName": "Dr. Rajendra Prasad National Law University",
+      "curatedState": "Uttar Pradesh",
+      "aisheCode": "U-1376",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "flame-university",
+      "curatedName": "FLAME University",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-1181",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "galgotias-university",
+      "curatedName": "Galgotias University",
+      "curatedState": "Uttar Pradesh",
+      "aisheCode": "U-0643",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "gangadhar-meher-university",
+      "curatedName": "Gangadhar Meher University",
+      "curatedState": "Odisha",
+      "aisheCode": "U-0852",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "government-law-college-thrissur",
+      "curatedName": "Government Law College Thrissur",
+      "curatedState": "Kerala",
+      "aisheCode": "C-8211",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "gujarat-biotechnology-university",
+      "curatedName": "Gujarat Biotechnology University",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-1135",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "gujarat-maritime-university",
+      "curatedName": "Gujarat Maritime University",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-1036",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "guru-gobind-singh-indraprastha-university",
+      "curatedName": "Guru Gobind Singh Indraprastha University",
+      "curatedState": "Delhi",
+      "aisheCode": "U-0099",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "guru-ravidas-ayurved-university",
+      "curatedName": "Guru Ravidas Ayurved University",
+      "curatedState": "Punjab",
+      "aisheCode": "U-0660",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iihmr-university",
+      "curatedName": "IIHMR University",
+      "curatedState": "Rajasthan",
+      "aisheCode": "U-0851",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-ahmedabad",
+      "curatedName": "Indian Institute of Management Ahmedabad",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-1016",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-amritsar",
+      "curatedName": "Indian Institute of Management Amritsar",
+      "curatedState": "Punjab",
+      "aisheCode": "U-1001",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-bangalore",
+      "curatedName": "Indian Institute of Management Bangalore",
+      "curatedState": "Karnataka",
+      "aisheCode": "U-1014",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-bodh-gaya",
+      "curatedName": "Indian Institute of Management Bodh Gaya",
+      "curatedState": "Bihar",
+      "aisheCode": "U-1006",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-indore",
+      "curatedName": "Indian Institute of Management Indore",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-1012",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-kashipur",
+      "curatedName": "Indian Institute of Management Kashipur",
+      "curatedState": "Uttarakhand",
+      "aisheCode": "U-1009",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-kozhikode",
+      "curatedName": "Indian Institute of Management Kozhikode",
+      "curatedState": "Kerala",
+      "aisheCode": "U-1013",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    }
+  ],
+  "ambiguousPreview": [
+    {
+      "curatedId": "acharya-nagarjuna-university",
+      "curatedName": "Acharya Nagarjuna University",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32637",
+          "name": "University College of Arts, Commerce and Law",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32742",
+          "name": "University Collge of Sciences",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "acharya-nagarjuna-university-college-of-law",
+      "curatedName": "Acharya Nagarjuna University College of Law",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32637",
+          "name": "University College of Arts, Commerce and Law",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32742",
+          "name": "University Collge of Sciences",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "adikavi-nannaya-university",
+      "curatedName": "Adikavi Nannaya University",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0005",
+          "name": "Adikavi Nannaya University, Rajahmundry, East Godawari",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24461",
+          "name": "AKNU Campus, T.P.Gudem",
+          "state": "Andhra Pradesh",
+          "district": "West Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24165",
+          "name": "AKNU M.S.N. CAMPUS, KKD",
+          "state": "Andhra Pradesh",
+          "district": "Kakinada",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55112",
+          "name": "University College of Education",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55113",
+          "name": "University College of Engineering",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55114",
+          "name": "University College of Science and Technology",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amity-law-school-jaipur",
+      "curatedName": "Amity Law School Jaipur",
+      "curatedState": "Rajasthan",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32843",
+          "name": "Amity Institute of Education",
+          "state": "Delhi",
+          "district": "South",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32867",
+          "name": "Amity Law School",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32871",
+          "name": "Amity School of Engineering & Technology",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0779",
+          "name": "AMITY UNIVERSITY",
+          "state": "West Bengal",
+          "district": "North 24 Parganas",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1186",
+          "name": "AMITY UNIVERSITY",
+          "state": "Punjab",
+          "district": "S.A.S Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1294",
+          "name": "AMITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Rural",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0155",
+          "name": "Amity University Haryana, Gurgaon",
+          "state": "Haryana",
+          "district": "Gurugram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0995",
+          "name": "AMITY UNIVERSITY MUMBAI",
+          "state": "Maharashtra",
+          "district": "Raigad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0964",
+          "name": "AMITY UNIVERSITY PATNA",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0388",
+          "name": "Amity University Rajasthan, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amity-law-school-noida",
+      "curatedName": "Amity Law School Noida",
+      "curatedState": "Uttar Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32843",
+          "name": "Amity Institute of Education",
+          "state": "Delhi",
+          "district": "South",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32867",
+          "name": "Amity Law School",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32871",
+          "name": "Amity School of Engineering & Technology",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0779",
+          "name": "AMITY UNIVERSITY",
+          "state": "West Bengal",
+          "district": "North 24 Parganas",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1186",
+          "name": "AMITY UNIVERSITY",
+          "state": "Punjab",
+          "district": "S.A.S Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1294",
+          "name": "AMITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Rural",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0155",
+          "name": "Amity University Haryana, Gurgaon",
+          "state": "Haryana",
+          "district": "Gurugram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0995",
+          "name": "AMITY UNIVERSITY MUMBAI",
+          "state": "Maharashtra",
+          "district": "Raigad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0964",
+          "name": "AMITY UNIVERSITY PATNA",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0388",
+          "name": "Amity University Rajasthan, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amity-university-chhattisgarh",
+      "curatedName": "Amity University Chhattisgarh",
+      "curatedState": "Chhattisgarh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32843",
+          "name": "Amity Institute of Education",
+          "state": "Delhi",
+          "district": "South",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32867",
+          "name": "Amity Law School",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32871",
+          "name": "Amity School of Engineering & Technology",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0779",
+          "name": "AMITY UNIVERSITY",
+          "state": "West Bengal",
+          "district": "North 24 Parganas",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1186",
+          "name": "AMITY UNIVERSITY",
+          "state": "Punjab",
+          "district": "S.A.S Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1294",
+          "name": "AMITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Rural",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0155",
+          "name": "Amity University Haryana, Gurgaon",
+          "state": "Haryana",
+          "district": "Gurugram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0995",
+          "name": "AMITY UNIVERSITY MUMBAI",
+          "state": "Maharashtra",
+          "district": "Raigad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0964",
+          "name": "AMITY UNIVERSITY PATNA",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0388",
+          "name": "Amity University Rajasthan, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amity-university-haryana",
+      "curatedName": "Amity University Haryana",
+      "curatedState": "Haryana",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32843",
+          "name": "Amity Institute of Education",
+          "state": "Delhi",
+          "district": "South",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32867",
+          "name": "Amity Law School",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32871",
+          "name": "Amity School of Engineering & Technology",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0779",
+          "name": "AMITY UNIVERSITY",
+          "state": "West Bengal",
+          "district": "North 24 Parganas",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1186",
+          "name": "AMITY UNIVERSITY",
+          "state": "Punjab",
+          "district": "S.A.S Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1294",
+          "name": "AMITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Rural",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0155",
+          "name": "Amity University Haryana, Gurgaon",
+          "state": "Haryana",
+          "district": "Gurugram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0995",
+          "name": "AMITY UNIVERSITY MUMBAI",
+          "state": "Maharashtra",
+          "district": "Raigad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0964",
+          "name": "AMITY UNIVERSITY PATNA",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0388",
+          "name": "Amity University Rajasthan, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amity-university-rajasthan",
+      "curatedName": "Amity University Rajasthan",
+      "curatedState": "Rajasthan",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32843",
+          "name": "Amity Institute of Education",
+          "state": "Delhi",
+          "district": "South",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32867",
+          "name": "Amity Law School",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32871",
+          "name": "Amity School of Engineering & Technology",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0779",
+          "name": "AMITY UNIVERSITY",
+          "state": "West Bengal",
+          "district": "North 24 Parganas",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1186",
+          "name": "AMITY UNIVERSITY",
+          "state": "Punjab",
+          "district": "S.A.S Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1294",
+          "name": "AMITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Rural",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0155",
+          "name": "Amity University Haryana, Gurgaon",
+          "state": "Haryana",
+          "district": "Gurugram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0995",
+          "name": "AMITY UNIVERSITY MUMBAI",
+          "state": "Maharashtra",
+          "district": "Raigad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0964",
+          "name": "AMITY UNIVERSITY PATNA",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0388",
+          "name": "Amity University Rajasthan, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amity-university-uttar-pradesh",
+      "curatedName": "Amity University Uttar Pradesh",
+      "curatedState": "Uttar Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32843",
+          "name": "Amity Institute of Education",
+          "state": "Delhi",
+          "district": "South",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32867",
+          "name": "Amity Law School",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32871",
+          "name": "Amity School of Engineering & Technology",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0779",
+          "name": "AMITY UNIVERSITY",
+          "state": "West Bengal",
+          "district": "North 24 Parganas",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1186",
+          "name": "AMITY UNIVERSITY",
+          "state": "Punjab",
+          "district": "S.A.S Nagar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1294",
+          "name": "AMITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Rural",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0155",
+          "name": "Amity University Haryana, Gurgaon",
+          "state": "Haryana",
+          "district": "Gurugram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0995",
+          "name": "AMITY UNIVERSITY MUMBAI",
+          "state": "Maharashtra",
+          "district": "Raigad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0964",
+          "name": "AMITY UNIVERSITY PATNA",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0388",
+          "name": "Amity University Rajasthan, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "amrita-vishwa-vidyapeetham",
+      "curatedName": "Amrita Vishwa Vidyapeetham",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-76263",
+          "name": "AMRITA SCHOOL OF MEDICINE, AMRITA VISHWA VIDYAPEETHAM FARIDABAD CAMPUS",
+          "state": "Haryana",
+          "district": "Faridabad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-71703",
+          "name": "AMRITA VISHWA VIDYAPEETHAM AMARAVATI CAMPUS",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-77172",
+          "name": "AMRITA VISHWA VIDYAPEETHAM FARIDABAD OFF CAMPUS",
+          "state": "Haryana",
+          "district": "Faridabad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-77225",
+          "name": "AMRITA VISHWA VIDYAPEETHAM HARIDWAR CAMPUS",
+          "state": "Uttarakhand",
+          "district": "Haridwar",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-75584",
+          "name": "AMRITA VISHWA VIDYAPEETHAM NAGERCOIL CAMPUS",
+          "state": "Tamil Nadu",
+          "district": "Kanniyakumari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0436",
+          "name": "Amrita Vishwa Vidyapeetham, Coimbatore",
+          "state": "Tamil Nadu",
+          "district": "Coimbatore",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "anant-national-university",
+      "curatedName": "Anant National University",
+      "curatedState": "Gujarat",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0830",
+          "name": "ANANT NATIONAL UNIVERSITY",
+          "state": "Gujarat",
+          "district": "Ahmedabad",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-47883",
+          "name": "School of Architecture",
+          "state": "Gujarat",
+          "district": "Ahmedabad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-57923",
+          "name": "School of Design",
+          "state": "Gujarat",
+          "district": "Ahmedabad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "andhra-university",
+      "curatedName": "Andhra University",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-24004",
+          "name": "Andhra University College of Engineering(A)",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0006",
+          "name": "Andhra University, Visakhapatnam",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24240",
+          "name": "College of Arts & Commerce",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-23966",
+          "name": "College of Engineering for Women",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24055",
+          "name": "College of Pharmaceutical Sciences",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24101",
+          "name": "College of Science & Technology",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-23907",
+          "name": "Dr.B.R.Ambedkar College of Law",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-68039",
+          "name": "INSTITUTE OF ADVANCED STUDIES IN EDUCATION IASE",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "anna-university",
+      "curatedName": "Anna University",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-25071",
+          "name": "Alagappa College of Technology Campus",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0439",
+          "name": "Anna University, Chennai",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-25072",
+          "name": "College of Engineering, Guindy Campus",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-25073",
+          "name": "School of Architecture & Planning Campus",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "annamalai-university",
+      "curatedName": "Annamalai University",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-36355",
+          "name": "Annamalai University PG Extension Centre , Salamedu",
+          "state": "Tamil Nadu",
+          "district": "Viluppuram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0443",
+          "name": "Annamalai University, Annamalainagar",
+          "state": "Tamil Nadu",
+          "district": "Cuddalore",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-69033",
+          "name": "GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, CUDDALORE DISTRICT, ANNAMALAINAGAR",
+          "state": "Tamil Nadu",
+          "district": "Cuddalore",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "apex-university",
+      "curatedName": "Apex University",
+      "curatedState": "Rajasthan",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "S-22331",
+          "name": "APEX SCHOOL OF PARAMEDICAL SCIENCES,APEX UNIVERSITY",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-1038",
+          "name": "APEX UNIVERSITY",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "arch-college-of-design-business",
+      "curatedName": "ARCH College of Design and Business",
+      "curatedState": "Rajasthan",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-62784",
+          "name": "Arch Research College for Higher Education Evening",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-38690",
+          "name": "Arch Research College for Higher Education, Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "asian-law-college",
+      "curatedName": "Asian Law College",
+      "curatedState": "Uttar Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-52902",
+          "name": "ASIAN LAW COLLEGE",
+          "state": "Uttar Pradesh",
+          "district": "Gautam Buddha Nagar",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-70783",
+          "name": "ASIAN LAW COLLEGE",
+          "state": "Uttar Pradesh",
+          "district": "Moradabad",
+          "signals": [
+            "exact-normalized-name-state"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "assam-agricultural-university",
+      "curatedName": "Assam Agricultural University",
+      "curatedState": "Assam",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0048",
+          "name": "Assam Agricultural University, Jorhat",
+          "state": "Assam",
+          "district": "Jorhat",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24843",
+          "name": "Biswanath College of Agriculture",
+          "state": "Assam",
+          "district": "Sonitpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24842",
+          "name": "College of Fisheries Science",
+          "state": "Assam",
+          "district": "Nagaon",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55330",
+          "name": "Lakhimpur College of Veterinary Science",
+          "state": "Assam",
+          "district": "Lakhimpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-51346",
+          "name": "Sarat Chandra Singha College of Agriculture",
+          "state": "Assam",
+          "district": "Dhubri",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "assam-down-town-university",
+      "curatedName": "Assam Down Town University",
+      "curatedState": "Assam",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0683",
+          "name": "ASSAM DOWN TOWN UNIVERSITY",
+          "state": "Assam",
+          "district": "Kamrup Metro",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "S-20504",
+          "name": "DOWN TOWN SCHOOL OF NURSING",
+          "state": "Assam",
+          "district": "Kamrup Metro",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "atal-bihari-vajpayee-vishwavidyalaya-bilaspur",
+      "curatedName": "Atal Bihari Vajpayee Vishwavidyalaya",
+      "curatedState": "Chhattisgarh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0636",
+          "name": "ATAL BIHARI VAJPAYEE VISHWAVIDYALAYA",
+          "state": "Chhattisgarh",
+          "district": "Bilaspur",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-22383",
+          "name": "Govt. Girls Training College Pendra",
+          "state": "Chhattisgarh",
+          "district": "Gaurela-Pendra-Marwahi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "awadhesh-pratap-singh-university",
+      "curatedName": "Awadhesh Pratap Singh University",
+      "curatedState": "Madhya Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0268",
+          "name": "Awadesh Pratap Singh University, Rewa",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72389",
+          "name": "GURUKUL COLLEGE OF EDUCATION MAUHARIYA",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72394",
+          "name": "NEERANCHLAM COLLEGE MANKAHRI",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72387",
+          "name": "NIVEDITA BED COLLEGE",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72388",
+          "name": "SHRI RAM COLLEGE PARSIYA",
+          "state": "Madhya Pradesh",
+          "district": "Satna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "azim-premji-university",
+      "curatedName": "Azim Premji University",
+      "curatedState": "Karnataka",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-1285",
+          "name": "AZIM PREMJI UNIVERSITY",
+          "state": "Madhya Pradesh",
+          "district": "Bhopal",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0601",
+          "name": "Azim Premji University, Bangalore",
+          "state": "Karnataka",
+          "district": "Bengaluru Urban",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "baba-farid-university-of-health-sciences",
+      "curatedName": "Baba Farid University of Health Sciences",
+      "curatedState": "Punjab",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0371",
+          "name": "Baba Farid University of Health Sciences, Faridkot",
+          "state": "Punjab",
+          "district": "Faridkot",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-49216",
+          "name": "INSTITUTE OF NURSING, UNIVERSITY REGIONAL CENTRE, SRI GOINDWAL SAHIB",
+          "state": "Punjab",
+          "district": "Tarn Taran",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-75875",
+          "name": "INSTITUTE OF PHYSIOTHERAPY, UNIVERSITY REGIONAL CENTRE, SRI GOINDWAL SAHIB",
+          "state": "Punjab",
+          "district": "Tarn Taran",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-29167",
+          "name": "State Institute of Nursing & Paramedical Sciences, Badal",
+          "state": "Punjab",
+          "district": "Sri Muktsar Sahib",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-29143",
+          "name": "University College of Physiotherapy, Faridkot",
+          "state": "Punjab",
+          "district": "Faridkot",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-58229",
+          "name": "University Institute of Nursing, Jalalabad, Disst. Fazilka",
+          "state": "Punjab",
+          "district": "Fazilka",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-46107",
+          "name": "University Institute of Pharmaceutical Sciences and Research, Faridkot",
+          "state": "Punjab",
+          "district": "Faridkot",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "babasaheb-bhimrao-ambedkar-bihar-university",
+      "curatedName": "Babasaheb Bhimrao Ambedkar Bihar University",
+      "curatedState": "Bihar",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0058",
+          "name": "Babasaheb Bhimrao Ambedkar Bihar University, Muzaffarpur",
+          "state": "Bihar",
+          "district": "Muzaffarpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-68522",
+          "name": "DR GANESH RAY DEGREE COLLEGE, SITAMARHI",
+          "state": "Bihar",
+          "district": "Sitamarhi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-19005",
+          "name": "Priya Rani Rai Degree College, Bairgania",
+          "state": "Bihar",
+          "district": "Sitamarhi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-18984",
+          "name": "Pt. U.S.T.M. College, Bagaha",
+          "state": "Bihar",
+          "district": "Pashchim Champaran",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "bengaluru-city-university",
+      "curatedName": "Bengaluru City University",
+      "curatedState": "Karnataka",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0956",
+          "name": "BENGALURU CITY UNIVERSITY",
+          "state": "Karnataka",
+          "district": "Bengaluru Urban",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-76765",
+          "name": "PG CENTRE OF DR MMS BCU",
+          "state": "Karnataka",
+          "district": "Bengaluru Urban",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-67223",
+          "name": "UNIVERSITY COLLEGE FOR WOMEN",
+          "state": "Karnataka",
+          "district": "Bengaluru Urban",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatchedPublicPreview": [
+    {
+      "curatedId": "aayojan-school-of-architecture",
+      "curatedName": "Aayojan School of Architecture",
+      "curatedState": "Rajasthan",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "aayojan-school-of-architecture-and-design",
+      "curatedName": "Aayojan School of Architecture and Design",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "abate-institute-of-architecture",
+      "curatedName": "ABATE Institute of Architecture",
+      "curatedState": "Kerala",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "academy-of-architecture",
+      "curatedName": "Academy of Architecture",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "curatedName": "Acharya Shri Chander College of Medical Sciences, Jammu",
+      "curatedState": "Jammu and Kashmir",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "acharya-s-nrv-school-of-architecture",
+      "curatedName": "Acharya's NRV School of Architecture",
+      "curatedState": "Karnataka",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "acsr-government-medical-college-nellore",
+      "curatedName": "ACSR Government Medical College, Nellore",
+      "curatedState": "Andhra Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "ada-s-minerva-college-of-architecture",
+      "curatedName": "ADA's Minerva College of Architecture",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "curatedName": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "curatedState": "Punjab",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "adesh-medical-college-and-hospital-shahbad",
+      "curatedName": "Adesh Medical College and Hospital, Shahbad",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "aditya-college-of-art-architecture-and-design",
+      "curatedName": "Aditya College of Art, Architecture and Design",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "akhil-bharatiya-maratha-shikshan-parishad-s-anantrao-pawar-college-of-architecture",
+      "curatedName": "Akhil Bharatiya Maratha Shikshan Parishad's Anantrao Pawar College of Architecture",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "al-falah-school-of-medical-sciences-and-research-centre",
+      "curatedName": "Al-Falah School of Medical Sciences and Research Centre",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amar-shaheed-jodha-singh-ataiya-thakur-dariyao-singh-medical-college-fatehpur",
+      "curatedName": "Amar Shaheed Jodha Singh Ataiya Thakur Dariyao Singh Medical College, Fatehpur",
+      "curatedState": "Uttar Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-design-lucknow",
+      "curatedName": "Amity School of Architecture and Design, Lucknow",
+      "curatedState": "Uttar Pradesh",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-gwalior",
+      "curatedName": "Amity School of Architecture and Planning, Gwalior",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-haryana",
+      "curatedName": "Amity School of Architecture and Planning, Haryana",
+      "curatedState": "Haryana",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-jaipur",
+      "curatedName": "Amity School of Architecture and Planning, Jaipur",
+      "curatedState": "Rajasthan",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-kolkata",
+      "curatedName": "Amity School of Architecture and Planning, Kolkata",
+      "curatedState": "West Bengal",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-mohali",
+      "curatedName": "Amity School of Architecture and Planning, Mohali",
+      "curatedState": "Punjab",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-mumbai",
+      "curatedName": "Amity School of Architecture and Planning, Mumbai",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-noida",
+      "curatedName": "Amity School of Architecture and Planning, Noida",
+      "curatedState": "Uttar Pradesh",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amity-school-of-architecture-and-planning-raipur",
+      "curatedName": "Amity School of Architecture and Planning, Raipur",
+      "curatedState": "Chhattisgarh",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amrita-school-of-architecture",
+      "curatedName": "Amrita School of Architecture",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amrita-school-of-medicine-faridabad",
+      "curatedName": "Amrita School of Medicine, Faridabad",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    }
+  ]
+}
