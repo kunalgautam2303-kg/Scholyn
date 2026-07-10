@@ -1,25 +1,25 @@
 {
   "status": "registry-added-source-limited",
   "reviewedAt": "2026-07-10",
+  "generatedFrom": "coa-architecture-directory-pack-2-seed.json",
   "sourceFile": "data/institution-overrides-architecture-institutions-batch-2.json",
   "recordCount": 40,
   "sourceDirectoryLastUpdated": "2026-07-09",
+  "sequenceRule": "Official directory serials 41 through 81, excluding UAE serial 65 (KA02A).",
+  "excludedDirectorySerials": [
+    65
+  ],
+  "directorySerialRange": {
+    "first": 41,
+    "last": 81
+  },
   "stateCounts": {
-    "Gujarat": 4,
-    "Haryana": 14,
-    "Himachal Pradesh": 3,
-    "Punjab": 1,
+    "Himachal Pradesh": 2,
+    "Haryana": 15,
     "Jharkhand": 1,
     "Jammu and Kashmir": 4,
-    "Karnataka": 13
+    "Karnataka": 18
   },
-  "exclusions": [
-    {
-      "coaInstitutionCode": "KA02A",
-      "name": "School of Design and Architecture, Manipal Academy of Higher Education Dubai Campus",
-      "reason": "Excluded because Scholyn's current institution registry scope is India-only. The next India-based directory entry was used to preserve a 40-record batch."
-    }
-  ],
   "sources": [
     {
       "authority": "Council of Architecture",
@@ -29,7 +29,7 @@
     {
       "authority": "Council of Architecture",
       "url": "https://www.coa.gov.in/",
-      "role": "required regulator re-verification source"
+      "role": "regulator re-verification source"
     }
   ],
   "publicationControls": {
@@ -52,17 +52,14 @@
     "institution website claims not independently verified"
   ],
   "qualityChecks": [
-    "exactly 40 unique record IDs",
-    "exactly 40 unique COA institution codes in pack 2",
-    "80 unique COA institution codes across packs 1 and 2",
-    "state distribution 4/14/3/1/1/4/13",
-    "affiliating university present on every record",
-    "India-only scope enforced",
-    "no unverified officialWebsite field",
-    "eCOA directory source present on every record",
-    "COA regulator source present on every record",
-    "volatile approval, intake, fee and outcome claims prohibited by automated tests",
-    "canonical public names checked across active architecture packs",
-    "detail fallback loads architecture packs 1 and 2"
+    "exactly 40 source rows",
+    "unique COA institution code in every materialized pack",
+    "unique directory serial in every materialized pack",
+    "affiliation key resolves through the audited config",
+    "code-specific affiliation overrides are applied where configured",
+    "code-specific canonical ID overrides merge university rows where configured",
+    "India-only scope",
+    "volatile approval, intake, fee and outcome claims omitted",
+    "deterministic generated source and audit output"
   ]
 }

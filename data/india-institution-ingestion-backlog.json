@@ -7,7 +7,7 @@
     {"phase":1,"name":"National registry base","target":"Create internal registry records for all institutions from AISHE, UGC and regulator sources.","status":"in-progress","outputs":["institution id","official name","state","district","city","institution type","official website","regulator source","registry status"]},
     {"phase":2,"name":"Universities first","target":"Central, state, private, deemed-to-be, open and specialised universities.","status":"in-progress-four-large-state-packs-private-packs-1-3-and-deemed-pack-1-added","outputs":["courses","eligibility","admission process","official fee source","scholarship link","accreditation","official links"]},
     {"phase":3,"name":"Institutes of National Importance and national institute groups","target":"IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, NLU, SPA, FDDI, NIPER, ICAR national institutes and similar national groups.","status":"registry-bases-added-for-major-groups-including-fddi","outputs":["campus records","programmes","entrance route","admission link","fee link","review status"]},
-    {"phase":4,"name":"Technical and professional colleges","target":"AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.","status":"nmc-pack-10-bci-pack-3-coa-pack-1-added-pci-source-blocked-remaining-regulator-lists-queued","outputs":["approval status","courses","intake where available","official fee source","counselling route"]},
+    {"phase":4,"name":"Technical and professional colleges","target":"AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR and state professional bodies.","status":"nmc-pack-10-bci-pack-3-coa-pack-4-added-pci-source-blocked-remaining-regulator-lists-queued","outputs":["approval status","courses","intake where available","official fee source","counselling route"]},
     {"phase":5,"name":"Affiliated colleges by state","target":"Government, aided, private, autonomous and affiliated colleges across all states and union territories.","status":"queued-after-regulator-ingestion","outputs":["affiliating university","courses","admission route","fee source","NAAC/NBA where applicable"]},
     {"phase":6,"name":"Publication quality pass","target":"Move records from registry-only/source-limited to approved only after all page sections are complete.","status":"ongoing","outputs":["approved reviewStatus","lastVerifiedAt","nextReviewAt","sitemap inclusion"]}
   ],
@@ -48,7 +48,10 @@
     {"name":"BCI law college starter pack 1","count":38,"auditFile":"data/bci-law-college-starter-pack-1-audit.json","status":"registry-added-source-limited"},
     {"name":"BCI law college starter pack 2","count":40,"auditFile":"data/bci-law-college-starter-pack-2-audit.json","status":"registry-added-source-limited"},
     {"name":"BCI law college starter pack 3","count":40,"auditFile":"data/bci-law-college-starter-pack-3-audit.json","status":"registry-added-source-limited"},
-    {"name":"COA architecture institution starter pack 1","count":40,"auditFile":"data/coa-architecture-institution-starter-pack-1-audit.json","status":"registry-added-source-limited"}
+    {"name":"COA architecture institution starter pack 1","count":40,"auditFile":"data/coa-architecture-institution-starter-pack-1-audit.json","status":"registry-added-source-limited"},
+    {"name":"COA architecture institution starter pack 2","count":40,"auditFile":"data/coa-architecture-institution-starter-pack-2-audit.json","status":"registry-corrected-source-limited"},
+    {"name":"COA architecture institution starter pack 3","count":40,"auditFile":"data/coa-architecture-institution-starter-pack-3-audit.json","status":"registry-corrected-source-limited"},
+    {"name":"COA architecture institution starter pack 4","count":40,"auditFile":"data/coa-architecture-institution-starter-pack-4-audit.json","status":"registry-added-source-limited"}
   ],
   "blockedSources": [
     {"name":"PCI pharmacy approved-institution registry","regulator":"Pharmacy Council of India","status":"blocked-official-source-access","auditFile":"data/pci-pharmacy-source-access-audit.json","rule":"Do not replace the unavailable official approval source with an aggregator list."}
@@ -62,15 +65,15 @@
     "data/institution-overrides-fddi-institutes-batch-1.json",
     "data/institution-overrides-medical-colleges-batch-1.json through data/institution-overrides-medical-colleges-batch-10.json",
     "data/institution-overrides-law-colleges-batch-1.json through data/institution-overrides-law-colleges-batch-3.json plus data/institution-overrides-law-colleges-batch-3-tamil-nadu.json",
-    "data/institution-overrides-architecture-institutions-batch-1.json",
+    "data/institution-overrides-architecture-institutions-batch-1.json through data/institution-overrides-architecture-institutions-batch-4.json",
     "data/institution-overrides-institutes-batch-1.json through data/institution-overrides-institutes-batch-19.json"
   ],
   "stateOrder": ["Delhi","Uttar Pradesh","Haryana","Rajasthan","Maharashtra","Karnataka","Tamil Nadu","Telangana","Gujarat","Madhya Pradesh","West Bengal","Kerala","Punjab","Odisha","Bihar","Assam","Andhra Pradesh","Uttarakhand","Himachal Pradesh","Jharkhand","Chhattisgarh","Jammu and Kashmir","Goa","Tripura","Manipur","Meghalaya","Mizoram","Nagaland","Sikkim","Arunachal Pradesh","Chandigarh","Puducherry","Ladakh","Andaman and Nicobar Islands","Dadra and Nagar Haveli and Daman and Diu","Lakshadweep"],
   "nextBatches": [
+    "COA architecture institution pack 5 from the current official undergraduate directory, continuing after directory serial 161",
     "Public state university residual verification pack for any remaining northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science state universities not yet captured",
     "UGC private university residual pack for remaining northeastern and state-specific private universities not yet captured",
     "UGC deemed-to-be university registry pack 2 by state",
-    "COA architecture institution pack 2 from the current official undergraduate directory",
     "NMC medical colleges residual pack 11 from current regulator and state government sources, followed by individual recognition, intake and affiliation verification",
     "INC nursing institutions from official approval/source lists",
     "NCTE teacher education institutions from official approval/source lists",
@@ -80,13 +83,15 @@
     "State-wise affiliated college ingestion after regulator-backed college lists are ready"
   ],
   "qualityControls": [
+    "scripts/materialize-coa-architecture-packs.mjs regenerates COA packs 2 onward from audited directory serial/code seed rows before validation.",
+    "COA code plus official directory serial is the source identity; institution name alone is not used to infer sequence.",
+    "Architecture tests enforce exact directory ranges, documented exclusions, state distributions and unique code-to-ID mappings across all active packs.",
     "scripts/validate-institution-data.mjs checks institution override files before master generation.",
     "scripts/check-institution-build-freshness.mjs blocks stale generated master data and coverage reports.",
-    "npm run data:universities runs source checking, validation, master generation, coverage reporting and freshness validation.",
-    "The GitHub workflow validates institution source data and tests merge precedence before committing generated master data.",
+    "npm run data:universities runs source checking, deterministic materialization, validation, master generation, coverage reporting and freshness validation.",
+    "The GitHub workflow validates institution source data and tests merge precedence before committing generated source, master, coverage and public outputs.",
     "Medical and law batch tests enforce canonical public names across all active specialist packs.",
     "Medical pack integrity tests cover packs 4 through 10 and the runtime detail fallback covers packs 1 through 10.",
-    "Architecture pack tests enforce unique COA codes, canonical public names, affiliating-university context and omission of unverified approval, intake, fee and outcome claims.",
     "The runtime detail fallback covers all active medical, law and architecture specialist-pack families.",
     "Superseded public institution records must be retained as non-public migration markers with explicit replacement IDs.",
     "Blocked official sources require a dated source-access audit and must never be replaced by an aggregator as approval evidence.",

@@ -6,6 +6,15 @@ required_files=(
   "data/institution-coverage-report.json"
 )
 
+materialized_files=(
+  "data/institution-overrides-architecture-institutions-batch-2.json"
+  "data/institution-overrides-architecture-institutions-batch-3.json"
+  "data/institution-overrides-architecture-institutions-batch-4.json"
+  "data/coa-architecture-institution-starter-pack-2-audit.json"
+  "data/coa-architecture-institution-starter-pack-3-audit.json"
+  "data/coa-architecture-institution-starter-pack-4-audit.json"
+)
+
 optional_directories=(
   "careers"
   "exams"
@@ -18,6 +27,12 @@ optional_directories=(
 )
 
 for path in "${required_files[@]}"; do
+  if [[ -e "$path" ]] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then
+    git add -A -- "$path"
+  fi
+done
+
+for path in "${materialized_files[@]}"; do
   if [[ -e "$path" ]] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then
     git add -A -- "$path"
   fi

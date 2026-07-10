@@ -2,15 +2,18 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-const packFiles = [1, 2, 3].map(number =>
+const packFiles = [1, 2, 3, 4].map(number =>
   `data/institution-overrides-architecture-institutions-batch-${number}.json`
+);
+const seedFiles = [2, 3, 4].map(number =>
+  `data/coa-architecture-directory-pack-${number}-seed.json`
 );
 
 for (const [index, fileName] of packFiles.entries()) {
   const packNumber = index + 1;
 
   test(`COA architecture pack ${packNumber} contains 40 controlled source records`, async () => {
-    const pack = JSON.parse(await fs.readFile(fileName, "utf8"));
+    const pack = await readJson(fileName);
     const records = pack.universities || [];
     const ids = records.map(record => record.id);
     const codes = records.map(record => record.coaInstitutionCode);
@@ -49,49 +52,105 @@ for (const [index, fileName] of packFiles.entries()) {
   });
 }
 
-test("all three COA architecture packs use 120 unique regulator identities", async () => {
-  const packs = await Promise.all(packFiles.map(async fileName =>
-    JSON.parse(await fs.readFile(fileName, "utf8"))
-  ));
+test("all four COA architecture packs use 160 unique regulator identities", async () => {
+  const packs = await Promise.all(packFiles.map(readJson));
   const records = packs.flatMap(pack => pack.universities || []);
   const codes = records.map(record => record.coaInstitutionCode);
   const ids = records.map(record => record.id);
 
-  assert.equal(records.length, 120);
-  assert.equal(new Set(codes).size, 120);
-  assert.equal(new Set(ids).size, 120);
+  assert.equal(records.length, 160);
+  assert.equal(new Set(codes).size, 160);
+  assert.equal(new Set(ids).size, 160);
 
   const idByCode = new Map(records.map(record => [record.coaInstitutionCode, record.id]));
-  assert.equal(idByCode.size, 120);
+  assert.equal(idByCode.size, 160);
   assert.ok(records.every(record => idByCode.get(record.coaInstitutionCode) === record.id));
 });
 
-test("pack 2 preserves India-only scope and its documented state distribution", async () => {
-  const pack = JSON.parse(await fs.readFile(packFiles[1], "utf8"));
-  const stateCounts = (pack.universities || []).reduce((counts, record) => {
-    counts[record.state] = (counts[record.state] || 0) + 1;
-    return counts;
-  }, {});
+test("materialized COA packs 2 through 4 follow the exact official directory sequence", async () => {
+  const pack2 = await readJson(packFiles[1]);
+  const pack3 = await readJson(packFiles[2]);
+  const pack4 = await readJson(packFiles[3]);
 
-  assert.deepEqual(stateCounts, {
-    Gujarat: 4,
-    Haryana: 14,
-    "Himachal Pradesh": 3,
-    Punjab: 1,
-    Jharkhand: 1,
-    "Jammu and Kashmir": 4,
-    Karnataka: 13
-  });
-  assert.ok((pack.universities || []).every(record => record.country === "India"));
-  assert.ok(!(pack.universities || []).some(record => String(record.city).toLowerCase() === "dubai"));
+  assert.deepEqual(
+    (pack2.universities || []).map(record => record.coaDirectorySerial),
+    range(41, 81).filter(serial => serial !== 65)
+  );
+  assert.deepEqual(
+    (pack3.universities || []).map(record => record.coaDirectorySerial),
+    range(82, 121)
+  );
+  assert.deepEqual(
+    (pack4.universities || []).map(record => record.coaDirectorySerial),
+    range(122, 161)
+  );
+
+  assert.ok(!(pack2.universities || []).some(record => String(record.city).toLowerCase() === "dubai"));
+  assert.ok(!(pack2.universities || []).some(record => record.coaInstitutionCode === "KA02A"));
 });
 
-test("runtime detail fallback covers COA architecture packs 1 through 3", async () => {
+test("COA packs 2 through 4 have the corrected official state distributions", async () => {
+  const [pack2, pack3, pack4] = await Promise.all(packFiles.slice(1).map(readJson));
+
+  assert.deepEqual(countByState(pack2.universities), {
+    "Himachal Pradesh": 2,
+    Haryana: 15,
+    Jharkhand: 1,
+    "Jammu and Kashmir": 4,
+    Karnataka: 18
+  });
+  assert.deepEqual(countByState(pack3.universities), {
+    Karnataka: 21,
+    Kerala: 19
+  });
+  assert.deepEqual(countByState(pack4.universities), {
+    Kerala: 13,
+    Maharashtra: 27
+  });
+});
+
+test("COA materializer inputs are complete and auditable", async () => {
+  const config = await readJson("data/coa-architecture-directory-config.json");
+  const packageJson = await readJson("package.json");
+  const materializer = await fs.readFile("scripts/materialize-coa-architecture-packs.mjs", "utf8");
+
+  assert.equal(config.meta?.sourceLastUpdated, "2026-07-09");
+  assert.match(config.meta?.sourceRegistryUrl || "", /ecoa\.in/);
+  assert.equal(packageJson.scripts?.["data:materialize"], "node scripts/materialize-coa-architecture-packs.mjs");
+  assert.match(packageJson.scripts?.["data:validate"] || "", /npm run data:materialize/);
+  assert.match(materializer, /coaDirectorySerial/);
+
+  for (const seedFile of seedFiles) {
+    const seed = await readJson(seedFile);
+    assert.equal((seed.rows || []).length, 40);
+  }
+});
+
+test("runtime detail fallback covers COA architecture packs 1 through 4", async () => {
   const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
   assert.match(
     fallback,
     /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 1\)/
   );
-  assert.match(fallback, /institution-overrides-architecture-institutions-batch-2\.json/);
-  assert.match(fallback, /institution-overrides-architecture-institutions-batch-3\.json/);
+  for (const packNumber of [2, 3, 4]) {
+    assert.match(
+      fallback,
+      new RegExp(`institution-overrides-architecture-institutions-batch-${packNumber}\\.json`)
+    );
+  }
 });
+
+async function readJson(fileName) {
+  return JSON.parse(await fs.readFile(fileName, "utf8"));
+}
+
+function range(first, last) {
+  return Array.from({ length: last - first + 1 }, (_, index) => first + index);
+}
+
+function countByState(records = []) {
+  return records.reduce((counts, record) => {
+    counts[record.state] = (counts[record.state] || 0) + 1;
+    return counts;
+  }, {});
+}
