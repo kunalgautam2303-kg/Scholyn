@@ -17,6 +17,8 @@
 - Added an NMC pack 6 audit covering state-source strength, omitted claims and required NMC and institution-level verification.
 - Added NMC medical college starter pack 7 with 40 source-limited records across Tamil Nadu, Gujarat and Uttar Pradesh.
 - Added an NMC pack 7 audit covering state-source strength, omitted claims, seven-pack canonical-name checks and detail-fallback coverage.
+- Added NMC medical college starter pack 8 with 40 source-limited records across Tamil Nadu, Gujarat and Uttar Pradesh.
+- Added an NMC pack 8 audit covering state-source strength, omitted claims, eight-pack canonical-name checks and detail-fallback coverage.
 - Added BCI law college starter pack 3 with 40 source-limited affiliated-college records: 27 from Tamil Nadu Dr. Ambedkar Law University and 13 from Karnataka State Law University.
 - Added a BCI pack 3 audit covering source strength, omitted claims, canonical-name controls and institution-level verification requirements.
 - Added `data/pci-pharmacy-source-access-audit.json` to block pharmacy-college ingestion until the official PCI approved-institution source is reliably retrievable.
@@ -31,8 +33,8 @@
 - Empty values in later source files no longer erase populated values from earlier verified records.
 - The institution GitHub workflow now validates, generates, checks freshness and runs institution-specific tests before committing generated outputs.
 - Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI and other regulator sources explicitly.
-- The institution detail fallback loader now covers all seven medical-college packs and all three law-college packs, including the Tamil Nadu companion file.
-- Medical pack integrity tests now cover packs 4 through 7 and canonical public names across all seven medical packs.
+- The institution detail fallback loader now covers all eight medical-college packs and all three law-college packs, including the Tamil Nadu companion file.
+- Medical pack integrity tests now cover packs 4 through 8 and canonical public names across all eight medical packs.
 - Corrected a release-control gap where packs 5 and 6 had been added to the master data but the emergency detail fallback and specialist-pack tests still stopped at pack 4.
 - Medical and law college tests now enforce one canonical public name and ID across all active specialist packs.
 - The former combined Chennai Dr. Ambedkar Government Law College record is now internal-only and explicitly superseded by the current Pattarai Perambudur and Pudupakkam campus records.
