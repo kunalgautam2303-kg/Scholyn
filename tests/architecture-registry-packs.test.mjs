@@ -90,6 +90,8 @@ test("runtime detail fallback covers COA architecture packs 1 through 3", async 
   const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
   assert.match(
     fallback,
-    /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 3\)/
+    /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 1\)/
   );
+  assert.match(fallback, /institution-overrides-architecture-institutions-batch-2\.json/);
+  assert.match(fallback, /institution-overrides-architecture-institutions-batch-3\.json/);
 });
