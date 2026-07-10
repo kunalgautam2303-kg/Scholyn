@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mergeInstitutionRecords, sortInstitutionSourceFiles } from "./institution-data-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -9,13 +10,13 @@ const dataDir = path.join(rootDir, "data");
 
 const sourceFiles = readdirSync(dataDir)
   .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
-  .sort();
+  .sort(sortInstitutionSourceFiles);
 
 const hardErrors = [];
 const warnings = [];
 const publicNameMap = new Map();
-const publicSlugMap = new Map();
 const idMap = new Map();
+const effectiveRecords = new Map();
 let recordCount = 0;
 
 for (const fileName of sourceFiles) {
@@ -49,37 +50,50 @@ for (const fileName of sourceFiles) {
     }
 
     if (!name) hardErrors.push(`${label}: missing name`);
-    if (!item?.type) warnings.push(`${id}: missing type`);
-    if (!item?.city) warnings.push(`${id}: missing city`);
-    if (!item?.state) warnings.push(`${id}: missing state`);
-    if (!item?.country) warnings.push(`${id}: missing country`);
 
-    const sourceUrl = String(item?.sourceUrl || item?.officialWebsite || "").trim();
-    if (!sourceUrl) {
-      warnings.push(`${id}: missing sourceUrl/officialWebsite`);
-    } else if (!/^https?:\/\//.test(sourceUrl)) {
-      hardErrors.push(`${id}: invalid sourceUrl/officialWebsite "${sourceUrl}"`);
-    }
+    const isMigrationMarker = item?.indexable === false
+      && item?.reviewStatus === "superseded"
+      && Array.isArray(item?.supersededBy)
+      && item.supersededBy.length > 0;
 
-    if (idMap.has(id)) {
-      idMap.get(id).push(fileName);
+    if (isMigrationMarker) {
+      if (item.supersededBy.some(target => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(target || "")))) {
+        hardErrors.push(`${id}: invalid supersededBy target; use lowercase kebab-case IDs`);
+      }
     } else {
-      idMap.set(id, [fileName]);
+      if (!item?.type) warnings.push(`${id}: missing type`);
+      if (!item?.city) warnings.push(`${id}: missing city`);
+      if (!item?.state) warnings.push(`${id}: missing state`);
+      if (!item?.country) warnings.push(`${id}: missing country`);
+
+      const sourceUrl = String(item?.sourceUrl || item?.officialWebsite || "").trim();
+      if (!sourceUrl) {
+        warnings.push(`${id}: missing sourceUrl/officialWebsite`);
+      } else if (!/^https?:\/\//.test(sourceUrl)) {
+        hardErrors.push(`${id}: invalid sourceUrl/officialWebsite "${sourceUrl}"`);
+      }
     }
 
-    const isPublic = item?.indexable !== false;
-    if (isPublic && name) {
-      trackPublicKey(publicNameMap, normalizeName(name), id, fileName);
-      trackPublicKey(publicSlugMap, id, id, fileName);
-    }
+    if (idMap.has(id)) idMap.get(id).push(fileName);
+    else idMap.set(id, [fileName]);
+
+    const previous = effectiveRecords.get(id);
+    effectiveRecords.set(id, {
+      record: previous ? mergeInstitutionRecords(previous.record, item) : { ...item },
+      files: [...(previous?.files || []), fileName]
+    });
   });
 }
 
 for (const [id, files] of idMap.entries()) {
   const uniqueFiles = Array.from(new Set(files));
-  if (uniqueFiles.length > 1) {
-    warnings.push(`${id}: duplicate id merged from ${uniqueFiles.join(", ")}`);
-  }
+  if (uniqueFiles.length > 1) warnings.push(`${id}: duplicate id merged from ${uniqueFiles.join(", ")}`);
+}
+
+for (const [id, effective] of effectiveRecords.entries()) {
+  const item = effective.record;
+  const name = String(item?.name || "").trim();
+  if (item?.indexable !== false && name) trackPublicKey(publicNameMap, normalizeName(name), id, effective.files.at(-1));
 }
 
 for (const [nameKey, records] of publicNameMap.entries()) {
