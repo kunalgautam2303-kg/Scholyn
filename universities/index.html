@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>University & College Directory | Scholyn</title>
-    <meta name="description" content="Search Indian universities and colleges by course, stream, entrance exam, state and official admission links.">
+    <meta name="description" content="Search Indian universities and colleges by course, stream, entrance exam, state and official admission links, with a separate AISHE registry search layer.">
     <link rel="canonical" href="https://scholyn.in/universities/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/university-directory.css">
     <link rel="stylesheet" href="../assets/css/university-directory-polish.css">
+    <link rel="stylesheet" href="../assets/css/aishe-registry.css">
     <style>
         .uni-mobile-home {
             display: none;
@@ -79,13 +80,13 @@
                     <span class="uni-kicker"><i class="bi bi-buildings"></i> College search hub</span>
                     <h1>Find universities, colleges, courses and official admission links.</h1>
                     <p>
-                        Explore public, private, deemed and national institutions with streams, programs,
-                        entrance exams, admission pages and official websites in one student-friendly directory.
+                        Explore Scholyn-curated institutions first, then search the separate national AISHE registry for wider identity coverage.
+                        Registry-only results are clearly labelled and never presented as fully verified college profiles.
                     </p>
                 </div>
 
                 <div class="uni-search-panel">
-                    <label for="universitySearch">Search by college, course, exam, city or state</label>
+                    <label for="universitySearch">Search Scholyn-curated records by college, course, exam, city or state</label>
                     <div class="uni-search-box">
                         <i class="bi bi-search"></i>
                         <input id="universitySearch" type="search" placeholder="Try Rajasthan University, MBBS, CUET, design...">
@@ -107,9 +108,9 @@
             </div>
         </section>
 
-        <section class="uni-stats-band" aria-label="Directory summary">
+        <section class="uni-stats-band" aria-label="Curated directory summary">
             <div class="uni-shell uni-stat-grid">
-                <article><i class="bi bi-bank"></i><span id="institutionCount">0</span><small>Institutions</small></article>
+                <article><i class="bi bi-bank"></i><span id="institutionCount">0</span><small>Curated institutions</small></article>
                 <article><i class="bi bi-journal-text"></i><span id="programCount">0</span><small>Program entries</small></article>
                 <article><i class="bi bi-geo-alt"></i><span id="stateCount">0</span><small>States covered</small></article>
                 <article><i class="bi bi-grid-3x3-gap"></i><span id="streamCount">0</span><small>Streams</small></article>
@@ -120,7 +121,7 @@
             <div class="uni-shell">
                 <div class="uni-section-head">
                     <div>
-                        <span class="uni-kicker">Directory</span>
+                        <span class="uni-kicker">Scholyn curated directory</span>
                         <h2>Universities & Colleges</h2>
                         <p id="resultsSummary">Loading institutions...</p>
                     </div>
@@ -135,8 +136,50 @@
                 <div class="uni-load-row"><button id="loadMoreUniversities" class="uni-load-more" type="button" hidden>Load More Institutions</button></div>
                 <div id="universityEmpty" class="uni-empty" hidden>
                     <i class="bi bi-search"></i>
-                    <h3>No institution found</h3>
+                    <h3>No curated institution found</h3>
                     <p>Try a different college name, course, entrance exam, city or stream.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="aisheRegistrySection" class="aishe-registry-section" aria-labelledby="aisheRegistryTitle">
+            <div class="uni-shell">
+                <div class="aishe-registry-intro">
+                    <div>
+                        <span class="uni-kicker"><i class="bi bi-database-check"></i> National identity registry</span>
+                        <h2 id="aisheRegistryTitle">Search the AISHE Higher Education Institution Directory</h2>
+                        <p>
+                            Use this separate registry layer to find university, college and standalone-institution identities across India.
+                            These records are discovery entries, not complete Scholyn profiles, and they are excluded from entity-page generation and sitemaps.
+                        </p>
+                    </div>
+                    <aside class="aishe-source-panel">
+                        <strong>Source and decision boundary</strong>
+                        <p id="aisheSnapshotStatus" role="status">Loading the compact official registry snapshot…</p>
+                        <p>Always verify current courses, recognition, admissions, fees and professional approvals from the institution and relevant regulator before applying or paying.</p>
+                    </aside>
+                </div>
+
+                <div class="aishe-controls" role="search" aria-label="Search the AISHE registry">
+                    <input id="aisheRegistrySearch" type="search" minlength="2" autocomplete="off" placeholder="Institution name, AISHE code, district or affiliating university">
+                    <select id="aisheCategoryFilter" aria-label="Filter AISHE registry by category">
+                        <option value="">All categories</option>
+                        <option value="universities">Universities / university-level</option>
+                        <option value="colleges">Colleges</option>
+                        <option value="standalone">Standalone institutions</option>
+                    </select>
+                    <select id="aisheStateFilter" aria-label="Filter AISHE registry by state">
+                        <option value="">All states and union territories</option>
+                    </select>
+                    <button id="aisheRegistrySearchBtn" type="button"><i class="bi bi-search"></i> Search registry</button>
+                </div>
+
+                <p id="aisheResultsSummary" class="aishe-results-summary" aria-live="polite">Enter at least two characters to search.</p>
+                <div id="aisheRegistryGrid" class="aishe-registry-grid" aria-live="polite"></div>
+                <div id="aisheRegistryEmpty" class="aishe-registry-empty" hidden>
+                    <i class="bi bi-search"></i>
+                    <h3>No registry result found</h3>
+                    <p>Try another name, AISHE code, district, state or category.</p>
                 </div>
             </div>
         </section>
@@ -144,5 +187,6 @@
 
     <script src="../assets/js/university-directory.js" defer></script>
     <script src="../assets/js/university-source-transparency.js" defer></script>
+    <script src="../assets/js/aishe-registry-search.js" defer></script>
 </body>
 </html>
