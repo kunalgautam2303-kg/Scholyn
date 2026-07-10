@@ -20,6 +20,13 @@
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator sources.
 - Added pull-request generated-output synchronization for institution master data, public pages, SEO manifests and sitemaps.
 - Added retained institution-validation and automated-test diagnostics to the site-quality workflow.
+- Added rendered visible-word depth validation for public career, exam and institution pages.
+- Added career-source purity, institution-title deduplication and regulator-link normalization tests.
+- Added production authentication regression tests for fail-closed Firebase behavior, credential stripping, role immutability and owner-scoped writes.
+- Added a compact 71,841-record AISHE national identity-search layer from the official Higher Education Institution Directory.
+- Added `data/aishe/search-manifest.json`, `data/aishe/search-index.json`, compact registry validation and reproducible official refresh tooling.
+- Added off-main-thread AISHE search with a two-character minimum, 100-result cap, category/state filters and exact curated-duplicate suppression.
+- Added a separate registry-only directory section with visible source and decision warnings.
 
 ### Changed
 
@@ -28,14 +35,22 @@
 - Institution duplicate-name validation now evaluates the final effective merged record while retaining source-row schema validation.
 - Superseded institution slugs remain non-public migration markers with explicit canonical replacement IDs.
 - COA packs 2 through 9 materialize from exact official directory serials and codes rather than manual name inference.
-- COA pack 1 is now independently locked to official directory serials 1 through 40 without changing valid canonical IDs.
-- Runtime institution-detail fallback now covers medical packs 1 through 12, all current law packs and COA packs 1 through 9.
+- COA pack 1 is independently locked to official directory serials 1 through 40 without changing valid canonical IDs.
+- Runtime institution-detail fallback covers medical packs 1 through 12, all current law packs and COA packs 1 through 9.
 - ABVMU pack tests preserve raw 60-record source coverage while checking final public identity uniqueness after canonical migrations.
-- Site quality is now reported through separate named gates for data validation, SEO generation, crawl access, SEO validation, site integrity, JavaScript syntax and automated tests.
+- Site quality is reported through separate named gates for data validation, SEO generation, crawl access, SEO validation, site integrity, JavaScript syntax and automated tests.
+- Career discovery excludes institution, exam, question, course, guide and domain-index JSON files.
+- University/college loader records deduplicate by normalized title and retain singular or plural regulator-source schemas.
+- Production authentication no longer falls back to browser-only accounts when Firebase is unavailable.
+- Local test storage removes password, passwordHash and salt fields from users and sessions.
+- Browser self-service cannot create admin roles or mutate an existing role.
+- Dashboard stores and authenticated guidance/session records are scoped to the signed-in user.
+- AISHE registry identities remain separate from curated Scholyn institutions and never generate entity pages or sitemap URLs.
+- Full AISHE state/category shards are optional audit output and are not downloaded by visitors.
 - Regulator links are no longer presented as institution websites.
 - Unknown or unsupported sitemap dates are omitted rather than fabricated.
 - Generated output is deterministic and synchronized before protected merges.
-- The current verified institution build contains 1,600 raw source records, 1,558 unique institutions, 1,416 public records and 142 internal-only records.
+- The current curated institution build contains 1,600 raw source records, 1,558 unique institutions, 1,416 public records and 142 internal-only records.
 
 ### Fixed
 
@@ -45,6 +60,14 @@
 - Fixed opaque CI diagnostics by separating quality gates and retaining failed test output.
 - Fixed prior COA code-to-institution sequence drift in deterministic architecture packs.
 - Fixed duplicate TNDALU School of Excellence in Law and Chennai campus identity handling.
+- Fixed career inventory inflation caused by university records and career-domain labels being treated as careers.
+- Fixed production local-auth behavior that could retain plaintext browser credentials.
+- Fixed shared `dashboardStores/main` writes that conflicted with owner-scoped Firestore rules.
+
+### Repository cleanup
+
+- Closed obsolete draft PRs 1 and 2 after extracting their safe improvements into focused, validated releases.
+- Rejected wholesale generic provisional-page publication because it did not meet Scholyn's editorial and evidence standard.
 
 ### Blocked by source access
 
