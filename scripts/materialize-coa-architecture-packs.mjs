@@ -3,8 +3,21 @@ import path from "node:path";
 
 const root = process.cwd();
 const dataDir = path.join(root, "data");
+const dataFiles = await fs.readdir(dataDir);
 const config = await readJson(path.join(dataDir, "coa-architecture-directory-config.json"));
-const seedFiles = (await fs.readdir(dataDir))
+const supplementalConfigFiles = dataFiles
+  .filter(file => /^coa-architecture-directory-affiliations-pack-\d+\.json$/.test(file))
+  .sort((a, b) => numberFromFile(a) - numberFromFile(b));
+
+for (const supplementalFile of supplementalConfigFiles) {
+  const supplemental = await readJson(path.join(dataDir, supplementalFile));
+  mergeConfigMap("affiliations", supplemental.affiliations);
+  mergeConfigMap("affiliationOverridesByCode", supplemental.affiliationOverridesByCode);
+  mergeConfigMap("idOverridesByCode", supplemental.idOverridesByCode);
+  mergeConfigMap("nameOverridesByCode", supplemental.nameOverridesByCode);
+}
+
+const seedFiles = dataFiles
   .filter(file => /^coa-architecture-directory-pack-\d+-seed\.json$/.test(file))
   .sort((a, b) => numberFromFile(a) - numberFromFile(b));
 
@@ -87,7 +100,7 @@ for (const seedFile of seedFiles) {
       "exactly 40 source rows",
       "unique COA institution code in every materialized pack",
       "unique directory serial in every materialized pack",
-      "affiliation key resolves through the audited config",
+      "affiliation key resolves through the audited base or pack-specific config",
       "code-specific affiliation overrides are applied where configured",
       "code-specific canonical ID overrides merge university rows where configured",
       "code-specific canonical display-name overrides disambiguate same-name campuses while retaining source aliases",
@@ -148,6 +161,11 @@ function materializeRow(row, seedFile, index) {
   };
 }
 
+function mergeConfigMap(key, values) {
+  if (!values || typeof values !== "object" || Array.isArray(values)) return;
+  config[key] = { ...(config[key] || {}), ...values };
+}
+
 function formatPack(pack) {
   const lines = [`${JSON.stringify({ meta: pack.meta }).slice(0, -1)},"universities":[`];
   pack.universities.forEach((record, index) => {
@@ -182,5 +200,5 @@ async function writeIfChanged(fileName, content) {
 }
 
 function numberFromFile(fileName) {
-  return Number(fileName.match(/pack-(\d+)-seed/)?.[1] || 0);
+  return Number(fileName.match(/pack-(\d+)/)?.[1] || 0);
 }
