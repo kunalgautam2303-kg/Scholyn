@@ -89,6 +89,7 @@ for (const seedFile of seedFiles) {
       "unique directory serial in every materialized pack",
       "affiliation key resolves through the audited config",
       "code-specific affiliation overrides are applied where configured",
+      "code-specific canonical ID overrides merge university rows where configured",
       "India-only scope",
       "volatile approval, intake, fee and outcome claims omitted",
       "deterministic generated source and audit output"
@@ -121,7 +122,7 @@ function materializeRow(row, seedFile, index) {
   }
 
   return {
-    id: explicitId || slugify(name),
+    id: config.idOverridesByCode?.[code] || explicitId || slugify(name),
     name,
     type: "Architecture Institution",
     category: "COA Architecture Institution",
