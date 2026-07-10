@@ -1,0 +1,24 @@
+{
+  "status": "canonical-duplicate-remediation",
+  "reviewedAt": "2026-07-10",
+  "sourceFiles": [
+    "data/institution-overrides-medical-colleges-batch-8.json",
+    "data/institution-overrides-medical-colleges-batch-11.json",
+    "data/institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+  ],
+  "duplicateCount": 4,
+  "policy": "Keep one public canonical ID per institution. Preserve later source evidence, but retain conflicting duplicate slugs only as non-public migration markers with explicit replacement IDs.",
+  "migrations": [
+    {"retiredId": "autonomous-state-medical-college-fatehpur", "canonicalId": "amar-shaheed-jodha-singh-ataiya-thakur-dariyao-singh-medical-college-fatehpur"},
+    {"retiredId": "autonomous-state-medical-college-ghazipur", "canonicalId": "maharshi-vishwamitra-autonomous-state-medical-college-ghazipur"},
+    {"retiredId": "autonomous-state-medical-college-ayodhya", "canonicalId": "rajarshi-dashrath-autonomous-state-medical-college-ayodhya"},
+    {"retiredId": "autonomous-state-medical-college-jaunpur", "canonicalId": "uma-nath-singh-autonomous-state-medical-college-jaunpur"}
+  ],
+  "qualityControls": [
+    "retired records are indexable=false",
+    "retired records use reviewStatus superseded",
+    "every retired record points to exactly one canonical replacement",
+    "institution validation must report zero public duplicate-name collisions",
+    "generated public pages and sitemaps must exclude retired slugs"
+  ]
+}
