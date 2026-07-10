@@ -6,7 +6,7 @@
   "scripts": {
     "data:materialize": "node scripts/materialize-coa-architecture-packs.mjs",
     "data:validate": "npm run data:materialize && node scripts/validate-institution-data.mjs",
-    "data:aishe:refresh": "node scripts/import-aishe-directory.mjs",
+    "data:aishe:refresh": "node scripts/import-aishe-directory.mjs && node scripts/prepare-aishe-compact-registry.mjs && npm run data:aishe:validate",
     "data:aishe:validate": "node scripts/validate-aishe-compact-registry.mjs",
     "data:check-sources": "node scripts/check-deprecated-university-sources.mjs",
     "data:coverage": "node scripts/report-institution-coverage.mjs",
