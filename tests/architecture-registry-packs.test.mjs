@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-const packFiles = [1, 2, 3, 4, 5].map(number =>
+const packFiles = [1, 2, 3, 4, 5, 6].map(number =>
   `data/institution-overrides-architecture-institutions-batch-${number}.json`
 );
-const seedFiles = [2, 3, 4, 5].map(number =>
+const seedFiles = [2, 3, 4, 5, 6].map(number =>
   `data/coa-architecture-directory-pack-${number}-seed.json`
 );
 
@@ -52,50 +52,39 @@ for (const [index, fileName] of packFiles.entries()) {
   });
 }
 
-test("all five COA architecture packs use 200 unique regulator identities", async () => {
+test("all six COA architecture packs use 240 unique regulator identities", async () => {
   const packs = await Promise.all(packFiles.map(readJson));
   const records = packs.flatMap(pack => pack.universities || []);
   const codes = records.map(record => record.coaInstitutionCode);
   const ids = records.map(record => record.id);
 
-  assert.equal(records.length, 200);
-  assert.equal(new Set(codes).size, 200);
-  assert.equal(new Set(ids).size, 200);
+  assert.equal(records.length, 240);
+  assert.equal(new Set(codes).size, 240);
+  assert.equal(new Set(ids).size, 240);
 
   const idByCode = new Map(records.map(record => [record.coaInstitutionCode, record.id]));
-  assert.equal(idByCode.size, 200);
+  assert.equal(idByCode.size, 240);
   assert.ok(records.every(record => idByCode.get(record.coaInstitutionCode) === record.id));
 });
 
-test("materialized COA packs 2 through 5 follow the exact official directory sequence", async () => {
-  const pack2 = await readJson(packFiles[1]);
-  const pack3 = await readJson(packFiles[2]);
-  const pack4 = await readJson(packFiles[3]);
-  const pack5 = await readJson(packFiles[4]);
+test("materialized COA packs 2 through 6 follow the exact official directory sequence", async () => {
+  const [pack2, pack3, pack4, pack5, pack6] = await Promise.all(packFiles.slice(1).map(readJson));
 
   assert.deepEqual(
     (pack2.universities || []).map(record => record.coaDirectorySerial),
     range(41, 81).filter(serial => serial !== 65)
   );
-  assert.deepEqual(
-    (pack3.universities || []).map(record => record.coaDirectorySerial),
-    range(82, 121)
-  );
-  assert.deepEqual(
-    (pack4.universities || []).map(record => record.coaDirectorySerial),
-    range(122, 161)
-  );
-  assert.deepEqual(
-    (pack5.universities || []).map(record => record.coaDirectorySerial),
-    range(162, 201)
-  );
+  assert.deepEqual((pack3.universities || []).map(record => record.coaDirectorySerial), range(82, 121));
+  assert.deepEqual((pack4.universities || []).map(record => record.coaDirectorySerial), range(122, 161));
+  assert.deepEqual((pack5.universities || []).map(record => record.coaDirectorySerial), range(162, 201));
+  assert.deepEqual((pack6.universities || []).map(record => record.coaDirectorySerial), range(202, 241));
 
   assert.ok(!(pack2.universities || []).some(record => String(record.city).toLowerCase() === "dubai"));
   assert.ok(!(pack2.universities || []).some(record => record.coaInstitutionCode === "KA02A"));
 });
 
-test("COA packs 2 through 5 have the verified official state distributions", async () => {
-  const [pack2, pack3, pack4, pack5] = await Promise.all(packFiles.slice(1).map(readJson));
+test("COA packs 2 through 6 have the verified official state distributions", async () => {
+  const [pack2, pack3, pack4, pack5, pack6] = await Promise.all(packFiles.slice(1).map(readJson));
 
   assert.deepEqual(countByState(pack2.universities), {
     "Himachal Pradesh": 2,
@@ -104,16 +93,16 @@ test("COA packs 2 through 5 have the verified official state distributions", asy
     "Jammu and Kashmir": 4,
     Karnataka: 18
   });
-  assert.deepEqual(countByState(pack3.universities), {
-    Karnataka: 21,
-    Kerala: 19
-  });
-  assert.deepEqual(countByState(pack4.universities), {
-    Kerala: 13,
-    Maharashtra: 27
-  });
-  assert.deepEqual(countByState(pack5.universities), {
-    Maharashtra: 40
+  assert.deepEqual(countByState(pack3.universities), { Karnataka: 21, Kerala: 19 });
+  assert.deepEqual(countByState(pack4.universities), { Kerala: 13, Maharashtra: 27 });
+  assert.deepEqual(countByState(pack5.universities), { Maharashtra: 40 });
+  assert.deepEqual(countByState(pack6.universities), {
+    Maharashtra: 10,
+    Meghalaya: 1,
+    "Madhya Pradesh": 13,
+    Mizoram: 1,
+    Odisha: 7,
+    Punjab: 8
   });
 });
 
@@ -127,6 +116,8 @@ test("COA materializer inputs are complete and auditable", async () => {
   assert.equal(packageJson.scripts?.["data:materialize"], "node scripts/materialize-coa-architecture-packs.mjs");
   assert.match(packageJson.scripts?.["data:validate"] || "", /npm run data:materialize/);
   assert.match(materializer, /coaDirectorySerial/);
+  assert.equal(config.nameOverridesByCode?.MH16, "D.Y. Patil School of Architecture, Navi Mumbai");
+  assert.equal(config.nameOverridesByCode?.MH75, "D.Y. Patil School of Architecture, Pune");
 
   for (const seedFile of seedFiles) {
     const seed = await readJson(seedFile);
@@ -134,13 +125,13 @@ test("COA materializer inputs are complete and auditable", async () => {
   }
 });
 
-test("runtime detail fallback covers COA architecture packs 1 through 5", async () => {
+test("runtime detail fallback covers COA architecture packs 1 through 6", async () => {
   const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
   assert.match(
     fallback,
     /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 1\)/
   );
-  for (const packNumber of [2, 3, 4, 5]) {
+  for (const packNumber of [2, 3, 4, 5, 6]) {
     assert.match(
       fallback,
       new RegExp(`institution-overrides-architecture-institutions-batch-${packNumber}\\.json`)
