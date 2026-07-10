@@ -1,12 +1,12 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T10:28:42.376Z",
+  "generatedAt": "2026-07-10T11:15:42.894Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 71,
-  "rawSourceRecordCount": 1256,
-  "uniqueSourceRecordCount": 1235,
-  "publicMasterRecordCount": 1097,
+  "sourceFileCount": 72,
+  "rawSourceRecordCount": 1296,
+  "uniqueSourceRecordCount": 1275,
+  "publicMasterRecordCount": 1137,
   "internalOnlyMasterRecordCount": 138,
   "duplicateIdCount": 20,
   "sourceFiles": [
@@ -641,6 +641,15 @@
       "batch": 1
     },
     {
+      "file": "institution-overrides-architecture-institutions-batch-2.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-2",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 2
+    },
+    {
       "file": "institution-overrides-architecture-institutions-batch-3.json",
       "count": 40,
       "status": "coa-directory-source-limited",
@@ -660,12 +669,12 @@
     "Dadra and Nagar Haveli and Daman and Diu": 2,
     "Delhi": 31,
     "Goa": 3,
-    "Gujarat": 88,
-    "Haryana": 49,
-    "Himachal Pradesh": 16,
-    "Jammu and Kashmir": 22,
-    "Jharkhand": 14,
-    "Karnataka": 121,
+    "Gujarat": 92,
+    "Haryana": 63,
+    "Himachal Pradesh": 19,
+    "Jammu and Kashmir": 26,
+    "Jharkhand": 15,
+    "Karnataka": 134,
     "Kerala": 44,
     "Madhya Pradesh": 48,
     "Maharashtra": 79,
@@ -674,7 +683,7 @@
     "Mizoram": 1,
     "Odisha": 48,
     "Puducherry": 4,
-    "Punjab": 27,
+    "Punjab": 28,
     "Rajasthan": 58,
     "Sikkim": 1,
     "Tamil Nadu": 99,
@@ -685,7 +694,7 @@
     "West Bengal": 52
   },
   "byType": {
-    "Architecture Institution": 80,
+    "Architecture Institution": 120,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
@@ -710,7 +719,7 @@
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
-    "COA Architecture Institution": 80,
+    "COA Architecture Institution": 120,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -755,10 +764,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1051
+    "source-limited": 1091
   },
   "byIndexableFlag": {
-    "public": 1097,
+    "public": 1137,
     "internalOnly": 138
   },
   "duplicateIds": [
