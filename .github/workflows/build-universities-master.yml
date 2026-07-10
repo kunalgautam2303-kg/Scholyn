@@ -3,6 +3,8 @@ name: Build universities master data
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - "data/institution-overrides*.json"
       - "assets/js/university-directory.js"

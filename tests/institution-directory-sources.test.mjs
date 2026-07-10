@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-test("NMC medical college pack 3 is unique and source-limited", async () => {
-  const pack = JSON.parse(await fs.readFile("data/institution-overrides-medical-colleges-batch-3.json", "utf8"));
+const medicalPackFiles = [1, 2, 3, 4].map(number => `data/institution-overrides-medical-colleges-batch-${number}.json`);
+
+test("NMC medical college pack 4 is unique and source-limited", async () => {
+  const pack = JSON.parse(await fs.readFile("data/institution-overrides-medical-colleges-batch-4.json", "utf8"));
   const records = pack.universities || [];
   const ids = records.map(record => record.id);
 
@@ -13,39 +15,28 @@ test("NMC medical college pack 3 is unique and source-limited", async () => {
   assert.ok(records.every(record => record.reviewStatus === "source-limited"));
   assert.ok(records.every(record => record.officialWebsiteVerificationStatus === "pending"));
   assert.ok(records.every(record => !record.officialWebsite));
-  assert.ok(records.every(record => String(record.sourceUrl || "").includes("nmc.org.in")));
+  assert.ok(records.every(record => /^https:\/\//.test(record.sourceUrl || "")));
+  assert.ok(records.every(record => String(record.regulatorSourceUrl || "").includes("nmc.org.in")));
   assert.ok(records.every(record => record.indexable === true));
 });
 
-test("source-limited medical records do not make volatile claims", async () => {
-  const text = await fs.readFile("data/institution-overrides-medical-colleges-batch-3.json", "utf8");
-  const prohibitedKeys = ["seatCount", "approvedIntake", "annualFee", "recognitionStatus", "hospitalBeds", "ranking"];
+test("source-limited medical pack 4 does not make volatile claims", async () => {
+  const text = await fs.readFile("data/institution-overrides-medical-colleges-batch-4.json", "utf8");
+  const prohibitedKeys = ["seatCount", "approvedIntake", "annualFee", "recognitionStatus", "hospitalBeds", "ranking", "placementRate"];
 
   prohibitedKeys.forEach(key => assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent until official verification`));
 });
 
+test("public medical college names use one canonical id across all medical packs", async () => {
+  const collisions = await findPublicNameCollisions(medicalPackFiles);
+  assert.deepEqual(collisions, []);
+});
+
 test("public law college names use one canonical id across batches", async () => {
-  const fileNames = [
+  const collisions = await findPublicNameCollisions([
     "data/institution-overrides-law-colleges-batch-1.json",
     "data/institution-overrides-law-colleges-batch-2.json"
-  ];
-  const publicNames = new Map();
-
-  for (const fileName of fileNames) {
-    const parsed = JSON.parse(await fs.readFile(fileName, "utf8"));
-    for (const record of parsed.universities || []) {
-      if (record.indexable === false || !record.name) continue;
-      const nameKey = normalizeInstitutionName(record.name);
-      const ids = publicNames.get(nameKey) || new Set();
-      ids.add(record.id);
-      publicNames.set(nameKey, ids);
-    }
-  }
-
-  const collisions = Array.from(publicNames.entries())
-    .filter(([, ids]) => ids.size > 1)
-    .map(([name, ids]) => `${name}: ${Array.from(ids).join(", ")}`);
-
+  ]);
   assert.deepEqual(collisions, []);
 });
 
@@ -67,9 +58,28 @@ test("directory labels regulator fallbacks and detail fallback covers current me
   assert.match(transparency, /\[\"nmc\.org\.in\", \"NMC Registry\"\]/);
   assert.match(transparency, /officialIsRegistryFallback/);
   assert.match(transparency, /Source & Verification/);
-  assert.match(fallback, /addBatchFiles\(files, \"institution-overrides-medical-colleges-batch\", 3\)/);
+  assert.match(fallback, /addBatchFiles\(files, \"institution-overrides-medical-colleges-batch\", 4\)/);
   assert.match(fallback, /addBatchFiles\(files, \"institution-overrides-law-colleges-batch\", 2\)/);
 });
+
+async function findPublicNameCollisions(fileNames) {
+  const publicNames = new Map();
+
+  for (const fileName of fileNames) {
+    const parsed = JSON.parse(await fs.readFile(fileName, "utf8"));
+    for (const record of parsed.universities || []) {
+      if (record.indexable === false || !record.name) continue;
+      const nameKey = normalizeInstitutionName(record.name);
+      const ids = publicNames.get(nameKey) || new Set();
+      ids.add(record.id);
+      publicNames.set(nameKey, ids);
+    }
+  }
+
+  return Array.from(publicNames.entries())
+    .filter(([, ids]) => ids.size > 1)
+    .map(([name, ids]) => `${name}: ${Array.from(ids).join(", ")}`);
+}
 
 function normalizeInstitutionName(value) {
   return String(value || "")

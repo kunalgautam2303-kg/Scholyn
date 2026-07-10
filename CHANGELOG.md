@@ -9,8 +9,10 @@
 - Added unit tests covering source-family precedence, array preservation, empty-value protection, nested merges, and duplicate object removal.
 - Added NMC medical college starter pack 3 with 40 source-limited records across 13 states and union territories.
 - Added a dedicated audit file for NMC pack 3, including omitted-claim safeguards and the required official-verification pass.
+- Added NMC medical college starter pack 4 with 40 source-limited records across Madhya Pradesh, Rajasthan, Bihar and Odisha.
+- Added an NMC pack 4 audit that records source strength by state, omitted claims and the required institution-level verification pass.
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator registry sources.
-- Added automated tests for medical pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack law-college slug collisions.
+- Added automated tests for medical pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack specialist-college slug collisions.
 
 ### Changed
 
@@ -19,7 +21,8 @@
 - Empty values in later source files no longer erase populated values from earlier verified records.
 - The institution GitHub workflow now validates, generates, checks freshness and runs institution-specific tests before committing generated outputs.
 - Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI and other regulator sources explicitly.
-- The institution detail fallback loader now covers all three medical-college packs and both law-college packs.
+- The institution detail fallback loader now covers all four medical-college packs and both law-college packs.
+- Medical-college tests now enforce one canonical public name and ID across all four active NMC packs.
 - Consolidated the duplicate School of Excellence in Law, Tamil Nadu Dr. Ambedkar Law University entry under one canonical institution ID so both law batches merge into one public record.
 
 ## 2026-07-08
