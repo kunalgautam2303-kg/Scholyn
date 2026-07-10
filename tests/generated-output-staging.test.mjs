@@ -14,12 +14,14 @@ test("generated-output staging succeeds when optional directories are missing", 
   try {
     await writeFile(path.join(fixture, "data", "universities.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":["updated"]}\n');
     await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex>updated</sitemapindex>\n");
 
     run("bash", ["scripts/stage-generated-output.sh"], fixture);
     const staged = stagedFiles(fixture);
 
     assert.deepEqual(staged, [
+      ".seo/seo-manifest.json",
       "data/institution-coverage-report.json",
       "data/universities.json",
       "sitemap.xml"

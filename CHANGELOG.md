@@ -32,6 +32,7 @@
 - COA packs 2 onward now materialize from compact audited directory seeds before institution validation; manually copied code-to-institution mappings are no longer the source of truth.
 - COA source identity is controlled by official directory serial plus COA institution code rather than inferred from institution name alone.
 - The generated-output staging workflow now commits materialized COA pack and audit files alongside master data, coverage reports, public pages and sitemaps.
+- Pull-request generated-output synchronization now stages `.seo/seo-manifest.json`; a regression test verifies that manifest changes are included, preventing generated pages and sitemaps from being released with a stale canonical SEO manifest.
 - Regulator fallback links are no longer presented as an institution's official website; the directory labels NMC, UGC, AICTE, BCI, eCOA/COA and other regulator sources explicitly.
 - The institution detail fallback loader now covers all ten medical-college packs, all three law-college packs including the Tamil Nadu companion file, and COA architecture packs 1 through 6.
 - Medical pack integrity tests now cover packs 4 through 10 and canonical public names across all ten medical packs.

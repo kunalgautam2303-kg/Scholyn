@@ -4,6 +4,7 @@ set -euo pipefail
 required_files=(
   "data/universities.json"
   "data/institution-coverage-report.json"
+  ".seo/seo-manifest.json"
 )
 
 materialized_files=(

@@ -8,7 +8,8 @@
 node_modules/
 
 # Generated local SEO and QA reports
-.seo/
+.seo/*
+!.seo/seo-manifest.json
 .codex-qa/
 
 # Local Firebase and environment files
