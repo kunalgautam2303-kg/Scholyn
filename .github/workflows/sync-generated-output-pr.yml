@@ -16,6 +16,7 @@ on:
       - "scripts/build-universities-master.mjs"
       - "scripts/build-aishe-enrichment-queue.mjs"
       - "scripts/finalize-aishe-enrichment-queue.mjs"
+      - "scripts/summarize-aishe-enrichment-queue.mjs"
       - "scripts/report-institution-coverage.mjs"
       - "scripts/institution-data-utils.mjs"
       - "scripts/check-institution-build-freshness.mjs"
