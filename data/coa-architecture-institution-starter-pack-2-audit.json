@@ -1,0 +1,68 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/institution-overrides-architecture-institutions-batch-2.json",
+  "recordCount": 40,
+  "sourceDirectoryLastUpdated": "2026-07-09",
+  "stateCounts": {
+    "Gujarat": 4,
+    "Haryana": 14,
+    "Himachal Pradesh": 3,
+    "Punjab": 1,
+    "Jharkhand": 1,
+    "Jammu and Kashmir": 4,
+    "Karnataka": 13
+  },
+  "exclusions": [
+    {
+      "coaInstitutionCode": "KA02A",
+      "name": "School of Design and Architecture, Manipal Academy of Higher Education Dubai Campus",
+      "reason": "Excluded because Scholyn's current institution registry scope is India-only. The next India-based directory entry was used to preserve a 40-record batch."
+    }
+  ],
+  "sources": [
+    {
+      "authority": "Council of Architecture",
+      "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+      "role": "official undergraduate architecture institution directory"
+    },
+    {
+      "authority": "Council of Architecture",
+      "url": "https://www.coa.gov.in/",
+      "role": "required regulator re-verification source"
+    }
+  ],
+  "publicationControls": {
+    "indexFirstDiscovery": true,
+    "reviewStatus": "source-limited",
+    "officialInstitutionWebsiteRequiredForEnrichment": true,
+    "currentApprovalVerificationRequired": true,
+    "programmeContinuityVerificationRequired": true,
+    "intakeVerificationRequired": true,
+    "admissionAndFeeVerificationRequired": true
+  },
+  "omittedClaims": [
+    "current approval status",
+    "approval period",
+    "approved intake or seat count",
+    "fees",
+    "admission route beyond general applicable examinations",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ],
+  "qualityChecks": [
+    "exactly 40 unique record IDs",
+    "exactly 40 unique COA institution codes in pack 2",
+    "80 unique COA institution codes across packs 1 and 2",
+    "state distribution 4/14/3/1/1/4/13",
+    "affiliating university present on every record",
+    "India-only scope enforced",
+    "no unverified officialWebsite field",
+    "eCOA directory source present on every record",
+    "COA regulator source present on every record",
+    "volatile approval, intake, fee and outcome claims prohibited by automated tests",
+    "canonical public names checked across active architecture packs",
+    "detail fallback loads architecture packs 1 and 2"
+  ]
+}
