@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-10T14:26:10.952Z",
+    "generatedAt": "2026-07-10T15:20:39.911Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -48,6 +48,7 @@
       "institution-overrides-institutes-batch-17.json",
       "institution-overrides-institutes-batch-18.json",
       "institution-overrides-institutes-batch-19.json",
+      "institution-overrides-institutes-batch-20.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -88,6 +89,10 @@
     ],
     "skippedFiles": [],
     "duplicateIds": [
+      "aiims-bhopal",
+      "aiims-jodhpur",
+      "aiims-patna",
+      "aiims-rishikesh",
       "anant-national-university",
       "assam-medical-college-dibrugarh",
       "autonomous-state-medical-college-ayodhya",
@@ -932,8 +937,8 @@
       "city": "Bhopal",
       "state": "Madhya Pradesh",
       "country": "India",
-      "officialWebsite": "https://www.aiimsbhopal.edu.in/",
-      "sourceUrl": "https://www.aiimsbhopal.edu.in/",
+      "officialWebsite": "https://aiimsbhopal.edu.in/",
+      "sourceUrl": "https://aiimsbhopal.edu.in/index_controller/index/courses",
       "streams": [
         "Medicine",
         "Nursing",
@@ -945,9 +950,67 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Bhopal Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Bhopal Academic Courses",
+      "admissionsWebsite": "https://erp.aiimsbhopal.edu.in/login",
+      "admissionsWebsiteLabel": "AIIMS Bhopal Online Admission Portal",
+      "programs": [
+        "MBBS",
+        "MD",
+        "MS",
+        "MDS",
+        "BSc (Hons) Nursing",
+        "MSc Nursing",
+        "DM",
+        "MCh",
+        "Certificate Course in Medical Research"
+      ],
+      "admissionProcess": "Use current institute notices and the AIIMS Bhopal online admission portal for joining and document workflows. Applicable entrance and counselling routes must be verified through the current MCC or AIIMS examination notice for the selected programme.",
+      "facilities": [
+        "Central Library",
+        "Centre for Medical Education",
+        "Central Animal Facility",
+        "Telemedicine Centre",
+        "Skill Lab"
+      ],
+      "contact": {
+        "address": "Saket Nagar, Bhopal, Madhya Pradesh 462020, India",
+        "phone": "0755-2672334",
+        "email": "contactus@aiimsbhopal.edu.in",
+        "sourceUrl": "https://aiimsbhopal.edu.in/index_controller/index/contact"
+      },
+      "officialLinks": [
+        {
+          "name": "Academic Courses",
+          "url": "https://aiimsbhopal.edu.in/index_controller/index/courses",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Online Admission Portal",
+          "url": "https://erp.aiimsbhopal.edu.in/login",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://aiimsbhopal.edu.in/index_controller/index/contact",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-bhubaneswar",
@@ -1158,7 +1221,7 @@
       "state": "Rajasthan",
       "country": "India",
       "officialWebsite": "https://www.aiimsjodhpur.edu.in/",
-      "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+      "sourceUrl": "https://www.aiimsjodhpur.edu.in/alldocs/studentdocs/Courses%20List-131023.pdf",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1170,9 +1233,59 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Jodhpur Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Jodhpur Official Courses List",
+      "programs": [
+        "MBBS",
+        "MD and MS programmes",
+        "DM and MCh programmes",
+        "MDS programmes",
+        "BSc (Hons) Nursing",
+        "MSc Nursing",
+        "Allied Health Science undergraduate programmes",
+        "MSc medical science programmes",
+        "PhD",
+        "Master of Public Health",
+        "Medical Technology postgraduate and doctoral programmes"
+      ],
+      "admissionProcess": "Use current AIIMS Jodhpur academic and student notices together with the applicable MCC or AIIMS examination portal for the selected programme. Course availability must be rechecked against the latest institute notice before application.",
+      "facilities": [
+        "Central Library",
+        "Student Information Services",
+        "Research and academic support facilities"
+      ],
+      "contact": {
+        "address": "Basni Industrial Area, Phase II, Jodhpur, Rajasthan 342005, India",
+        "phone": "0291-2740741",
+        "sourceUrl": "https://www.aiimsjodhpur.edu.in/"
+      },
+      "officialLinks": [
+        {
+          "name": "Official Courses List",
+          "url": "https://www.aiimsjodhpur.edu.in/alldocs/studentdocs/Courses%20List-131023.pdf",
+          "sourceType": "official-document"
+        },
+        {
+          "name": "Institute Academic Portal",
+          "url": "https://www.aiimsjodhpur.edu.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-kalyani",
@@ -1327,7 +1440,7 @@
       "state": "Bihar",
       "country": "India",
       "officialWebsite": "https://aiimspatna.edu.in/",
-      "sourceUrl": "https://aiimspatna.edu.in/",
+      "sourceUrl": "https://aiimspatna.edu.in/courses/",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1339,9 +1452,82 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Patna Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Patna Courses",
+      "admissionsWebsite": "https://aiimspatna.edu.in/admission/",
+      "admissionsWebsiteLabel": "AIIMS Patna Admission Process",
+      "programs": [
+        "MBBS",
+        "BSc (Hons) Nursing",
+        "MD",
+        "MS",
+        "MDS",
+        "DM",
+        "MCh",
+        "MSc Nursing",
+        "Postdoctoral Fellowship"
+      ],
+      "admissionProcess": "Check the official AIIMS Patna admission-process page and current programme notices. Applicable national counselling or examination routes must be verified through MCC or AIIMS Exams before application.",
+      "scholarships": [
+        {
+          "name": "AIIMS Patna Scholarship Information",
+          "url": "https://aiimspatna.edu.in/scholarship/",
+          "sourceType": "official-page"
+        }
+      ],
+      "facilities": [
+        "Central Library",
+        "Intensive Care Units",
+        "Laboratories",
+        "Telemedicine",
+        "Pharmacy",
+        "Radiology",
+        "Trauma and Emergency Services"
+      ],
+      "contact": {
+        "address": "Phulwarisharif, Patna, Bihar 801507, India",
+        "hospitalPhone": "+91-612-2451070",
+        "administrationPhone": "0612-2451006",
+        "email": "admin@aiimspatna.org",
+        "sourceUrl": "https://aiimspatna.edu.in/contact-us/"
+      },
+      "officialLinks": [
+        {
+          "name": "Courses",
+          "url": "https://aiimspatna.edu.in/courses/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admission Process",
+          "url": "https://aiimspatna.edu.in/admission/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Scholarship Information",
+          "url": "https://aiimspatna.edu.in/scholarship/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://aiimspatna.edu.in/contact-us/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-raebareli",
@@ -1439,8 +1625,8 @@
       "city": "Rishikesh",
       "state": "Uttarakhand",
       "country": "India",
-      "officialWebsite": "https://aiimsrishikesh.edu.in/",
-      "sourceUrl": "https://aiimsrishikesh.edu.in/",
+      "officialWebsite": "https://aiimsrishikesh.edu.in/a1_1/",
+      "sourceUrl": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1452,9 +1638,69 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Rishikesh Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Rishikesh Courses",
+      "admissionsWebsite": "https://aiimsrishikesh.edu.in/a1_1/?page_id=2926",
+      "admissionsWebsiteLabel": "AIIMS Rishikesh Entrance Exam and Results",
+      "programs": [
+        "Undergraduate medical programmes",
+        "Postgraduate medical programmes",
+        "Super-specialty programmes",
+        "Nursing programmes",
+        "Allied health and related academic programmes"
+      ],
+      "admissionProcess": "Use the official AIIMS Rishikesh courses and entrance-exam/results pages together with the applicable MCC or AIIMS examination notice. Programme continuity and current admission instructions must be checked before application.",
+      "facilities": [
+        "Central Library",
+        "Information Technology Cell",
+        "College of Nursing",
+        "Telemedicine",
+        "Blood Bank",
+        "Laboratory and patient-care support facilities"
+      ],
+      "contact": {
+        "address": "Virbhadra Road, Rishikesh, Uttarakhand 249203, India",
+        "phone": "0135-2462940",
+        "email": "info@aiimsrishikesh.edu.in",
+        "sourceUrl": "https://aiimsrishikesh.edu.in/a1_1/?page_id=223"
+      },
+      "officialLinks": [
+        {
+          "name": "Courses",
+          "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Entrance Exam and Results",
+          "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=2926",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Central Facilities",
+          "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=7392",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=223",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "alliance-university",

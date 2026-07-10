@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-10T14:26:10.952Z",
+  "generatedAt": "2026-07-10T15:20:39.911Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -34,15 +34,15 @@
     "exact-official-website-host": 349
   },
   "missingFieldCounts": {
-    "contactOrLocationDetails": 600,
-    "facilities": 600,
-    "nextReviewAt": 600,
     "officialFeeSource": 600,
+    "contactOrLocationDetails": 596,
+    "facilities": 596,
+    "nextReviewAt": 596,
     "placementsOrOutcomes": 596,
-    "scholarships": 596,
-    "admissionProcess": 590,
-    "coursesOrProgrammes": 590,
-    "officialAdmissionsLink": 590,
+    "scholarships": 595,
+    "officialAdmissionsLink": 587,
+    "admissionProcess": 586,
+    "coursesOrProgrammes": 586,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
@@ -135,62 +135,10 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "aiims-bhopal",
-      "curatedName": "All India Institute of Medical Sciences Bhopal",
-      "curatedState": "Madhya Pradesh",
-      "aisheCode": "U-0687",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "aiims-guwahati",
       "curatedName": "All India Institute of Medical Sciences Guwahati",
       "curatedState": "Assam",
       "aisheCode": "U-1107",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-jodhpur",
-      "curatedName": "All India Institute of Medical Sciences Jodhpur",
-      "curatedState": "Rajasthan",
-      "aisheCode": "U-0689",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -317,32 +265,6 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "aiims-patna",
-      "curatedName": "All India Institute of Medical Sciences Patna",
-      "curatedState": "Bihar",
-      "aisheCode": "U-0686",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "aiims-raipur",
       "curatedName": "All India Institute of Medical Sciences Raipur",
       "curatedState": "Chhattisgarh",
@@ -373,32 +295,6 @@
       "curatedName": "All India Institute of Medical Sciences Rajkot",
       "curatedState": "Gujarat",
       "aisheCode": "U-1191",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-rishikesh",
-      "curatedName": "All India Institute of Medical Sciences Rishikesh",
-      "curatedState": "Uttarakhand",
-      "aisheCode": "U-0691",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1231,110 @@
       "curatedName": "Indian Institute of Management Kozhikode",
       "curatedState": "Kerala",
       "aisheCode": "U-1013",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-lucknow",
+      "curatedName": "Indian Institute of Management Lucknow",
+      "curatedState": "Uttar Pradesh",
+      "aisheCode": "U-1008",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-mumbai",
+      "curatedName": "Indian Institute of Management Mumbai",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-1283",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-nagpur",
+      "curatedName": "Indian Institute of Management Nagpur",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-1018",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-raipur",
+      "curatedName": "Indian Institute of Management Raipur",
+      "curatedState": "Chhattisgarh",
+      "aisheCode": "U-1017",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
