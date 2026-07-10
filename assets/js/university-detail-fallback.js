@@ -107,7 +107,11 @@
         addBatchFiles(files, "institution-overrides-private-universities-batch", 3);
         addBatchFiles(files, "institution-overrides-deemed-universities-batch", 1);
         addBatchFiles(files, "institution-overrides-fddi-institutes-batch", 1);
-        addBatchFiles(files, "institution-overrides-medical-colleges-batch", 11);
+        addBatchFiles(files, "institution-overrides-medical-colleges-batch", 10);
+        files.push(
+            "../data/institution-overrides-medical-colleges-batch-11.json",
+            "../data/institution-overrides-medical-colleges-batch-12.json"
+        );
         addBatchFiles(files, "institution-overrides-law-colleges-batch", 3);
         files.push("../data/institution-overrides-law-colleges-batch-3-tamil-nadu.json");
         addBatchFiles(files, "institution-overrides-architecture-institutions-batch", 1);

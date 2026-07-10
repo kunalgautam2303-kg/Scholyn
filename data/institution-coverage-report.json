@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T12:11:57.511Z",
+  "generatedAt": "2026-07-10T14:26:11.217Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 78,
-  "rawSourceRecordCount": 1536,
-  "uniqueSourceRecordCount": 1513,
-  "publicMasterRecordCount": 1375,
-  "internalOnlyMasterRecordCount": 138,
-  "duplicateIdCount": 22,
+  "sourceFileCount": 81,
+  "rawSourceRecordCount": 1600,
+  "uniqueSourceRecordCount": 1558,
+  "publicMasterRecordCount": 1416,
+  "internalOnlyMasterRecordCount": 142,
+  "duplicateIdCount": 41,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -596,6 +596,33 @@
       "batch": 10
     },
     {
+      "file": "institution-overrides-medical-colleges-batch-11.json",
+      "count": 40,
+      "status": "abvmu-registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-11",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 11
+    },
+    {
+      "file": "institution-overrides-medical-colleges-batch-12.json",
+      "count": 20,
+      "status": "abvmu-registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-12",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 12
+    },
+    {
+      "file": "institution-overrides-medical-colleges-batch-13-canonical-migrations.json",
+      "count": 4,
+      "status": "canonical-migration",
+      "category": "nmc-medical-college-canonical-migrations",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 13
+    },
+    {
       "file": "institution-overrides-law-colleges-batch-1.json",
       "count": 38,
       "status": "registry-source-limited",
@@ -743,7 +770,7 @@
     "Tamil Nadu": 155,
     "Telangana": 49,
     "Tripura": 3,
-    "Uttar Pradesh": 99,
+    "Uttar Pradesh": 140,
     "Uttarakhand": 28,
     "West Bengal": 60
   },
@@ -755,7 +782,7 @@
     "Government Design Institute": 1,
     "Institute of National Importance": 103,
     "Law College": 106,
-    "Medical College": 378,
+    "Medical College": 419,
     "National Law University": 26,
     "Off-centre NLU Campus": 1,
     "Private Design Institute": 13,
@@ -783,7 +810,7 @@
     "NIPER": 7,
     "NLU": 26,
     "NLU Campus": 1,
-    "NMC Medical College": 378,
+    "NMC Medical College": 419,
     "Private Deemed-to-be University": 21,
     "Private University": 117,
     "Public Deemed-to-be University": 4,
@@ -818,11 +845,11 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1329
+    "source-limited": 1370
   },
   "byIndexableFlag": {
-    "public": 1375,
-    "internalOnly": 138
+    "public": 1416,
+    "internalOnly": 142
   },
   "duplicateIds": [
     {
@@ -840,10 +867,66 @@
       ]
     },
     {
+      "id": "autonomous-state-medical-college-ayodhya",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-11.json",
+        "institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+      ]
+    },
+    {
+      "id": "autonomous-state-medical-college-fatehpur",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-11.json",
+        "institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+      ]
+    },
+    {
+      "id": "autonomous-state-medical-college-firozabad",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-8.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "autonomous-state-medical-college-ghazipur",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-11.json",
+        "institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+      ]
+    },
+    {
+      "id": "autonomous-state-medical-college-hardoi",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-8.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "autonomous-state-medical-college-jaunpur",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-11.json",
+        "institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+      ]
+    },
+    {
+      "id": "autonomous-state-medical-college-sultanpur",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-8.json",
+        "institution-overrides-medical-colleges-batch-12.json"
+      ]
+    },
+    {
       "id": "avantika-university",
       "sources": [
         "institution-overrides-private-universities-batch-2.json",
         "institution-overrides-design-batch-4.json"
+      ]
+    },
+    {
+      "id": "baba-raghav-das-medical-college-gorakhpur",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
       ]
     },
     {
@@ -918,6 +1001,13 @@
       ]
     },
     {
+      "id": "ganesh-shankar-vidyarthi-memorial-medical-college",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-1.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
       "id": "government-law-college-kozhikode",
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
@@ -932,6 +1022,41 @@
       ]
     },
     {
+      "id": "government-medical-college-azamgarh",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "government-medical-college-badaun",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "government-medical-college-jalaun",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "government-medical-college-kannauj",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "government-medical-college-kanpur-dehat",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-8.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
       "id": "government-medical-college-kottayam",
       "sources": [
         "institution-overrides-medical-colleges-batch-2.json",
@@ -943,6 +1068,34 @@
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
         "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "kalyan-singh-government-medical-college-bulandshahr",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-8.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "mahamaya-rajkiya-allopathic-medical-college-ambedkar-nagar",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "maharani-laxmi-bai-medical-college-jhansi",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "rani-durgavati-medical-college-banda",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-7.json",
+        "institution-overrides-medical-colleges-batch-11.json"
       ]
     },
     {
@@ -964,6 +1117,13 @@
       "sources": [
         "institution-overrides-medical-colleges-batch-2.json",
         "institution-overrides-medical-colleges-batch-5.json"
+      ]
+    },
+    {
+      "id": "sn-medical-college-agra",
+      "sources": [
+        "institution-overrides-medical-colleges-batch-1.json",
+        "institution-overrides-medical-colleges-batch-11.json"
       ]
     },
     {
