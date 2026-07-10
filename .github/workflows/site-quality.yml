@@ -81,7 +81,18 @@ jobs:
         run: npm run site:syntax
 
       - name: Run automated tests
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee automated-tests.log
+
+      - name: Upload automated test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automated-tests-${{ github.run_id }}
+          path: automated-tests.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Capture generated file status
         if: always()
