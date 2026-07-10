@@ -45,15 +45,19 @@ test('institution collection exposes one normalized public title per loaded reco
   assert.deepEqual(duplicates, []);
 });
 
-test('regulator source objects are retained as transparent official links', async () => {
+test('regulator source URLs are retained as transparent official links', async () => {
   const loaded = await getCollections();
-  const record = (loaded.universities || []).find((item) => Array.isArray(item.regulatorSources) && item.regulatorSources.length > 0);
+  const record = (loaded.universities || []).find((item) => item.regulatorSourceUrl || (Array.isArray(item.regulatorSources) && item.regulatorSources.length > 0));
 
-  assert.ok(record, 'Expected at least one institution with regulatorSources in the generated master');
+  assert.ok(record, 'Expected at least one institution with regulator source evidence in the generated master');
+  const expectedUrls = [
+    record.regulatorSourceUrl,
+    ...(Array.isArray(record.regulatorSources) ? record.regulatorSources.map((source) => typeof source === 'string' ? source : source?.url) : [])
+  ].filter(Boolean);
   const officialLinks = Array.isArray(record.officialLinks) ? record.officialLinks : [];
-  for (const source of record.regulatorSources) {
-    const url = typeof source === 'string' ? source : source?.url;
-    if (!url) continue;
+
+  assert.ok(expectedUrls.length > 0);
+  for (const url of expectedUrls) {
     assert.ok(officialLinks.some((link) => (typeof link === 'string' ? link : link?.url) === url), `${record.title} is missing regulator source ${url} in officialLinks`);
   }
 });
