@@ -1,13 +1,13 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T08:56:36.046Z",
+  "generatedAt": "2026-07-10T09:08:39.939Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 61,
-  "rawSourceRecordCount": 895,
-  "uniqueSourceRecordCount": 879,
-  "publicMasterRecordCount": 742,
-  "internalOnlyMasterRecordCount": 137,
+  "sourceFileCount": 63,
+  "rawSourceRecordCount": 936,
+  "uniqueSourceRecordCount": 919,
+  "publicMasterRecordCount": 781,
+  "internalOnlyMasterRecordCount": 138,
   "duplicateIdCount": 16,
   "sourceFiles": [
     {
@@ -558,6 +558,24 @@
       "sourceFamily": "lawColleges",
       "mergePriority": 410,
       "batch": 2
+    },
+    {
+      "file": "institution-overrides-law-colleges-batch-3-tamil-nadu.json",
+      "count": 27,
+      "status": "registry-source-limited",
+      "category": "bci-law-college-starter-pack-3-tamil-nadu",
+      "sourceFamily": "lawColleges",
+      "mergePriority": 410,
+      "batch": 3
+    },
+    {
+      "file": "institution-overrides-law-colleges-batch-3.json",
+      "count": 14,
+      "status": "registry-source-limited",
+      "category": "bci-law-college-starter-pack-3-karnataka-and-legacy",
+      "sourceFamily": "lawColleges",
+      "mergePriority": 410,
+      "batch": 3
     }
   ],
   "byState": {
@@ -575,7 +593,7 @@
     "Himachal Pradesh": 14,
     "Jammu and Kashmir": 16,
     "Jharkhand": 11,
-    "Karnataka": 63,
+    "Karnataka": 76,
     "Kerala": 25,
     "Madhya Pradesh": 48,
     "Maharashtra": 63,
@@ -587,7 +605,7 @@
     "Punjab": 20,
     "Rajasthan": 58,
     "Sikkim": 1,
-    "Tamil Nadu": 43,
+    "Tamil Nadu": 69,
     "Telangana": 22,
     "Tripura": 3,
     "Uttar Pradesh": 54,
@@ -600,7 +618,7 @@
     "Engineering College": 1,
     "Government Design Institute": 1,
     "Institute of National Importance": 105,
-    "Law College": 67,
+    "Law College": 106,
     "Medical College": 141,
     "National Law University": 26,
     "Off-centre NLU Campus": 1,
@@ -618,7 +636,7 @@
   },
   "byCategory": {
     "AIIMS": 20,
-    "BCI Law College": 67,
+    "BCI Law College": 106,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -663,11 +681,11 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 696
+    "source-limited": 735
   },
   "byIndexableFlag": {
-    "public": 742,
-    "internalOnly": 137
+    "public": 781,
+    "internalOnly": 138
   },
   "duplicateIds": [
     {
@@ -688,7 +706,8 @@
       "id": "dr-ambedkar-government-law-college-chennai",
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
-        "institution-overrides-law-colleges-batch-2.json"
+        "institution-overrides-law-colleges-batch-2.json",
+        "institution-overrides-law-colleges-batch-3.json"
       ]
     },
     {

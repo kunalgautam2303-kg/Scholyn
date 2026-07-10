@@ -1,0 +1,59 @@
+{
+  "status": "registry-added-source-limited",
+  "pack": "BCI law college starter pack 3",
+  "version": "2026-07-10",
+  "newRecordCount": 40,
+  "sourceRecordCount": 41,
+  "supersededRecordCount": 1,
+  "coverage": {
+    "Tamil Nadu": 27,
+    "Karnataka": 13
+  },
+  "sources": [
+    {
+      "name": "Tamil Nadu Dr. Ambedkar Law University – Affiliated Colleges",
+      "url": "https://www.tndalu.ac.in/affiliated-college",
+      "status": "retrieved-current",
+      "recordsSupported": 27,
+      "migrationSupported": "The former single Chennai Dr. Ambedkar Government Law College record is replaced by the current Pattarai Perambudur and Pudupakkam campus records."
+    },
+    {
+      "name": "Karnataka State Law University – Affiliated Colleges",
+      "url": "https://kslu.karnataka.gov.in/16/affiliated-colleges/en",
+      "status": "retrieved-current",
+      "recordsSupported": 13
+    },
+    {
+      "name": "Bar Council of India",
+      "url": "https://www.barcouncilofindia.org/",
+      "status": "required-regulator-reverification-before-enrichment",
+      "recordsSupported": 40
+    }
+  ],
+  "qualityControls": {
+    "duplicatePolicy": "Every public record must pass repository-wide ID and normalized-name validation across all active law-college packs.",
+    "legacyPolicy": "The former combined Chennai record remains internal-only with explicit supersededBy targets so it cannot create a duplicate public page.",
+    "publicationPolicy": "Records are affiliated-college discovery entries only. Full indexable institution pages require current BCI approval, programme recognition, institution website, affiliation, admission, intake and fee verification.",
+    "officialWebsitePolicy": "No institution-level website is stored unless separately verified. University affiliation directories and the BCI website are labelled as sources, not as the college's official website.",
+    "omittedClaims": [
+      "current BCI approval or extension status",
+      "approved programme intake",
+      "fees or scholarships",
+      "current university affiliation beyond the cited directory",
+      "admission test, merit or counselling rules",
+      "rankings, placements or outcome claims"
+    ],
+    "requiredNextPass": [
+      "verify current BCI approval for each programme",
+      "verify and add the official college website",
+      "confirm programme names, duration and intake",
+      "confirm the current admission and counselling route",
+      "add official fee, scholarship and admission notices",
+      "confirm affiliation for the relevant academic session"
+    ]
+  },
+  "outputFiles": [
+    "data/institution-overrides-law-colleges-batch-3.json",
+    "data/institution-overrides-law-colleges-batch-3-tamil-nadu.json"
+  ]
+}
