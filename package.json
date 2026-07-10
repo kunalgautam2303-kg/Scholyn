@@ -8,7 +8,7 @@
     "data:validate": "npm run data:materialize && node scripts/validate-institution-data.mjs",
     "data:aishe:refresh": "node scripts/import-aishe-directory.mjs && node scripts/prepare-aishe-compact-registry.mjs && npm run data:aishe:validate",
     "data:aishe:validate": "node scripts/validate-aishe-compact-registry.mjs",
-    "data:aishe:queue": "node scripts/build-aishe-enrichment-queue.mjs && node scripts/finalize-aishe-enrichment-queue.mjs",
+    "data:aishe:queue": "node scripts/build-aishe-enrichment-queue.mjs && node scripts/finalize-aishe-enrichment-queue.mjs && node scripts/summarize-aishe-enrichment-queue.mjs",
     "data:check-sources": "node scripts/check-deprecated-university-sources.mjs",
     "data:coverage": "node scripts/report-institution-coverage.mjs",
     "data:freshness": "node scripts/check-institution-build-freshness.mjs",
