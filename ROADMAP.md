@@ -4,23 +4,43 @@ Last synchronized: 10 July 2026
 
 ## Current production snapshot
 
+### Curated Scholyn institution master
+
 - Institution source records: 1,600
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
 - COA India undergraduate architecture identity coverage: 360 records, complete at source-limited level
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 records across medical packs 11 and 12, complete at source-limited level
+
+### Separate national identity registry
+
+- AISHE registry identities searchable: 71,841
+- Universities / university-level entries: 1,420
+- College entries: 53,615
+- Standalone-institution entries: 16,806
+- Publication status: registry-only; no AISHE-only entity pages or sitemap URLs
+- Search architecture: compact index, Web Worker, two-character minimum, 100-result cap
+
+The AISHE count is intentionally separate from the curated Scholyn count. Registry identity coverage is not equivalent to programme, recognition, admission, fee or outcome verification.
+
+### Platform and release controls
+
 - AppDeploy access hub: deployed and QA-passed
 - Canonical platform: `scholyn.in`
+- Production browser-auth fallback: disabled
+- Firebase writes: authenticated owner-scoped
+- Rendered public-page depth gate: active
+- Data, SEO, crawl, site, JavaScript and test release gates: active
 
 ## Priority order
 
-1. Keep all data, SEO, crawl, site, syntax and test release gates green.
-2. Complete official-source university and professional-college registry coverage.
-3. Enrich public records with official programmes, admissions, fees, scholarships, accreditation and review dates.
+1. Keep all data, AISHE, SEO, crawl, site, syntax and test release gates green.
+2. Convert high-value registry identities into enriched curated records using current official sources.
+3. Complete residual regulator and specialised-university coverage where AISHE alone is insufficient.
 4. Complete Career Library and Exam Library quality expansion.
 5. Build Course Library and comparison pages.
-6. Complete Firebase authentication, profiles and role-based workspaces.
+6. Complete Firebase profiles, phone verification and role-based workspaces.
 7. Build student, school and school-counsellor workflows.
 8. Add psychometric assessment, recommendation and payment systems only after evidence, privacy and quality controls are ready.
 
@@ -51,6 +71,8 @@ Completed foundation:
 
 - JSON-backed career categories and profiles
 - Public career discovery routes
+- Career-source filtering that excludes institution, exam, question, course and domain-index files
+- Rendered visible-word depth validation
 - SEO page generation controls
 
 Pending:
@@ -89,28 +111,35 @@ Required work:
 
 ## Sprint 5 — College, University and Institute Directory
 
-Status: In progress; strongest current data workstream.
+Status: In progress; national identity search is active and curated enrichment remains the major workstream.
 
 Completed:
 
 - Master generation from institution override sources
-- 1,558 unique institution records in the current verified build
+- 1,558 unique curated institution records in the current verified build
 - Major national institute groups and large university packs
 - COA India undergraduate identity registry complete at 360 records
 - ABVMU Uttar Pradesh MBBS identity registry complete at 60 records
 - BCI law packs 1-3 and NMC medical packs 1-12
 - Canonical migration controls for duplicate public identities
-- Official-source labels and source-limited publication safeguards
+- Institution title deduplication at loader level
+- Official-source and regulator-link transparency
+- Separate compact AISHE search for 71,841 official directory identities
+- Off-main-thread AISHE parsing and search with capped results
+- No AISHE-only SEO pages or sitemap publication
+- Reproducible AISHE refresh and compact-manifest promotion workflow
 
 Pending:
 
+- Enrich high-value AISHE identities into curated Scholyn records through exact identity review
 - Residual public state, private and deemed-to-be universities
 - Remaining NMC/state medical coverage outside completed ABVMU scope
 - INC nursing, NCTE teacher education and BCI law pack 4
 - AICTE technical institutions by state
 - PCI pharmacy only after official source access is restored
-- State-wise affiliated colleges
+- State-wise affiliated-college enrichment and university-affiliation verification
 - Institution-level programme, admission, fee, scholarship, accreditation and outcome enrichment
+- Search-performance measurement on low-memory mobile devices after public deployment
 
 ## Sprint 6 — Course Library
 
@@ -161,17 +190,25 @@ Required work:
 
 ## Sprint 10 — Authentication and Firebase
 
-Status: In progress.
+Status: In progress; core production fail-closed and owner-isolation controls merged.
+
+Completed security controls:
+
+- Production authentication fails closed when Firebase is unavailable
+- Local fallback limited to localhost interface testing
+- Legacy plaintext password, hash and salt fields purged from local test storage
+- Passwords and credential fields excluded from saved sessions
+- Self-service admin creation and browser role mutation blocked
+- Dashboard stores, counsellor requests, sessions and authenticated records owner-scoped
 
 Pending production gates:
 
-- Student, school and school-counsellor registration/login
+- Student, school and school-counsellor registration/login UX completion
 - Phone verification and verified email where required
 - Required school fields and profile completion
-- Firestore collection clarity and indexes
-- Owner-only updates and immutable role controls
-- Removal of production trust in browser-only session fallbacks
-- End-to-end testing across desktop and mobile
+- Firestore collection indexes and operational monitoring
+- End-to-end Firebase testing across desktop and mobile
+- Account recovery, export and deletion workflows
 
 ## Sprint 11 — SEO and AI Discovery
 
@@ -185,6 +222,8 @@ Completed:
 - Separate named release gates for data, SEO, crawl, site, syntax and tests
 - Generated-output synchronization workflow
 - Operations reports for freshness, internal links and indexing priority
+- Rendered visible-word depth validation for public career, exam and institution pages
+- Explicit rule preventing AISHE registry identities from entering entity pages or sitemaps
 
 Pending:
 
@@ -237,6 +276,7 @@ Scope:
 - Use primary official sources for approvals, admissions, dates and fees.
 - Never use an aggregator as regulator evidence.
 - Never publish volatile claims without a dated source and review policy.
-- Preserve one canonical public identity per institution.
+- Preserve one canonical public identity per curated institution.
+- Keep registry-only identities separate from curated/enriched profiles.
 - Merge only after all required release gates pass.
 - Keep `README.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `CHANGELOG.md` and ingestion audits synchronized with `main`.
