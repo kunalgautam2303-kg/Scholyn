@@ -40,8 +40,10 @@ if (duplicateCodes.size) {
 }
 
 queue.ambiguous.sort((first, second) => String(first.curatedName || '').localeCompare(String(second.curatedName || '')));
+const ambiguousCuratedIds = queue.ambiguous.flatMap(record => String(record.curatedId || '').split('|').filter(Boolean));
 queue.counts.exactMatchedCuratedRecords = queue.matched.length;
-queue.counts.ambiguousCuratedRecords = queue.ambiguous.length;
+queue.counts.ambiguousQueueEntries = queue.ambiguous.length;
+queue.counts.ambiguousCuratedRecords = ambiguousCuratedIds.length;
 queue.counts.publicMatchedRecords = queue.matched.filter(record => record.public).length;
 for (const tier of ['P0', 'P1', 'P2', 'P3']) {
   queue.counts[`priority${tier}`] = queue.matched.filter(record => record.priorityTier === tier).length;
@@ -54,7 +56,7 @@ queue.finalization = {
 };
 
 await fs.writeFile(queuePath, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
-console.log(`AISHE enrichment queue finalized: ${queue.matched.length} matched; ${queue.ambiguous.length} ambiguous; ${duplicateCodes.size} duplicate AISHE codes quarantined.`);
+console.log(`AISHE enrichment queue finalized: ${queue.matched.length} matched; ${ambiguousCuratedIds.length} curated records ambiguous; ${duplicateCodes.size} duplicate AISHE codes quarantined.`);
 
 function countSignals(records) {
   const counts = {};
