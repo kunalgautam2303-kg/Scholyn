@@ -91,9 +91,11 @@ test('AIIMS enrichment audit preserves source-limited publication boundaries', a
   assert.equal(audit.publicationBoundary?.outcomesPublished, false);
 });
 
-test('runtime institution fallback covers institute batch 20', async () => {
+test('runtime institution fallback covers institute batch 20 or later', async () => {
   const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-institutes-batch", 20\)/);
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match, 'Institute fallback batch family is missing');
+  assert.ok(Number(match[1]) >= 20, `Institute fallback stops at batch ${match[1]}`);
 });
 
 test('regenerated AISHE enrichment queue recognizes completed AIIMS fields', async () => {

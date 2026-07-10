@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-10T15:20:39.911Z",
+    "generatedAt": "2026-07-10T15:29:43.485Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -49,6 +49,7 @@
       "institution-overrides-institutes-batch-18.json",
       "institution-overrides-institutes-batch-19.json",
       "institution-overrides-institutes-batch-20.json",
+      "institution-overrides-institutes-batch-21.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -90,8 +91,12 @@
     "skippedFiles": [],
     "duplicateIds": [
       "aiims-bhopal",
+      "aiims-guwahati",
       "aiims-jodhpur",
+      "aiims-nagpur",
+      "aiims-new-delhi",
       "aiims-patna",
+      "aiims-raipur",
       "aiims-rishikesh",
       "anant-national-university",
       "assam-medical-college-dibrugarh",
@@ -1164,7 +1169,7 @@
       "state": "Assam",
       "country": "India",
       "officialWebsite": "https://aiimsguwahati.ac.in/",
-      "sourceUrl": "https://aiimsguwahati.ac.in/",
+      "sourceUrl": "https://aiimsguwahati.ac.in/page/courses",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1176,9 +1181,60 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Guwahati Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Guwahati Courses",
+      "admissionsWebsite": "https://aiimsguwahati.ac.in/page/admissions",
+      "admissionsWebsiteLabel": "AIIMS Guwahati Admissions",
+      "programs": [
+        "MBBS",
+        "BSc (Hons) Nursing",
+        "MD",
+        "MS",
+        "MDS",
+        "DM",
+        "MCh"
+      ],
+      "admissionProcess": "Use current AIIMS Guwahati admission notices together with the applicable MCC or AIIMS examination route for the selected programme. Programme continuity and joining instructions must be rechecked before application.",
+      "facilities": [
+        "Central Library",
+        "Boys Hostel",
+        "Girls Hostel",
+        "College of Nursing",
+        "Hospital Services"
+      ],
+      "contact": {
+        "address": "Changsari, Guwahati, Assam 781101, India",
+        "phone": "+91-361-2800413",
+        "email": "info@aiimsguwahati.ac.in",
+        "sourceUrl": "https://aiimsguwahati.ac.in/page/courses"
+      },
+      "officialLinks": [
+        {
+          "name": "Courses",
+          "url": "https://aiimsguwahati.ac.in/page/courses",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://aiimsguwahati.ac.in/page/admissions",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-jammu",
@@ -1383,7 +1439,7 @@
       "state": "Maharashtra",
       "country": "India",
       "officialWebsite": "https://aiimsnagpur.edu.in/",
-      "sourceUrl": "https://aiimsnagpur.edu.in/",
+      "sourceUrl": "https://aiimsnagpur.edu.in/courses-offered",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1395,9 +1451,60 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Nagpur Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Nagpur Courses Offered",
+      "admissionsWebsite": "https://aiimsnagpur.edu.in/mbbs-admission",
+      "admissionsWebsiteLabel": "AIIMS Nagpur MBBS Admission",
+      "programs": [
+        "MBBS",
+        "MD and MS programmes",
+        "DM and MCh programmes",
+        "MSc programmes",
+        "Postdoctoral Certificate Courses",
+        "PhD programmes",
+        "Nursing programmes"
+      ],
+      "admissionProcess": "The official AIIMS Nagpur MBBS admission page identifies NEET-UG qualification and counselling as the admission route. For other programmes, use current institute notices and the applicable MCC or AIIMS examination process.",
+      "facilities": [
+        "Learning Resource Centre",
+        "Hospital",
+        "Hostel",
+        "Student Support",
+        "College of Nursing"
+      ],
+      "contact": {
+        "address": "Plot No. 2, Sector 20, MIHAN, Nagpur, Maharashtra 441124, India",
+        "phone": "9404044944",
+        "email": "info@aiimsnagpur.edu.in",
+        "sourceUrl": "https://aiimsnagpur.edu.in/mbbs-admission"
+      },
+      "officialLinks": [
+        {
+          "name": "Courses Offered",
+          "url": "https://aiimsnagpur.edu.in/courses-offered",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MBBS Admission",
+          "url": "https://aiimsnagpur.edu.in/mbbs-admission",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-new-delhi",
@@ -1411,8 +1518,8 @@
       "city": "New Delhi",
       "state": "Delhi",
       "country": "India",
-      "officialWebsite": "https://www.aiims.edu/",
-      "sourceUrl": "https://www.aiims.edu/",
+      "officialWebsite": "https://www.aiims.edu/index.php/en",
+      "sourceUrl": "https://www.aiims.edu/index.php/en/about-us/teaching",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1424,9 +1531,59 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS New Delhi Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS New Delhi Teaching and Academic Programmes",
+      "admissionsWebsite": "https://www.aiimsexams.ac.in/",
+      "admissionsWebsiteLabel": "AIIMS Examinations",
+      "programs": [
+        "MBBS",
+        "BSc (Hons) Nursing",
+        "BSc Nursing (Post-Basic)",
+        "BSc Paramedical programmes",
+        "MSc Nursing",
+        "MSc and MSc Biotechnology programmes",
+        "MD, MS and MDS programmes",
+        "DM, MCh and MD Hospital Administration programmes"
+      ],
+      "admissionProcess": "Use the current AIIMS Examinations portal for programme notices, registrations, key dates and results. MCC counselling applies where stated for the relevant national admission route. Always verify the selected programme's current prospectus before applying.",
+      "facilities": [
+        "Electron Microscopy Facility",
+        "K.L. Wig Centre for Medical Education and Technology",
+        "National Drug Dependence Treatment Centre",
+        "Neurosciences Centre",
+        "Dr. B.R. Ambedkar Institute Rotary Cancer Hospital"
+      ],
+      "contact": {
+        "address": "Ansari Nagar, New Delhi 110029, India",
+        "sourceUrl": "https://www.aiims.edu/index.php/en/about-us/teaching"
+      },
+      "officialLinks": [
+        {
+          "name": "Teaching and Academic Programmes",
+          "url": "https://www.aiims.edu/index.php/en/about-us/teaching",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Central Facilities",
+          "url": "https://www.aiims.edu/index.php/en/central-facilities",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-patna",
@@ -1570,7 +1727,7 @@
       "state": "Chhattisgarh",
       "country": "India",
       "officialWebsite": "https://www.aiimsraipur.edu.in/",
-      "sourceUrl": "https://www.aiimsraipur.edu.in/",
+      "sourceUrl": "https://www.aiimsraipur.edu.in/user/academic_courses.php",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1582,9 +1739,65 @@
         "INI CET",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
-      "indexable": true
+      "indexable": true,
+      "officialWebsiteLabel": "AIIMS Raipur Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Raipur Academic Courses",
+      "admissionsWebsite": "https://www.aiimsexams.ac.in/",
+      "admissionsWebsiteLabel": "AIIMS Examinations",
+      "programs": [
+        "MBBS",
+        "MD and MS programmes",
+        "DM and MCh programmes",
+        "Master of Public Health",
+        "MDS",
+        "MSc Medical Biotechnology",
+        "BSc (Hons) Nursing",
+        "MSc Nursing",
+        "BSc paramedical and allied-health programmes",
+        "Postdoctoral Certificate Courses",
+        "Master of Hospital Administration",
+        "PhD programmes"
+      ],
+      "admissionProcess": "Use current AIIMS Raipur academic notices and the applicable AIIMS Examinations or MCC counselling route for the selected programme. Current prospectus, eligibility and joining instructions must be checked before application.",
+      "facilities": [
+        "Central Library",
+        "College of Nursing",
+        "Skill Lab",
+        "Medical Record Department",
+        "Hospital Services"
+      ],
+      "contact": {
+        "address": "G.E. Road, Tatibandh, Raipur, Chhattisgarh 492099, India",
+        "phone": "0771-2573777",
+        "email": "director@aiimsraipur.edu.in",
+        "sourceUrl": "https://www.aiimsraipur.edu.in/user/academic_courses.php"
+      },
+      "officialLinks": [
+        {
+          "name": "Academic Courses",
+          "url": "https://www.aiimsraipur.edu.in/user/academic_courses.php",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Central Library",
+          "url": "https://www.aiimsraipur.edu.in/user/central_library.php",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "AIIMS Examinations",
+          "url": "https://www.aiimsexams.ac.in/",
+          "sourceType": "official-examination-authority"
+        },
+        {
+          "name": "MCC Counselling",
+          "url": "https://mcc.nic.in/",
+          "sourceType": "government-admission-authority"
+        }
+      ],
+      "nextReviewAt": "2027-01-10"
     },
     {
       "id": "aiims-rajkot",

@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T15:20:40.169Z",
+  "generatedAt": "2026-07-10T15:29:43.736Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 82,
-  "rawSourceRecordCount": 1604,
+  "sourceFileCount": 83,
+  "rawSourceRecordCount": 1608,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 45,
+  "duplicateIdCount": 49,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -414,6 +414,15 @@
       "sourceFamily": "institutes",
       "mergePriority": 200,
       "batch": 20
+    },
+    {
+      "file": "institution-overrides-institutes-batch-21.json",
+      "count": 4,
+      "status": "official-source-enrichment",
+      "category": "aiims-official-source-enrichment-pack-2",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 21
     },
     {
       "file": "institution-overrides-design-batch-1.json",
@@ -869,6 +878,13 @@
       ]
     },
     {
+      "id": "aiims-guwahati",
+      "sources": [
+        "institution-overrides-institutes-batch-14.json",
+        "institution-overrides-institutes-batch-21.json"
+      ]
+    },
+    {
       "id": "aiims-jodhpur",
       "sources": [
         "institution-overrides-institutes-batch-13.json",
@@ -876,10 +892,31 @@
       ]
     },
     {
+      "id": "aiims-nagpur",
+      "sources": [
+        "institution-overrides-institutes-batch-14.json",
+        "institution-overrides-institutes-batch-21.json"
+      ]
+    },
+    {
+      "id": "aiims-new-delhi",
+      "sources": [
+        "institution-overrides-institutes-batch-13.json",
+        "institution-overrides-institutes-batch-21.json"
+      ]
+    },
+    {
       "id": "aiims-patna",
       "sources": [
         "institution-overrides-institutes-batch-13.json",
         "institution-overrides-institutes-batch-20.json"
+      ]
+    },
+    {
+      "id": "aiims-raipur",
+      "sources": [
+        "institution-overrides-institutes-batch-13.json",
+        "institution-overrides-institutes-batch-21.json"
       ]
     },
     {

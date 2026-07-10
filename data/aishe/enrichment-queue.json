@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-10T15:20:39.911Z",
+  "generatedAt": "2026-07-10T15:29:43.485Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,14 +34,14 @@
   },
   "missingFieldCounts": {
     "officialFeeSource": 600,
-    "contactOrLocationDetails": 596,
-    "facilities": 596,
-    "nextReviewAt": 596,
     "placementsOrOutcomes": 596,
     "scholarships": 595,
-    "officialAdmissionsLink": 587,
-    "admissionProcess": 586,
-    "coursesOrProgrammes": 586,
+    "contactOrLocationDetails": 592,
+    "facilities": 592,
+    "nextReviewAt": 592,
+    "officialAdmissionsLink": 583,
+    "admissionProcess": 582,
+    "coursesOrProgrammes": 582,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
@@ -155,42 +155,6 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "aiims-guwahati",
-      "curatedName": "All India Institute of Medical Sciences Guwahati",
-      "curatedState": "Assam",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1107",
-      "aisheName": "All India Institute of Medical Sciences, Guwahati",
-      "aisheState": "Assam",
-      "aisheDistrict": "Kamrup",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://aiimsguwahati.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "aiims-madurai",
       "curatedName": "All India Institute of Medical Sciences Madurai",
       "curatedState": "Tamil Nadu",
@@ -239,114 +203,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://aiimsmangalagiri.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-nagpur",
-      "curatedName": "All India Institute of Medical Sciences Nagpur",
-      "curatedState": "Maharashtra",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1051",
-      "aisheName": "All India Institute of Medical Sciences Nagpur",
-      "aisheState": "Maharashtra",
-      "aisheDistrict": "Nagpur",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://aiimsnagpur.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-new-delhi",
-      "curatedName": "All India Institute of Medical Sciences New Delhi",
-      "curatedState": "Delhi",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-0096",
-      "aisheName": "All India Institute of Medical Sciences, New Delhi",
-      "aisheState": "Delhi",
-      "aisheDistrict": "South",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://aiims.edu/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-raipur",
-      "curatedName": "All India Institute of Medical Sciences Raipur",
-      "curatedState": "Chhattisgarh",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-0690",
-      "aisheName": "All India Institute of Medical Sciences, Raipur",
-      "aisheState": "Chhattisgarh",
-      "aisheDistrict": "Raipur",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.aiimsraipur.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4715,6 +4571,126 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.aiimsbhopal.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-guwahati",
+      "curatedName": "All India Institute of Medical Sciences Guwahati",
+      "curatedState": "Assam",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1107",
+      "aisheName": "All India Institute of Medical Sciences, Guwahati",
+      "aisheState": "Assam",
+      "aisheDistrict": "Kamrup",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://aiimsguwahati.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-nagpur",
+      "curatedName": "All India Institute of Medical Sciences Nagpur",
+      "curatedState": "Maharashtra",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1051",
+      "aisheName": "All India Institute of Medical Sciences Nagpur",
+      "aisheState": "Maharashtra",
+      "aisheDistrict": "Nagpur",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://aiimsnagpur.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-new-delhi",
+      "curatedName": "All India Institute of Medical Sciences New Delhi",
+      "curatedState": "Delhi",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-0096",
+      "aisheName": "All India Institute of Medical Sciences, New Delhi",
+      "aisheState": "Delhi",
+      "aisheDistrict": "South",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://aiims.edu/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-raipur",
+      "curatedName": "All India Institute of Medical Sciences Raipur",
+      "curatedState": "Chhattisgarh",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-0690",
+      "aisheName": "All India Institute of Medical Sciences, Raipur",
+      "aisheState": "Chhattisgarh",
+      "aisheDistrict": "Raipur",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.aiimsraipur.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
