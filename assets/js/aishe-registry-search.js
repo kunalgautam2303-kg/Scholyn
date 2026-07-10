@@ -78,6 +78,7 @@
             summary.textContent = "Enter at least two characters before searching the national registry.";
             return;
         }
+        curatedKeys = buildCuratedKeys();
         const currentRequest = ++requestId;
         summary.textContent = "Searching the AISHE registry…";
         results.innerHTML = `<div class="aishe-loading"><i class="bi bi-arrow-repeat"></i> Searching in the background…</div>`;
