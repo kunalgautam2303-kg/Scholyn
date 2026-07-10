@@ -13,6 +13,7 @@
 - Added an NMC pack 4 audit that records source strength by state, omitted claims and the required institution-level verification pass.
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator registry sources.
 - Added automated tests for medical pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack specialist-college slug collisions.
+- Added a pull-request generated-output synchronization workflow that builds, validates and commits derived institution master, coverage, page and sitemap files to the source branch before merge.
 
 ### Changed
 
@@ -23,6 +24,7 @@
 - Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI and other regulator sources explicitly.
 - The institution detail fallback loader now covers all four medical-college packs and both law-college packs.
 - Medical-college tests now enforce one canonical public name and ID across all four active NMC packs.
+- Pull-request quality checks report generated drift without failing valid source changes; the dedicated same-branch sync workflow owns pre-merge generated-output commits, and the main workflow remains a recovery safeguard.
 - Consolidated the duplicate School of Excellence in Law, Tamil Nadu Dr. Ambedkar Law University entry under one canonical institution ID so both law batches merge into one public record.
 
 ## 2026-07-08

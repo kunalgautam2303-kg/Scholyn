@@ -12,7 +12,10 @@ on:
       - "sitemap*.xml"
       - "robots.txt"
       - "package.json"
+      - ".github/generated-output-sync-trigger"
       - ".github/workflows/site-quality.yml"
+      - ".github/workflows/sync-generated-output-pr.yml"
+      - ".github/workflows/build-universities-master.yml"
   push:
     paths:
       - "assets/**"
@@ -23,7 +26,10 @@ on:
       - "sitemap*.xml"
       - "robots.txt"
       - "package.json"
+      - ".github/generated-output-sync-trigger"
       - ".github/workflows/site-quality.yml"
+      - ".github/workflows/sync-generated-output-pr.yml"
+      - ".github/workflows/build-universities-master.yml"
 
 permissions:
   contents: read
@@ -97,5 +103,6 @@ jobs:
             exit 0
           fi
           echo "Generated output changes were successfully built and validated in this isolated quality run."
-          echo "The main-branch institution generation workflow owns the atomic commit of derived master, coverage, page and sitemap outputs after source changes are merged."
+          echo "The pull-request synchronization workflow will commit derived master, coverage, page and sitemap outputs to the same branch before merge."
+          echo "The main-branch workflow remains a secondary recovery safeguard."
           cat generated-file-status.log

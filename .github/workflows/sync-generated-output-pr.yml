@@ -1,0 +1,82 @@
+name: Sync generated output on institution pull requests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "data/institution-overrides*.json"
+      - "assets/js/university-directory.js"
+      - "assets/js/university-source-transparency.js"
+      - "assets/js/university-detail-fallback.js"
+      - "universities/index.html"
+      - "universities/details.html"
+      - "scripts/build-universities-master.mjs"
+      - "scripts/report-institution-coverage.mjs"
+      - "scripts/institution-data-utils.mjs"
+      - "scripts/check-institution-build-freshness.mjs"
+      - "scripts/validate-institution-data.mjs"
+      - "scripts/check-deprecated-university-sources.mjs"
+      - "scripts/stage-generated-output.sh"
+      - "scripts/scholyn-seo/**"
+      - "tests/institution-data.test.mjs"
+      - "tests/institution-directory-sources.test.mjs"
+      - "tests/generated-output-staging.test.mjs"
+      - "tests/seo-system.test.mjs"
+      - "package.json"
+      - ".github/generated-output-sync-trigger"
+      - ".github/workflows/sync-generated-output-pr.yml"
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: generated-output-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Detect generated synchronization commit
+        id: guard
+        run: |
+          if git log -1 --pretty=%B | grep -Fq "[skip generated sync]"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Latest commit is already the generated-output synchronization commit."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build and validate generated output
+        if: steps.guard.outputs.skip != 'true'
+        run: npm run build
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+
+      - name: Commit synchronized output to pull request branch
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/stage-generated-output.sh
+          if git diff --cached --quiet; then
+            echo "Generated outputs are already synchronized."
+            exit 0
+          fi
+          git commit -m "Synchronize generated institution and SEO output [skip generated sync]"
+          git push origin "HEAD:${{ github.head_ref }}"

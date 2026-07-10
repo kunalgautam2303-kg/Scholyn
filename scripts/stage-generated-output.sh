@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+required_files=(
+  "data/universities.json"
+  "data/institution-coverage-report.json"
+)
+
+optional_directories=(
+  "careers"
+  "exams"
+  "colleges"
+  "universities"
+  "courses"
+  "questions"
+  "compare"
+  "guides"
+)
+
+for path in "${required_files[@]}"; do
+  if [[ -e "$path" ]] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then
+    git add -A -- "$path"
+  fi
+done
+
+for path in "${optional_directories[@]}"; do
+  if [[ -e "$path" ]] || [[ -n "$(git ls-files -- "$path")" ]]; then
+    git add -A -- "$path"
+  fi
+done
+
+while IFS= read -r tracked_sitemap; do
+  [[ -n "$tracked_sitemap" ]] && git add -A -- "$tracked_sitemap"
+done < <(git ls-files 'sitemap*.xml')
+
+while IFS= read -r -d '' sitemap; do
+  git add -A -- "$sitemap"
+done < <(find . -maxdepth 1 -type f -name 'sitemap*.xml' -print0)
