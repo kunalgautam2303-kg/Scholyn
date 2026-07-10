@@ -54,7 +54,7 @@
     "exactly 40 source rows",
     "unique COA institution code in every materialized pack",
     "unique directory serial in every materialized pack",
-    "affiliation key resolves through the audited config",
+    "affiliation key resolves through the audited base or pack-specific config",
     "code-specific affiliation overrides are applied where configured",
     "code-specific canonical ID overrides merge university rows where configured",
     "code-specific canonical display-name overrides disambiguate same-name campuses while retaining source aliases",

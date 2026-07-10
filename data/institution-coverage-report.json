@@ -1,12 +1,12 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T11:54:10.184Z",
+  "generatedAt": "2026-07-10T12:03:30.384Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 75,
-  "rawSourceRecordCount": 1416,
-  "uniqueSourceRecordCount": 1393,
-  "publicMasterRecordCount": 1255,
+  "sourceFileCount": 76,
+  "rawSourceRecordCount": 1456,
+  "uniqueSourceRecordCount": 1433,
+  "publicMasterRecordCount": 1295,
   "internalOnlyMasterRecordCount": 138,
   "duplicateIdCount": 22,
   "sourceFiles": [
@@ -684,6 +684,15 @@
       "sourceFamily": "professionalInstitutions",
       "mergePriority": 420,
       "batch": 6
+    },
+    {
+      "file": "institution-overrides-architecture-institutions-batch-7.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-7",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 7
     }
   ],
   "byState": {
@@ -709,11 +718,11 @@
     "Meghalaya": 5,
     "Mizoram": 2,
     "Odisha": 55,
-    "Puducherry": 4,
-    "Punjab": 35,
-    "Rajasthan": 58,
+    "Puducherry": 5,
+    "Punjab": 41,
+    "Rajasthan": 71,
     "Sikkim": 1,
-    "Tamil Nadu": 99,
+    "Tamil Nadu": 119,
     "Telangana": 36,
     "Tripura": 3,
     "Uttar Pradesh": 79,
@@ -721,7 +730,7 @@
     "West Bengal": 52
   },
   "byType": {
-    "Architecture Institution": 240,
+    "Architecture Institution": 280,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
@@ -746,7 +755,7 @@
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
-    "COA Architecture Institution": 240,
+    "COA Architecture Institution": 280,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -791,10 +800,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1209
+    "source-limited": 1249
   },
   "byIndexableFlag": {
-    "public": 1255,
+    "public": 1295,
     "internalOnly": 138
   },
   "duplicateIds": [
