@@ -23,7 +23,7 @@ export async function loadCollections() {
       }
     }
 
-    output[type] = dedupeBySlug(records.map((record) => normalizeRecord(record, type)).filter(Boolean));
+    output[type] = dedupeRecords(records.map((record) => normalizeRecord(record, type)).filter(Boolean), type);
   }
 
   return output;
@@ -41,7 +41,7 @@ async function careerSourceFiles(availableFiles) {
   const discovered = availableFiles.filter((file) => {
     if (!file.endsWith('.json')) return false;
     if (SEO_CONFIG.collections.careers.files.includes(file)) return false;
-    if (/seo-content-standard|college|university|exam|question|course|compare|guide/i.test(file)) return false;
+    if (/seo-content-standard|college|universit|institution|exam|question|course|compare|guide/i.test(file)) return false;
     return /detail|engineering|design|medical|law|management|commerce|psychology|media|architecture|fashion|data|science|finance|aviation|defense|education|hotel|language|geography|economics|entrepreneurship|culinary|allied|animation|arts|civil|it|logistics|agriculture|environment/i.test(file);
   });
 
@@ -60,10 +60,12 @@ async function listJsonFiles(dir) {
 function flattenRecords(json, type, sourceFile = '') {
   if (!json) return [];
   if (Array.isArray(json)) return tag(json, sourceFile);
+  if (type === 'careers' && sourceFile === 'careers.json' && Array.isArray(json.domains)) return [];
 
-  for (const key of SEO_CONFIG.collections[type]?.listKeys || ['items', 'records', 'data']) {
-    if (Array.isArray(json[key])) return tag(json[key], sourceFile, json);
-  }
+  const keyedLists = (SEO_CONFIG.collections[type]?.listKeys || ['items', 'records', 'data'])
+    .filter((key) => Array.isArray(json[key]))
+    .flatMap((key) => json[key]);
+  if (keyedLists.length) return tag(keyedLists, sourceFile, json);
 
   const values = Object.values(json);
   if (values.length && values.every((value) => Array.isArray(value) || isPlainObject(value))) {
@@ -106,6 +108,7 @@ function normalizeRecord(entity, type) {
     employers: entity.employers || entity.recruiters,
     alternatives: entity.alternatives || entity.relatedCareers || entity.pros,
     sourceUrl: entity.sourceUrl || entity.officialWebsite || entity.website,
+    sourceName: entity.sourceName || entity.source || entity.sourceLabel,
     sourceType: entity.sourceType || entity.sourceCategory,
     lastReviewedAt: entity.lastReviewedAt || entity.lastReviewed || entity.lastVerifiedAt || entity.updatedAt,
     nextReviewAt: entity.nextReviewAt
@@ -117,7 +120,26 @@ function normalizeRecord(entity, type) {
     normalized.faqs ||= entity.faqs || defaultCareerFaqs(normalized.title);
   }
 
+  if (['colleges', 'universities'].includes(type)) {
+    normalized.coursesOffered ||= entity.programs || entity.programmes || entity.courses;
+    normalized.location ||= [entity.city, entity.state, entity.country].filter(Boolean).join(', ');
+    normalized.admissions ||= entity.admissionProfile?.selectionProcess || entity.admissionProcess;
+    normalized.examsAccepted ||= entity.entranceExams;
+    normalized.scholarships ||= entity.scholarships;
+    normalized.placements ||= entity.placement;
+    normalized.officialLinks ||= [
+      entity.officialWebsite && { name: entity.officialWebsiteLabel || 'Official website', url: entity.officialWebsite, sourceType: 'official-page' },
+      entity.admissionsWebsite && { name: entity.admissionsWebsiteLabel || 'Official admissions website', url: entity.admissionsWebsite, sourceType: 'official-page' },
+      entity.regulatorSourceUrl && { name: entity.regulatorSourceLabel || entity.sourceLabel || 'Regulator source', url: entity.regulatorSourceUrl, sourceType: 'regulator' },
+      ...normalizeObjects(entity.regulatorSources)
+    ].filter(Boolean);
+  }
+
   return normalized;
+}
+
+function normalizeObjects(value) {
+  return Array.isArray(value) ? value : value ? [value] : [];
 }
 
 function defaultCareerFaqs(title) {
@@ -128,23 +150,63 @@ function defaultCareerFaqs(title) {
   ];
 }
 
-function dedupeBySlug(records) {
+function dedupeRecords(records, type) {
   const bySlug = new Map();
   for (const record of records) {
     if (!record?.slug) continue;
     const existing = bySlug.get(record.slug);
     bySlug.set(record.slug, existing ? deepMerge(existing, record) : record);
   }
-  return [...bySlug.values()];
+
+  const slugUnique = [...bySlug.values()];
+  if (!['colleges', 'universities'].includes(type)) return slugUnique;
+
+  const byTitle = new Map();
+  for (const record of slugUnique) {
+    const key = normalizeTitle(record.title);
+    if (!key) continue;
+    const existing = byTitle.get(key);
+    if (!existing) {
+      byTitle.set(key, record);
+      continue;
+    }
+
+    const merged = deepMerge(existing, record);
+    merged.slug = existing.slug;
+    merged.id = existing.id;
+    byTitle.set(key, merged);
+  }
+  return [...byTitle.values()];
+}
+
+function normalizeTitle(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function deepMerge(a, b) {
   const merged = { ...a, ...b };
   for (const [key, value] of Object.entries(a || {})) {
-    if (Array.isArray(value) && Array.isArray(b?.[key])) merged[key] = [...new Set([...value, ...b[key]])];
+    if (Array.isArray(value) && Array.isArray(b?.[key])) merged[key] = mergeUnique(value, b[key]);
     if (isPlainObject(value) && isPlainObject(b?.[key])) merged[key] = deepMerge(value, b[key]);
+    if ((b?.[key] === undefined || b?.[key] === null || b?.[key] === '') && value !== undefined) merged[key] = value;
   }
   return merged;
+}
+
+function mergeUnique(first, second) {
+  const seen = new Set();
+  return [...first, ...second].filter((value) => {
+    const key = typeof value === 'object' ? JSON.stringify(value) : `${typeof value}:${value}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 function isPlainObject(value) {
