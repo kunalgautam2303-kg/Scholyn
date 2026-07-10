@@ -8,6 +8,7 @@ on:
       - "careers/**"
       - "data/**"
       - "scripts/**"
+      - "tests/**"
       - "universities/**"
       - "sitemap*.xml"
       - "robots.txt"
@@ -22,6 +23,7 @@ on:
       - "careers/**"
       - "data/**"
       - "scripts/**"
+      - "tests/**"
       - "universities/**"
       - "sitemap*.xml"
       - "robots.txt"
@@ -63,14 +65,23 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Build public SEO output
-        run: npm run build
+      - name: Generate public SEO output
+        run: npm run seo:build
 
       - name: Validate crawl access
         run: npm run seo:crawl
 
       - name: Validate SEO build
         run: npm run seo:validate
+
+      - name: Validate site links and data
+        run: npm run site:validate
+
+      - name: Validate JavaScript syntax
+        run: npm run site:syntax
+
+      - name: Run automated tests
+        run: npm test
 
       - name: Capture generated file status
         if: always()
