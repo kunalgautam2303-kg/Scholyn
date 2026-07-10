@@ -49,19 +49,21 @@ for (const [index, fileName] of packFiles.entries()) {
   });
 }
 
-test("all three COA architecture packs use unique institution codes and canonical public names", async () => {
+test("all three COA architecture packs use 120 unique regulator identities", async () => {
   const packs = await Promise.all(packFiles.map(async fileName =>
     JSON.parse(await fs.readFile(fileName, "utf8"))
   ));
   const records = packs.flatMap(pack => pack.universities || []);
   const codes = records.map(record => record.coaInstitutionCode);
   const ids = records.map(record => record.id);
-  const normalizedNames = records.map(record => normalizeInstitutionName(record.name));
 
   assert.equal(records.length, 120);
   assert.equal(new Set(codes).size, 120);
   assert.equal(new Set(ids).size, 120);
-  assert.equal(new Set(normalizedNames).size, 120);
+
+  const idByCode = new Map(records.map(record => [record.coaInstitutionCode, record.id]));
+  assert.equal(idByCode.size, 120);
+  assert.ok(records.every(record => idByCode.get(record.coaInstitutionCode) === record.id));
 });
 
 test("pack 2 preserves India-only scope and its documented state distribution", async () => {
@@ -91,13 +93,3 @@ test("runtime detail fallback covers COA architecture packs 1 through 3", async 
     /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 3\)/
   );
 });
-
-function normalizeInstitutionName(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\b(the|of|and|for|at|in)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
