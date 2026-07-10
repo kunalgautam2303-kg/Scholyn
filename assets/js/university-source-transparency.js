@@ -8,6 +8,7 @@
         ["barcouncilofindia.org", "BCI Source"],
         ["pci.nic.in", "PCI Source"],
         ["indiannursingcouncil.org", "INC Source"],
+        ["ecoa.in", "COA Approved Institutions"],
         ["coa.gov.in", "COA Source"],
         ["ncte.gov.in", "NCTE Source"]
     ];

@@ -9,6 +9,7 @@ const lawPackFiles = [
   "data/institution-overrides-law-colleges-batch-3.json",
   "data/institution-overrides-law-colleges-batch-3-tamil-nadu.json"
 ];
+const architecturePackFiles = ["data/institution-overrides-architecture-institutions-batch-1.json"];
 
 const medicalPackExpectations = new Map([
   [4, { "Madhya Pradesh": 13, Rajasthan: 15, Bihar: 7, Odisha: 5 }],
@@ -102,6 +103,56 @@ test("source-limited law pack 3 does not make volatile claims", async () => {
   prohibitedKeys.forEach(key => assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent until official verification`));
 });
 
+test("COA architecture institution pack 1 adds 40 unique source-limited records", async () => {
+  const pack = await readJson(architecturePackFiles[0]);
+  const records = pack.universities || [];
+  const ids = records.map(record => record.id);
+  const codes = records.map(record => record.coaInstitutionCode);
+  const stateCounts = records.reduce((counts, record) => {
+    counts[record.state] = (counts[record.state] || 0) + 1;
+    return counts;
+  }, {});
+
+  assert.equal(pack.meta?.recordCount, 40);
+  assert.equal(pack.meta?.sourceLastUpdated, "2026-07-09");
+  assert.equal(records.length, 40);
+  assert.equal(new Set(ids).size, 40);
+  assert.equal(new Set(codes).size, 40);
+  assert.deepEqual(stateCounts, {
+    "Andhra Pradesh": 7,
+    Assam: 1,
+    Bihar: 2,
+    Chhattisgarh: 2,
+    Chandigarh: 1,
+    Delhi: 7,
+    Goa: 1,
+    Gujarat: 19
+  });
+  assert.ok(records.every(record => record.reviewStatus === "source-limited"));
+  assert.ok(records.every(record => record.officialWebsiteVerificationStatus === "pending"));
+  assert.ok(records.every(record => !record.officialWebsite));
+  assert.ok(records.every(record => String(record.sourceUrl || "").includes("ecoa.in")));
+  assert.ok(records.every(record => String(record.regulatorSourceUrl || "").includes("coa.gov.in")));
+  assert.ok(records.every(record => record.affiliatingUniversity));
+  assert.ok(records.every(record => record.indexable === true));
+});
+
+test("source-limited COA architecture pack 1 omits volatile approval and outcome claims", async () => {
+  const text = await fs.readFile(architecturePackFiles[0], "utf8");
+  const prohibitedKeys = [
+    "approvedIntake",
+    "seatCount",
+    "annualFee",
+    "approvalStatus",
+    "approvalPeriod",
+    "recognitionStatus",
+    "ranking",
+    "placementRate"
+  ];
+
+  prohibitedKeys.forEach(key => assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent until current verification`));
+});
+
 test("public medical college names use one canonical id across all ten medical packs", async () => {
   const collisions = await findPublicNameCollisions(medicalPackFiles);
   assert.deepEqual(collisions, []);
@@ -109,6 +160,11 @@ test("public medical college names use one canonical id across all ten medical p
 
 test("public law college names use one canonical id across all law packs", async () => {
   const collisions = await findPublicNameCollisions(lawPackFiles);
+  assert.deepEqual(collisions, []);
+});
+
+test("public architecture institution names use one canonical id within active COA packs", async () => {
+  const collisions = await findPublicNameCollisions(architecturePackFiles);
   assert.deepEqual(collisions, []);
 });
 
@@ -123,16 +179,18 @@ test("directory pages load transparent source labels after the base directory sc
   assert.match(detailHtml, /university-source-transparency\.js[\s\S]*university-detail-fallback\.js/);
 });
 
-test("directory labels regulator fallbacks and detail fallback covers current medical and law packs", async () => {
+test("directory labels regulator fallbacks and detail fallback covers current specialist packs", async () => {
   const transparency = await fs.readFile("assets/js/university-source-transparency.js", "utf8");
   const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
 
   assert.match(transparency, /\["nmc\.org\.in", "NMC Registry"\]/);
+  assert.match(transparency, /\["ecoa\.in", "COA Approved Institutions"\]/);
   assert.match(transparency, /officialIsRegistryFallback/);
   assert.match(transparency, /Source & Verification/);
   assert.match(fallback, /addBatchFiles\(files, "institution-overrides-medical-colleges-batch", 10\)/);
   assert.match(fallback, /addBatchFiles\(files, "institution-overrides-law-colleges-batch", 3\)/);
   assert.match(fallback, /institution-overrides-law-colleges-batch-3-tamil-nadu\.json/);
+  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 1\)/);
 });
 
 async function readJson(fileName) {

@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T10:08:47.453Z",
+  "generatedAt": "2026-07-10T10:16:36.047Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 69,
-  "rawSourceRecordCount": 1176,
-  "uniqueSourceRecordCount": 1156,
-  "publicMasterRecordCount": 1018,
+  "sourceFileCount": 70,
+  "rawSourceRecordCount": 1216,
+  "uniqueSourceRecordCount": 1195,
+  "publicMasterRecordCount": 1057,
   "internalOnlyMasterRecordCount": 138,
-  "duplicateIdCount": 19,
+  "duplicateIdCount": 20,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -630,19 +630,28 @@
       "sourceFamily": "lawColleges",
       "mergePriority": 410,
       "batch": 3
+    },
+    {
+      "file": "institution-overrides-architecture-institutions-batch-1.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-1",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 1
     }
   ],
   "byState": {
-    "Andhra Pradesh": 39,
+    "Andhra Pradesh": 45,
     "Arunachal Pradesh": 1,
-    "Assam": 30,
-    "Bihar": 25,
-    "Chandigarh": 4,
-    "Chhattisgarh": 31,
+    "Assam": 31,
+    "Bihar": 27,
+    "Chandigarh": 5,
+    "Chhattisgarh": 33,
     "Dadra and Nagar Haveli and Daman and Diu": 2,
-    "Delhi": 24,
-    "Goa": 2,
-    "Gujarat": 69,
+    "Delhi": 31,
+    "Goa": 3,
+    "Gujarat": 88,
     "Haryana": 49,
     "Himachal Pradesh": 16,
     "Jammu and Kashmir": 22,
@@ -667,11 +676,12 @@
     "West Bengal": 52
   },
   "byType": {
+    "Architecture Institution": 40,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
     "Government Design Institute": 1,
-    "Institute of National Importance": 105,
+    "Institute of National Importance": 104,
     "Law College": 106,
     "Medical College": 378,
     "National Law University": 26,
@@ -691,6 +701,7 @@
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
+    "COA Architecture Institution": 40,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -727,7 +738,7 @@
     "Public State University": 142,
     "Public State Veterinary University": 8,
     "Public State Women University": 5,
-    "SPA": 3,
+    "SPA": 2,
     "Uncategorised": 43
   },
   "byReviewStatus": {
@@ -735,10 +746,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 972
+    "source-limited": 1011
   },
   "byIndexableFlag": {
-    "public": 1018,
+    "public": 1057,
     "internalOnly": 138
   },
   "duplicateIds": [
@@ -853,6 +864,13 @@
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
         "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "school-of-planning-and-architecture-vijayawada",
+      "sources": [
+        "institution-overrides-institutes-batch-16.json",
+        "institution-overrides-architecture-institutions-batch-1.json"
       ]
     },
     {

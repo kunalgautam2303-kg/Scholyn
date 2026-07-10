@@ -25,20 +25,23 @@
 - Added an NMC pack 10 audit covering six-state source strength, omitted claims, ten-pack canonical-name checks and detail-fallback coverage.
 - Added BCI law college starter pack 3 with 40 source-limited affiliated-college records: 27 from Tamil Nadu Dr. Ambedkar Law University and 13 from Karnataka State Law University.
 - Added a BCI pack 3 audit covering source strength, omitted claims, canonical-name controls and institution-level verification requirements.
+- Added COA architecture institution starter pack 1 with 40 source-limited records from the official undergraduate institution directory updated on 9 July 2026.
+- Added a COA pack 1 audit covering unique institution codes, state distribution, affiliating-university context, omitted claims and current-period re-verification requirements.
 - Added `data/pci-pharmacy-source-access-audit.json` to block pharmacy-college ingestion until the official PCI approved-institution source is reliably retrievable.
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator registry sources.
-- Added automated tests for medical and law pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack specialist-college slug collisions.
+- Added automated tests for medical, law and architecture pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack specialist-institution slug collisions.
 - Added a pull-request generated-output synchronization workflow that builds, validates and commits derived institution master, coverage, page and sitemap files to the source branch before merge.
 
 ### Changed
 
-- Institution source files now load by data family before batch number, preventing high-numbered generic university batches from overwriting specialist institute, medical-college or law-college records.
+- Institution source files now load by data family before batch number, preventing high-numbered generic university batches from overwriting specialist institute, medical-college, law-college or professional-institution records.
 - Duplicate institution arrays now merge uniquely instead of discarding previously collected streams, entrance exams, aliases or official links.
 - Empty values in later source files no longer erase populated values from earlier verified records.
 - The institution GitHub workflow now validates, generates, checks freshness and runs institution-specific tests before committing generated outputs.
-- Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI and other regulator sources explicitly.
-- The institution detail fallback loader now covers all ten medical-college packs and all three law-college packs, including the Tamil Nadu companion file.
+- Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI, eCOA/COA and other regulator sources explicitly.
+- The institution detail fallback loader now covers all ten medical-college packs, all three law-college packs including the Tamil Nadu companion file, and COA architecture pack 1.
 - Medical pack integrity tests now cover packs 4 through 10 and canonical public names across all ten medical packs.
+- Architecture integrity tests enforce unique COA codes, affiliation context, canonical names and omission of unverified approval periods, intake, fees and outcomes.
 - Corrected a release-control gap where packs 5 and 6 had been added to the master data but the emergency detail fallback and specialist-pack tests still stopped at pack 4.
 - Medical and law college tests now enforce one canonical public name and ID across all active specialist packs.
 - The former combined Chennai Dr. Ambedkar Government Law College record is now internal-only and explicitly superseded by the current Pattarai Perambudur and Pudupakkam campus records.

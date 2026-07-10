@@ -1,0 +1,60 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/institution-overrides-architecture-institutions-batch-1.json",
+  "recordCount": 40,
+  "sourceDirectoryLastUpdated": "2026-07-09",
+  "stateCounts": {
+    "Andhra Pradesh": 7,
+    "Assam": 1,
+    "Bihar": 2,
+    "Chhattisgarh": 2,
+    "Chandigarh": 1,
+    "Delhi": 7,
+    "Goa": 1,
+    "Gujarat": 19
+  },
+  "sources": [
+    {
+      "authority": "Council of Architecture",
+      "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+      "role": "official undergraduate architecture institution directory"
+    },
+    {
+      "authority": "Council of Architecture",
+      "url": "https://www.coa.gov.in/",
+      "role": "required regulator re-verification source"
+    }
+  ],
+  "publicationControls": {
+    "indexFirstDiscovery": true,
+    "reviewStatus": "source-limited",
+    "officialInstitutionWebsiteRequiredForEnrichment": true,
+    "currentApprovalVerificationRequired": true,
+    "programmeContinuityVerificationRequired": true,
+    "intakeVerificationRequired": true,
+    "admissionAndFeeVerificationRequired": true
+  },
+  "omittedClaims": [
+    "current approval status",
+    "approval period",
+    "approved intake or seat count",
+    "fees",
+    "admission route beyond general applicable examinations",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ],
+  "qualityChecks": [
+    "exactly 40 unique record IDs",
+    "exactly 40 unique COA institution codes",
+    "state distribution 7/1/2/2/1/7/1/19",
+    "affiliating university present on every record",
+    "no unverified officialWebsite field",
+    "eCOA directory source present on every record",
+    "COA regulator source present on every record",
+    "volatile approval, intake, fee and outcome claims prohibited by automated tests",
+    "canonical public names checked across active architecture packs",
+    "detail fallback loads architecture pack 1"
+  ]
+}
