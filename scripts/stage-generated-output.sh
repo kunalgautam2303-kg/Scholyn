@@ -5,6 +5,7 @@ required_files=(
   "data/universities.json"
   "data/institution-coverage-report.json"
   "data/aishe/enrichment-queue.json"
+  "data/aishe/enrichment-queue-summary.json"
   ".seo/seo-manifest.json"
 )
 
