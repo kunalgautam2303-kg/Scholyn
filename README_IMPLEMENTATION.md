@@ -1,6 +1,6 @@
 # Scholyn SEO Phase 1 and Step 2 Implementation
 
-This repository now includes the Phase 1 crawlable URL factory and the Step 2 content completeness gate for Scholyn/CareerGuide.
+This repository now includes the Phase 1 crawlable URL factory and the Step 2 content completeness gate for Scholyn.
 
 ## What was added
 
