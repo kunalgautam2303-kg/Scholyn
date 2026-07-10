@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T11:15:42.894Z",
+  "generatedAt": "2026-07-10T11:37:03.282Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 72,
-  "rawSourceRecordCount": 1296,
-  "uniqueSourceRecordCount": 1275,
-  "publicMasterRecordCount": 1137,
+  "sourceFileCount": 73,
+  "rawSourceRecordCount": 1336,
+  "uniqueSourceRecordCount": 1314,
+  "publicMasterRecordCount": 1176,
   "internalOnlyMasterRecordCount": 138,
-  "duplicateIdCount": 20,
+  "duplicateIdCount": 21,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -657,6 +657,15 @@
       "sourceFamily": "professionalInstitutions",
       "mergePriority": 420,
       "batch": 3
+    },
+    {
+      "file": "institution-overrides-architecture-institutions-batch-4.json",
+      "count": 40,
+      "status": "coa-directory-source-limited",
+      "category": "coa-architecture-institution-starter-pack-4",
+      "sourceFamily": "professionalInstitutions",
+      "mergePriority": 420,
+      "batch": 4
     }
   ],
   "byState": {
@@ -669,21 +678,21 @@
     "Dadra and Nagar Haveli and Daman and Diu": 2,
     "Delhi": 31,
     "Goa": 3,
-    "Gujarat": 92,
+    "Gujarat": 88,
     "Haryana": 63,
-    "Himachal Pradesh": 19,
+    "Himachal Pradesh": 18,
     "Jammu and Kashmir": 26,
     "Jharkhand": 15,
-    "Karnataka": 134,
-    "Kerala": 44,
+    "Karnataka": 131,
+    "Kerala": 65,
     "Madhya Pradesh": 48,
-    "Maharashtra": 79,
+    "Maharashtra": 106,
     "Manipur": 1,
     "Meghalaya": 4,
     "Mizoram": 1,
     "Odisha": 48,
     "Puducherry": 4,
-    "Punjab": 28,
+    "Punjab": 27,
     "Rajasthan": 58,
     "Sikkim": 1,
     "Tamil Nadu": 99,
@@ -694,7 +703,7 @@
     "West Bengal": 52
   },
   "byType": {
-    "Architecture Institution": 120,
+    "Architecture Institution": 160,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
@@ -712,14 +721,14 @@
     "State Open University": 10,
     "State Private University": 114,
     "State Skill University": 1,
-    "State Technical University": 4,
+    "State Technical University": 3,
     "State University": 200,
     "State Veterinary University": 3
   },
   "byCategory": {
     "AIIMS": 20,
     "BCI Law College": 106,
-    "COA Architecture Institution": 120,
+    "COA Architecture Institution": 160,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -752,7 +761,7 @@
     "Public State Skill University": 2,
     "Public State Sports University": 2,
     "Public State Teacher Education University": 1,
-    "Public State Technical University": 25,
+    "Public State Technical University": 24,
     "Public State University": 142,
     "Public State Veterinary University": 8,
     "Public State Women University": 5,
@@ -764,10 +773,10 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1091
+    "source-limited": 1130
   },
   "byIndexableFlag": {
-    "public": 1137,
+    "public": 1176,
     "internalOnly": 138
   },
   "duplicateIds": [
@@ -790,6 +799,13 @@
       "sources": [
         "institution-overrides-private-universities-batch-2.json",
         "institution-overrides-design-batch-4.json"
+      ]
+    },
+    {
+      "id": "deenbandhu-chhotu-ram-university-of-science-and-technology",
+      "sources": [
+        "institution-overrides-universities-batch-20.json",
+        "institution-overrides-architecture-institutions-batch-2.json"
       ]
     },
     {

@@ -1,0 +1,60 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "generatedFrom": "coa-architecture-directory-pack-4-seed.json",
+  "sourceFile": "data/institution-overrides-architecture-institutions-batch-4.json",
+  "recordCount": 40,
+  "sourceDirectoryLastUpdated": "2026-07-09",
+  "sequenceRule": "Official directory serials 122 through 161.",
+  "excludedDirectorySerials": [],
+  "directorySerialRange": {
+    "first": 122,
+    "last": 161
+  },
+  "stateCounts": {
+    "Kerala": 13,
+    "Maharashtra": 27
+  },
+  "sources": [
+    {
+      "authority": "Council of Architecture",
+      "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+      "role": "official undergraduate architecture institution directory"
+    },
+    {
+      "authority": "Council of Architecture",
+      "url": "https://www.coa.gov.in/",
+      "role": "regulator re-verification source"
+    }
+  ],
+  "publicationControls": {
+    "indexFirstDiscovery": true,
+    "reviewStatus": "source-limited",
+    "officialInstitutionWebsiteRequiredForEnrichment": true,
+    "currentApprovalVerificationRequired": true,
+    "programmeContinuityVerificationRequired": true,
+    "intakeVerificationRequired": true,
+    "admissionAndFeeVerificationRequired": true
+  },
+  "omittedClaims": [
+    "current approval status",
+    "approval period",
+    "approved intake or seat count",
+    "fees",
+    "admission route beyond general applicable examinations",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ],
+  "qualityChecks": [
+    "exactly 40 source rows",
+    "unique COA institution code in every materialized pack",
+    "unique directory serial in every materialized pack",
+    "affiliation key resolves through the audited config",
+    "code-specific affiliation overrides are applied where configured",
+    "code-specific canonical ID overrides merge university rows where configured",
+    "India-only scope",
+    "volatile approval, intake, fee and outcome claims omitted",
+    "deterministic generated source and audit output"
+  ]
+}

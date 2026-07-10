@@ -1,12 +1,19 @@
 {
   "status": "registry-added-source-limited",
   "reviewedAt": "2026-07-10",
+  "generatedFrom": "coa-architecture-directory-pack-3-seed.json",
   "sourceFile": "data/institution-overrides-architecture-institutions-batch-3.json",
   "recordCount": 40,
   "sourceDirectoryLastUpdated": "2026-07-09",
+  "sequenceRule": "Official directory serials 82 through 121.",
+  "excludedDirectorySerials": [],
+  "directorySerialRange": {
+    "first": 82,
+    "last": 121
+  },
   "stateCounts": {
-    "Karnataka": 29,
-    "Kerala": 11
+    "Karnataka": 21,
+    "Kerala": 19
   },
   "sources": [
     {
@@ -17,7 +24,7 @@
     {
       "authority": "Council of Architecture",
       "url": "https://www.coa.gov.in/",
-      "role": "required regulator re-verification source"
+      "role": "regulator re-verification source"
     }
   ],
   "publicationControls": {
@@ -40,17 +47,14 @@
     "institution website claims not independently verified"
   ],
   "qualityChecks": [
-    "exactly 40 unique record IDs",
-    "exactly 40 unique COA institution codes in pack 3",
-    "120 unique COA institution codes across packs 1 through 3",
-    "state distribution 29 Karnataka and 11 Kerala",
-    "affiliating university present on every record",
-    "India-only scope enforced",
-    "no unverified officialWebsite field",
-    "eCOA directory source present on every record",
-    "COA regulator source present on every record",
-    "volatile approval, intake, fee and outcome claims prohibited by automated tests",
-    "canonical public names checked across active architecture packs",
-    "detail fallback loads architecture packs 1 through 3"
+    "exactly 40 source rows",
+    "unique COA institution code in every materialized pack",
+    "unique directory serial in every materialized pack",
+    "affiliation key resolves through the audited config",
+    "code-specific affiliation overrides are applied where configured",
+    "code-specific canonical ID overrides merge university rows where configured",
+    "India-only scope",
+    "volatile approval, intake, fee and outcome claims omitted",
+    "deterministic generated source and audit output"
   ]
 }
