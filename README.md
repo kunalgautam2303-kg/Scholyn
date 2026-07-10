@@ -13,6 +13,7 @@ The AppDeploy hub routes users into the canonical Scholyn libraries. The canonic
 - Career Library
 - Entrance Exam Library
 - College, University and Institute Directory
+- National AISHE Registry Search
 - Career Planning Guides
 - Career Assessment
 - Student Workspace
@@ -23,6 +24,17 @@ The AppDeploy hub routes users into the canonical Scholyn libraries. The canonic
 
 Module completion status is maintained in `ROADMAP.md`.
 
+## Institution data layers
+
+Scholyn keeps two institution layers separate:
+
+1. **Curated Scholyn master** — 1,558 unique institutions in the current verified build. These records pass canonical-ID, source-family and publication controls; many still require field-level enrichment.
+2. **AISHE registry search** — 71,841 official directory identities available through a separate worker-powered search. AISHE-only results are registry-only, do not create entity pages and do not enter sitemaps.
+
+The AISHE layer is not added to the curated count. It provides national identity discovery while courses, recognition, admissions, fees, approvals and outcomes remain subject to separate current-source verification.
+
+See `docs/AISHE_DIRECTORY.md`.
+
 ## Data and publication policy
 
 - Use official regulator, government, university and institution sources.
@@ -30,6 +42,7 @@ Module completion status is maintained in `ROADMAP.md`.
 - Keep changing approval, intake, fee, date, ranking, placement and outcome claims source-limited until current official verification.
 - Preserve one canonical public ID per institution.
 - Retain retired duplicate slugs only as non-public migration markers.
+- Keep registry-only identities outside entity-page generation and sitemaps.
 - Merge production work only after required data, SEO, crawl, site, JavaScript and automated-test checks pass.
 
 The current national ingestion state is maintained in `data/india-institution-ingestion-backlog.json`.
@@ -50,17 +63,27 @@ npm run build
 
 The full build performs:
 
-1. Official-source and institution-data validation
-2. Institution master and coverage generation
-3. SEO page, sitemap and operations-report generation
-4. Crawl and structured SEO validation
-5. Site link, asset and JSON validation
-6. JavaScript syntax validation
-7. Automated regression tests
+1. AISHE compact-registry count, code, URL, freshness and publication-boundary validation
+2. Official-source and curated institution-data validation
+3. Institution master and coverage generation
+4. SEO page, sitemap and operations-report generation
+5. Crawl and structured SEO validation
+6. Rendered public-page depth validation
+7. Site link, asset and JSON validation
+8. JavaScript syntax validation
+9. Automated regression tests
+
+AISHE refresh is explicit and network-dependent:
+
+```bash
+npm run data:aishe:refresh
+```
+
+Regular builds use the committed audited snapshot and make no AISHE network requests.
 
 ## Firebase
 
-Firebase is optional for local interface testing. Production authentication and role-based features require the configured Firebase project.
+Firebase is optional for localhost interface testing. Production authentication fails closed when Firebase is unavailable; browser-only fallback is not trusted in production.
 
 Setup:
 
@@ -99,4 +122,5 @@ firebase deploy
 - `PROJECT_CONTEXT.md` — architecture and source of truth
 - `ROADMAP.md` — module status and execution order
 - `CHANGELOG.md` — significant releases and fixes
-- `data/india-institution-ingestion-backlog.json` — institution coverage and next batches
+- `docs/AISHE_DIRECTORY.md` — national registry semantics, counts and refresh architecture
+- `data/india-institution-ingestion-backlog.json` — curated coverage, registry layers and next batches
