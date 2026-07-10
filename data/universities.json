@@ -1,81 +1,91 @@
 {
   "meta": {
-    "generatedAt": "2026-07-09T16:41:41.980Z",
+    "generatedAt": "2026-07-10T08:20:43.178Z",
     "generatedBy": "scripts/build-universities-master.mjs",
+    "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
       "institution-overrides.json",
-      "institution-overrides-deemed-universities-batch-1.json",
-      "institution-overrides-design-batch-1.json",
-      "institution-overrides-fddi-institutes-batch-1.json",
-      "institution-overrides-institutes-batch-1.json",
-      "institution-overrides-law-colleges-batch-1.json",
-      "institution-overrides-medical-colleges-batch-1.json",
-      "institution-overrides-private-universities-batch-1.json",
       "institution-overrides-universities-batch-1.json",
-      "institution-overrides-design-batch-2.json",
-      "institution-overrides-institutes-batch-2.json",
-      "institution-overrides-medical-colleges-batch-2.json",
-      "institution-overrides-private-universities-batch-2.json",
       "institution-overrides-universities-batch-2.json",
-      "institution-overrides-design-batch-3.json",
-      "institution-overrides-institutes-batch-3.json",
-      "institution-overrides-private-universities-batch-3.json",
       "institution-overrides-universities-batch-3.json",
-      "institution-overrides-design-batch-4.json",
-      "institution-overrides-institutes-batch-4.json",
       "institution-overrides-universities-batch-4.json",
-      "institution-overrides-design-batch-5.json",
-      "institution-overrides-institutes-batch-5.json",
       "institution-overrides-universities-batch-5.json",
-      "institution-overrides-design-batch-6.json",
-      "institution-overrides-institutes-batch-6.json",
       "institution-overrides-universities-batch-6.json",
-      "institution-overrides-design-batch-7.json",
-      "institution-overrides-institutes-batch-7.json",
       "institution-overrides-universities-batch-7.json",
-      "institution-overrides-design-batch-8.json",
-      "institution-overrides-institutes-batch-8.json",
       "institution-overrides-universities-batch-8.json",
-      "institution-overrides-design-batch-9.json",
-      "institution-overrides-institutes-batch-9.json",
       "institution-overrides-universities-batch-9.json",
-      "institution-overrides-design-batch-10.json",
-      "institution-overrides-institutes-batch-10.json",
       "institution-overrides-universities-batch-10.json",
-      "institution-overrides-institutes-batch-11.json",
       "institution-overrides-universities-batch-11.json",
-      "institution-overrides-institutes-batch-12.json",
       "institution-overrides-universities-batch-12.json",
-      "institution-overrides-institutes-batch-13.json",
       "institution-overrides-universities-batch-13.json",
-      "institution-overrides-institutes-batch-14.json",
       "institution-overrides-universities-batch-14.json",
-      "institution-overrides-institutes-batch-15.json",
       "institution-overrides-universities-batch-15.json",
-      "institution-overrides-institutes-batch-16.json",
       "institution-overrides-universities-batch-16.json",
-      "institution-overrides-institutes-batch-17.json",
       "institution-overrides-universities-batch-17.json",
-      "institution-overrides-institutes-batch-18.json",
       "institution-overrides-universities-batch-18.json",
-      "institution-overrides-institutes-batch-19.json",
       "institution-overrides-universities-batch-19.json",
-      "institution-overrides-universities-batch-20.json"
+      "institution-overrides-universities-batch-20.json",
+      "institution-overrides-private-universities-batch-1.json",
+      "institution-overrides-private-universities-batch-2.json",
+      "institution-overrides-private-universities-batch-3.json",
+      "institution-overrides-deemed-universities-batch-1.json",
+      "institution-overrides-institutes-batch-1.json",
+      "institution-overrides-institutes-batch-2.json",
+      "institution-overrides-institutes-batch-3.json",
+      "institution-overrides-institutes-batch-4.json",
+      "institution-overrides-institutes-batch-5.json",
+      "institution-overrides-institutes-batch-6.json",
+      "institution-overrides-institutes-batch-7.json",
+      "institution-overrides-institutes-batch-8.json",
+      "institution-overrides-institutes-batch-9.json",
+      "institution-overrides-institutes-batch-10.json",
+      "institution-overrides-institutes-batch-11.json",
+      "institution-overrides-institutes-batch-12.json",
+      "institution-overrides-institutes-batch-13.json",
+      "institution-overrides-institutes-batch-14.json",
+      "institution-overrides-institutes-batch-15.json",
+      "institution-overrides-institutes-batch-16.json",
+      "institution-overrides-institutes-batch-17.json",
+      "institution-overrides-institutes-batch-18.json",
+      "institution-overrides-institutes-batch-19.json",
+      "institution-overrides-design-batch-1.json",
+      "institution-overrides-design-batch-2.json",
+      "institution-overrides-design-batch-3.json",
+      "institution-overrides-design-batch-4.json",
+      "institution-overrides-design-batch-5.json",
+      "institution-overrides-design-batch-6.json",
+      "institution-overrides-design-batch-7.json",
+      "institution-overrides-design-batch-8.json",
+      "institution-overrides-design-batch-9.json",
+      "institution-overrides-design-batch-10.json",
+      "institution-overrides-fddi-institutes-batch-1.json",
+      "institution-overrides-medical-colleges-batch-1.json",
+      "institution-overrides-medical-colleges-batch-2.json",
+      "institution-overrides-medical-colleges-batch-3.json",
+      "institution-overrides-law-colleges-batch-1.json",
+      "institution-overrides-law-colleges-batch-2.json"
     ],
     "skippedFiles": [],
     "duplicateIds": [
       "anant-national-university",
       "avantika-university",
+      "dr-ambedkar-government-law-college-chennai",
+      "faculty-of-law-aligarh-muslim-university",
+      "faculty-of-law-banaras-hindu-university",
       "fddi-chennai",
       "fddi-fursatganj",
       "fddi-hyderabad",
       "fddi-jodhpur",
       "fddi-kolkata",
       "fddi-noida",
+      "government-law-college-kozhikode",
+      "government-law-college-thiruvananthapuram",
+      "jogesh-chandra-chaudhuri-law-college",
+      "tamil-nadu-dr-ambedkar-law-university-school-of-excellence-in-law",
       "world-university-of-design"
     ],
-    "institutionCount": 770,
-    "publicInstitutionCount": 633,
+    "institutionCount": 839,
+    "publicInstitutionCount": 702,
     "internalOnlyInstitutionCount": 137,
     "note": "Master institution source generated from curated override batches. Use universities for public SEO/page generation and internalOnlyUniversities for source-limited duplicates, retired records or internal coverage markers. Do not edit this file manually."
   },
@@ -107,6 +117,30 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "acharya-nagarjuna-university-college-of-law",
+      "name": "Acharya Nagarjuna University College of Law",
+      "aliases": [
+        "ANU College of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Guntur",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "officialWebsite": "https://www.nagarjunauniversity.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "AP LAWCET where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -164,6 +198,34 @@
         "AP entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "agartala-government-medical-college",
+      "name": "Agartala Government Medical College",
+      "aliases": [
+        "AGMC Agartala"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Agartala",
+      "state": "Tripura",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -1120,6 +1182,7 @@
       "id": "anant-national-university",
       "name": "Anant National University",
       "aliases": [
+        "AnantU Ahmedabad",
         "AnantU",
         "Anant National University Ahmedabad"
       ],
@@ -1133,11 +1196,16 @@
       "streams": [
         "Design",
         "Architecture",
+        "Built Environment",
+        "Sustainability",
+        "Research",
         "Arts",
-        "Management",
-        "Built Environment"
+        "Management"
       ],
       "entranceExams": [
+        "University Admission Process",
+        "Design aptitude test where applicable",
+        "NATA where applicable",
         "Institute Admission Process",
         "Portfolio Review",
         "Personal Interview",
@@ -1973,8 +2041,8 @@
       "id": "avantika-university",
       "name": "Avantika University",
       "aliases": [
-        "Avantika Design University",
-        "Avantika University Ujjain"
+        "Avantika University Ujjain",
+        "Avantika Design University"
       ],
       "type": "Private University",
       "category": "Private University",
@@ -1987,10 +2055,15 @@
         "Design",
         "Engineering",
         "Management",
+        "Architecture",
+        "Research",
         "Computer Applications",
         "Innovation"
       ],
       "entranceExams": [
+        "University Admission Process",
+        "Design aptitude test where applicable",
+        "JEE Main where applicable",
         "DAT",
         "Design Aptitude Test",
         "JEE Main",
@@ -2341,6 +2414,29 @@
       "indexable": true
     },
     {
+      "id": "banaras-law-college",
+      "name": "Banaras Law College",
+      "aliases": [
+        "BLC Varanasi"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "country": "India",
+      "officialWebsite": "https://banaraslawcollege.com/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "bangalore-medical-college-and-research-institute",
       "name": "Bangalore Medical College and Research Institute",
       "aliases": [
@@ -2509,6 +2605,34 @@
         "Karnataka entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "bhagat-phool-singh-government-medical-college-for-women",
+      "name": "Bhagat Phool Singh Government Medical College for Women, Khanpur Kalan",
+      "aliases": [
+        "BPS Government Medical College for Women"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Khanpur Kalan",
+      "state": "Haryana",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -2682,6 +2806,29 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "bikash-bharati-law-college",
+      "name": "Bikash Bharati Law College",
+      "aliases": [
+        "BBLC Kolkata"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "country": "India",
+      "officialWebsite": "https://bblc.co.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -2909,6 +3056,30 @@
         "GUJCET where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "cu-shah-college-of-law",
+      "name": "C.U. Shah College of Law",
+      "aliases": [
+        "CU Shah Law College Mumbai"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India",
+      "officialWebsite": "https://www.cushahcollege.org/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "MH CET Law where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -3246,6 +3417,34 @@
         "CUET where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "chhattisgarh-institute-of-medical-sciences-bilaspur",
+      "name": "Chhattisgarh Institute of Medical Sciences, Bilaspur",
+      "aliases": [
+        "CIMS Bilaspur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Bilaspur",
+      "state": "Chhattisgarh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -4305,6 +4504,30 @@
       "indexable": true
     },
     {
+      "id": "des-shri-navalmal-firodia-law-college",
+      "name": "DES Shri Navalmal Firodia Law College",
+      "aliases": [
+        "DES Law College Pune"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India",
+      "officialWebsite": "https://deslaw.edu.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "MH CET Law where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "iiitdm-jabalpur-design",
       "name": "Design Discipline, IIITDM Jabalpur",
       "aliases": [
@@ -4645,8 +4868,8 @@
       "city": "Chennai",
       "state": "Tamil Nadu",
       "country": "India",
-      "officialWebsite": "https://www.daglc.edu.in/",
-      "sourceUrl": "https://www.daglc.edu.in/",
+      "officialWebsite": "https://www.tndalu.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
@@ -4715,6 +4938,30 @@
       "indexable": true
     },
     {
+      "id": "dr-br-ambedkar-college-of-law-andhra-university",
+      "name": "Dr. B.R. Ambedkar College of Law, Andhra University",
+      "aliases": [
+        "Andhra University College of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "officialWebsite": "https://www.andhrauniversity.edu.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "AP LAWCET where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "dr-br-ambedkar-open-university",
       "name": "Dr. B.R. Ambedkar Open University",
       "aliases": [
@@ -4739,6 +4986,35 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "dr-br-ambedkar-state-institute-of-medical-sciences-mohali",
+      "name": "Dr. B.R. Ambedkar State Institute of Medical Sciences, Mohali",
+      "aliases": [
+        "AIMS Mohali",
+        "Mohali Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Mohali",
+      "state": "Punjab",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -4865,6 +5141,35 @@
       "indexable": true
     },
     {
+      "id": "dr-rajendra-prasad-government-medical-college-tanda",
+      "name": "Dr. Rajendra Prasad Government Medical College, Tanda",
+      "aliases": [
+        "DRPGMC Tanda",
+        "RPGMC Tanda"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Tanda",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "dr-rajendra-prasad-national-law-university",
       "name": "Dr. Rajendra Prasad National Law University",
       "aliases": [
@@ -4944,6 +5249,34 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "dr-yashwant-singh-parmar-government-medical-college-nahan",
+      "name": "Dr. Yashwant Singh Parmar Government Medical College, Nahan",
+      "aliases": [
+        "YSPGMC Nahan"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Nahan",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -5042,13 +5375,14 @@
       "state": "Uttar Pradesh",
       "country": "India",
       "officialWebsite": "https://www.amu.ac.in/",
-      "sourceUrl": "https://www.amu.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
       "entranceExams": [
         "AMU entrance where applicable",
-        "University Admission Process"
+        "University Admission Process",
+        "AMU Admission Test where applicable"
       ],
       "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
@@ -5066,13 +5400,37 @@
       "state": "Uttar Pradesh",
       "country": "India",
       "officialWebsite": "https://www.bhu.ac.in/",
-      "sourceUrl": "https://www.bhu.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
       "entranceExams": [
         "CUET where applicable",
         "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "faculty-of-law-jamia-millia-islamia",
+      "name": "Faculty of Law, Jamia Millia Islamia",
+      "aliases": [
+        "JMI Faculty of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "country": "India",
+      "officialWebsite": "https://jmi.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "CUET where applicable"
       ],
       "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
@@ -5103,6 +5461,29 @@
       "indexable": true
     },
     {
+      "id": "faculty-of-law-university-of-calcutta",
+      "name": "Faculty of Law, University of Calcutta",
+      "aliases": [
+        "Calcutta University Faculty of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "country": "India",
+      "officialWebsite": "https://www.caluniv.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "faculty-of-law-university-of-delhi",
       "name": "Faculty of Law, University of Delhi",
       "aliases": [
@@ -5123,6 +5504,58 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "faculty-of-law-university-of-lucknow",
+      "name": "Faculty of Law, University of Lucknow",
+      "aliases": [
+        "Lucknow University Faculty of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "country": "India",
+      "officialWebsite": "https://www.lkouniv.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "CUET where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "fakhruddin-ali-ahmed-medical-college",
+      "name": "Fakhruddin Ali Ahmed Medical College and Hospital",
+      "aliases": [
+        "FAAMCH Barpeta"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Barpeta",
+      "state": "Assam",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -5250,34 +5683,36 @@
         "FDDI Chennai"
       ],
       "type": "Institute of National Importance",
-      "category": "FDDI Campus",
       "city": "Chennai",
       "state": "Tamil Nadu",
       "country": "India",
       "officialWebsite": "https://www.fddiindia.com/",
-      "sourceUrl": "https://www.fddiindia.com/admission-process.php",
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
+      "admissionsWebsiteLabel": "Admissions",
       "streams": [
         "Design",
         "Footwear",
         "Fashion",
         "Retail",
-        "Management"
+        "Management",
+        "Footwear Design",
+        "Fashion Design",
+        "Leather Goods Design",
+        "Retail Management"
       ],
       "entranceExams": [
         "FDDI AIST",
         "Counselling",
-        "Institute Admission Process"
+        "Institute Admission Process",
+        "FDDI AIST where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "official-admission-source-added",
-      "indexable": true,
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
-      "admissionsWebsiteLabel": "Admissions",
       "summary": "FDDI Chennai is an FDDI campus for design, footwear and retail-linked programmes. Use official FDDI admission documents for exact course and fee details.",
       "source": "Official FDDI admission source",
+      "sourceUrl": "https://www.fddiindia.com/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
+      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -5351,7 +5786,10 @@
           ]
         }
       },
-      "verificationStatus": "Official FDDI source added."
+      "verificationStatus": "Official FDDI source added.",
+      "category": "FDDI Campus",
+      "lastVerifiedAt": "2026-07-08",
+      "indexable": true
     },
     {
       "id": "fddi-chhindwara",
@@ -5389,34 +5827,36 @@
         "FDDI Raebareli"
       ],
       "type": "Institute of National Importance",
-      "category": "FDDI Campus",
-      "city": "Fursatganj / Raebareli",
+      "city": "Fursatganj",
       "state": "Uttar Pradesh",
       "country": "India",
       "officialWebsite": "https://www.fddiindia.com/",
-      "sourceUrl": "https://www.fddiindia.com/admission-process.php",
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
+      "admissionsWebsiteLabel": "Admissions",
       "streams": [
         "Design",
         "Footwear",
         "Fashion",
         "Retail",
-        "Management"
+        "Management",
+        "Footwear Design",
+        "Fashion Design",
+        "Leather Goods Design",
+        "Retail Management"
       ],
       "entranceExams": [
         "FDDI AIST",
         "Counselling",
-        "Institute Admission Process"
+        "Institute Admission Process",
+        "FDDI AIST where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "official-admission-source-added",
-      "indexable": true,
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
-      "admissionsWebsiteLabel": "Admissions",
       "summary": "FDDI Fursatganj is an FDDI campus for footwear, fashion and retail-linked programmes. Confirm exact campus course availability and fees from official FDDI admission documents.",
       "source": "Official FDDI admission source",
+      "sourceUrl": "https://www.fddiindia.com/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
+      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -5490,7 +5930,10 @@
           ]
         }
       },
-      "verificationStatus": "Official FDDI source added."
+      "verificationStatus": "Official FDDI source added.",
+      "category": "FDDI Campus",
+      "lastVerifiedAt": "2026-07-08",
+      "indexable": true
     },
     {
       "id": "fddi-guna",
@@ -5527,34 +5970,36 @@
         "FDDI Hyderabad"
       ],
       "type": "Institute of National Importance",
-      "category": "FDDI Campus",
       "city": "Hyderabad",
       "state": "Telangana",
       "country": "India",
       "officialWebsite": "https://www.fddiindia.com/",
-      "sourceUrl": "https://www.fddiindia.com/admission-process.php",
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
+      "admissionsWebsiteLabel": "Admissions",
       "streams": [
         "Design",
         "Footwear",
         "Fashion",
         "Retail",
-        "Management"
+        "Management",
+        "Footwear Design",
+        "Fashion Design",
+        "Leather Goods Design",
+        "Retail Management"
       ],
       "entranceExams": [
         "FDDI AIST",
         "Counselling",
-        "Institute Admission Process"
+        "Institute Admission Process",
+        "FDDI AIST where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "official-admission-source-added",
-      "indexable": true,
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
-      "admissionsWebsiteLabel": "Admissions",
       "summary": "FDDI Hyderabad is an FDDI campus for design, footwear and allied programmes. Verify exact campus offerings and fees from official FDDI documents.",
       "source": "Official FDDI admission source",
+      "sourceUrl": "https://www.fddiindia.com/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
+      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -5611,7 +6056,10 @@
           ]
         }
       },
-      "verificationStatus": "Official FDDI source added."
+      "verificationStatus": "Official FDDI source added.",
+      "category": "FDDI Campus",
+      "lastVerifiedAt": "2026-07-08",
+      "indexable": true
     },
     {
       "id": "fddi-jodhpur",
@@ -5620,34 +6068,36 @@
         "FDDI Jodhpur"
       ],
       "type": "Institute of National Importance",
-      "category": "FDDI Campus",
       "city": "Jodhpur",
       "state": "Rajasthan",
       "country": "India",
       "officialWebsite": "https://www.fddiindia.com/",
-      "sourceUrl": "https://www.fddiindia.com/admission-process.php",
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
+      "admissionsWebsiteLabel": "Admissions",
       "streams": [
         "Design",
         "Footwear",
         "Fashion",
         "Retail",
-        "Management"
+        "Management",
+        "Footwear Design",
+        "Fashion Design",
+        "Leather Goods Design",
+        "Retail Management"
       ],
       "entranceExams": [
         "FDDI AIST",
         "Counselling",
-        "Institute Admission Process"
+        "Institute Admission Process",
+        "FDDI AIST where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "official-admission-source-added",
-      "indexable": true,
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
-      "admissionsWebsiteLabel": "Admissions",
       "summary": "FDDI Jodhpur is an FDDI campus. Use official FDDI sources for exact programmes, eligibility, fee and counselling information.",
       "source": "Official FDDI admission source",
+      "sourceUrl": "https://www.fddiindia.com/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
+      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -5704,7 +6154,10 @@
           ]
         }
       },
-      "verificationStatus": "Official FDDI source added."
+      "verificationStatus": "Official FDDI source added.",
+      "category": "FDDI Campus",
+      "lastVerifiedAt": "2026-07-08",
+      "indexable": true
     },
     {
       "id": "fddi-kolkata",
@@ -5713,34 +6166,36 @@
         "FDDI Kolkata"
       ],
       "type": "Institute of National Importance",
-      "category": "FDDI Campus",
       "city": "Kolkata",
       "state": "West Bengal",
       "country": "India",
       "officialWebsite": "https://www.fddiindia.com/",
-      "sourceUrl": "https://www.fddiindia.com/admission-process.php",
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
+      "admissionsWebsiteLabel": "Admissions",
       "streams": [
         "Design",
         "Footwear",
         "Fashion",
         "Retail",
-        "Management"
+        "Management",
+        "Footwear Design",
+        "Fashion Design",
+        "Leather Goods Design",
+        "Retail Management"
       ],
       "entranceExams": [
         "FDDI AIST",
         "Counselling",
-        "Institute Admission Process"
+        "Institute Admission Process",
+        "FDDI AIST where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "official-admission-source-added",
-      "indexable": true,
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
-      "admissionsWebsiteLabel": "Admissions",
       "summary": "FDDI Kolkata is an FDDI campus. Official FDDI admission documents should be used for campus-specific course and fee details.",
       "source": "Official FDDI admission source",
+      "sourceUrl": "https://www.fddiindia.com/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
+      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -5814,7 +6269,10 @@
           ]
         }
       },
-      "verificationStatus": "Official FDDI source added."
+      "verificationStatus": "Official FDDI source added.",
+      "category": "FDDI Campus",
+      "lastVerifiedAt": "2026-07-08",
+      "indexable": true
     },
     {
       "id": "fddi-noida",
@@ -5824,34 +6282,36 @@
         "FDDI Headquarters"
       ],
       "type": "Institute of National Importance",
-      "category": "FDDI Campus",
       "city": "Noida",
       "state": "Uttar Pradesh",
       "country": "India",
       "officialWebsite": "https://www.fddiindia.com/",
-      "sourceUrl": "https://www.fddiindia.com/admission-process.php",
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
+      "admissionsWebsiteLabel": "Admissions",
       "streams": [
         "Design",
         "Fashion",
         "Footwear",
         "Retail",
-        "Management"
+        "Management",
+        "Footwear Design",
+        "Fashion Design",
+        "Leather Goods Design",
+        "Retail Management"
       ],
       "entranceExams": [
         "FDDI AIST",
         "Institute Admission Process",
-        "Counselling"
+        "Counselling",
+        "FDDI AIST where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "official-admission-source-added",
-      "indexable": true,
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://www.fddiindia.com/admission-process.php",
-      "admissionsWebsiteLabel": "Admissions",
       "summary": "FDDI Noida is part of Footwear Design and Development Institute, an Institute of National Importance. Use official FDDI admission pages for campus-wise programmes, eligibility, AIST route, seat matrix and fee details.",
       "source": "Official FDDI admission source",
+      "sourceUrl": "https://www.fddiindia.com/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
+      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -5946,7 +6406,10 @@
           ]
         }
       },
-      "verificationStatus": "Official FDDI admission source added."
+      "verificationStatus": "Official FDDI admission source added.",
+      "category": "FDDI Campus",
+      "lastVerifiedAt": "2026-07-08",
+      "indexable": true
     },
     {
       "id": "fddi-patna",
@@ -6226,6 +6689,34 @@
       "indexable": true
     },
     {
+      "id": "gauhati-medical-college",
+      "name": "Gauhati Medical College and Hospital",
+      "aliases": [
+        "GMCH Guwahati"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Guwahati",
+      "state": "Assam",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "gauhati-university",
       "name": "Gauhati University",
       "aliases": [
@@ -6318,6 +6809,34 @@
       "indexable": true
     },
     {
+      "id": "goa-medical-college",
+      "name": "Goa Medical College",
+      "aliases": [
+        "GMC Goa"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Bambolim",
+      "state": "Goa",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "goa-university",
       "name": "Goa University",
       "aliases": [
@@ -6377,6 +6896,34 @@
       "indexable": true
     },
     {
+      "id": "government-doon-medical-college",
+      "name": "Government Doon Medical College, Dehradun",
+      "aliases": [
+        "GDMC Dehradun"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "government-kilpauk-medical-college",
       "name": "Government Kilpauk Medical College",
       "aliases": [
@@ -6403,6 +6950,53 @@
       "indexable": true
     },
     {
+      "id": "government-law-college-coimbatore",
+      "name": "Government Law College Coimbatore",
+      "aliases": [
+        "GLC Coimbatore"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "officialWebsite": "https://www.tndalu.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-law-college-ernakulam",
+      "name": "Government Law College Ernakulam",
+      "aliases": [
+        "GLC Ernakulam"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Ernakulam",
+      "state": "Kerala",
+      "country": "India",
+      "officialWebsite": "https://glcekm.com/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "KLEE where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "government-law-college-kozhikode",
       "name": "Government Law College Kozhikode",
       "aliases": [
@@ -6414,12 +7008,36 @@
       "state": "Kerala",
       "country": "India",
       "officialWebsite": "https://glckozhikode.ac.in/",
-      "sourceUrl": "https://glckozhikode.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
       "entranceExams": [
         "Kerala Law Entrance Examination where applicable",
+        "University Admission Process",
+        "KLEE where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-law-college-madurai",
+      "name": "Government Law College Madurai",
+      "aliases": [
+        "GLC Madurai"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "officialWebsite": "https://www.tndalu.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-09",
@@ -6462,12 +7080,37 @@
       "state": "Kerala",
       "country": "India",
       "officialWebsite": "https://glctvpm.com/",
-      "sourceUrl": "https://glctvpm.com/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
       "entranceExams": [
         "Kerala Law Entrance Examination where applicable",
+        "University Admission Process",
+        "KLEE where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-law-college-thrissur",
+      "name": "Government Law College Thrissur",
+      "aliases": [
+        "GLC Thrissur"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Thrissur",
+      "state": "Kerala",
+      "country": "India",
+      "officialWebsite": "https://glcthrissur.com/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "KLEE where applicable",
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-09",
@@ -6653,6 +7296,202 @@
         "Official Counselling Process"
       ],
       "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-amritsar",
+      "name": "Government Medical College, Amritsar",
+      "aliases": [
+        "GMC Amritsar"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Amritsar",
+      "state": "Punjab",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-anantnag",
+      "name": "Government Medical College, Anantnag",
+      "aliases": [
+        "GMC Anantnag"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Anantnag",
+      "state": "Jammu and Kashmir",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-baramulla",
+      "name": "Government Medical College, Baramulla",
+      "aliases": [
+        "GMC Baramulla"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Baramulla",
+      "state": "Jammu and Kashmir",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-haldwani",
+      "name": "Government Medical College, Haldwani",
+      "aliases": [
+        "GMC Haldwani"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Haldwani",
+      "state": "Uttarakhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-jammu",
+      "name": "Government Medical College, Jammu",
+      "aliases": [
+        "GMC Jammu"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-patiala",
+      "name": "Government Medical College, Patiala",
+      "aliases": [
+        "GMC Patiala"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Patiala",
+      "state": "Punjab",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "government-medical-college-srinagar",
+      "name": "Government Medical College, Srinagar",
+      "aliases": [
+        "GMC Srinagar"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -7074,6 +7913,35 @@
         "National entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "guru-gobind-singh-medical-college-faridkot",
+      "name": "Guru Gobind Singh Medical College and Hospital, Faridkot",
+      "aliases": [
+        "GGS Medical College Faridkot",
+        "GGSMCH Faridkot"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Faridkot",
+      "state": "Punjab",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -9053,6 +9921,63 @@
       "indexable": true
     },
     {
+      "id": "indira-gandhi-medical-college-and-research-institute-puducherry",
+      "name": "Indira Gandhi Medical College and Research Institute, Puducherry",
+      "aliases": [
+        "IGMC&RI Puducherry",
+        "IGMCRI Puducherry"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "indira-gandhi-medical-college-shimla",
+      "name": "Indira Gandhi Medical College, Shimla",
+      "aliases": [
+        "IGMC Shimla"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "indira-gandhi-university-meerpur",
       "name": "Indira Gandhi University Meerpur",
       "aliases": [
@@ -10053,8 +10978,8 @@
       "city": "Kolkata",
       "state": "West Bengal",
       "country": "India",
-      "officialWebsite": "https://jcclawcollege.in/",
-      "sourceUrl": "https://jcclawcollege.in/",
+      "officialWebsite": "https://www.jcclawcollege.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
@@ -10063,6 +10988,34 @@
         "West Bengal admission route where applicable"
       ],
       "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "jorhat-medical-college",
+      "name": "Jorhat Medical College and Hospital",
+      "aliases": [
+        "JMCH Jorhat"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Jorhat",
+      "state": "Assam",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -10372,6 +11325,34 @@
         "CUET where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "kalpana-chawla-government-medical-college",
+      "name": "Kalpana Chawla Government Medical College, Karnal",
+      "aliases": [
+        "KCGMC Karnal"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Karnal",
+      "state": "Haryana",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -10879,6 +11860,30 @@
       "indexable": true
     },
     {
+      "id": "kerala-law-academy-law-college",
+      "name": "Kerala Law Academy Law College",
+      "aliases": [
+        "KLA Law College"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "country": "India",
+      "officialWebsite": "https://keralalawacademy.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "KLEE where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "kerala-university-of-fisheries-and-ocean-studies",
       "name": "Kerala University of Fisheries and Ocean Studies",
       "aliases": [
@@ -11072,6 +12077,30 @@
         "Institute Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "kle-societys-law-college-bengaluru",
+      "name": "KLE Society's Law College Bengaluru",
+      "aliases": [
+        "KLE Law College Bengaluru"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India",
+      "officialWebsite": "https://www.klelawcollege.edu.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "CLAT where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -11416,6 +12445,58 @@
       "indexable": true
     },
     {
+      "id": "late-baliram-kashyap-memorial-government-medical-college",
+      "name": "Late Baliram Kashyap Memorial Government Medical College, Jagdalpur",
+      "aliases": [
+        "LBKM Government Medical College Jagdalpur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Jagdalpur",
+      "state": "Chhattisgarh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "law-college-dehradun-uttaranchal-university",
+      "name": "Law College Dehradun, Uttaranchal University",
+      "aliases": [
+        "LCD Dehradun"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "country": "India",
+      "officialWebsite": "https://uttaranchaluniversity.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "CLAT where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "lloyd-law-college",
       "name": "Lloyd Law College",
       "aliases": [
@@ -11660,6 +12741,34 @@
         "Bihar entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "maharaja-agrasen-medical-college-agroha",
+      "name": "Maharaja Agrasen Medical College, Agroha",
+      "aliases": [
+        "MAMC Agroha"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Agroha",
+      "state": "Haryana",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -11977,6 +13086,34 @@
       "indexable": true
     },
     {
+      "id": "mahatma-gandhi-memorial-medical-college-jamshedpur",
+      "name": "Mahatma Gandhi Memorial Medical College, Jamshedpur",
+      "aliases": [
+        "MGM Medical College Jamshedpur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Jamshedpur",
+      "state": "Jharkhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "mahatma-gandhi-university-kottayam",
       "name": "Mahatma Gandhi University Kottayam",
       "aliases": [
@@ -12155,6 +13292,30 @@
       "indexable": true
     },
     {
+      "id": "manikchand-pahade-law-college",
+      "name": "Manikchand Pahade Law College",
+      "aliases": [
+        "MP Law College Aurangabad"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Chhatrapati Sambhajinagar",
+      "state": "Maharashtra",
+      "country": "India",
+      "officialWebsite": "https://www.mplaw.org/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "MH CET Law where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "manipal-academy-of-higher-education",
       "name": "Manipal Academy of Higher Education",
       "aliases": [
@@ -12242,6 +13403,30 @@
         "Tamil Nadu entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "shankarrao-chavan-law-college-pune",
+      "name": "Marathwada Mitra Mandal's Shankarrao Chavan Law College",
+      "aliases": [
+        "SCLC Pune"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India",
+      "officialWebsite": "https://mmscl.edu.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "MH CET Law where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -16511,6 +17696,30 @@
       "indexable": true
     },
     {
+      "id": "padala-rama-reddi-law-college",
+      "name": "Padala Rama Reddi Law College",
+      "aliases": [
+        "PRR Law College Hyderabad"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "country": "India",
+      "officialWebsite": "https://prrlawcollege.com/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "TS LAWCET where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "palamuru-university",
       "name": "Palamuru University",
       "aliases": [
@@ -17380,6 +18589,30 @@
       "verificationStatus": "Official admissions and fee page added."
     },
     {
+      "id": "pendekanti-law-college",
+      "name": "Pendekanti Law College",
+      "aliases": [
+        "Pendekanti Law College Hyderabad"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "country": "India",
+      "officialWebsite": "https://pendekantilawcollege.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "TS LAWCET where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "peoples-university",
       "name": "People's University",
       "aliases": [
@@ -17464,6 +18697,34 @@
         "JEE Main where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "phulo-jhano-medical-college",
+      "name": "Phulo Jhano Medical College, Dumka",
+      "aliases": [
+        "PJMCH Dumka"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Dumka",
+      "state": "Jharkhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -17608,6 +18869,62 @@
         "CUET where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "pt-bd-sharma-pgims-rohtak",
+      "name": "Pt. B.D. Sharma Post Graduate Institute of Medical Sciences, Rohtak",
+      "aliases": [
+        "PGIMS Rohtak"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Rohtak",
+      "state": "Haryana",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "pt-jawaharlal-nehru-memorial-medical-college-raipur",
+      "name": "Pt. Jawahar Lal Nehru Memorial Medical College, Raipur",
+      "aliases": [
+        "Pt JNM Medical College Raipur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -17988,6 +19305,34 @@
       "indexable": true
     },
     {
+      "id": "rajendra-institute-of-medical-sciences-ranchi",
+      "name": "Rajendra Institute of Medical Sciences, Ranchi",
+      "aliases": [
+        "RIMS Ranchi"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "rajendra-university-balangir",
       "name": "Rajendra University",
       "aliases": [
@@ -18070,6 +19415,34 @@
       "indexable": true
     },
     {
+      "id": "rajmata-shrimati-devendra-kumari-singhdeo-government-medical-college",
+      "name": "Rajmata Shrimati Devendra Kumari Singhdeo Government Medical College, Ambikapur",
+      "aliases": [
+        "Government Medical College Ambikapur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Ambikapur",
+      "state": "Chhattisgarh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "rama-devi-womens-university",
       "name": "Rama Devi Women's University",
       "aliases": [
@@ -18127,6 +19500,30 @@
         "JEE Main where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "ramaiah-college-of-law",
+      "name": "Ramaiah College of Law",
+      "aliases": [
+        "MS Ramaiah College of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India",
+      "officialWebsite": "https://www.msrcl.org/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "CLAT where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -18969,15 +20366,16 @@
       "id": "tamil-nadu-dr-ambedkar-law-university-school-of-excellence-in-law",
       "name": "School of Excellence in Law, Tamil Nadu Dr. Ambedkar Law University",
       "aliases": [
-        "SOEL TNDALU Chennai"
+        "SOEL TNDALU Chennai",
+        "SOEL TNDALU"
       ],
       "type": "Law College",
       "category": "BCI Law College",
       "city": "Chennai",
       "state": "Tamil Nadu",
       "country": "India",
-      "officialWebsite": "https://tndalu.ac.in/",
-      "sourceUrl": "https://tndalu.ac.in/",
+      "officialWebsite": "https://www.tndalu.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
@@ -19014,6 +20412,30 @@
       "indexable": true
     },
     {
+      "id": "ims-unison-university-school-of-law",
+      "name": "School of Law, IMS Unison University",
+      "aliases": [
+        "IMS Unison School of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "country": "India",
+      "officialWebsite": "https://www.iuu.ac/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process",
+        "CLAT where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "school-of-law-manipal-university-jaipur",
       "name": "School of Law, Manipal University Jaipur",
       "aliases": [
@@ -19032,6 +20454,31 @@
       "entranceExams": [
         "University Admission Process",
         "CLAT where applicable"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "school-of-law-upes",
+      "name": "School of Law, UPES",
+      "aliases": [
+        "UPES School of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "country": "India",
+      "officialWebsite": "https://www.upes.ac.in/school-of-law",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "ULSAT where applicable",
+        "CLAT where applicable",
+        "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
@@ -19134,6 +20581,29 @@
       "indexable": true
     },
     {
+      "id": "sdm-law-college-mangaluru",
+      "name": "SDM Law College Mangaluru",
+      "aliases": [
+        "SDM Law College Mangalore"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "country": "India",
+      "officialWebsite": "https://sdmlc.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "seth-gs-medical-college",
       "name": "Seth G.S. Medical College",
       "aliases": [
@@ -19194,6 +20664,35 @@
       "indexable": true
     },
     {
+      "id": "shaheed-hasan-khan-mewati-government-medical-college",
+      "name": "Shaheed Hasan Khan Mewati Government Medical College, Nalhar",
+      "aliases": [
+        "SHKM Government Medical College",
+        "SHKM GMC Nalhar"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Nalhar",
+      "state": "Haryana",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "shaheed-mahendra-karma-vishwavidyalaya-bastar",
       "name": "Shaheed Mahendra Karma Vishwavidyalaya Bastar",
       "aliases": [
@@ -19220,6 +20719,35 @@
         "State entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "shaheed-nirmal-mahto-medical-college",
+      "name": "Shaheed Nirmal Mahto Medical College, Dhanbad",
+      "aliases": [
+        "SNMMCH Dhanbad",
+        "Formerly Patliputra Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Dhanbad",
+      "state": "Jharkhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -19401,6 +20929,63 @@
         "MHT CET where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "shri-guru-ram-rai-institute-of-medical-and-health-sciences",
+      "name": "Shri Guru Ram Rai Institute of Medical and Health Sciences",
+      "aliases": [
+        "SGRRIMHS Dehradun"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "shri-lal-bahadur-shastri-government-medical-college-mandi",
+      "name": "Shri Lal Bahadur Shastri Government Medical College and Hospital, Mandi",
+      "aliases": [
+        "SLBS Government Medical College",
+        "SLBSGMC Ner Chowk"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Ner Chowk",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -19602,6 +21187,34 @@
       "indexable": true
     },
     {
+      "id": "silchar-medical-college",
+      "name": "Silchar Medical College and Hospital",
+      "aliases": [
+        "SMCH Silchar"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Silchar",
+      "state": "Assam",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "singhania-university",
       "name": "Singhania University",
       "aliases": [
@@ -19747,6 +21360,29 @@
       "indexable": true
     },
     {
+      "id": "south-calcutta-law-college",
+      "name": "South Calcutta Law College",
+      "aliases": [
+        "SCLC Kolkata"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "country": "India",
+      "officialWebsite": "https://www.southcalcuttalawcollege.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "spicer-adventist-university",
       "name": "Spicer Adventist University",
       "aliases": [
@@ -19886,6 +21522,34 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "sri-manakula-vinayagar-medical-college-and-hospital",
+      "name": "Sri Manakula Vinayagar Medical College and Hospital",
+      "aliases": [
+        "SMVMCH Puducherry"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -20262,6 +21926,30 @@
       "indexable": true
     },
     {
+      "id": "sultan-ul-uloom-college-of-law",
+      "name": "Sultan-Ul-Uloom College of Law",
+      "aliases": [
+        "Sultan Ul Uloom Law College"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "country": "India",
+      "officialWebsite": "https://www.sultanululoomlawcollege.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "TS LAWCET where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "sunrise-university",
       "name": "Sunrise University",
       "aliases": [
@@ -20287,6 +21975,29 @@
         "University Admission Process"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "surendranath-law-college",
+      "name": "Surendranath Law College",
+      "aliases": [
+        "SLC Kolkata"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "country": "India",
+      "officialWebsite": "https://www.snlawcollege.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -20825,6 +22536,34 @@
       "indexable": true
     },
     {
+      "id": "tezpur-medical-college",
+      "name": "Tezpur Medical College and Hospital",
+      "aliases": [
+        "TMCH Tezpur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Tezpur",
+      "state": "Assam",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "thanjavur-medical-college",
       "name": "Thanjavur Medical College",
       "aliases": [
@@ -21051,6 +22790,34 @@
         "Official Counselling Process"
       ],
       "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "tomo-riba-institute-of-health-and-medical-sciences",
+      "name": "Tomo Riba Institute of Health and Medical Sciences",
+      "aliases": [
+        "TRIHMS Naharlagun"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Naharlagun",
+      "state": "Arunachal Pradesh",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -21562,6 +23329,30 @@
       "hostel": "Verify campus facilities from official UID NCR source.",
       "placement": "Use official placement/brochure source only.",
       "verificationStatus": "Official website added; fee source verification pending."
+    },
+    {
+      "id": "university-college-of-law-osmania-university",
+      "name": "University College of Law, Osmania University",
+      "aliases": [
+        "Osmania University College of Law"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "country": "India",
+      "officialWebsite": "https://www.osmania.ac.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "TS LAWCET where applicable",
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
     },
     {
       "id": "university-college-of-medical-sciences",
@@ -22352,6 +24143,29 @@
       "indexable": true
     },
     {
+      "id": "vaikunta-baliga-college-of-law",
+      "name": "Vaikunta Baliga College of Law",
+      "aliases": [
+        "VBCL Udupi"
+      ],
+      "type": "Law College",
+      "category": "BCI Law College",
+      "city": "Udupi",
+      "state": "Karnataka",
+      "country": "India",
+      "officialWebsite": "https://vbclaw.edu.in/",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "streams": [
+        "Law"
+      ],
+      "entranceExams": [
+        "University Admission Process"
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
       "id": "vardhman-mahaveer-open-university",
       "name": "Vardhman Mahaveer Open University",
       "aliases": [
@@ -22434,6 +24248,35 @@
         "UP entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "veer-chandra-singh-garhwali-government-institute-of-medical-science-and-research",
+      "name": "Veer Chandra Singh Garhwali Government Institute of Medical Science and Research",
+      "aliases": [
+        "VCSGGIMS&R Srinagar",
+        "VCSG Government Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Srinagar Garhwal",
+      "state": "Uttarakhand",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     },
@@ -22742,34 +24585,55 @@
       "id": "world-university-of-design",
       "name": "World University of Design",
       "aliases": [
-        "WUD Sonipat"
+        "WUD Sonipat",
+        "WUD",
+        "World University of Design Sonipat",
+        "World University of Design Delhi NCR"
       ],
-      "type": "State Private University",
+      "type": "Private University",
+      "category": "Private University",
       "city": "Sonipat",
       "state": "Haryana",
       "country": "India",
       "officialWebsite": "https://worlduniversityofdesign.ac.in/",
-      "officialWebsiteLabel": "Official Website",
-      "admissionsWebsite": "https://worlduniversityofdesign.ac.in/admission-procedure.php",
-      "admissionsWebsiteLabel": "Admission Procedure",
+      "sourceUrl": "https://worlduniversityofdesign.ac.in/fee.php",
       "streams": [
         "Design",
         "Architecture",
         "Fashion",
         "Communication",
         "Management",
-        "Research"
+        "Research",
+        "Media",
+        "Arts",
+        "Performing Arts"
       ],
       "entranceExams": [
         "University Admission Process",
-        "Design aptitude test where applicable"
+        "Design aptitude test where applicable",
+        "WUDAT",
+        "DAT",
+        "PG-DAT",
+        "AAT",
+        "GAT",
+        "NATA",
+        "JEE Main Paper 2",
+        "UCEED",
+        "CEED",
+        "NID DAT",
+        "NIFT Entrance",
+        "Portfolio Interview"
       ],
+      "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "official-fee-source-added",
+      "indexable": true,
+      "officialWebsiteLabel": "Official Website",
+      "admissionsWebsite": "https://worlduniversityofdesign.ac.in/admission-procedure.php",
+      "admissionsWebsiteLabel": "Admission Procedure",
       "summary": "World University of Design is a creative-domain private university in Sonipat, Haryana. Its official pages list UGC-approved degrees, programme families across design, fashion, communication, architecture, business, visual arts and performing arts, and programme-wise 2026-27 fee details. Students should still confirm the exact specialization, admission round and scholarship eligibility from the current official admission page before applying.",
       "source": "Official World University of Design website and fee structure page",
-      "sourceUrl": "https://worlduniversityofdesign.ac.in/",
       "sourceCategory": "Official Institution Website",
       "lastReviewed": "2026-07-08",
-      "reviewStatus": "source-limited",
       "programs": [
         {
           "level": "UG",
@@ -23117,10 +24981,7 @@
       "scholarships": "WUD links a scholarship policy from its official fee/admissions pages. Eligibility should be checked from the current official scholarship policy.",
       "hostel": "Official fee page lists hostel charges separately and notes hostel is subject to availability.",
       "placement": "Placement information should be checked from WUD's official CAAS / placement-related pages before publication.",
-      "verificationStatus": "Official programme and fee sources added; verify exact specialization rules and admission route for the current cycle before applying.",
-      "category": "Private University",
-      "lastVerifiedAt": "2026-07-08",
-      "indexable": true
+      "verificationStatus": "Official programme and fee sources added; verify exact specialization rules and admission route for the current cycle before applying."
     },
     {
       "id": "xim-university",
@@ -23207,6 +25068,34 @@
         "AP entrance exams where applicable"
       ],
       "lastVerifiedAt": "2026-07-08",
+      "reviewStatus": "source-limited",
+      "indexable": true
+    },
+    {
+      "id": "zoram-medical-college",
+      "name": "Zoram Medical College",
+      "aliases": [
+        "ZMC Mizoram"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Falkawn",
+      "state": "Mizoram",
+      "country": "India",
+      "sourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "sourceLabel": "NMC College and Course Search",
+      "registrySource": "National Medical Commission college and course search",
+      "officialWebsiteVerificationStatus": "pending",
+      "streams": [
+        "Medicine",
+        "Health Sciences"
+      ],
+      "entranceExams": [
+        "NEET UG where applicable",
+        "NEET PG where applicable",
+        "Official Counselling Process"
+      ],
+      "lastVerifiedAt": "2026-07-10",
       "reviewStatus": "source-limited",
       "indexable": true
     }

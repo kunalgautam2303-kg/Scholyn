@@ -1,394 +1,589 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-09T16:41:42.157Z",
+  "generatedAt": "2026-07-10T08:20:43.319Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
-  "sourceFileCount": 58,
-  "rawSourceRecordCount": 779,
-  "uniqueSourceRecordCount": 770,
-  "publicMasterRecordCount": 633,
+  "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
+  "sourceFileCount": 60,
+  "rawSourceRecordCount": 855,
+  "uniqueSourceRecordCount": 839,
+  "publicMasterRecordCount": 702,
   "internalOnlyMasterRecordCount": 137,
-  "duplicateIdCount": 9,
+  "duplicateIdCount": 16,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
       "count": 3,
       "status": "unknown",
-      "category": "general"
-    },
-    {
-      "file": "institution-overrides-deemed-universities-batch-1.json",
-      "count": 25,
-      "status": "registry-source-limited",
-      "category": "deemed-to-be-university-pack-1-national-and-multidisciplinary"
-    },
-    {
-      "file": "institution-overrides-design-batch-1.json",
-      "count": 1,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-fddi-institutes-batch-1.json",
-      "count": 12,
-      "status": "registry-source-limited",
-      "category": "fddi-institute-campus-pack-1"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-1.json",
-      "count": 23,
-      "status": "registry-source-limited",
-      "category": "iit-registry"
-    },
-    {
-      "file": "institution-overrides-law-colleges-batch-1.json",
-      "count": 38,
-      "status": "registry-source-limited",
-      "category": "bci-law-college-starter-pack-1"
-    },
-    {
-      "file": "institution-overrides-medical-colleges-batch-1.json",
-      "count": 20,
-      "status": "registry-source-limited",
-      "category": "nmc-medical-college-starter-pack-1"
-    },
-    {
-      "file": "institution-overrides-private-universities-batch-1.json",
-      "count": 60,
-      "status": "registry-source-limited",
-      "category": "ugc-private-university-pack-1-up-haryana-rajasthan-gujarat"
+      "category": "general",
+      "sourceFamily": "base",
+      "mergePriority": 0,
+      "batch": 0
     },
     {
       "file": "institution-overrides-universities-batch-1.json",
       "count": 6,
       "status": "unknown",
-      "category": "universities"
-    },
-    {
-      "file": "institution-overrides-design-batch-2.json",
-      "count": 5,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-2.json",
-      "count": 10,
-      "status": "registry-source-limited",
-      "category": "nit-registry-part-1"
-    },
-    {
-      "file": "institution-overrides-medical-colleges-batch-2.json",
-      "count": 41,
-      "status": "registry-source-limited",
-      "category": "nmc-medical-college-starter-pack-2"
-    },
-    {
-      "file": "institution-overrides-private-universities-batch-2.json",
-      "count": 30,
-      "status": "registry-source-limited",
-      "category": "ugc-private-university-pack-2-mp-maharashtra-karnataka"
+      "category": "universities",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 1
     },
     {
       "file": "institution-overrides-universities-batch-2.json",
       "count": 8,
       "status": "unknown",
-      "category": "universities"
-    },
-    {
-      "file": "institution-overrides-design-batch-3.json",
-      "count": 5,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-3.json",
-      "count": 10,
-      "status": "registry-source-limited",
-      "category": "nit-registry-part-2"
-    },
-    {
-      "file": "institution-overrides-private-universities-batch-3.json",
-      "count": 27,
-      "status": "registry-source-limited",
-      "category": "ugc-private-university-pack-3-karnataka-tn-chhattisgarh-odisha-northeast"
+      "category": "universities",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 2
     },
     {
       "file": "institution-overrides-universities-batch-3.json",
       "count": 6,
       "status": "unknown",
-      "category": "universities"
-    },
-    {
-      "file": "institution-overrides-design-batch-4.json",
-      "count": 6,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-4.json",
-      "count": 10,
-      "status": "registry-source-limited",
-      "category": "nit-registry-part-3"
+      "category": "universities",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 3
     },
     {
       "file": "institution-overrides-universities-batch-4.json",
       "count": 37,
       "status": "registry-source-limited",
-      "category": "central-universities-remaining"
-    },
-    {
-      "file": "institution-overrides-design-batch-5.json",
-      "count": 2,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-5.json",
-      "count": 1,
-      "status": "registry-source-limited",
-      "category": "nit-registry-completion"
+      "category": "central-universities-remaining",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 4
     },
     {
       "file": "institution-overrides-universities-batch-5.json",
       "count": 9,
       "status": "registry-source-limited",
-      "category": "nlu-registry-part-1"
-    },
-    {
-      "file": "institution-overrides-design-batch-6.json",
-      "count": 11,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-6.json",
-      "count": 8,
-      "status": "registry-source-limited",
-      "category": "iiit-registry-part-1"
+      "category": "nlu-registry-part-1",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 5
     },
     {
       "file": "institution-overrides-universities-batch-6.json",
       "count": 9,
       "status": "registry-source-limited",
-      "category": "nlu-registry-part-2"
-    },
-    {
-      "file": "institution-overrides-design-batch-7.json",
-      "count": 6,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-7.json",
-      "count": 8,
-      "status": "registry-source-limited",
-      "category": "iiit-registry-part-2"
+      "category": "nlu-registry-part-2",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 6
     },
     {
       "file": "institution-overrides-universities-batch-7.json",
       "count": 9,
       "status": "registry-source-limited",
-      "category": "nlu-registry-part-3"
-    },
-    {
-      "file": "institution-overrides-design-batch-8.json",
-      "count": 7,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-8.json",
-      "count": 9,
-      "status": "registry-source-limited",
-      "category": "iiit-registry-part-3"
+      "category": "nlu-registry-part-3",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 7
     },
     {
       "file": "institution-overrides-universities-batch-8.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-north"
-    },
-    {
-      "file": "institution-overrides-design-batch-9.json",
-      "count": 6,
-      "status": "unknown",
-      "category": "design"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-9.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "iim-registry-part-1"
+      "category": "public-state-university-large-pack-north",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 8
     },
     {
       "file": "institution-overrides-universities-batch-9.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-west"
-    },
-    {
-      "file": "institution-overrides-design-batch-10.json",
-      "count": 5,
-      "status": "registry-source-limited",
-      "category": "nift-registry-completion"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-10.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "iim-registry-part-2"
+      "category": "public-state-university-large-pack-west",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 9
     },
     {
       "file": "institution-overrides-universities-batch-10.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-south"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-11.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "iim-registry-part-3"
+      "category": "public-state-university-large-pack-south",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 10
     },
     {
       "file": "institution-overrides-universities-batch-11.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-east"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-12.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "iiser-registry"
+      "category": "public-state-university-large-pack-east",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 11
     },
     {
       "file": "institution-overrides-universities-batch-12.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-2-north"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-13.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "aiims-registry-part-1"
+      "category": "public-state-university-large-pack-2-north",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 12
     },
     {
       "file": "institution-overrides-universities-batch-13.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-2-east-central"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-14.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "aiims-registry-part-2"
+      "category": "public-state-university-large-pack-2-east-central",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 13
     },
     {
       "file": "institution-overrides-universities-batch-14.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-2-south"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-15.json",
-      "count": 6,
-      "status": "registry-source-limited",
-      "category": "aiims-registry-part-3"
+      "category": "public-state-university-large-pack-2-south",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 14
     },
     {
       "file": "institution-overrides-universities-batch-15.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-2-west-northeast"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-16.json",
-      "count": 3,
-      "status": "registry-source-limited",
-      "category": "spa-registry"
+      "category": "public-state-university-large-pack-2-west-northeast",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 15
     },
     {
       "file": "institution-overrides-universities-batch-16.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-3-west-central"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-17.json",
-      "count": 4,
-      "status": "registry-source-limited",
-      "category": "national-medical-institutes-registry"
+      "category": "public-state-university-large-pack-3-west-central",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 16
     },
     {
       "file": "institution-overrides-universities-batch-17.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-3-east-central"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-18.json",
-      "count": 7,
-      "status": "registry-source-limited",
-      "category": "niper-registry"
+      "category": "public-state-university-large-pack-3-east-central",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 17
     },
     {
       "file": "institution-overrides-universities-batch-18.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-3-south"
-    },
-    {
-      "file": "institution-overrides-institutes-batch-19.json",
-      "count": 4,
-      "status": "registry-source-limited",
-      "category": "icar-national-agriculture-institute-registry"
+      "category": "public-state-university-large-pack-3-south",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 18
     },
     {
       "file": "institution-overrides-universities-batch-19.json",
       "count": 15,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-3-karnataka-northeast"
+      "category": "public-state-university-large-pack-3-karnataka-northeast",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 19
     },
     {
       "file": "institution-overrides-universities-batch-20.json",
       "count": 60,
       "status": "registry-source-limited",
-      "category": "public-state-university-large-pack-4-specialised-and-remaining"
+      "category": "public-state-university-large-pack-4-specialised-and-remaining",
+      "sourceFamily": "universities",
+      "mergePriority": 100,
+      "batch": 20
+    },
+    {
+      "file": "institution-overrides-private-universities-batch-1.json",
+      "count": 60,
+      "status": "registry-source-limited",
+      "category": "ugc-private-university-pack-1-up-haryana-rajasthan-gujarat",
+      "sourceFamily": "privateUniversities",
+      "mergePriority": 110,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-private-universities-batch-2.json",
+      "count": 30,
+      "status": "registry-source-limited",
+      "category": "ugc-private-university-pack-2-mp-maharashtra-karnataka",
+      "sourceFamily": "privateUniversities",
+      "mergePriority": 110,
+      "batch": 2
+    },
+    {
+      "file": "institution-overrides-private-universities-batch-3.json",
+      "count": 27,
+      "status": "registry-source-limited",
+      "category": "ugc-private-university-pack-3-karnataka-tn-chhattisgarh-odisha-northeast",
+      "sourceFamily": "privateUniversities",
+      "mergePriority": 110,
+      "batch": 3
+    },
+    {
+      "file": "institution-overrides-deemed-universities-batch-1.json",
+      "count": 25,
+      "status": "registry-source-limited",
+      "category": "deemed-to-be-university-pack-1-national-and-multidisciplinary",
+      "sourceFamily": "deemedUniversities",
+      "mergePriority": 120,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-institutes-batch-1.json",
+      "count": 23,
+      "status": "registry-source-limited",
+      "category": "iit-registry",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-institutes-batch-2.json",
+      "count": 10,
+      "status": "registry-source-limited",
+      "category": "nit-registry-part-1",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 2
+    },
+    {
+      "file": "institution-overrides-institutes-batch-3.json",
+      "count": 10,
+      "status": "registry-source-limited",
+      "category": "nit-registry-part-2",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 3
+    },
+    {
+      "file": "institution-overrides-institutes-batch-4.json",
+      "count": 10,
+      "status": "registry-source-limited",
+      "category": "nit-registry-part-3",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 4
+    },
+    {
+      "file": "institution-overrides-institutes-batch-5.json",
+      "count": 1,
+      "status": "registry-source-limited",
+      "category": "nit-registry-completion",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 5
+    },
+    {
+      "file": "institution-overrides-institutes-batch-6.json",
+      "count": 8,
+      "status": "registry-source-limited",
+      "category": "iiit-registry-part-1",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 6
+    },
+    {
+      "file": "institution-overrides-institutes-batch-7.json",
+      "count": 8,
+      "status": "registry-source-limited",
+      "category": "iiit-registry-part-2",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 7
+    },
+    {
+      "file": "institution-overrides-institutes-batch-8.json",
+      "count": 9,
+      "status": "registry-source-limited",
+      "category": "iiit-registry-part-3",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 8
+    },
+    {
+      "file": "institution-overrides-institutes-batch-9.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "iim-registry-part-1",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 9
+    },
+    {
+      "file": "institution-overrides-institutes-batch-10.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "iim-registry-part-2",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 10
+    },
+    {
+      "file": "institution-overrides-institutes-batch-11.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "iim-registry-part-3",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 11
+    },
+    {
+      "file": "institution-overrides-institutes-batch-12.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "iiser-registry",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 12
+    },
+    {
+      "file": "institution-overrides-institutes-batch-13.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "aiims-registry-part-1",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 13
+    },
+    {
+      "file": "institution-overrides-institutes-batch-14.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "aiims-registry-part-2",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 14
+    },
+    {
+      "file": "institution-overrides-institutes-batch-15.json",
+      "count": 6,
+      "status": "registry-source-limited",
+      "category": "aiims-registry-part-3",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 15
+    },
+    {
+      "file": "institution-overrides-institutes-batch-16.json",
+      "count": 3,
+      "status": "registry-source-limited",
+      "category": "spa-registry",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 16
+    },
+    {
+      "file": "institution-overrides-institutes-batch-17.json",
+      "count": 4,
+      "status": "registry-source-limited",
+      "category": "national-medical-institutes-registry",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 17
+    },
+    {
+      "file": "institution-overrides-institutes-batch-18.json",
+      "count": 7,
+      "status": "registry-source-limited",
+      "category": "niper-registry",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 18
+    },
+    {
+      "file": "institution-overrides-institutes-batch-19.json",
+      "count": 4,
+      "status": "registry-source-limited",
+      "category": "icar-national-agriculture-institute-registry",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 19
+    },
+    {
+      "file": "institution-overrides-design-batch-1.json",
+      "count": 1,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-design-batch-2.json",
+      "count": 5,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 2
+    },
+    {
+      "file": "institution-overrides-design-batch-3.json",
+      "count": 5,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 3
+    },
+    {
+      "file": "institution-overrides-design-batch-4.json",
+      "count": 6,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 4
+    },
+    {
+      "file": "institution-overrides-design-batch-5.json",
+      "count": 2,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 5
+    },
+    {
+      "file": "institution-overrides-design-batch-6.json",
+      "count": 11,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 6
+    },
+    {
+      "file": "institution-overrides-design-batch-7.json",
+      "count": 6,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 7
+    },
+    {
+      "file": "institution-overrides-design-batch-8.json",
+      "count": 7,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 8
+    },
+    {
+      "file": "institution-overrides-design-batch-9.json",
+      "count": 6,
+      "status": "unknown",
+      "category": "design",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 9
+    },
+    {
+      "file": "institution-overrides-design-batch-10.json",
+      "count": 5,
+      "status": "registry-source-limited",
+      "category": "nift-registry-completion",
+      "sourceFamily": "design",
+      "mergePriority": 300,
+      "batch": 10
+    },
+    {
+      "file": "institution-overrides-fddi-institutes-batch-1.json",
+      "count": 12,
+      "status": "registry-source-limited",
+      "category": "fddi-institute-campus-pack-1",
+      "sourceFamily": "fddi",
+      "mergePriority": 310,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-medical-colleges-batch-1.json",
+      "count": 20,
+      "status": "registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-1",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-medical-colleges-batch-2.json",
+      "count": 41,
+      "status": "registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-2",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 2
+    },
+    {
+      "file": "institution-overrides-medical-colleges-batch-3.json",
+      "count": 40,
+      "status": "registry-source-limited",
+      "category": "nmc-medical-college-starter-pack-3",
+      "sourceFamily": "medicalColleges",
+      "mergePriority": 400,
+      "batch": 3
+    },
+    {
+      "file": "institution-overrides-law-colleges-batch-1.json",
+      "count": 38,
+      "status": "registry-source-limited",
+      "category": "bci-law-college-starter-pack-1",
+      "sourceFamily": "lawColleges",
+      "mergePriority": 410,
+      "batch": 1
+    },
+    {
+      "file": "institution-overrides-law-colleges-batch-2.json",
+      "count": 36,
+      "status": "registry-source-limited",
+      "category": "bci-law-college-starter-pack-2",
+      "sourceFamily": "lawColleges",
+      "mergePriority": 410,
+      "batch": 2
     }
   ],
   "byState": {
-    "Andhra Pradesh": 21,
-    "Assam": 18,
+    "Andhra Pradesh": 23,
+    "Arunachal Pradesh": 1,
+    "Assam": 23,
     "Bihar": 18,
     "Chandigarh": 4,
-    "Chhattisgarh": 17,
+    "Chhattisgarh": 21,
     "Dadra and Nagar Haveli and Daman and Diu": 2,
-    "Delhi": 23,
-    "Goa": 1,
+    "Delhi": 24,
+    "Goa": 2,
     "Gujarat": 44,
-    "Haryana": 36,
-    "Himachal Pradesh": 10,
-    "Jammu and Kashmir": 12,
-    "Jharkhand": 7,
-    "Karnataka": 59,
-    "Kerala": 22,
+    "Haryana": 41,
+    "Himachal Pradesh": 14,
+    "Jammu and Kashmir": 16,
+    "Jharkhand": 11,
+    "Karnataka": 63,
+    "Kerala": 25,
     "Madhya Pradesh": 35,
-    "Maharashtra": 59,
+    "Maharashtra": 63,
     "Manipur": 1,
     "Meghalaya": 4,
+    "Mizoram": 1,
     "Odisha": 28,
-    "Puducherry": 2,
-    "Punjab": 16,
+    "Puducherry": 4,
+    "Punjab": 20,
     "Rajasthan": 43,
     "Sikkim": 1,
-    "Tamil Nadu": 41,
-    "Telangana": 18,
-    "Tripura": 2,
-    "Uttar Pradesh": 52,
-    "Uttarakhand": 13,
-    "West Bengal": 24
+    "Tamil Nadu": 43,
+    "Telangana": 22,
+    "Tripura": 3,
+    "Uttar Pradesh": 54,
+    "Uttarakhand": 20,
+    "West Bengal": 28
   },
   "byType": {
     "Deemed University": 4,
@@ -396,17 +591,17 @@
     "Engineering College": 1,
     "Government Design Institute": 1,
     "Institute of National Importance": 105,
-    "Law College": 38,
-    "Medical College": 61,
+    "Law College": 67,
+    "Medical College": 101,
     "National Law University": 26,
     "Off-centre NLU Campus": 1,
     "Private Design Institute": 13,
-    "Private University": 3,
+    "Private University": 4,
     "Private University School": 1,
     "State Agricultural University": 14,
     "State Health Sciences University": 7,
     "State Open University": 10,
-    "State Private University": 115,
+    "State Private University": 114,
     "State Skill University": 1,
     "State Technical University": 4,
     "State University": 200,
@@ -414,7 +609,7 @@
   },
   "byCategory": {
     "AIIMS": 20,
-    "BCI Law College": 38,
+    "BCI Law College": 67,
     "FDDI Campus": 12,
     "ICAR Institute": 4,
     "IIM": 21,
@@ -424,7 +619,7 @@
     "NIPER": 7,
     "NLU": 26,
     "NLU Campus": 1,
-    "NMC Medical College": 61,
+    "NMC Medical College": 101,
     "Private Deemed-to-be University": 21,
     "Private University": 117,
     "Public Deemed-to-be University": 4,
@@ -457,27 +652,48 @@
   "byReviewStatus": {
     "needs-official-course-and-fee-verification": 2,
     "needs-official-fee-verification": 8,
-    "official-admission-source-added": 34,
-    "official-fee-source-added": 7,
-    "source-limited": 582
+    "official-admission-source-added": 28,
+    "official-fee-source-added": 8,
+    "source-limited": 656
   },
   "byIndexableFlag": {
-    "public": 633,
+    "public": 702,
     "internalOnly": 137
   },
   "duplicateIds": [
     {
       "id": "anant-national-university",
       "sources": [
-        "institution-overrides-design-batch-4.json",
-        "institution-overrides-private-universities-batch-1.json"
+        "institution-overrides-private-universities-batch-1.json",
+        "institution-overrides-design-batch-4.json"
       ]
     },
     {
       "id": "avantika-university",
       "sources": [
-        "institution-overrides-design-batch-4.json",
-        "institution-overrides-private-universities-batch-2.json"
+        "institution-overrides-private-universities-batch-2.json",
+        "institution-overrides-design-batch-4.json"
+      ]
+    },
+    {
+      "id": "dr-ambedkar-government-law-college-chennai",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "faculty-of-law-aligarh-muslim-university",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "faculty-of-law-banaras-hindu-university",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
       ]
     },
     {
@@ -523,10 +739,38 @@
       ]
     },
     {
+      "id": "government-law-college-kozhikode",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "government-law-college-thiruvananthapuram",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "jogesh-chandra-chaudhuri-law-college",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
+      "id": "tamil-nadu-dr-ambedkar-law-university-school-of-excellence-in-law",
+      "sources": [
+        "institution-overrides-law-colleges-batch-1.json",
+        "institution-overrides-law-colleges-batch-2.json"
+      ]
+    },
+    {
       "id": "world-university-of-design",
       "sources": [
-        "institution-overrides-design-batch-1.json",
-        "institution-overrides-private-universities-batch-1.json"
+        "institution-overrides-private-universities-batch-1.json",
+        "institution-overrides-design-batch-1.json"
       ]
     }
   ],
@@ -534,6 +778,7 @@
     "Counts are generated from curated institution override files and the generated master data file.",
     "Public master records are eligible for public directory and sitemap use unless later blocked by SEO quality rules.",
     "Internal-only records are preserved for coverage tracking but should not create public pages.",
-    "Source-limited records still need official programme, admission, fee, accreditation, seat and outcome-source enrichment."
+    "Source-limited records still need official programme, admission, fee, accreditation, seat and outcome-source enrichment.",
+    "Generic registry sources are merged before specialist institute and professional-college sources so richer specialist data is not overwritten by a later-numbered generic batch."
   ]
 }

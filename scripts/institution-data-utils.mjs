@@ -102,6 +102,22 @@ export function mergeUniqueArrays(base = [], update = []) {
   return merged;
 }
 
+export function resolveStableGeneratedAt(previousOutput, nextOutput, timestampPath, now = new Date().toISOString()) {
+  const path = Array.isArray(timestampPath) ? timestampPath : [timestampPath];
+  const previousTimestamp = getNestedValue(previousOutput, path);
+
+  if (!previousOutput || !previousTimestamp) return now;
+
+  const previousComparable = cloneJson(previousOutput);
+  const nextComparable = cloneJson(nextOutput);
+  deleteNestedValue(previousComparable, path);
+  deleteNestedValue(nextComparable, path);
+
+  return JSON.stringify(previousComparable) === JSON.stringify(nextComparable)
+    ? previousTimestamp
+    : now;
+}
+
 function isProfessionalInstitutionFile(fileName) {
   return [
     "pharmacy",
@@ -126,6 +142,20 @@ function stableValueKey(value) {
   }
 
   return `${typeof value}:${JSON.stringify(value)}`;
+}
+
+function getNestedValue(value, path) {
+  return path.reduce((current, key) => current?.[key], value);
+}
+
+function deleteNestedValue(value, path) {
+  if (!value || !path.length) return;
+  const parent = path.slice(0, -1).reduce((current, key) => current?.[key], value);
+  if (parent && typeof parent === "object") delete parent[path.at(-1)];
+}
+
+function cloneJson(value) {
+  return value == null ? value : JSON.parse(JSON.stringify(value));
 }
 
 function isEmptyValue(value) {

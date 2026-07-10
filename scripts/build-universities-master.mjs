@@ -1,7 +1,11 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeInstitutionRecords, sortInstitutionSourceFiles } from "./institution-data-utils.mjs";
+import {
+  mergeInstitutionRecords,
+  resolveStableGeneratedAt,
+  sortInstitutionSourceFiles
+} from "./institution-data-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,10 +45,11 @@ for (const fileName of sourceFiles) {
 const allInstitutions = Array.from(byId.values()).sort(sortByName);
 const publicInstitutions = allInstitutions.filter(item => item?.indexable !== false);
 const internalOnlyInstitutions = allInstitutions.filter(item => item?.indexable === false);
+const previousOutput = readExistingOutput();
 
 const output = {
   meta: {
-    generatedAt: new Date().toISOString(),
+    generatedAt: "",
     generatedBy: "scripts/build-universities-master.mjs",
     mergePolicy: "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     sourceFiles,
@@ -59,7 +64,8 @@ const output = {
   internalOnlyUniversities: internalOnlyInstitutions
 };
 
-writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
+output.meta.generatedAt = resolveStableGeneratedAt(previousOutput, output, ["meta", "generatedAt"]);
+writeOutputIfChanged(output);
 console.log(`Generated data/universities.json with ${publicInstitutions.length} public institutions and ${internalOnlyInstitutions.length} internal-only institutions.`);
 if (skippedFiles.length) console.log(`Skipped missing/empty files: ${skippedFiles.join(", ")}`);
 if (duplicateIds.size) console.log(`Merged duplicate institution ids: ${Array.from(duplicateIds).sort().join(", ")}`);
@@ -68,6 +74,25 @@ function getInstitutionSourceFiles() {
   return readdirSync(dataDir)
     .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
     .sort(sortInstitutionSourceFiles);
+}
+
+function readExistingOutput() {
+  if (!existsSync(outputPath)) return null;
+  try {
+    return JSON.parse(readFileSync(outputPath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function writeOutputIfChanged(value) {
+  const nextContent = `${JSON.stringify(value, null, 2)}\n`;
+  const currentContent = existsSync(outputPath) ? readFileSync(outputPath, "utf8") : "";
+  if (currentContent === nextContent) {
+    console.log("data/universities.json is already up to date.");
+    return;
+  }
+  writeFileSync(outputPath, nextContent, "utf8");
 }
 
 function sortByName(first, second) {

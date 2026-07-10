@@ -16,7 +16,17 @@ export async function readJsonIfExists(filePath, fallback = null) {
 
 export async function writeFileSafe(filePath, content) {
   await ensureDir(path.dirname(filePath));
-  await fs.writeFile(filePath, content, 'utf8');
+  const nextContent = String(content);
+
+  try {
+    const currentContent = await fs.readFile(filePath, 'utf8');
+    if (currentContent === nextContent) return false;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
+  await fs.writeFile(filePath, nextContent, 'utf8');
+  return true;
 }
 
 export function slugify(value) {
@@ -73,7 +83,14 @@ export function publicPathFor(prefix, slug) {
 }
 
 export function lastmod(entity) {
-  return entity.lastVerifiedAt || entity.lastReviewedAt || entity.updatedAt || entity.modifiedAt || entity.publishedAt || new Date().toISOString().slice(0, 10);
+  const value = entity?.lastVerifiedAt
+    || entity?.lastReviewedAt
+    || entity?.updatedAt
+    || entity?.modifiedAt
+    || entity?.publishedAt
+    || '';
+  const date = String(value).match(/^\d{4}-\d{2}-\d{2}/)?.[0] || '';
+  return date;
 }
 
 export function isExternalUrl(value) {

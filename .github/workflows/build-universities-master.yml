@@ -5,24 +5,36 @@ on:
   push:
     paths:
       - "data/institution-overrides*.json"
+      - "assets/js/university-directory.js"
+      - "assets/js/university-source-transparency.js"
+      - "assets/js/university-detail-fallback.js"
+      - "universities/index.html"
+      - "universities/details.html"
       - "scripts/build-universities-master.mjs"
       - "scripts/report-institution-coverage.mjs"
       - "scripts/institution-data-utils.mjs"
       - "scripts/check-institution-build-freshness.mjs"
       - "scripts/validate-institution-data.mjs"
       - "scripts/check-deprecated-university-sources.mjs"
+      - "scripts/scholyn-seo/**"
       - "tests/institution-data.test.mjs"
+      - "tests/institution-directory-sources.test.mjs"
+      - "tests/seo-system.test.mjs"
       - "package.json"
+      - ".github/workflows/build-universities-master.yml"
 
 permissions:
   contents: write
 
 jobs:
   build-universities-master:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip institution build]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -32,17 +44,28 @@ jobs:
       - name: Validate and generate institution master data
         run: npm run data:universities
 
-      - name: Run institution data tests
-        run: node --test tests/institution-data.test.mjs
+      - name: Run institution data and directory-source tests
+        run: node --test tests/institution-data.test.mjs tests/institution-directory-sources.test.mjs
 
-      - name: Commit generated master files
+      - name: Generate and validate public SEO output
         run: |
-          if git diff --quiet -- data/universities.json data/institution-coverage-report.json; then
-            echo "Generated institution data files are already up to date."
+          npm run seo:pages
+          npm run seo:deindex
+          npm run seo:sitemaps
+          npm run seo:reports
+          npm run seo:crawl
+          npm run seo:validate
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+
+      - name: Commit synchronized generated output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/universities.json data/institution-coverage-report.json careers exams colleges universities courses questions compare guides sitemap*.xml sitemap.xml sitemap_index.xml .seo/seo-manifest.json || true
+          if git diff --cached --quiet; then
+            echo "Generated institution and SEO outputs are already up to date."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/universities.json data/institution-coverage-report.json
-          git commit -m "Generate institution master data"
+          git commit -m "Synchronize institution and SEO output [skip institution build]"
           git push

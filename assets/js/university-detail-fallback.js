@@ -66,8 +66,14 @@
     function renderMinimalHero(item) {
         const target = document.getElementById("detailHero");
         if (!target) return;
-        const officialWebsite = item.officialWebsite || item.sourceUrl || "#";
+        const sourceLinks = typeof window.getInstitutionSourceLinks === "function"
+            ? window.getInstitutionSourceLinks(item)
+            : buildMinimalSourceLinks(item);
         const streams = (item.streams || []).map(stream => `<span class="uni-stream-chip">${escapeHTML(stream)}</span>`).join("");
+        const actions = sourceLinks.length
+            ? sourceLinks.map(link => `<a href="${escapeAttribute(link.url)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> ${escapeHTML(link.label)}</a>`).join("")
+            : `<span class="uni-outline-link">Source verification pending</span>`;
+
         target.innerHTML = `
             <div class="uni-detail-title">
                 <span class="uni-kicker">${escapeHTML(item.type || "Institution")}</span>
@@ -75,15 +81,23 @@
                 <p>${escapeHTML(item.summary || "This is a source-limited registry record. Verify current programmes, fees and admissions from official sources before applying.")}</p>
                 <div class="uni-location"><i class="bi bi-geo-alt"></i>${escapeHTML(item.city || "")}, ${escapeHTML(item.state || "")}, ${escapeHTML(item.country || "India")}</div>
                 <div class="uni-streams">${streams}</div>
-                <div class="uni-detail-actions">
-                    <a href="${escapeAttribute(officialWebsite)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Official Website</a>
-                </div>
+                <div class="uni-detail-actions">${actions}</div>
             </div>
             <aside class="uni-detail-card">
                 <h2>Verification Status</h2>
                 <p>${escapeHTML(item.reviewStatus || "source-limited")}</p>
             </aside>
         `;
+    }
+
+    function buildMinimalSourceLinks(item) {
+        const url = item.officialWebsite || item.sourceUrl;
+        if (!url) return [];
+        const isNmcSource = String(url).includes("nmc.org.in");
+        return [{
+            url,
+            label: item.officialWebsite && !isNmcSource ? (item.officialWebsiteLabel || "Official Website") : (item.sourceLabel || (isNmcSource ? "NMC Registry" : "Official Source"))
+        }];
     }
 
     function buildFallbackFiles() {
@@ -93,7 +107,8 @@
         addBatchFiles(files, "institution-overrides-private-universities-batch", 3);
         addBatchFiles(files, "institution-overrides-deemed-universities-batch", 1);
         addBatchFiles(files, "institution-overrides-fddi-institutes-batch", 1);
-        addBatchFiles(files, "institution-overrides-medical-colleges-batch", 1);
+        addBatchFiles(files, "institution-overrides-medical-colleges-batch", 3);
+        addBatchFiles(files, "institution-overrides-law-colleges-batch", 2);
         addBatchFiles(files, "institution-overrides-institutes-batch", 19);
         return files;
     }

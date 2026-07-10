@@ -6,7 +6,7 @@ import { qualityReport } from '../scripts/scholyn-seo/content-quality.mjs';
 import { loadCollections } from '../scripts/scholyn-seo/data-loader.mjs';
 import { applyInternalLinkGraph, buildInternalLinkGraph } from '../scripts/scholyn-seo/internal-links.mjs';
 import { renderEntityPage } from '../scripts/scholyn-seo/renderers.mjs';
-import { absoluteUrl, publicPathFor } from '../scripts/scholyn-seo/utils.mjs';
+import { absoluteUrl, lastmod, publicPathFor } from '../scripts/scholyn-seo/utils.mjs';
 
 test('clean entity URLs never use query strings', () => {
   const value = publicPathFor('/questions', 'What should I check?');
@@ -17,6 +17,13 @@ test('clean entity URLs never use query strings', () => {
 test('asset URLs do not receive a trailing slash', () => {
   assert.equal(absoluteUrl('https://scholyn.in', '/assets/images/logo.png'), 'https://scholyn.in/assets/images/logo.png');
   assert.equal(absoluteUrl('https://scholyn.in', '/questions/example/'), 'https://scholyn.in/questions/example/');
+});
+
+test('SEO lastmod uses verified dates and never fabricates today for unknown records', () => {
+  assert.equal(lastmod({ lastVerifiedAt: '2026-07-10T08:30:00.000Z' }), '2026-07-10');
+  assert.equal(lastmod({ lastReviewedAt: '2026-07-09' }), '2026-07-09');
+  assert.equal(lastmod({}), '');
+  assert.equal(lastmod({ updatedAt: 'not-a-date' }), '');
 });
 
 test('thin unreviewed records are blocked instead of downgraded to warnings', () => {

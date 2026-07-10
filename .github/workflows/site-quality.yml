@@ -9,6 +9,7 @@ on:
       - "data/**"
       - "scripts/**"
       - "universities/**"
+      - "sitemap*.xml"
       - "robots.txt"
       - "package.json"
       - ".github/workflows/site-quality.yml"
@@ -19,6 +20,7 @@ on:
       - "data/**"
       - "scripts/**"
       - "universities/**"
+      - "sitemap*.xml"
       - "robots.txt"
       - "package.json"
       - ".github/workflows/site-quality.yml"
@@ -42,7 +44,18 @@ jobs:
         run: npm run data:check-sources
 
       - name: Validate institution data
-        run: npm run data:validate
+        run: |
+          set -o pipefail
+          npm run data:validate 2>&1 | tee institution-validation.log
+
+      - name: Upload institution validation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: institution-validation-${{ github.run_id }}
+          path: institution-validation.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Build public SEO output
         run: npm run build
@@ -53,12 +66,36 @@ jobs:
       - name: Validate SEO build
         run: npm run seo:validate
 
+      - name: Capture generated file status
+        if: always()
+        run: |
+          {
+            echo "# git status --short"
+            git status --short
+            echo
+            echo "# generated files changed"
+            git diff --name-only -- data/universities.json data/institution-coverage-report.json sitemap*.xml careers exams colleges universities courses questions compare guides
+            echo
+            echo "# generated diff summary"
+            git diff --stat -- data/universities.json data/institution-coverage-report.json sitemap*.xml careers exams colleges universities courses questions compare guides
+          } > generated-file-status.log
+          cat generated-file-status.log
+
+      - name: Upload generated file diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-file-status-${{ github.run_id }}
+          path: generated-file-status.log
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Ensure generated files are committed
         run: |
-          if git diff --quiet -- data/universities.json data/institution-coverage-report.json sitemap.xml careers exams questions courses compare universities; then
+          if git diff --quiet -- data/universities.json data/institution-coverage-report.json sitemap*.xml careers exams colleges universities courses questions compare guides; then
             echo "Generated public files are in sync."
             exit 0
           fi
           echo "Generated public files are out of sync. Run npm run build and commit the updated output."
-          git status --short
+          cat generated-file-status.log
           exit 1

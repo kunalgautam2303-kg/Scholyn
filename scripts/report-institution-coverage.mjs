@@ -1,7 +1,11 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describeInstitutionSourceFile, sortInstitutionSourceFiles } from "./institution-data-utils.mjs";
+import {
+  describeInstitutionSourceFile,
+  resolveStableGeneratedAt,
+  sortInstitutionSourceFiles
+} from "./institution-data-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,6 +48,7 @@ for (const fileName of sourceFiles) {
 }
 
 const master = existsSync(masterPath) ? JSON.parse(readFileSync(masterPath, "utf8")) : null;
+const previousReport = readExistingReport();
 const publicMasterRecords = Array.isArray(master?.universities) ? master.universities : [];
 const internalOnlyMasterRecords = Array.isArray(master?.internalOnlyUniversities) ? master.internalOnlyUniversities : [];
 const duplicateIds = Array.from(idSources.entries())
@@ -53,7 +58,7 @@ const duplicateIds = Array.from(idSources.entries())
 
 const report = {
   status: "active",
-  generatedAt: new Date().toISOString(),
+  generatedAt: "",
   generatedBy: "scripts/report-institution-coverage.mjs",
   mergePolicy: master?.meta?.mergePolicy || "See scripts/institution-data-utils.mjs",
   sourceFileCount: sourceFiles.length,
@@ -81,8 +86,28 @@ const report = {
   ]
 };
 
-writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+report.generatedAt = resolveStableGeneratedAt(previousReport, report, ["generatedAt"]);
+writeReportIfChanged(report);
 console.log(`Generated data/institution-coverage-report.json with ${report.publicMasterRecordCount} public records and ${report.internalOnlyMasterRecordCount} internal-only records.`);
+
+function readExistingReport() {
+  if (!existsSync(outputPath)) return null;
+  try {
+    return JSON.parse(readFileSync(outputPath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function writeReportIfChanged(value) {
+  const nextContent = `${JSON.stringify(value, null, 2)}\n`;
+  const currentContent = existsSync(outputPath) ? readFileSync(outputPath, "utf8") : "";
+  if (currentContent === nextContent) {
+    console.log("data/institution-coverage-report.json is already up to date.");
+    return;
+  }
+  writeFileSync(outputPath, nextContent, "utf8");
+}
 
 function countBy(records, selector) {
   return Object.fromEntries(

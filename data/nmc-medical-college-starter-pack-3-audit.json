@@ -1,0 +1,52 @@
+{
+  "status": "registry-added-source-limited",
+  "pack": "NMC medical college starter pack 3",
+  "version": "2026-07-10",
+  "recordCount": 40,
+  "source": {
+    "name": "National Medical Commission college and course search",
+    "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+    "accessNote": "The NMC search endpoint was intermittently unavailable during this batch. Records therefore remain source-limited and require individual re-verification before enrichment."
+  },
+  "coverage": {
+    "statesAndUnionTerritories": {
+      "Arunachal Pradesh": 1,
+      "Assam": 5,
+      "Chhattisgarh": 4,
+      "Goa": 1,
+      "Haryana": 5,
+      "Himachal Pradesh": 4,
+      "Jammu and Kashmir": 4,
+      "Jharkhand": 4,
+      "Mizoram": 1,
+      "Puducherry": 2,
+      "Punjab": 4,
+      "Tripura": 1,
+      "Uttarakhand": 4
+    },
+    "focus": "Government and established medical colleges across Punjab, Haryana, Uttarakhand, Himachal Pradesh, Jammu and Kashmir, Chhattisgarh, Jharkhand, Assam, Tripura, Mizoram, Arunachal Pradesh, Goa and Puducherry."
+  },
+  "qualityControls": {
+    "duplicatePolicy": "IDs and names were selected to avoid records already present in medical-college packs 1 and 2. Repository validation remains the final duplicate gate.",
+    "publicationPolicy": "Registry discovery only. Source-limited records may appear in the directory, but must not receive fully enriched or time-sensitive SEO claims until official verification is complete.",
+    "officialWebsitePolicy": "No unverified college URL is presented as an official institution website. Each record links to the NMC registry source and carries officialWebsiteVerificationStatus=pending.",
+    "omittedClaims": [
+      "current NMC recognition or permission status",
+      "approved MBBS or PG intake",
+      "fees or bonds",
+      "affiliation",
+      "attached hospital capacity",
+      "current counselling authority or quota split",
+      "rankings, placements or outcome claims"
+    ],
+    "requiredNextPass": [
+      "verify current NMC college record",
+      "add verified official institution website",
+      "confirm affiliating university",
+      "confirm current counselling route",
+      "add official fee and admission sources",
+      "add programme and intake details only from current official notices"
+    ]
+  },
+  "outputFile": "data/institution-overrides-medical-colleges-batch-3.json"
+}

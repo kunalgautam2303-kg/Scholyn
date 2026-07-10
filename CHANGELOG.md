@@ -7,13 +7,20 @@
 - Added `scripts/institution-data-utils.mjs` as the shared source-ordering and merge policy for institution batches.
 - Added `scripts/check-institution-build-freshness.mjs` to detect stale master data and coverage reports.
 - Added unit tests covering source-family precedence, array preservation, empty-value protection, nested merges, and duplicate object removal.
+- Added NMC medical college starter pack 3 with 40 source-limited records across 13 states and union territories.
+- Added a dedicated audit file for NMC pack 3, including omitted-claim safeguards and the required official-verification pass.
+- Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator registry sources.
+- Added automated tests for medical pack integrity, volatile-claim exclusions, script loading order, detail fallback coverage and cross-pack law-college slug collisions.
 
 ### Changed
 
-- Institution source files now load by data family before batch number, preventing high-numbered generic university batches from overwriting specialist institute, medical-college, or law-college records.
-- Duplicate institution arrays now merge uniquely instead of discarding previously collected streams, entrance exams, aliases, or official links.
+- Institution source files now load by data family before batch number, preventing high-numbered generic university batches from overwriting specialist institute, medical-college or law-college records.
+- Duplicate institution arrays now merge uniquely instead of discarding previously collected streams, entrance exams, aliases or official links.
 - Empty values in later source files no longer erase populated values from earlier verified records.
-- The institution GitHub workflow now validates, generates, checks freshness, and runs institution-specific tests before committing generated outputs.
+- The institution GitHub workflow now validates, generates, checks freshness and runs institution-specific tests before committing generated outputs.
+- Regulator fallback links are no longer presented as an institution's official website; the directory now labels NMC, UGC, AICTE, BCI and other regulator sources explicitly.
+- The institution detail fallback loader now covers all three medical-college packs and both law-college packs.
+- Consolidated the duplicate School of Excellence in Law, Tamil Nadu Dr. Ambedkar Law University entry under one canonical institution ID so both law batches merge into one public record.
 
 ## 2026-07-08
 
@@ -32,7 +39,7 @@
 ### Changed
 
 - Raised SEO minimum content thresholds for public entity pages.
-- Updated university directory loader to read design, university, institute, and college batches.
+- Updated university directory loader to read design, university, institute and college batches.
 - Updated master data generator to read all `institution-overrides*.json` files.
 
 ### Removed
@@ -41,4 +48,4 @@
 
 ### Notes
 
-- Source-limited registry records may appear in the public directory for discovery, but full indexable SEO pages remain blocked until official course, admission, fee, accreditation, outcome, and content-completeness checks pass.
+- Source-limited registry records may appear in the public directory for discovery, but full indexable SEO pages remain blocked until official course, admission, fee, accreditation, outcome and content-completeness checks pass.

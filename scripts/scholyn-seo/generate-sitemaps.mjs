@@ -6,7 +6,6 @@ import { ensureDir, readJsonIfExists, writeFileSafe } from './utils.mjs';
 
 const manifest = await readJsonIfExists(SEO_CONFIG.manifestFile, { pages: [] });
 const generatedPages = (manifest.pages || []).filter((page) => page.indexable && page.url && !page.url.includes('?'));
-const today = new Date().toISOString().slice(0, 10);
 const staticPages = [
   {
     type: 'static',
@@ -14,7 +13,7 @@ const staticPages = [
     pathname: '/',
     url: `${SEO_CONFIG.siteUrl}/`,
     outputFile: path.join(SEO_CONFIG.outputDir, 'index.html'),
-    lastmod: today,
+    lastmod: '',
     indexable: true
   },
   {
@@ -23,7 +22,7 @@ const staticPages = [
     pathname: '/careers/',
     url: `${SEO_CONFIG.siteUrl}/careers/`,
     outputFile: path.join(SEO_CONFIG.outputDir, 'careers', 'index.html'),
-    lastmod: today,
+    lastmod: '',
     indexable: true
   },
   {
@@ -32,7 +31,7 @@ const staticPages = [
     pathname: '/careers/exams.html',
     url: `${SEO_CONFIG.siteUrl}/careers/exams.html`,
     outputFile: path.join(SEO_CONFIG.outputDir, 'careers', 'exams.html'),
-    lastmod: today,
+    lastmod: '',
     indexable: true
   },
   {
@@ -41,7 +40,7 @@ const staticPages = [
     pathname: '/universities/',
     url: `${SEO_CONFIG.siteUrl}/universities/`,
     outputFile: path.join(SEO_CONFIG.outputDir, 'universities', 'index.html'),
-    lastmod: today,
+    lastmod: '',
     indexable: true
   }
 ];
@@ -85,15 +84,24 @@ async function assertStaticFilesExist(typePages) {
 }
 
 function latestLastmod(typePages) {
-  return typePages.map((page) => page.lastmod).filter(Boolean).sort().at(-1) || new Date().toISOString().slice(0, 10);
+  return typePages.map((page) => normalizeDate(page.lastmod)).filter(Boolean).sort().at(-1) || '';
 }
 
 function sitemapXml(typePages) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${typePages.map((page) => `  <url>\n    <loc>${xml(page.url)}</loc>\n    <lastmod>${xml(String(page.lastmod).slice(0, 10))}</lastmod>\n  </url>`).join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${typePages.map((page) => `  <url>\n    <loc>${xml(page.url)}</loc>${lastmodXml(page.lastmod, 4)}\n  </url>`).join('\n')}\n</urlset>\n`;
 }
 
 function sitemapIndexXml(files) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((file) => `  <sitemap>\n    <loc>${xml(file.url)}</loc>\n    <lastmod>${xml(String(file.lastmod).slice(0, 10))}</lastmod>\n  </sitemap>`).join('\n')}\n</sitemapindex>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((file) => `  <sitemap>\n    <loc>${xml(file.url)}</loc>${lastmodXml(file.lastmod, 4)}\n  </sitemap>`).join('\n')}\n</sitemapindex>\n`;
+}
+
+function lastmodXml(value, spaces) {
+  const date = normalizeDate(value);
+  return date ? `\n${' '.repeat(spaces)}<lastmod>${xml(date)}</lastmod>` : '';
+}
+
+function normalizeDate(value) {
+  return String(value || '').match(/^\d{4}-\d{2}-\d{2}/)?.[0] || '';
 }
 
 function xml(value) {

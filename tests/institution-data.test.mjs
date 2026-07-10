@@ -4,6 +4,7 @@ import {
   describeInstitutionSourceFile,
   mergeInstitutionRecords,
   mergeUniqueArrays,
+  resolveStableGeneratedAt,
   sortInstitutionSourceFiles
 } from "../scripts/institution-data-utils.mjs";
 
@@ -81,4 +82,36 @@ test("array merging deduplicates equivalent objects regardless of key order", ()
   );
 
   assert.equal(values.length, 1);
+});
+
+test("unchanged generated output preserves its previous timestamp", () => {
+  const previous = {
+    meta: { generatedAt: "2026-07-10T08:00:00.000Z", count: 2 },
+    records: [{ id: "a" }, { id: "b" }]
+  };
+  const next = {
+    meta: { generatedAt: "", count: 2 },
+    records: [{ id: "a" }, { id: "b" }]
+  };
+
+  assert.equal(
+    resolveStableGeneratedAt(previous, next, ["meta", "generatedAt"], "2026-07-10T09:00:00.000Z"),
+    "2026-07-10T08:00:00.000Z"
+  );
+});
+
+test("changed generated output receives a new timestamp", () => {
+  const previous = {
+    generatedAt: "2026-07-10T08:00:00.000Z",
+    count: 2
+  };
+  const next = {
+    generatedAt: "",
+    count: 3
+  };
+
+  assert.equal(
+    resolveStableGeneratedAt(previous, next, ["generatedAt"], "2026-07-10T09:00:00.000Z"),
+    "2026-07-10T09:00:00.000Z"
+  );
 });
