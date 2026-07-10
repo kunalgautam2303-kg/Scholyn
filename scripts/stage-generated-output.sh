@@ -6,6 +6,8 @@ required_files=(
   "data/institution-coverage-report.json"
   "data/aishe/enrichment-queue.json"
   "data/aishe/enrichment-queue-summary.json"
+  "data/course-candidates.json"
+  "data/course-candidate-summary.json"
   ".seo/seo-manifest.json"
 )
 

@@ -27,6 +27,9 @@
 - Added `data/aishe/search-manifest.json`, `data/aishe/search-index.json`, compact registry validation and reproducible official refresh tooling.
 - Added off-main-thread AISHE search with a two-character minimum, 100-result cap, category/state filters and exact curated-duplicate suppression.
 - Added a separate registry-only directory section with visible source and decision warnings.
+- Added the Course Library data foundation with an approved public catalogue and a separate generated internal candidate registry.
+- Added 37 non-public course candidates from explicit curated-institution programme evidence; all remain draft, non-indexable and ineligible for publication.
+- Added Course Library candidate validation, generated-output staging and regression tests preventing candidate leakage into public pages or sitemaps.
 
 ### Changed
 
@@ -51,6 +54,7 @@
 - Unknown or unsupported sitemap dates are omitted rather than fabricated.
 - Generated output is deterministic and synchronized before protected merges.
 - The current curated institution build contains 1,600 raw source records, 1,558 unique institutions, 1,416 public records and 142 internal-only records.
+- Course candidate generation now runs inside the production SEO build and generated-output synchronization workflow.
 
 ### Fixed
 
@@ -63,6 +67,8 @@
 - Fixed career inventory inflation caused by university records and career-domain labels being treated as careers.
 - Fixed production local-auth behavior that could retain plaintext browser credentials.
 - Fixed shared `dashboardStores/main` writes that conflicted with owner-scoped Firestore rules.
+- Fixed Course Library validation that incorrectly treated explanatory metadata as a public-data reference to the internal candidate registry.
+- Fixed Course Library pipeline tests and staging so the initialization-safe generator and both generated candidate artifacts are validated and committed.
 
 ### Repository cleanup
 

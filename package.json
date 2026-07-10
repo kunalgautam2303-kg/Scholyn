@@ -9,6 +9,7 @@
     "data:aishe:refresh": "node scripts/import-aishe-directory.mjs && node scripts/prepare-aishe-compact-registry.mjs && npm run data:aishe:validate",
     "data:aishe:validate": "node scripts/validate-aishe-compact-registry.mjs",
     "data:aishe:queue": "node scripts/build-aishe-enrichment-queue.mjs && node scripts/finalize-aishe-enrichment-queue.mjs && node scripts/summarize-aishe-enrichment-queue.mjs",
+    "data:courses:candidates": "node scripts/run-course-candidate-registry.mjs && node scripts/validate-course-candidate-registry.mjs",
     "data:check-sources": "node scripts/check-deprecated-university-sources.mjs",
     "data:coverage": "node scripts/report-institution-coverage.mjs",
     "data:freshness": "node scripts/check-institution-build-freshness.mjs",
@@ -21,7 +22,7 @@
     "seo:reports": "node scripts/scholyn-seo/generate-operations-reports.mjs",
     "seo:crawl": "node scripts/validate-crawl-access.mjs",
     "seo:depth": "node scripts/validate-library-depth.mjs",
-    "seo:build": "npm run data:universities && npm run seo:pages && npm run seo:deindex && npm run seo:sitemaps && npm run seo:reports && npm run seo:crawl",
+    "seo:build": "npm run data:universities && npm run data:courses:candidates && npm run seo:pages && npm run seo:deindex && npm run seo:sitemaps && npm run seo:reports && npm run seo:crawl",
     "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs && npm run seo:depth",
     "test": "node --test tests/*.test.mjs",
     "build": "npm run data:aishe:validate && npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test"

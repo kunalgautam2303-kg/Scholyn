@@ -1,0 +1,2243 @@
+{
+  "meta": {
+    "status": "internal-review-candidates",
+    "schemaVersion": 1,
+    "generatedAt": "2026-07-10T15:29:43.485Z",
+    "generatedBy": "scripts/build-course-candidate-registry.mjs",
+    "source": "data/universities.json",
+    "sourceInstitutionCount": 1416,
+    "candidateCount": 37,
+    "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
+    "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
+  },
+  "candidates": [
+    {
+      "id": "bsc-hons-nursing",
+      "name": "BSc (Hons) Nursing",
+      "aliases": [],
+      "normalizedKey": "bsc hons nursing",
+      "specificity": "named-course",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "sourceUrlCount": 6,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/",
+        "https://www.aiims.edu/index.php/en",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 93,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mbbs",
+      "name": "MBBS",
+      "aliases": [],
+      "normalizedKey": "mbbs",
+      "specificity": "degree-family",
+      "institutionCount": 7,
+      "evidenceCount": 7,
+      "verifiedWebsiteCount": 7,
+      "sourceUrlCount": 7,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimsnagpur.edu.in/",
+        "https://aiimspatna.edu.in/",
+        "https://www.aiims.edu/index.php/en",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 88,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-in-design",
+      "name": "PhD in Design",
+      "aliases": [],
+      "normalizedKey": "phd in design",
+      "specificity": "named-course",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 5,
+      "sourceUrls": [
+        "https://design.iitd.ac.in/",
+        "https://design.iith.ac.in/",
+        "https://www.idc.iitb.ac.in/",
+        "https://www.iiitdmj.ac.in/",
+        "https://www.iitg.ac.in/design/"
+      ],
+      "institutions": [
+        {
+          "id": "iit-delhi-department-of-design",
+          "name": "Department of Design, IIT Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://design.iitd.ac.in/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        },
+        {
+          "id": "iit-guwahati-department-of-design",
+          "name": "Department of Design, IIT Guwahati",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iitg.ac.in/design/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        },
+        {
+          "id": "iit-hyderabad-department-of-design",
+          "name": "Department of Design, IIT Hyderabad",
+          "state": "Telangana",
+          "city": "Hyderabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://design.iith.ac.in/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        },
+        {
+          "id": "iiitdm-jabalpur-design",
+          "name": "Design Discipline, IIITDM Jabalpur",
+          "state": "Madhya Pradesh",
+          "city": "Jabalpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iiitdmj.ac.in/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        },
+        {
+          "id": "iit-bombay-idc-school-of-design",
+          "name": "IDC School of Design, IIT Bombay",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.idc.iitb.ac.in/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 87,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mds",
+      "name": "MDS",
+      "aliases": [
+        "MDS programmes"
+      ],
+      "normalizedKey": "mds",
+      "specificity": "degree-family",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 5,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 77,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-nursing",
+      "name": "MSc Nursing",
+      "aliases": [],
+      "normalizedKey": "msc nursing",
+      "specificity": "degree-family",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 5,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimspatna.edu.in/",
+        "https://www.aiims.edu/index.php/en",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 77,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "dm",
+      "name": "DM",
+      "aliases": [],
+      "normalizedKey": "dm",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 50,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mch",
+      "name": "MCh",
+      "aliases": [],
+      "normalizedKey": "mch",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 50,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md",
+      "name": "MD",
+      "aliases": [],
+      "normalizedKey": "md",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 50,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "ms",
+      "name": "MS",
+      "aliases": [],
+      "normalizedKey": "ms",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 50,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd",
+      "name": "PhD",
+      "aliases": [
+        "PhD programmes"
+      ],
+      "normalizedKey": "phd",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsnagpur.edu.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 50,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-public-health",
+      "name": "Master of Public Health",
+      "aliases": [],
+      "normalizedKey": "master of public health",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "dm-and-mch",
+      "name": "DM and MCh",
+      "aliases": [
+        "DM and MCh programmes"
+      ],
+      "normalizedKey": "dm and mch",
+      "specificity": "combined-degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsnagpur.edu.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 44,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-and-ms",
+      "name": "MD and MS",
+      "aliases": [
+        "MD and MS programmes"
+      ],
+      "normalizedKey": "md and ms",
+      "specificity": "combined-degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://aiimsnagpur.edu.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 44,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "b-des-bfa-undergraduate-professional-programs",
+      "name": "B.Des / BFA Undergraduate Professional Programs",
+      "aliases": [],
+      "normalizedKey": "b des bfa undergraduate professional programs",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://srishtimanipalinstitute.in/"
+      ],
+      "institutions": [
+        {
+          "id": "srishti-manipal-institute",
+          "name": "Srishti Manipal Institute of Art, Design and Technology",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Private Design Institute",
+          "sourceUrl": "https://srishtimanipalinstitute.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "barch-built-environment-programs",
+      "name": "BArch / Built Environment Programs",
+      "aliases": [
+        "B.Arch / Built Environment Programs"
+      ],
+      "normalizedKey": "barch built environment programs",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://anu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "anant-national-university",
+          "name": "Anant National University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Private University",
+          "sourceUrl": "https://anu.edu.in/",
+          "reviewStatus": "needs-official-fee-verification",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bba-fashion-and-lifestyle-business-management",
+      "name": "BBA Fashion and Lifestyle Business Management",
+      "aliases": [],
+      "normalizedKey": "bba fashion and lifestyle business management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.pearlacademy.com/"
+      ],
+      "institutions": [
+        {
+          "id": "pearl-academy-delhi-west",
+          "name": "Pearl Academy Delhi West",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Private Design Institute",
+          "sourceUrl": "https://www.pearlacademy.com/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-nursing-post-basic",
+      "name": "BSc Nursing (Post-Basic)",
+      "aliases": [],
+      "normalizedKey": "bsc nursing post basic",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiims.edu/index.php/en"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-paramedical-and-allied-health",
+      "name": "BSc paramedical and allied-health",
+      "aliases": [
+        "BSc paramedical and allied-health programmes"
+      ],
+      "normalizedKey": "bsc paramedical and allied health",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "btech-technology-programs",
+      "name": "BTech / Technology Programs",
+      "aliases": [
+        "B.Tech / Technology Programs"
+      ],
+      "normalizedKey": "btech technology programs",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.avantikauniversity.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "avantika-university",
+          "name": "Avantika University",
+          "state": "Madhya Pradesh",
+          "city": "Ujjain",
+          "type": "Private University",
+          "sourceUrl": "https://www.avantikauniversity.edu.in/",
+          "reviewStatus": "needs-official-fee-verification",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "btech-computer-science-and-design-ai",
+      "name": "BTech Computer Science and Design / AI",
+      "aliases": [
+        "B.Tech Computer Science and Design / AI"
+      ],
+      "normalizedKey": "btech computer science and design ai",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.udit.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "udit-iiad",
+          "name": "UDIT - University of Design, Innovation and Technology",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "Private University",
+          "sourceUrl": "https://www.udit.edu.in/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "certificate-course-in-medical-research",
+      "name": "Certificate Course in Medical Research",
+      "aliases": [],
+      "normalizedKey": "certificate course in medical research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "design-diploma-professional-programs",
+      "name": "Design Diploma / Professional Programs",
+      "aliases": [],
+      "normalizedKey": "design diploma professional programs",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.mitid.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mit-institute-of-design",
+          "name": "MIT Institute of Design",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "Private Design Institute",
+          "sourceUrl": "https://www.mitid.edu.in/",
+          "reviewStatus": "official-admission-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "m-des-mba-creative",
+      "name": "M.Des / MBA Creative",
+      "aliases": [
+        "M.Des / MBA Creative Programmes"
+      ],
+      "normalizedKey": "m des mba creative",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.pearlacademy.com/"
+      ],
+      "institutions": [
+        {
+          "id": "pearl-academy-delhi-west",
+          "name": "Pearl Academy Delhi West",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Private Design Institute",
+          "sourceUrl": "https://www.pearlacademy.com/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-hospital-administration",
+      "name": "Master of Hospital Administration",
+      "aliases": [],
+      "normalizedKey": "master of hospital administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-biotechnology",
+      "name": "MSc Medical Biotechnology",
+      "aliases": [],
+      "normalizedKey": "msc medical biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-science",
+      "name": "MSc medical science",
+      "aliases": [
+        "MSc medical science programmes"
+      ],
+      "normalizedKey": "msc medical science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiimsjodhpur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "ba-hons",
+      "name": "BA (Hons)",
+      "aliases": [],
+      "normalizedKey": "ba hons",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://worlduniversityofdesign.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "world-university-of-design",
+          "name": "World University of Design",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "Private University",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "barch",
+      "name": "BArch",
+      "aliases": [
+        "B.Arch"
+      ],
+      "normalizedKey": "barch",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://worlduniversityofdesign.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "world-university-of-design",
+          "name": "World University of Design",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "Private University",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bba",
+      "name": "BBA",
+      "aliases": [],
+      "normalizedKey": "bba",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://worlduniversityofdesign.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "world-university-of-design",
+          "name": "World University of Design",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "Private University",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-paramedical",
+      "name": "BSc Paramedical",
+      "aliases": [
+        "BSc Paramedical programmes"
+      ],
+      "normalizedKey": "bsc paramedical",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiims.edu/index.php/en"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "btech",
+      "name": "BTech",
+      "aliases": [
+        "B.Tech"
+      ],
+      "normalizedKey": "btech",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://worlduniversityofdesign.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "world-university-of-design",
+          "name": "World University of Design",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "Private University",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba",
+      "name": "MBA",
+      "aliases": [],
+      "normalizedKey": "mba",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://worlduniversityofdesign.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "world-university-of-design",
+          "name": "World University of Design",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "Private University",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc",
+      "name": "MSc",
+      "aliases": [
+        "MSc programmes"
+      ],
+      "normalizedKey": "msc",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aiimsnagpur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "postdoctoral-fellowship",
+      "name": "Postdoctoral Fellowship",
+      "aliases": [],
+      "normalizedKey": "postdoctoral fellowship",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aiimspatna.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "dm-mch-and-md-hospital-administration",
+      "name": "DM, MCh and MD Hospital Administration",
+      "aliases": [
+        "DM, MCh and MD Hospital Administration programmes"
+      ],
+      "normalizedKey": "dm mch and md hospital administration",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiims.edu/index.php/en"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-ms-and-mds",
+      "name": "MD, MS and MDS",
+      "aliases": [
+        "MD, MS and MDS programmes"
+      ],
+      "normalizedKey": "md ms and mds",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiims.edu/index.php/en"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-and-msc-biotechnology",
+      "name": "MSc and MSc Biotechnology",
+      "aliases": [
+        "MSc and MSc Biotechnology programmes"
+      ],
+      "normalizedKey": "msc and msc biotechnology",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiims.edu/index.php/en"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    }
+  ]
+}

@@ -69,9 +69,10 @@ const inventory = Object.fromEntries(Object.entries(loadedCollections).map(([typ
     target: SEO_CONFIG.productionTargets[type] || 0
   }
 ]));
+const generatedAt = manifest.map(page => page.lastmod).filter(Boolean).sort().at(-1) || '';
 
 await writeFileSafe(SEO_CONFIG.manifestFile, JSON.stringify({
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   policy: 'Only complete, approved, current, official-source-backed records are indexable.',
   inventory,
   pages: manifest,
