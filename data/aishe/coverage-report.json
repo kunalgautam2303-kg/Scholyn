@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-09T10:46:46.283Z",
+  "source": {
+    "name": "AISHE Higher Education Institution Directory",
+    "owner": "Department of Higher Education, Ministry of Education, Government of India",
+    "url": "https://dashboard.aishe.gov.in/hedirectory/",
+    "latestClosedSurvey": 2024,
+    "retrievedAt": "2026-07-09T10:46:46.283Z",
+    "semantics": "Live AISHE-registered directory entries; not a claim that every field was submitted or verified in a final survey report."
+  },
+  "imported": {
+    "universities": 1420,
+    "colleges": 53615,
+    "standalone": 16806,
+    "degreeLinked": 55035,
+    "total": 71841
+  },
+  "userSuppliedSnapshot": {
+    "label": "User-supplied AISHE 2023-24 registration snapshot",
+    "universities": 1289,
+    "colleges": 48246,
+    "standalone": 15221,
+    "total": 64756,
+    "degreeLinked": 49535
+  },
+  "discrepancies": [
+    "universities: live directory returned 1,420; supplied snapshot says 1,289",
+    "colleges: live directory returned 53,615; supplied snapshot says 48,246",
+    "standalone: live directory returned 16,806; supplied snapshot says 15,221",
+    "total: live directory returned 71,841; supplied snapshot says 64,756",
+    "degreeLinked: live directory returned 55,035; supplied snapshot says 49,535"
+  ],
+  "note": "Directory totals are expected to change. A mismatch is reported rather than silently forcing the live directory to an older snapshot count."
+}
