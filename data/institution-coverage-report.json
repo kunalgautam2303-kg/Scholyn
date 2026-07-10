@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T14:26:11.217Z",
+  "generatedAt": "2026-07-10T15:20:40.169Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 81,
-  "rawSourceRecordCount": 1600,
+  "sourceFileCount": 82,
+  "rawSourceRecordCount": 1604,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 41,
+  "duplicateIdCount": 45,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -405,6 +405,15 @@
       "sourceFamily": "institutes",
       "mergePriority": 200,
       "batch": 19
+    },
+    {
+      "file": "institution-overrides-institutes-batch-20.json",
+      "count": 4,
+      "status": "official-source-enrichment",
+      "category": "aiims-official-source-enrichment-pack-1",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 20
     },
     {
       "file": "institution-overrides-design-batch-1.json",
@@ -852,6 +861,34 @@
     "internalOnly": 142
   },
   "duplicateIds": [
+    {
+      "id": "aiims-bhopal",
+      "sources": [
+        "institution-overrides-institutes-batch-13.json",
+        "institution-overrides-institutes-batch-20.json"
+      ]
+    },
+    {
+      "id": "aiims-jodhpur",
+      "sources": [
+        "institution-overrides-institutes-batch-13.json",
+        "institution-overrides-institutes-batch-20.json"
+      ]
+    },
+    {
+      "id": "aiims-patna",
+      "sources": [
+        "institution-overrides-institutes-batch-13.json",
+        "institution-overrides-institutes-batch-20.json"
+      ]
+    },
+    {
+      "id": "aiims-rishikesh",
+      "sources": [
+        "institution-overrides-institutes-batch-13.json",
+        "institution-overrides-institutes-batch-20.json"
+      ]
+    },
     {
       "id": "anant-national-university",
       "sources": [

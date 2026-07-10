@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-10T14:26:10.952Z",
+  "generatedAt": "2026-07-10T15:20:39.911Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -33,15 +33,15 @@
     "exact-official-website-host": 349
   },
   "missingFieldCounts": {
-    "contactOrLocationDetails": 600,
-    "facilities": 600,
-    "nextReviewAt": 600,
     "officialFeeSource": 600,
+    "contactOrLocationDetails": 596,
+    "facilities": 596,
+    "nextReviewAt": 596,
     "placementsOrOutcomes": 596,
-    "scholarships": 596,
-    "admissionProcess": 590,
-    "coursesOrProgrammes": 590,
-    "officialAdmissionsLink": 590,
+    "scholarships": 595,
+    "officialAdmissionsLink": 587,
+    "admissionProcess": 586,
+    "coursesOrProgrammes": 586,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
@@ -155,42 +155,6 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "aiims-bhopal",
-      "curatedName": "All India Institute of Medical Sciences Bhopal",
-      "curatedState": "Madhya Pradesh",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-0687",
-      "aisheName": "All India Institute of Medical Sciences, Bhopal",
-      "aisheState": "Madhya Pradesh",
-      "aisheDistrict": "Bhopal",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.aiimsbhopal.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "aiims-guwahati",
       "curatedName": "All India Institute of Medical Sciences Guwahati",
       "curatedState": "Assam",
@@ -203,42 +167,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://aiimsguwahati.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-jodhpur",
-      "curatedName": "All India Institute of Medical Sciences Jodhpur",
-      "curatedState": "Rajasthan",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-0689",
-      "aisheName": "All India Institute of Medical Sciences, Jodhpur",
-      "aisheState": "Rajasthan",
-      "aisheDistrict": "Jodhpur",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.aiimsjodhpur.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -407,42 +335,6 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "aiims-patna",
-      "curatedName": "All India Institute of Medical Sciences Patna",
-      "curatedState": "Bihar",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-0686",
-      "aisheName": "All India Institute of Medical Sciences, Patna",
-      "aisheState": "Bihar",
-      "aisheDistrict": "Patna",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "http://www.aiimspatna.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "aiims-raipur",
       "curatedName": "All India Institute of Medical Sciences Raipur",
       "curatedState": "Chhattisgarh",
@@ -491,42 +383,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://aiimsrajkot.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-rishikesh",
-      "curatedName": "All India Institute of Medical Sciences Rishikesh",
-      "curatedState": "Uttarakhand",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-0691",
-      "aisheName": "All India Institute of Medical Sciences, Rishikesh",
-      "aisheState": "Uttarakhand",
-      "aisheDistrict": "Dehradun",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.aiimsrishikesh.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4754,6 +4610,37 @@
       "nextAction": "Add a dated official fee source; do not estimate fees."
     },
     {
+      "curatedId": "aiims-jodhpur",
+      "curatedName": "All India Institute of Medical Sciences Jodhpur",
+      "curatedState": "Rajasthan",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-0689",
+      "aisheName": "All India Institute of Medical Sciences, Jodhpur",
+      "aisheState": "Rajasthan",
+      "aisheDistrict": "Jodhpur",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.aiimsjodhpur.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 194,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
       "curatedId": "avantika-university",
       "curatedName": "Avantika University",
       "curatedState": "Madhya Pradesh",
@@ -4812,6 +4699,95 @@
         "nextReviewAt"
       ],
       "priorityScore": 194,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-bhopal",
+      "curatedName": "All India Institute of Medical Sciences Bhopal",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-0687",
+      "aisheName": "All India Institute of Medical Sciences, Bhopal",
+      "aisheState": "Madhya Pradesh",
+      "aisheDistrict": "Bhopal",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.aiimsbhopal.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-rishikesh",
+      "curatedName": "All India Institute of Medical Sciences Rishikesh",
+      "curatedState": "Uttarakhand",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-0691",
+      "aisheName": "All India Institute of Medical Sciences, Rishikesh",
+      "aisheState": "Uttarakhand",
+      "aisheDistrict": "Dehradun",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.aiimsrishikesh.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-patna",
+      "curatedName": "All India Institute of Medical Sciences Patna",
+      "curatedState": "Bihar",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-0686",
+      "aisheName": "All India Institute of Medical Sciences, Patna",
+      "aisheState": "Bihar",
+      "aisheDistrict": "Patna",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "http://www.aiimspatna.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 192,
       "priorityTier": "P0",
       "nextAction": "Add a dated official fee source; do not estimate fees."
     },
