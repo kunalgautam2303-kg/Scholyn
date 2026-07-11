@@ -7,11 +7,14 @@
 - Added `data/mbbs-course-official-source-evidence-pack-1.json` as the first internal P1 Course Library evidence pack.
 - Recorded current official NTA NEET (UG), MCC undergraduate counselling and AIIMS Examinations authority sources with explicit recheck boundaries.
 - Added regression tests that keep MBBS draft, non-indexable and outside `data/courses.json` until the complete publication standard passes.
+- Added `data/bsc-hons-nursing-course-official-source-evidence-pack-1.json` as the second internal P1 Course Library evidence pack.
+- Recorded AIIMS Examinations, MCC counselling context and six institute-owned candidate sources without generalising them into complete admission or offering claims.
+- Added regression tests that keep BSc (Hons) Nursing draft, non-indexable and outside `data/courses.json`.
 
 ### Quality boundaries
 
-- No MBBS fee, intake, cut-off, ranking, placement, salary, bond, stipend or outcome value was introduced.
-- Duration, curriculum, eligibility, current-cycle counselling details, official fees, outcomes, salary context, future scope and FAQs remain unresolved.
+- No MBBS or BSc (Hons) Nursing fee, intake, cut-off, ranking, placement, salary, bond, stipend or outcome value was introduced.
+- Duration, curriculum, eligibility, current-cycle examination and counselling details, official fees, outcomes, salary context, future scope and FAQs remain unresolved where not verified.
 - No aggregator was used as examination, counselling, regulator or institution evidence.
 
 ## 2026-07-10

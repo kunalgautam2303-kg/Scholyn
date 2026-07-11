@@ -33,6 +33,7 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 - Public candidate pages: 0
 - Candidate sitemap entries: 0
 - MBBS P1 evidence pack 1 records current NTA NEET (UG), MCC counselling and AIIMS Examinations authority sources; MBBS remains incomplete and non-public
+- BSc (Hons) Nursing P1 evidence pack 1 records AIIMS Examinations, MCC counselling context and six institute-owned candidate sources; the course remains incomplete and non-public
 - Publication status: every candidate remains draft, non-indexable and ineligible until the complete official-source and content standard passes
 
 ### Platform and release controls
@@ -171,11 +172,13 @@ Completed foundation:
 - Zero candidate entity pages and zero candidate sitemap entries
 - Candidate generation, validation, deterministic output and regression tests in protected builds
 - MBBS official-source evidence pack 1 with current NTA, MCC and AIIMS authority sources and regression-locked publication boundaries
+- BSc (Hons) Nursing official-source evidence pack 1 with authority and institute-owned source context and regression-locked publication boundaries
 
 Next publication work:
 
 - Complete unresolved MBBS fields: current NMC curriculum/regulation source, eligibility, duration, curriculum, current-cycle counselling details, official fees, final institution verification, outcomes, salary context, future scope and FAQs
-- Verify the remaining four P1 candidates: BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing
+- Complete unresolved BSc (Hons) Nursing fields: applicable regulator source, eligibility, duration, curriculum, current entrance and counselling details, fees, intake, final institution verification, outcomes, salary context, future scope and FAQs
+- Verify the remaining three P1 candidates: PhD in Design, MDS and MSc Nursing
 - Split degree families into clear course/specialisation records where required
 - Add permanent course URLs only after approval
 - Complete eligibility, duration, curriculum and admission process from official sources

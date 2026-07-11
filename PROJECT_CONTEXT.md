@@ -114,7 +114,7 @@ approved generated course pages and sitemap URLs
 
 `data/course-candidates.json` is never a public catalogue. Every candidate must remain draft, non-indexable and publication-ineligible until every required verification field passes. Broad streams, generic labels and inferred course names must not be promoted automatically.
 
-Course-specific evidence packs may record partial verified claims and unresolved fields. They must set `publicationEligible` and `indexable` to false, use only official authorities, include review dates, preserve volatility boundaries, and never create public pages or sitemap entries by themselves. The first such pack is `data/mbbs-course-official-source-evidence-pack-1.json`.
+Course-specific evidence packs may record partial verified claims and unresolved fields. They must set `publicationEligible` and `indexable` to false, use only official authorities, include review dates, preserve volatility boundaries, and never create public pages or sitemap entries by themselves. Current packs include `data/mbbs-course-official-source-evidence-pack-1.json` and `data/bsc-hons-nursing-course-official-source-evidence-pack-1.json`.
 
 ## Content Completeness Standard
 
