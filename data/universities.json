@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T02:11:15.053Z",
+    "generatedAt": "2026-07-11T03:21:12.731Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -52,6 +52,7 @@
       "institution-overrides-institutes-batch-21.json",
       "institution-overrides-institutes-batch-22.json",
       "institution-overrides-institutes-batch-23.json",
+      "institution-overrides-institutes-batch-24.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -108,7 +109,9 @@
       "asbm-university",
       "ashoka-university",
       "assam-medical-college-dibrugarh",
+      "assam-science-and-technology-university",
       "atal-medical-and-research-university",
+      "atlas-skilltech-university",
       "autonomous-state-medical-college-ayodhya",
       "autonomous-state-medical-college-fatehpur",
       "autonomous-state-medical-college-firozabad",
@@ -118,6 +121,7 @@
       "autonomous-state-medical-college-sultanpur",
       "avantika-university",
       "baba-raghav-das-medical-college-gorakhpur",
+      "bikash-bharati-law-college",
       "deenbandhu-chhotu-ram-university-of-science-and-technology",
       "dr-ambedkar-government-law-college-chennai",
       "faculty-of-law-aligarh-muslim-university",
@@ -4011,7 +4015,7 @@
       "state": "Assam",
       "country": "India",
       "officialWebsite": "https://astu.ac.in/",
-      "sourceUrl": "https://astu.ac.in/",
+      "sourceUrl": "https://astu.ac.in/?page_id=81",
       "streams": [
         "Engineering",
         "Technology",
@@ -4024,9 +4028,74 @@
         "GATE where applicable",
         "University Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Assam Science and Technology University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "ASTU Courses",
+      "admissionsWebsite": "https://astu.ac.in/",
+      "admissionsWebsiteLabel": "ASTU Admissions and Notifications Hub",
+      "programs": [
+        "Bachelor of Technology",
+        "Bachelor of Computer Applications",
+        "Master of Technology",
+        "Master of Computer Applications",
+        "Bachelor of Science programmes",
+        "Master of Science in Applied Physics",
+        "Bachelor of Pharmacy",
+        "Master of Pharmacy",
+        "Master of Business Administration",
+        "Bachelor of Architecture",
+        "Master of Architecture",
+        "Master of Planning",
+        "Bachelor of Design",
+        "PhD programmes"
+      ],
+      "admissionProcess": "The official university website publishes current in-campus programme notices, entrance-examination notifications, prospectus access, academic notifications and registration routes. Applicants must recheck the current programme notice, prospectus and official counselling instructions before applying.",
+      "facilities": [
+        "Central library and e-resources",
+        "Academic departments",
+        "Sports and cultural activities",
+        "Student grievance support",
+        "NSS unit",
+        "Green campus initiatives"
+      ],
+      "contact": {
+        "address": "Tetelia Road, Near Assam Engineering College, Jalukbari, Guwahati, Assam 781013, India",
+        "phone": "0361-2732002",
+        "alternatePhone": "8811079300",
+        "email": "registrar@astu.ac.in",
+        "sourceUrl": "https://astu.ac.in/?page_id=27"
+      },
+      "officialLinks": [
+        {
+          "name": "Courses",
+          "url": "https://astu.ac.in/?page_id=81",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions and Notifications",
+          "url": "https://astu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Prospectus",
+          "url": "https://astu.ac.in/?page_id=513",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Facilities",
+          "url": "https://astu.ac.in/?page_id=4620",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://astu.ac.in/?page_id=27",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "atal-bihari-vajpayee-government-medical-college-vidisha",
@@ -4181,7 +4250,7 @@
       "state": "Maharashtra",
       "country": "India",
       "officialWebsite": "https://atlasuniversity.edu.in/",
-      "sourceUrl": "https://atlasuniversity.edu.in/",
+      "sourceUrl": "https://atlasuniversity.edu.in/programs/ug-programs-atlas",
       "streams": [
         "Design",
         "Management",
@@ -4194,9 +4263,68 @@
         "University Admission Process",
         "Design aptitude test where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "ATLAS SkillTech University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "ATLAS Undergraduate Programmes",
+      "admissionsWebsite": "https://atlasuniversity.edu.in/admissions/ug-admissions",
+      "admissionsWebsiteLabel": "ATLAS Undergraduate Admissions",
+      "programs": [
+        "Bachelor of Design programmes",
+        "Bachelor of Business Administration programmes",
+        "Bachelor of Science in Finance",
+        "Bachelor of Science in Economics and Data Analytics",
+        "Bachelor of Technology programmes",
+        "Bachelor of Business Administration and Bachelor of Laws",
+        "Postgraduate management programmes",
+        "Postgraduate design programmes",
+        "Postgraduate technology programmes",
+        "Integrated programmes",
+        "PhD programmes"
+      ],
+      "admissionProcess": "The official admissions pages provide programme selection, application, eligibility, selection-process and visit-scheduling routes. Applicants must recheck the current programme page and admissions guidance before submitting an application.",
+      "facilities": [
+        "Urban learning campus",
+        "Design studios",
+        "Technology laboratories",
+        "Library and digital resources",
+        "Collaborative learning spaces",
+        "Student housing information"
+      ],
+      "contact": {
+        "address": "ATLAS SkillTech University, Equinox Business Park, Tower 1, Off Bandra-Kurla Complex, Kurla West, Mumbai 400070, Maharashtra, India",
+        "sourceUrl": "https://atlasuniversity.edu.in/contact-us/"
+      },
+      "officialLinks": [
+        {
+          "name": "Undergraduate Programmes",
+          "url": "https://atlasuniversity.edu.in/programs/ug-programs-atlas",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Undergraduate Admissions",
+          "url": "https://atlasuniversity.edu.in/admissions/ug-admissions",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Campus",
+          "url": "https://atlasuniversity.edu.in/campus-atlas",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://atlasuniversity.edu.in/library",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://atlasuniversity.edu.in/contact-us/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "aurora-s-design-academy",
@@ -5997,6 +6125,66 @@
     {
       "id": "bikash-bharati-law-college",
       "name": "Bikash Bharati Law College",
+      "officialWebsite": "https://bblc.co.in/",
+      "officialWebsiteLabel": "Bikash Bharati Law College Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://www.barcouncilofindia.org/",
+      "sourceLabel": "Bikash Bharati Law College Course Information",
+      "admissionsWebsite": "https://www.bblc.co.in/admission-procedure/",
+      "admissionsWebsiteLabel": "Bikash Bharati Law College Admission Procedure",
+      "feeSource": "https://www.bblc.co.in/",
+      "programs": [
+        "Five-year integrated Bachelor of Arts and Bachelor of Laws"
+      ],
+      "admissionProcess": "The official college website provides eligibility, admission procedure, admission form, curriculum, syllabus and admission-request routes. Applicants must recheck the current admission notice and University of Calcutta requirements before applying.",
+      "scholarships": [
+        "The college publishes scholarship options through its official scholarship page."
+      ],
+      "facilities": [
+        "Law library",
+        "Moot court support",
+        "Classrooms",
+        "Student common areas",
+        "Campus facilities"
+      ],
+      "contact": {
+        "address": "Amtala, Joyrampur, Village Ramkrishnapur North, Post Sukdevpur, Police Station Bishnupur, South 24 Parganas, West Bengal 743503, India",
+        "phone": "+91-33-24808051",
+        "mobile": "+91-9038444040",
+        "email": "info@bblc.co.in",
+        "sourceUrl": "https://www.bblc.co.in/"
+      },
+      "officialLinks": [
+        {
+          "name": "Course and College Information",
+          "url": "https://www.bblc.co.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admission Procedure",
+          "url": "https://www.bblc.co.in/admission-procedure/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Scholarships",
+          "url": "https://www.bblc.co.in/scholarships/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Facilities",
+          "url": "https://www.bblc.co.in/about-bikash-bharati-law-college/facilities-at-bblc/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Official Fee Source",
+          "url": "https://www.bblc.co.in/",
+          "sourceType": "official-fee-page"
+        }
+      ],
+      "lastVerifiedAt": "2026-07-09",
+      "nextReviewAt": "2027-01-11",
+      "reviewStatus": "source-limited",
+      "indexable": true,
       "aliases": [
         "BBLC Kolkata"
       ],
@@ -6005,17 +6193,12 @@
       "city": "Kolkata",
       "state": "West Bengal",
       "country": "India",
-      "officialWebsite": "https://bblc.co.in/",
-      "sourceUrl": "https://www.barcouncilofindia.org/",
       "streams": [
         "Law"
       ],
       "entranceExams": [
         "University Admission Process"
-      ],
-      "lastVerifiedAt": "2026-07-09",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      ]
     },
     {
       "id": "binod-bihari-mahto-koyalanchal-university",

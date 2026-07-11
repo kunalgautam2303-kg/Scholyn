@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T02:11:15.053Z",
+  "generatedAt": "2026-07-11T03:21:12.731Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -33,15 +33,15 @@
     "exact-official-website-host": 349
   },
   "missingFieldCounts": {
-    "officialFeeSource": 596,
     "placementsOrOutcomes": 596,
-    "scholarships": 590,
-    "contactOrLocationDetails": 586,
-    "facilities": 584,
-    "nextReviewAt": 584,
-    "officialAdmissionsLink": 575,
-    "admissionProcess": 574,
-    "coursesOrProgrammes": 574,
+    "officialFeeSource": 595,
+    "scholarships": 589,
+    "contactOrLocationDetails": 583,
+    "facilities": 581,
+    "nextReviewAt": 581,
+    "officialAdmissionsLink": 572,
+    "admissionProcess": 571,
+    "coursesOrProgrammes": 571,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
@@ -61,114 +61,6 @@
       "aisheWebsite": "https://aiimsrajkot.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "assam-science-and-technology-university",
-      "curatedName": "Assam Science and Technology University",
-      "curatedState": "Assam",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-0673",
-      "aisheName": "ASSAM SCIENCE AND TECHNOLOGY UNIVERSITY",
-      "aisheState": "Assam",
-      "aisheDistrict": "Kamrup Metro",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.astu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "atlas-skilltech-university",
-      "curatedName": "ATLAS SkillTech University",
-      "curatedState": "Maharashtra",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-1145",
-      "aisheName": "ATLAS SKILLTECH UNIVERSITY",
-      "aisheState": "Maharashtra",
-      "aisheDistrict": "Mumbai",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://atlasuniversity.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "bikash-bharati-law-college",
-      "curatedName": "Bikash Bharati Law College",
-      "curatedState": "West Bengal",
-      "curatedType": "Law College",
-      "public": true,
-      "aisheCode": "C-11980",
-      "aisheName": "Bikash Bharati Law College",
-      "aisheState": "West Bengal",
-      "aisheDistrict": "South 24 Parganas",
-      "aisheCategory": "colleges",
-      "aisheInstitutionType": "Affiliated College",
-      "aisheWebsite": "https://www.bblc.co.in/",
-      "aisheAffiliatingUniversityCode": "U-0570",
-      "aisheAffiliatingUniversityName": "UNIVERSITY OF CALCUTTA",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -4600,6 +4492,66 @@
       "nextAction": "Add a dated official fee source; do not estimate fees."
     },
     {
+      "curatedId": "assam-science-and-technology-university",
+      "curatedName": "Assam Science and Technology University",
+      "curatedState": "Assam",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-0673",
+      "aisheName": "ASSAM SCIENCE AND TECHNOLOGY UNIVERSITY",
+      "aisheState": "Assam",
+      "aisheDistrict": "Kamrup Metro",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.astu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "atlas-skilltech-university",
+      "curatedName": "ATLAS SkillTech University",
+      "curatedState": "Maharashtra",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-1145",
+      "aisheName": "ATLAS SKILLTECH UNIVERSITY",
+      "aisheState": "Maharashtra",
+      "aisheDistrict": "Mumbai",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://atlasuniversity.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
       "curatedId": "aiims-patna",
       "curatedName": "All India Institute of Medical Sciences Patna",
       "curatedState": "Bihar",
@@ -4769,6 +4721,34 @@
       "aisheWebsite": "https://www.asbm.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 181,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "bikash-bharati-law-college",
+      "curatedName": "Bikash Bharati Law College",
+      "curatedState": "West Bengal",
+      "curatedType": "Law College",
+      "public": true,
+      "aisheCode": "C-11980",
+      "aisheName": "Bikash Bharati Law College",
+      "aisheState": "West Bengal",
+      "aisheDistrict": "South 24 Parganas",
+      "aisheCategory": "colleges",
+      "aisheInstitutionType": "Affiliated College",
+      "aisheWebsite": "https://www.bblc.co.in/",
+      "aisheAffiliatingUniversityCode": "U-0570",
+      "aisheAffiliatingUniversityName": "UNIVERSITY OF CALCUTTA",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

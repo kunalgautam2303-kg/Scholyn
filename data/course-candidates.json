@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T02:11:15.053Z",
+    "generatedAt": "2026-07-11T03:21:12.731Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 117,
+    "candidateCount": 125,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -177,13 +177,15 @@
       ],
       "normalizedKey": "phd",
       "specificity": "degree-family",
-      "institutionCount": 8,
-      "evidenceCount": 8,
-      "verifiedWebsiteCount": 7,
-      "sourceUrlCount": 8,
+      "institutionCount": 10,
+      "evidenceCount": 10,
+      "verifiedWebsiteCount": 9,
+      "sourceUrlCount": 10,
       "sourceUrls": [
         "https://acu.edu.in/",
         "https://aiimsnagpur.edu.in/",
+        "https://astu.ac.in/",
+        "https://atlasuniversity.edu.in/",
         "https://spabhopal.ac.in/",
         "https://www.aiimsjodhpur.edu.in/",
         "https://www.aiimsmangalagiri.edu.in/",
@@ -263,6 +265,26 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
           "id": "school-of-planning-and-architecture-bhopal",
           "name": "School of Planning and Architecture Bhopal",
           "state": "Madhya Pradesh",
@@ -273,8 +295,8 @@
           "lastVerifiedAt": "2026-07-10"
         }
       ],
-      "priorityScore": 94,
-      "priorityTier": "P1",
+      "priorityScore": 105,
+      "priorityTier": "P0",
       "reviewStatus": "draft",
       "indexable": false,
       "eligibleForPublication": false,
@@ -899,6 +921,89 @@
       ]
     },
     {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "aliases": [
+        "Master of Business Administration programmes"
+      ],
+      "normalizedKey": "master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://ahduni.edu.in/",
+        "https://astu.ac.in/",
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 74,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "dm",
       "name": "DM",
       "aliases": [
@@ -1065,12 +1170,84 @@
       ]
     },
     {
-      "id": "master-of-business-administration",
-      "name": "Master of Business Administration",
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
       "aliases": [
-        "Master of Business Administration programmes"
+        "Bachelor of Technology programmes"
       ],
-      "normalizedKey": "master of business administration",
+      "normalizedKey": "bachelor of technology",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://ahduni.edu.in/",
+        "https://astu.ac.in/",
+        "https://atlasuniversity.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
+      "aliases": [
+        "Master of Technology programmes"
+      ],
+      "normalizedKey": "master of technology",
       "specificity": "named-course",
       "institutionCount": 3,
       "evidenceCount": 3,
@@ -1079,7 +1256,7 @@
       "sourceUrls": [
         "https://acu.edu.in/",
         "https://ahduni.edu.in/",
-        "https://www.asbm.ac.in/"
+        "https://astu.ac.in/"
       ],
       "institutions": [
         {
@@ -1103,17 +1280,318 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
-          "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-business-administration",
+      "name": "Bachelor of Business Administration",
+      "aliases": [
+        "Bachelor of Business Administration programmes"
+      ],
+      "normalizedKey": "bachelor of business administration",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://atlasuniversity.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-computer-applications",
+      "name": "Bachelor of Computer Applications",
+      "aliases": [],
+      "normalizedKey": "bachelor of computer applications",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://astu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-design",
+      "name": "Bachelor of Design",
+      "aliases": [
+        "Bachelor of Design programmes"
+      ],
+      "normalizedKey": "bachelor of design",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://astu.ac.in/",
+        "https://atlasuniversity.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-pharmacy",
+      "name": "Bachelor of Pharmacy",
+      "aliases": [],
+      "normalizedKey": "bachelor of pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://astu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science",
+      "name": "Bachelor of Science",
+      "aliases": [
+        "Bachelor of Science programmes"
+      ],
+      "normalizedKey": "bachelor of science",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://astu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -1168,6 +1646,126 @@
           "city": "Mandi",
           "type": "State Health Sciences University",
           "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-computer-applications",
+      "name": "Master of Computer Applications",
+      "aliases": [],
+      "normalizedKey": "master of computer applications",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://astu.ac.in/",
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-pharmacy",
+      "name": "Master of Pharmacy",
+      "aliases": [
+        "Master of Pharmacy programmes"
+      ],
+      "normalizedKey": "master of pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://astu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1288,67 +1886,6 @@
           "city": "Mandi",
           "type": "State Health Sciences University",
           "sourceUrl": "https://amruhp.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 47,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "master-of-technology",
-      "name": "Master of Technology",
-      "aliases": [
-        "Master of Technology programmes"
-      ],
-      "normalizedKey": "master of technology",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "sourceUrlCount": 2,
-      "sourceUrls": [
-        "https://acu.edu.in/",
-        "https://ahduni.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
-          "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1498,6 +2035,65 @@
         }
       ],
       "priorityScore": 44,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-architecture",
+      "name": "Bachelor of Architecture",
+      "aliases": [],
+      "normalizedKey": "bachelor of architecture",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://astu.ac.in/",
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 42,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -1905,26 +2501,26 @@
       ]
     },
     {
-      "id": "bachelor-of-business-administration",
-      "name": "Bachelor of Business Administration",
+      "id": "bachelor-of-business-administration-honours",
+      "name": "Bachelor of Business Administration (Honours)",
       "aliases": [],
-      "normalizedKey": "bachelor of business administration",
+      "normalizedKey": "bachelor of business administration honours",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://acu.edu.in/"
+        "https://www.asbm.ac.in/"
       ],
       "institutions": [
         {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
           "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
+          "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1953,26 +2549,26 @@
       ]
     },
     {
-      "id": "bachelor-of-business-administration-honours",
-      "name": "Bachelor of Business Administration (Honours)",
+      "id": "bachelor-of-business-administration-and-bachelor-of-laws",
+      "name": "Bachelor of Business Administration and Bachelor of Laws",
       "aliases": [],
-      "normalizedKey": "bachelor of business administration honours",
+      "normalizedKey": "bachelor of business administration and bachelor of laws",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://www.asbm.ac.in/"
+        "https://atlasuniversity.edu.in/"
       ],
       "institutions": [
         {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
           "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2309,54 +2905,6 @@
           "city": "Bhubaneswar",
           "type": "State Private University",
           "sourceUrl": "https://www.asbm.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-computer-applications",
-      "name": "Bachelor of Computer Applications",
-      "aliases": [],
-      "normalizedKey": "bachelor of computer applications",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://acu.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2867,54 +3415,6 @@
       ]
     },
     {
-      "id": "bachelor-of-pharmacy",
-      "name": "Bachelor of Pharmacy",
-      "aliases": [],
-      "normalizedKey": "bachelor of pharmacy",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://acu.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "bachelor-of-pharmacy-in-ayurveda",
       "name": "Bachelor of Pharmacy in Ayurveda",
       "aliases": [],
@@ -2967,56 +3467,6 @@
       "name": "Bachelor of Physiotherapy",
       "aliases": [],
       "normalizedKey": "bachelor of physiotherapy",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://acu.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-science",
-      "name": "Bachelor of Science",
-      "aliases": [
-        "Bachelor of Science programmes"
-      ],
-      "normalizedKey": "bachelor of science",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -3253,6 +3703,54 @@
       ]
     },
     {
+      "id": "bachelor-of-science-in-economics-and-data-analytics",
+      "name": "Bachelor of Science in Economics and Data Analytics",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in economics and data analytics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://atlasuniversity.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-science-in-economics-and-data-science-honours-or-research",
       "name": "Bachelor of Science in Economics and Data Science (Honours or Research)",
       "aliases": [],
@@ -3273,6 +3771,54 @@
           "city": "Bhubaneswar",
           "type": "State Private University",
           "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-finance",
+      "name": "Bachelor of Science in Finance",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in finance",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://atlasuniversity.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -3369,54 +3915,6 @@
           "city": "Mandi",
           "type": "State Health Sciences University",
           "sourceUrl": "https://amruhp.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-technology",
-      "name": "Bachelor of Technology",
-      "aliases": [],
-      "normalizedKey": "bachelor of technology",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://ahduni.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
-          "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -4079,6 +4577,54 @@
       ]
     },
     {
+      "id": "five-year-integrated-bachelor-of-arts-and-bachelor-of-laws",
+      "name": "Five-year integrated Bachelor of Arts and Bachelor of Laws",
+      "aliases": [],
+      "normalizedKey": "five year integrated bachelor of arts and bachelor of laws",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://bblc.co.in/"
+      ],
+      "institutions": [
+        {
+          "id": "bikash-bharati-law-college",
+          "name": "Bikash Bharati Law College",
+          "state": "West Bengal",
+          "city": "Kolkata",
+          "type": "Law College",
+          "sourceUrl": "https://bblc.co.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-09"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "integrated-master-of-business-administration",
       "name": "Integrated Master of Business Administration",
       "aliases": [],
@@ -4199,6 +4745,54 @@
           "sourceUrl": "https://www.pearlacademy.com/",
           "reviewStatus": "official-fee-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-architecture",
+      "name": "Master of Architecture",
+      "aliases": [],
+      "normalizedKey": "master of architecture",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://astu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 33,
@@ -4373,54 +4967,6 @@
       "name": "Master of Commerce",
       "aliases": [],
       "normalizedKey": "master of commerce",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://www.asbm.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
-          "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "master-of-computer-applications",
-      "name": "Master of Computer Applications",
-      "aliases": [],
-      "normalizedKey": "master of computer applications",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -4657,28 +5203,26 @@
       ]
     },
     {
-      "id": "master-of-pharmacy",
-      "name": "Master of Pharmacy",
-      "aliases": [
-        "Master of Pharmacy programmes"
-      ],
-      "normalizedKey": "master of pharmacy",
+      "id": "master-of-planning",
+      "name": "Master of Planning",
+      "aliases": [],
+      "normalizedKey": "master of planning",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://acu.edu.in/"
+        "https://astu.ac.in/"
       ],
       "institutions": [
         {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -4729,6 +5273,54 @@
           "city": "Mandya",
           "type": "State Private University",
           "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-science-in-applied-physics",
+      "name": "Master of Science in Applied Physics",
+      "aliases": [],
+      "normalizedKey": "master of science in applied physics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://astu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -5072,54 +5664,6 @@
         }
       ],
       "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-architecture",
-      "name": "Bachelor of Architecture",
-      "aliases": [],
-      "normalizedKey": "bachelor of architecture",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 0,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://spabhopal.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "school-of-planning-and-architecture-bhopal",
-          "name": "School of Planning and Architecture Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://spabhopal.ac.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 28,
       "priorityTier": "P3",
       "reviewStatus": "draft",
       "indexable": false,

@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T02:11:15.053Z",
+  "generatedAt": "2026-07-11T03:21:12.731Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -34,15 +34,15 @@
     "exact-official-website-host": 349
   },
   "missingFieldCounts": {
-    "officialFeeSource": 596,
     "placementsOrOutcomes": 596,
-    "scholarships": 590,
-    "contactOrLocationDetails": 586,
-    "facilities": 584,
-    "nextReviewAt": 584,
-    "officialAdmissionsLink": 575,
-    "admissionProcess": 574,
-    "coursesOrProgrammes": 574,
+    "officialFeeSource": 595,
+    "scholarships": 589,
+    "contactOrLocationDetails": 583,
+    "facilities": 581,
+    "nextReviewAt": 581,
+    "officialAdmissionsLink": 572,
+    "admissionProcess": 571,
+    "coursesOrProgrammes": 571,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
@@ -61,84 +61,6 @@
       "curatedName": "All India Institute of Medical Sciences Rajkot",
       "curatedState": "Gujarat",
       "aisheCode": "U-1191",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "assam-science-and-technology-university",
-      "curatedName": "Assam Science and Technology University",
-      "curatedState": "Assam",
-      "aisheCode": "U-0673",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "atlas-skilltech-university",
-      "curatedName": "ATLAS SkillTech University",
-      "curatedState": "Maharashtra",
-      "aisheCode": "U-1145",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "bikash-bharati-law-college",
-      "curatedName": "Bikash Bharati Law College",
-      "curatedState": "West Bengal",
-      "aisheCode": "C-11980",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1257,84 @@
       "curatedName": "ITM University Gwalior",
       "curatedState": "Madhya Pradesh",
       "aisheCode": "U-0648",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jagat-guru-nanak-dev-punjab-state-open-university",
+      "curatedName": "Jagat Guru Nanak Dev Punjab State Open University",
+      "curatedState": "Punjab",
+      "aisheCode": "U-1183",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jawaharlal-nehru-technological-university-anantapur",
+      "curatedName": "Jawaharlal Nehru Technological University Anantapur",
+      "curatedState": "Andhra Pradesh",
+      "aisheCode": "U-0016",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jawaharlal-nehru-technological-university-hyderabad",
+      "curatedName": "Jawaharlal Nehru Technological University Hyderabad",
+      "curatedState": "Telangana",
+      "aisheCode": "U-0017",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
