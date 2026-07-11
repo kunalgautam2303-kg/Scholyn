@@ -6,12 +6,12 @@ Last synchronized: 11 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,616
+- Institution source records: 1,619
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
-- Official-page institution enrichment records completed: 16 across AIIMS packs 1-2 and national enrichment packs 1-2
-- Latest national pack: Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University
+- Official-page institution enrichment records completed: 19 across AIIMS packs 1-2 and national enrichment packs 1-3
+- Latest national pack: Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -128,14 +128,19 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 16 reviewed official-page institution enrichments
+- 19 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 23
+- Runtime detail fallback through institute batch 24
 - National official-page pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National official-page pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
+- National official-page pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
+
+Source exception:
+
+- AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted.
 
 Active execution queue:
 
