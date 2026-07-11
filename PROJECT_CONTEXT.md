@@ -33,7 +33,7 @@ Public without login:
 - Career Library
 - Career detail pages
 - Exam Library
-- Course discovery pages
+- Approved Course Library pages
 - College, university, and institute directory
 - Approved public SEO pages
 
@@ -96,6 +96,24 @@ universities/index.html and universities/details.html
 
 `data/universities.json` is the generated master source. Source batches remain editable staging files.
 
+Course architecture:
+
+```text
+explicit programme evidence in curated institutions
+↓
+scripts/build-course-candidate-registry.mjs
+↓
+data/course-candidates.json (internal only)
+↓
+editorial and official-source verification
+↓
+data/courses.json (approved public catalogue)
+↓
+approved generated course pages and sitemap URLs
+```
+
+`data/course-candidates.json` is never a public catalogue. Every candidate must remain draft, non-indexable and publication-ineligible until every required verification field passes. Broad streams, generic labels and inferred course names must not be promoted automatically.
+
 ## Content Completeness Standard
 
 No thin page should be published. Career, exam, college, university, institute, and course pages must pass the content standard in:
@@ -109,6 +127,8 @@ Career pages must cover overview, eligibility, subjects, pathway, degrees, entra
 Exam pages must cover overview, eligibility, dates, syllabus, pattern, application, fees, preparation, cutoffs, counselling, participating institutions, mistakes, FAQs, and official sources.
 
 College, university, and institute pages must cover overview, courses, eligibility, admissions, exams accepted, fees where verified, scholarships, location, accreditation, placements with source context, facilities, comparisons, FAQs, and official links.
+
+Course pages must cover a clearly defined qualification, eligibility, duration, curriculum, admissions, examinations, current official fee context, institutions, career outcomes, salary context, future scope, FAQs, primary sources, last review and next review. Degree families must be split or explicitly framed so users are not misled by combined or ambiguous labels.
 
 ## Institution Coverage Goal
 
@@ -154,11 +174,13 @@ Never publish estimated fees, guessed seats, outdated admission dates, or unsour
 - Use reusable functions.
 - Keep SEO pages generated from approved data.
 - Do not include draft/noindex/source-limited records in public sitemap files.
+- Do not expose internal course candidates through public loaders, pages, search indexes or sitemaps.
 
 ## Build Commands
 
 ```bash
 npm run data:universities
+npm run data:courses:candidates
 npm run seo:build
 npm run seo:validate
 npm run build
@@ -166,10 +188,13 @@ npm run build
 
 `npm run data:universities` generates `data/universities.json` from institution override batches.
 
+`npm run data:courses:candidates` regenerates and validates the internal candidate registry. It does not approve or publish courses.
+
 ## Current Development Priority
 
-1. Complete national institution registry in batches.
-2. Verify courses, admissions, and fees from official sources.
-3. Generate the master institution data file.
-4. Publish only complete pages.
-5. Expand careers, exams, and courses under the same completeness standard.
+1. Keep protected data, course-candidate, SEO, crawl, site, syntax and test gates green.
+2. Complete official-source enrichment for the five P1 course candidates without publishing incomplete pages.
+3. Continue exact-match AISHE-to-curated institution enrichment.
+4. Complete residual regulator and specialised institution coverage.
+5. Publish only complete institution and course pages.
+6. Expand careers, exams, comparisons and authenticated workspaces under the same completeness and privacy standards.

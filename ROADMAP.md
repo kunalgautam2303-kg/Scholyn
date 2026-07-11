@@ -1,6 +1,6 @@
 # Scholyn Roadmap
 
-Last synchronized: 10 July 2026
+Last synchronized: 11 July 2026
 
 ## Current production snapshot
 
@@ -24,6 +24,16 @@ Last synchronized: 10 July 2026
 
 The AISHE count is intentionally separate from the curated Scholyn count. Registry identity coverage is not equivalent to programme, recognition, admission, fee or outcome verification.
 
+### Course Library foundation
+
+- Approved public courses: 0
+- Internal course candidates: 37
+- Rejected generic or unsupported labels: 124
+- Candidate priorities: P1 5, P2 8, P3 24
+- Public candidate pages: 0
+- Candidate sitemap entries: 0
+- Publication status: every candidate remains draft, non-indexable and ineligible until the complete official-source and content standard passes
+
 ### Platform and release controls
 
 - AppDeploy access hub: deployed and QA-passed
@@ -32,17 +42,19 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 - Firebase writes: authenticated owner-scoped
 - Rendered public-page depth gate: active
 - Data, SEO, crawl, site, JavaScript and test release gates: active
+- Course candidate generation and validation: active in the production SEO build
 
 ## Priority order
 
-1. Keep all data, AISHE, SEO, crawl, site, syntax and test release gates green.
-2. Convert high-value registry identities into enriched curated records using current official sources.
-3. Complete residual regulator and specialised-university coverage where AISHE alone is insufficient.
-4. Complete Career Library and Exam Library quality expansion.
-5. Build Course Library and comparison pages.
-6. Complete Firebase profiles, phone verification and role-based workspaces.
-7. Build student, school and school-counsellor workflows.
-8. Add psychometric assessment, recommendation and payment systems only after evidence, privacy and quality controls are ready.
+1. Keep all data, AISHE, course-candidate, SEO, crawl, site, syntax and test release gates green.
+2. Complete official-source enrichment for the highest-priority course candidates without publishing thin pages.
+3. Convert high-value registry identities into enriched curated records using current official sources.
+4. Complete residual regulator and specialised-university coverage where AISHE alone is insufficient.
+5. Complete Career Library and Exam Library quality expansion.
+6. Build verified Course Library pages and comparison pages.
+7. Complete Firebase profiles, phone verification and role-based workspaces.
+8. Build student, school and school-counsellor workflows.
+9. Add psychometric assessment, recommendation and payment systems only after evidence, privacy and quality controls are ready.
 
 ## Sprint 1 — Foundation and Homepage
 
@@ -128,6 +140,8 @@ Completed:
 - Off-main-thread AISHE parsing and search with capped results
 - No AISHE-only SEO pages or sitemap publication
 - Reproducible AISHE refresh and compact-manifest promotion workflow
+- Exact-match AISHE-to-curated enrichment queue
+- Eight AIIMS profiles enriched from current institute and admission-route sources
 
 Pending:
 
@@ -143,16 +157,29 @@ Pending:
 
 ## Sprint 6 — Course Library
 
-Status: Pending.
+Status: Foundation merged; public catalogue remains intentionally empty pending verification.
 
-Required work:
+Completed foundation:
 
-- Permanent course URLs and structured course records
-- Eligibility, duration, subjects and admission process
-- Entrance exams and institutions offering the course
-- Fees with official sources
-- Career options, salary context, future scope and FAQs
-- Career-course-exam-institution relationship graph
+- Separate approved public catalogue at `data/courses.json`
+- Generated internal candidate registry at `data/course-candidates.json`
+- Operations summary at `data/course-candidate-summary.json`
+- 37 evidence-backed internal candidates derived from explicit institution programme fields
+- Generic and unsupported label rejection
+- Draft, noindex and publication-ineligible controls for every candidate
+- Zero candidate entity pages and zero candidate sitemap entries
+- Candidate generation, validation, deterministic output and regression tests in protected builds
+
+Next publication work:
+
+- Verify the five P1 candidates first: BSc (Hons) Nursing, MBBS, PhD in Design, MDS and MSc Nursing
+- Split degree families into clear course/specialisation records where required
+- Add permanent course URLs only after approval
+- Complete eligibility, duration, curriculum and admission process from official sources
+- Link current entrance exams and verified institutions offering each course
+- Add official fee context without estimates
+- Add career options, salary context, future scope and FAQs with source/date boundaries
+- Build the career-course-exam-institution relationship graph
 
 ## Sprint 7 — Student Workspace
 
@@ -224,12 +251,13 @@ Completed:
 - Operations reports for freshness, internal links and indexing priority
 - Rendered visible-word depth validation for public career, exam and institution pages
 - Explicit rule preventing AISHE registry identities from entering entity pages or sitemaps
+- Explicit rule preventing internal course candidates from entering public pages or sitemaps
 
 Pending:
 
 - Search Console data ingestion and weekly review
 - Orphan-page and weak-intent remediation
-- Complete course, question and comparison URL generation
+- Approved course, question and comparison URL generation
 - Freshness review of time-sensitive exam and admission content
 - Structured-data expansion and rendered-page quality monitoring
 

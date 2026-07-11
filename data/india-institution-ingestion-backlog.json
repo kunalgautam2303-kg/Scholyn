@@ -1,6 +1,6 @@
 {
   "status": "active",
-  "version": "2026-07-10-aishe-search-release",
+  "version": "2026-07-11-course-foundation-sync",
   "goal": "Build Scholyn towards coverage of every currently operating and officially recognised higher-education college, university and institute in India.",
   "rule": "Use official regulator, government, university and institute sources. Public discovery records remain source-limited until programmes, admissions, fees, accreditation, intake and outcomes are verified from current primary sources.",
   "currentCuratedRegistrySnapshot": {
@@ -28,13 +28,14 @@
   "phases": [
     {"phase":1,"name":"National registry base","status":"aishe-compact-search-active-curated-master-in-progress","target":"Maintain national AISHE identity search while expanding curated UGC and regulator-backed records."},
     {"phase":2,"name":"Universities first","status":"in-progress","target":"Complete residual central, state, private, deemed-to-be, open and specialised universities."},
-    {"phase":3,"name":"National institute groups","status":"major-groups-added-source-limited","target":"Maintain IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, NLU, SPA, FDDI, NIPER, ICAR and related groups."},
+    {"phase":3,"name":"National institute groups","status":"major-groups-added-source-limited-eight-aiims-enriched","target":"Maintain and enrich IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, NLU, SPA, FDDI, NIPER, ICAR and related groups."},
     {"phase":4,"name":"Technical and professional colleges","status":"coa-india-identity-complete-abvmu-mbbs-identity-complete-nmc-and-other-regulators-in-progress","target":"NMC, BCI, PCI, INC, DCI, COA, NCTE, AICTE, ICAR and state professional bodies."},
-    {"phase":5,"name":"Affiliated colleges by state","status":"national-identity-search-active-curated-enrichment-queued","target":"Use AISHE identities plus current university and regulator sources to enrich affiliated colleges without creating thin public pages."},
+    {"phase":5,"name":"Affiliated colleges by state","status":"national-identity-search-active-exact-match-enrichment-queue-active","target":"Use AISHE identities plus current university and regulator sources to enrich affiliated colleges without creating thin public pages."},
     {"phase":6,"name":"Publication quality and enrichment","status":"ongoing","target":"Official websites, programmes, eligibility, admissions, fees, scholarships, accreditation, outcomes and review dates."}
   ],
   "completedRegistryLayers": [
     {"name":"AISHE national compact identity search","count":71841,"auditFile":"data/aishe/search-manifest.json","status":"registry-only-search-active"},
+    {"name":"AISHE-to-curated exact-match enrichment queue","count":1558,"auditFile":"data/aishe/enrichment-queue.json","status":"active-no-automatic-publication"},
     {"name":"Central Universities","count":57,"auditFile":"data/central-university-coverage-audit.json"},
     {"name":"IIT","count":23,"auditFile":"data/iit-coverage-audit.json"},
     {"name":"NIT","count":31,"auditFile":"data/nit-coverage-audit.json"},
@@ -42,6 +43,7 @@
     {"name":"IIM","count":21,"auditFile":"data/iim-coverage-audit.json"},
     {"name":"IISER","count":7,"auditFile":"data/iiser-coverage-audit.json"},
     {"name":"AIIMS","count":20,"auditFile":"data/aiims-coverage-audit.json"},
+    {"name":"AIIMS official-source enrichment packs 1-2","count":8,"status":"source-limited-current-official-routes-added"},
     {"name":"NIFT","count":19,"auditFile":"data/nift-coverage-audit.json"},
     {"name":"NID","count":7,"auditFile":"data/nid-coverage-audit.json"},
     {"name":"National Law Universities","count":27,"auditFile":"data/nlu-coverage-audit.json"},
@@ -64,6 +66,7 @@
   ],
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
+    "data/aishe/enrichment-queue.json",
     "data/institution-overrides.json",
     "data/institution-overrides-design-batch-1.json through batch-10.json",
     "data/institution-overrides-universities-batch-1.json through batch-20.json",
@@ -74,11 +77,11 @@
     "data/institution-overrides-medical-colleges-batch-13-canonical-migrations.json",
     "data/institution-overrides-law-colleges-batch-1.json through batch-3.json plus the Tamil Nadu companion file",
     "data/institution-overrides-architecture-institutions-batch-1.json through batch-9.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-19.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-21.json"
   ],
   "nextBatches": [
-    "Build an AISHE-to-curated enrichment queue using exact AISHE code, official website host and verified name-state identity matches",
-    "Prioritise high-demand institutions and institutions already linked from career, exam and course pathways",
+    "Continue exact-match AISHE-to-curated enrichment from the active operations queue, prioritising records already linked from career, exam and course pathways",
+    "Complete current official-source institution evidence for the five P1 course candidates without treating candidate labels as approved public courses",
     "NMC residual curated pack outside completed ABVMU Uttar Pradesh coverage, using current NMC and state authority sources",
     "Public state university residual verification pack for northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science universities",
     "UGC private university residual pack for remaining northeastern and state-specific universities",
@@ -94,12 +97,13 @@
     "AISHE compact validation checks all 71,841 rows, category totals, unique codes, URL safety, freshness and registry-only publication controls on every build.",
     "AISHE search runs in a Web Worker, requires at least two query characters and returns no more than 100 result objects to the page.",
     "AISHE-only records never generate Scholyn entity pages or sitemap entries and never replace curated records.",
+    "The AISHE enrichment queue uses exact code, official host or exact normalized name-state signals and never auto-publishes data.",
     "COA India-only undergraduate identity coverage is locked at 360 records across nine packs, excluding two documented Dubai rows.",
     "COA pack 1 has an independent official serial-to-code sequence and regression test.",
     "ABVMU Uttar Pradesh MBBS identity coverage is complete at 60 source records across packs 11 and 12.",
     "Four duplicate Uttar Pradesh medical slugs are retained only as non-public migration markers with explicit canonical replacements.",
     "Institution validation checks duplicate public names against the final effective merged state while preserving source-row schema validation.",
-    "Runtime detail fallback covers medical packs 1-12, all current law packs and COA packs 1-9.",
+    "Runtime detail fallback covers medical packs 1-12, all current law packs, COA packs 1-9 and institute enrichment packs through batch 21.",
     "Generated-output synchronization, SEO validation, crawl validation, rendered depth, site integrity, JavaScript syntax and automated tests are separate named release gates.",
     "Production browser authentication fails closed without Firebase and authenticated data writes remain owner-scoped.",
     "Blocked official sources require a dated audit and must never be replaced by an aggregator as regulator evidence.",
