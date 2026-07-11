@@ -1,0 +1,38 @@
+{
+  "status": "official-source-enriched-awaiting-final-validation",
+  "reviewedAt": "2026-07-11",
+  "validationRetriggeredAt": "2026-07-11T16:44:37+05:30",
+  "nextReviewAt": "2027-01-11",
+  "sourceFile": "data/institution-overrides-institutes-batch-25.json",
+  "recordCount": 1,
+  "institutions": [
+    "bml-munjal-university"
+  ],
+  "officialHosts": {
+    "bml-munjal-university": "bmu.edu.in"
+  },
+  "publicationBoundary": {
+    "feesPublished": false,
+    "approvedIntakePublished": false,
+    "seatMatrixPublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementRatesPublished": false,
+    "salaryClaimsPublished": false,
+    "outcomesPublished": false,
+    "rule": "Programme families and official source links may be published. Current numeric fees, intake, seats, cut-offs, rankings, placement rates, salaries and outcomes require a separately reviewed dated source."
+  },
+  "sourceExceptions": [
+    "AIIMS Rajkot remained outside this pack because its institution-owned website was not reliably retrievable during the review window; no secondary source was substituted.",
+    "Cotton University and Damodaram Sanjivayya National Law University were retained in the queue for a later pack so their current admissions, scholarship, facility and contact routes can be reviewed together without relying on secondary summaries."
+  ],
+  "qualityChecks": [
+    "one existing canonical institution ID",
+    "verified institution-owned website host",
+    "institution-owned programme, admission, scholarship, fee-source, recognition, facility and contact routes",
+    "dated review controls present",
+    "no volatile numeric claims copied into Scholyn",
+    "runtime fallback extended through institute batch 25",
+    "protected workflows retriggered without workflow-file changes"
+  ]
+}

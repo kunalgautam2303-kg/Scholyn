@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T03:21:12.731Z",
+    "generatedAt": "2026-07-11T09:20:55.617Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -53,6 +53,7 @@
       "institution-overrides-institutes-batch-22.json",
       "institution-overrides-institutes-batch-23.json",
       "institution-overrides-institutes-batch-24.json",
+      "institution-overrides-institutes-batch-25.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -122,6 +123,7 @@
       "avantika-university",
       "baba-raghav-das-medical-college-gorakhpur",
       "bikash-bharati-law-college",
+      "bml-munjal-university",
       "deenbandhu-chhotu-ram-university-of-science-and-technology",
       "dr-ambedkar-government-law-college-chennai",
       "faculty-of-law-aligarh-muslim-university",
@@ -6415,7 +6417,7 @@
       "state": "Haryana",
       "country": "India",
       "officialWebsite": "https://www.bmu.edu.in/",
-      "sourceUrl": "https://www.bmu.edu.in/",
+      "sourceUrl": "https://www.bmu.edu.in/programmes/",
       "streams": [
         "Engineering",
         "Management",
@@ -6429,9 +6431,94 @@
         "JEE Main where applicable",
         "CUET where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "BML Munjal University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "BML Munjal University Programmes",
+      "admissionsWebsite": "https://www.bmu.edu.in/admission/",
+      "admissionsWebsiteLabel": "BML Munjal University Admissions",
+      "feeSource": "https://www.bmu.edu.in/fees/",
+      "programs": [
+        "Bachelor of Technology programmes",
+        "Bachelor of Business Administration and BBA Honours programmes",
+        "Integrated Bachelor of Business Administration and Master of Business Administration",
+        "Bachelor of Commerce Honours",
+        "Master of Business Administration",
+        "Bachelor of Arts and Bachelor of Laws Honours",
+        "Bachelor of Business Administration and Bachelor of Laws Honours",
+        "Bachelor of Laws",
+        "Bachelor of Arts Honours programmes in sociology, psychology, economics, literature and history",
+        "Master of Arts in Public Policy",
+        "Doctor of Philosophy programmes",
+        "Executive education programmes"
+      ],
+      "admissionProcess": "The official university admissions pages publish programme-specific application routes, eligibility guidance, selection information, new-student information and the current application portal. Applicants must recheck the current programme page, admissions instructions, fee page and scholarship terms before submitting an application.",
+      "scholarships": [
+        "The university publishes programme-linked scholarship information through its official scholarships page. Applicants must verify the current award criteria, continuation conditions and deadlines directly with the university."
+      ],
+      "accreditation": [
+        "The university publishes recognition, approval, mandatory disclosure, IQAC and NAAC information through its official website."
+      ],
+      "facilities": [
+        "Residential campus and hostel information",
+        "Central library and digital resources",
+        "Engineering and technology learning facilities",
+        "Management, law and liberal-studies academic facilities",
+        "Sports and student clubs",
+        "Innovation, incubation and entrepreneurship support",
+        "Collaborative and experiential learning spaces"
+      ],
+      "contact": {
+        "phone": "18001036888",
+        "email": "info@bmu.edu.in",
+        "admissionsEmail": "admissions@bmu.edu.in",
+        "sourceUrl": "https://www.bmu.edu.in/contact-us/"
+      },
+      "officialLinks": [
+        {
+          "name": "Programmes",
+          "url": "https://www.bmu.edu.in/programmes/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://www.bmu.edu.in/admission/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Scholarships",
+          "url": "https://www.bmu.edu.in/scholarships/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Official Fee Source",
+          "url": "https://www.bmu.edu.in/fees/",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Recognition and Approval",
+          "url": "https://www.bmu.edu.in/recognition-approval/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://www.bmu.edu.in/library/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Campus Life",
+          "url": "https://www.bmu.edu.in/campus-life/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.bmu.edu.in/contact-us/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "bms-college-of-architecture-design-and-planning",

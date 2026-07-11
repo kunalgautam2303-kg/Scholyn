@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T03:21:12.731Z",
+  "generatedAt": "2026-07-11T09:20:55.617Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 595,
-    "scholarships": 589,
-    "contactOrLocationDetails": 583,
-    "facilities": 581,
-    "nextReviewAt": 581,
-    "officialAdmissionsLink": 572,
-    "admissionProcess": 571,
-    "coursesOrProgrammes": 571,
-    "accreditationOrApproval": 386,
+    "officialFeeSource": 594,
+    "scholarships": 588,
+    "contactOrLocationDetails": 582,
+    "facilities": 580,
+    "nextReviewAt": 580,
+    "officialAdmissionsLink": 571,
+    "admissionProcess": 570,
+    "coursesOrProgrammes": 570,
+    "accreditationOrApproval": 385,
     "officialWebsite": 239
   },
   "finalization": {
@@ -87,32 +87,6 @@
       "curatedName": "Binod Bihari Mahto Koyalanchal University",
       "curatedState": "Jharkhand",
       "aisheCode": "U-0978",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "bml-munjal-university",
-      "curatedName": "BML Munjal University",
-      "curatedState": "Haryana",
-      "aisheCode": "U-0735",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "Jawaharlal Nehru Technological University Hyderabad",
       "curatedState": "Telangana",
       "aisheCode": "U-0017",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jawaharlal-nehru-technological-university-kakinada",
+      "curatedName": "Jawaharlal Nehru Technological University Kakinada",
+      "curatedState": "Andhra Pradesh",
+      "aisheCode": "U-0015",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

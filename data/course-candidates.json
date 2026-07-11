@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T03:21:12.731Z",
+    "generatedAt": "2026-07-11T09:20:55.617Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 125,
+    "candidateCount": 131,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -399,6 +399,100 @@
         }
       ],
       "priorityScore": 93,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "aliases": [
+        "Master of Business Administration programmes"
+      ],
+      "normalizedKey": "master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 5,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://ahduni.edu.in/",
+        "https://astu.ac.in/",
+        "https://www.asbm.ac.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 87,
       "priorityTier": "P1",
       "reviewStatus": "draft",
       "indexable": false,
@@ -921,34 +1015,24 @@
       ]
     },
     {
-      "id": "master-of-business-administration",
-      "name": "Master of Business Administration",
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
       "aliases": [
-        "Master of Business Administration programmes"
+        "Bachelor of Technology programmes"
       ],
-      "normalizedKey": "master of business administration",
+      "normalizedKey": "bachelor of technology",
       "specificity": "named-course",
       "institutionCount": 4,
       "evidenceCount": 4,
       "verifiedWebsiteCount": 4,
       "sourceUrlCount": 4,
       "sourceUrls": [
-        "https://acu.edu.in/",
         "https://ahduni.edu.in/",
         "https://astu.ac.in/",
-        "https://www.asbm.ac.in/"
+        "https://atlasuniversity.edu.in/",
+        "https://www.bmu.edu.in/"
       ],
       "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
         {
           "id": "ahmedabad-university",
           "name": "Ahmedabad University",
@@ -960,22 +1044,32 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
-          "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
           "id": "assam-science-and-technology-university",
           "name": "Assam Science and Technology University",
           "state": "Assam",
           "city": "Guwahati",
           "type": "State University",
           "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1170,78 +1264,6 @@
       ]
     },
     {
-      "id": "bachelor-of-technology",
-      "name": "Bachelor of Technology",
-      "aliases": [
-        "Bachelor of Technology programmes"
-      ],
-      "normalizedKey": "bachelor of technology",
-      "specificity": "named-course",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "sourceUrlCount": 3,
-      "sourceUrls": [
-        "https://ahduni.edu.in/",
-        "https://astu.ac.in/",
-        "https://atlasuniversity.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
-          "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "assam-science-and-technology-university",
-          "name": "Assam Science and Technology University",
-          "state": "Assam",
-          "city": "Guwahati",
-          "type": "State University",
-          "sourceUrl": "https://astu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "atlas-skilltech-university",
-          "name": "ATLAS SkillTech University",
-          "state": "Maharashtra",
-          "city": "Mumbai",
-          "type": "State Private University",
-          "sourceUrl": "https://atlasuniversity.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 60,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "master-of-technology",
       "name": "Master of Technology",
       "aliases": [
@@ -1314,6 +1336,67 @@
       ]
     },
     {
+      "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
+      "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
+      "aliases": [
+        "Bachelor of Arts and Bachelor of Laws Honours"
+      ],
+      "normalizedKey": "bachelor of arts and bachelor of laws honours",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-business-administration",
       "name": "Bachelor of Business Administration",
       "aliases": [
@@ -1347,6 +1430,128 @@
           "city": "Mumbai",
           "type": "State Private University",
           "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-business-administration-and-bachelor-of-laws-honours",
+      "name": "Bachelor of Business Administration and Bachelor of Laws (Honours)",
+      "aliases": [
+        "Bachelor of Business Administration and Bachelor of Laws Honours"
+      ],
+      "normalizedKey": "bachelor of business administration and bachelor of laws honours",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-commerce-honours",
+      "name": "Bachelor of Commerce (Honours)",
+      "aliases": [
+        "Bachelor of Commerce Honours"
+      ],
+      "normalizedKey": "bachelor of commerce honours",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://ahduni.edu.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2261,26 +2466,26 @@
       ]
     },
     {
-      "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
-      "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
+      "id": "bachelor-of-arts-honours-programmes-in-sociology-psychology-economics-literature-and-history",
+      "name": "Bachelor of Arts Honours programmes in sociology, psychology, economics, literature and history",
       "aliases": [],
-      "normalizedKey": "bachelor of arts and bachelor of laws honours",
+      "normalizedKey": "bachelor of arts honours programmes in sociology psychology economics literature and history",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://www.asbm.ac.in/"
+        "https://www.bmu.edu.in/"
       ],
       "institutions": [
         {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
           "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
+          "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2597,26 +2802,28 @@
       ]
     },
     {
-      "id": "bachelor-of-business-administration-and-bachelor-of-laws-honours",
-      "name": "Bachelor of Business Administration and Bachelor of Laws (Honours)",
-      "aliases": [],
-      "normalizedKey": "bachelor of business administration and bachelor of laws honours",
+      "id": "bachelor-of-business-administration-and-bba-honours",
+      "name": "Bachelor of Business Administration and BBA Honours",
+      "aliases": [
+        "Bachelor of Business Administration and BBA Honours programmes"
+      ],
+      "normalizedKey": "bachelor of business administration and bba honours",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://www.asbm.ac.in/"
+        "https://www.bmu.edu.in/"
       ],
       "institutions": [
         {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
           "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
+          "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2761,54 +2968,6 @@
           "city": "Bhubaneswar",
           "type": "State Private University",
           "sourceUrl": "https://www.asbm.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-commerce-honours",
-      "name": "Bachelor of Commerce (Honours)",
-      "aliases": [],
-      "normalizedKey": "bachelor of commerce honours",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://ahduni.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
-          "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -3243,6 +3402,54 @@
           "city": "Mandi",
           "type": "State Health Sciences University",
           "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-laws",
+      "name": "Bachelor of Laws",
+      "aliases": [],
+      "normalizedKey": "bachelor of laws",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -4577,6 +4784,56 @@
       ]
     },
     {
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "aliases": [
+        "Doctor of Philosophy programmes"
+      ],
+      "normalizedKey": "doctor of philosophy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "five-year-integrated-bachelor-of-arts-and-bachelor-of-laws",
       "name": "Five-year integrated Bachelor of Arts and Bachelor of Laws",
       "aliases": [],
@@ -4599,6 +4856,54 @@
           "sourceUrl": "https://bblc.co.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-09"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "integrated-bachelor-of-business-administration-and-master-of-business-administration",
+      "name": "Integrated Bachelor of Business Administration and Master of Business Administration",
+      "aliases": [],
+      "normalizedKey": "integrated bachelor of business administration and master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 33,
@@ -4935,6 +5240,54 @@
           "city": "Bhubaneswar",
           "type": "State Private University",
           "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-arts-in-public-policy",
+      "name": "Master of Arts in Public Policy",
+      "aliases": [],
+      "normalizedKey": "master of arts in public policy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
