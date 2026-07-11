@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-07-11
+
+### Added
+
+- Added `data/mbbs-course-official-source-evidence-pack-1.json` as the first internal P1 Course Library evidence pack.
+- Recorded current official NTA NEET (UG), MCC undergraduate counselling and AIIMS Examinations authority sources with explicit recheck boundaries.
+- Added regression tests that keep MBBS draft, non-indexable and outside `data/courses.json` until the complete publication standard passes.
+
+### Quality boundaries
+
+- No MBBS fee, intake, cut-off, ranking, placement, salary, bond, stipend or outcome value was introduced.
+- Duration, curriculum, eligibility, current-cycle counselling details, official fees, outcomes, salary context, future scope and FAQs remain unresolved.
+- No aggregator was used as examination, counselling, regulator or institution evidence.
+
 ## 2026-07-10
 
 ### Added

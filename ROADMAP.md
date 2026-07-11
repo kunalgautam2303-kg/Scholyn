@@ -32,6 +32,7 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 - Candidate priorities: P1 5, P2 8, P3 24
 - Public candidate pages: 0
 - Candidate sitemap entries: 0
+- MBBS P1 evidence pack 1 records current NTA NEET (UG), MCC counselling and AIIMS Examinations authority sources; MBBS remains incomplete and non-public
 - Publication status: every candidate remains draft, non-indexable and ineligible until the complete official-source and content standard passes
 
 ### Platform and release controls
@@ -169,10 +170,12 @@ Completed foundation:
 - Draft, noindex and publication-ineligible controls for every candidate
 - Zero candidate entity pages and zero candidate sitemap entries
 - Candidate generation, validation, deterministic output and regression tests in protected builds
+- MBBS official-source evidence pack 1 with current NTA, MCC and AIIMS authority sources and regression-locked publication boundaries
 
 Next publication work:
 
-- Verify the five P1 candidates first: BSc (Hons) Nursing, MBBS, PhD in Design, MDS and MSc Nursing
+- Complete unresolved MBBS fields: current NMC curriculum/regulation source, eligibility, duration, curriculum, current-cycle counselling details, official fees, final institution verification, outcomes, salary context, future scope and FAQs
+- Verify the remaining four P1 candidates: BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing
 - Split degree families into clear course/specialisation records where required
 - Add permanent course URLs only after approval
 - Complete eligibility, duration, curriculum and admission process from official sources

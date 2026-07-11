@@ -1,6 +1,6 @@
 {
   "status": "active",
-  "version": "2026-07-11-course-foundation-sync",
+  "version": "2026-07-11-mbbs-evidence-pack-1",
   "goal": "Build Scholyn towards coverage of every currently operating and officially recognised higher-education college, university and institute in India.",
   "rule": "Use official regulator, government, university and institute sources. Public discovery records remain source-limited until programmes, admissions, fees, accreditation, intake and outcomes are verified from current primary sources.",
   "currentCuratedRegistrySnapshot": {
@@ -24,6 +24,20 @@
     "seoEntityPages": 0,
     "sitemapEntries": 0,
     "note": "AISHE identity-search counts are separate from the curated Scholyn master and must not be combined with it."
+  },
+  "courseEvidenceStatus": {
+    "approvedPublicCourses": 0,
+    "internalCourseCandidates": 37,
+    "rejectedGenericOrUnsupportedLabels": 124,
+    "mbbsEvidencePack": {
+      "status": "official-source-evidence-in-progress",
+      "auditFile": "data/mbbs-course-official-source-evidence-pack-1.json",
+      "officialAuthoritiesRecorded": 3,
+      "publicationEligible": false,
+      "indexable": false,
+      "nextReviewAt": "2026-08-11",
+      "remainingWork": "Current NMC curriculum or regulation source, eligibility, duration, curriculum, current-cycle counselling details, official fees, final institution verification, outcomes, salary context, future scope and FAQs."
+    }
   },
   "phases": [
     {"phase":1,"name":"National registry base","status":"aishe-compact-search-active-curated-master-in-progress","target":"Maintain national AISHE identity search while expanding curated UGC and regulator-backed records."},
@@ -80,8 +94,9 @@
     "data/institution-overrides-institutes-batch-1.json through batch-21.json"
   ],
   "nextBatches": [
+    "Complete unresolved MBBS evidence fields without promoting the candidate to the public catalogue",
     "Continue exact-match AISHE-to-curated enrichment from the active operations queue, prioritising records already linked from career, exam and course pathways",
-    "Complete current official-source institution evidence for the five P1 course candidates without treating candidate labels as approved public courses",
+    "Complete current official-source institution evidence for BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing without treating candidate labels as approved public courses",
     "NMC residual curated pack outside completed ABVMU Uttar Pradesh coverage, using current NMC and state authority sources",
     "Public state university residual verification pack for northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science universities",
     "UGC private university residual pack for remaining northeastern and state-specific universities",
@@ -107,6 +122,7 @@
     "Generated-output synchronization, SEO validation, crawl validation, rendered depth, site integrity, JavaScript syntax and automated tests are separate named release gates.",
     "Production browser authentication fails closed without Firebase and authenticated data writes remain owner-scoped.",
     "Blocked official sources require a dated audit and must never be replaced by an aggregator as regulator evidence.",
+    "Course evidence packs remain internal, non-indexable and publication-ineligible until every required course field passes current official-source review.",
     "Source-limited records must not publish unverified approval, intake, fee, ranking, placement, bond, stipend or outcome claims."
   ]
 }

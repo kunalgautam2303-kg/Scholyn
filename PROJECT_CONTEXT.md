@@ -105,7 +105,7 @@ scripts/build-course-candidate-registry.mjs
 ↓
 data/course-candidates.json (internal only)
 ↓
-editorial and official-source verification
+course-specific official-source evidence packs and editorial verification
 ↓
 data/courses.json (approved public catalogue)
 ↓
@@ -113,6 +113,8 @@ approved generated course pages and sitemap URLs
 ```
 
 `data/course-candidates.json` is never a public catalogue. Every candidate must remain draft, non-indexable and publication-ineligible until every required verification field passes. Broad streams, generic labels and inferred course names must not be promoted automatically.
+
+Course-specific evidence packs may record partial verified claims and unresolved fields. They must set `publicationEligible` and `indexable` to false, use only official authorities, include review dates, preserve volatility boundaries, and never create public pages or sitemap entries by themselves. The first such pack is `data/mbbs-course-official-source-evidence-pack-1.json`.
 
 ## Content Completeness Standard
 
@@ -152,6 +154,8 @@ Use official or regulator sources for final facts. Preferred sources include AIS
 
 Never publish estimated fees, guessed seats, outdated admission dates, or unsourced placement claims.
 
+For volatile exam, admission and counselling facts, record the source page's review date and require a recheck before publication. A current authority homepage can establish who owns a process, but it must not be used to infer an unpublished schedule, seat matrix, fee, cut-off or eligibility rule.
+
 ## UI Rules
 
 - Use modern SaaS-style UI.
@@ -174,7 +178,7 @@ Never publish estimated fees, guessed seats, outdated admission dates, or unsour
 - Use reusable functions.
 - Keep SEO pages generated from approved data.
 - Do not include draft/noindex/source-limited records in public sitemap files.
-- Do not expose internal course candidates through public loaders, pages, search indexes or sitemaps.
+- Do not expose internal course candidates or partial course evidence packs through public loaders, pages, search indexes or sitemaps.
 
 ## Build Commands
 

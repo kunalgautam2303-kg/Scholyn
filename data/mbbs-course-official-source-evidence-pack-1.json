@@ -1,0 +1,93 @@
+{
+  "status": "official-source-evidence-in-progress",
+  "courseId": "mbbs",
+  "courseName": "MBBS",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2026-08-11",
+  "candidateSource": "data/course-candidates.json",
+  "approvedCatalogue": "data/courses.json",
+  "publicationEligible": false,
+  "indexable": false,
+  "sourceAuthorities": [
+    {
+      "name": "National Testing Agency — NEET (UG)",
+      "sourceUrl": "https://neet.nta.nic.in/",
+      "sourceLastUpdated": "2026-07-07",
+      "authorityType": "official-examination-authority",
+      "verifiedClaim": "For the 2026 cycle, NEET (UG) is the common and uniform entrance test for admission to undergraduate medical education in medical institutions.",
+      "volatile": true,
+      "recheckBeforePublication": true
+    },
+    {
+      "name": "Medical Counselling Committee",
+      "sourceUrl": "https://mcc.nic.in/ug-medical-counselling/",
+      "sourceLastUpdated": "2026-07-08",
+      "authorityType": "official-counselling-authority",
+      "verifiedClaim": "MCC provides online undergraduate medical and dental seat-allotment services for the categories and institutions covered by its official counselling scope.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "The current Scholyn evidence pack does not copy a 2026 counselling schedule, seat matrix, round dates or category-specific seat claim. These must be verified from the applicable current-cycle MCC notice before publication."
+    },
+    {
+      "name": "AIIMS Examinations",
+      "sourceUrl": "https://www.aiimsexams.ac.in/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institution-examination-portal",
+      "verifiedClaim": "AIIMS Examinations is the official AIIMS New Delhi assessment and examination portal and links to academic-course and examination information.",
+      "volatile": false,
+      "recheckBeforePublication": true,
+      "boundary": "This portal does not replace current NTA or MCC notices for the MBBS entrance and counselling route."
+    }
+  ],
+  "candidateEvidence": {
+    "institutionCount": 7,
+    "evidenceCount": 7,
+    "sourceUrlCount": 7,
+    "evidenceBoundary": "Institution evidence is inherited from the generated internal candidate registry and institute-owned sources. Every institution offering claim must be rechecked against the final approved course record before publication."
+  },
+  "verifiedRequiredFields": [
+    "admissionProcess: national entrance route authority identified",
+    "entranceExams: current NEET (UG) authority identified",
+    "institutionsOffering: internal candidate evidence exists but remains publication-ineligible",
+    "primarySources: NTA, MCC and AIIMS official portals recorded",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "unverifiedRequiredFields": [
+    "courseOverview",
+    "eligibility",
+    "duration",
+    "curriculumOrSubjects",
+    "current 2026 counselling schedule and seat-allotment details",
+    "officialFeeSource",
+    "final institutionsOffering verification",
+    "careerOutcomes",
+    "salaryContext",
+    "futureScope",
+    "faqs",
+    "current NMC curriculum or regulation source"
+  ],
+  "publicationBoundary": {
+    "publicCourseRecordCreated": false,
+    "publicPageCreated": false,
+    "sitemapEntryCreated": false,
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "eligibilityPublished": false,
+    "durationPublished": false,
+    "curriculumPublished": false,
+    "rule": "This pack records partial primary-source evidence only. MBBS must remain draft, non-indexable and absent from the approved public catalogue until every required field is complete and the protected build is green."
+  },
+  "qualityChecks": [
+    "only official government, regulator, counselling or institute-owned sources are accepted",
+    "no aggregator is used as examination, counselling, regulator or institution evidence",
+    "no fee, intake, cut-off, ranking, placement, salary or outcome value is introduced",
+    "volatile 2026 entrance and counselling facts require recheck before publication",
+    "the generated MBBS candidate remains draft and non-indexable",
+    "data/courses.json remains unchanged until the complete publication standard passes"
+  ]
+}
