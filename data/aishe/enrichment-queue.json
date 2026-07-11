@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T16:50:16.156Z",
+  "generatedAt": "2026-07-11T17:05:16.717Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 588,
-    "scholarships": 582,
-    "contactOrLocationDetails": 576,
-    "facilities": 574,
-    "nextReviewAt": 574,
-    "officialAdmissionsLink": 565,
-    "admissionProcess": 564,
-    "coursesOrProgrammes": 564,
-    "accreditationOrApproval": 379,
+    "officialFeeSource": 586,
+    "scholarships": 580,
+    "contactOrLocationDetails": 574,
+    "facilities": 572,
+    "nextReviewAt": 572,
+    "officialAdmissionsLink": 563,
+    "admissionProcess": 562,
+    "coursesOrProgrammes": 562,
+    "accreditationOrApproval": 377,
     "officialWebsite": 239
   },
   "matched": [
@@ -203,78 +203,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://dmu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "dharmashastra-national-law-university",
-      "curatedName": "Dharmashastra National Law University",
-      "curatedState": "Madhya Pradesh",
-      "curatedType": "National Law University",
-      "public": true,
-      "aisheCode": "U-0958",
-      "aisheName": "DHARMASHASTRA NATIONAL LAW UNIVERSITY",
-      "aisheState": "Madhya Pradesh",
-      "aisheDistrict": "Jabalpur",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.mpdnlu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "dr-br-ambedkar-national-law-university",
-      "curatedName": "Dr. B. R. Ambedkar National Law University",
-      "curatedState": "Haryana",
-      "curatedType": "National Law University",
-      "public": true,
-      "aisheCode": "U-1070",
-      "aisheName": "Dr. B.R Ambedkar National Law University",
-      "aisheState": "Haryana",
-      "aisheDistrict": "Sonipat",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://dbranlu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4685,6 +4613,60 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.dtu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "dharmashastra-national-law-university",
+      "curatedName": "Dharmashastra National Law University",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "National Law University",
+      "public": true,
+      "aisheCode": "U-0958",
+      "aisheName": "DHARMASHASTRA NATIONAL LAW UNIVERSITY",
+      "aisheState": "Madhya Pradesh",
+      "aisheDistrict": "Jabalpur",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.mpdnlu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "dr-br-ambedkar-national-law-university",
+      "curatedName": "Dr. B. R. Ambedkar National Law University",
+      "curatedState": "Haryana",
+      "curatedType": "National Law University",
+      "public": true,
+      "aisheCode": "U-1070",
+      "aisheName": "Dr. B.R Ambedkar National Law University",
+      "aisheState": "Haryana",
+      "aisheDistrict": "Sonipat",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://dbranlu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

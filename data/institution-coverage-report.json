@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-11T16:50:16.425Z",
+  "generatedAt": "2026-07-11T17:05:16.971Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 90,
-  "rawSourceRecordCount": 1626,
+  "sourceFileCount": 91,
+  "rawSourceRecordCount": 1628,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 66,
+  "duplicateIdCount": 68,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -488,6 +488,15 @@
       "batch": 28
     },
     {
+      "file": "institution-overrides-institutes-batch-29.json",
+      "count": 2,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-8",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 29
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -926,8 +935,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 14,
-    "source-limited": 1356
+    "official-source-enriched": 16,
+    "source-limited": 1354
   },
   "byIndexableFlag": {
     "public": 1416,
@@ -1194,11 +1203,25 @@
       ]
     },
     {
+      "id": "dharmashastra-national-law-university",
+      "sources": [
+        "institution-overrides-universities-batch-7.json",
+        "institution-overrides-institutes-batch-29.json"
+      ]
+    },
+    {
       "id": "dr-ambedkar-government-law-college-chennai",
       "sources": [
         "institution-overrides-law-colleges-batch-1.json",
         "institution-overrides-law-colleges-batch-2.json",
         "institution-overrides-law-colleges-batch-3.json"
+      ]
+    },
+    {
+      "id": "dr-br-ambedkar-national-law-university",
+      "sources": [
+        "institution-overrides-universities-batch-7.json",
+        "institution-overrides-institutes-batch-29.json"
       ]
     },
     {

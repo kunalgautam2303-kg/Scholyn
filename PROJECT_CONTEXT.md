@@ -60,12 +60,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,626
+- source rows: 1,628
 - canonical curated identities: 1,558
 - public records: 1,416
 - internal-only records: 142
-- duplicate source IDs merged: 66
-- reviewed official-page enrichments: 26
+- duplicate source IDs merged: 68
+- reviewed official-page enrichments: 28
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -109,7 +109,7 @@ Reviewed institution packs may add only facts supported by current institution-o
 - admission routes and official prospectus links
 - fee-source links without copying unreviewed numeric values
 - scholarship sources
-- accreditation or statutory-recognition sources
+- accreditation, statutory-recognition or professional-approval sources
 - facilities and contacts
 - last-review and next-review dates
 
@@ -124,6 +124,7 @@ Current national official-page packs cover:
 5. Cotton University and Damodaram Sanjivayya National Law University.
 6. Delhi Technological University and Dayananda Sagar University.
 7. Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar.
+8. Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University.
 
 AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted. Delhi Pharmaceutical Sciences and Research University remains deferred because a complete retrievable institution-owned evidence package was unavailable. Cooch Behar Panchanan Barma University remains deferred because a current dedicated scholarship source was not located on its official site.
 
@@ -146,10 +147,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 139
-- rejected generic or unsupported labels: 164
-- priorities: P0 2, P1 10, P2 21, P3 106
-- named-course candidates: 113
+- internal draft candidates: 140
+- rejected generic or unsupported labels: 170
+- priorities: P0 2, P1 10, P2 22, P3 106
+- named-course candidates: 114
 - degree-family candidates: 19
 - combined degree-family candidates: 7
 - candidate pages and sitemap entries: 0

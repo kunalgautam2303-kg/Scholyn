@@ -6,13 +6,13 @@ Last synchronized: 11 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,626
+- Institution source records: 1,628
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
-- Duplicate source IDs merged into canonical identities: 66
-- Official-page institution enrichment records completed: 26 across AIIMS packs 1-2 and national enrichment packs 1-7
-- Latest national pack: Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar
+- Duplicate source IDs merged into canonical identities: 68
+- Official-page institution enrichment records completed: 28 across AIIMS packs 1-2 and national enrichment packs 1-8
+- Latest national pack: Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -37,10 +37,10 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 ### Course Library foundation
 
 - Approved public courses: 0
-- Internal course candidates: 139
-- Rejected generic or unsupported labels: 164
-- Candidate priorities: P0 2, P1 10, P2 21, P3 106
-- Named-course candidates: 113
+- Internal course candidates: 140
+- Rejected generic or unsupported labels: 170
+- Candidate priorities: P0 2, P1 10, P2 22, P3 106
+- Named-course candidates: 114
 - Degree-family candidates: 19
 - Combined degree-family candidates: 7
 - Public candidate pages: 0
@@ -64,7 +64,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 4. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
 5. Continue regulator and specialised-institution coverage using current official sources.
 6. Expand Career and Exam libraries and connect them to verified institutions.
-7. Refine the 139 internal course candidates and publish only complete approved courses.
+7. Refine the 140 internal course candidates and publish only complete approved courses.
 8. Build comparison tools from approved entities only.
 9. Complete Firebase profiles and role-based student, school and counsellor workspaces.
 10. Add psychometric assessment and payments only after evidence, privacy and quality controls are ready.
@@ -129,12 +129,12 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 26 reviewed official-page institution enrichments
+- 28 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 28
+- Runtime detail fallback through institute batch 29
 - National official-page pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National official-page pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
 - National official-page pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
@@ -142,6 +142,7 @@ Completed:
 - National official-page pack 5: Cotton University and Damodaram Sanjivayya National Law University
 - National official-page pack 6: Delhi Technological University and Dayananda Sagar University
 - National official-page pack 7: Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar
+- National official-page pack 8: Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University
 
 Source exceptions:
 
@@ -170,7 +171,7 @@ Status: Internal evidence foundation active; public catalogue intentionally empt
 Completed:
 
 - Approved public catalogue separated from internal candidates
-- 139 generated internal candidates from explicit institution programme evidence
+- 140 generated internal candidates from explicit institution programme evidence
 - Generic-label rejection and specificity classification
 - Draft, noindex and publication-ineligible controls
 - Zero candidate pages and sitemap entries

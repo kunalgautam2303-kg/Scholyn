@@ -1,0 +1,85 @@
+{
+  "auditId": "national-official-page-enrichment-pack-8",
+  "status": "protected-validation-passed",
+  "reviewedAt": "2026-07-11",
+  "validationRetriggeredAt": "2026-07-11",
+  "scope": {
+    "records": 2,
+    "existingCanonicalIdentitiesOnly": true,
+    "aisheRegistryIdentityCount": 71841,
+    "aisheOnlyPublicPages": 0,
+    "aisheOnlySitemapEntries": 0
+  },
+  "institutions": [
+    {
+      "id": "dharmashastra-national-law-university",
+      "officialHost": "mpdnlu.ac.in",
+      "evidence": [
+        "B.A. LL.B. (Hons.), LL.M. and PhD programme routes",
+        "CLAT 2026 admissions and prospectus routes",
+        "official fee-source and refund-policy routes",
+        "government scholarship and university financial-aid routes",
+        "statutory recognition and approval resources",
+        "library, hostel, security, medical and student-welfare facilities",
+        "contact"
+      ],
+      "sourceException": "Official fee and prospectus pages contain numeric fees, seats and other changing values; none were copied into Scholyn."
+    },
+    {
+      "id": "dr-br-ambedkar-national-law-university",
+      "officialHost": "dbranlu.ac.in",
+      "evidence": [
+        "B.A. LL.B., B.B.A. LL.B., one-year LL.M., two-year LL.M. and PhD programme routes",
+        "2026-27 undergraduate and postgraduate admission pages",
+        "exact 2026-27 official fee-notice route",
+        "2026-27 University Research Scholarship notice",
+        "Haryana statutory establishment and BCI recognition evidence",
+        "library, hostel, grievance, anti-ragging, ICC and IQAC facilities",
+        "contact directory"
+      ],
+      "sourceException": "The research scholarship is not presented as a general student entitlement. No numeric fee, scholarship, intake, seat, cut-off, ranking, placement, salary or outcome claim was copied."
+    }
+  ],
+  "generatedOutput": {
+    "synchronizedHead": "4c6e2ccd1f4c46a8413c1818ac96ccf96582d640",
+    "institutionSourceRecords": 1628,
+    "canonicalInstitutions": 1558,
+    "publicInstitutions": 1416,
+    "internalOnlyInstitutions": 142,
+    "duplicateSourceIdsMerged": 68,
+    "internalCourseCandidates": 140,
+    "rejectedCourseLabels": 170,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "protectedValidation": {
+    "validatedHeadBeforeAuditFinalization": "34c52ba61d94cde101a459ec6349f0f5b66831f3",
+    "siteQuality": "success",
+    "seoBuild": "success",
+    "generatedOutputSynchronization": "success"
+  },
+  "publicationControls": {
+    "institutionOwnedSourcesOnly": true,
+    "aggregatorsExcluded": true,
+    "unsupportedNumericClaimsExcluded": true,
+    "registryOnlyPublicationPrevented": true,
+    "nextReviewAt": "2027-01-11"
+  },
+  "activeSourceExceptions": [
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website was not reliably retrievable during active review; no secondary source substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "A complete retrievable institution-owned evidence package was unavailable during review; no secondary source substituted."
+    },
+    {
+      "institution": "Cooch Behar Panchanan Barma University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship source was not located on the official site; no inferred or secondary scholarship claim was substituted."
+    }
+  ]
+}

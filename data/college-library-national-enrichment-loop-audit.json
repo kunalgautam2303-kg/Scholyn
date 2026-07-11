@@ -3,11 +3,11 @@
   "reviewedAt": "2026-07-11",
   "registryIdentities": 71841,
   "curatedInstitutions": 1558,
-  "currentSourceRecords": 1626,
+  "currentSourceRecords": 1628,
   "publicInstitutions": 1416,
   "internalOnlyInstitutions": 142,
-  "duplicateSourceIdsMerged": 66,
-  "officialPageEnrichmentRecords": 26,
+  "duplicateSourceIdsMerged": 68,
+  "officialPageEnrichmentRecords": 28,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
   "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
@@ -26,20 +26,20 @@
   },
   "courseCandidateCounts": {
     "approvedPublicCourses": 0,
-    "internalCandidates": 139,
-    "rejectedLabels": 164,
+    "internalCandidates": 140,
+    "rejectedLabels": 170,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 21,
+    "priorityP2": 22,
     "priorityP3": 106,
-    "namedCourseCandidates": 113,
+    "namedCourseCandidates": 114,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7,
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0
   },
-  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-28.json",
-  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-7-audit.json",
+  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-29.json",
+  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-8-audit.json",
   "completedNationalPacks": [
     "data/national-official-page-enrichment-pack-1-audit.json",
     "data/national-official-page-enrichment-pack-2-audit.json",
@@ -47,7 +47,8 @@
     "data/national-official-page-enrichment-pack-4-audit.json",
     "data/national-official-page-enrichment-pack-5-audit.json",
     "data/national-official-page-enrichment-pack-6-audit.json",
-    "data/national-official-page-enrichment-pack-7-audit.json"
+    "data/national-official-page-enrichment-pack-7-audit.json",
+    "data/national-official-page-enrichment-pack-8-audit.json"
   ],
   "executionOrder": [
     "Validate registry and existing release gates",
@@ -97,5 +98,5 @@
       "reason": "A current dedicated scholarship source was not located on the official site; no inferred or secondary scholarship claim was substituted."
     }
   ],
-  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 7, prioritising retrievable institution-owned websites and complete evidence packages."
+  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 8, prioritising retrievable institution-owned websites such as Dr. Rajendra Prasad National Law University and other complete-evidence single-host records."
 }

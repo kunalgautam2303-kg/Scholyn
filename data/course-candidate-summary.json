@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T16:50:16.156Z",
+  "generatedAt": "2026-07-11T17:05:16.717Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1416,
   "counts": {
-    "candidates": 139,
-    "rejectedLabels": 164,
+    "candidates": 140,
+    "rejectedLabels": 170,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 21,
+    "priorityP2": 22,
     "priorityP3": 106,
-    "namedCourseCandidates": 113,
+    "namedCourseCandidates": 114,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7
   },
@@ -245,6 +245,16 @@
     {
       "id": "bachelor-of-science-in-nursing",
       "name": "Bachelor of Science in Nursing",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "doctor-of-philosophy-in-law",
+      "name": "Doctor of Philosophy in Law",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-commerce",
       "name": "Bachelor of Commerce",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-commerce-honours-or-research",
-      "name": "Bachelor of Commerce (Honours or Research)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

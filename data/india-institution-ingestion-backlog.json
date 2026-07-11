@@ -1,15 +1,15 @@
 {
   "status": "active-national-college-library-enrichment",
-  "version": "2026-07-11-national-official-page-enrichment-pack-7",
+  "version": "2026-07-11-national-official-page-enrichment-pack-8",
   "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1626,
+    "rawSourceRecords": 1628,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1416,
     "internalOnlyInstitutions": 142,
-    "duplicateSourceIdsMerged": 66,
-    "officialPageEnrichmentRecordsTotal": 26,
+    "duplicateSourceIdsMerged": 68,
+    "officialPageEnrichmentRecordsTotal": 28,
     "latestPackRecords": 2,
     "synchronizedAt": "2026-07-11"
   },
@@ -50,13 +50,13 @@
   },
   "courseEvidenceStatus": {
     "approvedPublicCourses": 0,
-    "internalCourseCandidates": 139,
-    "rejectedGenericOrUnsupportedLabels": 164,
+    "internalCourseCandidates": 140,
+    "rejectedGenericOrUnsupportedLabels": 170,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 21,
+    "priorityP2": 22,
     "priorityP3": 106,
-    "namedCourseCandidates": 113,
+    "namedCourseCandidates": 114,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7,
     "candidateEntityPages": 0,
@@ -64,7 +64,7 @@
     "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
   "officialPageEnrichment": {
-    "status": "active-through-institute-batch-28",
+    "status": "active-through-institute-batch-29",
     "completedPacks": [
       {
         "name": "AIIMS official-source enrichment packs 1-2",
@@ -136,6 +136,15 @@
         "institutions": [
           "binod-bihari-mahto-koyalanchal-university",
           "cluster-university-srinagar"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 8",
+        "count": 2,
+        "auditFile": "data/national-official-page-enrichment-pack-8-audit.json",
+        "institutions": [
+          "dharmashastra-national-law-university",
+          "dr-br-ambedkar-national-law-university"
         ]
       }
     ]
@@ -253,19 +262,19 @@
     {
       "name": "AIIMS Rajkot institution website",
       "status": "timed-out-during-active-review",
-      "auditFile": "data/national-official-page-enrichment-pack-7-audit.json",
+      "auditFile": "data/national-official-page-enrichment-pack-8-audit.json",
       "executionRule": "Retry the institution-owned source in a later batch; do not substitute aggregators or secondary pages."
     },
     {
       "name": "Delhi Pharmaceutical Sciences and Research University institution website",
       "status": "complete-evidence-package-not-retrievable",
-      "auditFile": "data/national-official-page-enrichment-pack-7-audit.json",
+      "auditFile": "data/national-official-page-enrichment-pack-8-audit.json",
       "executionRule": "Retry institution-owned programme, admission, fee-source, scholarship, facility and contact routes together; do not substitute aggregators or secondary pages."
     },
     {
       "name": "Cooch Behar Panchanan Barma University scholarship source",
       "status": "current-dedicated-source-not-located",
-      "auditFile": "data/national-official-page-enrichment-pack-7-audit.json",
+      "auditFile": "data/national-official-page-enrichment-pack-8-audit.json",
       "executionRule": "Retry the institution-owned scholarship or student-support source; do not infer eligibility or substitute an aggregator."
     }
   ],
@@ -280,10 +289,11 @@
     "data/institution-overrides-medical-colleges-batch-1.json through batch-12.json",
     "data/institution-overrides-law-colleges-batch-1.json through batch-3.json plus Tamil Nadu companion",
     "data/institution-overrides-architecture-institutions-batch-1.json through batch-9.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-28.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-29.json"
   ],
   "nextBatches": [
     "Continue P0 exact-match AISHE-to-curated official-page enrichment",
+    "Prioritize Dr. Rajendra Prasad National Law University and other retrievable complete-evidence single-host candidates",
     "Verify highest-priority single-host website candidates",
     "Resolve shared-host candidates at institution, campus and affiliating-university level",
     "Find official pages for high-priority identities with missing or invalid AISHE values",
@@ -302,7 +312,7 @@
     "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
-    "Runtime detail fallback covers institute enrichment packs through batch 28.",
+    "Runtime detail fallback covers institute enrichment packs through batch 29.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
     "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]

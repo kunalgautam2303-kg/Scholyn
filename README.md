@@ -30,19 +30,19 @@ Module status is maintained in `ROADMAP.md`.
 
 Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,626 source rows. The public master contains 1,416 records and 142 remain internal-only.
+1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,628 source rows. The public master contains 1,416 records and 142 remain internal-only.
 2. **AISHE registry search** — 71,841 official directory identities available through a worker-powered search. AISHE-only results do not create entity pages or enter sitemaps.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
-Reviewed official-page batches currently enrich 26 existing canonical institutions without creating duplicate identities.
+Reviewed official-page batches currently enrich 28 existing canonical institutions without creating duplicate identities.
 
 ## Course data layers
 
 - Approved public courses: 0
-- Internal draft candidates: 139
-- Rejected generic or unsupported labels: 164
+- Internal draft candidates: 140
+- Rejected generic or unsupported labels: 170
 - Candidate pages: 0
 - Candidate sitemap entries: 0
 

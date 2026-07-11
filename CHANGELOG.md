@@ -15,11 +15,12 @@
 - Added national official-page enrichment pack 5 for Cotton University and Damodaram Sanjivayya National Law University.
 - Added national official-page enrichment pack 6 for Delhi Technological University and Dayananda Sagar University.
 - Added national official-page enrichment pack 7 for Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar.
-- Added institution-owned programme, admission, fee-source, scholarship or student-support, recognition, facility and contact context where directly available.
-- Added pack-specific audits and regression tests for official-host ownership, approved authority links, review dates, omitted volatile claims and runtime fallback coverage.
-- Advanced institute runtime fallback through batch 28 and preserved the batch-26 runtime-gap repair.
-- Updated the institution source count to 1,626 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
-- Increased reviewed official-page institution enrichments to 26 and duplicate source rows merged into canonical identities to 66.
+- Added national official-page enrichment pack 8 for Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University.
+- Added institution-owned programme, admission, fee-source, scholarship or financial-aid, recognition, facility and contact context where directly available.
+- Added pack-specific audits and regression tests for official-host ownership, review dates, omitted volatile claims and runtime fallback coverage.
+- Advanced institute runtime fallback through batch 29 and preserved the batch-26 runtime-gap repair.
+- Updated the institution source count to 1,628 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
+- Increased reviewed official-page institution enrichments to 28 and duplicate source rows merged into canonical identities to 68.
 - Deferred AIIMS Rajkot after its institution-owned website timed out; no aggregator or secondary source was substituted.
 - Deferred Delhi Pharmaceutical Sciences and Research University when a complete retrievable institution-owned evidence package was unavailable; no secondary source was substituted.
 - Deferred Cooch Behar Panchanan Barma University when a current dedicated scholarship source could not be located on its official site; no inferred or secondary scholarship claim was substituted.
@@ -28,10 +29,10 @@
 
 - Added a separate approved public course catalogue and generated internal candidate registry.
 - Added internal official-source evidence packs for MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing.
-- Expanded the internal candidate registry from explicit institution programme evidence to 139 draft candidates.
-- Current candidate distribution: P0 2, P1 10, P2 21 and P3 106.
-- Named-course candidates increased to 113; degree-family candidates remain 19 and combined degree-family candidates remain 7.
-- Rejected generic or unsupported labels increased to 164.
+- Expanded the internal candidate registry from explicit institution programme evidence to 140 draft candidates.
+- Current candidate distribution: P0 2, P1 10, P2 22 and P3 106.
+- Named-course candidates increased to 114; degree-family candidates remain 19 and combined degree-family candidates remain 7.
+- Rejected generic or unsupported labels increased to 170.
 - MBBS evidence continues to cover 11 institutions.
 - Public approved courses, candidate pages and candidate sitemap entries remain zero.
 
@@ -41,6 +42,7 @@
 - Added `aishe.gov.in` to authority-host filtering.
 - Corrected stale regression expectations after reviewed institution enrichment changed generated evidence counts.
 - Replaced exact fallback batch assertions with forward-compatible minimum coverage checks.
+- Corrected the DBRANLU fee-source route to the exact institution-published 2026-27 notice before validation.
 - Recorded fee-source links without copying numeric fee values.
 - No unsupported intake, seat, cut-off, ranking, placement-rate, salary, bond, stipend or outcome values were introduced.
 - No aggregator was used as regulator or institution evidence.
