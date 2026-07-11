@@ -91,9 +91,11 @@ test('AIIMS pack 2 audit preserves source-limited boundaries', async () => {
   assert.equal(audit.publicationBoundary?.recognitionConclusionPublished, false);
 });
 
-test('runtime institution fallback covers institute batch 21', async () => {
+test('runtime institution fallback covers institute batch 21 or later', async () => {
   const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-institutes-batch", 21\)/);
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match, 'institute fallback batch ceiling is missing');
+  assert.ok(Number(match[1]) >= 21, `institute fallback only covers batch ${match[1]}`);
 });
 
 test('regenerated enrichment queue removes completed AIIMS pack 2 fields', async () => {

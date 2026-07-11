@@ -52,7 +52,9 @@
             ready = true;
             curatedKeys = buildCuratedKeys();
             populateStates(message.states || []);
-            status.innerHTML = `<strong>${formatNumber(message.total)}</strong> AISHE registry entries loaded for search. Snapshot retrieved ${formatDate(message.retrievedAt)}; closed survey value ${escapeHTML(message.latestClosedSurvey || "not stated")}.`;
+            const websiteCounts = message.websiteStatusCounts || {};
+            const usableWebsiteCandidates = Number(websiteCounts["candidate-single-host"] || 0) + Number(websiteCounts["candidate-shared-host"] || 0);
+            status.innerHTML = `<strong>${formatNumber(message.total)}</strong> AISHE registry entries loaded for search, with <strong>${formatNumber(usableWebsiteCandidates)}</strong> safe AISHE-listed website candidates queued for independent verification. Snapshot retrieved ${formatDate(message.retrievedAt)}; closed survey value ${escapeHTML(message.latestClosedSurvey || "not stated")}.`;
             summary.textContent = "Enter at least two characters, an AISHE code, institution name, district or affiliating university.";
             return;
         }
@@ -119,8 +121,9 @@
 
     function renderCard(item) {
         const websiteLink = item.website
-            ? `<a href="${escapeAttribute(item.website)}" target="_blank" rel="noopener">Institution website <i class="bi bi-box-arrow-up-right"></i></a>`
-            : `<span class="aishe-link-disabled">Website not listed</span>`;
+            ? `<a href="${escapeAttribute(item.website)}" target="_blank" rel="noopener">AISHE-listed website <i class="bi bi-box-arrow-up-right"></i></a>`
+            : `<span class="aishe-link-disabled">No safe website candidate</span>`;
+        const websiteStatus = renderWebsiteStatus(item);
         const affiliation = item.affiliatingUniversityName
             ? `<p class="aishe-affiliation"><strong>Affiliating university:</strong> ${escapeHTML(item.affiliatingUniversityName)}</p>`
             : "";
@@ -140,13 +143,30 @@
                     ${established}
                 </div>
                 ${affiliation}
-                <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from official sources before making a decision.</p>
+                ${websiteStatus}
+                <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from current institution or regulator sources before making a decision.</p>
                 <div class="aishe-actions">
                     ${websiteLink}
                     <a href="${directoryUrl}" target="_blank" rel="noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
                 </div>
             </article>
         `;
+    }
+
+    function renderWebsiteStatus(item) {
+        const statusValue = String(item.websiteStatus || "missing");
+        const labels = {
+            "candidate-single-host": "Verification pending: AISHE lists one identity on this host.",
+            "candidate-shared-host": "Shared-host review required: AISHE lists multiple identities on this host.",
+            "blocked-authority": "The listed link points to an authority or regulator, not an institution-owned site.",
+            "blocked-aggregator": "The listed link points to an aggregator and is not used as institution evidence.",
+            "blocked-social": "The listed link points to a social platform and is not used as institution evidence.",
+            "blocked-platform": "The listed link points to a generic hosted platform and is not used as institution evidence.",
+            "invalid-url": "The AISHE website value is invalid.",
+            "missing": "AISHE does not list a usable website for this identity."
+        };
+        const note = labels[statusValue] || item.websiteNote || "Website verification is pending.";
+        return `<p class="aishe-website-status"><strong>Website status:</strong> ${escapeHTML(note)}</p>`;
     }
 
     function buildCuratedKeys() {

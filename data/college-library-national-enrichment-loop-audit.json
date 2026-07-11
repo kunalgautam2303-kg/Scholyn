@@ -1,0 +1,57 @@
+{
+  "status": "active-continuous-official-source-enrichment",
+  "reviewedAt": "2026-07-11",
+  "registryIdentities": 71841,
+  "curatedInstitutions": 1558,
+  "currentSourceRecords": 1612,
+  "publicInstitutions": 1416,
+  "internalOnlyInstitutions": 142,
+  "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
+  "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
+  "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
+  "generatedWebsiteSummary": "data/aishe/official-website-verification-summary.json",
+  "websiteStatusCounts": {
+    "safeCandidates": 61302,
+    "singleHostCandidates": 47426,
+    "sharedHostCandidates": 13876,
+    "missingWebsite": 9486,
+    "blockedOrInvalid": 1053,
+    "blockedAuthority": 24,
+    "blockedAggregator": 8,
+    "blockedSocial": 27,
+    "blockedPlatform": 588,
+    "invalidUrl": 406
+  },
+  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-22.json",
+  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-1-audit.json",
+  "executionOrder": [
+    "Validate registry and existing release gates",
+    "Generate one website status for every AISHE identity",
+    "Prioritise single-host exact matches and high-value missing-field records",
+    "Verify institution ownership from the institution page itself",
+    "Collect programme, admission, fee-source, scholarship, accreditation, facility and contact evidence",
+    "Omit unsupported volatile claims",
+    "Merge reviewed records through canonical institution override batches",
+    "Regenerate institution master, coverage, enrichment queue, website status, public pages and sitemaps",
+    "Run duplicate identity, generated-output, SEO, crawl, JavaScript, site and automated-test gates",
+    "Merge only after the final head is green"
+  ],
+  "websiteStatusPolicy": {
+    "singleHostCandidateIsVerified": false,
+    "sharedHostCandidateIsVerified": false,
+    "authorityLinkIsInstitutionWebsite": false,
+    "aggregatorLinkIsEvidence": false,
+    "socialLinkIsEvidence": false,
+    "hostedPlatformLinkIsEvidence": false,
+    "missingWebsiteCreatesPage": false
+  },
+  "publicationBoundary": {
+    "registryOnlyEntityPages": 0,
+    "registryOnlySitemapEntries": 0,
+    "automaticProgrammeClaims": false,
+    "automaticRecognitionClaims": false,
+    "automaticFeeClaims": false,
+    "automaticOutcomeClaims": false
+  },
+  "nextActiveBatch": "Continue the highest-priority single-host website candidates and exact AISHE matches from the regenerated operations queue after this release merges."
+}

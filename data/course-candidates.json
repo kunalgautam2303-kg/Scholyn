@@ -2,15 +2,140 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-10T15:29:43.485Z",
+    "generatedAt": "2026-07-11T01:55:14.377Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 37,
+    "candidateCount": 64,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
   "candidates": [
+    {
+      "id": "mbbs",
+      "name": "MBBS",
+      "aliases": [],
+      "normalizedKey": "mbbs",
+      "specificity": "degree-family",
+      "institutionCount": 8,
+      "evidenceCount": 8,
+      "verifiedWebsiteCount": 8,
+      "sourceUrlCount": 8,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimsnagpur.edu.in/",
+        "https://aiimspatna.edu.in/",
+        "https://www.aiims.edu/index.php/en",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 94,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
     {
       "id": "bsc-hons-nursing",
       "name": "BSc (Hons) Nursing",
@@ -115,120 +240,6 @@
       ]
     },
     {
-      "id": "mbbs",
-      "name": "MBBS",
-      "aliases": [],
-      "normalizedKey": "mbbs",
-      "specificity": "degree-family",
-      "institutionCount": 7,
-      "evidenceCount": 7,
-      "verifiedWebsiteCount": 7,
-      "sourceUrlCount": 7,
-      "sourceUrls": [
-        "https://aiimsbhopal.edu.in/",
-        "https://aiimsguwahati.ac.in/",
-        "https://aiimsnagpur.edu.in/",
-        "https://aiimspatna.edu.in/",
-        "https://www.aiims.edu/index.php/en",
-        "https://www.aiimsjodhpur.edu.in/",
-        "https://www.aiimsraipur.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aiims-bhopal",
-          "name": "All India Institute of Medical Sciences Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsbhopal.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-guwahati",
-          "name": "All India Institute of Medical Sciences Guwahati",
-          "state": "Assam",
-          "city": "Changsari / Guwahati",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsguwahati.ac.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-jodhpur",
-          "name": "All India Institute of Medical Sciences Jodhpur",
-          "state": "Rajasthan",
-          "city": "Jodhpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-nagpur",
-          "name": "All India Institute of Medical Sciences Nagpur",
-          "state": "Maharashtra",
-          "city": "Nagpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsnagpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-new-delhi",
-          "name": "All India Institute of Medical Sciences New Delhi",
-          "state": "Delhi",
-          "city": "New Delhi",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiims.edu/index.php/en",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-patna",
-          "name": "All India Institute of Medical Sciences Patna",
-          "state": "Bihar",
-          "city": "Patna",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimspatna.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-raipur",
-          "name": "All India Institute of Medical Sciences Raipur",
-          "state": "Chhattisgarh",
-          "city": "Raipur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 88,
-      "priorityTier": "P1",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "phd-in-design",
       "name": "PhD in Design",
       "aliases": [],
@@ -298,6 +309,214 @@
         }
       ],
       "priorityScore": 87,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-nursing",
+      "name": "MSc Nursing",
+      "aliases": [],
+      "normalizedKey": "msc nursing",
+      "specificity": "degree-family",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "sourceUrlCount": 6,
+      "sourceUrls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimspatna.edu.in/",
+        "https://www.aiims.edu/index.php/en",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-new-delhi",
+          "name": "All India Institute of Medical Sciences New Delhi",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiims.edu/index.php/en",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 83,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd",
+      "name": "PhD",
+      "aliases": [
+        "PhD programmes"
+      ],
+      "normalizedKey": "phd",
+      "specificity": "degree-family",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 6,
+      "sourceUrls": [
+        "https://aiimsnagpur.edu.in/",
+        "https://spabhopal.ac.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/",
+        "https://www.aiimsraipur.edu.in/",
+        "https://www.ashoka.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "ashoka-university",
+          "name": "Ashoka University",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "State Private University",
+          "sourceUrl": "https://www.ashoka.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 83,
       "priorityTier": "P1",
       "reviewStatus": "draft",
       "indexable": false,
@@ -415,111 +634,22 @@
       ]
     },
     {
-      "id": "msc-nursing",
-      "name": "MSc Nursing",
-      "aliases": [],
-      "normalizedKey": "msc nursing",
-      "specificity": "degree-family",
-      "institutionCount": 5,
-      "evidenceCount": 5,
-      "verifiedWebsiteCount": 5,
-      "sourceUrlCount": 5,
-      "sourceUrls": [
-        "https://aiimsbhopal.edu.in/",
-        "https://aiimspatna.edu.in/",
-        "https://www.aiims.edu/index.php/en",
-        "https://www.aiimsjodhpur.edu.in/",
-        "https://www.aiimsraipur.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aiims-bhopal",
-          "name": "All India Institute of Medical Sciences Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsbhopal.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-jodhpur",
-          "name": "All India Institute of Medical Sciences Jodhpur",
-          "state": "Rajasthan",
-          "city": "Jodhpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-new-delhi",
-          "name": "All India Institute of Medical Sciences New Delhi",
-          "state": "Delhi",
-          "city": "New Delhi",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiims.edu/index.php/en",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-patna",
-          "name": "All India Institute of Medical Sciences Patna",
-          "state": "Bihar",
-          "city": "Patna",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimspatna.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-raipur",
-          "name": "All India Institute of Medical Sciences Raipur",
-          "state": "Chhattisgarh",
-          "city": "Raipur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 77,
-      "priorityTier": "P1",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "dm",
       "name": "DM",
-      "aliases": [],
+      "aliases": [
+        "DM programmes"
+      ],
       "normalizedKey": "dm",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "sourceUrlCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
       "sourceUrls": [
         "https://aiimsbhopal.edu.in/",
         "https://aiimsguwahati.ac.in/",
-        "https://aiimspatna.edu.in/"
+        "https://aiimspatna.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/"
       ],
       "institutions": [
         {
@@ -543,6 +673,16 @@
           "lastVerifiedAt": "2026-07-10"
         },
         {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
           "id": "aiims-patna",
           "name": "All India Institute of Medical Sciences Patna",
           "state": "Bihar",
@@ -553,7 +693,7 @@
           "lastVerifiedAt": "2026-07-10"
         }
       ],
-      "priorityScore": 50,
+      "priorityScore": 64,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -579,17 +719,20 @@
     {
       "id": "mch",
       "name": "MCh",
-      "aliases": [],
+      "aliases": [
+        "MCh programmes"
+      ],
       "normalizedKey": "mch",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "sourceUrlCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
       "sourceUrls": [
         "https://aiimsbhopal.edu.in/",
         "https://aiimsguwahati.ac.in/",
-        "https://aiimspatna.edu.in/"
+        "https://aiimspatna.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/"
       ],
       "institutions": [
         {
@@ -613,6 +756,16 @@
           "lastVerifiedAt": "2026-07-10"
         },
         {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
           "id": "aiims-patna",
           "name": "All India Institute of Medical Sciences Patna",
           "state": "Bihar",
@@ -623,7 +776,7 @@
           "lastVerifiedAt": "2026-07-10"
         }
       ],
-      "priorityScore": 50,
+      "priorityScore": 64,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -649,17 +802,20 @@
     {
       "id": "md",
       "name": "MD",
-      "aliases": [],
+      "aliases": [
+        "MD programmes"
+      ],
       "normalizedKey": "md",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "sourceUrlCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
       "sourceUrls": [
         "https://aiimsbhopal.edu.in/",
         "https://aiimsguwahati.ac.in/",
-        "https://aiimspatna.edu.in/"
+        "https://aiimspatna.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/"
       ],
       "institutions": [
         {
@@ -683,6 +839,16 @@
           "lastVerifiedAt": "2026-07-10"
         },
         {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
           "id": "aiims-patna",
           "name": "All India Institute of Medical Sciences Patna",
           "state": "Bihar",
@@ -693,7 +859,7 @@
           "lastVerifiedAt": "2026-07-10"
         }
       ],
-      "priorityScore": 50,
+      "priorityScore": 64,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -719,17 +885,20 @@
     {
       "id": "ms",
       "name": "MS",
-      "aliases": [],
+      "aliases": [
+        "MS programmes"
+      ],
       "normalizedKey": "ms",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "sourceUrlCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
       "sourceUrls": [
         "https://aiimsbhopal.edu.in/",
         "https://aiimsguwahati.ac.in/",
-        "https://aiimspatna.edu.in/"
+        "https://aiimspatna.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/"
       ],
       "institutions": [
         {
@@ -753,6 +922,16 @@
           "lastVerifiedAt": "2026-07-10"
         },
         {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
           "id": "aiims-patna",
           "name": "All India Institute of Medical Sciences Patna",
           "state": "Bihar",
@@ -763,79 +942,7 @@
           "lastVerifiedAt": "2026-07-10"
         }
       ],
-      "priorityScore": 50,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "phd",
-      "name": "PhD",
-      "aliases": [
-        "PhD programmes"
-      ],
-      "normalizedKey": "phd",
-      "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "sourceUrlCount": 3,
-      "sourceUrls": [
-        "https://aiimsnagpur.edu.in/",
-        "https://www.aiimsjodhpur.edu.in/",
-        "https://www.aiimsraipur.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aiims-jodhpur",
-          "name": "All India Institute of Medical Sciences Jodhpur",
-          "state": "Rajasthan",
-          "city": "Jodhpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-nagpur",
-          "name": "All India Institute of Medical Sciences Nagpur",
-          "state": "Maharashtra",
-          "city": "Nagpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsnagpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-raipur",
-          "name": "All India Institute of Medical Sciences Raipur",
-          "state": "Chhattisgarh",
-          "city": "Raipur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 50,
+      "priorityScore": 64,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -1110,6 +1217,294 @@
       ]
     },
     {
+      "id": "bachelor-of-arts-honours",
+      "name": "Bachelor of Arts (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-commerce-honours",
+      "name": "Bachelor of Commerce (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of commerce honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-commerce-professional",
+      "name": "Bachelor of Commerce (Professional)",
+      "aliases": [],
+      "normalizedKey": "bachelor of commerce professional",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-honours",
+      "name": "Bachelor of Science (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of science honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-management-honours",
+      "name": "Bachelor of Science in Management (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in management honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "barch-built-environment-programs",
       "name": "BArch / Built Environment Programs",
       "aliases": [
@@ -1182,6 +1577,56 @@
           "sourceUrl": "https://www.pearlacademy.com/",
           "reviewStatus": "official-fee-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-allied-and-healthcare",
+      "name": "BSc Allied and Healthcare",
+      "aliases": [
+        "BSc Allied and Healthcare programmes"
+      ],
+      "normalizedKey": "bsc allied and healthcare",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiimsmangalagiri.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 33,
@@ -1502,6 +1947,54 @@
       ]
     },
     {
+      "id": "integrated-master-of-science",
+      "name": "Integrated Master of Science",
+      "aliases": [],
+      "normalizedKey": "integrated master of science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "m-des-mba-creative",
       "name": "M.Des / MBA Creative",
       "aliases": [
@@ -1552,6 +2045,54 @@
       ]
     },
     {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "aliases": [],
+      "normalizedKey": "master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-hospital-administration",
       "name": "Master of Hospital Administration",
       "aliases": [],
@@ -1574,6 +2115,200 @@
           "sourceUrl": "https://www.aiimsraipur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-management-studies-in-heritage-management",
+      "name": "Master of Management Studies in Heritage Management",
+      "aliases": [],
+      "normalizedKey": "master of management studies in heritage management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-science-in-economics",
+      "name": "Master of Science in Economics",
+      "aliases": [],
+      "normalizedKey": "master of science in economics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-science-in-quantitative-finance",
+      "name": "Master of Science in Quantitative Finance",
+      "aliases": [],
+      "normalizedKey": "master of science in quantitative finance",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
+      "aliases": [
+        "Master of Technology programmes"
+      ],
+      "normalizedKey": "master of technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 33,
@@ -1675,6 +2410,534 @@
         }
       ],
       "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "young-india-fellowship",
+      "name": "Young India Fellowship",
+      "aliases": [],
+      "normalizedKey": "young india fellowship",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.ashoka.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ashoka-university",
+          "name": "Ashoka University",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "State Private University",
+          "sourceUrl": "https://www.ashoka.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-architecture",
+      "name": "Bachelor of Architecture",
+      "aliases": [],
+      "normalizedKey": "bachelor of architecture",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-planning",
+      "name": "Bachelor of Planning",
+      "aliases": [],
+      "normalizedKey": "bachelor of planning",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-architecture-in-conservation",
+      "name": "Master of Architecture in Conservation",
+      "aliases": [],
+      "normalizedKey": "master of architecture in conservation",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-building-engineering-and-management",
+      "name": "Master of Building Engineering and Management",
+      "aliases": [],
+      "normalizedKey": "master of building engineering and management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-design",
+      "name": "Master of Design",
+      "aliases": [],
+      "normalizedKey": "master of design",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-environmental-planning",
+      "name": "Master of Environmental Planning",
+      "aliases": [],
+      "normalizedKey": "master of environmental planning",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-landscape-architecture",
+      "name": "Master of Landscape Architecture",
+      "aliases": [],
+      "normalizedKey": "master of landscape architecture",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-transport-planning-and-logistics-management",
+      "name": "Master of Transport Planning and Logistics Management",
+      "aliases": [],
+      "normalizedKey": "master of transport planning and logistics management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-urban-and-regional-planning",
+      "name": "Master of Urban and Regional Planning",
+      "aliases": [],
+      "normalizedKey": "master of urban and regional planning",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-urban-design",
+      "name": "Master of Urban Design",
+      "aliases": [],
+      "normalizedKey": "master of urban design",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 0,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 28,
       "priorityTier": "P3",
       "reviewStatus": "draft",
       "indexable": false,
@@ -1818,6 +3081,54 @@
           "sourceUrl": "https://worlduniversityofdesign.ac.in/",
           "reviewStatus": "official-fee-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-nursing",
+      "name": "BSc Nursing",
+      "aliases": [],
+      "normalizedKey": "bsc nursing",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aiimsmangalagiri.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 23,
@@ -2140,6 +3451,56 @@
       ]
     },
     {
+      "id": "graduate-ma-and-msc",
+      "name": "Graduate MA and MSc",
+      "aliases": [
+        "Graduate MA and MSc programmes"
+      ],
+      "normalizedKey": "graduate ma and msc",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.ashoka.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ashoka-university",
+          "name": "Ashoka University",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "State Private University",
+          "sourceUrl": "https://www.ashoka.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "md-ms-and-mds",
       "name": "MD, MS and MDS",
       "aliases": [
@@ -2214,6 +3575,56 @@
           "sourceUrl": "https://www.aiims.edu/index.php/en",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "undergraduate-ba-and-bsc",
+      "name": "Undergraduate BA and BSc",
+      "aliases": [
+        "Undergraduate BA and BSc programmes"
+      ],
+      "normalizedKey": "undergraduate ba and bsc",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.ashoka.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ashoka-university",
+          "name": "Ashoka University",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "State Private University",
+          "sourceUrl": "https://www.ashoka.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 17,

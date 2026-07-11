@@ -6,23 +6,32 @@ Last synchronized: 11 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,600
+- Institution source records: 1,612
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
 - COA India undergraduate architecture identity coverage: 360 records, complete at source-limited level
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 records across medical packs 11 and 12, complete at source-limited level
+- Official-page institution enrichment records completed: 12 across AIIMS packs 1-2 and national enrichment pack 1
 
-### Separate national identity registry
+### National College Library identity and website layer
 
 - AISHE registry identities searchable: 71,841
 - Universities / university-level entries: 1,420
 - College entries: 53,615
 - Standalone-institution entries: 16,806
+- Every AISHE identity receives one deterministic website-status row on every protected build
+- Safe AISHE-listed website candidates: 61,302
+- Single-host candidates: 47,426
+- Shared-host candidates: 13,876
+- Missing website values: 9,486
+- Unsafe or invalid values quarantined: 1,053
+- Quarantined values include authority, aggregator, social, generic hosted-platform and invalid links
+- AISHE-listed links are displayed as verification candidates, not as Scholyn-confirmed official websites
 - Publication status: registry-only; no AISHE-only entity pages or sitemap URLs
 - Search architecture: compact index, Web Worker, two-character minimum, 100-result cap
 
-The AISHE count is intentionally separate from the curated Scholyn count. Registry identity coverage is not equivalent to programme, recognition, admission, fee or outcome verification.
+The AISHE count is intentionally separate from the curated Scholyn count. Registry identity coverage and an AISHE-listed website are not equivalent to programme, recognition, admission, fee, accreditation or outcome verification.
 
 ### Course Library foundation
 
@@ -32,9 +41,8 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 - Candidate priorities: P1 5, P2 8, P3 24
 - Public candidate pages: 0
 - Candidate sitemap entries: 0
-- All five P1 candidates now have internal official-source evidence pack 1 files: MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing
-- Every P1 pack records unresolved fields and remains draft, non-indexable and publication-ineligible
-- Publication status: every candidate remains draft, non-indexable and ineligible until the complete official-source and content standard passes
+- All five P1 candidates have internal evidence pack 1 files: MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing
+- Every candidate remains draft, non-indexable and publication-ineligible until the complete standard passes
 
 ### Platform and release controls
 
@@ -43,20 +51,20 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 - Production browser-auth fallback: disabled
 - Firebase writes: authenticated owner-scoped
 - Rendered public-page depth gate: active
-- Data, SEO, crawl, site, JavaScript and test release gates: active
-- Course candidate generation and validation: active in the production SEO build
+- Data, AISHE website, SEO, crawl, site, JavaScript and test release gates: active
+- Generated-output synchronization includes the AISHE website status index and summary
 
 ## Priority order
 
-1. Keep all data, AISHE, course-candidate, SEO, crawl, site, syntax and test release gates green.
-2. Complete unresolved official-source and editorial fields for the five P1 course candidates without publishing thin pages.
-3. Convert high-value registry identities into enriched curated records using current official sources.
-4. Complete residual regulator and specialised-university coverage where AISHE alone is insufficient.
-5. Complete Career Library and Exam Library quality expansion.
-6. Build verified Course Library pages and comparison pages.
-7. Complete Firebase profiles, phone verification and role-based workspaces.
-8. Build student, school and school-counsellor workflows.
-9. Add psychometric assessment, recommendation and payment systems only after evidence, privacy and quality controls are ready.
+1. Keep all data, website-status, duplicate-identity, generated-output, SEO, crawl, site, syntax and test release gates green.
+2. Enrich the College, University and Institute Library in repeatable official-page batches, prioritising exact AISHE matches and records linked from career, exam and course pathways.
+3. Verify institution-owned websites for the national AISHE registry and quarantine shared, missing, authority, aggregator, social, hosted-platform and invalid links.
+4. Complete residual regulator and specialised-institution coverage where AISHE identity data alone is insufficient.
+5. Complete Career Library and Exam Library quality expansion and connect them to verified institutions.
+6. Complete unresolved Course Library evidence and publish only fully verified course pages.
+7. Build comparison tools from approved entities only.
+8. Complete Firebase profiles, phone verification and role-based student, school and counsellor workspaces.
+9. Add psychometric assessment, recommendations and payments only after evidence, privacy and quality controls are ready.
 
 ## Sprint 1 — Foundation and Homepage
 
@@ -75,7 +83,7 @@ Pending:
 - Final homepage component audit
 - Mobile spacing and navigation consistency
 - Accessibility and performance pass
-- Remove any stale or duplicated public sections
+- Remove stale or duplicated public sections
 
 ## Sprint 2 — Career Library
 
@@ -93,7 +101,7 @@ Pending:
 
 - Complete domain/category coverage
 - Related-career graph
-- Career-to-course, exam and institution links
+- Career-to-course, exam and verified-institution links
 - Career Planning Guides under login-required access
 - Editorial depth, source and freshness review for every public profile
 
@@ -125,7 +133,7 @@ Required work:
 
 ## Sprint 5 — College, University and Institute Directory
 
-Status: In progress; national identity search is active and curated enrichment remains the major workstream.
+Status: Primary active workstream; national identity search is active and official-page enrichment is running in reviewed batches.
 
 Completed:
 
@@ -138,23 +146,32 @@ Completed:
 - Canonical migration controls for duplicate public identities
 - Institution title deduplication at loader level
 - Official-source and regulator-link transparency
-- Separate compact AISHE search for 71,841 official directory identities
+- Compact AISHE search for 71,841 official directory identities
 - Off-main-thread AISHE parsing and search with capped results
 - No AISHE-only SEO pages or sitemap publication
 - Reproducible AISHE refresh and compact-manifest promotion workflow
 - Exact-match AISHE-to-curated enrichment queue
+- National AISHE website-status generation and validation for all 71,841 identities
+- Safe browser treatment for 61,302 AISHE-listed website candidates
+- Quarantine of 1,053 authority, aggregator, social, hosted-platform or invalid values
 - Eight AIIMS profiles enriched from current institute and admission-route sources
+- National official-page enrichment pack 1 for SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri
+- Runtime institution-detail fallback through institute batch 22
 
-Pending:
+Active execution queue:
 
-- Enrich high-value AISHE identities into curated Scholyn records through exact identity review
+- Verify 47,426 single-host AISHE website candidates in priority batches
+- Resolve 13,876 shared-host candidates at campus and affiliating-university level
+- Find institution-owned pages for 9,486 identities with missing links
+- Repair or replace 406 invalid URL values through official-source review
+- Continue exact-match AISHE-to-curated official-page enrichment
 - Residual public state, private and deemed-to-be universities
 - Remaining NMC/state medical coverage outside completed ABVMU scope
 - INC nursing, NCTE teacher education and BCI law pack 4
 - AICTE technical institutions by state
-- PCI pharmacy only after official source access is restored
+- PCI pharmacy identities and details through retrievable official PCI or institution sources only
 - State-wise affiliated-college enrichment and university-affiliation verification
-- Institution-level programme, admission, fee, scholarship, accreditation and outcome enrichment
+- Institution-level programmes, admissions, fees, scholarships, accreditation, facilities, contacts and outcome evidence
 - Search-performance measurement on low-memory mobile devices after public deployment
 
 ## Sprint 6 — Course Library
@@ -171,24 +188,14 @@ Completed foundation:
 - Draft, noindex and publication-ineligible controls for every candidate
 - Zero candidate entity pages and zero candidate sitemap entries
 - Candidate generation, validation, deterministic output and regression tests in protected builds
-- MBBS official-source evidence pack 1 with NTA, MCC and AIIMS authority context
-- BSc (Hons) Nursing official-source evidence pack 1 with AIIMS and MCC context plus institute-owned candidate sources
-- PhD in Design official-source evidence pack 1 with four retrievable institute-owned programme sources and a documented IIT Delhi source-access exception
-- MDS official-source evidence pack 1 with NBEMS, MCC, National Dental Commission and AIIMS scope boundaries
-- MSc Nursing official-source evidence pack 1 with AIIMS examination and institute-owned source context
-- Regression-locked publication boundaries for all five P1 candidates
+- Evidence pack 1 foundations for MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing
 
-Next publication work:
+Active execution queue:
 
-- Complete unresolved MBBS fields: current NMC curriculum/regulation source, eligibility, duration, curriculum, current-cycle counselling details, official fees, final institution verification, outcomes, salary context, future scope and FAQs
-- Complete unresolved BSc (Hons) Nursing fields: applicable regulator source, eligibility, duration, curriculum, current entrance and counselling details, fees, intake, final institution verification, outcomes, salary context, future scope and FAQs
-- Complete PhD in Design cross-institution eligibility, duration, curriculum, current admissions, entrance requirements, fees, final institution verification, outcomes and FAQs; restore IIT Delhi official-source access
-- Complete MDS speciality structure, applicable eligibility and admission route, current exam/counselling details, regulations, duration, curriculum, fees, intake, final institution verification, outcomes and FAQs
-- Complete MSc Nursing speciality structure, regulator source, eligibility, duration, curriculum, current exam/allocation process, fees, intake, final institution verification, outcomes and FAQs
+- Complete current regulator, eligibility, duration, curriculum, admission, fee, intake and institution-offering evidence
 - Split degree families into clear course/specialisation records where required
 - Add permanent course URLs only after approval
 - Link current entrance exams and verified institutions offering each course
-- Add official fee context without estimates
 - Add career options, salary context, future scope and FAQs with source/date boundaries
 - Build the career-course-exam-institution relationship graph
 
@@ -257,7 +264,7 @@ Completed:
 - Clean entity URL generation
 - Sitemap, canonical, crawl and structured-data controls
 - Source-limited/noindex publication rules
-- Separate named release gates for data, SEO, crawl, site, syntax and tests
+- Separate named release gates for data, AISHE websites, SEO, crawl, site, syntax and tests
 - Generated-output synchronization workflow
 - Operations reports for freshness, internal links and indexing priority
 - Rendered visible-word depth validation for public career, exam and institution pages
@@ -312,10 +319,12 @@ Scope:
 
 ## Continuous quality rules
 
-- Use primary official sources for approvals, admissions, dates and fees.
-- Never use an aggregator as regulator evidence.
+- Use primary official sources for institution identity, programmes, approvals, admissions, dates and fees.
+- Treat an AISHE-listed website as a verification candidate until institution ownership is independently confirmed.
+- Never expose authority, aggregator, social or generic hosted-platform links as institution-owned evidence.
+- Never use an aggregator as regulator or institution evidence.
 - Never publish volatile claims without a dated source and review policy.
 - Preserve one canonical public identity per curated institution.
-- Keep registry-only identities separate from curated/enriched profiles.
+- Keep registry-only identities separate from curated and enriched profiles.
 - Merge only after all required release gates pass.
 - Keep `README.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `CHANGELOG.md` and ingestion audits synchronized with `main`.

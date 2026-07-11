@@ -2,11 +2,14 @@
 
 const manifestUrl = new URL("../../data/aishe/search-manifest.json", self.location.href);
 const indexUrl = new URL("../../data/aishe/search-index.json", self.location.href);
+const websiteStatusUrl = new URL("../../data/aishe/official-website-status-index.json", self.location.href);
 const MAX_RESULTS = 100;
 const MIN_QUERY_LENGTH = 2;
 let manifest = null;
 let rows = [];
 let field = {};
+let websiteStatusByCode = new Map();
+let websiteStatusCounts = {};
 let readyPromise = null;
 
 self.addEventListener("message", event => {
@@ -31,23 +34,42 @@ async function initialize() {
         latestClosedSurvey: manifest.source?.latestClosedSurvey || "",
         discrepancies: manifest.discrepancies || [],
         states: uniqueSorted(rows.map(row => read(row, "state"))),
-        categories: ["universities", "colleges", "standalone"]
+        categories: ["universities", "colleges", "standalone"],
+        websiteStatusCounts
     });
 }
 
 async function loadRegistry() {
-    const [manifestResponse, indexResponse] = await Promise.all([
+    const [manifestResponse, indexResponse, websiteStatusResponse] = await Promise.all([
         fetch(manifestUrl, { cache: "no-store" }),
-        fetch(indexUrl, { cache: "no-store" })
+        fetch(indexUrl, { cache: "no-store" }),
+        fetch(websiteStatusUrl, { cache: "no-store" })
     ]);
     if (!manifestResponse.ok) throw new Error(`AISHE manifest failed with ${manifestResponse.status}`);
     if (!indexResponse.ok) throw new Error(`AISHE index failed with ${indexResponse.status}`);
+    if (!websiteStatusResponse.ok) throw new Error(`AISHE website status failed with ${websiteStatusResponse.status}`);
 
     manifest = await manifestResponse.json();
     rows = await indexResponse.json();
+    const websiteStatusIndex = await websiteStatusResponse.json();
     if (!Array.isArray(rows)) throw new Error("AISHE search index is not an array.");
+    if (!Array.isArray(websiteStatusIndex?.rows)) throw new Error("AISHE website status index is not an array.");
     field = Object.fromEntries((manifest.searchIndex?.schema || []).map((name, position) => [name, position]));
     if (rows.length !== Number(manifest.searchIndex?.records || 0)) throw new Error("AISHE index count does not match its manifest.");
+    if (websiteStatusIndex.rows.length !== rows.length) throw new Error("AISHE website status count does not match the search index.");
+
+    websiteStatusByCode = new Map();
+    websiteStatusCounts = {};
+    for (const row of websiteStatusIndex.rows) {
+        const record = {
+            status: String(row[1] || "missing"),
+            url: String(row[2] || ""),
+            host: String(row[3] || ""),
+            reason: String(row[4] || "")
+        };
+        websiteStatusByCode.set(String(row[0] || ""), record);
+        websiteStatusCounts[record.status] = (websiteStatusCounts[record.status] || 0) + 1;
+    }
 }
 
 async function search(message) {
@@ -123,9 +145,16 @@ function scoreRow(row, tokens, fullQuery) {
 }
 
 function mapResult(row) {
-    const website = safeWebsite(read(row, "website"));
+    const aisheCode = read(row, "aisheCode");
+    const websiteStatus = websiteStatusByCode.get(aisheCode) || {
+        status: "missing",
+        url: "",
+        host: "",
+        reason: "No website status is available for this AISHE identity."
+    };
+    const website = websiteStatus.status.startsWith("candidate-") ? websiteStatus.url : "";
     return {
-        aisheCode: read(row, "aisheCode"),
+        aisheCode,
         name: read(row, "name"),
         state: read(row, "state"),
         district: read(row, "district"),
@@ -136,22 +165,16 @@ function mapResult(row) {
         location: read(row, "location"),
         affiliatingUniversityCode: read(row, "affiliatingUniversityCode"),
         affiliatingUniversityName: read(row, "affiliatingUniversityName"),
-        website
+        website,
+        websiteStatus: websiteStatus.status,
+        websiteHost: websiteStatus.host,
+        websiteNote: websiteStatus.reason
     };
 }
 
 function read(row, name) {
     const position = field[name];
     return position === undefined ? "" : String(row[position] || "").trim();
-}
-
-function safeWebsite(value) {
-    try {
-        const url = new URL(value);
-        return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-    } catch {
-        return "";
-    }
 }
 
 function normalize(value) {

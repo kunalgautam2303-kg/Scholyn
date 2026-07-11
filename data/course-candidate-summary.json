@@ -1,18 +1,18 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-10T15:29:43.485Z",
+  "generatedAt": "2026-07-11T01:55:14.377Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1416,
   "counts": {
-    "candidates": 37,
-    "rejectedLabels": 124,
+    "candidates": 64,
+    "rejectedLabels": 135,
     "priorityP0": 0,
-    "priorityP1": 5,
-    "priorityP2": 8,
-    "priorityP3": 24,
-    "namedCourseCandidates": 16,
-    "degreeFamilyCandidates": 16,
-    "combinedDegreeFamilyCandidates": 5
+    "priorityP1": 6,
+    "priorityP2": 7,
+    "priorityP3": 51,
+    "namedCourseCandidates": 40,
+    "degreeFamilyCandidates": 17,
+    "combinedDegreeFamilyCandidates": 7
   },
   "publicationBoundary": {
     "publicCatalogue": "data/courses.json",
@@ -23,6 +23,16 @@
   },
   "topPriority": [
     {
+      "id": "mbbs",
+      "name": "MBBS",
+      "specificity": "degree-family",
+      "institutionCount": 8,
+      "evidenceCount": 8,
+      "verifiedWebsiteCount": 8,
+      "priorityTier": "P1",
+      "priorityScore": 94
+    },
+    {
       "id": "bsc-hons-nursing",
       "name": "BSc (Hons) Nursing",
       "specificity": "named-course",
@@ -31,16 +41,6 @@
       "verifiedWebsiteCount": 6,
       "priorityTier": "P1",
       "priorityScore": 93
-    },
-    {
-      "id": "mbbs",
-      "name": "MBBS",
-      "specificity": "degree-family",
-      "institutionCount": 7,
-      "evidenceCount": 7,
-      "verifiedWebsiteCount": 7,
-      "priorityTier": "P1",
-      "priorityScore": 88
     },
     {
       "id": "phd-in-design",
@@ -53,18 +53,28 @@
       "priorityScore": 87
     },
     {
-      "id": "mds",
-      "name": "MDS",
-      "specificity": "degree-family",
-      "institutionCount": 5,
-      "evidenceCount": 5,
-      "verifiedWebsiteCount": 5,
-      "priorityTier": "P1",
-      "priorityScore": 77
-    },
-    {
       "id": "msc-nursing",
       "name": "MSc Nursing",
+      "specificity": "degree-family",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "priorityTier": "P1",
+      "priorityScore": 83
+    },
+    {
+      "id": "phd",
+      "name": "PhD",
+      "specificity": "degree-family",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 5,
+      "priorityTier": "P1",
+      "priorityScore": 83
+    },
+    {
+      "id": "mds",
+      "name": "MDS",
       "specificity": "degree-family",
       "institutionCount": 5,
       "evidenceCount": 5,
@@ -76,51 +86,41 @@
       "id": "dm",
       "name": "DM",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
       "priorityTier": "P2",
-      "priorityScore": 50
+      "priorityScore": 64
     },
     {
       "id": "mch",
       "name": "MCh",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
       "priorityTier": "P2",
-      "priorityScore": 50
+      "priorityScore": 64
     },
     {
       "id": "md",
       "name": "MD",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
       "priorityTier": "P2",
-      "priorityScore": 50
+      "priorityScore": 64
     },
     {
       "id": "ms",
       "name": "MS",
       "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
       "priorityTier": "P2",
-      "priorityScore": 50
-    },
-    {
-      "id": "phd",
-      "name": "PhD",
-      "specificity": "degree-family",
-      "institutionCount": 3,
-      "evidenceCount": 3,
-      "verifiedWebsiteCount": 3,
-      "priorityTier": "P2",
-      "priorityScore": 50
+      "priorityScore": 64
     },
     {
       "id": "master-of-public-health",
@@ -163,6 +163,66 @@
       "priorityScore": 33
     },
     {
+      "id": "bachelor-of-arts-honours",
+      "name": "Bachelor of Arts (Honours)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-commerce-honours",
+      "name": "Bachelor of Commerce (Honours)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-commerce-professional",
+      "name": "Bachelor of Commerce (Professional)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-science-honours",
+      "name": "Bachelor of Science (Honours)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-science-in-management-honours",
+      "name": "Bachelor of Science in Management (Honours)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
       "id": "barch-built-environment-programs",
       "name": "BArch / Built Environment Programs",
       "specificity": "named-course",
@@ -175,6 +235,16 @@
     {
       "id": "bba-fashion-and-lifestyle-business-management",
       "name": "BBA Fashion and Lifestyle Business Management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bsc-allied-and-healthcare",
+      "name": "BSc Allied and Healthcare",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -243,6 +313,16 @@
       "priorityScore": 33
     },
     {
+      "id": "integrated-master-of-science",
+      "name": "Integrated Master of Science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
       "id": "m-des-mba-creative",
       "name": "M.Des / MBA Creative",
       "specificity": "named-course",
@@ -253,8 +333,58 @@
       "priorityScore": 33
     },
     {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
       "id": "master-of-hospital-administration",
       "name": "Master of Hospital Administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "master-of-management-studies-in-heritage-management",
+      "name": "Master of Management Studies in Heritage Management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "master-of-science-in-economics",
+      "name": "Master of Science in Economics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "master-of-science-in-quantitative-finance",
+      "name": "Master of Science in Quantitative Finance",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -283,117 +413,147 @@
       "priorityScore": 33
     },
     {
-      "id": "ba-hons",
-      "name": "BA (Hons)",
-      "specificity": "degree-family",
+      "id": "young-india-fellowship",
+      "name": "Young India Fellowship",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 33
     },
     {
-      "id": "barch",
-      "name": "BArch",
-      "specificity": "degree-family",
+      "id": "bachelor-of-architecture",
+      "name": "Bachelor of Architecture",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "bba",
-      "name": "BBA",
-      "specificity": "degree-family",
+      "id": "bachelor-of-planning",
+      "name": "Bachelor of Planning",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "bsc-paramedical",
-      "name": "BSc Paramedical",
-      "specificity": "degree-family",
+      "id": "master-of-architecture-in-conservation",
+      "name": "Master of Architecture in Conservation",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "btech",
-      "name": "BTech",
-      "specificity": "degree-family",
+      "id": "master-of-building-engineering-and-management",
+      "name": "Master of Building Engineering and Management",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "mba",
-      "name": "MBA",
-      "specificity": "degree-family",
+      "id": "master-of-design",
+      "name": "Master of Design",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "msc",
-      "name": "MSc",
-      "specificity": "degree-family",
+      "id": "master-of-environmental-planning",
+      "name": "Master of Environmental Planning",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "postdoctoral-fellowship",
-      "name": "Postdoctoral Fellowship",
-      "specificity": "degree-family",
+      "id": "master-of-landscape-architecture",
+      "name": "Master of Landscape Architecture",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 23
+      "priorityScore": 28
     },
     {
-      "id": "dm-mch-and-md-hospital-administration",
-      "name": "DM, MCh and MD Hospital Administration",
-      "specificity": "combined-degree-family",
+      "id": "master-of-transport-planning-and-logistics-management",
+      "name": "Master of Transport Planning and Logistics Management",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 17
+      "priorityScore": 28
     },
     {
-      "id": "md-ms-and-mds",
-      "name": "MD, MS and MDS",
-      "specificity": "combined-degree-family",
+      "id": "master-of-urban-and-regional-planning",
+      "name": "Master of Urban and Regional Planning",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 17
+      "priorityScore": 28
     },
     {
-      "id": "msc-and-msc-biotechnology",
-      "name": "MSc and MSc Biotechnology",
-      "specificity": "combined-degree-family",
+      "id": "master-of-urban-design",
+      "name": "Master of Urban Design",
+      "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
+      "verifiedWebsiteCount": 0,
       "priorityTier": "P3",
-      "priorityScore": 17
+      "priorityScore": 28
     }
   ],
   "rejectedPreview": [
+    {
+      "institutionId": "ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "rawLabel": "Integrated Programme in Technology and Management",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "rawLabel": "Programme in Integrated Arts",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "rawLabel": "BxMx dual-degree programme",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "rawLabel": "Family Business and Entrepreneurship Programme",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "rawLabel": "Doctoral programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
     {
       "institutionId": "aiims-jodhpur",
       "institutionName": "All India Institute of Medical Sciences Jodhpur",
@@ -404,6 +564,18 @@
       "institutionId": "aiims-jodhpur",
       "institutionName": "All India Institute of Medical Sciences Jodhpur",
       "rawLabel": "Medical Technology postgraduate and doctoral programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "rawLabel": "Postdoctoral Certificate Courses",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "rawLabel": "Certificate courses",
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
@@ -476,6 +648,30 @@
       "institutionId": "arch-college-of-design-business",
       "institutionName": "ARCH College of Design and Business",
       "rawLabel": "Design and Business Programs",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ashoka-university",
+      "institutionName": "Ashoka University",
+      "rawLabel": "Visiting Student Programme",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ashoka-university",
+      "institutionName": "Ashoka University",
+      "rawLabel": "Global Education programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ashoka-university",
+      "institutionName": "Ashoka University",
+      "rawLabel": "Young Scholars Programme",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "ashoka-university",
+      "institutionName": "Ashoka University",
+      "rawLabel": "Summer programmes",
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
@@ -626,72 +822,6 @@
       "institutionId": "ims-design-innovation-academy",
       "institutionName": "IMS Design and Innovation Academy",
       "rawLabel": "Fashion Design Pathway",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "ims-design-innovation-academy",
-      "institutionName": "IMS Design and Innovation Academy",
-      "rawLabel": "Interior Design Pathway",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "ims-design-innovation-academy",
-      "institutionName": "IMS Design and Innovation Academy",
-      "rawLabel": "Communication Design Pathway",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "ims-design-innovation-academy",
-      "institutionName": "IMS Design and Innovation Academy",
-      "rawLabel": "Jewellery and Accessory Design Pathway",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iicd-jaipur",
-      "institutionName": "Indian Institute of Crafts and Design",
-      "rawLabel": "B.Des - Craft and Design Programs",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iicd-jaipur",
-      "institutionName": "Indian Institute of Crafts and Design",
-      "rawLabel": "M.Des / M.Voc Craft and Design Programs",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iicd-jaipur",
-      "institutionName": "Indian Institute of Crafts and Design",
-      "rawLabel": "Craft and Design Professional Programs",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "isdi-mumbai",
-      "institutionName": "ISDI School of Design and Innovation",
-      "rawLabel": "Undergraduate Design Programs",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "isdi-mumbai",
-      "institutionName": "ISDI School of Design and Innovation",
-      "rawLabel": "Communication and Digital Media Design Pathway",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "isdi-mumbai",
-      "institutionName": "ISDI School of Design and Innovation",
-      "rawLabel": "Product and Innovation Design Pathway",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "jd-institute-of-fashion-technology",
-      "institutionName": "JD Institute of Fashion Technology",
-      "rawLabel": "Fashion Design Programs",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "jd-institute-of-fashion-technology",
-      "institutionName": "JD Institute of Fashion Technology",
-      "rawLabel": "Interior and Jewellery Design Programs",
       "reason": "no-recognised-course-or-degree-marker"
     }
   ]

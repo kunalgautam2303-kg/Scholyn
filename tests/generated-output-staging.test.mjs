@@ -15,6 +15,8 @@ test("generated-output staging succeeds when optional directories are missing", 
     await writeFile(path.join(fixture, "data", "universities.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, "data", "aishe", "enrichment-queue.json"), '{"matched":["updated"]}\n');
+    await writeFile(path.join(fixture, "data", "aishe", "official-website-status-index.json"), '{"rows":["updated"]}\n');
+    await writeFile(path.join(fixture, "data", "aishe", "official-website-verification-summary.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":["updated"]}\n');
     await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex>updated</sitemapindex>\n");
 
@@ -24,6 +26,8 @@ test("generated-output staging succeeds when optional directories are missing", 
     assert.deepEqual(staged, [
       ".seo/seo-manifest.json",
       "data/aishe/enrichment-queue.json",
+      "data/aishe/official-website-status-index.json",
+      "data/aishe/official-website-verification-summary.json",
       "data/institution-coverage-report.json",
       "data/universities.json",
       "sitemap.xml"
@@ -61,6 +65,8 @@ async function createFixture({ includeGeneratedDirectory = false } = {}) {
   await writeFile(path.join(fixture, "data", "universities.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, "data", "aishe", "enrichment-queue.json"), '{"matched":[]}\n');
+  await writeFile(path.join(fixture, "data", "aishe", "official-website-status-index.json"), '{"rows":[]}\n');
+  await writeFile(path.join(fixture, "data", "aishe", "official-website-verification-summary.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":[]}\n');
   await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex></sitemapindex>\n");
 

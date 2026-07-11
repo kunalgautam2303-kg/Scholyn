@@ -14,6 +14,7 @@ The AppDeploy hub routes users into the canonical Scholyn libraries. The canonic
 - Entrance Exam Library
 - College, University and Institute Directory
 - National AISHE Registry Search
+- National institution website-verification queue
 - Career Planning Guides
 - Career Assessment
 - Student Workspace
@@ -26,24 +27,29 @@ Module completion status is maintained in `ROADMAP.md`.
 
 ## Institution data layers
 
-Scholyn keeps two institution layers separate:
+Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 unique institutions in the current verified build. These records pass canonical-ID, source-family and publication controls; many still require field-level enrichment.
+1. **Curated Scholyn master** — 1,558 unique institutions in the current verified identity build. The source layer contains 1,612 rows because reviewed enrichment and audited materialized records update existing canonical identities. The public master contains 1,416 records and 142 remain internal-only.
 2. **AISHE registry search** — 71,841 official directory identities available through a separate worker-powered search. AISHE-only results are registry-only, do not create entity pages and do not enter sitemaps.
+3. **AISHE website-verification status** — every AISHE identity receives one deterministic status. The current snapshot contains 61,302 safe website candidates, 9,486 missing values, and 1,053 authority, aggregator, social, hosted-platform or invalid values quarantined from institution-link presentation.
 
-The AISHE layer is not added to the curated count. It provides national identity discovery while courses, recognition, admissions, fees, approvals and outcomes remain subject to separate current-source verification.
+The AISHE layer is not added to the curated count. An AISHE-listed URL is labelled as a website candidate, not as a Scholyn-confirmed official institution website. Institution ownership, current programmes, recognition, admissions, fees, approvals and outcomes require separate current-source verification.
+
+Reviewed official-page batches promote verified institution-owned sources into the curated master without creating new duplicate identities.
 
 See `docs/AISHE_DIRECTORY.md`.
 
 ## Data and publication policy
 
 - Use official regulator, government, university and institution sources.
-- Never use an aggregator as regulator evidence.
+- Treat AISHE-listed links as verification candidates until institution ownership is independently confirmed.
+- Quarantine authority, aggregator, social, generic hosted-platform and invalid values from institution website presentation.
+- Never use an aggregator as regulator or institution evidence.
 - Keep changing approval, intake, fee, date, ranking, placement and outcome claims source-limited until current official verification.
 - Preserve one canonical public ID per institution.
 - Retain retired duplicate slugs only as non-public migration markers.
 - Keep registry-only identities outside entity-page generation and sitemaps.
-- Merge production work only after required data, SEO, crawl, site, JavaScript and automated-test checks pass.
+- Merge production work only after required data, website-status, SEO, crawl, site, JavaScript and automated-test checks pass.
 
 The current national ingestion state is maintained in `data/india-institution-ingestion-backlog.json`.
 
@@ -66,12 +72,19 @@ The full build performs:
 1. AISHE compact-registry count, code, URL, freshness and publication-boundary validation
 2. Official-source and curated institution-data validation
 3. Institution master and coverage generation
-4. SEO page, sitemap and operations-report generation
-5. Crawl and structured SEO validation
-6. Rendered public-page depth validation
-7. Site link, asset and JSON validation
-8. JavaScript syntax validation
-9. Automated regression tests
+4. AISHE website-status generation and validation for all 71,841 identities
+5. SEO page, sitemap and operations-report generation
+6. Crawl and structured SEO validation
+7. Rendered public-page depth validation
+8. Site link, asset and JSON validation
+9. JavaScript syntax validation
+10. Automated regression tests
+
+AISHE website status can also be generated and validated directly:
+
+```bash
+npm run data:aishe:websites
+```
 
 AISHE refresh is explicit and network-dependent:
 
@@ -122,5 +135,5 @@ firebase deploy
 - `PROJECT_CONTEXT.md` — architecture and source of truth
 - `ROADMAP.md` — module status and execution order
 - `CHANGELOG.md` — significant releases and fixes
-- `docs/AISHE_DIRECTORY.md` — national registry semantics, counts and refresh architecture
+- `docs/AISHE_DIRECTORY.md` — national registry and website-verification semantics
 - `data/india-institution-ingestion-backlog.json` — curated coverage, registry layers and next batches

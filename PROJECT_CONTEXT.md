@@ -72,16 +72,6 @@ careers.json
 <domain>-details.json
 ```
 
-Examples:
-
-```text
-careers.json
-engineering.json
-engineering-details.json
-design.json
-design-details.json
-```
-
 Institution architecture:
 
 ```text
@@ -94,7 +84,30 @@ data/universities.json
 universities/index.html and universities/details.html
 ```
 
-`data/universities.json` is the generated master source. Source batches remain editable staging files.
+`data/universities.json` is the generated curated master source. Source batches remain editable staging files.
+
+National College Library identity and website architecture:
+
+```text
+AISHE Higher Education Institution Directory
+↓
+data/aishe/search-index.json (71,841 registry identities)
+↓
+scripts/build-aishe-official-website-status.mjs
+↓
+data/aishe/official-website-status-index.json
++ data/aishe/official-website-verification-summary.json
+↓
+manual institution-owned website verification and reviewed enrichment batches
+↓
+data/institution-overrides*.json
+↓
+curated Scholyn institution profiles
+```
+
+Every AISHE identity must receive one deterministic website status. Allowed outcomes distinguish a single-host candidate, shared-host candidate, missing website, invalid URL, authority link, aggregator link, social link and generic hosted-platform link. The current verified snapshot contains 61,302 safe website candidates, 9,486 missing values and 1,053 quarantined unsafe or invalid values. An AISHE-listed URL is a discovery and verification candidate only; it must not be labelled as a Scholyn-confirmed official institution website until ownership is independently verified.
+
+Registry identities remain separate from curated records. Website-status generation does not create public entity pages, sitemap URLs, programme claims, recognition conclusions, admission facts, fee values or outcome claims.
 
 Course architecture:
 
@@ -130,13 +143,15 @@ Career pages must cover overview, eligibility, subjects, pathway, degrees, entra
 
 Exam pages must cover overview, eligibility, dates, syllabus, pattern, application, fees, preparation, cutoffs, counselling, participating institutions, mistakes, FAQs, and official sources.
 
-College, university, and institute pages must cover overview, courses, eligibility, admissions, exams accepted, fees where verified, scholarships, location, accreditation, placements with source context, facilities, comparisons, FAQs, and official links.
+College, university, and institute pages must cover overview, current programmes, eligibility, admissions, exams accepted, fees where verified, scholarships, location, accreditation, placements with source context, facilities, comparisons, FAQs, official links, last review and next review.
 
 Course pages must cover a clearly defined qualification, eligibility, duration, curriculum, admissions, examinations, current official fee context, institutions, career outcomes, salary context, future scope, FAQs, primary sources, last review and next review. Degree families must be split or explicitly framed so users are not misled by combined or ambiguous labels.
 
 ## Institution Coverage Goal
 
-Scholyn should build coverage for every currently operating and officially recognised higher-education college, university, and institute in India. The internal registry can contain incomplete records, but public indexable pages must be published only after verification.
+Scholyn should maintain searchable national identity coverage for every currently operating and officially registered higher-education college, university, and institute in India, then convert those identities into useful curated profiles through reviewed official-page batches.
+
+The internal registry may contain incomplete records. A registry row, an AISHE-listed URL, or a regulator identity does not by itself justify a complete public detail page. Public indexable pages must preserve source-limited labels until required facts are verified.
 
 Primary institution source registry:
 
@@ -154,9 +169,11 @@ data/india-institution-ingestion-backlog.json
 
 Use official or regulator sources for final facts. Preferred sources include AISHE, UGC, AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR, NAAC, NBA, NIRF, official institution websites, official admission portals, official prospectus PDFs, official fee pages, and official counselling authorities.
 
+An institution-owned website should be verified through exact identity, host ownership, institution naming, location and official-page context. Shared domains require campus-level review. Regulator pages establish regulator evidence, not institution website ownership. Aggregators, social profiles, encyclopedias, generic email services, search pages and hosted-site platforms must not be used as institution or regulator evidence.
+
 Never publish estimated fees, guessed seats, outdated admission dates, or unsourced placement claims.
 
-For volatile exam, admission and counselling facts, record the source page's review date and require a recheck before publication. A current authority homepage can establish who owns a process, but it must not be used to infer an unpublished schedule, seat matrix, fee, cut-off or eligibility rule.
+For volatile exam, admission, counselling, fee, intake and outcome facts, record the source page's review date and require a recheck before publication. A current authority homepage can establish who owns a process, but it must not be used to infer an unpublished schedule, seat matrix, fee, cut-off or eligibility rule.
 
 ## UI Rules
 
@@ -179,28 +196,34 @@ For volatile exam, admission and counselling facts, record the source page's rev
 - Do not duplicate data.
 - Use reusable functions.
 - Keep SEO pages generated from approved data.
-- Do not include draft/noindex/source-limited records in public sitemap files.
+- Do not include draft/noindex/internal registry records in public sitemap files.
 - Do not expose internal course candidates or partial course evidence packs through public loaders, pages, search indexes or sitemaps.
+- Do not present an AISHE-listed website candidate as independently verified.
+- Do not expose authority, aggregator, social or generic hosted-platform values as institution website candidates.
+- Every generated national status index must be deterministic, validated and included in generated-output synchronization.
 
 ## Build Commands
 
 ```bash
 npm run data:universities
+npm run data:aishe:websites
 npm run data:courses:candidates
 npm run seo:build
 npm run seo:validate
 npm run build
 ```
 
-`npm run data:universities` generates `data/universities.json` from institution override batches.
+`npm run data:universities` generates `data/universities.json`, the AISHE enrichment queue, and the national website-status index from source batches and registry data.
+
+`npm run data:aishe:websites` classifies and validates website status for all 71,841 AISHE identities. It does not independently verify institution ownership or approve publication.
 
 `npm run data:courses:candidates` regenerates and validates the internal candidate registry. It does not approve or publish courses.
 
 ## Current Development Priority
 
-1. Keep protected data, course-candidate, SEO, crawl, site, syntax and test gates green.
-2. Complete unresolved official-source and editorial fields for all five P1 course candidates without publishing incomplete pages.
-3. Continue exact-match AISHE-to-curated institution enrichment.
-4. Complete residual regulator and specialised institution coverage.
-5. Publish only complete institution and course pages.
+1. Keep protected data, AISHE website, generated-output, SEO, crawl, site, syntax and test gates green.
+2. Continue national College Library official-website verification and reviewed institution enrichment batches.
+3. Prioritise exact AISHE matches, high-value institutions and entities linked from careers, exams and courses.
+4. Complete residual regulator and specialised-institution coverage without using aggregators as evidence.
+5. Publish only complete or explicitly source-limited institution and course pages under the applicable quality rules.
 6. Expand careers, exams, comparisons and authenticated workspaces under the same completeness and privacy standards.

@@ -4,6 +4,13 @@
 
 ### Added
 
+- Added `scripts/build-aishe-official-website-status.mjs` and `scripts/validate-aishe-official-website-status.mjs` to classify website evidence for every AISHE registry identity.
+- Added generated `data/aishe/official-website-status-index.json` and `data/aishe/official-website-verification-summary.json` outputs to the protected institution pipeline and generated-output synchronization policy.
+- Added website statuses for single-host candidates, shared-host candidates, missing links, invalid URLs, authority links, aggregator links, social links and generic hosted-platform links.
+- Added regression tests covering all 71,841 AISHE identities, source order, unique codes, blocked-host exclusion, count consistency and browser labels.
+- Added national official-page enrichment pack 1 for SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
+- Added official programme, admission, fee-source, scholarship, facility and contact context where directly available from institution-owned pages.
+- Added `data/national-official-page-enrichment-pack-1-audit.json` and release tests preserving source and volatility boundaries.
 - Added `data/mbbs-course-official-source-evidence-pack-1.json` as the first internal P1 Course Library evidence pack.
 - Recorded current official NTA NEET (UG), MCC undergraduate counselling and AIIMS Examinations authority sources with explicit recheck boundaries.
 - Added regression tests that keep MBBS draft, non-indexable and outside `data/courses.json` until the complete publication standard passes.
@@ -14,8 +21,30 @@
 - Recorded institute-specific PhD in Design programme evidence, NBEMS/MCC/National Dental Commission MDS authority context and AIIMS examination/institute context for MSc Nursing.
 - Added regression tests that keep all five P1 candidates draft, non-indexable and outside the approved public catalogue.
 
+### Changed
+
+- AISHE registry result links are now labelled `AISHE-listed website` rather than `Institution website` until independent ownership verification is complete.
+- Registry cards display website verification status and do not expose authority, aggregator, social, generic hosted-platform or invalid links as institution website candidates.
+- The final national website classification contains 61,302 safe candidates, 9,486 missing values and 1,053 quarantined unsafe or invalid values.
+- Safe candidates include 47,426 single-host candidates and 13,876 shared-host candidates.
+- Quarantined values include 24 authority links, 8 aggregator links, 27 social links, 588 hosted-platform links and 406 invalid URLs.
+- College, University and Institute Library enrichment is now the primary data workstream ahead of unresolved course editorial work.
+- Runtime institution-detail fallback now covers institute enrichment batches through batch 22.
+- The generated branch contains 1,612 institution source records while preserving 1,558 unique curated identities, 1,416 public identities and 142 internal-only identities.
+
+### Fixed
+
+- Corrected stale regression expectations after AIIMS Mangalagiri enrichment increased MBBS evidence to eight institutions and MSc Nursing evidence to six institutions.
+- Replaced the exact institute-fallback batch-21 assertion with a forward-compatible minimum coverage rule.
+- Quarantined `gmail.com`, Google-hosted pages and other generic hosted platforms that were initially misclassified as shared institution website candidates.
+- Added `aishe.gov.in` to authority-host filtering.
+
 ### Quality boundaries
 
+- An AISHE-listed website remains a verification candidate and is not automatically promoted to a verified institution-owned website.
+- Shared hosts require campus-level or institution-level review before enrichment.
+- No national registry identity automatically creates a public detail page or sitemap URL.
+- No new institution intake, seat, cut-off, ranking, placement-rate, salary or outcome value was introduced.
 - No P1 course fee, intake, cut-off, ranking, placement, salary, bond, stipend or outcome value was introduced.
 - Duration, curriculum, eligibility, current-cycle examination and counselling details, official fees, outcomes, salary context, future scope and FAQs remain unresolved where not verified.
 - NEET-MDS and MCC scope is not generalised to excluded or separately administered AIIMS candidates.
@@ -38,7 +67,7 @@
 - Added `data/coa-undergraduate-india-registry-completion-audit.json` to separate identity coverage from approval and enrichment verification.
 - Added an independent official serial-to-code sequence, audit and regression test for COA architecture pack 1.
 - Added deterministic COA pack materialization from audited seed files and supplemental affiliation controls.
-- Added `data/pci-pharmacy-source-access-audit.json` to block pharmacy-college ingestion until the official PCI source is reliably retrievable.
+- Added `data/pci-pharmacy-source-access-audit.json` to preserve the PCI source-access exception until a reliable official source is retrievable.
 - Added `assets/js/university-source-transparency.js` to distinguish institution websites, admission pages and regulator sources.
 - Added pull-request generated-output synchronization for institution master data, public pages, SEO manifests and sitemaps.
 - Added retained institution-validation and automated-test diagnostics to the site-quality workflow.
@@ -75,7 +104,7 @@
 - Regulator links are no longer presented as institution websites.
 - Unknown or unsupported sitemap dates are omitted rather than fabricated.
 - Generated output is deterministic and synchronized before protected merges.
-- The current curated institution build contains 1,600 raw source records, 1,558 unique institutions, 1,416 public records and 142 internal-only records.
+- The verified curated institution build contained 1,600 raw source records, 1,558 unique institutions, 1,416 public records and 142 internal-only records before institute enrichment batch 22.
 - Course candidate generation now runs inside the production SEO build and generated-output synchronization workflow.
 
 ### Fixed
@@ -97,9 +126,9 @@
 - Closed obsolete draft PRs 1 and 2 after extracting their safe improvements into focused, validated releases.
 - Rejected wholesale generic provisional-page publication because it did not meet Scholyn's editorial and evidence standard.
 
-### Blocked by source access
+### Source exceptions under active review
 
-- PCI pharmacy-college approval ingestion remains blocked until the official PCI approved-institution source is reliably retrievable. Aggregator data must not be used as regulator evidence.
+- PCI pharmacy-college approval ingestion continues through retrievable official institution and authority sources while the central approved-institution source remains unreliable; aggregator data is not used as regulator evidence.
 
 ## 2026-07-08
 

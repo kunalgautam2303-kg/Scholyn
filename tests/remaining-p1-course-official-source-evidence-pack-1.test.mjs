@@ -58,8 +58,8 @@ const packs = [
   {
     id: 'msc-nursing',
     auditFile: 'data/msc-nursing-course-official-source-evidence-pack-1.json',
-    institutionCount: 5,
-    evidenceCount: 5,
+    institutionCount: 6,
+    evidenceCount: 6,
     authorityHosts: new Set([
       'aiimsexams.ac.in',
       'aiims.edu'

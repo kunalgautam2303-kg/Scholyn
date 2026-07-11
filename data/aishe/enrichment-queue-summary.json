@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-10T15:29:43.485Z",
+  "generatedAt": "2026-07-11T01:55:14.377Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -34,15 +34,15 @@
     "exact-official-website-host": 349
   },
   "missingFieldCounts": {
-    "officialFeeSource": 600,
+    "officialFeeSource": 598,
     "placementsOrOutcomes": 596,
-    "scholarships": 595,
-    "contactOrLocationDetails": 592,
-    "facilities": 592,
-    "nextReviewAt": 592,
-    "officialAdmissionsLink": 583,
-    "admissionProcess": 582,
-    "coursesOrProgrammes": 582,
+    "scholarships": 592,
+    "contactOrLocationDetails": 589,
+    "facilities": 588,
+    "nextReviewAt": 588,
+    "officialAdmissionsLink": 579,
+    "admissionProcess": 578,
+    "coursesOrProgrammes": 578,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
@@ -56,32 +56,6 @@
     "unmatchedPublic": 25
   },
   "topPriority": [
-    {
-      "curatedId": "school-of-planning-and-architecture-bhopal",
-      "curatedName": "School of Planning and Architecture Bhopal",
-      "curatedState": "Madhya Pradesh",
-      "aisheCode": "U-0626",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 244,
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify the institution official website and identity before any field enrichment."
-    },
     {
       "curatedId": "adichunchanagiri-university",
       "curatedName": "Adichunchanagiri University",
@@ -109,62 +83,10 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "ahmedabad-university",
-      "curatedName": "Ahmedabad University",
-      "curatedState": "Gujarat",
-      "aisheCode": "U-0122",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "aiims-madurai",
       "curatedName": "All India Institute of Medical Sciences Madurai",
       "curatedState": "Tamil Nadu",
       "aisheCode": "U-1304",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-mangalagiri",
-      "curatedName": "All India Institute of Medical Sciences Mangalagiri",
-      "curatedState": "Andhra Pradesh",
-      "aisheCode": "U-0961",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -217,32 +139,6 @@
       "curatedName": "ASBM University",
       "curatedState": "Odisha",
       "aisheCode": "U-1110",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "ashoka-university",
-      "curatedName": "Ashoka University",
-      "curatedState": "Haryana",
-      "aisheCode": "U-0744",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1231,110 @@
       "curatedName": "Indian Institute of Management Shillong",
       "curatedState": "Meghalaya",
       "aisheCode": "U-1011",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-sirmaur",
+      "curatedName": "Indian Institute of Management Sirmaur",
+      "curatedState": "Himachal Pradesh",
+      "aisheCode": "U-1005",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-udaipur",
+      "curatedName": "Indian Institute of Management Udaipur",
+      "curatedState": "Rajasthan",
+      "aisheCode": "U-1010",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "iim-visakhapatnam",
+      "curatedName": "Indian Institute of Management Visakhapatnam",
+      "curatedState": "Andhra Pradesh",
+      "aisheCode": "U-1007",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "indira-gandhi-delhi-technical-university-for-women",
+      "curatedName": "Indira Gandhi Delhi Technical University for Women",
+      "curatedState": "Delhi",
+      "aisheCode": "U-0685",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

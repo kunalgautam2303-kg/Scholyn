@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-10T15:29:43.736Z",
+  "generatedAt": "2026-07-11T01:55:14.633Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 83,
-  "rawSourceRecordCount": 1608,
+  "sourceFileCount": 84,
+  "rawSourceRecordCount": 1612,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 49,
+  "duplicateIdCount": 52,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -423,6 +423,15 @@
       "sourceFamily": "institutes",
       "mergePriority": 200,
       "batch": 21
+    },
+    {
+      "file": "institution-overrides-institutes-batch-22.json",
+      "count": 4,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-1",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 22
     },
     {
       "file": "institution-overrides-design-batch-1.json",
@@ -863,13 +872,21 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "source-limited": 1370
+    "official-source-enriched": 2,
+    "source-limited": 1368
   },
   "byIndexableFlag": {
     "public": 1416,
     "internalOnly": 142
   },
   "duplicateIds": [
+    {
+      "id": "ahmedabad-university",
+      "sources": [
+        "institution-overrides-private-universities-batch-1.json",
+        "institution-overrides-institutes-batch-22.json"
+      ]
+    },
     {
       "id": "aiims-bhopal",
       "sources": [
@@ -889,6 +906,13 @@
       "sources": [
         "institution-overrides-institutes-batch-13.json",
         "institution-overrides-institutes-batch-20.json"
+      ]
+    },
+    {
+      "id": "aiims-mangalagiri",
+      "sources": [
+        "institution-overrides-institutes-batch-14.json",
+        "institution-overrides-institutes-batch-22.json"
       ]
     },
     {
@@ -931,6 +955,13 @@
       "sources": [
         "institution-overrides-private-universities-batch-1.json",
         "institution-overrides-design-batch-4.json"
+      ]
+    },
+    {
+      "id": "ashoka-university",
+      "sources": [
+        "institution-overrides-private-universities-batch-1.json",
+        "institution-overrides-institutes-batch-22.json"
       ]
     },
     {
@@ -1176,6 +1207,7 @@
       "id": "school-of-planning-and-architecture-bhopal",
       "sources": [
         "institution-overrides-institutes-batch-16.json",
+        "institution-overrides-institutes-batch-22.json",
         "institution-overrides-architecture-institutions-batch-6.json"
       ]
     },
