@@ -3,10 +3,10 @@
   "reviewedAt": "2026-07-11",
   "registryIdentities": 71841,
   "curatedInstitutions": 1558,
-  "currentSourceRecords": 1619,
+  "currentSourceRecords": 1620,
   "publicInstitutions": 1416,
   "internalOnlyInstitutions": 142,
-  "officialPageEnrichmentRecords": 19,
+  "officialPageEnrichmentRecords": 20,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
   "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
@@ -34,12 +34,13 @@
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0
   },
-  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-24.json",
-  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-3-audit.json",
+  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-25.json",
+  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-4-audit.json",
   "completedNationalPacks": [
     "data/national-official-page-enrichment-pack-1-audit.json",
     "data/national-official-page-enrichment-pack-2-audit.json",
-    "data/national-official-page-enrichment-pack-3-audit.json"
+    "data/national-official-page-enrichment-pack-3-audit.json",
+    "data/national-official-page-enrichment-pack-4-audit.json"
   ],
   "executionOrder": [
     "Validate registry and existing release gates",
@@ -76,8 +77,18 @@
     {
       "institution": "All India Institute of Medical Sciences Rajkot",
       "status": "deferred",
-      "reason": "Institution-owned website timed out during the pack 3 review; no aggregator or secondary source was substituted."
+      "reason": "Institution-owned website timed out during the pack 3 and pack 4 review windows; no aggregator or secondary source was substituted."
+    },
+    {
+      "institution": "Cotton University",
+      "status": "queued-for-complete-official-source-review",
+      "reason": "Programme and admissions routes were reachable, but scholarship, fee-source, facility and contact evidence must be reviewed together before enrichment."
+    },
+    {
+      "institution": "Damodaram Sanjivayya National Law University",
+      "status": "queued-for-complete-official-source-review",
+      "reason": "Programme and admissions routes were reachable, but scholarship, fee-source, facility and contact evidence must be reviewed together before enrichment."
     }
   ],
-  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 3, prioritising retrievable single-host institution-owned websites."
+  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 4, prioritising Cotton University, Damodaram Sanjivayya National Law University and other retrievable single-host institution-owned websites."
 }
