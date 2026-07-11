@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T01:55:14.377Z",
+  "generatedAt": "2026-07-11T02:11:15.053Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -33,91 +33,19 @@
     "exact-official-website-host": 349
   },
   "missingFieldCounts": {
-    "officialFeeSource": 598,
+    "officialFeeSource": 596,
     "placementsOrOutcomes": 596,
-    "scholarships": 592,
-    "contactOrLocationDetails": 589,
-    "facilities": 588,
-    "nextReviewAt": 588,
-    "officialAdmissionsLink": 579,
-    "admissionProcess": 578,
-    "coursesOrProgrammes": 578,
+    "scholarships": 590,
+    "contactOrLocationDetails": 586,
+    "facilities": 584,
+    "nextReviewAt": 584,
+    "officialAdmissionsLink": 575,
+    "admissionProcess": 574,
+    "coursesOrProgrammes": 574,
     "accreditationOrApproval": 386,
     "officialWebsite": 239
   },
   "matched": [
-    {
-      "curatedId": "adichunchanagiri-university",
-      "curatedName": "Adichunchanagiri University",
-      "curatedState": "Karnataka",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-0971",
-      "aisheName": "ADICHUNCHANAGIRI UNIVERSITY",
-      "aisheState": "Karnataka",
-      "aisheDistrict": "Mandya",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://www.acu.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "aiims-madurai",
-      "curatedName": "All India Institute of Medical Sciences Madurai",
-      "curatedState": "Tamil Nadu",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1304",
-      "aisheName": "All India Institute of Medical Sciences Madurai",
-      "aisheState": "Tamil Nadu",
-      "aisheDistrict": "Madurai",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://aiimsmadurai.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
     {
       "curatedId": "aiims-rajkot",
       "curatedName": "All India Institute of Medical Sciences Rajkot",
@@ -155,42 +83,6 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "asbm-university",
-      "curatedName": "ASBM University",
-      "curatedState": "Odisha",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-1110",
-      "aisheName": "ASBM UNIVERSITY",
-      "aisheState": "Odisha",
-      "aisheDistrict": "Khordha",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://www.asbm.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "assam-science-and-technology-university",
       "curatedName": "Assam Science and Technology University",
       "curatedState": "Assam",
@@ -203,42 +95,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.astu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "atal-medical-and-research-university",
-      "curatedName": "Atal Medical and Research University",
-      "curatedState": "Himachal Pradesh",
-      "curatedType": "State Health Sciences University",
-      "public": true,
-      "aisheCode": "U-1136",
-      "aisheName": "ATAL MEDICAL AND RESEARCH UNIVERSITY",
-      "aisheState": "Himachal Pradesh",
-      "aisheDistrict": "Mandi",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.amruhp.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4381,6 +4237,37 @@
       "nextAction": "Add a dated official fee source; do not estimate fees."
     },
     {
+      "curatedId": "atal-medical-and-research-university",
+      "curatedName": "Atal Medical and Research University",
+      "curatedState": "Himachal Pradesh",
+      "curatedType": "State Health Sciences University",
+      "public": true,
+      "aisheCode": "U-1136",
+      "aisheName": "ATAL MEDICAL AND RESEARCH UNIVERSITY",
+      "aisheState": "Himachal Pradesh",
+      "aisheDistrict": "Mandi",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.amruhp.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "priorityScore": 194,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
       "curatedId": "avantika-university",
       "curatedName": "Avantika University",
       "curatedState": "Madhya Pradesh",
@@ -4485,6 +4372,36 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://aiimsguwahati.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 193,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aiims-madurai",
+      "curatedName": "All India Institute of Medical Sciences Madurai",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1304",
+      "aisheName": "All India Institute of Medical Sciences Madurai",
+      "aisheState": "Tamil Nadu",
+      "aisheDistrict": "Madurai",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://aiimsmadurai.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4782,6 +4699,34 @@
       "nextAction": "Verify the institution official website and identity before any field enrichment."
     },
     {
+      "curatedId": "adichunchanagiri-university",
+      "curatedName": "Adichunchanagiri University",
+      "curatedState": "Karnataka",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-0971",
+      "aisheName": "ADICHUNCHANAGIRI UNIVERSITY",
+      "aisheState": "Karnataka",
+      "aisheDistrict": "Mandya",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://www.acu.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 181,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
       "curatedId": "ahmedabad-university",
       "curatedName": "Ahmedabad University",
       "curatedState": "Gujarat",
@@ -4794,6 +4739,34 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://www.ahduni.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "accreditationOrApproval",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 181,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "asbm-university",
+      "curatedName": "ASBM University",
+      "curatedState": "Odisha",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-1110",
+      "aisheName": "ASBM UNIVERSITY",
+      "aisheState": "Odisha",
+      "aisheDistrict": "Khordha",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://www.asbm.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

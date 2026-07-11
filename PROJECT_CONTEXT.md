@@ -1,115 +1,125 @@
 # Scholyn Project Context
 
-Scholyn is a career guidance and education discovery ecosystem for students, schools, school counsellors, and administrators. It is not a university website and it is not an LMS. It is a career, exam, course, college, university, institute, and counselling guidance platform.
+Scholyn is a career, exam, course, college, university, institute and counselling guidance platform for students, schools, school counsellors and administrators. It is not an LMS or a university website.
 
 ## Vision
 
-Students should not have to download long PDFs or search across scattered portals to understand careers, exams, courses, colleges, and universities. Scholyn should convert verified education information into searchable, interactive, mobile-first experiences.
+Scholyn should convert fragmented official education information into searchable, mobile-first and source-transparent guidance. Public pages must distinguish verified facts, source-limited discovery information and internal editorial candidates.
 
-The platform may use CBSE career guidance resources as content inspiration and factual reference context, but the product interface, navigation, and content structure must remain original.
-
-## Core Modules
+## Core modules
 
 - Homepage
-- Career Library
-- Career Details
+- Career Library and career details
 - Career Planning Guides
 - Exam Library
 - Course Library
-- College, University, and Institute Directory
-- Institution Detail Pages
+- College, University and Institute Directory
+- Institution detail pages
 - Student Workspace
 - School Dashboard
 - School Counsellor Workspace
-- Authentication
-- Firebase data capture
-- SEO entity pages
-- Sitemap generation
+- Authentication and Firebase
+- SEO entity pages and sitemaps
+- Comparison and recommendation tools
 
-## Access Model
+## Access model
 
 Public without login:
 
-- Career Library
-- Career detail pages
-- Exam Library
-- Approved Course Library pages
-- College, university, and institute directory
+- Careers and career detail pages
+- Entrance exams
+- Approved courses
+- College, university and institute discovery
 - Approved public SEO pages
 
 Login required:
 
 - Career planning tools
-- Counsellor guidance
 - Saved plans
+- Counsellor guidance
 - Student workspace
 - School dashboard
 - School counsellor workspace
 - Personalised recommendations
 
-## Roles
+Active roles are Admin, School, School Counsellor and Student. University login is outside the current product scope.
 
-Final active roles:
-
-- Admin
-- School
-- School Counsellor
-- Student
-
-University login is not part of the current product scope.
-
-## Data Architecture Rules
-
-Never hardcode large education content inside HTML. Public content should come from JSON or generated pages.
-
-Career architecture:
+## Institution data architecture
 
 ```text
-careers.json
+official regulator, government, university and institution sources
 ↓
-<domain>.json
-↓
-<domain>-details.json
-```
-
-Institution architecture:
-
-```text
 data/institution-overrides*.json
 ↓
 scripts/build-universities-master.mjs
 ↓
 data/universities.json
 ↓
-universities/index.html and universities/details.html
+curated directory and approved institution pages
 ```
 
-`data/universities.json` is the generated curated master source. Source batches remain editable staging files.
+Current generated institution state:
 
-National College Library identity and website architecture:
+- source rows: 1,616
+- canonical curated identities: 1,558
+- public records: 1,416
+- internal-only records: 142
+- reviewed official-page enrichments: 16
+
+Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
+
+## National AISHE identity and website architecture
 
 ```text
 AISHE Higher Education Institution Directory
 ↓
-data/aishe/search-index.json (71,841 registry identities)
+data/aishe/search-index.json
+↓
+71,841 registry identities
 ↓
 scripts/build-aishe-official-website-status.mjs
 ↓
 data/aishe/official-website-status-index.json
 + data/aishe/official-website-verification-summary.json
 ↓
-manual institution-owned website verification and reviewed enrichment batches
+manual institution-owned website verification
 ↓
-data/institution-overrides*.json
-↓
-curated Scholyn institution profiles
+reviewed enrichment batches
 ```
 
-Every AISHE identity must receive one deterministic website status. Allowed outcomes distinguish a single-host candidate, shared-host candidate, missing website, invalid URL, authority link, aggregator link, social link and generic hosted-platform link. The current verified snapshot contains 61,302 safe website candidates, 9,486 missing values and 1,053 quarantined unsafe or invalid values. An AISHE-listed URL is a discovery and verification candidate only; it must not be labelled as a Scholyn-confirmed official institution website until ownership is independently verified.
+Current national website-status counts:
 
-Registry identities remain separate from curated records. Website-status generation does not create public entity pages, sitemap URLs, programme claims, recognition conclusions, admission facts, fee values or outcome claims.
+- safe candidates: 61,302
+- single-host candidates: 47,426
+- shared-host candidates: 13,876
+- missing values: 9,486
+- quarantined unsafe or invalid values: 1,053
 
-Course architecture:
+Allowed statuses distinguish single-host candidates, shared-host candidates, missing values, invalid URLs, authority links, aggregator links, social links and generic hosted-platform links.
+
+An AISHE-listed URL is a verification candidate only. It must not be called a verified official institution website until identity, ownership, institution naming, location and page context are independently checked. AISHE-only records never create entity pages or sitemap entries.
+
+## Institution enrichment standard
+
+Reviewed institution packs may add only facts supported by current institution-owned or authority sources, including:
+
+- official website and source labels
+- current programme names or programme families
+- admission routes and official prospectus links
+- fee-source links without copying unreviewed numeric values
+- scholarship sources
+- accreditation sources
+- facilities and contacts
+- last-review and next-review dates
+
+Do not publish estimated or inferred intake, seats, fees, cut-offs, rankings, placement rates, salaries, bonds, stipends or outcomes.
+
+Current national official-page packs cover:
+
+1. SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
+2. Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University.
+
+## Course data architecture
 
 ```text
 explicit programme evidence in curated institutions
@@ -118,91 +128,58 @@ scripts/build-course-candidate-registry.mjs
 ↓
 data/course-candidates.json (internal only)
 ↓
-course-specific official-source evidence packs and editorial verification
+editorial and official-source verification
 ↓
 data/courses.json (approved public catalogue)
 ↓
-approved generated course pages and sitemap URLs
+approved course pages and sitemap URLs
 ```
 
-`data/course-candidates.json` is never a public catalogue. Every candidate must remain draft, non-indexable and publication-ineligible until every required verification field passes. Broad streams, generic labels and inferred course names must not be promoted automatically.
+Current course state:
 
-Course-specific evidence packs may record partial verified claims and unresolved fields. They must set `publicationEligible` and `indexable` to false, use only official authorities, include review dates, preserve volatility boundaries, and never create public pages or sitemap entries by themselves. Current P1 packs cover MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing.
+- approved public courses: 0
+- internal draft candidates: 117
+- rejected generic or unsupported labels: 137
+- priorities: P0 1, P1 7, P2 9, P3 100
+- candidate pages and sitemap entries: 0
 
-Evidence packs must preserve institution-specific and authority-specific scope. A national exam or counselling route must not be generalised to excluded or separately administered institutions, and an unavailable official source must be recorded as unresolved rather than replaced by an aggregator.
+The candidate registry expands when reviewed institutions add explicit programme evidence. This does not approve a course. Every candidate remains draft, non-indexable and publication-ineligible until eligibility, duration, curriculum, admissions, examinations, fees, institutions, outcomes, salary context, future scope, FAQs and review dates are complete.
 
-## Content Completeness Standard
+## Content completeness standard
 
-No thin page should be published. Career, exam, college, university, institute, and course pages must pass the content standard in:
+No thin page should be published. The governing standard is `data/content-completeness-standard-weeks-1-4.json`.
 
-```text
-data/content-completeness-standard-weeks-1-4.json
-```
+Career pages require pathway, eligibility, subjects, degrees, exams, skills, work context, employers, salary context, specialisations, future scope, AI impact, alternatives, FAQs, relationships and sources.
 
-Career pages must cover overview, eligibility, subjects, pathway, degrees, entrance exams, skills, salary context, work environment, specializations, employers, future scope, AI impact, alternatives, FAQs, related careers, and sources.
+Exam pages require eligibility, dates, application, fees, syllabus, pattern, preparation, cut-offs, counselling, institutions, mistakes, FAQs and official notices.
 
-Exam pages must cover overview, eligibility, dates, syllabus, pattern, application, fees, preparation, cutoffs, counselling, participating institutions, mistakes, FAQs, and official sources.
+Institution pages require overview, programmes, eligibility, admissions, exams, verified fee context, scholarships, location, accreditation, facilities, outcomes with source boundaries, comparisons, FAQs, official links and review dates.
 
-College, university, and institute pages must cover overview, current programmes, eligibility, admissions, exams accepted, fees where verified, scholarships, location, accreditation, placements with source context, facilities, comparisons, FAQs, official links, last review and next review.
+Course pages require a clear qualification definition, eligibility, duration, curriculum, admissions, examinations, verified fee context, institutions, careers, salary context, future scope, FAQs, sources and review dates.
 
-Course pages must cover a clearly defined qualification, eligibility, duration, curriculum, admissions, examinations, current official fee context, institutions, career outcomes, salary context, future scope, FAQs, primary sources, last review and next review. Degree families must be split or explicitly framed so users are not misled by combined or ambiguous labels.
+## Official-source rules
 
-## Institution Coverage Goal
+Preferred sources include AISHE, UGC, AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR, NAAC, NBA, NIRF, official institution websites, admission portals, prospectuses, fee pages and counselling authorities.
 
-Scholyn should maintain searchable national identity coverage for every currently operating and officially registered higher-education college, university, and institute in India, then convert those identities into useful curated profiles through reviewed official-page batches.
+- Regulators establish regulator evidence, not institution website ownership.
+- Aggregators, social profiles, encyclopedias, generic email services, search pages and hosted-site platforms are not institution or regulator evidence.
+- Shared domains require campus-level review.
+- Current-cycle facts require dated review and must not be inferred from a homepage.
+- Unavailable sources remain unresolved rather than being replaced by an aggregator.
 
-The internal registry may contain incomplete records. A registry row, an AISHE-listed URL, or a regulator identity does not by itself justify a complete public detail page. Public indexable pages must preserve source-limited labels until required facts are verified.
+## UI and coding rules
 
-Primary institution source registry:
+- Modern compact SaaS-style interface
+- Poppins and Bootstrap Icons
+- Responsive, mobile-first layouts
+- Minimal unnecessary colour, spacing and scroll
+- Modular HTML, CSS and JavaScript
+- JSON/configuration over repeated hardcoded content
+- Generated SEO pages only from approved public data
+- Registry-only and internal candidate data excluded from public sitemaps
+- Deterministic generated outputs included in synchronization
 
-```text
-data/india-institution-source-registry.json
-```
-
-Institution ingestion backlog:
-
-```text
-data/india-institution-ingestion-backlog.json
-```
-
-## Official Source Rules
-
-Use official or regulator sources for final facts. Preferred sources include AISHE, UGC, AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR, NAAC, NBA, NIRF, official institution websites, official admission portals, official prospectus PDFs, official fee pages, and official counselling authorities.
-
-An institution-owned website should be verified through exact identity, host ownership, institution naming, location and official-page context. Shared domains require campus-level review. Regulator pages establish regulator evidence, not institution website ownership. Aggregators, social profiles, encyclopedias, generic email services, search pages and hosted-site platforms must not be used as institution or regulator evidence.
-
-Never publish estimated fees, guessed seats, outdated admission dates, or unsourced placement claims.
-
-For volatile exam, admission, counselling, fee, intake and outcome facts, record the source page's review date and require a recheck before publication. A current authority homepage can establish who owns a process, but it must not be used to infer an unpublished schedule, seat matrix, fee, cut-off or eligibility rule.
-
-## UI Rules
-
-- Use modern SaaS-style UI.
-- Keep design premium and compact.
-- Avoid excessive colours.
-- Use Poppins.
-- Bootstrap Icons are allowed.
-- Avoid unnecessary Bootstrap components.
-- Keep layouts responsive and mobile-first.
-- Reduce empty spacing and unnecessary scroll.
-- Use left-right layouts where desktop space is available.
-
-## Coding Rules
-
-- Keep HTML clean.
-- Keep CSS modular.
-- Keep JavaScript modular.
-- Prefer JSON/configuration over repeated hardcoded content.
-- Do not duplicate data.
-- Use reusable functions.
-- Keep SEO pages generated from approved data.
-- Do not include draft/noindex/internal registry records in public sitemap files.
-- Do not expose internal course candidates or partial course evidence packs through public loaders, pages, search indexes or sitemaps.
-- Do not present an AISHE-listed website candidate as independently verified.
-- Do not expose authority, aggregator, social or generic hosted-platform values as institution website candidates.
-- Every generated national status index must be deterministic, validated and included in generated-output synchronization.
-
-## Build Commands
+## Build commands
 
 ```bash
 npm run data:universities
@@ -213,17 +190,13 @@ npm run seo:validate
 npm run build
 ```
 
-`npm run data:universities` generates `data/universities.json`, the AISHE enrichment queue, and the national website-status index from source batches and registry data.
+The full build validates AISHE, website status, institution data, duplicate identities, generated output, SEO, crawl access, public-page depth, site integrity, JavaScript and automated tests.
 
-`npm run data:aishe:websites` classifies and validates website status for all 71,841 AISHE identities. It does not independently verify institution ownership or approve publication.
+## Current development priority
 
-`npm run data:courses:candidates` regenerates and validates the internal candidate registry. It does not approve or publish courses.
-
-## Current Development Priority
-
-1. Keep protected data, AISHE website, generated-output, SEO, crawl, site, syntax and test gates green.
-2. Continue national College Library official-website verification and reviewed institution enrichment batches.
-3. Prioritise exact AISHE matches, high-value institutions and entities linked from careers, exams and courses.
-4. Complete residual regulator and specialised-institution coverage without using aggregators as evidence.
-5. Publish only complete or explicitly source-limited institution and course pages under the applicable quality rules.
-6. Expand careers, exams, comparisons and authenticated workspaces under the same completeness and privacy standards.
+1. Keep all protected release gates green.
+2. Continue national College Library website verification and official-page enrichment.
+3. Prioritise exact AISHE P0/P1 matches and institutions linked from careers, exams and courses.
+4. Complete residual professional-regulator and state-affiliation coverage.
+5. Refine and verify internal course candidates without publishing incomplete pages.
+6. Expand careers, exams, comparisons and authenticated workspaces under the same evidence and privacy standards.

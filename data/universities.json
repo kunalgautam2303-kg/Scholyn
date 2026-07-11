@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T01:55:14.377Z",
+    "generatedAt": "2026-07-11T02:11:15.053Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -51,6 +51,7 @@
       "institution-overrides-institutes-batch-20.json",
       "institution-overrides-institutes-batch-21.json",
       "institution-overrides-institutes-batch-22.json",
+      "institution-overrides-institutes-batch-23.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -91,10 +92,12 @@
     ],
     "skippedFiles": [],
     "duplicateIds": [
+      "adichunchanagiri-university",
       "ahmedabad-university",
       "aiims-bhopal",
       "aiims-guwahati",
       "aiims-jodhpur",
+      "aiims-madurai",
       "aiims-mangalagiri",
       "aiims-nagpur",
       "aiims-new-delhi",
@@ -102,8 +105,10 @@
       "aiims-raipur",
       "aiims-rishikesh",
       "anant-national-university",
+      "asbm-university",
       "ashoka-university",
       "assam-medical-college-dibrugarh",
+      "atal-medical-and-research-university",
       "autonomous-state-medical-college-ayodhya",
       "autonomous-state-medical-college-fatehpur",
       "autonomous-state-medical-college-firozabad",
@@ -566,7 +571,7 @@
       "state": "Karnataka",
       "country": "India",
       "officialWebsite": "https://acu.edu.in/",
-      "sourceUrl": "https://acu.edu.in/",
+      "sourceUrl": "https://acu.edu.in/listofprograms/",
       "streams": [
         "Health Sciences",
         "Engineering",
@@ -578,9 +583,99 @@
         "University Admission Process",
         "National entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Adichunchanagiri University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "Adichunchanagiri University Programmes",
+      "admissionsWebsite": "https://acu.edu.in/admission-overview/",
+      "admissionsWebsiteLabel": "Adichunchanagiri University Admissions",
+      "feeSource": "https://acu.edu.in/fee-structure/",
+      "programs": [
+        "Bachelor of Engineering programmes",
+        "Master of Technology programmes",
+        "Master of Business Administration",
+        "MBBS",
+        "Bachelor of Medical Laboratory Science",
+        "Bachelor of Medical Radiology and Imaging Technology",
+        "Bachelor of Dialysis Therapy Technology",
+        "Bachelor of Optometry",
+        "Bachelor of Anaesthesia and Operation Theatre Technology",
+        "Bachelor of Science in Cardiac Care Technology",
+        "Bachelor of Science in Clinical Psychology",
+        "Bachelor of Emergency Medical Technology",
+        "Bachelor of Physiotherapy",
+        "MD programmes",
+        "MS programmes",
+        "Diploma in Pharmacy",
+        "Bachelor of Pharmacy",
+        "Doctor of Pharmacy",
+        "Master of Pharmacy programmes",
+        "Bachelor of Science programmes",
+        "Master of Science programmes",
+        "Bachelor of Science in Nursing",
+        "Master of Science in Nursing programmes",
+        "Bachelor of Commerce",
+        "Bachelor of Computer Applications",
+        "Bachelor of Business Administration",
+        "Bachelor of Education",
+        "Integrated teacher education programmes",
+        "PhD programmes"
+      ],
+      "admissionProcess": "The official university admissions section provides programme exploration, eligibility guidance, Indian and international admission information, scholarship information, fee-structure links and an official application portal. Applicants must recheck the current programme page, eligibility criteria and admission notice before applying.",
+      "scholarships": [
+        "Current scholarship information is published through the university scholarship page."
+      ],
+      "facilities": [
+        "Library",
+        "Hostels",
+        "University academic facilities",
+        "Student clubs",
+        "Health and safety support",
+        "Sports facilities"
+      ],
+      "contact": {
+        "address": "Adichunchanagiri University, B.G. Nagara 571448, NH-75, Nagamangala Taluk, Mandya District, Karnataka, India",
+        "phone": "08234 287285",
+        "admissionsPhone": "08234 287271",
+        "email": "info@acu.edu.in",
+        "admissionsEmail": "admissions@acu.edu.in",
+        "sourceUrl": "https://acu.edu.in/contact/"
+      },
+      "officialLinks": [
+        {
+          "name": "Programmes",
+          "url": "https://acu.edu.in/listofprograms/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions Overview",
+          "url": "https://acu.edu.in/admission-overview/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Scholarships",
+          "url": "https://acu.edu.in/scholarship/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Fee Structure",
+          "url": "https://acu.edu.in/fee-structure/",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://acu.edu.in/contact/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Application Portal",
+          "url": "https://admissions.acu.edu.in/",
+          "sourceType": "official-application-portal"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "adikavi-nannaya-university",
@@ -1453,7 +1548,7 @@
       "state": "Tamil Nadu",
       "country": "India",
       "officialWebsite": "https://aiimsmadurai.edu.in/",
-      "sourceUrl": "https://aiimsmadurai.edu.in/",
+      "sourceUrl": "https://aiimsmadurai.edu.in/departments.php",
       "streams": [
         "Medicine",
         "Nursing",
@@ -1464,10 +1559,56 @@
         "NEET UG",
         "AIIMS/Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
+      "lastVerifiedAt": "2026-07-11",
       "reviewStatus": "source-limited",
       "indexable": true,
-      "operationalNote": "Verify current campus/construction and academic operation status from official sources before showing final status."
+      "operationalNote": "The official contact page lists both a Madurai project cell office and a temporary campus in Ramanathapuram. Current campus and reporting instructions must be rechecked before travel or admission.",
+      "officialWebsiteLabel": "AIIMS Madurai Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "AIIMS Madurai Departments",
+      "admissionsWebsite": "https://aiimsmadurai.edu.in/admission2025.php",
+      "admissionsWebsiteLabel": "AIIMS Madurai Admissions",
+      "programs": [
+        "MBBS"
+      ],
+      "admissionProcess": "The official institute admissions page publishes the current MBBS admission section and links the institute prospectus. Applicants must recheck the current prospectus, allocation instructions and reporting requirements before admission.",
+      "facilities": [
+        "Academic departments",
+        "Library",
+        "Temporary campus academic facilities",
+        "Project cell office"
+      ],
+      "contact": {
+        "address": "AIIMS Madurai Project Cell Office, Government Tuberculosis Hospital Campus, Thoppur, Austinpatti Post, Madurai 625017, Tamil Nadu, India",
+        "temporaryCampus": "Government Ramanathapuram Medical College, Ramanathapuram 623503, Tamil Nadu, India",
+        "phone": "0452-2481109",
+        "temporaryCampusPhone": "04567-299769",
+        "email": "academics-aiimsm@aiimsmadurai.edu.in",
+        "sourceUrl": "https://aiimsmadurai.edu.in/contact.php"
+      },
+      "officialLinks": [
+        {
+          "name": "Departments",
+          "url": "https://aiimsmadurai.edu.in/departments.php",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://aiimsmadurai.edu.in/admission2025.php",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Current Prospectus",
+          "url": "https://aiimsmadurai.edu.in/downloads/Prospectus%202025-26.pdf",
+          "sourceType": "official-prospectus"
+        },
+        {
+          "name": "Contact",
+          "url": "https://aiimsmadurai.edu.in/contact.php",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "aiims-mangalagiri",
@@ -3461,9 +3602,91 @@
         "CAT where applicable",
         "MAT where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "ASBM University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "ASBM University Programmes",
+      "admissionsWebsite": "https://www.asbm.ac.in/admissions/",
+      "admissionsWebsiteLabel": "ASBM University Admissions",
+      "feeSource": "https://www.asbm.ac.in/admissions/fees-structure/",
+      "programs": [
+        "Master of Business Administration programmes",
+        "Integrated Master of Business Administration",
+        "Bachelor of Business Administration (Honours)",
+        "Bachelor of Business Administration in Agribusiness (Honours)",
+        "Master of Commerce",
+        "Bachelor of Commerce (Honours or Research)",
+        "Bachelor of Commerce in Fintech (Honours or Research)",
+        "Bachelor of Science in Actuarial Science (Honours or Research)",
+        "Master of Arts in Applied Psychology",
+        "Master of Arts in Economics",
+        "Master of Arts in English",
+        "Bachelor of Arts in Psychology (Honours or Research)",
+        "Bachelor of Arts in Liberal Arts (Honours or Research)",
+        "Bachelor of Arts in English (Honours or Research)",
+        "Bachelor of Science in Economics and Data Science (Honours or Research)",
+        "Master of Computer Applications",
+        "Master of Technology in Computer Science and Information Technology",
+        "Bachelor of Technology in Computer Science and Information Technology",
+        "Bachelor of Technology in Artificial Intelligence and Machine Learning",
+        "Bachelor of Computer Applications (Honours or Research)",
+        "Master of Laws",
+        "Bachelor of Business Administration and Bachelor of Laws (Honours)",
+        "Bachelor of Arts and Bachelor of Laws (Honours)",
+        "PhD programmes"
+      ],
+      "admissionProcess": "The official admissions hub links online application, the university entrance examination where applicable, selection-process information, merit scholarships, fee structure, education-loan guidance and admission contacts. Applicants must recheck the current programme bulletin and selection requirements.",
+      "scholarships": [
+        "Current merit-scholarship criteria are published through the official admissions scholarship page."
+      ],
+      "facilities": [
+        "Central library",
+        "Classrooms and learning spaces",
+        "Computer and information-system facilities",
+        "Student-life facilities",
+        "Campus infrastructure"
+      ],
+      "contact": {
+        "address": "ASBM University, Shiksha Vihar, Bhola, Chandaka, Bhubaneswar, Odisha 754012, India",
+        "phone": "180034565855",
+        "email": "info@asbm.ac.in",
+        "sourceUrl": "https://www.asbm.ac.in/contact/"
+      },
+      "officialLinks": [
+        {
+          "name": "Programmes",
+          "url": "https://www.asbm.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://www.asbm.ac.in/admissions/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Fee Structure",
+          "url": "https://www.asbm.ac.in/admissions/fees-structure/",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Merit Scholarship",
+          "url": "https://www.asbm.ac.in/admissions/asbm-merit-scholarship/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Infrastructure",
+          "url": "https://www.asbm.ac.in/the-asbm-legacy/infrastructure/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.asbm.ac.in/contact/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "ashoka-school-of-planning-and-architecture-malkapur",
@@ -3877,7 +4100,7 @@
       "state": "Himachal Pradesh",
       "country": "India",
       "officialWebsite": "https://amruhp.ac.in/",
-      "sourceUrl": "https://amruhp.ac.in/",
+      "sourceUrl": "https://amruhp.ac.in/ug-courses/",
       "streams": [
         "Medicine",
         "Dentistry",
@@ -3889,9 +4112,62 @@
         "NEET where applicable",
         "University Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Atal Medical and Research University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "Atal Medical and Research University Courses",
+      "admissionsWebsite": "https://amruhp.ac.in/",
+      "admissionsWebsiteLabel": "Atal Medical and Research University Admissions Hub",
+      "programs": [
+        "MBBS",
+        "Bachelor of Dental Surgery",
+        "MD programmes",
+        "MS programmes",
+        "DNB programmes",
+        "Master of Dental Surgery",
+        "Bachelor of Science in Nursing",
+        "Post Basic Bachelor of Science in Nursing",
+        "Master of Science in Nursing",
+        "Bachelor of Science in Medical Technology",
+        "Bachelor of Pharmacy in Ayurveda",
+        "Bachelor of Ayurvedic Medicine and Surgery",
+        "Bachelor of Homoeopathic Medicine and Surgery",
+        "MD Ayurveda programmes",
+        "MS Ayurveda programmes"
+      ],
+      "admissionProcess": "The official university admissions section publishes entrance-test and admission notifications, programme prospectuses, counselling links, institute lists, admission schedules, merit lists and seat-allotment notices. Applicants must use the current programme-specific notice and prospectus; no schedule, intake or allotment value is carried into Scholyn without a dated review.",
+      "facilities": [
+        "Academic section",
+        "Examination wing",
+        "Student welfare support",
+        "Affiliated institute directory",
+        "Online examination services"
+      ],
+      "officialLinks": [
+        {
+          "name": "Undergraduate Courses",
+          "url": "https://amruhp.ac.in/ug-courses/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Postgraduate Courses",
+          "url": "https://amruhp.ac.in/pg-courses/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Affiliated Institutes",
+          "url": "https://amruhp.ac.in/institutes/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions and Counselling Hub",
+          "url": "https://amruhp.ac.in/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "atlas-skilltech-university",

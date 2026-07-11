@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T01:55:14.377Z",
+    "generatedAt": "2026-07-11T02:11:15.053Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 64,
+    "candidateCount": 117,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -17,21 +17,34 @@
       "aliases": [],
       "normalizedKey": "mbbs",
       "specificity": "degree-family",
-      "institutionCount": 8,
-      "evidenceCount": 8,
-      "verifiedWebsiteCount": 8,
-      "sourceUrlCount": 8,
+      "institutionCount": 11,
+      "evidenceCount": 11,
+      "verifiedWebsiteCount": 11,
+      "sourceUrlCount": 11,
       "sourceUrls": [
+        "https://acu.edu.in/",
         "https://aiimsbhopal.edu.in/",
         "https://aiimsguwahati.ac.in/",
+        "https://aiimsmadurai.edu.in/",
         "https://aiimsnagpur.edu.in/",
         "https://aiimspatna.edu.in/",
+        "https://amruhp.ac.in/",
         "https://www.aiims.edu/index.php/en",
         "https://www.aiimsjodhpur.edu.in/",
         "https://www.aiimsmangalagiri.edu.in/",
         "https://www.aiimsraipur.edu.in/"
       ],
       "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
         {
           "id": "aiims-bhopal",
           "name": "All India Institute of Medical Sciences Bhopal",
@@ -61,6 +74,16 @@
           "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-madurai",
+          "name": "All India Institute of Medical Sciences Madurai",
+          "state": "Tamil Nadu",
+          "city": "Madurai",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsmadurai.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
         },
         {
           "id": "aiims-mangalagiri",
@@ -109,6 +132,143 @@
           "city": "Raipur",
           "type": "Institute of National Importance",
           "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 110,
+      "priorityTier": "P0",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd",
+      "name": "PhD",
+      "aliases": [
+        "PhD programmes"
+      ],
+      "normalizedKey": "phd",
+      "specificity": "degree-family",
+      "institutionCount": 8,
+      "evidenceCount": 8,
+      "verifiedWebsiteCount": 7,
+      "sourceUrlCount": 8,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://aiimsnagpur.edu.in/",
+        "https://spabhopal.ac.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsmangalagiri.edu.in/",
+        "https://www.aiimsraipur.edu.in/",
+        "https://www.asbm.ac.in/",
+        "https://www.ashoka.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-nagpur",
+          "name": "All India Institute of Medical Sciences Nagpur",
+          "state": "Maharashtra",
+          "city": "Nagpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsnagpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "ashoka-university",
+          "name": "Ashoka University",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "State Private University",
+          "sourceUrl": "https://www.ashoka.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
         }
@@ -332,6 +492,216 @@
       ]
     },
     {
+      "id": "md",
+      "name": "MD",
+      "aliases": [
+        "MD programmes"
+      ],
+      "normalizedKey": "md",
+      "specificity": "degree-family",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "sourceUrlCount": 6,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/",
+        "https://amruhp.ac.in/",
+        "https://www.aiimsmangalagiri.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 83,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "ms",
+      "name": "MS",
+      "aliases": [
+        "MS programmes"
+      ],
+      "normalizedKey": "ms",
+      "specificity": "degree-family",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "sourceUrlCount": 6,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsguwahati.ac.in/",
+        "https://aiimspatna.edu.in/",
+        "https://amruhp.ac.in/",
+        "https://www.aiimsmangalagiri.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-bhopal",
+          "name": "All India Institute of Medical Sciences Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsbhopal.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-guwahati",
+          "name": "All India Institute of Medical Sciences Guwahati",
+          "state": "Assam",
+          "city": "Changsari / Guwahati",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimsguwahati.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-mangalagiri",
+          "name": "All India Institute of Medical Sciences Mangalagiri",
+          "state": "Andhra Pradesh",
+          "city": "Mangalagiri",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "aiims-patna",
+          "name": "All India Institute of Medical Sciences Patna",
+          "state": "Bihar",
+          "city": "Patna",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://aiimspatna.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 83,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "msc-nursing",
       "name": "MSc Nursing",
       "aliases": [],
@@ -407,111 +777,6 @@
           "city": "Raipur",
           "type": "Institute of National Importance",
           "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 83,
-      "priorityTier": "P1",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "phd",
-      "name": "PhD",
-      "aliases": [
-        "PhD programmes"
-      ],
-      "normalizedKey": "phd",
-      "specificity": "degree-family",
-      "institutionCount": 6,
-      "evidenceCount": 6,
-      "verifiedWebsiteCount": 5,
-      "sourceUrlCount": 6,
-      "sourceUrls": [
-        "https://aiimsnagpur.edu.in/",
-        "https://spabhopal.ac.in/",
-        "https://www.aiimsjodhpur.edu.in/",
-        "https://www.aiimsmangalagiri.edu.in/",
-        "https://www.aiimsraipur.edu.in/",
-        "https://www.ashoka.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aiims-jodhpur",
-          "name": "All India Institute of Medical Sciences Jodhpur",
-          "state": "Rajasthan",
-          "city": "Jodhpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-mangalagiri",
-          "name": "All India Institute of Medical Sciences Mangalagiri",
-          "state": "Andhra Pradesh",
-          "city": "Mangalagiri",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "aiims-nagpur",
-          "name": "All India Institute of Medical Sciences Nagpur",
-          "state": "Maharashtra",
-          "city": "Nagpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsnagpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-raipur",
-          "name": "All India Institute of Medical Sciences Raipur",
-          "state": "Chhattisgarh",
-          "city": "Raipur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "ashoka-university",
-          "name": "Ashoka University",
-          "state": "Haryana",
-          "city": "Sonipat",
-          "type": "State Private University",
-          "sourceUrl": "https://www.ashoka.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "school-of-planning-and-architecture-bhopal",
-          "name": "School of Planning and Architecture Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://spabhopal.ac.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
         }
@@ -800,66 +1065,55 @@
       ]
     },
     {
-      "id": "md",
-      "name": "MD",
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
       "aliases": [
-        "MD programmes"
+        "Master of Business Administration programmes"
       ],
-      "normalizedKey": "md",
-      "specificity": "degree-family",
-      "institutionCount": 4,
-      "evidenceCount": 4,
-      "verifiedWebsiteCount": 4,
-      "sourceUrlCount": 4,
+      "normalizedKey": "master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
       "sourceUrls": [
-        "https://aiimsbhopal.edu.in/",
-        "https://aiimsguwahati.ac.in/",
-        "https://aiimspatna.edu.in/",
-        "https://www.aiimsmangalagiri.edu.in/"
+        "https://acu.edu.in/",
+        "https://ahduni.edu.in/",
+        "https://www.asbm.ac.in/"
       ],
       "institutions": [
         {
-          "id": "aiims-bhopal",
-          "name": "All India Institute of Medical Sciences Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsbhopal.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-guwahati",
-          "name": "All India Institute of Medical Sciences Guwahati",
-          "state": "Assam",
-          "city": "Changsari / Guwahati",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsguwahati.ac.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-mangalagiri",
-          "name": "All India Institute of Medical Sciences Mangalagiri",
-          "state": "Andhra Pradesh",
-          "city": "Mangalagiri",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
-          "reviewStatus": "source-limited",
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "aiims-patna",
-          "name": "All India Institute of Medical Sciences Patna",
-          "state": "Bihar",
-          "city": "Patna",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimspatna.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
-      "priorityScore": 64,
+      "priorityScore": 60,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -883,66 +1137,42 @@
       ]
     },
     {
-      "id": "ms",
-      "name": "MS",
-      "aliases": [
-        "MS programmes"
-      ],
-      "normalizedKey": "ms",
-      "specificity": "degree-family",
-      "institutionCount": 4,
-      "evidenceCount": 4,
-      "verifiedWebsiteCount": 4,
-      "sourceUrlCount": 4,
+      "id": "bachelor-of-science-in-nursing",
+      "name": "Bachelor of Science in Nursing",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in nursing",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
       "sourceUrls": [
-        "https://aiimsbhopal.edu.in/",
-        "https://aiimsguwahati.ac.in/",
-        "https://aiimspatna.edu.in/",
-        "https://www.aiimsmangalagiri.edu.in/"
+        "https://acu.edu.in/",
+        "https://amruhp.ac.in/"
       ],
       "institutions": [
         {
-          "id": "aiims-bhopal",
-          "name": "All India Institute of Medical Sciences Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsbhopal.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-guwahati",
-          "name": "All India Institute of Medical Sciences Guwahati",
-          "state": "Assam",
-          "city": "Changsari / Guwahati",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimsguwahati.ac.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-mangalagiri",
-          "name": "All India Institute of Medical Sciences Mangalagiri",
-          "state": "Andhra Pradesh",
-          "city": "Mangalagiri",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/",
-          "reviewStatus": "source-limited",
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "aiims-patna",
-          "name": "All India Institute of Medical Sciences Patna",
-          "state": "Bihar",
-          "city": "Patna",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://aiimspatna.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
-      "priorityScore": 64,
+      "priorityScore": 47,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -999,6 +1229,128 @@
           "sourceUrl": "https://www.aiimsraipur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-science-in-nursing",
+      "name": "Master of Science in Nursing",
+      "aliases": [
+        "Master of Science in Nursing programmes"
+      ],
+      "normalizedKey": "master of science in nursing",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
+      "aliases": [
+        "Master of Technology programmes"
+      ],
+      "normalizedKey": "master of technology",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://ahduni.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 47,
@@ -1217,6 +1569,54 @@
       ]
     },
     {
+      "id": "bachelor-of-anaesthesia-and-operation-theatre-technology",
+      "name": "Bachelor of Anaesthesia and Operation Theatre Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of anaesthesia and operation theatre technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-arts-honours",
       "name": "Bachelor of Arts (Honours)",
       "aliases": [],
@@ -1237,6 +1637,534 @@
           "city": "Ahmedabad",
           "type": "State Private University",
           "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
+      "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts and bachelor of laws honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-arts-in-english-honours-or-research",
+      "name": "Bachelor of Arts in English (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts in english honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-arts-in-liberal-arts-honours-or-research",
+      "name": "Bachelor of Arts in Liberal Arts (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts in liberal arts honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-arts-in-psychology-honours-or-research",
+      "name": "Bachelor of Arts in Psychology (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts in psychology honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-ayurvedic-medicine-and-surgery",
+      "name": "Bachelor of Ayurvedic Medicine and Surgery",
+      "aliases": [],
+      "normalizedKey": "bachelor of ayurvedic medicine and surgery",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-business-administration",
+      "name": "Bachelor of Business Administration",
+      "aliases": [],
+      "normalizedKey": "bachelor of business administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-business-administration-honours",
+      "name": "Bachelor of Business Administration (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of business administration honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-business-administration-and-bachelor-of-laws-honours",
+      "name": "Bachelor of Business Administration and Bachelor of Laws (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of business administration and bachelor of laws honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-business-administration-in-agribusiness-honours",
+      "name": "Bachelor of Business Administration in Agribusiness (Honours)",
+      "aliases": [],
+      "normalizedKey": "bachelor of business administration in agribusiness honours",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-commerce",
+      "name": "Bachelor of Commerce",
+      "aliases": [],
+      "normalizedKey": "bachelor of commerce",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-commerce-honours-or-research",
+      "name": "Bachelor of Commerce (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of commerce honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1361,6 +2289,778 @@
       ]
     },
     {
+      "id": "bachelor-of-commerce-in-fintech-honours-or-research",
+      "name": "Bachelor of Commerce in Fintech (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of commerce in fintech honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-computer-applications",
+      "name": "Bachelor of Computer Applications",
+      "aliases": [],
+      "normalizedKey": "bachelor of computer applications",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-computer-applications-honours-or-research",
+      "name": "Bachelor of Computer Applications (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of computer applications honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-dental-surgery",
+      "name": "Bachelor of Dental Surgery",
+      "aliases": [],
+      "normalizedKey": "bachelor of dental surgery",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-dialysis-therapy-technology",
+      "name": "Bachelor of Dialysis Therapy Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of dialysis therapy technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-education",
+      "name": "Bachelor of Education",
+      "aliases": [],
+      "normalizedKey": "bachelor of education",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-emergency-medical-technology",
+      "name": "Bachelor of Emergency Medical Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of emergency medical technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-engineering",
+      "name": "Bachelor of Engineering",
+      "aliases": [
+        "Bachelor of Engineering programmes"
+      ],
+      "normalizedKey": "bachelor of engineering",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-homoeopathic-medicine-and-surgery",
+      "name": "Bachelor of Homoeopathic Medicine and Surgery",
+      "aliases": [],
+      "normalizedKey": "bachelor of homoeopathic medicine and surgery",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-medical-laboratory-science",
+      "name": "Bachelor of Medical Laboratory Science",
+      "aliases": [],
+      "normalizedKey": "bachelor of medical laboratory science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-medical-radiology-and-imaging-technology",
+      "name": "Bachelor of Medical Radiology and Imaging Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of medical radiology and imaging technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-optometry",
+      "name": "Bachelor of Optometry",
+      "aliases": [],
+      "normalizedKey": "bachelor of optometry",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-pharmacy",
+      "name": "Bachelor of Pharmacy",
+      "aliases": [],
+      "normalizedKey": "bachelor of pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-pharmacy-in-ayurveda",
+      "name": "Bachelor of Pharmacy in Ayurveda",
+      "aliases": [],
+      "normalizedKey": "bachelor of pharmacy in ayurveda",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-physiotherapy",
+      "name": "Bachelor of Physiotherapy",
+      "aliases": [],
+      "normalizedKey": "bachelor of physiotherapy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science",
+      "name": "Bachelor of Science",
+      "aliases": [
+        "Bachelor of Science programmes"
+      ],
+      "normalizedKey": "bachelor of science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-science-honours",
       "name": "Bachelor of Science (Honours)",
       "aliases": [],
@@ -1381,6 +3081,198 @@
           "city": "Ahmedabad",
           "type": "State Private University",
           "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-actuarial-science-honours-or-research",
+      "name": "Bachelor of Science in Actuarial Science (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in actuarial science honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-cardiac-care-technology",
+      "name": "Bachelor of Science in Cardiac Care Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in cardiac care technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-clinical-psychology",
+      "name": "Bachelor of Science in Clinical Psychology",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in clinical psychology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-economics-and-data-science-honours-or-research",
+      "name": "Bachelor of Science in Economics and Data Science (Honours or Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in economics and data science honours or research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1457,6 +3349,54 @@
       ]
     },
     {
+      "id": "bachelor-of-science-in-medical-technology",
+      "name": "Bachelor of Science in Medical Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of science in medical technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-technology",
       "name": "Bachelor of Technology",
       "aliases": [],
@@ -1477,6 +3417,102 @@
           "city": "Ahmedabad",
           "type": "State Private University",
           "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-technology-in-artificial-intelligence-and-machine-learning",
+      "name": "Bachelor of Technology in Artificial Intelligence and Machine Learning",
+      "aliases": [],
+      "normalizedKey": "bachelor of technology in artificial intelligence and machine learning",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-technology-in-computer-science-and-information-technology",
+      "name": "Bachelor of Technology in Computer Science and Information Technology",
+      "aliases": [],
+      "normalizedKey": "bachelor of technology in computer science and information technology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1947,6 +3983,150 @@
       ]
     },
     {
+      "id": "diploma-in-pharmacy",
+      "name": "Diploma in Pharmacy",
+      "aliases": [],
+      "normalizedKey": "diploma in pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "doctor-of-pharmacy",
+      "name": "Doctor of Pharmacy",
+      "aliases": [],
+      "normalizedKey": "doctor of pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "integrated-master-of-business-administration",
+      "name": "Integrated Master of Business Administration",
+      "aliases": [],
+      "normalizedKey": "integrated master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "integrated-master-of-science",
       "name": "Integrated Master of Science",
       "aliases": [],
@@ -2045,26 +4225,266 @@
       ]
     },
     {
-      "id": "master-of-business-administration",
-      "name": "Master of Business Administration",
+      "id": "master-of-arts-in-applied-psychology",
+      "name": "Master of Arts in Applied Psychology",
       "aliases": [],
-      "normalizedKey": "master of business administration",
+      "normalizedKey": "master of arts in applied psychology",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://ahduni.edu.in/"
+        "https://www.asbm.ac.in/"
       ],
       "institutions": [
         {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
           "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-arts-in-economics",
+      "name": "Master of Arts in Economics",
+      "aliases": [],
+      "normalizedKey": "master of arts in economics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-arts-in-english",
+      "name": "Master of Arts in English",
+      "aliases": [],
+      "normalizedKey": "master of arts in english",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-commerce",
+      "name": "Master of Commerce",
+      "aliases": [],
+      "normalizedKey": "master of commerce",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-computer-applications",
+      "name": "Master of Computer Applications",
+      "aliases": [],
+      "normalizedKey": "master of computer applications",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-dental-surgery",
+      "name": "Master of Dental Surgery",
+      "aliases": [],
+      "normalizedKey": "master of dental surgery",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2141,6 +4561,54 @@
       ]
     },
     {
+      "id": "master-of-laws",
+      "name": "Master of Laws",
+      "aliases": [],
+      "normalizedKey": "master of laws",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-management-studies-in-heritage-management",
       "name": "Master of Management Studies in Heritage Management",
       "aliases": [],
@@ -2161,6 +4629,106 @@
           "city": "Ahmedabad",
           "type": "State Private University",
           "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-pharmacy",
+      "name": "Master of Pharmacy",
+      "aliases": [
+        "Master of Pharmacy programmes"
+      ],
+      "normalizedKey": "master of pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-science",
+      "name": "Master of Science",
+      "aliases": [
+        "Master of Science programmes"
+      ],
+      "normalizedKey": "master of science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2285,28 +4853,26 @@
       ]
     },
     {
-      "id": "master-of-technology",
-      "name": "Master of Technology",
-      "aliases": [
-        "Master of Technology programmes"
-      ],
-      "normalizedKey": "master of technology",
+      "id": "master-of-technology-in-computer-science-and-information-technology",
+      "name": "Master of Technology in Computer Science and Information Technology",
+      "aliases": [],
+      "normalizedKey": "master of technology in computer science and information technology",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://ahduni.edu.in/"
+        "https://www.asbm.ac.in/"
       ],
       "institutions": [
         {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
           "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
+          "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2407,6 +4973,54 @@
           "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "post-basic-bachelor-of-science-in-nursing",
+      "name": "Post Basic Bachelor of Science in Nursing",
+      "aliases": [],
+      "normalizedKey": "post basic bachelor of science in nursing",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 33,
@@ -3277,6 +5891,106 @@
           "sourceUrl": "https://worlduniversityofdesign.ac.in/",
           "reviewStatus": "official-fee-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-ayurveda",
+      "name": "MD Ayurveda",
+      "aliases": [
+        "MD Ayurveda programmes"
+      ],
+      "normalizedKey": "md ayurveda",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "ms-ayurveda",
+      "name": "MS Ayurveda",
+      "aliases": [
+        "MS Ayurveda programmes"
+      ],
+      "normalizedKey": "ms ayurveda",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://amruhp.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "atal-medical-and-research-university",
+          "name": "Atal Medical and Research University",
+          "state": "Himachal Pradesh",
+          "city": "Mandi",
+          "type": "State Health Sciences University",
+          "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 23,

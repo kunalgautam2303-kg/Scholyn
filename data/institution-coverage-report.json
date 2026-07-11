@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-11T01:55:14.633Z",
+  "generatedAt": "2026-07-11T02:11:15.259Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 84,
-  "rawSourceRecordCount": 1612,
+  "sourceFileCount": 85,
+  "rawSourceRecordCount": 1616,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 52,
+  "duplicateIdCount": 56,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -432,6 +432,15 @@
       "sourceFamily": "institutes",
       "mergePriority": 200,
       "batch": 22
+    },
+    {
+      "file": "institution-overrides-institutes-batch-23.json",
+      "count": 4,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-2",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 23
     },
     {
       "file": "institution-overrides-design-batch-1.json",
@@ -872,14 +881,21 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 2,
-    "source-limited": 1368
+    "official-source-enriched": 5,
+    "source-limited": 1365
   },
   "byIndexableFlag": {
     "public": 1416,
     "internalOnly": 142
   },
   "duplicateIds": [
+    {
+      "id": "adichunchanagiri-university",
+      "sources": [
+        "institution-overrides-private-universities-batch-3.json",
+        "institution-overrides-institutes-batch-23.json"
+      ]
+    },
     {
       "id": "ahmedabad-university",
       "sources": [
@@ -906,6 +922,13 @@
       "sources": [
         "institution-overrides-institutes-batch-13.json",
         "institution-overrides-institutes-batch-20.json"
+      ]
+    },
+    {
+      "id": "aiims-madurai",
+      "sources": [
+        "institution-overrides-institutes-batch-15.json",
+        "institution-overrides-institutes-batch-23.json"
       ]
     },
     {
@@ -958,6 +981,13 @@
       ]
     },
     {
+      "id": "asbm-university",
+      "sources": [
+        "institution-overrides-private-universities-batch-3.json",
+        "institution-overrides-institutes-batch-23.json"
+      ]
+    },
+    {
       "id": "ashoka-university",
       "sources": [
         "institution-overrides-private-universities-batch-1.json",
@@ -969,6 +999,13 @@
       "sources": [
         "institution-overrides-medical-colleges-batch-2.json",
         "institution-overrides-medical-colleges-batch-6.json"
+      ]
+    },
+    {
+      "id": "atal-medical-and-research-university",
+      "sources": [
+        "institution-overrides-universities-batch-20.json",
+        "institution-overrides-institutes-batch-23.json"
       ]
     },
     {

@@ -1,16 +1,16 @@
 {
   "status": "active-national-college-library-enrichment",
-  "version": "2026-07-11-aishe-website-pipeline-and-institution-pack-22",
-  "goal": "Maintain searchable coverage for every AISHE registry identity and continuously convert high-value identities into useful curated Scholyn profiles using current official institution and authority sources.",
-  "rule": "Use official regulator, government, university and institute sources. Treat AISHE-listed websites as verification candidates until institution ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
+  "version": "2026-07-11-national-official-page-enrichment-pack-2",
+  "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
+  "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1612,
+    "rawSourceRecords": 1616,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1416,
     "internalOnlyInstitutions": 142,
-    "newOfficialPageEnrichmentRecords": 4,
-    "officialPageEnrichmentRecordsTotal": 12,
-    "generatedAt": "2026-07-11T01:55:14.633Z"
+    "officialPageEnrichmentRecordsTotal": 16,
+    "latestPackRecords": 4,
+    "generatedAt": "2026-07-11T02:11:15.259Z"
   },
   "nationalIdentitySearch": {
     "source": "AISHE Higher Education Institution Directory",
@@ -24,14 +24,11 @@
     "totalRegistryEntries": 71841,
     "status": "compact-search-and-website-status-active-registry-only",
     "seoEntityPages": 0,
-    "sitemapEntries": 0,
-    "note": "AISHE identity-search counts are separate from the curated Scholyn master and must not be combined with it."
+    "sitemapEntries": 0
   },
   "nationalWebsiteVerification": {
-    "status": "deterministic-status-generation-active",
+    "status": "generated-and-validated-on-protected-build",
     "sourceRecordsCovered": 71841,
-    "generator": "scripts/build-aishe-official-website-status.mjs",
-    "validator": "scripts/validate-aishe-official-website-status.mjs",
     "statusIndex": "data/aishe/official-website-status-index.json",
     "summary": "data/aishe/official-website-verification-summary.json",
     "counts": {
@@ -48,234 +45,121 @@
       "uniqueCandidateHosts": 51757,
       "sharedCandidateHosts": 4331
     },
-    "statuses": [
-      "candidate-single-host",
-      "candidate-shared-host",
-      "missing",
-      "invalid-url",
-      "blocked-authority",
-      "blocked-aggregator",
-      "blocked-social",
-      "blocked-platform"
-    ],
-    "publicationPolicy": "An AISHE-listed URL is a verification candidate only. Website status generation never creates a curated record, entity page, sitemap URL, programme claim, recognition conclusion, fee value or outcome claim.",
-    "nextAction": "Verify candidate hosts in reviewed batches, prioritising exact AISHE matches and institutions linked from career, exam and course pathways."
+    "publicationPolicy": "Website status generation never independently verifies ownership, creates a curated record, creates an entity page, creates a sitemap URL or publishes programme, recognition, fee or outcome claims."
   },
   "courseEvidenceStatus": {
     "approvedPublicCourses": 0,
-    "internalCourseCandidates": 37,
-    "rejectedGenericOrUnsupportedLabels": 124,
-    "p1EvidencePacksActive": 5,
-    "publicationEligibleP1Courses": 0,
-    "priority": "Secondary to the active national College Library official-page enrichment workstream. Continue unresolved evidence without publishing incomplete course pages."
+    "internalCourseCandidates": 117,
+    "rejectedGenericOrUnsupportedLabels": 137,
+    "priorityP0": 1,
+    "priorityP1": 7,
+    "priorityP2": 9,
+    "priorityP3": 100,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0,
+    "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
-  "phases": [
-    {
-      "phase": 1,
-      "name": "National registry base",
-      "status": "aishe-compact-search-and-website-status-active",
-      "target": "Maintain 71,841 identity rows, deterministic website status and safe searchable access."
-    },
-    {
-      "phase": 2,
-      "name": "Official website verification",
-      "status": "active-continuous-batches",
-      "target": "Confirm institution-owned hosts, quarantine unsafe or shared links and find official pages for missing identities."
-    },
-    {
-      "phase": 3,
-      "name": "Curated institution enrichment",
-      "status": "active-through-institute-batch-22",
-      "target": "Add programmes, admissions, fees, scholarships, accreditation, facilities, contacts and outcome evidence from current primary sources."
-    },
-    {
-      "phase": 4,
-      "name": "Technical and professional colleges",
-      "status": "coa-india-and-abvmu-mbbs-identity-complete-other-regulators-in-progress",
-      "target": "Continue NMC, BCI, PCI, INC, DCI, COA, NCTE, AICTE, ICAR and state professional sources."
-    },
-    {
-      "phase": 5,
-      "name": "Affiliated colleges by state",
-      "status": "national-identity-search-active-exact-match-enrichment-queue-active",
-      "target": "Verify affiliation, campus identity and official pages without creating thin or duplicate public identities."
-    },
-    {
-      "phase": 6,
-      "name": "Publication quality",
-      "status": "ongoing",
-      "target": "Publish complete or explicitly source-limited pages under dated review and volatility controls."
-    }
-  ],
+  "officialPageEnrichment": {
+    "status": "active-through-institute-batch-23",
+    "completedPacks": [
+      {
+        "name": "AIIMS official-source enrichment packs 1-2",
+        "count": 8,
+        "status": "source-limited-current-official-routes-added"
+      },
+      {
+        "name": "National official-page enrichment pack 1",
+        "count": 4,
+        "auditFile": "data/national-official-page-enrichment-pack-1-audit.json",
+        "institutions": [
+          "school-of-planning-and-architecture-bhopal",
+          "ahmedabad-university",
+          "ashoka-university",
+          "aiims-mangalagiri"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 2",
+        "count": 4,
+        "auditFile": "data/national-official-page-enrichment-pack-2-audit.json",
+        "institutions": [
+          "adichunchanagiri-university",
+          "aiims-madurai",
+          "asbm-university",
+          "atal-medical-and-research-university"
+        ]
+      }
+    ]
+  },
   "completedRegistryLayers": [
-    {
-      "name": "AISHE national compact identity search",
-      "count": 71841,
-      "auditFile": "data/aishe/search-manifest.json",
-      "status": "registry-only-search-active"
-    },
-    {
-      "name": "AISHE national website-status coverage",
-      "count": 71841,
-      "auditFile": "data/aishe/official-website-verification-summary.json",
-      "status": "generated-and-validated-on-protected-build"
-    },
-    {
-      "name": "AISHE-to-curated exact-match enrichment queue",
-      "count": 1558,
-      "auditFile": "data/aishe/enrichment-queue.json",
-      "status": "active-no-automatic-publication"
-    },
-    {
-      "name": "Central Universities",
-      "count": 57,
-      "auditFile": "data/central-university-coverage-audit.json"
-    },
-    {
-      "name": "IIT",
-      "count": 23,
-      "auditFile": "data/iit-coverage-audit.json"
-    },
-    {
-      "name": "NIT",
-      "count": 31,
-      "auditFile": "data/nit-coverage-audit.json"
-    },
-    {
-      "name": "IIIT",
-      "count": 25,
-      "auditFile": "data/iiit-coverage-audit.json"
-    },
-    {
-      "name": "IIM",
-      "count": 21,
-      "auditFile": "data/iim-coverage-audit.json"
-    },
-    {
-      "name": "IISER",
-      "count": 7,
-      "auditFile": "data/iiser-coverage-audit.json"
-    },
-    {
-      "name": "AIIMS",
-      "count": 20,
-      "auditFile": "data/aiims-coverage-audit.json"
-    },
-    {
-      "name": "AIIMS official-source enrichment packs 1-2",
-      "count": 8,
-      "status": "source-limited-current-official-routes-added"
-    },
-    {
-      "name": "National official-page enrichment pack 1",
-      "count": 4,
-      "auditFile": "data/national-official-page-enrichment-pack-1-audit.json",
-      "status": "official-source-enriched-source-limited"
-    },
-    {
-      "name": "NIFT",
-      "count": 19,
-      "auditFile": "data/nift-coverage-audit.json"
-    },
-    {
-      "name": "NID",
-      "count": 7,
-      "auditFile": "data/nid-coverage-audit.json"
-    },
-    {
-      "name": "National Law Universities",
-      "count": 27,
-      "auditFile": "data/nlu-coverage-audit.json"
-    },
-    {
-      "name": "Schools of Planning and Architecture",
-      "count": 3,
-      "auditFile": "data/spa-coverage-audit.json"
-    },
-    {
-      "name": "NMC medical college packs 1-10",
-      "count": 380,
-      "status": "source-limited"
-    },
-    {
-      "name": "ABVMU Uttar Pradesh MBBS packs 11-12",
-      "count": 60,
-      "auditFile": "data/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json",
-      "status": "identity-coverage-complete-source-limited"
-    },
-    {
-      "name": "BCI law college packs 1-3",
-      "count": 118,
-      "status": "source-limited"
-    },
-    {
-      "name": "COA India undergraduate architecture registry",
-      "count": 360,
-      "auditFile": "data/coa-undergraduate-india-registry-completion-audit.json",
-      "status": "identity-coverage-complete-source-limited"
-    }
+    {"name":"AISHE national identity search","count":71841,"auditFile":"data/aishe/search-manifest.json","status":"registry-only-search-active"},
+    {"name":"AISHE national website-status coverage","count":71841,"auditFile":"data/aishe/official-website-verification-summary.json","status":"active"},
+    {"name":"AISHE-to-curated exact-match enrichment queue","count":1558,"auditFile":"data/aishe/enrichment-queue.json","status":"active-no-automatic-publication"},
+    {"name":"Central Universities","count":57,"auditFile":"data/central-university-coverage-audit.json"},
+    {"name":"IIT","count":23,"auditFile":"data/iit-coverage-audit.json"},
+    {"name":"NIT","count":31,"auditFile":"data/nit-coverage-audit.json"},
+    {"name":"IIIT","count":25,"auditFile":"data/iiit-coverage-audit.json"},
+    {"name":"IIM","count":21,"auditFile":"data/iim-coverage-audit.json"},
+    {"name":"IISER","count":7,"auditFile":"data/iiser-coverage-audit.json"},
+    {"name":"AIIMS","count":20,"auditFile":"data/aiims-coverage-audit.json"},
+    {"name":"NIFT","count":19,"auditFile":"data/nift-coverage-audit.json"},
+    {"name":"NID","count":7,"auditFile":"data/nid-coverage-audit.json"},
+    {"name":"National Law Universities","count":27,"auditFile":"data/nlu-coverage-audit.json"},
+    {"name":"Schools of Planning and Architecture","count":3,"auditFile":"data/spa-coverage-audit.json"},
+    {"name":"NMC medical college packs 1-10","count":380,"status":"source-limited"},
+    {"name":"ABVMU Uttar Pradesh MBBS packs 11-12","count":60,"auditFile":"data/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json","status":"identity-coverage-complete-source-limited"},
+    {"name":"BCI law college packs 1-3","count":118,"status":"source-limited"},
+    {"name":"COA India undergraduate architecture registry","count":360,"auditFile":"data/coa-undergraduate-india-registry-completion-audit.json","status":"identity-coverage-complete-source-limited"}
   ],
   "sourceExceptions": [
     {
       "name": "PCI pharmacy approved-institution registry",
-      "regulator": "Pharmacy Council of India",
       "status": "central-source-unreliable-use-other-current-official-sources",
       "auditFile": "data/pci-pharmacy-source-access-audit.json",
-      "executionRule": "Continue identity and institution-owned page verification where possible; do not substitute an aggregator for regulator evidence."
+      "executionRule": "Continue institution-owned and retrievable official-source enrichment; never substitute an aggregator for regulator evidence."
     },
     {
       "name": "IIT Delhi Department of Design source",
       "status": "recheck-required",
       "auditFile": "data/phd-in-design-course-official-source-evidence-pack-1.json",
-      "executionRule": "Retry the official source during the relevant institution batch and keep unverified claims absent."
+      "executionRule": "Retry the official source and keep unsupported fields unresolved."
     }
   ],
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
     "data/aishe/official-website-status-index.json with data/aishe/official-website-verification-summary.json",
     "data/aishe/enrichment-queue.json",
-    "data/institution-overrides.json",
+    "data/institution-overrides*.json",
     "data/institution-overrides-design-batch-1.json through batch-10.json",
     "data/institution-overrides-universities-batch-1.json through batch-20.json",
     "data/institution-overrides-private-universities-batch-1.json through batch-3.json",
-    "data/institution-overrides-deemed-universities-batch-1.json",
-    "data/institution-overrides-fddi-institutes-batch-1.json",
     "data/institution-overrides-medical-colleges-batch-1.json through batch-12.json",
-    "data/institution-overrides-medical-colleges-batch-13-canonical-migrations.json",
-    "data/institution-overrides-law-colleges-batch-1.json through batch-3.json plus the Tamil Nadu companion file",
+    "data/institution-overrides-law-colleges-batch-1.json through batch-3.json plus Tamil Nadu companion",
     "data/institution-overrides-architecture-institutions-batch-1.json through batch-9.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-22.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-23.json"
   ],
   "nextBatches": [
-    "Verify the highest-priority single-host AISHE website candidates and enrich the matching curated institutions from institution-owned pages",
-    "Review shared-host AISHE candidates at campus and affiliating-university level",
-    "Find current institution-owned websites for high-priority identities with missing or invalid AISHE links",
-    "Continue exact-match AISHE-to-curated enrichment for institutions linked from career, exam and course pathways",
-    "NMC residual curated pack outside completed ABVMU Uttar Pradesh coverage using current NMC, state authority and institution sources",
-    "Public state university residual verification pack for northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science universities",
-    "UGC private university residual pack for remaining northeastern and state-specific universities",
-    "UGC deemed-to-be university pack 2 by state",
-    "INC nursing institutions from official approval or institution sources",
-    "NCTE teacher-education institutions from official approval or institution sources",
-    "BCI law college pack 4 from current university affiliation and regulator sources",
-    "PCI pharmacy identity and official-page enrichment without aggregator regulator evidence",
-    "AICTE technical institution enrichment by state",
-    "Complete unresolved course evidence after the active institution batches"
+    "Continue P0 exact-match AISHE-to-curated official-page enrichment",
+    "Verify highest-priority single-host website candidates",
+    "Resolve shared-host candidates at institution, campus and affiliating-university level",
+    "Find official pages for high-priority identities with missing or invalid AISHE values",
+    "Continue NMC and state medical enrichment outside completed ABVMU scope",
+    "Complete residual state, private and deemed-to-be university verification",
+    "Continue INC nursing, NCTE teacher education, BCI law pack 4 and AICTE state enrichment",
+    "Continue PCI pharmacy through retrievable official sources without aggregator evidence",
+    "Verify state-wise affiliated colleges and university affiliation",
+    "Consolidate and verify the expanded internal course-candidate registry"
   ],
   "qualityControls": [
-    "AISHE compact validation checks all 71,841 rows, category totals, unique codes, URL safety, freshness and registry-only publication controls on every build.",
+    "All 71,841 AISHE rows are validated for counts, codes, URL safety, freshness and registry-only publication controls.",
     "Every AISHE identity receives exactly one website status row in source order.",
-    "Authority, aggregator, social, generic hosted-platform and invalid links are never exposed as institution website candidates.",
-    "Single-host and shared-host candidates remain independently unverified until reviewed against institution-owned pages.",
-    "AISHE search runs in a Web Worker, requires at least two query characters and returns no more than 100 result objects to the page.",
-    "AISHE-only records never generate Scholyn entity pages or sitemap entries and never replace curated records.",
-    "The AISHE enrichment queue uses exact code, official host or exact normalized name-state signals and never auto-publishes data.",
-    "Institution validation checks duplicate public names against the final effective merged state while preserving source-row schema validation.",
-    "Runtime detail fallback covers medical packs 1-12, all current law packs, COA packs 1-9 and institute enrichment packs through batch 22.",
-    "Generated-output synchronization includes the website status index and summary.",
-    "SEO validation, crawl validation, rendered depth, site integrity, JavaScript syntax and automated tests remain separate named release gates.",
-    "Production browser authentication fails closed without Firebase and authenticated data writes remain owner-scoped.",
-    "Source exceptions remain active work items and must never be hidden by aggregator substitution or invented facts.",
-    "Source-limited records must not publish unverified approval, intake, fee, ranking, placement, bond, stipend or outcome claims."
+    "Authority, aggregator, social, hosted-platform and invalid links are not exposed as institution website candidates.",
+    "Single-host and shared-host candidates remain unverified until reviewed against institution-owned pages.",
+    "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
+    "Exact-match enrichment never auto-publishes facts.",
+    "Institution validation checks duplicate public names against the final merged state.",
+    "Runtime detail fallback covers institute enrichment packs through batch 23.",
+    "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
+    "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]
 }

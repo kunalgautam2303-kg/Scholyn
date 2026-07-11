@@ -3,9 +3,10 @@
   "reviewedAt": "2026-07-11",
   "registryIdentities": 71841,
   "curatedInstitutions": 1558,
-  "currentSourceRecords": 1612,
+  "currentSourceRecords": 1616,
   "publicInstitutions": 1416,
   "internalOnlyInstitutions": 142,
+  "officialPageEnrichmentRecords": 16,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
   "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
@@ -22,17 +23,33 @@
     "blockedPlatform": 588,
     "invalidUrl": 406
   },
-  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-22.json",
-  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-1-audit.json",
+  "courseCandidateCounts": {
+    "approvedPublicCourses": 0,
+    "internalCandidates": 117,
+    "rejectedLabels": 137,
+    "priorityP0": 1,
+    "priorityP1": 7,
+    "priorityP2": 9,
+    "priorityP3": 100,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-23.json",
+  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-2-audit.json",
+  "completedNationalPacks": [
+    "data/national-official-page-enrichment-pack-1-audit.json",
+    "data/national-official-page-enrichment-pack-2-audit.json"
+  ],
   "executionOrder": [
     "Validate registry and existing release gates",
     "Generate one website status for every AISHE identity",
-    "Prioritise single-host exact matches and high-value missing-field records",
-    "Verify institution ownership from the institution page itself",
+    "Prioritise exact AISHE matches and high-value missing-field records",
+    "Verify institution ownership from institution-owned pages",
     "Collect programme, admission, fee-source, scholarship, accreditation, facility and contact evidence",
     "Omit unsupported volatile claims",
     "Merge reviewed records through canonical institution override batches",
-    "Regenerate institution master, coverage, enrichment queue, website status, public pages and sitemaps",
+    "Regenerate institution master, coverage, enrichment queue, website status, course candidates, public pages and sitemaps",
+    "Synchronize README, roadmap, context, changelog, audits, counts and backlog",
     "Run duplicate identity, generated-output, SEO, crawl, JavaScript, site and automated-test gates",
     "Merge only after the final head is green"
   ],
@@ -51,7 +68,8 @@
     "automaticProgrammeClaims": false,
     "automaticRecognitionClaims": false,
     "automaticFeeClaims": false,
-    "automaticOutcomeClaims": false
+    "automaticOutcomeClaims": false,
+    "internalCourseCandidatePublication": false
   },
-  "nextActiveBatch": "Continue the highest-priority single-host website candidates and exact AISHE matches from the regenerated operations queue after this release merges."
+  "nextActiveBatch": "Continue P0 exact AISHE matches and the highest-priority single-host website candidates after pack 2 merges."
 }

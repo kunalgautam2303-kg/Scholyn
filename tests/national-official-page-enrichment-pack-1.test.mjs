@@ -99,9 +99,11 @@ test('pack 1 audit preserves source and publication boundaries', async () => {
   assert.equal(audit.publicationBoundary?.outcomesPublished, false);
 });
 
-test('runtime institution fallback covers institute batch 22', async () => {
+test('runtime institution fallback covers institute batch 22 or later', async () => {
   const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-institutes-batch", 22\)/);
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match, 'institute fallback batch ceiling is missing');
+  assert.ok(Number(match[1]) >= 22, `institute fallback only covers batch ${match[1]}`);
 });
 
 function host(value) {

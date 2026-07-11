@@ -88,8 +88,8 @@ test('generated MBBS candidate stays draft and outside the approved catalogue', 
   assert.equal(mbbs.reviewStatus, 'draft');
   assert.equal(mbbs.indexable, false);
   assert.equal(mbbs.eligibleForPublication, false);
-  assert.equal(mbbs.institutionCount, 8);
-  assert.equal(mbbs.evidenceCount, 8);
+  assert.equal(mbbs.institutionCount, 11);
+  assert.equal(mbbs.evidenceCount, 11);
   assert.equal((approved.courses || []).some(course => course.id === 'mbbs'), false);
 });
 

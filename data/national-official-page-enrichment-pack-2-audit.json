@@ -1,0 +1,54 @@
+{
+  "status": "official-source-enriched-source-limited",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2027-01-11",
+  "sourceFile": "data/institution-overrides-institutes-batch-23.json",
+  "recordCount": 4,
+  "institutions": [
+    "adichunchanagiri-university",
+    "aiims-madurai",
+    "asbm-university",
+    "atal-medical-and-research-university"
+  ],
+  "officialHosts": {
+    "adichunchanagiri-university": "acu.edu.in",
+    "aiims-madurai": "aiimsmadurai.edu.in",
+    "asbm-university": "asbm.ac.in",
+    "atal-medical-and-research-university": "amruhp.ac.in"
+  },
+  "completedFields": [
+    "verified institution-owned official website",
+    "current programme or programme-family source",
+    "official admission route or admission hub",
+    "official fee source where directly available",
+    "official scholarship source where directly available",
+    "official institute-list source where directly available",
+    "selected facilities",
+    "contact details where directly available",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "publicationBoundary": {
+    "feesPublished": false,
+    "approvedIntakePublished": false,
+    "seatMatrixPublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementRatesPublished": false,
+    "salaryClaimsPublished": false,
+    "outcomesPublished": false,
+    "rule": "Official page links and programme families may be published with source-limited context. Current numeric fees, intake, seats, cut-offs, rankings, placement rates, salaries and outcomes require a separately reviewed dated source."
+  },
+  "qualityChecks": [
+    "exactly four existing canonical institution IDs",
+    "verified officialWebsite host for every record",
+    "institution-owned programme source for every record",
+    "institution-owned admission source or hub for every record",
+    "officialLinks contain at least four primary-source links per record",
+    "lastVerifiedAt equals 2026-07-11",
+    "nextReviewAt equals 2027-01-11",
+    "no intake, seat, cut-off, ranking, placement-rate, salary or outcome value",
+    "institute runtime fallback covers batch 23",
+    "AISHE enrichment queue and course candidates regenerate after source merge"
+  ]
+}
