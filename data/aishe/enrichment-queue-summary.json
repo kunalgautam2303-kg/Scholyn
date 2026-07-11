@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T17:18:22.478Z",
+  "generatedAt": "2026-07-11T18:16:50.846Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 585,
-    "scholarships": 579,
-    "contactOrLocationDetails": 573,
-    "facilities": 571,
-    "nextReviewAt": 571,
-    "officialAdmissionsLink": 562,
-    "admissionProcess": 561,
-    "coursesOrProgrammes": 561,
-    "accreditationOrApproval": 376,
+    "officialFeeSource": 584,
+    "scholarships": 578,
+    "contactOrLocationDetails": 572,
+    "facilities": 570,
+    "nextReviewAt": 570,
+    "officialAdmissionsLink": 561,
+    "admissionProcess": 560,
+    "coursesOrProgrammes": 560,
+    "accreditationOrApproval": 375,
     "officialWebsite": 239
   },
   "finalization": {
@@ -165,32 +165,6 @@
       "curatedName": "Dr. Rajendra Prasad National Law University",
       "curatedState": "Uttar Pradesh",
       "aisheCode": "U-1376",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "flame-university",
-      "curatedName": "FLAME University",
-      "curatedState": "Maharashtra",
-      "aisheCode": "U-1181",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "Lala Lajpat Rai University of Veterinary and Animal Sciences",
       "curatedState": "Haryana",
       "aisheCode": "U-0165",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "lnct-university",
+      "curatedName": "LNCT University",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-0813",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

@@ -1,17 +1,17 @@
 {
   "status": "active-national-college-library-enrichment",
-  "version": "2026-07-11-national-official-page-enrichment-pack-9",
+  "version": "2026-07-12-national-official-page-enrichment-pack-10",
   "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1629,
+    "rawSourceRecords": 1630,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1416,
     "internalOnlyInstitutions": 142,
-    "duplicateSourceIdsMerged": 69,
-    "officialPageEnrichmentRecordsTotal": 29,
+    "duplicateSourceIdsMerged": 70,
+    "officialPageEnrichmentRecordsTotal": 30,
     "latestPackRecords": 1,
-    "synchronizedAt": "2026-07-11"
+    "synchronizedAt": "2026-07-12"
   },
   "nationalIdentitySearch": {
     "source": "AISHE Higher Education Institution Directory",
@@ -50,21 +50,21 @@
   },
   "courseEvidenceStatus": {
     "approvedPublicCourses": 0,
-    "internalCourseCandidates": 140,
-    "rejectedGenericOrUnsupportedLabels": 182,
+    "internalCourseCandidates": 143,
+    "rejectedGenericOrUnsupportedLabels": 186,
     "priorityP0": 2,
     "priorityP1": 10,
     "priorityP2": 22,
-    "priorityP3": 106,
+    "priorityP3": 109,
     "namedCourseCandidates": 114,
-    "degreeFamilyCandidates": 19,
-    "combinedDegreeFamilyCandidates": 7,
+    "degreeFamilyCandidates": 20,
+    "combinedDegreeFamilyCandidates": 9,
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0,
     "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
   "officialPageEnrichment": {
-    "status": "active-through-institute-batch-30",
+    "status": "active-through-institute-batch-31",
     "completedPacks": [
       {
         "name": "AIIMS official-source enrichment packs 1-2",
@@ -107,9 +107,7 @@
         "name": "National official-page enrichment pack 4",
         "count": 1,
         "auditFile": "data/national-official-page-enrichment-pack-4-audit.json",
-        "institutions": [
-          "bml-munjal-university"
-        ]
+        "institutions": ["bml-munjal-university"]
       },
       {
         "name": "National official-page enrichment pack 5",
@@ -151,9 +149,13 @@
         "name": "National official-page enrichment pack 9",
         "count": 1,
         "auditFile": "data/national-official-page-enrichment-pack-9-audit.json",
-        "institutions": [
-          "dhanalakshmi-srinivasan-university"
-        ]
+        "institutions": ["dhanalakshmi-srinivasan-university"]
+      },
+      {
+        "name": "National official-page enrichment pack 10",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-10-audit.json",
+        "institutions": ["flame-university"]
       }
     ]
   },
@@ -176,83 +178,21 @@
       "auditFile": "data/aishe/enrichment-queue.json",
       "status": "active-no-automatic-publication"
     },
-    {
-      "name": "Central Universities",
-      "count": 57,
-      "auditFile": "data/central-university-coverage-audit.json"
-    },
-    {
-      "name": "IIT",
-      "count": 23,
-      "auditFile": "data/iit-coverage-audit.json"
-    },
-    {
-      "name": "NIT",
-      "count": 31,
-      "auditFile": "data/nit-coverage-audit.json"
-    },
-    {
-      "name": "IIIT",
-      "count": 25,
-      "auditFile": "data/iiit-coverage-audit.json"
-    },
-    {
-      "name": "IIM",
-      "count": 21,
-      "auditFile": "data/iim-coverage-audit.json"
-    },
-    {
-      "name": "IISER",
-      "count": 7,
-      "auditFile": "data/iiser-coverage-audit.json"
-    },
-    {
-      "name": "AIIMS",
-      "count": 20,
-      "auditFile": "data/aiims-coverage-audit.json"
-    },
-    {
-      "name": "NIFT",
-      "count": 19,
-      "auditFile": "data/nift-coverage-audit.json"
-    },
-    {
-      "name": "NID",
-      "count": 7,
-      "auditFile": "data/nid-coverage-audit.json"
-    },
-    {
-      "name": "National Law Universities",
-      "count": 27,
-      "auditFile": "data/nlu-coverage-audit.json"
-    },
-    {
-      "name": "Schools of Planning and Architecture",
-      "count": 3,
-      "auditFile": "data/spa-coverage-audit.json"
-    },
-    {
-      "name": "NMC medical college packs 1-10",
-      "count": 380,
-      "status": "source-limited"
-    },
-    {
-      "name": "ABVMU Uttar Pradesh MBBS packs 11-12",
-      "count": 60,
-      "auditFile": "data/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json",
-      "status": "identity-coverage-complete-source-limited"
-    },
-    {
-      "name": "BCI law college packs 1-3",
-      "count": 118,
-      "status": "source-limited"
-    },
-    {
-      "name": "COA India undergraduate architecture registry",
-      "count": 360,
-      "auditFile": "data/coa-undergraduate-india-registry-completion-audit.json",
-      "status": "identity-coverage-complete-source-limited"
-    }
+    {"name": "Central Universities", "count": 57, "auditFile": "data/central-university-coverage-audit.json"},
+    {"name": "IIT", "count": 23, "auditFile": "data/iit-coverage-audit.json"},
+    {"name": "NIT", "count": 31, "auditFile": "data/nit-coverage-audit.json"},
+    {"name": "IIIT", "count": 25, "auditFile": "data/iiit-coverage-audit.json"},
+    {"name": "IIM", "count": 21, "auditFile": "data/iim-coverage-audit.json"},
+    {"name": "IISER", "count": 7, "auditFile": "data/iiser-coverage-audit.json"},
+    {"name": "AIIMS", "count": 20, "auditFile": "data/aiims-coverage-audit.json"},
+    {"name": "NIFT", "count": 19, "auditFile": "data/nift-coverage-audit.json"},
+    {"name": "NID", "count": 7, "auditFile": "data/nid-coverage-audit.json"},
+    {"name": "National Law Universities", "count": 27, "auditFile": "data/nlu-coverage-audit.json"},
+    {"name": "Schools of Planning and Architecture", "count": 3, "auditFile": "data/spa-coverage-audit.json"},
+    {"name": "NMC medical college packs 1-10", "count": 380, "status": "source-limited"},
+    {"name": "ABVMU Uttar Pradesh MBBS packs 11-12", "count": 60, "auditFile": "data/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json", "status": "identity-coverage-complete-source-limited"},
+    {"name": "BCI law college packs 1-3", "count": 118, "status": "source-limited"},
+    {"name": "COA India undergraduate architecture registry", "count": 360, "auditFile": "data/coa-undergraduate-india-registry-completion-audit.json", "status": "identity-coverage-complete-source-limited"}
   ],
   "sourceExceptions": [
     {
@@ -290,6 +230,12 @@
       "status": "current-dedicated-source-not-located",
       "auditFile": "data/national-official-page-enrichment-pack-9-audit.json",
       "executionRule": "Retry the institution-owned scholarship or student-aid source; do not infer eligibility or substitute an aggregator."
+    },
+    {
+      "name": "Dr. YSR Architecture and Fine Arts University official evidence package",
+      "status": "complete-current-institution-owned-evidence-package-not-retrievable",
+      "auditFile": "data/national-official-page-enrichment-pack-10-audit.json",
+      "executionRule": "Retry current institution-owned programme, admission, fee, scholarship, accreditation, facility and contact routes together; do not substitute aggregators or secondary profiles."
     }
   ],
   "activeDataFamilies": [
@@ -303,11 +249,11 @@
     "data/institution-overrides-medical-colleges-batch-1.json through batch-12.json",
     "data/institution-overrides-law-colleges-batch-1.json through batch-3.json plus Tamil Nadu companion",
     "data/institution-overrides-architecture-institutions-batch-1.json through batch-9.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-30.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-31.json"
   ],
   "nextBatches": [
-    "Continue P0 exact-match AISHE-to-curated official-page enrichment",
-    "Prioritize Dr. YSR Architecture and Fine Arts University, FLAME University, Galgotias University and other retrievable complete-evidence single-host candidates",
+    "Continue P0 and P1 exact-match AISHE-to-curated official-page enrichment",
+    "Prioritize Galgotias University, Gati Shakti Vishwavidyalaya and other retrievable complete-evidence single-host candidates",
     "Verify highest-priority single-host website candidates",
     "Resolve shared-host candidates at institution, campus and affiliating-university level",
     "Find official pages for high-priority identities with missing or invalid AISHE values",
@@ -326,7 +272,7 @@
     "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
-    "Runtime detail fallback covers institute enrichment packs through batch 30.",
+    "Runtime detail fallback covers institute enrichment packs through batch 31.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
     "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]

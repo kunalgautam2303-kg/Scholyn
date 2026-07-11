@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-11T17:18:22.723Z",
+  "generatedAt": "2026-07-11T18:16:51.090Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 92,
-  "rawSourceRecordCount": 1629,
+  "sourceFileCount": 93,
+  "rawSourceRecordCount": 1630,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 69,
+  "duplicateIdCount": 70,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -506,6 +506,15 @@
       "batch": 30
     },
     {
+      "file": "institution-overrides-institutes-batch-31.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-10",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 31
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -944,8 +953,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 17,
-    "source-limited": 1353
+    "official-source-enriched": 18,
+    "source-limited": 1352
   },
   "byIndexableFlag": {
     "public": 1416,
@@ -1294,6 +1303,13 @@
       "sources": [
         "institution-overrides-design-batch-9.json",
         "institution-overrides-fddi-institutes-batch-1.json"
+      ]
+    },
+    {
+      "id": "flame-university",
+      "sources": [
+        "institution-overrides-private-universities-batch-2.json",
+        "institution-overrides-institutes-batch-31.json"
       ]
     },
     {

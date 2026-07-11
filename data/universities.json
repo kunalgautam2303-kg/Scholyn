@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T17:18:22.478Z",
+    "generatedAt": "2026-07-11T18:16:50.846Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -59,6 +59,7 @@
       "institution-overrides-institutes-batch-28.json",
       "institution-overrides-institutes-batch-29.json",
       "institution-overrides-institutes-batch-30.json",
+      "institution-overrides-institutes-batch-31.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -148,6 +149,7 @@
       "fddi-jodhpur",
       "fddi-kolkata",
       "fddi-noida",
+      "flame-university",
       "ganesh-shankar-vidyarthi-memorial-medical-college",
       "government-law-college-kozhikode",
       "government-law-college-thiruvananthapuram",
@@ -13782,9 +13784,95 @@
         "FEAT where applicable",
         "SAT where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "FLAME University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "FLAME University Academics and Admissions",
+      "admissionsWebsite": "https://www.flame.edu.in/admissions",
+      "admissionsWebsiteLabel": "FLAME University Admissions 2026-27",
+      "feeSource": "https://www.flame.edu.in/admissions",
+      "programs": [
+        "Undergraduate B.A., B.Sc., BBA and BBA Communications Management programmes",
+        "Undergraduate B.Des programme",
+        "Postgraduate MBA and MBA Communications Management programmes",
+        "Postgraduate M.Sc. programmes",
+        "Post Graduate Program in Entrepreneurship and Innovation",
+        "Doctoral programmes",
+        "Summer and immersion programmes"
+      ],
+      "admissionProcess": "The university publishes admissions for academic year 2026-27, an online application process, programme-specific eligibility, schedules, selection processes, application checklists and fee-structure navigation through institution-owned pages. Applicants must verify current programme requirements, accepted tests, fees, refund rules and deadlines directly from the current official pages before applying.",
+      "scholarships": [
+        "The university publishes merit scholarships and need-based financial support through its institution-owned admissions and scholarship pages. Applicants must verify current eligibility, award conditions, documentation, continuation rules and deadlines directly from the official scholarship route."
+      ],
+      "accreditation": [
+        "The university publishes its establishment under the FLAME University Act 2014, UGC recognition under Section 2(f), degree recognition under Section 22 of the UGC Act, and a dedicated accreditation page on its institution-owned website. Current accreditation details must be rechecked from the official page before use."
+      ],
+      "facilities": [
+        "Residential campus accommodation",
+        "Learning spaces and academic infrastructure",
+        "Library and research resources",
+        "Sporting and recreation spaces",
+        "Dining and campus amenities",
+        "Student clubs and community activities",
+        "Student grievance redressal and ombudsperson routes",
+        "Internal Quality Assurance Cell resources"
+      ],
+      "contact": {
+        "phone": "18002094567",
+        "email": "enquiry@flame.edu.in",
+        "address": "Gat No. 1270, Lavale, Off Pune Bengaluru Highway, Pune, Maharashtra 412115, India",
+        "sourceUrl": "https://www.flame.edu.in/contact-us"
+      },
+      "officialLinks": [
+        {
+          "name": "Academic Programmes",
+          "url": "https://www.flame.edu.in/academics",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Undergraduate Programmes",
+          "url": "https://www.flame.edu.in/academics/ug",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Postgraduate Programmes",
+          "url": "https://www.flame.edu.in/academics/pg",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions 2026-27",
+          "url": "https://www.flame.edu.in/admissions",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Scholarships and Financial Aid",
+          "url": "https://www.flame.edu.in/admissions/scholarships",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "Accreditation",
+          "url": "https://www.flame.edu.in/about-flame/accreditation",
+          "sourceType": "official-quality-page"
+        },
+        {
+          "name": "Internal Quality Assurance Cell",
+          "url": "https://iqac.flame.edu.in/",
+          "sourceType": "official-quality-domain"
+        },
+        {
+          "name": "Infrastructure",
+          "url": "https://www.flame.edu.in/campus-life/infrastructure",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.flame.edu.in/contact-us",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "fddi-ankleshwar",

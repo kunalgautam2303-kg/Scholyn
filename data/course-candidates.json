@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T17:18:22.478Z",
+    "generatedAt": "2026-07-11T18:16:50.846Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 140,
+    "candidateCount": 143,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -7602,6 +7602,56 @@
       ]
     },
     {
+      "id": "postgraduate-msc",
+      "name": "Postgraduate MSc.",
+      "aliases": [
+        "Postgraduate M.Sc. programmes"
+      ],
+      "normalizedKey": "postgraduate msc",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.flame.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "flame-university",
+          "name": "FLAME University",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "State Private University",
+          "sourceUrl": "https://www.flame.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "dm-mch-and-md-hospital-administration",
       "name": "DM, MCh and MD Hospital Administration",
       "aliases": [
@@ -7776,6 +7826,106 @@
           "sourceUrl": "https://www.aiims.edu/index.php/en",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "postgraduate-mba-and-mba-communications-management",
+      "name": "Postgraduate MBA and MBA Communications Management",
+      "aliases": [
+        "Postgraduate MBA and MBA Communications Management programmes"
+      ],
+      "normalizedKey": "postgraduate mba and mba communications management",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.flame.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "flame-university",
+          "name": "FLAME University",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "State Private University",
+          "sourceUrl": "https://www.flame.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "undergraduate-b-a-bsc-bba-and-bba-communications-management",
+      "name": "Undergraduate B.A., BSc., BBA and BBA Communications Management",
+      "aliases": [
+        "Undergraduate B.A., B.Sc., BBA and BBA Communications Management programmes"
+      ],
+      "normalizedKey": "undergraduate b a bsc bba and bba communications management",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.flame.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "flame-university",
+          "name": "FLAME University",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "State Private University",
+          "sourceUrl": "https://www.flame.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 17,

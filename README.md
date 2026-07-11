@@ -30,19 +30,23 @@ Module status is maintained in `ROADMAP.md`.
 
 Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,629 source rows. The public master contains 1,416 records and 142 remain internal-only.
+1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,630 source rows. The public master contains 1,416 records and 142 remain internal-only. Seventy duplicate source rows are merged into canonical identities.
 2. **AISHE registry search** — 71,841 official directory identities available through a worker-powered search. AISHE-only results do not create entity pages or enter sitemaps.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
-Reviewed official-page batches currently enrich 29 existing canonical institutions without creating duplicate identities.
+Reviewed official-page batches currently enrich 30 existing canonical institutions without creating duplicate identities. National pack 10 adds FLAME University using institution-owned routes only.
 
 ## Course data layers
 
 - Approved public courses: 0
-- Internal draft candidates: 140
-- Rejected generic or unsupported labels: 182
+- Internal draft candidates: 143
+- Rejected generic or unsupported labels: 186
+- Candidate priorities: P0 2, P1 10, P2 22, P3 109
+- Named-course candidates: 114
+- Degree-family candidates: 20
+- Combined degree-family candidates: 9
 - Candidate pages: 0
 - Candidate sitemap entries: 0
 
@@ -57,7 +61,7 @@ The internal course registry is generated from explicit programme evidence in cu
 - Keep changing approval, intake, fee, date, ranking, placement and outcome claims source-limited until current official verification.
 - Preserve one canonical public ID per institution.
 - Keep registry-only identities and internal course candidates outside public sitemaps.
-- Merge production work only after all data, website-status, generated-output, SEO, crawl, site, JavaScript and automated-test checks pass.
+- Merge production work only after all data, website-status, generated-output, SEO, crawl, site, JavaScript and automated-test checks pass on the final unchanged head.
 
 The current ingestion state is maintained in `data/india-institution-ingestion-backlog.json`.
 
@@ -106,14 +110,6 @@ Regular builds use the committed audited AISHE snapshot and make no AISHE networ
 
 Firebase is optional for localhost interface testing. Production authentication fails closed when Firebase is unavailable.
 
-Setup:
-
-1. Enable required authentication providers.
-2. Enable Cloud Firestore.
-3. Configure `assets/js/firebase-config.js`.
-4. Publish `firestore.rules`.
-5. Test student, school and school-counsellor roles end to end.
-
 Firebase project:
 
 - Project name: Scholyn
@@ -123,8 +119,6 @@ Firebase project:
 ## Hosting
 
 The repository supports canonical Scholyn hosting, GitHub Pages, Firebase Hosting and the AppDeploy access hub.
-
-Firebase deployment:
 
 ```bash
 firebase use scholyn-49ea2

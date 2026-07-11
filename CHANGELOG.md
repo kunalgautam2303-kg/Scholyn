@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-07-12
+
+### College Library and national institution coverage
+
+- Added national official-page enrichment pack 10 for FLAME University using institution-owned `flame.edu.in` and `iqac.flame.edu.in` routes only.
+- Added current programme, admissions, fee-navigation, scholarship and financial-aid, accreditation, IQAC, infrastructure and contact evidence without copying unsupported volatile values.
+- Added pack-specific regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
+- Advanced institute runtime fallback through batch 31.
+- Updated the institution source count to 1,630 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
+- Increased reviewed official-page institution enrichments to 30 and duplicate source rows merged into canonical identities to 70.
+- Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
+
+### Course Library evidence
+
+- Internal draft candidates increased to 143 from explicit reviewed institution programme evidence.
+- Rejected generic or unsupported labels increased to 186.
+- Current candidate distribution: P0 2, P1 10, P2 22 and P3 109.
+- Named-course candidates remain 114; degree-family candidates increased to 20 and combined degree-family candidates increased to 9.
+- Public approved courses, candidate pages and candidate sitemap entries remain zero.
+
+### Release controls
+
+- Site Quality, Scholyn SEO Build and generated-output synchronization passed on Pack 10 head `80dd80aeb99f9e0470b47df14f886622cf276037` before documentation synchronization.
+- Documentation and the national ingestion backlog were synchronized to the Pack 10 generated state; the protected checks must pass again on the resulting final unchanged head before merge.
+- No unsupported intake, seats, fees, cut-offs, rankings, placement rates, salaries or outcomes were introduced.
+- No aggregator was used as regulator or institution evidence.
+
 ## 2026-07-11
 
 ### College Library and national institution coverage
@@ -8,15 +35,7 @@
 - Added generated `data/aishe/official-website-status-index.json` and `data/aishe/official-website-verification-summary.json` to protected builds and generated-output synchronization.
 - Classified 61,302 safe website candidates, 9,486 missing values and 1,053 authority, aggregator, social, hosted-platform or invalid values.
 - Updated AISHE registry cards to label links as `AISHE-listed website` until ownership is independently verified.
-- Added national official-page enrichment pack 1 for SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
-- Added national official-page enrichment pack 2 for Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University.
-- Added national official-page enrichment pack 3 for Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College.
-- Added national official-page enrichment pack 4 for BML Munjal University.
-- Added national official-page enrichment pack 5 for Cotton University and Damodaram Sanjivayya National Law University.
-- Added national official-page enrichment pack 6 for Delhi Technological University and Dayananda Sagar University.
-- Added national official-page enrichment pack 7 for Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar.
-- Added national official-page enrichment pack 8 for Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University.
-- Added national official-page enrichment pack 9 for Dhanalakshmi Srinivasan University.
+- Added national official-page enrichment packs 1-9, ending with Dhanalakshmi Srinivasan University.
 - Added institution-owned programme, admission, fee-source, scholarship or financial-aid, recognition, facility and contact context where directly available.
 - Added pack-specific audits and regression tests for official-host ownership, current route integrity, review dates, omitted volatile claims and runtime fallback coverage.
 - Advanced institute runtime fallback through batch 30 and preserved the batch-26 runtime-gap repair.
@@ -31,12 +50,11 @@
 
 - Added a separate approved public course catalogue and generated internal candidate registry.
 - Added internal official-source evidence packs for MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing.
-- The internal candidate registry remains at 140 draft candidates after pack 9 generation.
-- Current candidate distribution: P0 2, P1 10, P2 22 and P3 106.
-- Named-course candidates remain 114; degree-family candidates remain 19 and combined degree-family candidates remain 7.
-- Rejected generic or unsupported labels increased to 182.
-- MBBS evidence continues to cover 11 institutions.
-- Public approved courses, candidate pages and candidate sitemap entries remain zero.
+- The internal candidate registry reached 140 draft candidates after pack 9 generation.
+- Candidate distribution: P0 2, P1 10, P2 22 and P3 106.
+- Named-course candidates: 114; degree-family candidates: 19; combined degree-family candidates: 7.
+- Rejected generic or unsupported labels: 182.
+- Public approved courses, candidate pages and candidate sitemap entries remained zero.
 
 ### Quality and safety improvements
 
@@ -44,8 +62,6 @@
 - Added `aishe.gov.in` to authority-host filtering.
 - Corrected stale regression expectations after reviewed institution enrichment changed generated evidence counts.
 - Replaced exact fallback batch assertions with forward-compatible minimum coverage checks.
-- Corrected the DBRANLU fee-source route to the exact institution-published 2026-27 notice before validation.
-- Added exact DSU admissions, fee, scholarship, statutory, accreditation, IQAC, library, hostel and contact route assertions.
 - Recorded fee-source links without copying numeric fee values.
 - No unsupported intake, seat, cut-off, ranking, placement-rate, salary, bond, stipend or outcome values were introduced.
 - No aggregator was used as regulator or institution evidence.
