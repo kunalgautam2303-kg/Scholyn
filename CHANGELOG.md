@@ -4,29 +4,36 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 11 for Galgotias University using institution-owned `galgotiasuniversity.edu.in` and `admissions.galgotiasuniversity.edu.in` routes only.
-- Added current programme-family, admissions, fee-navigation, scholarship, accreditation, facility and contact evidence without copying unsupported volatile values.
+- Added national official-page enrichment pack 12 for Gati Shakti Vishwavidyalaya using institution-owned `gsv.ac.in` and official Samarth admissions routes only.
+- Added current 2026–27 programme-family, admissions, fee-navigation, financial-aid, statutory, facility and contact evidence without copying unsupported volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 32.
-- Updated the institution source count to 1,631 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
-- Increased reviewed official-page institution enrichments to 31 and duplicate source rows merged into canonical identities to 71.
+- Advanced institute runtime fallback through batch 33.
+- Updated the institution source count to 1,632 while preserving 1,558 canonical institutions; public records increased to 1,417 and internal-only records decreased to 141 after the reviewed identity became publication-eligible.
+- Increased reviewed official-page institution enrichments to 32 and duplicate source rows merged into canonical identities to 72.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Deliberately excluded volatile placement and ranking claims displayed on the official homepage.
+- Deliberately excluded volatile placement and outcome claims displayed on official pages.
 
 ### Course Library evidence
 
 - Internal draft candidates remain 143 from explicit reviewed institution programme evidence.
-- Rejected generic or unsupported labels increased to 193.
+- Rejected generic or unsupported labels remain 193.
 - Current candidate distribution remains P0 2, P1 10, P2 22 and P3 109.
 - Named-course candidates remain 114; degree-family candidates remain 20 and combined degree-family candidates remain 9.
 - Public approved courses, candidate pages and candidate sitemap entries remain zero.
 
 ### Release controls
 
-- Site Quality, Scholyn SEO Build and generated-output synchronization passed on Pack 11 head `e56078d188c5c301d3d18a7196d7be4452d67f52` before final documentation synchronization.
-- Documentation and the national ingestion backlog were synchronized to the Pack 11 generated state; the protected checks must pass again on the resulting final unchanged head before merge.
+- Site Quality, Scholyn SEO Build and generated-output synchronization passed on Pack 12 head `6bd6a8fb77b15bf0e54a466ae8bd1b3c0ef531d4` before final documentation synchronization.
+- Documentation and the national ingestion backlog were synchronized to the Pack 12 generated state; the protected checks must pass again on the resulting final unchanged head before merge.
 - No unsupported intake, seats, fees, cut-offs, rankings, placement rates, salaries or outcomes were introduced.
 - No aggregator was used as regulator or institution evidence.
+
+### Earlier Pack 11 work
+
+- Added national official-page enrichment pack 11 for Galgotias University using institution-owned `galgotiasuniversity.edu.in` and `admissions.galgotiasuniversity.edu.in` routes only.
+- Added current programme-family, admissions, fee-navigation, scholarship, accreditation, facility and contact evidence without copying unsupported volatile values.
+- Advanced institute runtime fallback through batch 32.
+- Pack 11 established 1,631 source rows, 71 merged duplicate source identities and 31 reviewed official-page enrichments before Pack 12.
 
 ### Earlier Pack 10 work
 

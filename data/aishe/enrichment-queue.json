@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T20:19:47.794Z",
+  "generatedAt": "2026-07-11T22:19:20.378Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -16,24 +16,24 @@
     "publicationPolicy": "Queue generation never changes public records, reviewStatus, indexable status, entity pages or sitemaps."
   },
   "counts": {
-    "curatedRecords": 1416,
+    "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
-    "exactMatchedCuratedRecords": 600,
+    "exactMatchedCuratedRecords": 601,
     "ambiguousCuratedRecords": 188,
     "unmatchedCuratedRecords": 628,
-    "publicMatchedRecords": 600,
-    "priorityP0": 135,
+    "publicMatchedRecords": 601,
+    "priorityP0": 136,
     "priorityP1": 460,
     "priorityP2": 5,
     "priorityP3": 0,
     "ambiguousQueueEntries": 177
   },
   "signalCounts": {
-    "exact-normalized-name-state": 384,
-    "exact-official-website-host": 349
+    "exact-normalized-name-state": 385,
+    "exact-official-website-host": 350
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 596,
+    "placementsOrOutcomes": 597,
     "officialFeeSource": 583,
     "scholarships": 577,
     "contactOrLocationDetails": 571,
@@ -4640,6 +4640,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://www.galgotiasuniversity.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "gati-shakti-vishwavidyalaya",
+      "curatedName": "Gati Shakti Vishwavidyalaya",
+      "curatedState": "Gujarat",
+      "curatedType": "Central University / Transport-focused University",
+      "public": true,
+      "aisheCode": "U-0968",
+      "aisheName": "Gati Shakti Vishwavidyalaya",
+      "aisheState": "Gujarat",
+      "aisheDistrict": "Vadodara",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Central University",
+      "aisheWebsite": "https://gsv.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

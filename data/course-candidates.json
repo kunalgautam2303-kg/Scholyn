@@ -5,8 +5,8 @@
     "generatedAt": "2026-07-12T00:00:00.000Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
-    "sourceInstitutionCount": 1416,
-    "candidateCount": 143,
+    "sourceInstitutionCount": 1417,
+    "candidateCount": 148,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -5184,6 +5184,56 @@
       ]
     },
     {
+      "id": "btech-programmes-in-transport-linked-engineering-disciplines",
+      "name": "BTech programmes in transport-linked engineering disciplines",
+      "aliases": [
+        "B.Tech programmes in transport-linked engineering disciplines"
+      ],
+      "normalizedKey": "btech programmes in transport linked engineering disciplines",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gsv.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gati-shakti-vishwavidyalaya",
+          "name": "Gati Shakti Vishwavidyalaya",
+          "state": "Gujarat",
+          "city": "Vadodara",
+          "type": "Central University / Transport-focused University",
+          "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "certificate-course-in-medical-research",
       "name": "Certificate Course in Medical Research",
       "aliases": [],
@@ -6386,6 +6436,54 @@
       ]
     },
     {
+      "id": "mba-programmes-for-working-professionals",
+      "name": "MBA programmes for working professionals",
+      "aliases": [],
+      "normalizedKey": "mba programmes for working professionals",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gsv.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gati-shakti-vishwavidyalaya",
+          "name": "Gati Shakti Vishwavidyalaya",
+          "state": "Gujarat",
+          "city": "Vadodara",
+          "type": "Central University / Transport-focused University",
+          "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "msc-medical-biotechnology",
       "name": "MSc Medical Biotechnology",
       "aliases": [],
@@ -6484,6 +6582,106 @@
       ]
     },
     {
+      "id": "mtech-programmes-for-working-professionals",
+      "name": "MTech programmes for working professionals",
+      "aliases": [
+        "M.Tech programmes for working professionals"
+      ],
+      "normalizedKey": "mtech programmes for working professionals",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gsv.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gati-shakti-vishwavidyalaya",
+          "name": "Gati Shakti Vishwavidyalaya",
+          "state": "Gujarat",
+          "city": "Vadodara",
+          "type": "Central University / Transport-focused University",
+          "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-programmes-in-engineering-and-management-with-transportation-and-logistics-focus",
+      "name": "PhD. programmes in engineering and management with transportation and logistics focus",
+      "aliases": [
+        "Ph.D. programmes in engineering and management with transportation and logistics focus"
+      ],
+      "normalizedKey": "phd programmes in engineering and management with transportation and logistics focus",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gsv.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gati-shakti-vishwavidyalaya",
+          "name": "Gati Shakti Vishwavidyalaya",
+          "state": "Gujarat",
+          "city": "Vadodara",
+          "type": "Central University / Transport-focused University",
+          "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "post-basic-bachelor-of-science-in-nursing",
       "name": "Post Basic Bachelor of Science in Nursing",
       "aliases": [],
@@ -6506,6 +6704,54 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "regular-mba-programmes-in-logistics-and-transport-domains",
+      "name": "Regular MBA programmes in logistics and transport domains",
+      "aliases": [],
+      "normalizedKey": "regular mba programmes in logistics and transport domains",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gsv.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gati-shakti-vishwavidyalaya",
+          "name": "Gati Shakti Vishwavidyalaya",
+          "state": "Gujarat",
+          "city": "Vadodara",
+          "type": "Central University / Transport-focused University",
+          "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 33,

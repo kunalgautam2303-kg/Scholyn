@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T20:19:47.794Z",
+  "generatedAt": "2026-07-11T22:19:20.378Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -17,24 +17,24 @@
     "publicationPolicy": "Queue generation never changes public records, reviewStatus, indexable status, entity pages or sitemaps."
   },
   "counts": {
-    "curatedRecords": 1416,
+    "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
-    "exactMatchedCuratedRecords": 600,
+    "exactMatchedCuratedRecords": 601,
     "ambiguousCuratedRecords": 188,
     "unmatchedCuratedRecords": 628,
-    "publicMatchedRecords": 600,
-    "priorityP0": 135,
+    "publicMatchedRecords": 601,
+    "priorityP0": 136,
     "priorityP1": 460,
     "priorityP2": 5,
     "priorityP3": 0,
     "ambiguousQueueEntries": 177
   },
   "signalCounts": {
-    "exact-normalized-name-state": 384,
-    "exact-official-website-host": 349
+    "exact-normalized-name-state": 385,
+    "exact-official-website-host": 350
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 596,
+    "placementsOrOutcomes": 597,
     "officialFeeSource": 583,
     "scholarships": 577,
     "contactOrLocationDetails": 571,

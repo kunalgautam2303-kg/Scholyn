@@ -1,0 +1,40 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": "national-official-page-enrichment-pack-12",
+  "lastReviewed": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "records": [
+    {
+      "id": "gati-shakti-vishwavidyalaya",
+      "identityMatch": "exact-existing-canonical-id",
+      "officialWebsiteOwnership": {
+        "status": "verified",
+        "host": "gsv.ac.in",
+        "admissionsHost": "gsvadm.samarth.edu.in"
+      },
+      "evidence": {
+        "programmes": "verified-institution-owned",
+        "admissions": "verified-institution-owned-and-official-samarth",
+        "feeSource": "verified-institution-owned-link-only",
+        "scholarships": "verified-institution-owned-financial-aid-route",
+        "accreditation": "verified-official-statutory-route",
+        "facilities": "verified-institution-owned",
+        "contacts": "verified-institution-owned"
+      },
+      "publicationBoundary": "enrich-existing-public-canonical-identity-only",
+      "excludedClaims": [
+        "intake",
+        "seats",
+        "numeric fees",
+        "cut-offs",
+        "rankings",
+        "placement rates",
+        "salary figures",
+        "outcomes"
+      ],
+      "aggregatorEvidenceUsed": false,
+      "sourceException": "No verified placement or outcome claims were added. Current programme, eligibility and payable fee values remain subject to the dated official admission documents linked by the university.",
+      "reviewStatus": "official-source-enriched"
+    }
+  ]
+}

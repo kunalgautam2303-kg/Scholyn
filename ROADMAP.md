@@ -6,13 +6,13 @@ Last synchronized: 12 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,631
+- Institution source records: 1,632
 - Unique institutions: 1,558
-- Public institution records: 1,416
-- Internal-only records: 142
-- Duplicate source IDs merged into canonical identities: 71
-- Official-page institution enrichment records completed: 31 across AIIMS packs 1-2 and national enrichment packs 1-11
-- Latest national pack: Galgotias University
+- Public institution records: 1,417
+- Internal-only records: 141
+- Duplicate source IDs merged into canonical identities: 72
+- Official-page institution enrichment records completed: 32 across AIIMS packs 1-2 and national enrichment packs 1-12
+- Latest national pack: Gati Shakti Vishwavidyalaya
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -76,12 +76,12 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 31 reviewed official-page institution enrichments
+- 32 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 32
+- Runtime detail fallback through institute batch 33
 - National pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
 - National pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
@@ -93,6 +93,7 @@ Completed:
 - National pack 9: Dhanalakshmi Srinivasan University
 - National pack 10: FLAME University
 - National pack 11: Galgotias University
+- National pack 12: Gati Shakti Vishwavidyalaya
 
 Active source exceptions:
 
@@ -101,13 +102,15 @@ Active source exceptions:
 - Cooch Behar Panchanan Barma University: current dedicated scholarship source was not located.
 - Dr. Rajendra Prasad National Law University: current dedicated scholarship or student-aid source was not located.
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
+- Gati Shakti Vishwavidyalaya: volatile placement and outcome claims on official pages were deliberately excluded from the durable institution record.
 
 No aggregator or secondary profile may replace an unavailable institution or regulator source.
 
 Active execution queue:
 
 - Continue exact-match P0 and P1 institution enrichment.
-- Prioritise Gati Shakti Vishwavidyalaya and the next evidence-complete single-host candidates.
+- Prioritise LNCT University and other evidence-complete single-host candidates.
+- Recheck Dr. YSR Architecture and Fine Arts University only when a complete current institution-owned evidence package is retrievable.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.
 - Find official pages for missing or invalid AISHE values.

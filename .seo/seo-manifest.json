@@ -21,9 +21,9 @@
       "target": 0
     },
     "universities": {
-      "records": 1416,
+      "records": 1417,
       "publishable": 0,
-      "rejected": 1416,
+      "rejected": 1417,
       "target": 150
     },
     "courses": {
@@ -27766,6 +27766,54 @@
         "Missing nextReviewAt",
         "Marked draft/noindex/blocked review status",
         "Missing coursesOffered list"
+      ],
+      "warnings": []
+    },
+    {
+      "type": "universities",
+      "title": "Gati Shakti Vishwavidyalaya",
+      "slug": "gati-shakti-vishwavidyalaya",
+      "contentWords": 509,
+      "missingSections": [
+        "eligibility",
+        "fees",
+        "placements",
+        "comparisons",
+        "faqs"
+      ],
+      "sourceOk": true,
+      "officialSourceOk": true,
+      "typedOfficialSourceOk": true,
+      "approvedStatusOk": false,
+      "publishable": false,
+      "errors": [
+        "Content is thin: 509 words; minimum is 1200",
+        "Missing required sections: eligibility, fees, placements, comparisons, faqs",
+        "reviewStatus must be approved, verified, published, or final",
+        "Missing official fee value for Undergraduate Transport / Engineering / Management-linked Programmes; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Course not approved/verified: Undergraduate Transport / Engineering / Management-linked Programmes",
+        "Missing official fee value for Postgraduate Programmes; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Course not approved/verified: Postgraduate Programmes",
+        "Missing official course source URL for B.Tech programmes in transport-linked engineering disciplines",
+        "Missing official fee value for B.Tech programmes in transport-linked engineering disciplines; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Missing lastVerifiedAt for B.Tech programmes in transport-linked engineering disciplines",
+        "Course not approved/verified: B.Tech programmes in transport-linked engineering disciplines",
+        "Missing official course source URL for Regular MBA programmes in logistics and transport domains",
+        "Missing official fee value for Regular MBA programmes in logistics and transport domains; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Missing lastVerifiedAt for Regular MBA programmes in logistics and transport domains",
+        "Course not approved/verified: Regular MBA programmes in logistics and transport domains",
+        "Missing official course source URL for M.Tech programmes for working professionals",
+        "Missing official fee value for M.Tech programmes for working professionals; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Missing lastVerifiedAt for M.Tech programmes for working professionals",
+        "Course not approved/verified: M.Tech programmes for working professionals",
+        "Missing official course source URL for MBA programmes for working professionals",
+        "Missing official fee value for MBA programmes for working professionals; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Missing lastVerifiedAt for MBA programmes for working professionals",
+        "Course not approved/verified: MBA programmes for working professionals",
+        "Missing official course source URL for Ph.D. programmes in engineering and management with transportation and logistics focus",
+        "Missing official fee value for Ph.D. programmes in engineering and management with transportation and logistics focus; use verified fee or publish 'Fee not verified from official source yet' only on non-indexed draft pages",
+        "Missing lastVerifiedAt for Ph.D. programmes in engineering and management with transportation and logistics focus",
+        "Course not approved/verified: Ph.D. programmes in engineering and management with transportation and logistics focus"
       ],
       "warnings": []
     },

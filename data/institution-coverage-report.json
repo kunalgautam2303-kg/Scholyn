@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-11T20:19:48.051Z",
+  "generatedAt": "2026-07-11T22:19:20.627Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 94,
-  "rawSourceRecordCount": 1631,
+  "sourceFileCount": 95,
+  "rawSourceRecordCount": 1632,
   "uniqueSourceRecordCount": 1558,
-  "publicMasterRecordCount": 1416,
-  "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 71,
+  "publicMasterRecordCount": 1417,
+  "internalOnlyMasterRecordCount": 141,
+  "duplicateIdCount": 72,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -524,6 +524,15 @@
       "batch": 32
     },
     {
+      "file": "institution-overrides-institutes-batch-33.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-12",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 33
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -867,7 +876,7 @@
     "Dadra and Nagar Haveli and Daman and Diu": 2,
     "Delhi": 31,
     "Goa": 3,
-    "Gujarat": 88,
+    "Gujarat": 89,
     "Haryana": 63,
     "Himachal Pradesh": 18,
     "Jammu and Kashmir": 26,
@@ -893,6 +902,7 @@
   },
   "byType": {
     "Architecture Institution": 360,
+    "Central University / Transport-focused University": 1,
     "Deemed University": 4,
     "Deemed-to-be University": 25,
     "Engineering College": 1,
@@ -955,19 +965,19 @@
     "Public State Veterinary University": 8,
     "Public State Women University": 5,
     "SPA": 1,
-    "Uncategorised": 43
+    "Uncategorised": 44
   },
   "byReviewStatus": {
     "needs-official-course-and-fee-verification": 2,
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 19,
+    "official-source-enriched": 20,
     "source-limited": 1351
   },
   "byIndexableFlag": {
-    "public": 1416,
-    "internalOnly": 142
+    "public": 1417,
+    "internalOnly": 141
   },
   "duplicateIds": [
     {
@@ -1333,6 +1343,13 @@
       "sources": [
         "institution-overrides-medical-colleges-batch-1.json",
         "institution-overrides-medical-colleges-batch-11.json"
+      ]
+    },
+    {
+      "id": "gati-shakti-vishwavidyalaya",
+      "sources": [
+        "institution-overrides-universities-batch-2.json",
+        "institution-overrides-institutes-batch-33.json"
       ]
     },
     {

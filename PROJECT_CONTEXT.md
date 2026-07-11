@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,631
+- source rows: 1,632
 - canonical curated identities: 1,558
-- public records: 1,416
-- internal-only records: 142
-- duplicate source IDs merged: 71
-- reviewed official-page enrichments: 31
+- public records: 1,417
+- internal-only records: 141
+- duplicate source IDs merged: 72
+- reviewed official-page enrichments: 32
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -109,6 +109,7 @@ Current national official-page packs cover:
 9. Dhanalakshmi Srinivasan University.
 10. FLAME University.
 11. Galgotias University.
+12. Gati Shakti Vishwavidyalaya.
 
 Active source exceptions:
 
@@ -117,6 +118,7 @@ Active source exceptions:
 - Cooch Behar Panchanan Barma University: current dedicated scholarship source was not located.
 - Dr. Rajendra Prasad National Law University: current dedicated scholarship or student-aid source was not located.
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
+- Gati Shakti Vishwavidyalaya: volatile placement and outcome claims were intentionally excluded from the durable record.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
