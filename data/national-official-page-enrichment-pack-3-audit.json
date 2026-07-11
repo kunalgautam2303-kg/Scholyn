@@ -1,0 +1,41 @@
+{
+  "status": "official-source-enriched-generated-output-synchronized",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2027-01-11",
+  "sourceFile": "data/institution-overrides-institutes-batch-24.json",
+  "recordCount": 3,
+  "institutions": [
+    "assam-science-and-technology-university",
+    "atlas-skilltech-university",
+    "bikash-bharati-law-college"
+  ],
+  "officialHosts": {
+    "assam-science-and-technology-university": "astu.ac.in",
+    "atlas-skilltech-university": "atlasuniversity.edu.in",
+    "bikash-bharati-law-college": "bblc.co.in"
+  },
+  "publicationBoundary": {
+    "feesPublished": false,
+    "approvedIntakePublished": false,
+    "seatMatrixPublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementRatesPublished": false,
+    "salaryClaimsPublished": false,
+    "outcomesPublished": false,
+    "rule": "Programme families and official source links may be published. Current numeric fees, intake, seats, cut-offs, rankings, placement rates, salaries and outcomes require a separately reviewed dated source."
+  },
+  "sourceExceptions": [
+    "AIIMS Rajkot remained outside this pack because its institution website timed out during the review window; no secondary source was substituted."
+  ],
+  "qualityChecks": [
+    "exactly three existing canonical institution IDs",
+    "verified institution-owned website host for every record",
+    "institution-owned programme and admission source for every record",
+    "official links remain on the institution host",
+    "dated review controls present",
+    "no volatile numeric claims copied into Scholyn",
+    "runtime fallback extended through institute batch 24",
+    "generated institution and SEO output synchronized before final-head validation"
+  ]
+}

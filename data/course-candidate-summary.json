@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T02:11:15.053Z",
+  "generatedAt": "2026-07-11T03:21:12.731Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1416,
   "counts": {
-    "candidates": 117,
-    "rejectedLabels": 137,
-    "priorityP0": 1,
+    "candidates": 125,
+    "rejectedLabels": 141,
+    "priorityP0": 2,
     "priorityP1": 7,
-    "priorityP2": 9,
-    "priorityP3": 100,
-    "namedCourseCandidates": 91,
+    "priorityP2": 17,
+    "priorityP3": 99,
+    "namedCourseCandidates": 99,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7
   },
@@ -36,11 +36,11 @@
       "id": "phd",
       "name": "PhD",
       "specificity": "degree-family",
-      "institutionCount": 8,
-      "evidenceCount": 8,
-      "verifiedWebsiteCount": 7,
-      "priorityTier": "P1",
-      "priorityScore": 94
+      "institutionCount": 10,
+      "evidenceCount": 10,
+      "verifiedWebsiteCount": 9,
+      "priorityTier": "P0",
+      "priorityScore": 105
     },
     {
       "id": "bsc-hons-nursing",
@@ -103,6 +103,16 @@
       "priorityScore": 77
     },
     {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "specificity": "named-course",
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "priorityTier": "P1",
+      "priorityScore": 74
+    },
+    {
       "id": "dm",
       "name": "DM",
       "specificity": "degree-family",
@@ -123,8 +133,8 @@
       "priorityScore": 64
     },
     {
-      "id": "master-of-business-administration",
-      "name": "Master of Business Administration",
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
       "specificity": "named-course",
       "institutionCount": 3,
       "evidenceCount": 3,
@@ -133,8 +143,88 @@
       "priorityScore": 60
     },
     {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "priorityTier": "P2",
+      "priorityScore": 60
+    },
+    {
+      "id": "bachelor-of-business-administration",
+      "name": "Bachelor of Business Administration",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "bachelor-of-computer-applications",
+      "name": "Bachelor of Computer Applications",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "bachelor-of-design",
+      "name": "Bachelor of Design",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "bachelor-of-pharmacy",
+      "name": "Bachelor of Pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "bachelor-of-science",
+      "name": "Bachelor of Science",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
       "id": "bachelor-of-science-in-nursing",
       "name": "Bachelor of Science in Nursing",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "master-of-computer-applications",
+      "name": "Master of Computer Applications",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "master-of-pharmacy",
+      "name": "Master of Pharmacy",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -163,16 +253,6 @@
       "priorityScore": 47
     },
     {
-      "id": "master-of-technology",
-      "name": "Master of Technology",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "priorityTier": "P2",
-      "priorityScore": 47
-    },
-    {
       "id": "dm-and-mch",
       "name": "DM and MCh",
       "specificity": "combined-degree-family",
@@ -191,6 +271,16 @@
       "verifiedWebsiteCount": 3,
       "priorityTier": "P2",
       "priorityScore": 44
+    },
+    {
+      "id": "bachelor-of-architecture",
+      "name": "Bachelor of Architecture",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P2",
+      "priorityScore": 42
     },
     {
       "id": "b-des-bfa-undergraduate-professional-programs",
@@ -273,8 +363,8 @@
       "priorityScore": 33
     },
     {
-      "id": "bachelor-of-business-administration",
-      "name": "Bachelor of Business Administration",
+      "id": "bachelor-of-business-administration-honours",
+      "name": "Bachelor of Business Administration (Honours)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -283,8 +373,8 @@
       "priorityScore": 33
     },
     {
-      "id": "bachelor-of-business-administration-honours",
-      "name": "Bachelor of Business Administration (Honours)",
+      "id": "bachelor-of-business-administration-and-bachelor-of-laws",
+      "name": "Bachelor of Business Administration and Bachelor of Laws",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -363,16 +453,6 @@
       "priorityScore": 33
     },
     {
-      "id": "bachelor-of-computer-applications",
-      "name": "Bachelor of Computer Applications",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
       "id": "bachelor-of-computer-applications-honours-or-research",
       "name": "Bachelor of Computer Applications (Honours or Research)",
       "specificity": "named-course",
@@ -435,86 +515,6 @@
     {
       "id": "bachelor-of-homoeopathic-medicine-and-surgery",
       "name": "Bachelor of Homoeopathic Medicine and Surgery",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-medical-laboratory-science",
-      "name": "Bachelor of Medical Laboratory Science",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-medical-radiology-and-imaging-technology",
-      "name": "Bachelor of Medical Radiology and Imaging Technology",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-optometry",
-      "name": "Bachelor of Optometry",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-pharmacy",
-      "name": "Bachelor of Pharmacy",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-pharmacy-in-ayurveda",
-      "name": "Bachelor of Pharmacy in Ayurveda",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-physiotherapy",
-      "name": "Bachelor of Physiotherapy",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-science",
-      "name": "Bachelor of Science",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-science-honours",
-      "name": "Bachelor of Science (Honours)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -687,6 +687,30 @@
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
+      "institutionId": "atlas-skilltech-university",
+      "institutionName": "ATLAS SkillTech University",
+      "rawLabel": "Postgraduate management programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "atlas-skilltech-university",
+      "institutionName": "ATLAS SkillTech University",
+      "rawLabel": "Postgraduate design programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "atlas-skilltech-university",
+      "institutionName": "ATLAS SkillTech University",
+      "rawLabel": "Postgraduate technology programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "atlas-skilltech-university",
+      "institutionName": "ATLAS SkillTech University",
+      "rawLabel": "Integrated programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
       "institutionId": "avantika-university",
       "institutionName": "Avantika University",
       "rawLabel": "B.Des Programs",
@@ -798,30 +822,6 @@
       "institutionId": "fddi-noida",
       "institutionName": "Footwear Design and Development Institute Noida",
       "rawLabel": "B.Des Footwear Design and Production",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-noida",
-      "institutionName": "Footwear Design and Development Institute Noida",
-      "rawLabel": "B.Des Fashion Design",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-noida",
-      "institutionName": "Footwear Design and Development Institute Noida",
-      "rawLabel": "Retail and Fashion Merchandise / Management Programs",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-bombay-idc-school-of-design",
-      "institutionName": "IDC School of Design, IIT Bombay",
-      "rawLabel": "B.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-bombay-idc-school-of-design",
-      "institutionName": "IDC School of Design, IIT Bombay",
-      "rawLabel": "M.Des",
       "reason": "no-recognised-course-or-degree-marker"
     }
   ]
