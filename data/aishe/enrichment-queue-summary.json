@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T16:39:06.455Z",
+  "generatedAt": "2026-07-11T16:50:16.156Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 590,
-    "scholarships": 584,
-    "contactOrLocationDetails": 578,
-    "facilities": 576,
-    "nextReviewAt": 576,
-    "officialAdmissionsLink": 567,
-    "admissionProcess": 566,
-    "coursesOrProgrammes": 566,
-    "accreditationOrApproval": 381,
+    "officialFeeSource": 588,
+    "scholarships": 582,
+    "contactOrLocationDetails": 576,
+    "facilities": 574,
+    "nextReviewAt": 574,
+    "officialAdmissionsLink": 565,
+    "admissionProcess": 564,
+    "coursesOrProgrammes": 564,
+    "accreditationOrApproval": 379,
     "officialWebsite": 239
   },
   "finalization": {
@@ -61,58 +61,6 @@
       "curatedName": "All India Institute of Medical Sciences Rajkot",
       "curatedState": "Gujarat",
       "aisheCode": "U-1191",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "binod-bihari-mahto-koyalanchal-university",
-      "curatedName": "Binod Bihari Mahto Koyalanchal University",
-      "curatedState": "Jharkhand",
-      "aisheCode": "U-0978",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "cluster-university-srinagar",
-      "curatedName": "Cluster University Srinagar",
-      "curatedState": "Jammu and Kashmir",
-      "aisheCode": "U-0909",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1283,58 @@
       "curatedName": "Kalinga University Raipur",
       "curatedState": "Chhattisgarh",
       "aisheCode": "U-0711",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "karnataka-state-rural-development-and-panchayat-raj-university",
+      "curatedName": "Karnataka State Rural Development and Panchayat Raj University",
+      "curatedState": "Karnataka",
+      "aisheCode": "U-0887",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "kerala-university-of-health-sciences",
+      "curatedName": "Kerala University of Health Sciences",
+      "curatedState": "Kerala",
+      "aisheCode": "U-0630",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

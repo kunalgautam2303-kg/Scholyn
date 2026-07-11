@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T16:39:06.455Z",
+    "generatedAt": "2026-07-11T16:50:16.156Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -56,6 +56,7 @@
       "institution-overrides-institutes-batch-25.json",
       "institution-overrides-institutes-batch-26.json",
       "institution-overrides-institutes-batch-27.json",
+      "institution-overrides-institutes-batch-28.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -125,7 +126,9 @@
       "avantika-university",
       "baba-raghav-das-medical-college-gorakhpur",
       "bikash-bharati-law-college",
+      "binod-bihari-mahto-koyalanchal-university",
       "bml-munjal-university",
+      "cluster-university-srinagar",
       "cotton-university",
       "damodaram-sanjivayya-national-law-university",
       "dayananda-sagar-university",
@@ -6220,7 +6223,7 @@
       "state": "Jharkhand",
       "country": "India",
       "officialWebsite": "https://bbmku.ac.in/",
-      "sourceUrl": "https://bbmku.ac.in/",
+      "sourceUrl": "https://bbmku.ac.in/index",
       "streams": [
         "Arts",
         "Science",
@@ -6233,9 +6236,90 @@
         "University Admission Process",
         "Jharkhand entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Binod Bihari Mahto Koyalanchal University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "BBMKU Academics and Admissions",
+      "admissionsWebsite": "https://bbmku.ac.in/admission_guidelines",
+      "admissionsWebsiteLabel": "BBMKU Admission Process and Guidelines",
+      "feeSource": "https://bbmku.ac.in/courses_fee",
+      "programs": [
+        "Four-year undergraduate programmes",
+        "Postgraduate programmes",
+        "Doctor of Philosophy programmes",
+        "Certificate and vocational programmes",
+        "Law programmes",
+        "Education programmes",
+        "Nursing programmes",
+        "Pharmacy programmes"
+      ],
+      "admissionProcess": "The university publishes programme regulations, prospectus and admission-guideline routes, current selection lists and dated 2026 admission notices on its institution-owned website. Applicants must verify programme-specific eligibility, the applicable state or university process, current fees and deadlines from those official pages.",
+      "scholarships": [
+        "The university publishes a scholarship nodal-officer route and links students to E-Kalyan, the National Scholarship Portal and the Scholarship and Fellowship Management Portal. A dated 2026 E-Kalyan application and verification notice is also published on the university website. Applicants must verify current eligibility and deadlines from the applicable official scheme."
+      ],
+      "accreditation": [
+        "The university publishes its UGC recognition letter and NAAC and IQAC resources on its institution-owned website. No current grade or score is asserted here."
+      ],
+      "facilities": [
+        "University library",
+        "Hostel facilities",
+        "Sports facilities",
+        "Health facilities",
+        "NCC and NSS",
+        "Facilities for differently abled students",
+        "Student grievance and equal-opportunity support"
+      ],
+      "contact": {
+        "phone": "+913264000998",
+        "email": "registrarbbmku@gmail.com",
+        "address": "The Registrar, Binod Bihari Mahto Koyalanchal University, P.O. Nagnagar, P.S. Barwadda, Dhanbad, Jharkhand 826004, India",
+        "sourceUrl": "https://bbmku.ac.in/contact"
+      },
+      "officialLinks": [
+        {
+          "name": "Departments and Courses",
+          "url": "https://bbmku.ac.in/faculty_details/Science",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admission Process and Guidelines",
+          "url": "https://bbmku.ac.in/admission_guidelines",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Official Course Fee Source",
+          "url": "https://bbmku.ac.in/courses_fee",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "UGC Recognition Letter",
+          "url": "https://bbmku.ac.in/assets/pdf/ugcincorporationcertificate.pdf",
+          "sourceType": "official-recognition-document"
+        },
+        {
+          "name": "NAAC and IQAC",
+          "url": "https://bbmku.ac.in/NAAC",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://bbmku.ac.in/Library",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Hostel Details",
+          "url": "https://bbmku.ac.in/Hostel_Details",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://bbmku.ac.in/contact",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "birla-institute-of-technology-and-science-pilani",
@@ -7905,9 +7989,88 @@
         "CUET where applicable",
         "University Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Cluster University Srinagar Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "Cluster University Srinagar Academics and Admissions",
+      "admissionsWebsite": "https://www.cusrinagar.edu.in/NEP/Index?program=PG",
+      "admissionsWebsiteLabel": "Cluster University Srinagar PG Admissions 2026",
+      "feeSource": "https://www.cusrinagar.edu.in/Home/FeeStructure",
+      "programs": [
+        "Undergraduate honours programmes",
+        "Five-year integrated programmes",
+        "Professional programmes",
+        "Postgraduate programmes",
+        "Bachelor of Education and Master of Education programmes",
+        "Engineering programmes",
+        "Research and Doctor of Philosophy programmes",
+        "Skill courses"
+      ],
+      "admissionProcess": "The university publishes a current 2026 postgraduate application route, admission notifications and programme-specific notices on its institution-owned website. Applicants must verify the active programme, eligibility, applicable entrance or merit route, fees and deadlines from the current official notification before applying.",
+      "scholarships": [
+        "The university links students to the Government of India National Scholarship Portal from its official website. Applicants must verify current scheme eligibility, documentation and deadlines directly on that official authority portal."
+      ],
+      "accreditation": [
+        "The university publishes the Srinagar and Jammu Cluster Universities Act, statutes and regulations on its institution-owned domain. No current NAAC grade or other accreditation score is asserted without a current dedicated source."
+      ],
+      "facilities": [
+        "Academic, physical and technical infrastructure across five constituent colleges",
+        "Constituent-college libraries and laboratories",
+        "Hostel governance and student-support provisions",
+        "National Service Scheme",
+        "Placement and grievance-support routes",
+        "E-resources and National Digital Library access routes"
+      ],
+      "contact": {
+        "email": "registrar@cusrinagar.edu.in",
+        "address": "Cluster University Srinagar, Gogji-Bagh, Srinagar, Jammu and Kashmir 190008, India",
+        "sourceUrl": "https://www.cusrinagar.edu.in/Home/Contacts"
+      },
+      "officialLinks": [
+        {
+          "name": "PG Admissions 2026",
+          "url": "https://www.cusrinagar.edu.in/NEP/Index?program=PG",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Programmes and Academic Overview",
+          "url": "https://www.cusrinagar.edu.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Syllabus",
+          "url": "https://www.cusrinagar.edu.in/Syllabus/Index/True?pp=UG",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Skill Courses",
+          "url": "https://www.cusrinagar.edu.in/Syllabus/ListOfSkillCourses",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Official Fee Source",
+          "url": "https://www.cusrinagar.edu.in/Home/FeeStructure",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "University Act and Statutes",
+          "url": "https://www.cusrinagar.edu.in/FolderManager/TheAct/statutes.pdf",
+          "sourceType": "official-statutory-document"
+        },
+        {
+          "name": "National Scholarship Portal",
+          "url": "https://scholarships.gov.in/",
+          "sourceType": "official-authority-page"
+        },
+        {
+          "name": "Contact Directory",
+          "url": "https://www.cusrinagar.edu.in/Home/Contacts",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "cmr-university",

@@ -6,12 +6,13 @@ Last synchronized: 11 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,624
+- Institution source records: 1,626
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
-- Official-page institution enrichment records completed: 24 across AIIMS packs 1-2 and national enrichment packs 1-6
-- Latest national pack: Delhi Technological University and Dayananda Sagar University
+- Duplicate source IDs merged into canonical identities: 66
+- Official-page institution enrichment records completed: 26 across AIIMS packs 1-2 and national enrichment packs 1-7
+- Latest national pack: Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -36,10 +37,10 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 ### Course Library foundation
 
 - Approved public courses: 0
-- Internal course candidates: 137
-- Rejected generic or unsupported labels: 151
-- Candidate priorities: P0 2, P1 10, P2 21, P3 104
-- Named-course candidates: 111
+- Internal course candidates: 139
+- Rejected generic or unsupported labels: 164
+- Candidate priorities: P0 2, P1 10, P2 21, P3 106
+- Named-course candidates: 113
 - Degree-family candidates: 19
 - Combined degree-family candidates: 7
 - Public candidate pages: 0
@@ -63,7 +64,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 4. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
 5. Continue regulator and specialised-institution coverage using current official sources.
 6. Expand Career and Exam libraries and connect them to verified institutions.
-7. Refine the 137 internal course candidates and publish only complete approved courses.
+7. Refine the 139 internal course candidates and publish only complete approved courses.
 8. Build comparison tools from approved entities only.
 9. Complete Firebase profiles and role-based student, school and counsellor workspaces.
 10. Add psychometric assessment and payments only after evidence, privacy and quality controls are ready.
@@ -128,23 +129,25 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 24 reviewed official-page institution enrichments
+- 26 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 27
+- Runtime detail fallback through institute batch 28
 - National official-page pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National official-page pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
 - National official-page pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
 - National official-page pack 4: BML Munjal University
 - National official-page pack 5: Cotton University and Damodaram Sanjivayya National Law University
 - National official-page pack 6: Delhi Technological University and Dayananda Sagar University
+- National official-page pack 7: Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar
 
 Source exceptions:
 
 - AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted.
-- Delhi Pharmaceutical Sciences and Research University remains deferred because a complete retrievable institution-owned evidence package was not available during this review; no secondary source was substituted.
+- Delhi Pharmaceutical Sciences and Research University remains deferred because a complete retrievable institution-owned evidence package was not available during review; no secondary source was substituted.
+- Cooch Behar Panchanan Barma University remains deferred because a current dedicated scholarship source was not located on its official site; no inferred or secondary scholarship claim was substituted.
 
 Active execution queue:
 
@@ -167,7 +170,7 @@ Status: Internal evidence foundation active; public catalogue intentionally empt
 Completed:
 
 - Approved public catalogue separated from internal candidates
-- 137 generated internal candidates from explicit institution programme evidence
+- 139 generated internal candidates from explicit institution programme evidence
 - Generic-label rejection and specificity classification
 - Draft, noindex and publication-ineligible controls
 - Zero candidate pages and sitemap entries

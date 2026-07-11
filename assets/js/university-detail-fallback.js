@@ -125,7 +125,7 @@
             "../data/institution-overrides-architecture-institutions-batch-8.json",
             "../data/institution-overrides-architecture-institutions-batch-9.json"
         );
-        addBatchFiles(files, "institution-overrides-institutes-batch", 27);
+        addBatchFiles(files, "institution-overrides-institutes-batch", 28);
         return files;
     }
 

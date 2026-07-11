@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T16:39:06.455Z",
+    "generatedAt": "2026-07-11T16:50:16.156Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 137,
+    "candidateCount": 139,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -632,6 +632,100 @@
       ]
     },
     {
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "aliases": [
+        "Doctor of Philosophy programmes"
+      ],
+      "normalizedKey": "doctor of philosophy",
+      "specificity": "named-course",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 5,
+      "sourceUrls": [
+        "https://bbmku.ac.in/",
+        "https://cottonuniversity.ac.in/",
+        "https://dsnlu.ac.in/",
+        "https://dtu.ac.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "binod-bihari-mahto-koyalanchal-university",
+          "name": "Binod Bihari Mahto Koyalanchal University",
+          "state": "Jharkhand",
+          "city": "Dhanbad",
+          "type": "State University",
+          "sourceUrl": "https://bbmku.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "cotton-university",
+          "name": "Cotton University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://cottonuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 87,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "phd-in-design",
       "name": "PhD in Design",
       "aliases": [],
@@ -1108,89 +1202,6 @@
         }
       ],
       "priorityScore": 77,
-      "priorityTier": "P1",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "doctor-of-philosophy",
-      "name": "Doctor of Philosophy",
-      "aliases": [
-        "Doctor of Philosophy programmes"
-      ],
-      "normalizedKey": "doctor of philosophy",
-      "specificity": "named-course",
-      "institutionCount": 4,
-      "evidenceCount": 4,
-      "verifiedWebsiteCount": 4,
-      "sourceUrlCount": 4,
-      "sourceUrls": [
-        "https://cottonuniversity.ac.in/",
-        "https://dsnlu.ac.in/",
-        "https://dtu.ac.in/",
-        "https://www.bmu.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "bml-munjal-university",
-          "name": "BML Munjal University",
-          "state": "Haryana",
-          "city": "Gurugram",
-          "type": "State Private University",
-          "sourceUrl": "https://www.bmu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "cotton-university",
-          "name": "Cotton University",
-          "state": "Assam",
-          "city": "Guwahati",
-          "type": "State University",
-          "sourceUrl": "https://cottonuniversity.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "damodaram-sanjivayya-national-law-university",
-          "name": "Damodaram Sanjivayya National Law University",
-          "state": "Andhra Pradesh",
-          "city": "Visakhapatnam",
-          "type": "National Law University",
-          "sourceUrl": "https://dsnlu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "delhi-technological-university",
-          "name": "Delhi Technological University",
-          "state": "Delhi",
-          "city": "New Delhi",
-          "type": "State University",
-          "sourceUrl": "https://dtu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 74,
       "priorityTier": "P1",
       "reviewStatus": "draft",
       "indexable": false,
@@ -3728,6 +3739,56 @@
           "city": "Mandya",
           "type": "State Private University",
           "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-education-and-master-of-education",
+      "name": "Bachelor of Education and Master of Education",
+      "aliases": [
+        "Bachelor of Education and Master of Education programmes"
+      ],
+      "normalizedKey": "bachelor of education and master of education",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.cusrinagar.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "cluster-university-srinagar",
+          "name": "Cluster University Srinagar",
+          "state": "Jammu and Kashmir",
+          "city": "Srinagar",
+          "type": "State University",
+          "sourceUrl": "https://www.cusrinagar.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -6384,6 +6445,56 @@
           "city": "Mandi",
           "type": "State Health Sciences University",
           "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "research-and-doctor-of-philosophy",
+      "name": "Research and Doctor of Philosophy",
+      "aliases": [
+        "Research and Doctor of Philosophy programmes"
+      ],
+      "normalizedKey": "research and doctor of philosophy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.cusrinagar.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "cluster-university-srinagar",
+          "name": "Cluster University Srinagar",
+          "state": "Jammu and Kashmir",
+          "city": "Srinagar",
+          "type": "State University",
+          "sourceUrl": "https://www.cusrinagar.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }

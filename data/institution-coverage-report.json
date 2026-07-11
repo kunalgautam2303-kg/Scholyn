@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-11T16:39:06.703Z",
+  "generatedAt": "2026-07-11T16:50:16.425Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 89,
-  "rawSourceRecordCount": 1624,
+  "sourceFileCount": 90,
+  "rawSourceRecordCount": 1626,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1416,
   "internalOnlyMasterRecordCount": 142,
-  "duplicateIdCount": 64,
+  "duplicateIdCount": 66,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -479,6 +479,15 @@
       "batch": 27
     },
     {
+      "file": "institution-overrides-institutes-batch-28.json",
+      "count": 2,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-7",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 28
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -917,8 +926,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 12,
-    "source-limited": 1358
+    "official-source-enriched": 14,
+    "source-limited": 1356
   },
   "byIndexableFlag": {
     "public": 1416,
@@ -1129,10 +1138,24 @@
       ]
     },
     {
+      "id": "binod-bihari-mahto-koyalanchal-university",
+      "sources": [
+        "institution-overrides-universities-batch-13.json",
+        "institution-overrides-institutes-batch-28.json"
+      ]
+    },
+    {
       "id": "bml-munjal-university",
       "sources": [
         "institution-overrides-private-universities-batch-1.json",
         "institution-overrides-institutes-batch-25.json"
+      ]
+    },
+    {
+      "id": "cluster-university-srinagar",
+      "sources": [
+        "institution-overrides-universities-batch-12.json",
+        "institution-overrides-institutes-batch-28.json"
       ]
     },
     {

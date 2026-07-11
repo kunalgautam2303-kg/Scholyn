@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T16:39:06.455Z",
+  "generatedAt": "2026-07-11T16:50:16.156Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 590,
-    "scholarships": 584,
-    "contactOrLocationDetails": 578,
-    "facilities": 576,
-    "nextReviewAt": 576,
-    "officialAdmissionsLink": 567,
-    "admissionProcess": 566,
-    "coursesOrProgrammes": 566,
-    "accreditationOrApproval": 381,
+    "officialFeeSource": 588,
+    "scholarships": 582,
+    "contactOrLocationDetails": 576,
+    "facilities": 574,
+    "nextReviewAt": 574,
+    "officialAdmissionsLink": 565,
+    "admissionProcess": 564,
+    "coursesOrProgrammes": 564,
+    "accreditationOrApproval": 379,
     "officialWebsite": 239
   },
   "matched": [
@@ -59,78 +59,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://aiimsrajkot.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "binod-bihari-mahto-koyalanchal-university",
-      "curatedName": "Binod Bihari Mahto Koyalanchal University",
-      "curatedState": "Jharkhand",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-0978",
-      "aisheName": "BINOD BIHARI MAHTO KOYALANCHAL UNIVERSITY",
-      "aisheState": "Jharkhand",
-      "aisheDistrict": "Dhanbad",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://bbmku.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "cluster-university-srinagar",
-      "curatedName": "Cluster University Srinagar",
-      "curatedState": "Jammu and Kashmir",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-0909",
-      "aisheName": "Cluster University Srinagar",
-      "aisheState": "Jammu and Kashmir",
-      "aisheDistrict": "Srinagar",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "http://cusrinagar.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4583,6 +4511,33 @@
       "nextAction": "Complete the remaining official-source fields and set dated review controls."
     },
     {
+      "curatedId": "binod-bihari-mahto-koyalanchal-university",
+      "curatedName": "Binod Bihari Mahto Koyalanchal University",
+      "curatedState": "Jharkhand",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-0978",
+      "aisheName": "BINOD BIHARI MAHTO KOYALANCHAL UNIVERSITY",
+      "aisheState": "Jharkhand",
+      "aisheDistrict": "Dhanbad",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://bbmku.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
       "curatedId": "bml-munjal-university",
       "curatedName": "BML Munjal University",
       "curatedState": "Haryana",
@@ -4595,6 +4550,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://www.bmu.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "cluster-university-srinagar",
+      "curatedName": "Cluster University Srinagar",
+      "curatedState": "Jammu and Kashmir",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-0909",
+      "aisheName": "Cluster University Srinagar",
+      "aisheState": "Jammu and Kashmir",
+      "aisheDistrict": "Srinagar",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "http://cusrinagar.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

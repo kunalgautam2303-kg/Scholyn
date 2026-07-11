@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T16:39:06.455Z",
+  "generatedAt": "2026-07-11T16:50:16.156Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1416,
   "counts": {
-    "candidates": 137,
-    "rejectedLabels": 151,
+    "candidates": 139,
+    "rejectedLabels": 164,
     "priorityP0": 2,
     "priorityP1": 10,
     "priorityP2": 21,
-    "priorityP3": 104,
-    "namedCourseCandidates": 111,
+    "priorityP3": 106,
+    "namedCourseCandidates": 113,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7
   },
@@ -73,6 +73,16 @@
       "priorityScore": 93
     },
     {
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "specificity": "named-course",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "priorityTier": "P1",
+      "priorityScore": 87
+    },
+    {
       "id": "phd-in-design",
       "name": "PhD in Design",
       "specificity": "named-course",
@@ -121,16 +131,6 @@
       "verifiedWebsiteCount": 5,
       "priorityTier": "P1",
       "priorityScore": 77
-    },
-    {
-      "id": "doctor-of-philosophy",
-      "name": "Doctor of Philosophy",
-      "specificity": "named-course",
-      "institutionCount": 4,
-      "evidenceCount": 4,
-      "verifiedWebsiteCount": 4,
-      "priorityTier": "P1",
-      "priorityScore": 74
     },
     {
       "id": "master-of-technology",
@@ -723,9 +723,87 @@
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Four-year undergraduate programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Postgraduate programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
+    {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Certificate and vocational programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Law programmes",
+      "reason": "generic-programme-family"
+    },
+    {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Education programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Nursing programmes",
+      "reason": "generic-programme-family"
+    },
+    {
+      "institutionId": "binod-bihari-mahto-koyalanchal-university",
+      "institutionName": "Binod Bihari Mahto Koyalanchal University",
+      "rawLabel": "Pharmacy programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
       "institutionId": "bml-munjal-university",
       "institutionName": "BML Munjal University",
       "rawLabel": "Executive education programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "cluster-university-srinagar",
+      "institutionName": "Cluster University Srinagar",
+      "rawLabel": "Undergraduate honours programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "cluster-university-srinagar",
+      "institutionName": "Cluster University Srinagar",
+      "rawLabel": "Five-year integrated programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "cluster-university-srinagar",
+      "institutionName": "Cluster University Srinagar",
+      "rawLabel": "Professional programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "cluster-university-srinagar",
+      "institutionName": "Cluster University Srinagar",
+      "rawLabel": "Postgraduate programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
+    {
+      "institutionId": "cluster-university-srinagar",
+      "institutionName": "Cluster University Srinagar",
+      "rawLabel": "Engineering programmes",
+      "reason": "generic-programme-family"
+    },
+    {
+      "institutionId": "cluster-university-srinagar",
+      "institutionName": "Cluster University Srinagar",
+      "rawLabel": "Skill courses",
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
@@ -745,84 +823,6 @@
       "institutionName": "Dayananda Sagar University",
       "rawLabel": "Law programmes",
       "reason": "generic-programme-family"
-    },
-    {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Computer applications programmes",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Commerce and management programmes",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Basic and applied science programmes",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Health-science programmes",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Design and humanities programmes",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Postgraduate and doctoral programmes",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-delhi-department-of-design",
-      "institutionName": "Department of Design, IIT Delhi",
-      "rawLabel": "B.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-delhi-department-of-design",
-      "institutionName": "Department of Design, IIT Delhi",
-      "rawLabel": "M.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-guwahati-department-of-design",
-      "institutionName": "Department of Design, IIT Guwahati",
-      "rawLabel": "B.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-guwahati-department-of-design",
-      "institutionName": "Department of Design, IIT Guwahati",
-      "rawLabel": "M.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-hyderabad-department-of-design",
-      "institutionName": "Department of Design, IIT Hyderabad",
-      "rawLabel": "B.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iit-hyderabad-department-of-design",
-      "institutionName": "Department of Design, IIT Hyderabad",
-      "rawLabel": "M.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iiitdm-jabalpur-design",
-      "institutionName": "Design Discipline, IIITDM Jabalpur",
-      "rawLabel": "B.Des",
-      "reason": "no-recognised-course-or-degree-marker"
     }
   ]
 }
