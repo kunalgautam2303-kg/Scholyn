@@ -32,8 +32,8 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 - Candidate priorities: P1 5, P2 8, P3 24
 - Public candidate pages: 0
 - Candidate sitemap entries: 0
-- MBBS P1 evidence pack 1 records current NTA NEET (UG), MCC counselling and AIIMS Examinations authority sources; MBBS remains incomplete and non-public
-- BSc (Hons) Nursing P1 evidence pack 1 records AIIMS Examinations, MCC counselling context and six institute-owned candidate sources; the course remains incomplete and non-public
+- All five P1 candidates now have internal official-source evidence pack 1 files: MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing
+- Every P1 pack records unresolved fields and remains draft, non-indexable and publication-ineligible
 - Publication status: every candidate remains draft, non-indexable and ineligible until the complete official-source and content standard passes
 
 ### Platform and release controls
@@ -49,7 +49,7 @@ The AISHE count is intentionally separate from the curated Scholyn count. Regist
 ## Priority order
 
 1. Keep all data, AISHE, course-candidate, SEO, crawl, site, syntax and test release gates green.
-2. Complete official-source enrichment for the highest-priority course candidates without publishing thin pages.
+2. Complete unresolved official-source and editorial fields for the five P1 course candidates without publishing thin pages.
 3. Convert high-value registry identities into enriched curated records using current official sources.
 4. Complete residual regulator and specialised-university coverage where AISHE alone is insufficient.
 5. Complete Career Library and Exam Library quality expansion.
@@ -159,7 +159,7 @@ Pending:
 
 ## Sprint 6 — Course Library
 
-Status: Foundation merged; public catalogue remains intentionally empty pending verification.
+Status: Foundation merged; all P1 evidence-pack foundations are active; public catalogue remains intentionally empty pending complete verification.
 
 Completed foundation:
 
@@ -171,17 +171,22 @@ Completed foundation:
 - Draft, noindex and publication-ineligible controls for every candidate
 - Zero candidate entity pages and zero candidate sitemap entries
 - Candidate generation, validation, deterministic output and regression tests in protected builds
-- MBBS official-source evidence pack 1 with current NTA, MCC and AIIMS authority sources and regression-locked publication boundaries
-- BSc (Hons) Nursing official-source evidence pack 1 with authority and institute-owned source context and regression-locked publication boundaries
+- MBBS official-source evidence pack 1 with NTA, MCC and AIIMS authority context
+- BSc (Hons) Nursing official-source evidence pack 1 with AIIMS and MCC context plus institute-owned candidate sources
+- PhD in Design official-source evidence pack 1 with four retrievable institute-owned programme sources and a documented IIT Delhi source-access exception
+- MDS official-source evidence pack 1 with NBEMS, MCC, National Dental Commission and AIIMS scope boundaries
+- MSc Nursing official-source evidence pack 1 with AIIMS examination and institute-owned source context
+- Regression-locked publication boundaries for all five P1 candidates
 
 Next publication work:
 
 - Complete unresolved MBBS fields: current NMC curriculum/regulation source, eligibility, duration, curriculum, current-cycle counselling details, official fees, final institution verification, outcomes, salary context, future scope and FAQs
 - Complete unresolved BSc (Hons) Nursing fields: applicable regulator source, eligibility, duration, curriculum, current entrance and counselling details, fees, intake, final institution verification, outcomes, salary context, future scope and FAQs
-- Verify the remaining three P1 candidates: PhD in Design, MDS and MSc Nursing
+- Complete PhD in Design cross-institution eligibility, duration, curriculum, current admissions, entrance requirements, fees, final institution verification, outcomes and FAQs; restore IIT Delhi official-source access
+- Complete MDS speciality structure, applicable eligibility and admission route, current exam/counselling details, regulations, duration, curriculum, fees, intake, final institution verification, outcomes and FAQs
+- Complete MSc Nursing speciality structure, regulator source, eligibility, duration, curriculum, current exam/allocation process, fees, intake, final institution verification, outcomes and FAQs
 - Split degree families into clear course/specialisation records where required
 - Add permanent course URLs only after approval
-- Complete eligibility, duration, curriculum and admission process from official sources
 - Link current entrance exams and verified institutions offering each course
 - Add official fee context without estimates
 - Add career options, salary context, future scope and FAQs with source/date boundaries
@@ -257,7 +262,7 @@ Completed:
 - Operations reports for freshness, internal links and indexing priority
 - Rendered visible-word depth validation for public career, exam and institution pages
 - Explicit rule preventing AISHE registry identities from entering entity pages or sitemaps
-- Explicit rule preventing internal course candidates from entering public pages or sitemaps
+- Explicit rule preventing internal course candidates and evidence packs from entering public pages or sitemaps
 
 Pending:
 

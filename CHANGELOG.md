@@ -10,11 +10,16 @@
 - Added `data/bsc-hons-nursing-course-official-source-evidence-pack-1.json` as the second internal P1 Course Library evidence pack.
 - Recorded AIIMS Examinations, MCC counselling context and six institute-owned candidate sources without generalising them into complete admission or offering claims.
 - Added regression tests that keep BSc (Hons) Nursing draft, non-indexable and outside `data/courses.json`.
+- Added official-source evidence packs for the remaining P1 candidates: PhD in Design, MDS and MSc Nursing.
+- Recorded institute-specific PhD in Design programme evidence, NBEMS/MCC/National Dental Commission MDS authority context and AIIMS examination/institute context for MSc Nursing.
+- Added regression tests that keep all five P1 candidates draft, non-indexable and outside the approved public catalogue.
 
 ### Quality boundaries
 
-- No MBBS or BSc (Hons) Nursing fee, intake, cut-off, ranking, placement, salary, bond, stipend or outcome value was introduced.
+- No P1 course fee, intake, cut-off, ranking, placement, salary, bond, stipend or outcome value was introduced.
 - Duration, curriculum, eligibility, current-cycle examination and counselling details, official fees, outcomes, salary context, future scope and FAQs remain unresolved where not verified.
+- NEET-MDS and MCC scope is not generalised to excluded or separately administered AIIMS candidates.
+- The temporarily unavailable IIT Delhi Design source is recorded as unresolved rather than replaced by an aggregator.
 - No aggregator was used as examination, counselling, regulator or institution evidence.
 
 ## 2026-07-10

@@ -1,0 +1,95 @@
+{
+  "status": "official-source-evidence-in-progress",
+  "courseId": "msc-nursing",
+  "courseName": "MSc Nursing",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2026-08-11",
+  "candidateSource": "data/course-candidates.json",
+  "approvedCatalogue": "data/courses.json",
+  "publicationEligible": false,
+  "indexable": false,
+  "sourceAuthorities": [
+    {
+      "name": "AIIMS Examinations",
+      "sourceUrl": "https://www.aiimsexams.ac.in/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institution-examination-portal",
+      "verifiedClaim": "AIIMS Examinations is the official AIIMS assessment, examination and registration portal and provides academic-course, notice and key-date entry points.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "The currently rendered portal does not provide sufficient static evidence in this review to publish MSc Nursing eligibility, examination dates, result details, counselling steps or a multi-institute admission rule."
+    },
+    {
+      "name": "AIIMS New Delhi main portal",
+      "sourceUrl": "https://www.aiims.edu/index.php/en",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institution-portal",
+      "verifiedClaim": "The AIIMS New Delhi portal identifies the institute and links to student, academic and examination services.",
+      "volatile": false,
+      "recheckBeforePublication": true,
+      "boundary": "The main portal alone is not sufficient evidence for MSc Nursing duration, intake, fees, eligibility, specialities or a cross-AIIMS offering claim."
+    }
+  ],
+  "candidateEvidence": {
+    "institutionCount": 5,
+    "evidenceCount": 5,
+    "sourceUrlCount": 5,
+    "instituteOwnedSources": [
+      "https://aiimsbhopal.edu.in/",
+      "https://www.aiimsjodhpur.edu.in/",
+      "https://www.aiims.edu/index.php/en",
+      "https://aiimspatna.edu.in/",
+      "https://www.aiimsraipur.edu.in/"
+    ],
+    "evidenceBoundary": "The generated candidate registry records explicit programme evidence from curated AIIMS institution records. Every current offering, speciality, admission route and session claim must be rechecked from the applicable institute or admission notice before publication."
+  },
+  "partiallyVerifiedFields": [
+    "admissionProcess: official AIIMS examination authority identified at context level",
+    "institutionsOffering: internal candidate evidence exists but remains publication-ineligible",
+    "primarySources: AIIMS examination and institute-owned portals recorded",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "unverifiedRequiredFields": [
+    "courseOverview and speciality structure",
+    "eligibility",
+    "duration",
+    "curriculumOrSubjects",
+    "current entrance examination route and dates",
+    "current counselling or allocation process",
+    "officialFeeSource",
+    "approved intake or seat matrix",
+    "final institutionsOffering verification",
+    "careerOutcomes",
+    "salaryContext",
+    "futureScope",
+    "faqs",
+    "current Indian Nursing Council or applicable regulator source"
+  ],
+  "publicationBoundary": {
+    "publicCourseRecordCreated": false,
+    "publicPageCreated": false,
+    "sitemapEntryCreated": false,
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "eligibilityPublished": false,
+    "durationPublished": false,
+    "curriculumPublished": false,
+    "examDatesPublished": false,
+    "counsellingSchedulePublished": false,
+    "specialitiesPublished": false,
+    "rule": "This pack records partial primary-source evidence only. MSc Nursing must remain draft, non-indexable and absent from the approved public catalogue until every required field is complete and the protected build is green."
+  },
+  "qualityChecks": [
+    "only official examination, regulator or institute-owned sources are accepted",
+    "no AIIMS-wide admission, eligibility or offering rule is inferred from a single institute portal",
+    "no aggregator is used as examination, regulator or institution evidence",
+    "no fee, intake, seat, cut-off, ranking, placement, salary or outcome value is introduced",
+    "the generated MSc Nursing candidate remains draft and non-indexable",
+    "data/courses.json remains unchanged until the complete publication standard passes"
+  ]
+}

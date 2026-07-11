@@ -1,0 +1,114 @@
+{
+  "status": "official-source-evidence-in-progress",
+  "courseId": "phd-in-design",
+  "courseName": "PhD in Design",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2026-08-11",
+  "candidateSource": "data/course-candidates.json",
+  "approvedCatalogue": "data/courses.json",
+  "publicationEligible": false,
+  "indexable": false,
+  "sourceAuthorities": [
+    {
+      "name": "Department of Design, IIT Hyderabad",
+      "sourceUrl": "https://design.iith.ac.in/academics/phd/",
+      "sourceLastUpdated": "2026-07-05",
+      "authorityType": "official-institute-department",
+      "verifiedClaim": "The department publishes an official Ph.D. in Design programme page and a separate admissions route.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "Eligibility, selection and fee details are institute-specific and must not be generalised to other PhD in Design programmes."
+    },
+    {
+      "name": "IDC School of Design, IIT Bombay",
+      "sourceUrl": "https://www.idc.iitb.ac.in/academic/phd-program",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institute-school",
+      "verifiedClaim": "IDC publishes an official PhD in Design programme page with research, admission and course-structure entry points.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "Any duration, eligibility, intake, research-area or fee statement must be checked against the current IIT Bombay admission cycle before public use."
+    },
+    {
+      "name": "Department of Design, IIT Guwahati",
+      "sourceUrl": "https://www.iitg.ac.in/design/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institute-department",
+      "verifiedClaim": "The department's official programme list includes PhD in Design and links to admission information.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "Archived shortlist notices do not establish current eligibility, dates, intake or admission outcomes."
+    },
+    {
+      "name": "Design Discipline, IIITDM Jabalpur",
+      "sourceUrl": "https://www.iiitdmj.ac.in/design.iiitdmj.ac.in/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institute-discipline",
+      "verifiedClaim": "IIITDM Jabalpur's official site identifies the Design discipline and lists Ph.D. among institute programmes.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "A current design-specific PhD admission notice, eligibility rule and research-area list remain required."
+    }
+  ],
+  "sourceAccessExceptions": [
+    {
+      "name": "Department of Design, IIT Delhi",
+      "sourceUrl": "https://design.iitd.ac.in/",
+      "status": "official-source-temporarily-unretrievable-during-review",
+      "publicationEffect": "IIT Delhi programme, admission, eligibility, duration, fee and research-area claims remain unresolved until the official source is retrievable."
+    }
+  ],
+  "candidateEvidence": {
+    "institutionCount": 5,
+    "evidenceCount": 5,
+    "sourceUrlCount": 5,
+    "evidenceBoundary": "The generated candidate registry contains five institute-owned source identities. Final programme availability and admission details must be verified separately for each institution and cycle."
+  },
+  "partiallyVerifiedFields": [
+    "courseOverview: doctoral design research programme existence verified at selected institute-owned sources",
+    "admissionProcess: institute-specific admission entry points identified for selected institutions",
+    "institutionsOffering: internal candidate evidence exists but remains publication-ineligible",
+    "primarySources",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "unverifiedRequiredFields": [
+    "complete cross-institution courseOverview",
+    "cross-institution eligibility",
+    "duration",
+    "curriculumOrSubjects",
+    "current admission dates and selection rules for every institution",
+    "entranceExams",
+    "officialFeeSource for every institution",
+    "final institutionsOffering verification",
+    "careerOutcomes",
+    "salaryContext",
+    "futureScope",
+    "faqs",
+    "retrievable current IIT Delhi official source"
+  ],
+  "publicationBoundary": {
+    "publicCourseRecordCreated": false,
+    "publicPageCreated": false,
+    "sitemapEntryCreated": false,
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "eligibilityPublished": false,
+    "durationPublished": false,
+    "curriculumPublished": false,
+    "admissionDatesPublished": false,
+    "rule": "This pack records partial institute-specific primary-source evidence only. PhD in Design must remain draft, non-indexable and absent from the approved public catalogue until every required field passes the complete publication standard."
+  },
+  "qualityChecks": [
+    "only institute-owned official sources are accepted as programme evidence",
+    "unretrievable official sources are documented rather than replaced by aggregators",
+    "institute-specific eligibility or admissions are not generalised across institutions",
+    "no fee, intake, cut-off, ranking, placement, salary or outcome value is introduced",
+    "the generated PhD in Design candidate remains draft and non-indexable",
+    "data/courses.json remains unchanged until the complete publication standard passes"
+  ]
+}

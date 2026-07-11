@@ -114,7 +114,9 @@ approved generated course pages and sitemap URLs
 
 `data/course-candidates.json` is never a public catalogue. Every candidate must remain draft, non-indexable and publication-ineligible until every required verification field passes. Broad streams, generic labels and inferred course names must not be promoted automatically.
 
-Course-specific evidence packs may record partial verified claims and unresolved fields. They must set `publicationEligible` and `indexable` to false, use only official authorities, include review dates, preserve volatility boundaries, and never create public pages or sitemap entries by themselves. Current packs include `data/mbbs-course-official-source-evidence-pack-1.json` and `data/bsc-hons-nursing-course-official-source-evidence-pack-1.json`.
+Course-specific evidence packs may record partial verified claims and unresolved fields. They must set `publicationEligible` and `indexable` to false, use only official authorities, include review dates, preserve volatility boundaries, and never create public pages or sitemap entries by themselves. Current P1 packs cover MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing.
+
+Evidence packs must preserve institution-specific and authority-specific scope. A national exam or counselling route must not be generalised to excluded or separately administered institutions, and an unavailable official source must be recorded as unresolved rather than replaced by an aggregator.
 
 ## Content Completeness Standard
 
@@ -197,7 +199,7 @@ npm run build
 ## Current Development Priority
 
 1. Keep protected data, course-candidate, SEO, crawl, site, syntax and test gates green.
-2. Complete official-source enrichment for the five P1 course candidates without publishing incomplete pages.
+2. Complete unresolved official-source and editorial fields for all five P1 course candidates without publishing incomplete pages.
 3. Continue exact-match AISHE-to-curated institution enrichment.
 4. Complete residual regulator and specialised institution coverage.
 5. Publish only complete institution and course pages.

@@ -1,6 +1,6 @@
 {
   "status": "active",
-  "version": "2026-07-11-two-p1-course-evidence-packs",
+  "version": "2026-07-11-five-p1-course-evidence-packs",
   "goal": "Build Scholyn towards coverage of every currently operating and officially recognised higher-education college, university and institute in India.",
   "rule": "Use official regulator, government, university and institute sources. Public discovery records remain source-limited until programmes, admissions, fees, accreditation, intake and outcomes are verified from current primary sources.",
   "currentCuratedRegistrySnapshot": {
@@ -29,6 +29,7 @@
     "approvedPublicCourses": 0,
     "internalCourseCandidates": 37,
     "rejectedGenericOrUnsupportedLabels": 124,
+    "p1EvidencePacksActive": 5,
     "mbbsEvidencePack": {
       "status": "official-source-evidence-in-progress",
       "auditFile": "data/mbbs-course-official-source-evidence-pack-1.json",
@@ -47,6 +48,35 @@
       "indexable": false,
       "nextReviewAt": "2026-08-11",
       "remainingWork": "Current applicable regulator source, eligibility, duration, curriculum, entrance examination route and dates, counselling details, official fees, approved intake, final institution verification, outcomes, salary context, future scope and FAQs."
+    },
+    "phdInDesignEvidencePack": {
+      "status": "official-source-evidence-in-progress",
+      "auditFile": "data/phd-in-design-course-official-source-evidence-pack-1.json",
+      "retrievableOfficialProgrammeSourcesRecorded": 4,
+      "officialSourceAccessExceptions": 1,
+      "publicationEligible": false,
+      "indexable": false,
+      "nextReviewAt": "2026-08-11",
+      "remainingWork": "Cross-institution eligibility, duration, curriculum, current admissions, entrance requirements, official fees, final institution verification, outcomes, salary context, future scope, FAQs and restored IIT Delhi official-source access."
+    },
+    "mdsEvidencePack": {
+      "status": "official-source-evidence-in-progress",
+      "auditFile": "data/mds-course-official-source-evidence-pack-1.json",
+      "officialAuthoritiesRecorded": 4,
+      "publicationEligible": false,
+      "indexable": false,
+      "nextReviewAt": "2026-08-11",
+      "remainingWork": "Speciality structure, applicable eligibility and admission route, current examination and counselling details, current regulations, duration, curriculum, official fees, approved intake, final institution verification, outcomes, salary context, future scope and FAQs."
+    },
+    "mscNursingEvidencePack": {
+      "status": "official-source-evidence-in-progress",
+      "auditFile": "data/msc-nursing-course-official-source-evidence-pack-1.json",
+      "officialAuthoritiesRecorded": 2,
+      "instituteOwnedSourcesRecorded": 5,
+      "publicationEligible": false,
+      "indexable": false,
+      "nextReviewAt": "2026-08-11",
+      "remainingWork": "Speciality structure, current applicable regulator source, eligibility, duration, curriculum, entrance examination route and dates, allocation details, official fees, approved intake, final institution verification, outcomes, salary context, future scope and FAQs."
     }
   },
   "phases": [
@@ -55,7 +85,7 @@
     {"phase":3,"name":"National institute groups","status":"major-groups-added-source-limited-eight-aiims-enriched","target":"Maintain and enrich IIT, NIT, IIIT, IIM, IISER, AIIMS, NID, NIFT, NLU, SPA, FDDI, NIPER, ICAR and related groups."},
     {"phase":4,"name":"Technical and professional colleges","status":"coa-india-identity-complete-abvmu-mbbs-identity-complete-nmc-and-other-regulators-in-progress","target":"NMC, BCI, PCI, INC, DCI, COA, NCTE, AICTE, ICAR and state professional bodies."},
     {"phase":5,"name":"Affiliated colleges by state","status":"national-identity-search-active-exact-match-enrichment-queue-active","target":"Use AISHE identities plus current university and regulator sources to enrich affiliated colleges without creating thin public pages."},
-    {"phase":6,"name":"Publication quality and enrichment","status":"ongoing","target":"Official websites, programmes, eligibility, admissions, fees, scholarships, accreditation, outcomes and review dates."}
+    {"phase":6,"name":"Publication quality and enrichment","status":"five-p1-course-evidence-foundations-active","target":"Complete official websites, programmes, eligibility, admissions, fees, scholarships, accreditation, outcomes and review dates before public promotion."}
   ],
   "completedRegistryLayers": [
     {"name":"AISHE national compact identity search","count":71841,"auditFile":"data/aishe/search-manifest.json","status":"registry-only-search-active"},
@@ -86,7 +116,8 @@
     {"name":"COA pack 1 official serial lock","count":40,"auditFile":"data/coa-architecture-pack-1-sequence-audit.json","status":"sequence-locked-source-limited"}
   ],
   "blockedSources": [
-    {"name":"PCI pharmacy approved-institution registry","regulator":"Pharmacy Council of India","status":"blocked-official-source-access","auditFile":"data/pci-pharmacy-source-access-audit.json","rule":"Do not replace the unavailable official approval source with an aggregator list."}
+    {"name":"PCI pharmacy approved-institution registry","regulator":"Pharmacy Council of India","status":"blocked-official-source-access","auditFile":"data/pci-pharmacy-source-access-audit.json","rule":"Do not replace the unavailable official approval source with an aggregator list."},
+    {"name":"IIT Delhi Department of Design source","status":"temporarily-unretrievable-during-phd-design-review","auditFile":"data/phd-in-design-course-official-source-evidence-pack-1.json","rule":"Keep IIT Delhi PhD in Design claims unresolved until the official source is retrievable; do not substitute an aggregator."}
   ],
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
@@ -104,9 +135,10 @@
     "data/institution-overrides-institutes-batch-1.json through batch-21.json"
   ],
   "nextBatches": [
-    "Complete unresolved MBBS and BSc (Hons) Nursing evidence fields without promoting either candidate to the public catalogue",
+    "Complete unresolved evidence and editorial fields for all five P1 course candidates without promoting incomplete records to the public catalogue",
     "Continue exact-match AISHE-to-curated enrichment from the active operations queue, prioritising records already linked from career, exam and course pathways",
-    "Complete current official-source institution evidence for PhD in Design, MDS and MSc Nursing without treating candidate labels as approved public courses",
+    "Resolve current regulator, curriculum, admission-route, fee, intake and institution-offering evidence for MBBS, BSc (Hons) Nursing, MDS and MSc Nursing",
+    "Restore and reverify the official IIT Delhi Design source, then complete cross-institution PhD in Design verification",
     "NMC residual curated pack outside completed ABVMU Uttar Pradesh coverage, using current NMC and state authority sources",
     "Public state university residual verification pack for northeastern, hill-state, women, skill, sports, Sanskrit, open, law, agriculture and health-science universities",
     "UGC private university residual pack for remaining northeastern and state-specific universities",
@@ -132,7 +164,8 @@
     "Generated-output synchronization, SEO validation, crawl validation, rendered depth, site integrity, JavaScript syntax and automated tests are separate named release gates.",
     "Production browser authentication fails closed without Firebase and authenticated data writes remain owner-scoped.",
     "Blocked official sources require a dated audit and must never be replaced by an aggregator as regulator evidence.",
-    "Two P1 course evidence packs are active; both remain internal, non-indexable and publication-ineligible until every required course field passes current official-source review.",
+    "All five P1 course evidence packs remain internal, non-indexable and publication-ineligible until every required course field passes current official-source review.",
+    "National examination or counselling scope must not be generalised to excluded or separately administered institutions.",
     "Source-limited records must not publish unverified approval, intake, fee, ranking, placement, bond, stipend or outcome claims."
   ]
 }
