@@ -1,0 +1,40 @@
+{
+  "auditId": "national-official-page-enrichment-pack-5",
+  "status": "protected-validation-retriggered",
+  "reviewedAt": "2026-07-11",
+  "validationRetriggeredAt": "2026-07-11",
+  "scope": {
+    "records": 2,
+    "existingCanonicalIdentitiesOnly": true,
+    "aisheRegistryIdentityCount": 71841,
+    "aisheOnlyPublicPages": 0,
+    "aisheOnlySitemapEntries": 0
+  },
+  "institutions": [
+    {
+      "id": "cotton-university",
+      "officialHost": "cottonuniversity.ac.in",
+      "evidence": ["programmes", "admissions", "fee-source", "student-support", "NAAC/IQAC", "facilities", "contact"],
+      "sourceException": "No numeric fee, scholarship, intake, seat, cut-off, ranking, placement, salary or outcome claim copied."
+    },
+    {
+      "id": "damodaram-sanjivayya-national-law-university",
+      "officialHost": "dsnlu.ac.in",
+      "evidence": ["programmes", "2026-27 admissions", "fee-refund source", "BCI affiliation", "library", "infrastructure", "contact"],
+      "sourceException": "No scholarship amount or entitlement asserted without a current dedicated official notice; no volatile numeric claim copied."
+    }
+  ],
+  "publicationControls": {
+    "officialInstitutionDomainsOnly": true,
+    "aggregatorsExcluded": true,
+    "unsupportedNumericClaimsExcluded": true,
+    "nextReviewAt": "2027-01-11"
+  },
+  "activeSourceExceptions": [
+    {
+      "institution": "AIIMS Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website was not reliably retrievable during the active review window; no secondary source substituted."
+    }
+  ]
+}

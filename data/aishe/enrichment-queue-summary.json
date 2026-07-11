@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T09:20:55.617Z",
+  "generatedAt": "2026-07-11T15:20:38.218Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 594,
-    "scholarships": 588,
-    "contactOrLocationDetails": 582,
-    "facilities": 580,
-    "nextReviewAt": 580,
-    "officialAdmissionsLink": 571,
-    "admissionProcess": 570,
-    "coursesOrProgrammes": 570,
-    "accreditationOrApproval": 385,
+    "officialFeeSource": 592,
+    "scholarships": 586,
+    "contactOrLocationDetails": 580,
+    "facilities": 578,
+    "nextReviewAt": 578,
+    "officialAdmissionsLink": 569,
+    "admissionProcess": 568,
+    "coursesOrProgrammes": 568,
+    "accreditationOrApproval": 383,
     "officialWebsite": 239
   },
   "finalization": {
@@ -139,58 +139,6 @@
       "curatedName": "Cooch Behar Panchanan Barma University",
       "curatedState": "West Bengal",
       "aisheCode": "U-0787",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "cotton-university",
-      "curatedName": "Cotton University",
-      "curatedState": "Assam",
-      "aisheCode": "U-0675",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "damodaram-sanjivayya-national-law-university",
-      "curatedName": "Damodaram Sanjivayya National Law University",
-      "curatedState": "Andhra Pradesh",
-      "aisheCode": "U-0002",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1283,58 @@
       "curatedName": "Jawaharlal Nehru Technological University Kakinada",
       "curatedState": "Andhra Pradesh",
       "aisheCode": "U-0015",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jecrc-university",
+      "curatedName": "JECRC University",
+      "curatedState": "Rajasthan",
+      "aisheCode": "U-0741",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jogesh-chandra-chaudhuri-law-college",
+      "curatedName": "Jogesh Chandra Chaudhuri Law College",
+      "curatedState": "West Bengal",
+      "aisheCode": "C-11962",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

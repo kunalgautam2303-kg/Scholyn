@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T09:20:55.617Z",
+  "generatedAt": "2026-07-11T15:20:38.218Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 594,
-    "scholarships": 588,
-    "contactOrLocationDetails": 582,
-    "facilities": 580,
-    "nextReviewAt": 580,
-    "officialAdmissionsLink": 571,
-    "admissionProcess": 570,
-    "coursesOrProgrammes": 570,
-    "accreditationOrApproval": 385,
+    "officialFeeSource": 592,
+    "scholarships": 586,
+    "contactOrLocationDetails": 580,
+    "facilities": 578,
+    "nextReviewAt": 578,
+    "officialAdmissionsLink": 569,
+    "admissionProcess": 568,
+    "coursesOrProgrammes": 568,
+    "accreditationOrApproval": 383,
     "officialWebsite": 239
   },
   "matched": [
@@ -167,78 +167,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.cbpbu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "cotton-university",
-      "curatedName": "Cotton University",
-      "curatedState": "Assam",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-0675",
-      "aisheName": "COTTON UNIVERSITY",
-      "aisheState": "Assam",
-      "aisheDistrict": "Kamrup Metro",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.cottonuniversity.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "damodaram-sanjivayya-national-law-university",
-      "curatedName": "Damodaram Sanjivayya National Law University",
-      "curatedState": "Andhra Pradesh",
-      "curatedType": "National Law University",
-      "public": true,
-      "aisheCode": "U-0002",
-      "aisheName": "Damodaram Sanjivayya National Law University",
-      "aisheState": "Andhra Pradesh",
-      "aisheDistrict": "Visakhapatnam",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://dsnlu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4739,6 +4667,60 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://www.bmu.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "cotton-university",
+      "curatedName": "Cotton University",
+      "curatedState": "Assam",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-0675",
+      "aisheName": "COTTON UNIVERSITY",
+      "aisheState": "Assam",
+      "aisheDistrict": "Kamrup Metro",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.cottonuniversity.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "damodaram-sanjivayya-national-law-university",
+      "curatedName": "Damodaram Sanjivayya National Law University",
+      "curatedState": "Andhra Pradesh",
+      "curatedType": "National Law University",
+      "public": true,
+      "aisheCode": "U-0002",
+      "aisheName": "Damodaram Sanjivayya National Law University",
+      "aisheState": "Andhra Pradesh",
+      "aisheDistrict": "Visakhapatnam",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://dsnlu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

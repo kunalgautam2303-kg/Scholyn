@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T09:20:55.617Z",
+    "generatedAt": "2026-07-11T15:20:38.218Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 131,
+    "candidateCount": 136,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -1264,6 +1264,78 @@
       ]
     },
     {
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "aliases": [
+        "Doctor of Philosophy programmes"
+      ],
+      "normalizedKey": "doctor of philosophy",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://cottonuniversity.ac.in/",
+        "https://dsnlu.ac.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "cotton-university",
+          "name": "Cotton University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://cottonuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-technology",
       "name": "Master of Technology",
       "aliases": [
@@ -1938,6 +2010,65 @@
       ]
     },
     {
+      "id": "master-of-laws",
+      "name": "Master of Laws",
+      "aliases": [],
+      "normalizedKey": "master of laws",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://dsnlu.ac.in/",
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-pharmacy",
       "name": "Master of Pharmacy",
       "aliases": [
@@ -2562,6 +2693,54 @@
       ]
     },
     {
+      "id": "bachelor-of-arts-in-liberal-arts",
+      "name": "Bachelor of Arts in Liberal Arts",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts in liberal arts",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://cottonuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "cotton-university",
+          "name": "Cotton University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://cottonuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-arts-in-liberal-arts-honours-or-research",
       "name": "Bachelor of Arts in Liberal Arts (Honours or Research)",
       "aliases": [],
@@ -2630,6 +2809,54 @@
           "city": "Bhubaneswar",
           "type": "State Private University",
           "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-arts-route-for-sports-persons",
+      "name": "Bachelor of Arts route for sports persons",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts route for sports persons",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://cottonuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "cotton-university",
+          "name": "Cotton University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://cottonuniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -4736,6 +4963,54 @@
       ]
     },
     {
+      "id": "doctor-of-laws",
+      "name": "Doctor of Laws",
+      "aliases": [],
+      "normalizedKey": "doctor of laws",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dsnlu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "doctor-of-pharmacy",
       "name": "Doctor of Pharmacy",
       "aliases": [],
@@ -4784,28 +5059,26 @@
       ]
     },
     {
-      "id": "doctor-of-philosophy",
-      "name": "Doctor of Philosophy",
-      "aliases": [
-        "Doctor of Philosophy programmes"
-      ],
-      "normalizedKey": "doctor of philosophy",
+      "id": "five-year-bachelor-of-arts-and-bachelor-of-laws-honours",
+      "name": "Five-year Bachelor of Arts and Bachelor of Laws Honours",
+      "aliases": [],
+      "normalizedKey": "five year bachelor of arts and bachelor of laws honours",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://www.bmu.edu.in/"
+        "https://dsnlu.ac.in/"
       ],
       "institutions": [
         {
-          "id": "bml-munjal-university",
-          "name": "BML Munjal University",
-          "state": "Haryana",
-          "city": "Gurugram",
-          "type": "State Private University",
-          "sourceUrl": "https://www.bmu.edu.in/",
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -5460,54 +5733,6 @@
       ]
     },
     {
-      "id": "master-of-laws",
-      "name": "Master of Laws",
-      "aliases": [],
-      "normalizedKey": "master of laws",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://www.asbm.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
-          "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "master-of-management-studies-in-heritage-management",
       "name": "Master of Management Studies in Heritage Management",
       "aliases": [],
@@ -5964,6 +6189,54 @@
           "city": "Mandi",
           "type": "State Health Sciences University",
           "sourceUrl": "https://amruhp.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "three-year-bachelor-of-laws",
+      "name": "Three-year Bachelor of Laws",
+      "aliases": [],
+      "normalizedKey": "three year bachelor of laws",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dsnlu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }

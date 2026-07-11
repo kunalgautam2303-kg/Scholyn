@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T09:20:55.617Z",
+    "generatedAt": "2026-07-11T15:20:38.218Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -54,6 +54,7 @@
       "institution-overrides-institutes-batch-23.json",
       "institution-overrides-institutes-batch-24.json",
       "institution-overrides-institutes-batch-25.json",
+      "institution-overrides-institutes-batch-26.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -124,6 +125,8 @@
       "baba-raghav-das-medical-college-gorakhpur",
       "bikash-bharati-law-college",
       "bml-munjal-university",
+      "cotton-university",
+      "damodaram-sanjivayya-national-law-university",
       "deenbandhu-chhotu-ram-university-of-science-and-technology",
       "dr-ambedkar-government-law-college-chennai",
       "faculty-of-law-aligarh-muslim-university",
@@ -8311,9 +8314,87 @@
         "University Admission Process",
         "Assam entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Cotton University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "Cotton University Academics and Admissions",
+      "admissionsWebsite": "https://admissions.cottonuniversity.ac.in/",
+      "admissionsWebsiteLabel": "Cotton University Admissions 2026-27",
+      "feeSource": "https://cottonuniversity.ac.in/index_page_details?page=admission-fee-structure-2025-26",
+      "programs": [
+        "Undergraduate programmes",
+        "Postgraduate programmes",
+        "Doctor of Philosophy programmes",
+        "Bachelor of Arts in Liberal Arts",
+        "Bachelor of Arts route for sports persons"
+      ],
+      "admissionProcess": "The university publishes a dedicated 2026-27 admissions portal, admission notifications and programme routes on institution-owned domains. Applicants must verify the current programme eligibility, application instructions, fee structure and deadlines directly through those official pages before applying.",
+      "scholarships": [
+        "The university publishes fee-waiver and student-support notices through its official notification system. Applicants must verify current eligibility, documentation and deadlines directly with the university."
+      ],
+      "accreditation": [
+        "The university publishes NAAC information, IQAC resources and UGC public self-disclosure through institution-owned pages."
+      ],
+      "facilities": [
+        "Dr. Suryya Kumar Bhuyan Library",
+        "Computer centre and laboratories",
+        "Sports facilities",
+        "Hostels",
+        "Health centre",
+        "Auditorium and conference halls",
+        "Central Instrumentation Facility",
+        "Canteens and student day home"
+      ],
+      "contact": {
+        "phone": "+913612733530",
+        "email": "registrar@cottonuniversity.ac.in",
+        "sourceUrl": "https://cottonuniversity.ac.in/contact_us"
+      },
+      "officialLinks": [
+        {
+          "name": "Undergraduate Courses",
+          "url": "https://cottonuniversity.ac.in/index_page_details?page=undergraduate-courses",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Postgraduate Courses",
+          "url": "https://cottonuniversity.ac.in/index_page_details?page=postgraduate-courses",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "PhD Courses",
+          "url": "https://cottonuniversity.ac.in/index_page_details?page=phd-courses",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions 2026-27",
+          "url": "https://admissions.cottonuniversity.ac.in/",
+          "sourceType": "official-admissions-domain"
+        },
+        {
+          "name": "Official Fee Source",
+          "url": "https://cottonuniversity.ac.in/index_page_details?page=admission-fee-structure-2025-26",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "NAAC",
+          "url": "https://naac.cottonuniversity.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Facilities",
+          "url": "https://cottonuniversity.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://cottonuniversity.ac.in/contact_us",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "crescent-school-of-architecture",
@@ -8579,9 +8660,86 @@
         "CLAT",
         "University Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "DSNLU Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "DSNLU Academics and Admissions",
+      "admissionsWebsite": "https://dsnlu.ac.in/",
+      "admissionsWebsiteLabel": "DSNLU Admission Notices 2026-27",
+      "feeSource": "https://dsnlu.ac.in/",
+      "programs": [
+        "Three-year Bachelor of Laws",
+        "Five-year Bachelor of Arts and Bachelor of Laws Honours",
+        "Master of Laws",
+        "Doctor of Philosophy",
+        "Doctor of Laws"
+      ],
+      "admissionProcess": "The university publishes current 2026-27 admission notices, programme regulations, academic calendars, spot-admission updates and fee-refund policy on its institution-owned website. Applicants must verify the applicable entrance route, eligibility, current fee notice and deadlines directly with the university.",
+      "scholarships": [
+        "Student-welfare and statutory support information is published through the university website. No scholarship amount or entitlement is asserted without a current dedicated official notice."
+      ],
+      "accreditation": [
+        "The university publishes its Bar Council of India affiliation and IQAC information on institution-owned pages."
+      ],
+      "facilities": [
+        "Law library with print and digital resources",
+        "Hostels",
+        "Moot and advocacy facilities",
+        "Sports and cultural facilities",
+        "Legal services and research centres",
+        "Guest house",
+        "Campus infrastructure"
+      ],
+      "contact": {
+        "phone": "+918924248216",
+        "email": "dsnluvsp@gmail.com",
+        "sourceUrl": "https://dsnlu.ac.in/contact/"
+      },
+      "officialLinks": [
+        {
+          "name": "Three-year LLB",
+          "url": "https://dsnlu.ac.in/03-year-ll-b/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "BA LLB Honours",
+          "url": "https://dsnlu.ac.in/b-a-ll-b-hons/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "LLM",
+          "url": "https://dsnlu.ac.in/ll-m/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admission Notices",
+          "url": "https://dsnlu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "BCI Affiliation",
+          "url": "https://dsnlu.ac.in/bci-affiliation/",
+          "sourceType": "official-authority-evidence"
+        },
+        {
+          "name": "Library",
+          "url": "https://dsnlu.ac.in/about-library/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Infrastructure",
+          "url": "https://dsnlu.ac.in/infrastructure/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://dsnlu.ac.in/contact/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "darbhanga-medical-college",

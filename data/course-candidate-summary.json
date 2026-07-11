@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T09:20:55.617Z",
+  "generatedAt": "2026-07-11T15:20:38.218Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1416,
   "counts": {
-    "candidates": 131,
-    "rejectedLabels": 142,
+    "candidates": 136,
+    "rejectedLabels": 144,
     "priorityP0": 2,
     "priorityP1": 8,
-    "priorityP2": 19,
-    "priorityP3": 102,
-    "namedCourseCandidates": 105,
+    "priorityP2": 21,
+    "priorityP3": 105,
+    "namedCourseCandidates": 110,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7
   },
@@ -143,6 +143,16 @@
       "priorityScore": 64
     },
     {
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "priorityTier": "P2",
+      "priorityScore": 60
+    },
+    {
       "id": "master-of-technology",
       "name": "Master of Technology",
       "specificity": "named-course",
@@ -245,6 +255,16 @@
     {
       "id": "master-of-computer-applications",
       "name": "Master of Computer Applications",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "master-of-laws",
+      "name": "Master of Laws",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -363,6 +383,16 @@
       "priorityScore": 33
     },
     {
+      "id": "bachelor-of-arts-in-liberal-arts",
+      "name": "Bachelor of Arts in Liberal Arts",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
       "id": "bachelor-of-arts-in-liberal-arts-honours-or-research",
       "name": "Bachelor of Arts in Liberal Arts (Honours or Research)",
       "specificity": "named-course",
@@ -375,6 +405,16 @@
     {
       "id": "bachelor-of-arts-in-psychology-honours-or-research",
       "name": "Bachelor of Arts in Psychology (Honours or Research)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-arts-route-for-sports-persons",
+      "name": "Bachelor of Arts route for sports persons",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -475,46 +515,6 @@
     {
       "id": "bachelor-of-computer-applications-honours-or-research",
       "name": "Bachelor of Computer Applications (Honours or Research)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-dental-surgery",
-      "name": "Bachelor of Dental Surgery",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-dialysis-therapy-technology",
-      "name": "Bachelor of Dialysis Therapy Technology",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-education",
-      "name": "Bachelor of Education",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-emergency-medical-technology",
-      "name": "Bachelor of Emergency Medical Technology",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -729,6 +729,18 @@
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
+      "institutionId": "cotton-university",
+      "institutionName": "Cotton University",
+      "rawLabel": "Undergraduate programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
+    {
+      "institutionId": "cotton-university",
+      "institutionName": "Cotton University",
+      "rawLabel": "Postgraduate programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
+    {
       "institutionId": "iit-delhi-department-of-design",
       "institutionName": "Department of Design, IIT Delhi",
       "rawLabel": "B.Des",
@@ -810,18 +822,6 @@
       "institutionId": "fddi-jodhpur",
       "institutionName": "Footwear Design and Development Institute Jodhpur",
       "rawLabel": "B.Des Footwear / Fashion Programs where offered",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-kolkata",
-      "institutionName": "Footwear Design and Development Institute Kolkata",
-      "rawLabel": "B.Des Footwear / Fashion Programs where offered",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-kolkata",
-      "institutionName": "Footwear Design and Development Institute Kolkata",
-      "rawLabel": "Retail and Management Programs where offered",
       "reason": "no-recognised-course-or-degree-marker"
     }
   ]
