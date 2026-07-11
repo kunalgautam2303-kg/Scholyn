@@ -1,15 +1,15 @@
 {
   "status": "active-national-college-library-enrichment",
-  "version": "2026-07-11-national-official-page-enrichment-pack-2",
+  "version": "2026-07-11-national-official-page-enrichment-pack-3",
   "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1616,
+    "rawSourceRecords": 1619,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1416,
     "internalOnlyInstitutions": 142,
-    "officialPageEnrichmentRecordsTotal": 16,
-    "latestPackRecords": 4,
+    "officialPageEnrichmentRecordsTotal": 19,
+    "latestPackRecords": 3,
     "generatedAt": "2026-07-11T02:11:15.259Z"
   },
   "nationalIdentitySearch": {
@@ -60,7 +60,7 @@
     "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
   "officialPageEnrichment": {
-    "status": "active-through-institute-batch-23",
+    "status": "active-through-institute-batch-24",
     "completedPacks": [
       {
         "name": "AIIMS official-source enrichment packs 1-2",
@@ -87,6 +87,16 @@
           "aiims-madurai",
           "asbm-university",
           "atal-medical-and-research-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 3",
+        "count": 3,
+        "auditFile": "data/national-official-page-enrichment-pack-3-audit.json",
+        "institutions": [
+          "assam-science-and-technology-university",
+          "atlas-skilltech-university",
+          "bikash-bharati-law-college"
         ]
       }
     ]
@@ -123,6 +133,12 @@
       "status": "recheck-required",
       "auditFile": "data/phd-in-design-course-official-source-evidence-pack-1.json",
       "executionRule": "Retry the official source and keep unsupported fields unresolved."
+    },
+    {
+      "name": "AIIMS Rajkot institution website",
+      "status": "timed-out-during-pack-3-review",
+      "auditFile": "data/national-official-page-enrichment-pack-3-audit.json",
+      "executionRule": "Retry the institution-owned source in a later batch; do not substitute aggregators or secondary pages."
     }
   ],
   "activeDataFamilies": [
@@ -136,7 +152,7 @@
     "data/institution-overrides-medical-colleges-batch-1.json through batch-12.json",
     "data/institution-overrides-law-colleges-batch-1.json through batch-3.json plus Tamil Nadu companion",
     "data/institution-overrides-architecture-institutions-batch-1.json through batch-9.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-23.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-24.json"
   ],
   "nextBatches": [
     "Continue P0 exact-match AISHE-to-curated official-page enrichment",
@@ -158,7 +174,7 @@
     "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
-    "Runtime detail fallback covers institute enrichment packs through batch 23.",
+    "Runtime detail fallback covers institute enrichment packs through batch 24.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
     "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]
