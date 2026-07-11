@@ -60,11 +60,11 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,619
+- source rows: 1,624
 - canonical curated identities: 1,558
 - public records: 1,416
 - internal-only records: 142
-- reviewed official-page enrichments: 19
+- reviewed official-page enrichments: 24
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -119,8 +119,11 @@ Current national official-page packs cover:
 1. SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
 2. Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University.
 3. Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College.
+4. BML Munjal University.
+5. Cotton University and Damodaram Sanjivayya National Law University.
+6. Delhi Technological University and Dayananda Sagar University.
 
-AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted.
+AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted. Delhi Pharmaceutical Sciences and Research University remains deferred because a complete retrievable institution-owned evidence package was not available during the pack 6 review.
 
 ## Course data architecture
 
@@ -141,9 +144,12 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 117
-- rejected generic or unsupported labels: 137
-- priorities: P0 1, P1 7, P2 9, P3 100
+- internal draft candidates: 137
+- rejected generic or unsupported labels: 151
+- priorities: P0 2, P1 10, P2 21, P3 104
+- named-course candidates: 111
+- degree-family candidates: 19
+- combined degree-family candidates: 7
 - candidate pages and sitemap entries: 0
 
 The candidate registry expands when reviewed institutions add explicit programme evidence. This does not approve a course. Every candidate remains draft, non-indexable and publication-ineligible until eligibility, duration, curriculum, admissions, examinations, fees, institutions, outcomes, salary context, future scope, FAQs and review dates are complete.

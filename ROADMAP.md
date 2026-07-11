@@ -6,12 +6,12 @@ Last synchronized: 11 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,619
+- Institution source records: 1,624
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
-- Official-page institution enrichment records completed: 19 across AIIMS packs 1-2 and national enrichment packs 1-3
-- Latest national pack: Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College
+- Official-page institution enrichment records completed: 24 across AIIMS packs 1-2 and national enrichment packs 1-6
+- Latest national pack: Delhi Technological University and Dayananda Sagar University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -36,10 +36,10 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 ### Course Library foundation
 
 - Approved public courses: 0
-- Internal course candidates: 117
-- Rejected generic or unsupported labels: 137
-- Candidate priorities: P0 1, P1 7, P2 9, P3 100
-- Named-course candidates: 91
+- Internal course candidates: 137
+- Rejected generic or unsupported labels: 151
+- Candidate priorities: P0 2, P1 10, P2 21, P3 104
+- Named-course candidates: 111
 - Degree-family candidates: 19
 - Combined degree-family candidates: 7
 - Public candidate pages: 0
@@ -49,7 +49,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 ### Platform and release controls
 
-- AppDeploy access hub: deployed and QA-passed
+- AppDeploy access hub: deployed and QA-passed at the last validated snapshot
 - Canonical platform: `scholyn.in`
 - Production browser-auth fallback: disabled
 - Firebase writes: authenticated owner-scoped
@@ -63,7 +63,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 4. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
 5. Continue regulator and specialised-institution coverage using current official sources.
 6. Expand Career and Exam libraries and connect them to verified institutions.
-7. Refine the 117 internal course candidates and publish only complete approved courses.
+7. Refine the 137 internal course candidates and publish only complete approved courses.
 8. Build comparison tools from approved entities only.
 9. Complete Firebase profiles and role-based student, school and counsellor workspaces.
 10. Add psychometric assessment and payments only after evidence, privacy and quality controls are ready.
@@ -128,19 +128,23 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 19 reviewed official-page institution enrichments
+- 24 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 24
+- Runtime detail fallback through institute batch 27
 - National official-page pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National official-page pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
 - National official-page pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
+- National official-page pack 4: BML Munjal University
+- National official-page pack 5: Cotton University and Damodaram Sanjivayya National Law University
+- National official-page pack 6: Delhi Technological University and Dayananda Sagar University
 
-Source exception:
+Source exceptions:
 
 - AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted.
+- Delhi Pharmaceutical Sciences and Research University remains deferred because a complete retrievable institution-owned evidence package was not available during this review; no secondary source was substituted.
 
 Active execution queue:
 
@@ -163,7 +167,7 @@ Status: Internal evidence foundation active; public catalogue intentionally empt
 Completed:
 
 - Approved public catalogue separated from internal candidates
-- 117 generated internal candidates from explicit institution programme evidence
+- 137 generated internal candidates from explicit institution programme evidence
 - Generic-label rejection and specificity classification
 - Draft, noindex and publication-ineligible controls
 - Zero candidate pages and sitemap entries

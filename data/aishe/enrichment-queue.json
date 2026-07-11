@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T15:20:38.218Z",
+  "generatedAt": "2026-07-11T16:39:06.455Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 592,
-    "scholarships": 586,
-    "contactOrLocationDetails": 580,
-    "facilities": 578,
-    "nextReviewAt": 578,
-    "officialAdmissionsLink": 569,
-    "admissionProcess": 568,
-    "coursesOrProgrammes": 568,
-    "accreditationOrApproval": 383,
+    "officialFeeSource": 590,
+    "scholarships": 584,
+    "contactOrLocationDetails": 578,
+    "facilities": 576,
+    "nextReviewAt": 576,
+    "officialAdmissionsLink": 567,
+    "admissionProcess": 566,
+    "coursesOrProgrammes": 566,
+    "accreditationOrApproval": 381,
     "officialWebsite": 239
   },
   "matched": [
@@ -191,42 +191,6 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "dayananda-sagar-university",
-      "curatedName": "Dayananda Sagar University",
-      "curatedState": "Karnataka",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-0856",
-      "aisheName": "DAYANANDA SAGAR UNIVERSITY",
-      "aisheState": "Karnataka",
-      "aisheDistrict": "Bengaluru Urban",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://www.dsu.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "delhi-pharmaceutical-sciences-and-research-university",
       "curatedName": "Delhi Pharmaceutical Sciences and Research University",
       "curatedState": "Delhi",
@@ -239,42 +203,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.dpsru.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "delhi-technological-university",
-      "curatedName": "Delhi Technological University",
-      "curatedState": "Delhi",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-0098",
-      "aisheName": "Delhi Technological University",
-      "aisheState": "Delhi",
-      "aisheDistrict": "North West",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.dtu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4721,6 +4649,60 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://dsnlu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "dayananda-sagar-university",
+      "curatedName": "Dayananda Sagar University",
+      "curatedState": "Karnataka",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-0856",
+      "aisheName": "DAYANANDA SAGAR UNIVERSITY",
+      "aisheState": "Karnataka",
+      "aisheDistrict": "Bengaluru Urban",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://www.dsu.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "delhi-technological-university",
+      "curatedName": "Delhi Technological University",
+      "curatedState": "Delhi",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-0098",
+      "aisheName": "Delhi Technological University",
+      "aisheState": "Delhi",
+      "aisheDistrict": "North West",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.dtu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

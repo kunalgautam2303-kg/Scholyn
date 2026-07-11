@@ -1,8 +1,10 @@
 {
   "auditId": "national-official-page-enrichment-pack-5",
-  "status": "protected-validation-retriggered",
+  "status": "protected-validation-passed-and-merged",
   "reviewedAt": "2026-07-11",
   "validationRetriggeredAt": "2026-07-11",
+  "mergedAt": "2026-07-11",
+  "mergeCommit": "00d4a2496700a855d65c32a7bbcb91d61964f941",
   "scope": {
     "records": 2,
     "existingCanonicalIdentitiesOnly": true,
@@ -14,13 +16,29 @@
     {
       "id": "cotton-university",
       "officialHost": "cottonuniversity.ac.in",
-      "evidence": ["programmes", "admissions", "fee-source", "student-support", "NAAC/IQAC", "facilities", "contact"],
+      "evidence": [
+        "programmes",
+        "admissions",
+        "fee-source",
+        "student-support",
+        "NAAC/IQAC",
+        "facilities",
+        "contact"
+      ],
       "sourceException": "No numeric fee, scholarship, intake, seat, cut-off, ranking, placement, salary or outcome claim copied."
     },
     {
       "id": "damodaram-sanjivayya-national-law-university",
       "officialHost": "dsnlu.ac.in",
-      "evidence": ["programmes", "2026-27 admissions", "fee-refund source", "BCI affiliation", "library", "infrastructure", "contact"],
+      "evidence": [
+        "programmes",
+        "2026-27 admissions",
+        "fee-refund source",
+        "BCI affiliation",
+        "library",
+        "infrastructure",
+        "contact"
+      ],
       "sourceException": "No scholarship amount or entitlement asserted without a current dedicated official notice; no volatile numeric claim copied."
     }
   ],
@@ -29,6 +47,12 @@
     "aggregatorsExcluded": true,
     "unsupportedNumericClaimsExcluded": true,
     "nextReviewAt": "2027-01-11"
+  },
+  "protectedValidation": {
+    "finalHead": "c49d375fb68e8e453456266a6f86f60bb2e50db9",
+    "siteQuality": "success",
+    "seoBuild": "success",
+    "generatedOutputSynchronization": "success"
   },
   "activeSourceExceptions": [
     {

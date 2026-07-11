@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T15:20:38.218Z",
+  "generatedAt": "2026-07-11T16:39:06.455Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 592,
-    "scholarships": 586,
-    "contactOrLocationDetails": 580,
-    "facilities": 578,
-    "nextReviewAt": 578,
-    "officialAdmissionsLink": 569,
-    "admissionProcess": 568,
-    "coursesOrProgrammes": 568,
-    "accreditationOrApproval": 383,
+    "officialFeeSource": 590,
+    "scholarships": 584,
+    "contactOrLocationDetails": 578,
+    "facilities": 576,
+    "nextReviewAt": 576,
+    "officialAdmissionsLink": 567,
+    "admissionProcess": 566,
+    "coursesOrProgrammes": 566,
+    "accreditationOrApproval": 381,
     "officialWebsite": 239
   },
   "finalization": {
@@ -161,62 +161,10 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "dayananda-sagar-university",
-      "curatedName": "Dayananda Sagar University",
-      "curatedState": "Karnataka",
-      "aisheCode": "U-0856",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
       "curatedId": "delhi-pharmaceutical-sciences-and-research-university",
       "curatedName": "Delhi Pharmaceutical Sciences and Research University",
       "curatedState": "Delhi",
       "aisheCode": "U-0853",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "delhi-technological-university",
-      "curatedName": "Delhi Technological University",
-      "curatedState": "Delhi",
-      "aisheCode": "U-0098",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1283,58 @@
       "curatedName": "Jogesh Chandra Chaudhuri Law College",
       "curatedState": "West Bengal",
       "aisheCode": "C-11962",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "jss-science-and-technology-university",
+      "curatedName": "JSS Science and Technology University",
+      "curatedState": "Karnataka",
+      "aisheCode": "U-0931",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "kalinga-university-raipur",
+      "curatedName": "Kalinga University Raipur",
+      "curatedState": "Chhattisgarh",
+      "aisheCode": "U-0711",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

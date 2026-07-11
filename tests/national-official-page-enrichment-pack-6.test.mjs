@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import test from 'node:test';
+
+const sourceFile = 'data/institution-overrides-institutes-batch-27.json';
+const auditFile = 'data/national-official-page-enrichment-pack-6-audit.json';
+const expectedIds = [
+  'delhi-technological-university',
+  'dayananda-sagar-university'
+];
+
+async function readJson(path) {
+  return JSON.parse(await fs.readFile(path, 'utf8'));
+}
+
+function host(value) {
+  return new URL(value).hostname.toLowerCase().replace(/^www\./, '');
+}
+
+function isInstitutionHost(value, expectedRoot) {
+  const valueHost = host(value);
+  return valueHost === expectedRoot || valueHost.endsWith(`.${expectedRoot}`);
+}
+
+test('pack 6 enriches two existing canonical records from institution-owned sources', async () => {
+  const pack = await readJson(sourceFile);
+  const records = pack.universities || [];
+  assert.equal(pack.meta?.recordCount, 2);
+  assert.deepEqual(records.map(record => record.id), expectedIds);
+  for (const record of records) {
+    assert.equal(record.indexable, true);
+    assert.equal(record.reviewStatus, 'official-source-enriched');
+    assert.equal(record.lastVerifiedAt, '2026-07-11');
+    assert.equal(record.nextReviewAt, '2027-01-11');
+  }
+});
+
+test('pack 6 source links stay on verified institution-owned hosts', async () => {
+  const records = (await readJson(sourceFile)).universities;
+  const expectedRoots = new Map([
+    ['delhi-technological-university', 'dtu.ac.in'],
+    ['dayananda-sagar-university', 'dsu.edu.in']
+  ]);
+
+  for (const record of records) {
+    const expectedRoot = expectedRoots.get(record.id);
+    assert.ok(expectedRoot);
+    assert.equal(record.officialWebsiteVerificationStatus, 'verified');
+    assert.ok(isInstitutionHost(record.officialWebsite, expectedRoot));
+    assert.ok(isInstitutionHost(record.sourceUrl, expectedRoot));
+    assert.ok(isInstitutionHost(record.admissionsWebsite, expectedRoot));
+    assert.ok(isInstitutionHost(record.feeSource, expectedRoot));
+    assert.ok(record.programs.length > 0);
+    assert.ok(record.admissionProcess);
+    assert.ok(record.scholarships.length > 0);
+    assert.ok(record.accreditation.length > 0);
+    assert.ok(record.facilities.length > 0);
+    assert.ok(record.contact?.sourceUrl);
+    assert.ok(record.officialLinks.length >= 7);
+    for (const link of record.officialLinks) {
+      assert.ok(isInstitutionHost(link.url, expectedRoot), `${link.url} must remain on ${expectedRoot}`);
+    }
+  }
+});
+
+test('pack 6 omits volatile claims and numeric fee values', async () => {
+  const text = await fs.readFile(sourceFile, 'utf8');
+  for (const key of [
+    'annualFee',
+    'feeAmount',
+    'approvedIntake',
+    'seatCount',
+    'seatMatrix',
+    'cutoff',
+    'cutOff',
+    'ranking',
+    'placementRate',
+    'averageSalary',
+    'medianSalary',
+    'highestSalary',
+    'bondAmount',
+    'stipend',
+    'outcomes'
+  ]) {
+    assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent`);
+  }
+});
+
+test('pack 6 audit preserves identity and publication boundaries', async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.scope?.records, 2);
+  assert.equal(audit.scope?.existingCanonicalIdentitiesOnly, true);
+  assert.equal(audit.scope?.aisheRegistryIdentityCount, 71841);
+  assert.equal(audit.scope?.aisheOnlyPublicPages, 0);
+  assert.equal(audit.scope?.aisheOnlySitemapEntries, 0);
+  assert.deepEqual(audit.institutions.map(record => record.id), expectedIds);
+  assert.equal(audit.publicationControls?.officialInstitutionDomainsOnly, true);
+  assert.equal(audit.publicationControls?.aggregatorsExcluded, true);
+  assert.equal(audit.publicationControls?.unsupportedNumericClaimsExcluded, true);
+  assert.ok(audit.activeSourceExceptions.some(item => item.institution.includes('Rajkot')));
+});
+
+test('runtime institution fallback covers institute batch 27', async () => {
+  const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match);
+  assert.ok(Number(match[1]) >= 27);
+});

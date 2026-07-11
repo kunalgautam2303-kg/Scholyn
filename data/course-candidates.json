@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-11T15:20:38.218Z",
+    "generatedAt": "2026-07-11T16:39:06.455Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1416,
-    "candidateCount": 136,
+    "candidateCount": 137,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -319,6 +319,111 @@
       ]
     },
     {
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
+      "aliases": [
+        "Bachelor of Technology programmes"
+      ],
+      "normalizedKey": "bachelor of technology",
+      "specificity": "named-course",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "sourceUrlCount": 6,
+      "sourceUrls": [
+        "https://ahduni.edu.in/",
+        "https://astu.ac.in/",
+        "https://atlasuniversity.edu.in/",
+        "https://dtu.ac.in/",
+        "https://www.bmu.edu.in/",
+        "https://www.dsu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "dayananda-sagar-university",
+          "name": "Dayananda Sagar University",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "State Private University",
+          "sourceUrl": "https://www.dsu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 93,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bsc-hons-nursing",
       "name": "BSc (Hons) Nursing",
       "aliases": [],
@@ -429,14 +534,15 @@
       ],
       "normalizedKey": "master of business administration",
       "specificity": "named-course",
-      "institutionCount": 5,
-      "evidenceCount": 5,
-      "verifiedWebsiteCount": 5,
-      "sourceUrlCount": 5,
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "sourceUrlCount": 6,
       "sourceUrls": [
         "https://acu.edu.in/",
         "https://ahduni.edu.in/",
         "https://astu.ac.in/",
+        "https://dtu.ac.in/",
         "https://www.asbm.ac.in/",
         "https://www.bmu.edu.in/"
       ],
@@ -490,9 +596,19 @@
           "sourceUrl": "https://www.bmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
         }
       ],
-      "priorityScore": 87,
+      "priorityScore": 93,
       "priorityTier": "P1",
       "reviewStatus": "draft",
       "indexable": false,
@@ -1015,24 +1131,117 @@
       ]
     },
     {
-      "id": "bachelor-of-technology",
-      "name": "Bachelor of Technology",
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
       "aliases": [
-        "Bachelor of Technology programmes"
+        "Doctor of Philosophy programmes"
       ],
-      "normalizedKey": "bachelor of technology",
+      "normalizedKey": "doctor of philosophy",
       "specificity": "named-course",
       "institutionCount": 4,
       "evidenceCount": 4,
       "verifiedWebsiteCount": 4,
       "sourceUrlCount": 4,
       "sourceUrls": [
-        "https://ahduni.edu.in/",
-        "https://astu.ac.in/",
-        "https://atlasuniversity.edu.in/",
+        "https://cottonuniversity.ac.in/",
+        "https://dsnlu.ac.in/",
+        "https://dtu.ac.in/",
         "https://www.bmu.edu.in/"
       ],
       "institutions": [
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "cotton-university",
+          "name": "Cotton University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://cottonuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "damodaram-sanjivayya-national-law-university",
+          "name": "Damodaram Sanjivayya National Law University",
+          "state": "Andhra Pradesh",
+          "city": "Visakhapatnam",
+          "type": "National Law University",
+          "sourceUrl": "https://dsnlu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 74,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
+      "aliases": [
+        "Master of Technology programmes"
+      ],
+      "normalizedKey": "master of technology",
+      "specificity": "named-course",
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://ahduni.edu.in/",
+        "https://astu.ac.in/",
+        "https://dtu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
         {
           "id": "ahmedabad-university",
           "name": "Ahmedabad University",
@@ -1054,22 +1263,12 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "atlas-skilltech-university",
-          "name": "ATLAS SkillTech University",
-          "state": "Maharashtra",
-          "city": "Mumbai",
-          "type": "State Private University",
-          "sourceUrl": "https://atlasuniversity.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "bml-munjal-university",
-          "name": "BML Munjal University",
-          "state": "Haryana",
-          "city": "Gurugram",
-          "type": "State Private University",
-          "sourceUrl": "https://www.bmu.edu.in/",
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1264,50 +1463,50 @@
       ]
     },
     {
-      "id": "doctor-of-philosophy",
-      "name": "Doctor of Philosophy",
+      "id": "bachelor-of-business-administration",
+      "name": "Bachelor of Business Administration",
       "aliases": [
-        "Doctor of Philosophy programmes"
+        "Bachelor of Business Administration programmes"
       ],
-      "normalizedKey": "doctor of philosophy",
+      "normalizedKey": "bachelor of business administration",
       "specificity": "named-course",
       "institutionCount": 3,
       "evidenceCount": 3,
       "verifiedWebsiteCount": 3,
       "sourceUrlCount": 3,
       "sourceUrls": [
-        "https://cottonuniversity.ac.in/",
-        "https://dsnlu.ac.in/",
-        "https://www.bmu.edu.in/"
+        "https://acu.edu.in/",
+        "https://atlasuniversity.edu.in/",
+        "https://dtu.ac.in/"
       ],
       "institutions": [
         {
-          "id": "bml-munjal-university",
-          "name": "BML Munjal University",
-          "state": "Haryana",
-          "city": "Gurugram",
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
           "type": "State Private University",
-          "sourceUrl": "https://www.bmu.edu.in/",
+          "sourceUrl": "https://acu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "cotton-university",
-          "name": "Cotton University",
-          "state": "Assam",
-          "city": "Guwahati",
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
           "type": "State University",
-          "sourceUrl": "https://cottonuniversity.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "damodaram-sanjivayya-national-law-university",
-          "name": "Damodaram Sanjivayya National Law University",
-          "state": "Andhra Pradesh",
-          "city": "Visakhapatnam",
-          "type": "National Law University",
-          "sourceUrl": "https://dsnlu.ac.in/",
+          "sourceUrl": "https://dtu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1336,43 +1535,23 @@
       ]
     },
     {
-      "id": "master-of-technology",
-      "name": "Master of Technology",
+      "id": "bachelor-of-design",
+      "name": "Bachelor of Design",
       "aliases": [
-        "Master of Technology programmes"
+        "Bachelor of Design programmes"
       ],
-      "normalizedKey": "master of technology",
+      "normalizedKey": "bachelor of design",
       "specificity": "named-course",
       "institutionCount": 3,
       "evidenceCount": 3,
       "verifiedWebsiteCount": 3,
       "sourceUrlCount": 3,
       "sourceUrls": [
-        "https://acu.edu.in/",
-        "https://ahduni.edu.in/",
-        "https://astu.ac.in/"
+        "https://astu.ac.in/",
+        "https://atlasuniversity.edu.in/",
+        "https://dtu.ac.in/"
       ],
       "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
-          "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
         {
           "id": "assam-science-and-technology-university",
           "name": "Assam Science and Technology University",
@@ -1380,6 +1559,26 @@
           "city": "Guwahati",
           "type": "State University",
           "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "atlas-skilltech-university",
+          "name": "ATLAS SkillTech University",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "State Private University",
+          "sourceUrl": "https://atlasuniversity.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1441,67 +1640,6 @@
           "city": "Gurugram",
           "type": "State Private University",
           "sourceUrl": "https://www.bmu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 47,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-business-administration",
-      "name": "Bachelor of Business Administration",
-      "aliases": [
-        "Bachelor of Business Administration programmes"
-      ],
-      "normalizedKey": "bachelor of business administration",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "sourceUrlCount": 2,
-      "sourceUrls": [
-        "https://acu.edu.in/",
-        "https://atlasuniversity.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "atlas-skilltech-university",
-          "name": "ATLAS SkillTech University",
-          "state": "Maharashtra",
-          "city": "Mumbai",
-          "type": "State Private University",
-          "sourceUrl": "https://atlasuniversity.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -1683,67 +1821,6 @@
           "city": "Guwahati",
           "type": "State University",
           "sourceUrl": "https://astu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 47,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-design",
-      "name": "Bachelor of Design",
-      "aliases": [
-        "Bachelor of Design programmes"
-      ],
-      "normalizedKey": "bachelor of design",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "sourceUrlCount": 2,
-      "sourceUrls": [
-        "https://astu.ac.in/",
-        "https://atlasuniversity.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "assam-science-and-technology-university",
-          "name": "Assam Science and Technology University",
-          "state": "Assam",
-          "city": "Guwahati",
-          "type": "State University",
-          "sourceUrl": "https://astu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "atlas-skilltech-university",
-          "name": "ATLAS SkillTech University",
-          "state": "Maharashtra",
-          "city": "Mumbai",
-          "type": "State Private University",
-          "sourceUrl": "https://atlasuniversity.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -2189,6 +2266,67 @@
       ]
     },
     {
+      "id": "master-of-science",
+      "name": "Master of Science",
+      "aliases": [
+        "Master of Science programmes"
+      ],
+      "normalizedKey": "master of science",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://dtu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-science-in-nursing",
       "name": "Master of Science in Nursing",
       "aliases": [
@@ -2453,6 +2591,65 @@
       ]
     },
     {
+      "id": "master-of-design",
+      "name": "Master of Design",
+      "aliases": [],
+      "normalizedKey": "master of design",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://dtu.ac.in/",
+        "https://spabhopal.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "school-of-planning-and-architecture-bhopal",
+          "name": "School of Planning and Architecture Bhopal",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://spabhopal.ac.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 42,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "b-des-bfa-undergraduate-professional-programs",
       "name": "B.Des / BFA Undergraduate Professional Programs",
       "aliases": [],
@@ -2569,6 +2766,54 @@
           "city": "Ahmedabad",
           "type": "State Private University",
           "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-arts-honours-in-economics",
+      "name": "Bachelor of Arts Honours in Economics",
+      "aliases": [],
+      "normalizedKey": "bachelor of arts honours in economics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dtu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -5829,56 +6074,6 @@
       ]
     },
     {
-      "id": "master-of-science",
-      "name": "Master of Science",
-      "aliases": [
-        "Master of Science programmes"
-      ],
-      "normalizedKey": "master of science",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://acu.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "master-of-science-in-applied-physics",
       "name": "Master of Science in Applied Physics",
       "aliases": [],
@@ -6413,54 +6608,6 @@
       "name": "Master of Building Engineering and Management",
       "aliases": [],
       "normalizedKey": "master of building engineering and management",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 0,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://spabhopal.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "school-of-planning-and-architecture-bhopal",
-          "name": "School of Planning and Architecture Bhopal",
-          "state": "Madhya Pradesh",
-          "city": "Bhopal",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://spabhopal.ac.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 28,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "master-of-design",
-      "name": "Master of Design",
-      "aliases": [],
-      "normalizedKey": "master of design",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

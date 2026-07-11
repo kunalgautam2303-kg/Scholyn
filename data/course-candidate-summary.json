@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T15:20:38.218Z",
+  "generatedAt": "2026-07-11T16:39:06.455Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1416,
   "counts": {
-    "candidates": 136,
-    "rejectedLabels": 144,
+    "candidates": 137,
+    "rejectedLabels": 151,
     "priorityP0": 2,
-    "priorityP1": 8,
+    "priorityP1": 10,
     "priorityP2": 21,
-    "priorityP3": 105,
-    "namedCourseCandidates": 110,
+    "priorityP3": 104,
+    "namedCourseCandidates": 111,
     "degreeFamilyCandidates": 19,
     "combinedDegreeFamilyCandidates": 7
   },
@@ -43,6 +43,16 @@
       "priorityScore": 105
     },
     {
+      "id": "bachelor-of-technology",
+      "name": "Bachelor of Technology",
+      "specificity": "named-course",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "priorityTier": "P1",
+      "priorityScore": 93
+    },
+    {
       "id": "bsc-hons-nursing",
       "name": "BSc (Hons) Nursing",
       "specificity": "named-course",
@@ -56,11 +66,11 @@
       "id": "master-of-business-administration",
       "name": "Master of Business Administration",
       "specificity": "named-course",
-      "institutionCount": 5,
-      "evidenceCount": 5,
-      "verifiedWebsiteCount": 5,
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
       "priorityTier": "P1",
-      "priorityScore": 87
+      "priorityScore": 93
     },
     {
       "id": "phd-in-design",
@@ -113,8 +123,18 @@
       "priorityScore": 77
     },
     {
-      "id": "bachelor-of-technology",
-      "name": "Bachelor of Technology",
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "specificity": "named-course",
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "priorityTier": "P1",
+      "priorityScore": 74
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
       "specificity": "named-course",
       "institutionCount": 4,
       "evidenceCount": 4,
@@ -143,8 +163,8 @@
       "priorityScore": 64
     },
     {
-      "id": "doctor-of-philosophy",
-      "name": "Doctor of Philosophy",
+      "id": "bachelor-of-business-administration",
+      "name": "Bachelor of Business Administration",
       "specificity": "named-course",
       "institutionCount": 3,
       "evidenceCount": 3,
@@ -153,8 +173,8 @@
       "priorityScore": 60
     },
     {
-      "id": "master-of-technology",
-      "name": "Master of Technology",
+      "id": "bachelor-of-design",
+      "name": "Bachelor of Design",
       "specificity": "named-course",
       "institutionCount": 3,
       "evidenceCount": 3,
@@ -165,16 +185,6 @@
     {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
       "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "priorityTier": "P2",
-      "priorityScore": 47
-    },
-    {
-      "id": "bachelor-of-business-administration",
-      "name": "Bachelor of Business Administration",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -205,16 +215,6 @@
     {
       "id": "bachelor-of-computer-applications",
       "name": "Bachelor of Computer Applications",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "priorityTier": "P2",
-      "priorityScore": 47
-    },
-    {
-      "id": "bachelor-of-design",
-      "name": "Bachelor of Design",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -293,6 +293,16 @@
       "priorityScore": 47
     },
     {
+      "id": "master-of-science",
+      "name": "Master of Science",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
       "id": "master-of-science-in-nursing",
       "name": "Master of Science in Nursing",
       "specificity": "named-course",
@@ -333,6 +343,16 @@
       "priorityScore": 42
     },
     {
+      "id": "master-of-design",
+      "name": "Master of Design",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P2",
+      "priorityScore": 42
+    },
+    {
       "id": "b-des-bfa-undergraduate-professional-programs",
       "name": "B.Des / BFA Undergraduate Professional Programs",
       "specificity": "named-course",
@@ -355,6 +375,16 @@
     {
       "id": "bachelor-of-arts-honours",
       "name": "Bachelor of Arts (Honours)",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "priorityTier": "P3",
+      "priorityScore": 33
+    },
+    {
+      "id": "bachelor-of-arts-honours-in-economics",
+      "name": "Bachelor of Arts Honours in Economics",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -485,36 +515,6 @@
     {
       "id": "bachelor-of-commerce-honours-or-research",
       "name": "Bachelor of Commerce (Honours or Research)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-commerce-professional",
-      "name": "Bachelor of Commerce (Professional)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-commerce-in-fintech-honours-or-research",
-      "name": "Bachelor of Commerce in Fintech (Honours or Research)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-computer-applications-honours-or-research",
-      "name": "Bachelor of Computer Applications (Honours or Research)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -741,6 +741,48 @@
       "reason": "generic-stream-or-programme-family"
     },
     {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Law programmes",
+      "reason": "generic-programme-family"
+    },
+    {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Computer applications programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Commerce and management programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Basic and applied science programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Health-science programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Design and humanities programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "dayananda-sagar-university",
+      "institutionName": "Dayananda Sagar University",
+      "rawLabel": "Postgraduate and doctoral programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
       "institutionId": "iit-delhi-department-of-design",
       "institutionName": "Department of Design, IIT Delhi",
       "rawLabel": "B.Des",
@@ -780,48 +822,6 @@
       "institutionId": "iiitdm-jabalpur-design",
       "institutionName": "Design Discipline, IIITDM Jabalpur",
       "rawLabel": "B.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "iiitdm-jabalpur-design",
-      "institutionName": "Design Discipline, IIITDM Jabalpur",
-      "rawLabel": "M.Des",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-chennai",
-      "institutionName": "Footwear Design and Development Institute Chennai",
-      "rawLabel": "B.Des Footwear / Fashion Programs where offered",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-chennai",
-      "institutionName": "Footwear Design and Development Institute Chennai",
-      "rawLabel": "Management and Retail Programs where offered",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-fursatganj",
-      "institutionName": "Footwear Design and Development Institute Fursatganj",
-      "rawLabel": "B.Des Footwear Design and Production",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-fursatganj",
-      "institutionName": "Footwear Design and Development Institute Fursatganj",
-      "rawLabel": "Fashion / Retail / Management Programs where offered",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-hyderabad",
-      "institutionName": "Footwear Design and Development Institute Hyderabad",
-      "rawLabel": "B.Des Footwear / Fashion Programs where offered",
-      "reason": "no-recognised-course-or-degree-marker"
-    },
-    {
-      "institutionId": "fddi-jodhpur",
-      "institutionName": "Footwear Design and Development Institute Jodhpur",
-      "rawLabel": "B.Des Footwear / Fashion Programs where offered",
       "reason": "no-recognised-course-or-degree-marker"
     }
   ]

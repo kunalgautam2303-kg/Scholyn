@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T15:20:38.218Z",
+    "generatedAt": "2026-07-11T16:39:06.455Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -55,6 +55,7 @@
       "institution-overrides-institutes-batch-24.json",
       "institution-overrides-institutes-batch-25.json",
       "institution-overrides-institutes-batch-26.json",
+      "institution-overrides-institutes-batch-27.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -127,7 +128,9 @@
       "bml-munjal-university",
       "cotton-university",
       "damodaram-sanjivayya-national-law-university",
+      "dayananda-sagar-university",
       "deenbandhu-chhotu-ram-university-of-science-and-technology",
+      "delhi-technological-university",
       "dr-ambedkar-government-law-college-chennai",
       "faculty-of-law-aligarh-muslim-university",
       "faculty-of-law-banaras-hindu-university",
@@ -8940,9 +8943,87 @@
         "JEE Main where applicable",
         "National entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Dayananda Sagar University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "DSU Academics and Admissions",
+      "admissionsWebsite": "https://admissions.dsu.edu.in/",
+      "admissionsWebsiteLabel": "Dayananda Sagar University Direct Admissions 2026",
+      "feeSource": "https://www.dsu.edu.in/eligibility",
+      "programs": [
+        "Bachelor of Technology programmes",
+        "Law programmes",
+        "Computer applications programmes",
+        "Commerce and management programmes",
+        "Basic and applied science programmes",
+        "Health-science programmes",
+        "Design and humanities programmes",
+        "Postgraduate and doctoral programmes"
+      ],
+      "admissionProcess": "The university publishes 2026 direct-admission routes, programme pages, eligibility and fee-source information, admissions helplines and current application links on institution-owned domains. Applicants must verify programme-specific eligibility, the applicable entrance route, fees and deadlines from the current official pages.",
+      "scholarships": [
+        "The university hosts a research-scholar support notice through its official site. Applicants must confirm directly with the university whether that or any other support scheme is currently active and applicable."
+      ],
+      "accreditation": [
+        "The university publishes its statutory recognition, UGC information, AICTE recognition, NAAC and IQAC resources through institution-owned pages."
+      ],
+      "facilities": [
+        "University library and constituent libraries",
+        "Digital library and e-resources",
+        "Hostel facilities",
+        "Sports facilities",
+        "Research and innovation laboratories",
+        "Campus accessibility and student-support facilities"
+      ],
+      "contact": {
+        "phone": "+918046461800",
+        "sourceUrl": "https://www.dsu.edu.in/contact-us/postal-address"
+      },
+      "officialLinks": [
+        {
+          "name": "Academic Programmes",
+          "url": "https://www.dsu.edu.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://www.dsu.edu.in/admission",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Direct Admissions 2026",
+          "url": "https://admissions.dsu.edu.in/",
+          "sourceType": "official-admissions-domain"
+        },
+        {
+          "name": "Course Eligibility and Fee Source",
+          "url": "https://www.dsu.edu.in/eligibility",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Recognition",
+          "url": "https://www.dsu.edu.in/about-us/ugc-information/recognition",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://www.dsu.edu.in/student-life/library",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.dsu.edu.in/contact-us/postal-address",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Research Scholar Support Notice",
+          "url": "https://www.dsu.edu.in/images/AIC-DSU_CONTENT.pdf",
+          "sourceType": "official-student-support-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "deben-mahata-government-medical-college-and-hospital",
@@ -9217,9 +9298,91 @@
         "CAT where applicable",
         "Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Delhi Technological University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "DTU Academics and Admissions",
+      "admissionsWebsite": "https://dtu.ac.in/",
+      "admissionsWebsiteLabel": "DTU Admissions 2026",
+      "feeSource": "https://dtu.ac.in/Web/upload/notice/2026/may/file0547.pdf",
+      "programs": [
+        "Bachelor of Technology programmes",
+        "Bachelor of Design",
+        "Bachelor of Business Administration",
+        "Bachelor of Arts Honours in Economics",
+        "Master of Technology programmes",
+        "Master of Design",
+        "Master of Science programmes",
+        "Master of Business Administration programmes",
+        "Doctor of Philosophy programmes"
+      ],
+      "admissionProcess": "The university publishes current 2026 programme-specific admission routes, brochures, schedules and application links on its institution-owned domain and official application systems. Applicants must verify the applicable route, eligibility, current fee notice and deadlines directly from those official pages before applying.",
+      "scholarships": [
+        "The university publishes scholarship, fee-concession and government-support notices through its official website. Applicants must verify current eligibility, documentation and deadlines directly from the current notice."
+      ],
+      "accreditation": [
+        "The university publishes programme recognition information, AICTE references and NAAC and IQAC resources through institution-owned pages."
+      ],
+      "facilities": [
+        "Central Library",
+        "Hostels",
+        "Computer Centre",
+        "Health Centre",
+        "Gymnasium and sports facilities",
+        "Banking and postal services",
+        "Guest house",
+        "Campus support services"
+      ],
+      "contact": {
+        "phone": "+911127871018",
+        "email": "dtumitr@dtu.ac.in",
+        "sourceUrl": "https://dtu.ac.in/Web/About/contactus.php"
+      },
+      "officialLinks": [
+        {
+          "name": "Programmes Offered",
+          "url": "https://dtu.ac.in/Web/Programs_dtu.pdf",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions 2026",
+          "url": "https://dtu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Official Fee Source 2026-27",
+          "url": "https://dtu.ac.in/Web/upload/notice/2026/may/file0547.pdf",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Scholarship Schemes",
+          "url": "https://dtu.ac.in/Web/notice/2025/july/file0704.pdf",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "NAAC and IQAC",
+          "url": "https://iqac.dtu.ac.in/naac/naac.php",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Central Library",
+          "url": "https://library.dtu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Hostels",
+          "url": "https://hostels.dtu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://dtu.ac.in/Web/About/contactus.php",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "department-of-architecture-and-planning-birla-institute-of-technology-mesra",

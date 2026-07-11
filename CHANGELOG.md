@@ -11,21 +11,26 @@
 - Added national official-page enrichment pack 1 for SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
 - Added national official-page enrichment pack 2 for Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University.
 - Added national official-page enrichment pack 3 for Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College.
-- Added current institution-owned programme, admission, fee-source, scholarship, institute-list, facility and contact context where directly available.
+- Added national official-page enrichment pack 4 for BML Munjal University.
+- Added national official-page enrichment pack 5 for Cotton University and Damodaram Sanjivayya National Law University.
+- Added national official-page enrichment pack 6 for Delhi Technological University and Dayananda Sagar University.
+- Added current institution-owned programme, admission, fee-source, scholarship or student-support, recognition, facility and contact context where directly available.
 - Added pack-specific audits and regression tests for official-host ownership, review dates, omitted volatile claims and runtime fallback coverage.
-- Advanced institute runtime fallback through batch 24.
-- Updated the generated institution source count to 1,619 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
-- Increased reviewed official-page institution enrichments to 19.
+- Advanced institute runtime fallback through batch 27 and repaired the prior batch-26 runtime gap.
+- Updated the institution source count to 1,624 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
+- Increased reviewed official-page institution enrichments to 24.
 - Deferred AIIMS Rajkot after its institution-owned website timed out; no aggregator or secondary source was substituted.
+- Deferred Delhi Pharmaceutical Sciences and Research University when a complete retrievable institution-owned evidence package was unavailable; no secondary source was substituted.
 
 ### Course Library evidence
 
 - Added a separate approved public course catalogue and generated internal candidate registry.
 - Added internal official-source evidence packs for MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing.
-- Expanded the internal candidate registry from explicit institution programme evidence to 117 draft candidates.
-- Current candidate distribution: P0 1, P1 7, P2 9 and P3 100.
-- Rejected generic or unsupported labels increased to 137.
-- MBBS evidence now covers 11 institutions.
+- Expanded the internal candidate registry from explicit institution programme evidence to 137 draft candidates.
+- Current candidate distribution: P0 2, P1 10, P2 21 and P3 104.
+- Named-course candidates increased to 111; degree-family candidates remain 19 and combined degree-family candidates remain 7.
+- Rejected generic or unsupported labels increased to 151.
+- MBBS evidence continues to cover 11 institutions.
 - Public approved courses, candidate pages and candidate sitemap entries remain zero.
 
 ### Quality and safety improvements
@@ -43,7 +48,7 @@
 
 - Protected workflows separately validate institution data, duplicate identities, AISHE website status, generated output, SEO pages, crawl access, public-page depth, site integrity, JavaScript syntax and automated tests.
 - Generated-output synchronization covers institution master data, AISHE enrichment queues, website-status files, course candidates, SEO manifests, public pages and sitemaps.
-- AppDeploy access hub remained deployed and QA-passed.
+- AppDeploy access hub remained deployed and QA-passed at the last validated snapshot.
 
 ## 2026-07-10
 
