@@ -10,10 +10,13 @@
 - Updated AISHE registry cards to label links as `AISHE-listed website` until ownership is independently verified.
 - Added national official-page enrichment pack 1 for SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
 - Added national official-page enrichment pack 2 for Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University.
+- Added national official-page enrichment pack 3 for Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College.
 - Added current institution-owned programme, admission, fee-source, scholarship, institute-list, facility and contact context where directly available.
 - Added pack-specific audits and regression tests for official-host ownership, review dates, omitted volatile claims and runtime fallback coverage.
-- Advanced institute runtime fallback through batch 23.
-- Updated the generated institution source count to 1,616 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
+- Advanced institute runtime fallback through batch 24.
+- Updated the generated institution source count to 1,619 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
+- Increased reviewed official-page institution enrichments to 19.
+- Deferred AIIMS Rajkot after its institution-owned website timed out; no aggregator or secondary source was substituted.
 
 ### Course Library evidence
 
