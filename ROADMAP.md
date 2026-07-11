@@ -6,13 +6,13 @@ Last synchronized: 11 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,628
+- Institution source records: 1,629
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
-- Duplicate source IDs merged into canonical identities: 68
-- Official-page institution enrichment records completed: 28 across AIIMS packs 1-2 and national enrichment packs 1-8
-- Latest national pack: Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University
+- Duplicate source IDs merged into canonical identities: 69
+- Official-page institution enrichment records completed: 29 across AIIMS packs 1-2 and national enrichment packs 1-9
+- Latest national pack: Dhanalakshmi Srinivasan University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -38,7 +38,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 - Approved public courses: 0
 - Internal course candidates: 140
-- Rejected generic or unsupported labels: 170
+- Rejected generic or unsupported labels: 182
 - Candidate priorities: P0 2, P1 10, P2 22, P3 106
 - Named-course candidates: 114
 - Degree-family candidates: 19
@@ -129,12 +129,12 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 28 reviewed official-page institution enrichments
+- 29 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 29
+- Runtime detail fallback through institute batch 30
 - National official-page pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National official-page pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
 - National official-page pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
@@ -143,12 +143,14 @@ Completed:
 - National official-page pack 6: Delhi Technological University and Dayananda Sagar University
 - National official-page pack 7: Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar
 - National official-page pack 8: Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University
+- National official-page pack 9: Dhanalakshmi Srinivasan University
 
 Source exceptions:
 
 - AIIMS Rajkot remains deferred because its institution-owned website timed out during review; no aggregator or secondary source was substituted.
 - Delhi Pharmaceutical Sciences and Research University remains deferred because a complete retrievable institution-owned evidence package was not available during review; no secondary source was substituted.
 - Cooch Behar Panchanan Barma University remains deferred because a current dedicated scholarship source was not located on its official site; no inferred or secondary scholarship claim was substituted.
+- Dr. Rajendra Prasad National Law University remains deferred because a current dedicated scholarship or student-aid source was not located on its official site; no inferred or secondary support claim was substituted.
 
 Active execution queue:
 

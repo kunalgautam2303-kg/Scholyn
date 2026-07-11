@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T17:05:16.717Z",
+    "generatedAt": "2026-07-11T17:18:22.478Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -58,6 +58,7 @@
       "institution-overrides-institutes-batch-27.json",
       "institution-overrides-institutes-batch-28.json",
       "institution-overrides-institutes-batch-29.json",
+      "institution-overrides-institutes-batch-30.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -135,6 +136,7 @@
       "dayananda-sagar-university",
       "deenbandhu-chhotu-ram-university-of-science-and-technology",
       "delhi-technological-university",
+      "dhanalakshmi-srinivasan-university",
       "dharmashastra-national-law-university",
       "dr-ambedkar-government-law-college-chennai",
       "dr-br-ambedkar-national-law-university",
@@ -10916,9 +10918,108 @@
         "University Admission Process",
         "Tamil Nadu entrance routes where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-11",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Dhanalakshmi Srinivasan University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "DSU Academics and Admissions",
+      "admissionsWebsite": "https://admissions.dsuniversity.ac.in/",
+      "admissionsWebsiteLabel": "Dhanalakshmi Srinivasan University Admissions 2026-27",
+      "feeSource": "https://dsuniversity.ac.in/ad-fee-structure.php",
+      "programs": [
+        "Medicine programmes",
+        "Engineering and technology programmes",
+        "Allied health-science programmes",
+        "Agricultural-science programmes",
+        "Physiotherapy programmes",
+        "Nursing programmes",
+        "Pharmacy programmes",
+        "Architecture programmes",
+        "Management programmes",
+        "Law programmes",
+        "Arts and science programmes",
+        "Doctoral and research programmes"
+      ],
+      "admissionProcess": "The university publishes an Admissions Open 2026-27 route, programme categories, online registration steps, current fee-source navigation and separate research-admission information through institution-owned pages and subdomains. Applicants must verify programme-specific eligibility, entrance requirements, current fees, refund rules and deadlines directly from the current official pages before applying.",
+      "scholarships": [
+        "The university publishes a dedicated scholarship route through its institution-owned website. Applicants must verify current scheme names, eligibility, documentation, continuation rules and deadlines directly from the current official scholarship page."
+      ],
+      "accreditation": [
+        "The university publishes its establishment under the Tamil Nadu Private Universities Act, 2019, an Act and Statutes route, an accreditation route and Internal Quality Assurance Cell resources on institution-owned pages. No accreditation grade or score is asserted here."
+      ],
+      "facilities": [
+        "University library and digital-library services",
+        "Hostel facilities",
+        "Student affairs and welfare support",
+        "Internal Complaints Committee",
+        "Anti-ragging support",
+        "Equal Opportunity Cell",
+        "Ombudsperson and student grievance redressal",
+        "NSS and student-club activities",
+        "Campus transport information"
+      ],
+      "contact": {
+        "phone": "+916384176766",
+        "alternatePhone": "+916384176769",
+        "email": "enquiry@dsuniversity.ac.in",
+        "admissionsEmail": "admissions@dsuniversity.ac.in",
+        "address": "NH-45, Trichy Chennai Trunk Road, Samayapuram, Tiruchirappalli, Tamil Nadu 621112, India",
+        "sourceUrl": "https://dsuniversity.ac.in/dsu-contact.php"
+      },
+      "officialLinks": [
+        {
+          "name": "Academic Programmes",
+          "url": "https://dsuniversity.ac.in/academic-programs",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions 2026-27",
+          "url": "https://admissions.dsuniversity.ac.in/",
+          "sourceType": "official-admissions-domain"
+        },
+        {
+          "name": "Official Fee Source 2026-27",
+          "url": "https://dsuniversity.ac.in/ad-fee-structure.php",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Scholarship",
+          "url": "https://dsuniversity.ac.in/dsu-scholarship.php",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "Act and Statutes",
+          "url": "https://dsuniversity.ac.in/dsu-act-statutes",
+          "sourceType": "official-statutory-page"
+        },
+        {
+          "name": "Accreditation",
+          "url": "https://dsuniversity.ac.in/dsu-accreditation",
+          "sourceType": "official-quality-page"
+        },
+        {
+          "name": "Internal Quality Assurance Cell",
+          "url": "https://dsuniversity.ac.in/iqac",
+          "sourceType": "official-quality-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://dsuniversity.ac.in/Library",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Hostel",
+          "url": "https://dsuniversity.ac.in/dsu-hostel.php",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://dsuniversity.ac.in/dsu-contact.php",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-11"
     },
     {
       "id": "dhanalakshmi-srinivasan-university-school-of-architecture",

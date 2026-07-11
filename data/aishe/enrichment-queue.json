@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T17:05:16.717Z",
+  "generatedAt": "2026-07-11T17:18:22.478Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 586,
-    "scholarships": 580,
-    "contactOrLocationDetails": 574,
-    "facilities": 572,
-    "nextReviewAt": 572,
-    "officialAdmissionsLink": 563,
-    "admissionProcess": 562,
-    "coursesOrProgrammes": 562,
-    "accreditationOrApproval": 377,
+    "officialFeeSource": 585,
+    "scholarships": 579,
+    "contactOrLocationDetails": 573,
+    "facilities": 571,
+    "nextReviewAt": 571,
+    "officialAdmissionsLink": 562,
+    "admissionProcess": 561,
+    "coursesOrProgrammes": 561,
+    "accreditationOrApproval": 376,
     "officialWebsite": 239
   },
   "matched": [
@@ -131,42 +131,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.dpsru.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "dhanalakshmi-srinivasan-university",
-      "curatedName": "Dhanalakshmi Srinivasan University",
-      "curatedState": "Tamil Nadu",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-1141",
-      "aisheName": "DHANALAKSHMI SRINIVASAN UNIVERSITY",
-      "aisheState": "Tamil Nadu",
-      "aisheDistrict": "Tiruchirappalli",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://dsuniversity.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4613,6 +4577,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.dtu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "dhanalakshmi-srinivasan-university",
+      "curatedName": "Dhanalakshmi Srinivasan University",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-1141",
+      "aisheName": "DHANALAKSHMI SRINIVASAN UNIVERSITY",
+      "aisheState": "Tamil Nadu",
+      "aisheDistrict": "Tiruchirappalli",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://dsuniversity.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

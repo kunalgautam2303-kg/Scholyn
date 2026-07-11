@@ -3,11 +3,11 @@
   "reviewedAt": "2026-07-11",
   "registryIdentities": 71841,
   "curatedInstitutions": 1558,
-  "currentSourceRecords": 1628,
+  "currentSourceRecords": 1629,
   "publicInstitutions": 1416,
   "internalOnlyInstitutions": 142,
-  "duplicateSourceIdsMerged": 68,
-  "officialPageEnrichmentRecords": 28,
+  "duplicateSourceIdsMerged": 69,
+  "officialPageEnrichmentRecords": 29,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
   "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
@@ -27,7 +27,7 @@
   "courseCandidateCounts": {
     "approvedPublicCourses": 0,
     "internalCandidates": 140,
-    "rejectedLabels": 170,
+    "rejectedLabels": 182,
     "priorityP0": 2,
     "priorityP1": 10,
     "priorityP2": 22,
@@ -38,8 +38,8 @@
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0
   },
-  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-29.json",
-  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-8-audit.json",
+  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-30.json",
+  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-9-audit.json",
   "completedNationalPacks": [
     "data/national-official-page-enrichment-pack-1-audit.json",
     "data/national-official-page-enrichment-pack-2-audit.json",
@@ -48,7 +48,8 @@
     "data/national-official-page-enrichment-pack-5-audit.json",
     "data/national-official-page-enrichment-pack-6-audit.json",
     "data/national-official-page-enrichment-pack-7-audit.json",
-    "data/national-official-page-enrichment-pack-8-audit.json"
+    "data/national-official-page-enrichment-pack-8-audit.json",
+    "data/national-official-page-enrichment-pack-9-audit.json"
   ],
   "executionOrder": [
     "Validate registry and existing release gates",
@@ -96,7 +97,12 @@
       "institution": "Cooch Behar Panchanan Barma University",
       "status": "deferred",
       "reason": "A current dedicated scholarship source was not located on the official site; no inferred or secondary scholarship claim was substituted."
+    },
+    {
+      "institution": "Dr. Rajendra Prasad National Law University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship or student-aid source was not located on the official site; no inferred or secondary support claim was substituted."
     }
   ],
-  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 8, prioritising retrievable institution-owned websites such as Dr. Rajendra Prasad National Law University and other complete-evidence single-host records."
+  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 9, prioritising retrievable complete-evidence single-host records such as Dr. YSR Architecture and Fine Arts University, FLAME University and Galgotias University."
 }

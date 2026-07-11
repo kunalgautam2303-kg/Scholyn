@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T17:05:16.717Z",
+  "generatedAt": "2026-07-11T17:18:22.478Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 586,
-    "scholarships": 580,
-    "contactOrLocationDetails": 574,
-    "facilities": 572,
-    "nextReviewAt": 572,
-    "officialAdmissionsLink": 563,
-    "admissionProcess": 562,
-    "coursesOrProgrammes": 562,
-    "accreditationOrApproval": 377,
+    "officialFeeSource": 585,
+    "scholarships": 579,
+    "contactOrLocationDetails": 573,
+    "facilities": 571,
+    "nextReviewAt": 571,
+    "officialAdmissionsLink": 562,
+    "admissionProcess": 561,
+    "coursesOrProgrammes": 561,
+    "accreditationOrApproval": 376,
     "officialWebsite": 239
   },
   "finalization": {
@@ -113,32 +113,6 @@
       "curatedName": "Delhi Pharmaceutical Sciences and Research University",
       "curatedState": "Delhi",
       "aisheCode": "U-0853",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "dhanalakshmi-srinivasan-university",
-      "curatedName": "Dhanalakshmi Srinivasan University",
-      "curatedState": "Tamil Nadu",
-      "aisheCode": "U-1141",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "KLE Technological University",
       "curatedState": "Karnataka",
       "aisheCode": "U-0854",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "lala-lajpat-rai-university-of-veterinary-and-animal-sciences",
+      "curatedName": "Lala Lajpat Rai University of Veterinary and Animal Sciences",
+      "curatedState": "Haryana",
+      "aisheCode": "U-0165",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
