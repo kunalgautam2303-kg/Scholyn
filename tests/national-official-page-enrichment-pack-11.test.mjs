@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import test from 'node:test';
+
+const sourceFile = 'data/institution-overrides-institutes-batch-32.json';
+const expectedId = 'galgotias-university';
+
+async function readJson(path) {
+  return JSON.parse(await fs.readFile(path, 'utf8'));
+}
+
+function host(value) {
+  return new URL(value).hostname.toLowerCase().replace(/^www\./, '');
+}
+
+function isInstitutionHost(value) {
+  const valueHost = host(value);
+  return valueHost === 'galgotiasuniversity.edu.in' || valueHost.endsWith('.galgotiasuniversity.edu.in');
+}
+
+test('pack 11 enriches the existing Galgotias University identity with dated controls', async () => {
+  const pack = await readJson(sourceFile);
+  const records = pack.universities || [];
+  assert.equal(pack.meta?.recordCount, 1);
+  assert.equal(records.length, 1);
+  assert.equal(records[0]?.id, expectedId);
+  assert.equal(records[0]?.indexable, true);
+  assert.equal(records[0]?.reviewStatus, 'official-source-enriched');
+  assert.equal(records[0]?.lastVerifiedAt, '2026-07-12');
+  assert.equal(records[0]?.nextReviewAt, '2027-01-12');
+});
+
+test('pack 11 uses institution-owned Galgotias evidence only', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  assert.equal(record.officialWebsiteVerificationStatus, 'verified');
+  assert.ok(isInstitutionHost(record.officialWebsite));
+  assert.ok(isInstitutionHost(record.sourceUrl));
+  assert.ok(isInstitutionHost(record.admissionsWebsite));
+  assert.ok(isInstitutionHost(record.feeSource));
+  assert.ok(isInstitutionHost(record.contact?.sourceUrl));
+  assert.ok(record.programs.length >= 7);
+  assert.ok(record.admissionProcess);
+  assert.ok(record.scholarships.length > 0);
+  assert.ok(record.accreditation.length > 0);
+  assert.ok(record.facilities.length > 0);
+  assert.ok(record.officialLinks.length >= 9);
+  for (const link of record.officialLinks) {
+    assert.ok(isInstitutionHost(link.url), `${link.url} must remain on an institution-owned Galgotias host`);
+  }
+});
+
+test('pack 11 includes programme, admission, fee, scholarship, accreditation, facility and contact routes', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  const urls = new Set(record.officialLinks.map(link => link.url));
+  assert.equal(record.admissionsWebsite, 'https://admissions.galgotiasuniversity.edu.in/');
+  assert.equal(record.feeSource, 'https://www.galgotiasuniversity.edu.in/p/fee-structure-eligibility');
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/program/under-graduate'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/program/post-graduate'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/program/doctoral'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/admission/admission-procedure'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/scholarships'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/about/accreditations'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/campus-life/facilities'));
+  assert.ok(urls.has('https://www.galgotiasuniversity.edu.in/p/admission/admission-helpline'));
+});
+
+test('pack 11 excludes aggregators and unsupported volatile claims', async () => {
+  const text = await fs.readFile(sourceFile, 'utf8');
+  for (const blockedHost of ['shiksha.com', 'collegedunia.com', 'careers360.com', 'wikipedia.org']) {
+    assert.equal(text.includes(blockedHost), false, `${blockedHost} must remain absent`);
+  }
+  for (const key of [
+    'annualFee', 'feeAmount', 'approvedIntake', 'seatCount', 'seatMatrix',
+    'cutoff', 'cutOff', 'ranking', 'placementRate', 'averageSalary',
+    'medianSalary', 'highestSalary', 'bondAmount', 'stipend', 'outcomes'
+  ]) {
+    assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent`);
+  }
+});
+
+test('runtime institution fallback covers institute batch 32', async () => {
+  const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match);
+  assert.ok(Number(match[1]) >= 32);
+});

@@ -6,13 +6,13 @@ Last synchronized: 12 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,630
+- Institution source records: 1,631
 - Unique institutions: 1,558
 - Public institution records: 1,416
 - Internal-only records: 142
-- Duplicate source IDs merged into canonical identities: 70
-- Official-page institution enrichment records completed: 30 across AIIMS packs 1-2 and national enrichment packs 1-10
-- Latest national pack: FLAME University
+- Duplicate source IDs merged into canonical identities: 71
+- Official-page institution enrichment records completed: 31 across AIIMS packs 1-2 and national enrichment packs 1-11
+- Latest national pack: Galgotias University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -37,7 +37,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 - Approved public courses: 0
 - Internal course candidates: 143
-- Rejected generic or unsupported labels: 186
+- Rejected generic or unsupported labels: 193
 - Candidate priorities: P0 2, P1 10, P2 22, P3 109
 - Named-course candidates: 114
 - Degree-family candidates: 20
@@ -76,12 +76,12 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 30 reviewed official-page institution enrichments
+- 31 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 31
+- Runtime detail fallback through institute batch 32
 - National pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
 - National pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
 - National pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
@@ -92,6 +92,7 @@ Completed:
 - National pack 8: Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University
 - National pack 9: Dhanalakshmi Srinivasan University
 - National pack 10: FLAME University
+- National pack 11: Galgotias University
 
 Active source exceptions:
 
@@ -106,7 +107,7 @@ No aggregator or secondary profile may replace an unavailable institution or reg
 Active execution queue:
 
 - Continue exact-match P0 and P1 institution enrichment.
-- Prioritise Galgotias University, Gati Shakti Vishwavidyalaya and the next evidence-complete single-host candidates.
+- Prioritise Gati Shakti Vishwavidyalaya and the next evidence-complete single-host candidates.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.
 - Find official pages for missing or invalid AISHE values.

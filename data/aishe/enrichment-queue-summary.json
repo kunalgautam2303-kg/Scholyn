@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-11T18:16:50.846Z",
+  "generatedAt": "2026-07-11T20:19:47.794Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 584,
-    "scholarships": 578,
-    "contactOrLocationDetails": 572,
-    "facilities": 570,
-    "nextReviewAt": 570,
-    "officialAdmissionsLink": 561,
-    "admissionProcess": 560,
-    "coursesOrProgrammes": 560,
-    "accreditationOrApproval": 375,
+    "officialFeeSource": 583,
+    "scholarships": 577,
+    "contactOrLocationDetails": 571,
+    "facilities": 569,
+    "nextReviewAt": 569,
+    "officialAdmissionsLink": 560,
+    "admissionProcess": 559,
+    "coursesOrProgrammes": 559,
+    "accreditationOrApproval": 374,
     "officialWebsite": 239
   },
   "finalization": {
@@ -165,32 +165,6 @@
       "curatedName": "Dr. Rajendra Prasad National Law University",
       "curatedState": "Uttar Pradesh",
       "aisheCode": "U-1376",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "galgotias-university",
-      "curatedName": "Galgotias University",
-      "curatedState": "Uttar Pradesh",
-      "aisheCode": "U-0643",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "LNCT University",
       "curatedState": "Madhya Pradesh",
       "aisheCode": "U-0813",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "madhav-university",
+      "curatedName": "Madhav University",
+      "curatedState": "Rajasthan",
+      "aisheCode": "U-0698",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

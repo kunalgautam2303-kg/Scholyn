@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T18:16:50.846Z",
+  "generatedAt": "2026-07-11T20:19:47.794Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 596,
-    "officialFeeSource": 584,
-    "scholarships": 578,
-    "contactOrLocationDetails": 572,
-    "facilities": 570,
-    "nextReviewAt": 570,
-    "officialAdmissionsLink": 561,
-    "admissionProcess": 560,
-    "coursesOrProgrammes": 560,
-    "accreditationOrApproval": 375,
+    "officialFeeSource": 583,
+    "scholarships": 577,
+    "contactOrLocationDetails": 571,
+    "facilities": 569,
+    "nextReviewAt": 569,
+    "officialAdmissionsLink": 560,
+    "admissionProcess": 559,
+    "coursesOrProgrammes": 559,
+    "accreditationOrApproval": 374,
     "officialWebsite": 239
   },
   "matched": [
@@ -203,42 +203,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.rpnlup.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "galgotias-university",
-      "curatedName": "Galgotias University",
-      "curatedState": "Uttar Pradesh",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-0643",
-      "aisheName": "GALGOTIAS UNIVERSITY",
-      "aisheState": "Uttar Pradesh",
-      "aisheDistrict": "Gautam Buddha Nagar",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://www.galgotiasuniversity.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4649,6 +4613,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://www.flame.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "galgotias-university",
+      "curatedName": "Galgotias University",
+      "curatedState": "Uttar Pradesh",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-0643",
+      "aisheName": "GALGOTIAS UNIVERSITY",
+      "aisheState": "Uttar Pradesh",
+      "aisheDistrict": "Gautam Buddha Nagar",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://www.galgotiasuniversity.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

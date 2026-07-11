@@ -4,28 +4,36 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 10 for FLAME University using institution-owned `flame.edu.in` and `iqac.flame.edu.in` routes only.
-- Added current programme, admissions, fee-navigation, scholarship and financial-aid, accreditation, IQAC, infrastructure and contact evidence without copying unsupported volatile values.
-- Added pack-specific regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 31.
-- Updated the institution source count to 1,630 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
-- Increased reviewed official-page institution enrichments to 30 and duplicate source rows merged into canonical identities to 70.
+- Added national official-page enrichment pack 11 for Galgotias University using institution-owned `galgotiasuniversity.edu.in` and `admissions.galgotiasuniversity.edu.in` routes only.
+- Added current programme-family, admissions, fee-navigation, scholarship, accreditation, facility and contact evidence without copying unsupported volatile values.
+- Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
+- Advanced institute runtime fallback through batch 32.
+- Updated the institution source count to 1,631 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
+- Increased reviewed official-page institution enrichments to 31 and duplicate source rows merged into canonical identities to 71.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
+- Deliberately excluded volatile placement and ranking claims displayed on the official homepage.
 
 ### Course Library evidence
 
-- Internal draft candidates increased to 143 from explicit reviewed institution programme evidence.
-- Rejected generic or unsupported labels increased to 186.
-- Current candidate distribution: P0 2, P1 10, P2 22 and P3 109.
-- Named-course candidates remain 114; degree-family candidates increased to 20 and combined degree-family candidates increased to 9.
+- Internal draft candidates remain 143 from explicit reviewed institution programme evidence.
+- Rejected generic or unsupported labels increased to 193.
+- Current candidate distribution remains P0 2, P1 10, P2 22 and P3 109.
+- Named-course candidates remain 114; degree-family candidates remain 20 and combined degree-family candidates remain 9.
 - Public approved courses, candidate pages and candidate sitemap entries remain zero.
 
 ### Release controls
 
-- Site Quality, Scholyn SEO Build and generated-output synchronization passed on Pack 10 head `80dd80aeb99f9e0470b47df14f886622cf276037` before documentation synchronization.
-- Documentation and the national ingestion backlog were synchronized to the Pack 10 generated state; the protected checks must pass again on the resulting final unchanged head before merge.
+- Site Quality, Scholyn SEO Build and generated-output synchronization passed on Pack 11 head `e56078d188c5c301d3d18a7196d7be4452d67f52` before final documentation synchronization.
+- Documentation and the national ingestion backlog were synchronized to the Pack 11 generated state; the protected checks must pass again on the resulting final unchanged head before merge.
 - No unsupported intake, seats, fees, cut-offs, rankings, placement rates, salaries or outcomes were introduced.
 - No aggregator was used as regulator or institution evidence.
+
+### Earlier Pack 10 work
+
+- Added national official-page enrichment pack 10 for FLAME University using institution-owned `flame.edu.in` and `iqac.flame.edu.in` routes only.
+- Added current programme, admissions, fee-navigation, scholarship and financial-aid, accreditation, IQAC, infrastructure and contact evidence without copying unsupported volatile values.
+- Advanced institute runtime fallback through batch 31.
+- Pack 10 established 1,630 source rows, 70 merged duplicate source identities and 30 reviewed official-page enrichments before Pack 11.
 
 ## 2026-07-11
 

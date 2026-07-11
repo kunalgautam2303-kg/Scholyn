@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,630
+- source rows: 1,631
 - canonical curated identities: 1,558
 - public records: 1,416
 - internal-only records: 142
-- duplicate source IDs merged: 70
-- reviewed official-page enrichments: 30
+- duplicate source IDs merged: 71
+- reviewed official-page enrichments: 31
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -108,6 +108,7 @@ Current national official-page packs cover:
 8. Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University.
 9. Dhanalakshmi Srinivasan University.
 10. FLAME University.
+11. Galgotias University.
 
 Active source exceptions:
 
@@ -139,7 +140,7 @@ Current course state:
 
 - approved public courses: 0
 - internal draft candidates: 143
-- rejected generic or unsupported labels: 186
+- rejected generic or unsupported labels: 193
 - priorities: P0 2, P1 10, P2 22, P3 109
 - named-course candidates: 114
 - degree-family candidates: 20
