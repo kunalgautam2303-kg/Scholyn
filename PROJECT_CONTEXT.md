@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,633
+- source rows: 1,634
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 73
-- reviewed official-page enrichments: 33
+- duplicate source IDs merged: 74
+- reviewed official-page enrichments: 34
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -111,6 +111,7 @@ Current national official-page packs cover:
 11. Galgotias University.
 12. Gati Shakti Vishwavidyalaya.
 13. LNCT University.
+14. Madhusudan Law University.
 
 Active source exceptions:
 
@@ -121,6 +122,8 @@ Active source exceptions:
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
 - Gati Shakti Vishwavidyalaya: volatile placement and outcome claims were intentionally excluded from the durable record.
 - LNCT University: volatile ranking, placement, offer and salary claims were intentionally excluded from the durable record.
+- Madhusudan Law University: current 2026–27 admission notice is on the homepage, while dedicated admission and prospectus indexes expose older documents; no current numeric claims were inferred. The IQAC route returned a transient retrieval error.
+- Madhav University: complete current institution-owned evidence package was not reliably retrievable.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 

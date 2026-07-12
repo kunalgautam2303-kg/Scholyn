@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-12T00:18:38.806Z",
+    "generatedAt": "2026-07-12T02:17:08.175Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -63,6 +63,7 @@
       "institution-overrides-institutes-batch-32.json",
       "institution-overrides-institutes-batch-33.json",
       "institution-overrides-institutes-batch-34.json",
+      "institution-overrides-institutes-batch-35.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -167,6 +168,7 @@
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
       "lnct-university",
+      "madhusudan-law-university",
       "mahamaya-rajkiya-allopathic-medical-college-ambedkar-nagar",
       "maharani-laxmi-bai-medical-college-jhansi",
       "rani-durgavati-medical-college-banda",
@@ -27802,9 +27804,90 @@
         "CLAT where applicable",
         "University Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Madhusudan Law University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "Madhusudan Law University Academics and Admissions",
+      "admissionsWebsite": "https://mlu.samarth.ac.in/",
+      "admissionsWebsiteLabel": "Madhusudan Law University Samarth Portal",
+      "feeSource": "https://mlu.ac.in/prospectus",
+      "programs": [
+        "Five-year integrated B.A. LL.B. (Honours)",
+        "Three-year LL.B.",
+        "LL.M.",
+        "Doctoral and legal-research activity where notified by the university"
+      ],
+      "admissionProcess": "The institution-owned website publishes a current 2026-27 admission notice for the five-year integrated B.A. LL.B. (Honours) programme, programme prospectus routes, admission notices and an official Samarth portal. Applicants must verify the current programme, eligibility, entrance or selection process, documents, fee schedule, reservation rules and deadlines directly from the current official notice, prospectus and portal before applying.",
+      "scholarships": [
+        "The university publishes a Scholarship Committee and student-welfare support structure. Applicants must verify current scheme availability, eligibility, documentation, renewal conditions and deadlines through the university and applicable official government scholarship portals."
+      ],
+      "accreditation": [
+        "The official website publishes university Act, statute, Odisha Gazette, UGC, Bar Council of India, Association of Indian Universities, AISHE and Internal Quality Assurance Cell routes.",
+        "Programme recognition and approval must be checked for the relevant programme and admission cycle through the university and applicable official authority pages."
+      ],
+      "facilities": [
+        "University library and library committee",
+        "Moot court and legal-aid activities",
+        "Career counselling and internship support",
+        "Student grievance and equal-opportunity mechanisms",
+        "Academic, examination and digital student-service routes"
+      ],
+      "contact": {
+        "phone": "0671-2955177",
+        "email": "registrar@mlu.ac.in",
+        "address": "Madhusudan Law University, Station Bazar, Cuttack, Odisha 753003, India",
+        "sourceUrl": "https://mlu.ac.in/contact"
+      },
+      "officialLinks": [
+        {
+          "name": "University Home",
+          "url": "https://mlu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Prospectus",
+          "url": "https://mlu.ac.in/prospectus",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Admission Notices",
+          "url": "https://mlu.ac.in/admission-notice",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Samarth Portal",
+          "url": "https://mlu.samarth.ac.in/",
+          "sourceType": "official-admissions-portal"
+        },
+        {
+          "name": "Syllabus",
+          "url": "https://mlu.ac.in/syllabus",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Scholarship Committee",
+          "url": "https://mlu.ac.in/scholarship-committee",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "University Act",
+          "url": "https://mlu.ac.in/university-act",
+          "sourceType": "official-statutory-page"
+        },
+        {
+          "name": "University Statute",
+          "url": "https://mlu.ac.in/university-statute",
+          "sourceType": "official-statutory-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://mlu.ac.in/contact",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "madhya-pradesh-medical-science-university",

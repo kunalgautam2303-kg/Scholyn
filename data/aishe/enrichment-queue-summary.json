@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T00:18:38.806Z",
+  "generatedAt": "2026-07-12T02:17:08.175Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 582,
-    "scholarships": 576,
-    "contactOrLocationDetails": 570,
-    "facilities": 568,
-    "nextReviewAt": 568,
-    "officialAdmissionsLink": 559,
-    "admissionProcess": 558,
-    "coursesOrProgrammes": 558,
-    "accreditationOrApproval": 373,
+    "officialFeeSource": 581,
+    "scholarships": 575,
+    "contactOrLocationDetails": 569,
+    "facilities": 567,
+    "nextReviewAt": 567,
+    "officialAdmissionsLink": 558,
+    "admissionProcess": 557,
+    "coursesOrProgrammes": 557,
+    "accreditationOrApproval": 372,
     "officialWebsite": 239
   },
   "finalization": {
@@ -1331,10 +1331,10 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "madhusudan-law-university",
-      "curatedName": "Madhusudan Law University",
-      "curatedState": "Odisha",
-      "aisheCode": "U-1184",
+      "curatedId": "maharashtra-national-law-university-mumbai",
+      "curatedName": "Maharashtra National Law University Mumbai",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-0886",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

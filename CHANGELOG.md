@@ -4,36 +4,42 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 13 for LNCT University using institution-owned `lnctu.ac.in` and official 2026–27 admissions routes only.
-- Added current programme-family, application, fee-source, scholarship, statutory, facility and contact evidence without copying unsupported volatile values.
+- Added national official-page enrichment pack 14 for Madhusudan Law University using institution-owned `mlu.ac.in` and official Samarth routes only.
+- Added current programme-family, admission-route, prospectus and fee-source, scholarship-support, statutory, facility and contact evidence without copying unsupported numeric or volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 34.
-- Updated the institution source count to 1,633 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 33 and duplicate source rows merged into canonical identities to 73.
+- Advanced institute runtime fallback through batch 35.
+- Updated the institution source count to 1,634 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 34 and duplicate source rows merged into canonical identities to 74.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Deliberately excluded volatile ranking, placement, offer and salary claims displayed on official pages.
+- Recorded that the current 2026–27 admission notice is available on the homepage while dedicated admission and prospectus indexes expose older material; no current numeric claims were inferred from those older documents.
+- Recorded the transient IQAC retrieval exception and deferred Madhav University until a complete current institution-owned evidence package is reliably retrievable.
 
 ### Course Library evidence
 
-- Internal draft candidates increased to 149 from explicit reviewed institution programme evidence.
-- Rejected generic or unsupported labels increased to 198.
-- Current candidate distribution is P0 2, P1 10, P2 22 and P3 115.
-- Named-course candidates increased to 120; degree-family candidates remain 20 and combined degree-family candidates remain 9.
+- Internal draft candidates remain 149.
+- Rejected generic or unsupported labels remain 198.
+- Current candidate distribution remains P0 2, P1 10, P2 22 and P3 115.
+- Named-course candidates remain 120; degree-family candidates remain 20 and combined degree-family candidates remain 9.
 - Public approved courses, candidate pages and candidate sitemap entries remain zero.
 
 ### Release controls
 
-- Site Quality, Scholyn SEO Build and generated-output synchronization passed on the initial Pack 13 head before final documentation synchronization.
-- README, roadmap, context, changelog, national audit and ingestion backlog were synchronized to the Pack 13 generated state.
-- The protected checks must pass again on the final unchanged head before merge.
+- The initial Pack 14 head passed Scholyn SEO Build but failed Site Quality and generated-output synchronization.
+- README, roadmap, context, changelog and the national ingestion backlog were synchronized to the Pack 14 generated state before the final protected rerun.
+- Site Quality, Scholyn SEO Build and generated-output synchronization must all pass on the final unchanged head before merge.
 - No unsupported intake, seats, fees, cut-offs, rankings, placement rates, salaries or outcomes were introduced.
 - No aggregator was used as regulator or institution evidence.
+
+### Earlier Pack 13 work
+
+- Added national official-page enrichment pack 13 for LNCT University using institution-owned `lnctu.ac.in` and official 2026–27 admissions routes only.
+- Advanced institute runtime fallback through batch 34.
+- Pack 13 established 1,633 source rows, 73 merged duplicate source identities and 33 reviewed official-page enrichments before Pack 14.
 
 ### Earlier Pack 12 work
 
 - Added national official-page enrichment pack 12 for Gati Shakti Vishwavidyalaya using institution-owned `gsv.ac.in` and official Samarth admissions routes only.
 - Advanced institute runtime fallback through batch 33.
-- Pack 12 established 1,632 source rows, 72 merged duplicate source identities and 32 reviewed official-page enrichments before Pack 13.
 
 ### Earlier Pack 11 work
 
@@ -88,20 +94,3 @@
 - Production authentication now fails closed when Firebase is unavailable.
 - Local fallback is restricted to localhost testing.
 - Plaintext credential fields are removed from browser storage and sessions.
-- Self-service admin creation and role mutation are blocked.
-- Authenticated dashboard and guidance records are owner-scoped.
-
-### SEO and release controls
-
-- Added deterministic public page, sitemap and operations-report generation.
-- Added rendered visible-word depth validation.
-- Added separate data, SEO, crawl, site, syntax and automated-test workflow gates.
-- Added generated-output synchronization for institution and SEO changes.
-- Registry-only AISHE identities remain outside entity pages and sitemaps.
-
-## 2026-07-08
-
-- Added `PROJECT_CONTEXT.md`, `ROADMAP.md`, the content-completeness standard, India institution source registry and national ingestion backlog.
-- Added the master university generator and initial institution batches.
-- Raised public SEO minimum-content thresholds.
-- Removed empty legacy university index files.

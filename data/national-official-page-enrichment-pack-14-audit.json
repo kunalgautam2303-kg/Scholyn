@@ -1,0 +1,40 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": "national-official-page-enrichment-pack-14",
+  "lastReviewed": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "records": [
+    {
+      "id": "madhusudan-law-university",
+      "identityMatch": "exact-existing-canonical-id",
+      "officialWebsiteOwnership": {
+        "status": "verified",
+        "host": "mlu.ac.in",
+        "admissionsHost": "mlu.samarth.ac.in"
+      },
+      "evidence": {
+        "programmes": "verified-institution-owned",
+        "admissions": "verified-institution-owned-current-homepage-notice-and-official-portal",
+        "feeSource": "verified-institution-owned-prospectus-link-only",
+        "scholarships": "verified-institution-owned-support-route",
+        "accreditation": "verified-institution-owned-statutory-and-authority-routes",
+        "facilities": "verified-institution-owned",
+        "contacts": "verified-institution-owned"
+      },
+      "publicationBoundary": "enrich-existing-public-canonical-identity-only",
+      "excludedClaims": [
+        "intake",
+        "seats",
+        "numeric fees",
+        "cut-offs",
+        "rankings",
+        "placement rates",
+        "salary figures",
+        "outcomes"
+      ],
+      "aggregatorEvidenceUsed": false,
+      "sourceException": "The homepage publishes a current 2026-27 admission notice, while the dedicated admission-notice index and downloadable prospectus list contain older entries. Scholyn links the official routes but does not infer current fee amounts, eligibility, deadlines or seat data from older documents. The IQAC route also returned a transient fetch error during review.",
+      "reviewStatus": "official-source-enriched"
+    }
+  ]
+}
