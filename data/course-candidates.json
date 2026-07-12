@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T11:49:36.069Z",
+    "generatedAt": "2026-07-12T14:27:39.197Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 160,
+    "candidateCount": 166,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -2843,6 +2843,65 @@
       ]
     },
     {
+      "id": "mba",
+      "name": "MBA",
+      "aliases": [],
+      "normalizedKey": "mba",
+      "specificity": "degree-family",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://worlduniversityofdesign.ac.in/",
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        },
+        {
+          "id": "world-university-of-design",
+          "name": "World University of Design",
+          "state": "Haryana",
+          "city": "Sonipat",
+          "type": "Private University",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
+          "reviewStatus": "official-fee-source-added",
+          "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 37,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "b-des-bfa-undergraduate-professional-programs",
       "name": "B.Des / BFA Undergraduate Professional Programs",
       "aliases": [],
@@ -5059,6 +5118,102 @@
       ]
     },
     {
+      "id": "blended-mba-mba-bpgp",
+      "name": "Blended MBA (MBA-BPGP)",
+      "aliases": [],
+      "normalizedKey": "blended mba mba bpgp",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "blended-mba-in-business-analytics-and-artificial-intelligence",
+      "name": "Blended MBA in Business Analytics and Artificial Intelligence",
+      "aliases": [],
+      "normalizedKey": "blended mba in business analytics and artificial intelligence",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bsc-allied-and-healthcare",
       "name": "BSc Allied and Healthcare",
       "aliases": [
@@ -5571,6 +5726,54 @@
           "sourceUrl": "https://acu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "e-post-graduate-diploma-in-advanced-business-analytics",
+      "name": "e-Post Graduate Diploma in Advanced Business Analytics",
+      "aliases": [],
+      "normalizedKey": "e post graduate diploma in advanced business analytics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 33,
@@ -6655,6 +6858,54 @@
       ]
     },
     {
+      "id": "mba-in-food-and-agri-business-management",
+      "name": "MBA in Food and Agri-business Management",
+      "aliases": [],
+      "normalizedKey": "mba in food and agri business management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mba-in-maritime-management-with-shipping-and-logistics-or-port-management-pathways-where-currently-notified",
       "name": "MBA in Maritime Management with Shipping and Logistics or Port Management pathways where currently notified",
       "aliases": [],
@@ -7071,6 +7322,104 @@
           "city": "Vadodara",
           "type": "Central University / Transport-focused University",
           "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "one-year-mba-mba-pgpx",
+      "name": "One-Year MBA (MBA-PGPX)",
+      "aliases": [],
+      "normalizedKey": "one year mba mba pgpx",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-in-management",
+      "name": "PhD. in Management",
+      "aliases": [
+        "Ph.D. in Management"
+      ],
+      "normalizedKey": "phd in management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iima.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-ahmedabad",
+          "name": "Indian Institute of Management Ahmedabad",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iima.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
         }
@@ -8173,54 +8522,6 @@
         "B.Tech"
       ],
       "normalizedKey": "btech",
-      "specificity": "degree-family",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://worlduniversityofdesign.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "world-university-of-design",
-          "name": "World University of Design",
-          "state": "Haryana",
-          "city": "Sonipat",
-          "type": "Private University",
-          "sourceUrl": "https://worlduniversityofdesign.ac.in/",
-          "reviewStatus": "official-fee-source-added",
-          "lastVerifiedAt": "2026-07-08"
-        }
-      ],
-      "priorityScore": 23,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "mba",
-      "name": "MBA",
-      "aliases": [],
-      "normalizedKey": "mba",
       "specificity": "degree-family",
       "institutionCount": 1,
       "evidenceCount": 1,

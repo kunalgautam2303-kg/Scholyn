@@ -4,22 +4,29 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 18 for Himachal Pradesh National Law University using institution-owned `hpnlu.ac.in` programme, 2026–27 admission, fee-source, scholarship, recognition, facility and contact routes only.
-- Verified exact AISHE match `U-1035` and preserved the existing `himachal-pradesh-national-law-university` canonical identity.
-- Added current programme-family, admission, fee-source, scholarship, recognition, facility and contact context without copying unsupported numeric or volatile values.
+- Added national official-page enrichment pack 19 for Indian Institute of Management Ahmedabad using institution-owned `iima.ac.in` programme, 2026 admission-status, admission, fee-source, financial-aid, accreditation, campus, library and contact routes only.
+- Verified exact AISHE match `U-1016` and preserved the existing `iim-ahmedabad` canonical identity.
+- Recorded Maharashtra National Law University Nagpur as deferred because its institution-owned homepage currently fails direct retrieval with a Unicode decoding error; no secondary or aggregator source was substituted.
+- Added current programme-family, admission, fee-source, financial-aid, accreditation, facility and contact context without copying unsupported numeric or volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 39.
-- Updated the institution source count to 1,638 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 38 and duplicate source rows merged into canonical identities to 78.
+- Advanced institute runtime fallback through batch 40.
+- Updated the institution source count to 1,639 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 39 and duplicate source rows merged into canonical identities to 79.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Internal course candidates increased to 160; rejected generic or unsupported labels increased to 211. Candidate pages and sitemap entries remain zero.
+- Internal course candidates increased to 166; rejected generic or unsupported labels increased to 214. Candidate priorities are P0 2, P1 10, P2 24 and P3 130. Candidate pages and sitemap entries remain zero.
 - Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
+- Retained programme-specific financial-aid routes only as official guidance and did not infer universal scholarship entitlement.
+
+### Earlier Pack 18 work
+
+- Added national official-page enrichment pack 18 for Himachal Pradesh National Law University using institution-owned `hpnlu.ac.in` programme, 2026–27 admission, fee-source, scholarship, recognition, facility and contact routes only.
+- Advanced institute runtime fallback through batch 39.
+- Pack 18 established 1,638 source rows, 78 merged duplicate source identities, 38 reviewed official-page enrichments and 160 internal course candidates before Pack 19.
 
 ### Earlier Pack 17 work
 
 - Added national official-page enrichment pack 17 for Guru Gobind Singh Indraprastha University using institution-owned `ipu.ac.in` programme, 2026–27 admission, fee-source, financial-aid, accreditation, facility and contact routes only.
 - Advanced institute runtime fallback through batch 38.
-- Pack 17 established 1,637 source rows, 77 merged duplicate source identities and 37 reviewed official-page enrichments before Pack 18.
 
 ### Earlier Pack 16 work
 

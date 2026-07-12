@@ -1,0 +1,60 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": 19,
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "records": [
+    {
+      "id": "iim-ahmedabad",
+      "name": "Indian Institute of Management Ahmedabad",
+      "aisheCode": "U-1016",
+      "identityDecision": "Reused the existing exact-match curated identity. No AISHE-only public identity was created.",
+      "officialOwnership": {
+        "status": "verified",
+        "host": "iima.ac.in",
+        "evidence": [
+          "The institution-owned homepage identifies Indian Institute of Management Ahmedabad and publishes its academics, admissions, governance, campus and contact navigation.",
+          "Institution-owned programme and admission pages use the iima.ac.in host or clearly linked IIMA subdomains for programme workflows."
+        ]
+      },
+      "verifiedEvidence": [
+        "Programme directory covering Ph.D., MBA, MBA-FABM, MBA-PGPX, blended MBA, analytics diploma, faculty development and executive offerings",
+        "Dated 2026 admission-status and application notices on the official homepage",
+        "Programme-specific official admissions routes",
+        "Official programme fee-source navigation without copying numeric fee values",
+        "Financial-aid, financing and scholarship guidance represented only as programme-specific official routes",
+        "Dedicated accreditation and governance routes",
+        "Campus, library, research-centre, student-life and service routes",
+        "Official Ahmedabad address, general telephone numbers and admissions email"
+      ],
+      "excludedClaims": [
+        "Intake and seat counts",
+        "Numeric fee amounts",
+        "Cut-offs and selection-score thresholds",
+        "Rankings",
+        "Placement rates, recruiter counts, salary figures and outcomes"
+      ],
+      "sourceException": "The official website publishes prominent current ranking and career-outcome material. These volatile values are deliberately excluded from the durable Scholyn institution record.",
+      "sources": [
+        "https://www.iima.ac.in/",
+        "https://www.iima.ac.in/academics",
+        "https://www.iima.ac.in/academics/mba/admissions",
+        "https://www.iima.ac.in/academics/phd/admission",
+        "https://www.iima.ac.in/academics/mba-pgpx/admissions/mba-pgpx-fee-structure",
+        "https://www.iima.ac.in/the-institute/administration/accreditation-and-ranking",
+        "https://www.iima.ac.in/the-institute/campus",
+        "https://www.iima.ac.in/faculty-research/vikram-sarabhai-library",
+        "https://www.iima.ac.in/connect-with-us-IIMA"
+      ]
+    }
+  ],
+  "deferredSources": [
+    {
+      "name": "Maharashtra National Law University Nagpur",
+      "officialHost": "nlunagpur.ac.in",
+      "status": "institution-owned-homepage-unicode-decoding-failure",
+      "executionRule": "Retry the complete institution-owned evidence package. Do not substitute aggregators or secondary pages."
+    }
+  ],
+  "qualityBoundary": "Only institution-owned and official-authority evidence is accepted. No unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes are introduced."
+}
