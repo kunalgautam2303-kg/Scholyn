@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,641
+- source rows: 1,642
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 81
-- reviewed official-page enrichments: 41
+- duplicate source IDs merged: 82
+- reviewed official-page enrichments: 42
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -119,6 +119,7 @@ Current national official-page packs cover:
 19. Indian Institute of Management Ahmedabad.
 20. Mahatma Gandhi University, Nalgonda.
 21. Indian Institute of Management Bangalore.
+22. Indian Institute of Management Amritsar.
 
 Active source exceptions:
 
@@ -135,6 +136,7 @@ Active source exceptions:
 - Gati Shakti Vishwavidyalaya and LNCT University: volatile ranking, placement, offer, salary and outcome claims remain excluded.
 - Guru Gobind Singh Indraprastha University, Himachal Pradesh National Law University, Indian Institute of Management Ahmedabad and Mahatma Gandhi University Nalgonda: unsupported volatile numeric or outcome claims remain excluded.
 - Indian Institute of Management Bangalore: programme-specific financial-aid guidance is not represented as universal scholarship entitlement; ranking and career-outcome material remains excluded from the durable record.
+- Indian Institute of Management Amritsar: institution-owned scholarship and financial-assistance guidance is not represented as universal entitlement; intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
