@@ -1,15 +1,15 @@
 {
   "status": "active-national-college-library-enrichment",
-  "version": "2026-07-12-national-official-page-enrichment-pack-16",
+  "version": "2026-07-12-national-official-page-enrichment-pack-17",
   "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1636,
+    "rawSourceRecords": 1637,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1417,
     "internalOnlyInstitutions": 141,
-    "duplicateSourceIdsMerged": 76,
-    "officialPageEnrichmentRecordsTotal": 36,
+    "duplicateSourceIdsMerged": 77,
+    "officialPageEnrichmentRecordsTotal": 37,
     "latestPackRecords": 1,
     "synchronizedAt": "2026-07-12"
   },
@@ -51,7 +51,7 @@
   "courseEvidenceStatus": {
     "approvedPublicCourses": 0,
     "internalCourseCandidates": 159,
-    "rejectedGenericOrUnsupportedLabels": 204,
+    "rejectedGenericOrUnsupportedLabels": 208,
     "priorityP0": 2,
     "priorityP1": 10,
     "priorityP2": 23,
@@ -64,7 +64,7 @@
     "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
   "officialPageEnrichment": {
-    "status": "active-through-institute-batch-37",
+    "status": "active-through-institute-batch-38",
     "completedPacks": [
       {"name": "AIIMS official-source enrichment packs 1-2", "count": 8, "status": "source-limited-current-official-routes-added"},
       {"name": "National official-page enrichment packs 1-9", "count": 21, "status": "audited"},
@@ -74,7 +74,8 @@
       {"name": "National official-page enrichment pack 13", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-13-audit.json", "institutions": ["lnct-university"]},
       {"name": "National official-page enrichment pack 14", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-14-audit.json", "institutions": ["madhusudan-law-university"]},
       {"name": "National official-page enrichment pack 15", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-15-audit.json", "institutions": ["gujarat-biotechnology-university"]},
-      {"name": "National official-page enrichment pack 16", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-16-audit.json", "institutions": ["gujarat-maritime-university"]}
+      {"name": "National official-page enrichment pack 16", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-16-audit.json", "institutions": ["gujarat-maritime-university"]},
+      {"name": "National official-page enrichment pack 17", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-17-audit.json", "institutions": ["guru-gobind-singh-indraprastha-university"]}
     ]
   },
   "sourceExceptions": [
@@ -86,18 +87,19 @@
     {"name": "Dr. YSR Architecture and Fine Arts University official evidence package", "status": "complete-current-institution-owned-evidence-package-not-retrievable", "executionRule": "Retry the complete institution-owned evidence package; do not substitute aggregators."},
     {"name": "Madhav University official evidence package", "status": "complete-current-institution-owned-evidence-package-not-reliably-retrievable", "executionRule": "Retry the complete institution-owned evidence package; do not substitute aggregators."},
     {"name": "Gujarat Maritime University scholarship source", "status": "dedicated-current-entitlement-page-not-located", "executionRule": "Retain official admission and government-support guidance without inferring universal scholarship entitlement."},
-    {"name": "Gati Shakti Vishwavidyalaya and LNCT University volatile outcome claims", "status": "excluded-from-durable-record", "executionRule": "Do not publish unsupported or volatile ranking, placement, offer, salary or outcome values."}
+    {"name": "Gati Shakti Vishwavidyalaya and LNCT University volatile outcome claims", "status": "excluded-from-durable-record", "executionRule": "Do not publish unsupported or volatile ranking, placement, offer, salary or outcome values."},
+    {"name": "Guru Gobind Singh Indraprastha University placements and outcomes", "status": "current-durable-evidence-not-yet-verified", "executionRule": "Keep volatile placement and outcome claims excluded until verified from current institution-owned evidence."}
   ],
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
     "data/aishe/official-website-status-index.json with data/aishe/official-website-verification-summary.json",
     "data/aishe/enrichment-queue.json",
     "data/institution-overrides*.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-37.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-38.json"
   ],
   "nextBatches": [
     "Continue P0 and P1 exact-match AISHE-to-curated official-page enrichment",
-    "Prioritize Maharashtra National Law University Nagpur and the next evidence-complete single-host candidate after Gujarat Maritime University",
+    "Prioritize Maharashtra National Law University Nagpur and the next evidence-complete single-host candidate after Guru Gobind Singh Indraprastha University",
     "Recheck Madhav University and other deferred institutions only when complete current institution-owned evidence is retrievable",
     "Verify highest-priority single-host website candidates",
     "Resolve shared-host candidates at institution, campus and affiliating-university level",
@@ -113,7 +115,7 @@
     "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
-    "Runtime detail fallback covers institute enrichment packs through batch 37.",
+    "Runtime detail fallback covers institute enrichment packs through batch 38.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
     "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]
