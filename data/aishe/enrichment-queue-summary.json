@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T14:27:39.197Z",
+  "generatedAt": "2026-07-12T16:21:34.422Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 576,
-    "scholarships": 570,
-    "contactOrLocationDetails": 564,
-    "facilities": 562,
-    "nextReviewAt": 562,
-    "officialAdmissionsLink": 553,
-    "admissionProcess": 552,
-    "coursesOrProgrammes": 552,
-    "accreditationOrApproval": 367,
+    "officialFeeSource": 575,
+    "scholarships": 569,
+    "contactOrLocationDetails": 563,
+    "facilities": 561,
+    "nextReviewAt": 561,
+    "officialAdmissionsLink": 552,
+    "admissionProcess": 551,
+    "coursesOrProgrammes": 551,
+    "accreditationOrApproval": 366,
     "officialWebsite": 239
   },
   "finalization": {
@@ -1305,10 +1305,10 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "mahatma-gandhi-university-nalgonda",
-      "curatedName": "Mahatma Gandhi University Nalgonda",
-      "curatedState": "Telangana",
-      "aisheCode": "U-0022",
+      "curatedId": "marwadi-university",
+      "curatedName": "Marwadi University",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-0825",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1331,10 +1331,10 @@
       "nextAction": "Verify current programmes and course pages from the institution or regulator."
     },
     {
-      "curatedId": "marwadi-university",
-      "curatedName": "Marwadi University",
-      "curatedState": "Gujarat",
-      "aisheCode": "U-0825",
+      "curatedId": "medicaps-university",
+      "curatedName": "Medi-Caps University",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-0834",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

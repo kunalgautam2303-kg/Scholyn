@@ -1,17 +1,17 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T14:27:39.197Z",
+  "generatedAt": "2026-07-12T16:21:34.422Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 166,
-    "rejectedLabels": 214,
+    "candidates": 179,
+    "rejectedLabels": 222,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 24,
-    "priorityP3": 130,
-    "namedCourseCandidates": 137,
-    "degreeFamilyCandidates": 20,
+    "priorityP2": 25,
+    "priorityP3": 142,
+    "namedCourseCandidates": 143,
+    "degreeFamilyCandidates": 27,
     "combinedDegreeFamilyCandidates": 9
   },
   "publicationBoundary": {
@@ -43,6 +43,16 @@
       "priorityScore": 105
     },
     {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "specificity": "named-course",
+      "institutionCount": 7,
+      "evidenceCount": 7,
+      "verifiedWebsiteCount": 7,
+      "priorityTier": "P1",
+      "priorityScore": 98
+    },
+    {
       "id": "bachelor-of-technology",
       "name": "Bachelor of Technology",
       "specificity": "named-course",
@@ -55,16 +65,6 @@
     {
       "id": "bsc-hons-nursing",
       "name": "BSc (Hons) Nursing",
-      "specificity": "named-course",
-      "institutionCount": 6,
-      "evidenceCount": 6,
-      "verifiedWebsiteCount": 6,
-      "priorityTier": "P1",
-      "priorityScore": 93
-    },
-    {
-      "id": "master-of-business-administration",
-      "name": "Master of Business Administration",
       "specificity": "named-course",
       "institutionCount": 6,
       "evidenceCount": 6,
@@ -183,6 +183,16 @@
       "priorityScore": 60
     },
     {
+      "id": "master-of-computer-applications",
+      "name": "Master of Computer Applications",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "priorityTier": "P2",
+      "priorityScore": 60
+    },
+    {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
       "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
       "specificity": "named-course",
@@ -263,8 +273,8 @@
       "priorityScore": 47
     },
     {
-      "id": "master-of-computer-applications",
-      "name": "Master of Computer Applications",
+      "id": "master-of-commerce",
+      "name": "Master of Commerce",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-business-administration-honours",
       "name": "Bachelor of Business Administration (Honours)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-business-administration-and-bachelor-of-laws",
-      "name": "Bachelor of Business Administration and Bachelor of Laws",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

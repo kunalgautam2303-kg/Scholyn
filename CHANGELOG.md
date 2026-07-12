@@ -4,24 +4,28 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 19 for Indian Institute of Management Ahmedabad using institution-owned `iima.ac.in` programme, 2026 admission-status, admission, fee-source, financial-aid, accreditation, campus, library and contact routes only.
-- Verified exact AISHE match `U-1016` and preserved the existing `iim-ahmedabad` canonical identity.
-- Recorded Maharashtra National Law University Nagpur as deferred because its institution-owned homepage currently fails direct retrieval with a Unicode decoding error; no secondary or aggregator source was substituted.
-- Added current programme-family, admission, fee-source, financial-aid, accreditation, facility and contact context without copying unsupported numeric or volatile values.
-- Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 40.
-- Updated the institution source count to 1,639 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 39 and duplicate source rows merged into canonical identities to 79.
+- Added national official-page enrichment pack 20 for Mahatma Gandhi University, Nalgonda using institution-owned `mguniversity.ac.in` programme, admissions, fee-source, scholarship-support, accreditation, facility and contact routes only.
+- Verified exact AISHE match `U-0022` and preserved the existing `mahatma-gandhi-university-nalgonda` canonical identity.
+- Kept older explanatory CPGET references distinct from the current admission cycle and did not infer current admission dates or numeric claims from older material.
+- Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion, volatile-claim exclusion and runtime fallback.
+- Advanced institute runtime fallback through batch 41.
+- Updated the institution source count to 1,640 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 40 and duplicate source rows merged into canonical identities to 80.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Internal course candidates increased to 166; rejected generic or unsupported labels increased to 214. Candidate priorities are P0 2, P1 10, P2 24 and P3 130. Candidate pages and sitemap entries remain zero.
+- Internal course candidates increased to 179; rejected generic or unsupported labels increased to 222. Candidate priorities are P0 2, P1 10, P2 25 and P3 142. Named-course candidates are 143, degree-family candidates are 27 and combined degree-family candidates are 9. Candidate pages and sitemap entries remain zero.
 - Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
-- Retained programme-specific financial-aid routes only as official guidance and did not infer universal scholarship entitlement.
+- Linked scholarship support only through institution-owned IQAC resources and the official Telangana ePASS route without inferring entitlement.
+
+### Earlier Pack 19 work
+
+- Added national official-page enrichment pack 19 for Indian Institute of Management Ahmedabad using institution-owned `iima.ac.in` programme, 2026 admission-status, admission, fee-source, financial-aid, accreditation, campus, library and contact routes only.
+- Advanced institute runtime fallback through batch 40.
+- Pack 19 established 1,639 source rows, 79 merged duplicate source identities, 39 reviewed official-page enrichments and 166 internal course candidates before Pack 20.
 
 ### Earlier Pack 18 work
 
 - Added national official-page enrichment pack 18 for Himachal Pradesh National Law University using institution-owned `hpnlu.ac.in` programme, 2026–27 admission, fee-source, scholarship, recognition, facility and contact routes only.
 - Advanced institute runtime fallback through batch 39.
-- Pack 18 established 1,638 source rows, 78 merged duplicate source identities, 38 reviewed official-page enrichments and 160 internal course candidates before Pack 19.
 
 ### Earlier Pack 17 work
 

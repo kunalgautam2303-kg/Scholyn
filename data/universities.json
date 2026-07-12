@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-12T14:27:39.197Z",
+    "generatedAt": "2026-07-12T16:21:34.422Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -69,6 +69,7 @@
       "institution-overrides-institutes-batch-38.json",
       "institution-overrides-institutes-batch-39.json",
       "institution-overrides-institutes-batch-40.json",
+      "institution-overrides-institutes-batch-41.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -181,6 +182,7 @@
       "madhusudan-law-university",
       "mahamaya-rajkiya-allopathic-medical-college-ambedkar-nagar",
       "maharani-laxmi-bai-medical-college-jhansi",
+      "mahatma-gandhi-university-nalgonda",
       "rani-durgavati-medical-college-banda",
       "school-of-planning-and-architecture-bhopal",
       "school-of-planning-and-architecture-vijayawada",
@@ -29206,7 +29208,8 @@
       "id": "mahatma-gandhi-university-nalgonda",
       "name": "Mahatma Gandhi University Nalgonda",
       "aliases": [
-        "MGU Nalgonda"
+        "MGU Nalgonda",
+        "Mahatma Gandhi University Telangana"
       ],
       "type": "State University",
       "category": "Public State University",
@@ -29227,9 +29230,109 @@
         "University Admission Process",
         "Telangana entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Mahatma Gandhi University Nalgonda Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "MGU Nalgonda Academics, Admissions and Student Services",
+      "admissionsWebsite": "https://mguniversity.ac.in/directorateOfadmissions",
+      "admissionsWebsiteLabel": "MGU Nalgonda Directorate of Admissions",
+      "feeSource": "https://mguniversity.ac.in/directorateOfadmissions",
+      "programs": [
+        "M.A. English",
+        "M.A. Economics",
+        "M.A. Social Work",
+        "M.A. Telugu",
+        "M.A. History",
+        "M.A. Psychology",
+        "Master of Business Administration",
+        "Tourism and Travel Management",
+        "Five-Year Integrated MBA",
+        "Master of Commerce",
+        "M.Sc. Botany",
+        "M.Sc. Biochemistry",
+        "M.Sc. Biotechnology",
+        "M.Sc. Chemistry",
+        "M.Sc. Geology",
+        "M.Sc. Mathematics",
+        "M.Sc. Physics",
+        "Five-Year Integrated M.Sc. Pharmaceutical Chemistry",
+        "Master of Computer Applications",
+        "B.Tech. Computer Science and Engineering",
+        "B.Tech. Electronics and Communication Engineering",
+        "B.Tech. Electrical and Electronics Engineering",
+        "LL.B. and LL.M. where currently notified",
+        "Ph.D. programmes where currently notified"
+      ],
+      "admissionProcess": "The university publishes a Directorate of Admissions route and states that postgraduate admissions are coordinated through the applicable Telangana common postgraduate admission process, while undergraduate routes use Degree Online Services Telangana where applicable. Applicants must verify the current programme, eligibility, entrance route, counselling schedule, documents, fee schedule and deadlines through the latest university and official state admission pages before applying.",
+      "scholarships": [
+        "The university links Telangana ePASS and publishes scholarship information through its institution-owned IQAC resources.",
+        "Applicants must verify the current scheme, category, income, academic, document and deadline requirements through the latest university and Government of Telangana sources. No universal entitlement is inferred."
+      ],
+      "accreditation": [
+        "The institution-owned website states that Mahatma Gandhi University Nalgonda is re-accredited with B+ grade by NAAC.",
+        "The university publishes IQAC, NAAC-cycle, AQAR, academic-audit, mandatory-disclosure and regulatory-body routes. Programme-specific approval must be checked against the current applicable authority."
+      ],
+      "facilities": [
+        "University library and digital-resource services",
+        "Health centre",
+        "Sports and academic infrastructure",
+        "Student hostels",
+        "Conference and seminar halls",
+        "Laboratories and teaching facilities across university colleges",
+        "NCC, NSS, student welfare, grievance and anti-ragging support",
+        "Institute-industry connection, competitive-examination coaching and student support cells"
+      ],
+      "contact": {
+        "phone": "+91-9948361250, +91-9700335526",
+        "email": "registrarmgu2007@gmail.com",
+        "address": "Mahatma Gandhi University, Anneparthy, Nalgonda, Telangana 508254, India",
+        "sourceUrl": "https://mguniversity.ac.in/contact"
+      },
+      "officialLinks": [
+        {
+          "name": "University Home",
+          "url": "https://mguniversity.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Programmes Offered",
+          "url": "https://mguniversity.ac.in/Programmes",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Directorate of Admissions",
+          "url": "https://mguniversity.ac.in/directorateOfadmissions",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "IQAC and Accreditation Resources",
+          "url": "https://mguniversity.ac.in/iqacpage",
+          "sourceType": "official-accreditation-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://mguniversity.ac.in/library",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Hostels",
+          "url": "https://mguniversity.ac.in/hostels",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://mguniversity.ac.in/contact",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Telangana ePASS",
+          "url": "https://telanganaepass.cgg.gov.in/",
+          "sourceType": "official-government-scholarship-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "mahatma-jyotiba-phule-rohilkhand-university",

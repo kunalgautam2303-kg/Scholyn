@@ -1,15 +1,15 @@
 {
   "status": "active-national-college-library-enrichment",
-  "version": "2026-07-12-national-official-page-enrichment-pack-19",
+  "version": "2026-07-12-national-official-page-enrichment-pack-20",
   "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1639,
+    "rawSourceRecords": 1640,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1417,
     "internalOnlyInstitutions": 141,
-    "duplicateSourceIdsMerged": 79,
-    "officialPageEnrichmentRecordsTotal": 39,
+    "duplicateSourceIdsMerged": 80,
+    "officialPageEnrichmentRecordsTotal": 40,
     "latestPackRecords": 1,
     "synchronizedAt": "2026-07-12"
   },
@@ -50,21 +50,21 @@
   },
   "courseEvidenceStatus": {
     "approvedPublicCourses": 0,
-    "internalCourseCandidates": 166,
-    "rejectedGenericOrUnsupportedLabels": 214,
+    "internalCourseCandidates": 179,
+    "rejectedGenericOrUnsupportedLabels": 222,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 24,
-    "priorityP3": 130,
-    "namedCourseCandidates": 137,
-    "degreeFamilyCandidates": 20,
+    "priorityP2": 25,
+    "priorityP3": 142,
+    "namedCourseCandidates": 143,
+    "degreeFamilyCandidates": 27,
     "combinedDegreeFamilyCandidates": 9,
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0,
     "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
   "officialPageEnrichment": {
-    "status": "active-through-institute-batch-40",
+    "status": "active-through-institute-batch-41",
     "completedPacks": [
       {"name": "AIIMS official-source enrichment packs 1-2", "count": 8, "status": "source-limited-current-official-routes-added"},
       {"name": "National official-page enrichment packs 1-9", "count": 21, "status": "audited"},
@@ -77,7 +77,8 @@
       {"name": "National official-page enrichment pack 16", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-16-audit.json", "institutions": ["gujarat-maritime-university"]},
       {"name": "National official-page enrichment pack 17", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-17-audit.json", "institutions": ["guru-gobind-singh-indraprastha-university"]},
       {"name": "National official-page enrichment pack 18", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-18-audit.json", "institutions": ["himachal-pradesh-national-law-university"]},
-      {"name": "National official-page enrichment pack 19", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-19-audit.json", "institutions": ["iim-ahmedabad"]}
+      {"name": "National official-page enrichment pack 19", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-19-audit.json", "institutions": ["iim-ahmedabad"]},
+      {"name": "National official-page enrichment pack 20", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-20-audit.json", "institutions": ["mahatma-gandhi-university-nalgonda"]}
     ]
   },
   "sourceExceptions": [
@@ -93,19 +94,20 @@
     {"name": "Gati Shakti Vishwavidyalaya and LNCT University volatile outcome claims", "status": "excluded-from-durable-record", "executionRule": "Do not publish unsupported or volatile ranking, placement, offer, salary or outcome values."},
     {"name": "Guru Gobind Singh Indraprastha University placements and outcomes", "status": "current-durable-evidence-not-yet-verified", "executionRule": "Keep volatile placement and outcome claims excluded until verified from current institution-owned evidence."},
     {"name": "Himachal Pradesh National Law University volatile admission and outcome claims", "status": "excluded-from-durable-record", "executionRule": "Retain official source routes without copying intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes."},
-    {"name": "Indian Institute of Management Ahmedabad volatile ranking and outcome claims", "status": "excluded-from-durable-record", "executionRule": "Retain official programme, admission, fee-source, aid, accreditation, facility and contact routes without copying rankings, placement rates, salaries or outcomes."}
+    {"name": "Indian Institute of Management Ahmedabad volatile ranking and outcome claims", "status": "excluded-from-durable-record", "executionRule": "Retain official programme, admission, fee-source, aid, accreditation, facility and contact routes without copying rankings, placement rates, salaries or outcomes."},
+    {"name": "Mahatma Gandhi University Nalgonda current-cycle and volatile claims", "status": "source-limited-and-excluded-from-durable-record", "executionRule": "Do not represent older CPGET explanatory material as the current cycle and do not publish unsupported intake, seats, numeric fees, cut-offs, rankings, placements, salaries or outcomes."}
   ],
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
     "data/aishe/official-website-status-index.json with data/aishe/official-website-verification-summary.json",
     "data/aishe/enrichment-queue.json",
     "data/institution-overrides*.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-40.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-41.json"
   ],
   "nextBatches": [
     "Continue P0 and P1 exact-match AISHE-to-curated official-page enrichment",
     "Retry Maharashtra National Law University Nagpur only when its institution-owned site is reliably retrievable",
-    "Prioritize Mahatma Gandhi University Nalgonda and the next evidence-complete single-host candidate after Indian Institute of Management Ahmedabad",
+    "Prioritize the next evidence-complete single-host candidate after Mahatma Gandhi University Nalgonda",
     "Recheck Madhav University and other deferred institutions only when complete current institution-owned evidence is retrievable",
     "Verify highest-priority single-host website candidates",
     "Resolve shared-host candidates at institution, campus and affiliating-university level",
@@ -121,7 +123,7 @@
     "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
-    "Runtime detail fallback covers institute enrichment packs through batch 40.",
+    "Runtime detail fallback covers institute enrichment packs through batch 41.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
     "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]

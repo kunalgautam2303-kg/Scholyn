@@ -1,0 +1,72 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": "national-official-page-enrichment-pack-20",
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "recordCount": 1,
+  "institutions": [
+    {
+      "id": "mahatma-gandhi-university-nalgonda",
+      "name": "Mahatma Gandhi University Nalgonda",
+      "identityControl": {
+        "result": "existing-canonical-identity-reused",
+        "evidence": [
+          "Existing Scholyn identity in data/institution-overrides-universities-batch-20.json",
+          "Exact institution-owned host match: mguniversity.ac.in",
+          "Nalgonda, Telangana identity and official contact address"
+        ],
+        "newIdentityCreated": false
+      },
+      "officialSourceOwnership": {
+        "verifiedHost": "mguniversity.ac.in",
+        "institutionOwnedRoutes": [
+          "https://mguniversity.ac.in/",
+          "https://mguniversity.ac.in/Programmes",
+          "https://mguniversity.ac.in/directorateOfadmissions",
+          "https://mguniversity.ac.in/iqacpage",
+          "https://mguniversity.ac.in/library",
+          "https://mguniversity.ac.in/hostels",
+          "https://mguniversity.ac.in/contact"
+        ],
+        "officialAuthorityRoutes": [
+          "https://telanganaepass.cgg.gov.in/",
+          "https://dost.cgg.gov.in/"
+        ],
+        "aggregatorsUsed": []
+      },
+      "evidenceCoverage": {
+        "programmes": "verified from the institution-owned Programmes Offered page",
+        "admissions": "verified from the institution-owned Directorate of Admissions page and official Telangana admission routes where applicable",
+        "feeSource": "official admissions navigation retained; no current universal numeric fee schedule copied",
+        "scholarships": "institution-owned IQAC scholarship-information route and Telangana ePASS authority route retained without inferring entitlement",
+        "accreditation": "institution-owned homepage and IQAC/NAAC-cycle routes retained; volatile rankings excluded",
+        "facilities": "institution-owned library, hostel, health, sports, infrastructure and student-support routes",
+        "contacts": "institution-owned contact page",
+        "reviewControls": "lastVerifiedAt 2026-07-12 and nextReviewAt 2027-01-12"
+      },
+      "sourceExceptions": [
+        "The Directorate of Admissions page contains older explanatory references to CPGET 2022; Scholyn retains the current official admission route but does not represent those older dates as the current cycle.",
+        "A current universal programme-level fee schedule was not confirmed on a dedicated institution-owned page; no numeric fee value is published.",
+        "The official contact page publishes a Gmail registrar address; it is retained only because it is displayed on the institution-owned contact page.",
+        "Programme-specific regulator approval must be checked against the applicable current authority before publishing approval claims."
+      ],
+      "excludedClaims": [
+        "intake",
+        "seats",
+        "numeric fees",
+        "cut-offs",
+        "rankings",
+        "placement rates",
+        "salaries",
+        "outcomes"
+      ]
+    }
+  ],
+  "publicationControls": {
+    "aisheOnlyIdentitiesRemainRegistryOnly": true,
+    "newAisheOnlyPublicPages": 0,
+    "newAisheOnlySitemapEntries": 0,
+    "aggregatorEvidenceProhibited": true,
+    "volatileClaimsProhibited": true
+  }
+}

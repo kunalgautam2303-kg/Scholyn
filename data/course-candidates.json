@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T14:27:39.197Z",
+    "generatedAt": "2026-07-12T16:21:34.422Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 166,
+    "candidateCount": 179,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -319,6 +319,122 @@
       ]
     },
     {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "aliases": [
+        "Master of Business Administration programmes"
+      ],
+      "normalizedKey": "master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 7,
+      "evidenceCount": 7,
+      "verifiedWebsiteCount": 7,
+      "sourceUrlCount": 7,
+      "sourceUrls": [
+        "https://acu.edu.in/",
+        "https://ahduni.edu.in/",
+        "https://astu.ac.in/",
+        "https://dtu.ac.in/",
+        "https://mguniversity.ac.in/",
+        "https://www.asbm.ac.in/",
+        "https://www.bmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adichunchanagiri-university",
+          "name": "Adichunchanagiri University",
+          "state": "Karnataka",
+          "city": "Mandya",
+          "type": "State Private University",
+          "sourceUrl": "https://acu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "ahmedabad-university",
+          "name": "Ahmedabad University",
+          "state": "Gujarat",
+          "city": "Ahmedabad",
+          "type": "State Private University",
+          "sourceUrl": "https://ahduni.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "bml-munjal-university",
+          "name": "BML Munjal University",
+          "state": "Haryana",
+          "city": "Gurugram",
+          "type": "State Private University",
+          "sourceUrl": "https://www.bmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "delhi-technological-university",
+          "name": "Delhi Technological University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dtu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 98,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-technology",
       "name": "Bachelor of Technology",
       "aliases": [
@@ -501,111 +617,6 @@
           "sourceUrl": "https://www.aiimsraipur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 93,
-      "priorityTier": "P1",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "master-of-business-administration",
-      "name": "Master of Business Administration",
-      "aliases": [
-        "Master of Business Administration programmes"
-      ],
-      "normalizedKey": "master of business administration",
-      "specificity": "named-course",
-      "institutionCount": 6,
-      "evidenceCount": 6,
-      "verifiedWebsiteCount": 6,
-      "sourceUrlCount": 6,
-      "sourceUrls": [
-        "https://acu.edu.in/",
-        "https://ahduni.edu.in/",
-        "https://astu.ac.in/",
-        "https://dtu.ac.in/",
-        "https://www.asbm.ac.in/",
-        "https://www.bmu.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "adichunchanagiri-university",
-          "name": "Adichunchanagiri University",
-          "state": "Karnataka",
-          "city": "Mandya",
-          "type": "State Private University",
-          "sourceUrl": "https://acu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "ahmedabad-university",
-          "name": "Ahmedabad University",
-          "state": "Gujarat",
-          "city": "Ahmedabad",
-          "type": "State Private University",
-          "sourceUrl": "https://ahduni.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
-          "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "assam-science-and-technology-university",
-          "name": "Assam Science and Technology University",
-          "state": "Assam",
-          "city": "Guwahati",
-          "type": "State University",
-          "sourceUrl": "https://astu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "bml-munjal-university",
-          "name": "BML Munjal University",
-          "state": "Haryana",
-          "city": "Gurugram",
-          "type": "State Private University",
-          "sourceUrl": "https://www.bmu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        },
-        {
-          "id": "delhi-technological-university",
-          "name": "Delhi Technological University",
-          "state": "Delhi",
-          "city": "New Delhi",
-          "type": "State University",
-          "sourceUrl": "https://dtu.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
         }
       ],
       "priorityScore": 93,
@@ -1618,6 +1629,76 @@
       ]
     },
     {
+      "id": "master-of-computer-applications",
+      "name": "Master of Computer Applications",
+      "aliases": [],
+      "normalizedKey": "master of computer applications",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://astu.ac.in/",
+        "https://mguniversity.ac.in/",
+        "https://www.asbm.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "asbm-university",
+          "name": "ASBM University",
+          "state": "Odisha",
+          "city": "Bhubaneswar",
+          "type": "State Private University",
+          "sourceUrl": "https://www.asbm.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "assam-science-and-technology-university",
+          "name": "Assam Science and Technology University",
+          "state": "Assam",
+          "city": "Guwahati",
+          "type": "State University",
+          "sourceUrl": "https://astu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-11"
+        },
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
       "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
       "aliases": [
@@ -2098,17 +2179,17 @@
       ]
     },
     {
-      "id": "master-of-computer-applications",
-      "name": "Master of Computer Applications",
+      "id": "master-of-commerce",
+      "name": "Master of Commerce",
       "aliases": [],
-      "normalizedKey": "master of computer applications",
+      "normalizedKey": "master of commerce",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
       "verifiedWebsiteCount": 2,
       "sourceUrlCount": 2,
       "sourceUrls": [
-        "https://astu.ac.in/",
+        "https://mguniversity.ac.in/",
         "https://www.asbm.ac.in/"
       ],
       "institutions": [
@@ -2123,14 +2204,14 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
-          "id": "assam-science-and-technology-university",
-          "name": "Assam Science and Technology University",
-          "state": "Assam",
-          "city": "Guwahati",
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
           "type": "State University",
-          "sourceUrl": "https://astu.ac.in/",
+          "sourceUrl": "https://mguniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 47,
@@ -5512,6 +5593,156 @@
       ]
     },
     {
+      "id": "btech-computer-science-and-engineering",
+      "name": "BTech. Computer Science and Engineering",
+      "aliases": [
+        "B.Tech. Computer Science and Engineering"
+      ],
+      "normalizedKey": "btech computer science and engineering",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "btech-electrical-and-electronics-engineering",
+      "name": "BTech. Electrical and Electronics Engineering",
+      "aliases": [
+        "B.Tech. Electrical and Electronics Engineering"
+      ],
+      "normalizedKey": "btech electrical and electronics engineering",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "btech-electronics-and-communication-engineering",
+      "name": "BTech. Electronics and Communication Engineering",
+      "aliases": [
+        "B.Tech. Electronics and Communication Engineering"
+      ],
+      "normalizedKey": "btech electronics and communication engineering",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "certificate-course-in-medical-research",
       "name": "Certificate Course in Medical Research",
       "aliases": [],
@@ -5944,6 +6175,104 @@
       ]
     },
     {
+      "id": "five-year-integrated-mba",
+      "name": "Five-Year Integrated MBA",
+      "aliases": [],
+      "normalizedKey": "five year integrated mba",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "five-year-integrated-msc-pharmaceutical-chemistry",
+      "name": "Five-Year Integrated MSc. Pharmaceutical Chemistry",
+      "aliases": [
+        "Five-Year Integrated M.Sc. Pharmaceutical Chemistry"
+      ],
+      "normalizedKey": "five year integrated msc pharmaceutical chemistry",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "integrated-bachelor-of-business-administration-and-master-of-business-administration",
       "name": "Integrated Bachelor of Business Administration and Master of Business Administration",
       "aliases": [],
@@ -6350,54 +6679,6 @@
           "city": "Gurugram",
           "type": "State Private University",
           "sourceUrl": "https://www.bmu.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "master-of-commerce",
-      "name": "Master of Commerce",
-      "aliases": [],
-      "normalizedKey": "master of commerce",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://www.asbm.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "asbm-university",
-          "name": "ASBM University",
-          "state": "Odisha",
-          "city": "Bhubaneswar",
-          "type": "State Private University",
-          "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
         }
@@ -7598,6 +7879,56 @@
       ]
     },
     {
+      "id": "phd-programmes-where-currently-notified",
+      "name": "PhD. programmes where currently notified",
+      "aliases": [
+        "Ph.D. programmes where currently notified"
+      ],
+      "normalizedKey": "phd programmes where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "post-basic-bachelor-of-science-in-nursing",
       "name": "Post Basic Bachelor of Science in Nursing",
       "aliases": [],
@@ -8690,6 +9021,356 @@
           "sourceUrl": "https://aiimsnagpur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-biochemistry",
+      "name": "MSc. Biochemistry",
+      "aliases": [
+        "M.Sc. Biochemistry"
+      ],
+      "normalizedKey": "msc biochemistry",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-biotechnology",
+      "name": "MSc. Biotechnology",
+      "aliases": [
+        "M.Sc. Biotechnology"
+      ],
+      "normalizedKey": "msc biotechnology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-botany",
+      "name": "MSc. Botany",
+      "aliases": [
+        "M.Sc. Botany"
+      ],
+      "normalizedKey": "msc botany",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-chemistry",
+      "name": "MSc. Chemistry",
+      "aliases": [
+        "M.Sc. Chemistry"
+      ],
+      "normalizedKey": "msc chemistry",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-geology",
+      "name": "MSc. Geology",
+      "aliases": [
+        "M.Sc. Geology"
+      ],
+      "normalizedKey": "msc geology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-mathematics",
+      "name": "MSc. Mathematics",
+      "aliases": [
+        "M.Sc. Mathematics"
+      ],
+      "normalizedKey": "msc mathematics",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-physics",
+      "name": "MSc. Physics",
+      "aliases": [
+        "M.Sc. Physics"
+      ],
+      "normalizedKey": "msc physics",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 23,
