@@ -41,10 +41,10 @@ Reviewed official-page batches currently enrich 42 existing canonical institutio
 ## Course data layers
 
 - Approved public courses: 0
-- Internal draft candidates: 179
-- Rejected generic or unsupported labels: 222
-- Candidate priorities: P0 2, P1 10, P2 25, P3 142
-- Named-course candidates: 143
+- Internal draft candidates: 189
+- Rejected generic or unsupported labels: 223
+- Candidate priorities: P0 2, P1 10, P2 25, P3 152
+- Named-course candidates: 153
 - Degree-family candidates: 27
 - Combined degree-family candidates: 9
 - Candidate pages: 0
