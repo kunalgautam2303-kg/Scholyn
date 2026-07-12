@@ -30,21 +30,21 @@ Module status is maintained in `ROADMAP.md`.
 
 Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,638 source rows. The public master contains 1,417 records and 141 remain internal-only. Seventy-eight duplicate source rows are merged into canonical identities.
+1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,639 source rows. The public master contains 1,417 records and 141 remain internal-only. Seventy-nine duplicate source rows are merged into canonical identities.
 2. **AISHE registry search** — 71,841 official directory identities available through a worker-powered search. AISHE-only results do not create entity pages or enter sitemaps.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
-Reviewed official-page batches currently enrich 38 existing canonical institutions without creating duplicate identities. National pack 18 adds Himachal Pradesh National Law University using institution-owned `hpnlu.ac.in` programme, 2026–27 admission, fee-source, scholarship, recognition, facility and contact routes only.
+Reviewed official-page batches currently enrich 39 existing canonical institutions without creating duplicate identities. National pack 19 adds Indian Institute of Management Ahmedabad using institution-owned `iima.ac.in` programme, 2026 admission-status, admissions, fee-source, financial-aid, accreditation, campus, library and contact routes only.
 
 ## Course data layers
 
 - Approved public courses: 0
-- Internal draft candidates: 160
-- Rejected generic or unsupported labels: 211
-- Candidate priorities: P0 2, P1 10, P2 24, P3 124
-- Named-course candidates: 131
+- Internal draft candidates: 166
+- Rejected generic or unsupported labels: 214
+- Candidate priorities: P0 2, P1 10, P2 24, P3 130
+- Named-course candidates: 137
 - Degree-family candidates: 20
 - Combined degree-family candidates: 9
 - Candidate pages: 0
