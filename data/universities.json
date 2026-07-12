@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-12T07:19:23.907Z",
+    "generatedAt": "2026-07-12T11:49:36.069Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -67,6 +67,7 @@
       "institution-overrides-institutes-batch-36.json",
       "institution-overrides-institutes-batch-37.json",
       "institution-overrides-institutes-batch-38.json",
+      "institution-overrides-institutes-batch-39.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -171,6 +172,7 @@
       "gujarat-biotechnology-university",
       "gujarat-maritime-university",
       "guru-gobind-singh-indraprastha-university",
+      "himachal-pradesh-national-law-university",
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
       "lnct-university",
@@ -21388,7 +21390,8 @@
       "id": "himachal-pradesh-national-law-university",
       "name": "Himachal Pradesh National Law University",
       "aliases": [
-        "HPNLU Shimla"
+        "HPNLU Shimla",
+        "HPNLU"
       ],
       "type": "National Law University",
       "category": "NLU",
@@ -21405,9 +21408,108 @@
         "CLAT",
         "University Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Himachal Pradesh National Law University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "HPNLU Academics, Admissions and Student Services",
+      "admissionsWebsite": "https://hpnlu.ac.in/page.aspx?page=87",
+      "admissionsWebsiteLabel": "HPNLU Admissions",
+      "feeSource": "https://hpnlu.ac.in/page.aspx?page=42",
+      "programs": [
+        "B.A. LL.B. (Honours)",
+        "B.B.A. LL.B. (Honours)",
+        "LL.M.",
+        "MBA in Corporate Law where currently notified",
+        "Ph.D. in Law where currently notified"
+      ],
+      "admissionProcess": "HPNLU publishes programme pages, admission notices, prospectus and fee-source routes on its institution-owned website. The official site displayed current 2026-27 admission-cycle notices, including fresh-batch closure, vacant-seat merit lists, fee-refund guidance and newly admitted student notices during review. Applicants must verify the current CLAT or university-notified route, eligibility, documents, programme availability, fee schedule and deadlines directly from the latest official notice before applying.",
+      "scholarships": [
+        "The university publishes a dedicated scholarship route and socio-economically disadvantaged group and equal-opportunity support pages.",
+        "Students must verify the applicable scheme, eligibility, documents and current deadline through the university's current official notices. No universal entitlement is inferred."
+      ],
+      "accreditation": [
+        "The university publishes dedicated recognition and approval information on its institution-owned website.",
+        "Programme-specific recognition and approval must be rechecked through the relevant current official authority and admission material."
+      ],
+      "facilities": [
+        "Library with print, digital, research-support and web-OPAC services",
+        "Sports and gym facilities",
+        "Health and wellness centre and student counselling",
+        "NCC, NSS, legal-aid, student-enrichment and incubation activities",
+        "Facilities and support routes for differently abled students",
+        "Anti-ragging, grievance, equal-opportunity, SEDG and internal-complaints mechanisms"
+      ],
+      "contact": {
+        "phone": "0177-2779802, 0177-2779803",
+        "email": "registrar@hpnlu.ac.in",
+        "address": "Himachal Pradesh National Law University, Ghandal, Shimla-Mandi National Highway, Shimla District, Himachal Pradesh, India",
+        "sourceUrl": "https://hpnlu.ac.in/contact.aspx"
+      },
+      "officialLinks": [
+        {
+          "name": "University Home",
+          "url": "https://hpnlu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://hpnlu.ac.in/page.aspx?page=87",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Fee Structure",
+          "url": "https://hpnlu.ac.in/page.aspx?page=42",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "B.A. LL.B. Programme",
+          "url": "https://hpnlu.ac.in/page.aspx?page=7",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "B.B.A. LL.B. Programme",
+          "url": "https://hpnlu.ac.in/page.aspx?page=8",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "LL.M. Programme",
+          "url": "https://hpnlu.ac.in/page.aspx?page=9",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "MBA Programme",
+          "url": "https://hpnlu.ac.in/page.aspx?page=86",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Ph.D. Law",
+          "url": "https://hpnlu.ac.in/page.aspx?page=85",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Recognitions and Approvals",
+          "url": "https://hpnlu.ac.in/page.aspx?page=102",
+          "sourceType": "official-recognition-page"
+        },
+        {
+          "name": "Scholarship",
+          "url": "https://hpnlu.ac.in/page.aspx?page=83",
+          "sourceType": "official-scholarship-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://hpnlu.ac.in/page.aspx?page=23",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://hpnlu.ac.in/contact.aspx",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "himachal-pradesh-technical-university",

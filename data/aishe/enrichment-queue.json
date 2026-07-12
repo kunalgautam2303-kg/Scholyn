@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T07:19:23.907Z",
+  "generatedAt": "2026-07-12T11:49:36.069Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -23,8 +23,8 @@
     "unmatchedCuratedRecords": 628,
     "publicMatchedRecords": 601,
     "priorityP0": 136,
-    "priorityP1": 460,
-    "priorityP2": 5,
+    "priorityP1": 459,
+    "priorityP2": 6,
     "priorityP3": 0,
     "ambiguousQueueEntries": 177
   },
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 578,
-    "scholarships": 572,
-    "contactOrLocationDetails": 566,
-    "facilities": 564,
-    "nextReviewAt": 564,
-    "officialAdmissionsLink": 555,
-    "admissionProcess": 554,
-    "coursesOrProgrammes": 554,
-    "accreditationOrApproval": 369,
+    "officialFeeSource": 577,
+    "scholarships": 571,
+    "contactOrLocationDetails": 565,
+    "facilities": 563,
+    "nextReviewAt": 563,
+    "officialAdmissionsLink": 554,
+    "admissionProcess": 553,
+    "coursesOrProgrammes": 553,
+    "accreditationOrApproval": 368,
     "officialWebsite": 239
   },
   "matched": [
@@ -6749,41 +6749,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.hnlu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "medium-high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 166,
-      "priorityTier": "P1",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "himachal-pradesh-national-law-university",
-      "curatedName": "Himachal Pradesh National Law University",
-      "curatedState": "Himachal Pradesh",
-      "curatedType": "National Law University",
-      "public": true,
-      "aisheCode": "U-1035",
-      "aisheName": "HIMACHAL PRADESH NATIONAL LAW UNIVERSITY SHIMLA",
-      "aisheState": "Himachal Pradesh",
-      "aisheDistrict": "Shimla",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.hpnlu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -20856,6 +20821,32 @@
       "priorityScore": 136,
       "priorityTier": "P2",
       "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "himachal-pradesh-national-law-university",
+      "curatedName": "Himachal Pradesh National Law University",
+      "curatedState": "Himachal Pradesh",
+      "curatedType": "National Law University",
+      "public": true,
+      "aisheCode": "U-1035",
+      "aisheName": "HIMACHAL PRADESH NATIONAL LAW UNIVERSITY SHIMLA",
+      "aisheState": "Himachal Pradesh",
+      "aisheDistrict": "Shimla",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.hpnlu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "medium-high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 120,
+      "priorityTier": "P2",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
     },
     {
       "curatedId": "uid-gandhinagar",

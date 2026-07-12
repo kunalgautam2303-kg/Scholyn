@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-12T07:19:24.168Z",
+  "generatedAt": "2026-07-12T11:49:36.337Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 100,
-  "rawSourceRecordCount": 1637,
+  "sourceFileCount": 101,
+  "rawSourceRecordCount": 1638,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1417,
   "internalOnlyMasterRecordCount": 141,
-  "duplicateIdCount": 77,
+  "duplicateIdCount": 78,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -578,6 +578,15 @@
       "batch": 38
     },
     {
+      "file": "institution-overrides-institutes-batch-39.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-18",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 39
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -1017,8 +1026,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 25,
-    "source-limited": 1346
+    "official-source-enriched": 26,
+    "source-limited": 1345
   },
   "byIndexableFlag": {
     "public": 1417,
@@ -1472,6 +1481,13 @@
       "sources": [
         "institution-overrides-universities-batch-8.json",
         "institution-overrides-institutes-batch-38.json"
+      ]
+    },
+    {
+      "id": "himachal-pradesh-national-law-university",
+      "sources": [
+        "institution-overrides-universities-batch-7.json",
+        "institution-overrides-institutes-batch-39.json"
       ]
     },
     {

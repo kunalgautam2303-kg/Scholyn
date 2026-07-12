@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,637
+- source rows: 1,638
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 77
-- reviewed official-page enrichments: 37
+- duplicate source IDs merged: 78
+- reviewed official-page enrichments: 38
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -115,6 +115,7 @@ Current national official-page packs cover:
 15. Gujarat Biotechnology University.
 16. Gujarat Maritime University.
 17. Guru Gobind Singh Indraprastha University.
+18. Himachal Pradesh National Law University.
 
 Active source exceptions:
 
@@ -130,6 +131,7 @@ Active source exceptions:
 - Gujarat Biotechnology University: general scholarship evidence remains limited to institution-published fellowship and support routes.
 - Gujarat Maritime University: no dedicated current scholarship-entitlement page was located; no entitlement is inferred.
 - Guru Gobind Singh Indraprastha University: placements and outcomes remain source-limited and excluded from durable publication until current official verification.
+- Himachal Pradesh National Law University: official admission, programme, fee-source, scholarship, recognition, facility and contact routes are retained without copying volatile numeric or outcome claims.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
@@ -152,10 +154,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 159
-- rejected generic or unsupported labels: 208
-- priorities: P0 2, P1 10, P2 23, P3 124
-- named-course candidates: 130
+- internal draft candidates: 160
+- rejected generic or unsupported labels: 211
+- priorities: P0 2, P1 10, P2 24, P3 124
+- named-course candidates: 131
 - degree-family candidates: 20
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0

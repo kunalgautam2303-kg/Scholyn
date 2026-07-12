@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T07:19:23.907Z",
+  "generatedAt": "2026-07-12T11:49:36.069Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 159,
-    "rejectedLabels": 208,
+    "candidates": 160,
+    "rejectedLabels": 211,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 23,
+    "priorityP2": 24,
     "priorityP3": 124,
-    "namedCourseCandidates": 130,
+    "namedCourseCandidates": 131,
     "degreeFamilyCandidates": 20,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -333,6 +333,16 @@
       "priorityScore": 47
     },
     {
+      "id": "phd-in-law-where-currently-notified",
+      "name": "PhD. in Law where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
       "id": "dm-and-mch",
       "name": "DM and MCh",
       "specificity": "combined-degree-family",
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-business-administration-and-bba-honours",
       "name": "Bachelor of Business Administration and BBA Honours",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-business-administration-in-agribusiness-honours",
-      "name": "Bachelor of Business Administration in Agribusiness (Honours)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

@@ -4,22 +4,27 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 17 for Guru Gobind Singh Indraprastha University using institution-owned `ipu.ac.in` programme, 2026–27 admission, fee-source, financial-aid, accreditation, facility and contact routes only.
-- Verified exact AISHE match `U-0099` and preserved the existing `guru-gobind-singh-indraprastha-university` canonical identity.
-- Added current programme-family, admission, fee-source, scholarship or financial-aid, accreditation, facility and contact context without copying unsupported numeric or volatile values.
+- Added national official-page enrichment pack 18 for Himachal Pradesh National Law University using institution-owned `hpnlu.ac.in` programme, 2026–27 admission, fee-source, scholarship, recognition, facility and contact routes only.
+- Verified exact AISHE match `U-1035` and preserved the existing `himachal-pradesh-national-law-university` canonical identity.
+- Added current programme-family, admission, fee-source, scholarship, recognition, facility and contact context without copying unsupported numeric or volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 38.
-- Updated the institution source count to 1,637 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 37 and duplicate source rows merged into canonical identities to 77.
+- Advanced institute runtime fallback through batch 39.
+- Updated the institution source count to 1,638 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 38 and duplicate source rows merged into canonical identities to 78.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Internal course candidates remain 159; rejected generic or unsupported labels increased to 208. Candidate pages and sitemap entries remain zero.
+- Internal course candidates increased to 160; rejected generic or unsupported labels increased to 211. Candidate pages and sitemap entries remain zero.
 - Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
+
+### Earlier Pack 17 work
+
+- Added national official-page enrichment pack 17 for Guru Gobind Singh Indraprastha University using institution-owned `ipu.ac.in` programme, 2026–27 admission, fee-source, financial-aid, accreditation, facility and contact routes only.
+- Advanced institute runtime fallback through batch 38.
+- Pack 17 established 1,637 source rows, 77 merged duplicate source identities and 37 reviewed official-page enrichments before Pack 18.
 
 ### Earlier Pack 16 work
 
 - Added national official-page enrichment pack 16 for Gujarat Maritime University using institution-owned `gmu.edu.in` programme, admission, brochure, statutory, quality, facility and contact routes only.
 - Advanced institute runtime fallback through batch 37.
-- Pack 16 established 1,636 source rows, 76 merged duplicate source identities and 36 reviewed official-page enrichments before Pack 17.
 
 ### Earlier Pack 15 work
 

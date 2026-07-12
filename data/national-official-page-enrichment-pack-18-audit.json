@@ -1,0 +1,50 @@
+{
+  "audit": "national-official-page-enrichment-pack-18",
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "status": "candidate-awaiting-generated-sync-and-protected-checks",
+  "records": [
+    {
+      "id": "himachal-pradesh-national-law-university",
+      "name": "Himachal Pradesh National Law University",
+      "existingCanonicalIdentity": true,
+      "officialHosts": ["hpnlu.ac.in", "www.hpnlu.ac.in"],
+      "websiteOwnership": "verified-from-institution-owned-site",
+      "evidence": {
+        "programmes": true,
+        "currentAdmissions": true,
+        "feeSourceNavigation": true,
+        "scholarshipRoute": true,
+        "recognitionRoute": true,
+        "facilities": true,
+        "contacts": true,
+        "datedReviewControls": true
+      },
+      "currentAdmissionEvidence": [
+        "The institution-owned homepage displayed 2026-27 fresh-batch admission closure, vacant-seat merit lists, fee-refund guidance and newly admitted student notices during review."
+      ],
+      "publicationBoundaries": {
+        "aggregatorsUsed": false,
+        "numericFeesPublished": false,
+        "intakeOrSeatsPublished": false,
+        "cutoffsPublished": false,
+        "rankingsPublished": false,
+        "placementRatesPublished": false,
+        "salariesPublished": false,
+        "outcomesPublished": false
+      },
+      "notes": [
+        "Scholarship eligibility is not inferred from the presence of a dedicated scholarship route.",
+        "Recognition and programme-specific approval must be rechecked against current official authority material.",
+        "Volatile placement and outcome claims remain outside the durable institution record."
+      ]
+    }
+  ],
+  "mergeGate": [
+    "Extend institution-detail runtime fallback through institute batch 39.",
+    "Add Pack 18 regression coverage.",
+    "Run deterministic generation and synchronize institution, AISHE website-status, course-candidate, SEO and sitemap outputs.",
+    "Synchronize README.md, ROADMAP.md, PROJECT_CONTEXT.md, CHANGELOG.md and data/india-institution-ingestion-backlog.json.",
+    "Merge only after Site Quality, Scholyn SEO Build and generated-output synchronization pass on the final unchanged head."
+  ]
+}
