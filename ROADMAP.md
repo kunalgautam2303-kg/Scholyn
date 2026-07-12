@@ -6,13 +6,13 @@ Last synchronized: 12 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,636
+- Institution source records: 1,637
 - Unique institutions: 1,558
 - Public institution records: 1,417
 - Internal-only records: 141
-- Duplicate source IDs merged into canonical identities: 76
-- Official-page institution enrichment records completed: 36 across AIIMS packs 1-2 and national enrichment packs 1-16
-- Latest national pack: Gujarat Maritime University
+- Duplicate source IDs merged into canonical identities: 77
+- Official-page institution enrichment records completed: 37 across AIIMS packs 1-2 and national enrichment packs 1-17
+- Latest national pack: Guru Gobind Singh Indraprastha University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -37,7 +37,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 - Approved public courses: 0
 - Internal course candidates: 159
-- Rejected generic or unsupported labels: 204
+- Rejected generic or unsupported labels: 208
 - Candidate priorities: P0 2, P1 10, P2 23, P3 124
 - Named-course candidates: 130
 - Degree-family candidates: 20
@@ -76,14 +76,14 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 36 reviewed official-page institution enrichments
+- 37 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 37
-- National packs 1-15 as recorded in `data/india-institution-ingestion-backlog.json`
-- National pack 16: Gujarat Maritime University
+- Runtime detail fallback through institute batch 38
+- National packs 1-16 as recorded in `data/india-institution-ingestion-backlog.json`
+- National pack 17: Guru Gobind Singh Indraprastha University
 
 Active source exceptions:
 
@@ -98,13 +98,14 @@ Active source exceptions:
 - Madhav University: complete current institution-owned evidence package was not reliably retrievable.
 - Gujarat Biotechnology University: general scholarship evidence remains source-limited to institution-published fellowship and support routes.
 - Gujarat Maritime University: no dedicated current scholarship-entitlement page was located; the record states the source limitation and infers no entitlement.
+- Guru Gobind Singh Indraprastha University: volatile placements and outcomes remain excluded until current official evidence is verified.
 
 No aggregator or secondary profile may replace an unavailable institution or regulator source.
 
 Active execution queue:
 
 - Continue exact-match P0 and P1 institution enrichment.
-- Prioritise Maharashtra National Law University Nagpur and the next evidence-complete single-host candidate after Gujarat Maritime University.
+- Prioritise Maharashtra National Law University Nagpur and the next evidence-complete single-host candidate after Guru Gobind Singh Indraprastha University.
 - Recheck Madhav University and Dr. YSR Architecture and Fine Arts University only when complete current institution-owned evidence packages are retrievable.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.
