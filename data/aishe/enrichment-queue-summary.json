@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T06:19:25.524Z",
+  "generatedAt": "2026-07-12T07:19:23.907Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 579,
-    "scholarships": 573,
-    "contactOrLocationDetails": 567,
-    "facilities": 565,
-    "nextReviewAt": 565,
-    "officialAdmissionsLink": 556,
-    "admissionProcess": 555,
-    "coursesOrProgrammes": 555,
-    "accreditationOrApproval": 370,
+    "officialFeeSource": 578,
+    "scholarships": 572,
+    "contactOrLocationDetails": 566,
+    "facilities": 564,
+    "nextReviewAt": 564,
+    "officialAdmissionsLink": 555,
+    "admissionProcess": 554,
+    "coursesOrProgrammes": 554,
+    "accreditationOrApproval": 369,
     "officialWebsite": 239
   },
   "finalization": {
@@ -217,32 +217,6 @@
       "curatedName": "Government Law College Thrissur",
       "curatedState": "Kerala",
       "aisheCode": "C-8211",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "guru-gobind-singh-indraprastha-university",
-      "curatedName": "Guru Gobind Singh Indraprastha University",
-      "curatedState": "Delhi",
-      "aisheCode": "U-0099",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "Mahatma Gandhi University Kottayam",
       "curatedState": "Kerala",
       "aisheCode": "U-0262",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "mahatma-gandhi-university-nalgonda",
+      "curatedName": "Mahatma Gandhi University Nalgonda",
+      "curatedState": "Telangana",
+      "aisheCode": "U-0022",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

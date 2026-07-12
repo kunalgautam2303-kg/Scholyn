@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T06:19:25.524Z",
+  "generatedAt": "2026-07-12T07:19:23.907Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 579,
-    "scholarships": 573,
-    "contactOrLocationDetails": 567,
-    "facilities": 565,
-    "nextReviewAt": 565,
-    "officialAdmissionsLink": 556,
-    "admissionProcess": 555,
-    "coursesOrProgrammes": 555,
-    "accreditationOrApproval": 370,
+    "officialFeeSource": 578,
+    "scholarships": 572,
+    "contactOrLocationDetails": 566,
+    "facilities": 564,
+    "nextReviewAt": 564,
+    "officialAdmissionsLink": 555,
+    "admissionProcess": 554,
+    "coursesOrProgrammes": 554,
+    "accreditationOrApproval": 369,
     "officialWebsite": 239
   },
   "matched": [
@@ -277,42 +277,6 @@
       "aisheWebsite": "https://www.glcthrissur.com/",
       "aisheAffiliatingUniversityCode": "U-0251",
       "aisheAffiliatingUniversityName": "UNIVERSITY OF CALICUT, MALAPPURAM",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "guru-gobind-singh-indraprastha-university",
-      "curatedName": "Guru Gobind Singh Indraprastha University",
-      "curatedState": "Delhi",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-0099",
-      "aisheName": "Guru Gobind Singh Indraprastha University",
-      "aisheState": "Delhi",
-      "aisheDistrict": "West",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.ipu.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -4577,6 +4541,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://gmu.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "guru-gobind-singh-indraprastha-university",
+      "curatedName": "Guru Gobind Singh Indraprastha University",
+      "curatedState": "Delhi",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-0099",
+      "aisheName": "Guru Gobind Singh Indraprastha University",
+      "aisheState": "Delhi",
+      "aisheDistrict": "West",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.ipu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
