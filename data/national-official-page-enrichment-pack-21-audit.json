@@ -1,0 +1,68 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": "national-official-page-enrichment-pack-21",
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "recordCount": 1,
+  "institutions": [
+    {
+      "id": "iim-bangalore",
+      "name": "Indian Institute of Management Bangalore",
+      "identityControl": {
+        "result": "existing-canonical-identity-reused",
+        "evidence": [
+          "Existing Scholyn identity in data/institution-overrides-institutes-batch-9.json",
+          "Exact institution-owned host match: iimb.ac.in",
+          "Bannerghatta Road, Bengaluru identity and official contact address"
+        ],
+        "newIdentityCreated": false
+      },
+      "officialSourceOwnership": {
+        "verifiedHost": "iimb.ac.in",
+        "institutionOwnedRoutes": [
+          "https://www.iimb.ac.in/",
+          "https://www.iimb.ac.in/programmes",
+          "https://www.iimb.ac.in/admissions",
+          "https://www.iimb.ac.in/iim-act-and-rules",
+          "https://www.iimb.ac.in/student-welfare-office",
+          "https://www.iimb.ac.in/life-at-iimb",
+          "https://library.iimb.ac.in/"
+        ],
+        "aggregatorsUsed": []
+      },
+      "evidenceCoverage": {
+        "programmes": "verified from the institution-owned programme directory, including postgraduate, doctoral, undergraduate, pre-doctoral and executive-education routes",
+        "admissions": "verified from the institution-owned central admissions route and programme-specific admissions navigation",
+        "feeSource": "official admissions and programme navigation retained; no universal numeric fee value copied",
+        "scholarships": "programme-specific financial-aid guidance retained without inferring universal entitlement, award amount or eligibility",
+        "accreditation": "institution-owned statutory, governance, regulation and policy routes retained; rankings excluded and any programme-specific accreditation requires current source verification",
+        "facilities": "institution-owned library, student-welfare, campus-life, sports, computing, research and policy routes",
+        "contacts": "institution-owned homepage contact block",
+        "reviewControls": "lastVerifiedAt 2026-07-12 and nextReviewAt 2027-01-12"
+      },
+      "sourceExceptions": [
+        "The official homepage publishes current ranking and placement-related material; those volatile values are excluded from the durable Scholyn record.",
+        "Financial aid and scholarships vary by programme and applicant conditions; no universal entitlement or amount is inferred.",
+        "The admissions route exposes programme-specific dates and selection rules that may change by cycle; applicants must use the latest official programme page.",
+        "Programme-specific or international accreditation claims require a current institution-owned source before publication."
+      ],
+      "excludedClaims": [
+        "intake",
+        "seats",
+        "numeric fees",
+        "cut-offs",
+        "rankings",
+        "placement rates",
+        "salaries",
+        "outcomes"
+      ]
+    }
+  ],
+  "publicationControls": {
+    "aisheOnlyIdentitiesRemainRegistryOnly": true,
+    "newAisheOnlyPublicPages": 0,
+    "newAisheOnlySitemapEntries": 0,
+    "aggregatorEvidenceProhibited": true,
+    "volatileClaimsProhibited": true
+  }
+}

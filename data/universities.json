@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-12T16:21:34.422Z",
+    "generatedAt": "2026-07-12T18:20:48.670Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -70,6 +70,7 @@
       "institution-overrides-institutes-batch-39.json",
       "institution-overrides-institutes-batch-40.json",
       "institution-overrides-institutes-batch-41.json",
+      "institution-overrides-institutes-batch-42.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -176,6 +177,7 @@
       "guru-gobind-singh-indraprastha-university",
       "himachal-pradesh-national-law-university",
       "iim-ahmedabad",
+      "iim-bangalore",
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
       "lnct-university",
@@ -22899,9 +22901,90 @@
         "GMAT/GRE where applicable",
         "Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Indian Institute of Management Bangalore Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "IIM Bangalore Programmes, Admissions and Campus Services",
+      "admissionsWebsite": "https://www.iimb.ac.in/admissions",
+      "admissionsWebsiteLabel": "IIM Bangalore Admissions",
+      "feeSource": "https://www.iimb.ac.in/admissions",
+      "programs": [
+        "Doctor of Philosophy (PhD)",
+        "Master of Management Studies (Public Policy)",
+        "Master of Business Administration for Working Professionals",
+        "One-Year Full-Time Residential Master of Business Administration for Experienced Professionals",
+        "Master of Business Administration in Business Analytics",
+        "Two-Year Full-Time Master of Business Administration",
+        "BBA in Digital Business and Entrepreneurship",
+        "BSc (Honours) Economics",
+        "BSc (Honours) Data Sciences",
+        "N. S. Ramaswamy Pre-doctoral Fellowship",
+        "Executive Education and certificate programmes where currently notified"
+      ],
+      "admissionProcess": "IIM Bangalore publishes a central admissions route with programme-specific application, eligibility, selection and schedule information. Applicants must verify the latest current programme page, applicable entrance examination or institute selection route, work-experience requirement where relevant, application documents, fee schedule, financial-aid guidance and deadlines before applying.",
+      "scholarships": [
+        "Financial assistance and scholarship information is programme-specific and must be verified through the current IIM Bangalore admissions and programme pages.",
+        "No universal scholarship entitlement, award amount or eligibility assumption is published in this durable institution record."
+      ],
+      "accreditation": [
+        "IIM Bangalore publishes the Indian Institutes of Management Act and Rules, institute regulations, policies and governance routes on its institution-owned website.",
+        "Any programme-specific or international accreditation claim must be checked against the current institution-owned programme or accreditation source before publication; rankings are excluded."
+      ],
+      "facilities": [
+        "Institution library and digital research resources",
+        "Student welfare and inclusion services",
+        "Sports and recreation facilities",
+        "Computing and technology infrastructure",
+        "Residential and campus-life services",
+        "Research centres, laboratories and initiatives",
+        "Anti-ragging, accessibility, grievance and campus-safety policies",
+        "Executive education and entrepreneurship support infrastructure"
+      ],
+      "contact": {
+        "phone": "+91-80-26993000, +91-80-26582450",
+        "address": "Indian Institute of Management Bangalore, Bannerghatta Road, Bengaluru, Karnataka 560076, India",
+        "sourceUrl": "https://www.iimb.ac.in/"
+      },
+      "officialLinks": [
+        {
+          "name": "Institute Home",
+          "url": "https://www.iimb.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Programmes",
+          "url": "https://www.iimb.ac.in/programmes",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Admissions",
+          "url": "https://www.iimb.ac.in/admissions",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "IIM Act and Rules",
+          "url": "https://www.iimb.ac.in/iim-act-and-rules",
+          "sourceType": "official-statutory-page"
+        },
+        {
+          "name": "Student Welfare Office",
+          "url": "https://www.iimb.ac.in/student-welfare-office",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://library.iimb.ac.in/",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Life at IIMB",
+          "url": "https://www.iimb.ac.in/life-at-iimb",
+          "sourceType": "official-facility-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "iim-bodh-gaya",

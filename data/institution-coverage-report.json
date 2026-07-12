@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-12T16:21:34.679Z",
+  "generatedAt": "2026-07-12T17:20:28.026Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 103,
-  "rawSourceRecordCount": 1640,
+  "sourceFileCount": 104,
+  "rawSourceRecordCount": 1641,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1417,
   "internalOnlyMasterRecordCount": 141,
-  "duplicateIdCount": 80,
+  "duplicateIdCount": 81,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -605,6 +605,15 @@
       "batch": 41
     },
     {
+      "file": "institution-overrides-institutes-batch-42.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-21",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 42
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -1044,8 +1053,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 28,
-    "source-limited": 1343
+    "official-source-enriched": 29,
+    "source-limited": 1342
   },
   "byIndexableFlag": {
     "public": 1417,
@@ -1513,6 +1522,13 @@
       "sources": [
         "institution-overrides-institutes-batch-9.json",
         "institution-overrides-institutes-batch-40.json"
+      ]
+    },
+    {
+      "id": "iim-bangalore",
+      "sources": [
+        "institution-overrides-institutes-batch-9.json",
+        "institution-overrides-institutes-batch-42.json"
       ]
     },
     {

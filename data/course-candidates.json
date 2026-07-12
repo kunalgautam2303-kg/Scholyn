@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T16:21:34.422Z",
+    "generatedAt": "2026-07-12T18:20:48.670Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 179,
+    "candidateCount": 189,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -5199,6 +5199,54 @@
       ]
     },
     {
+      "id": "bba-in-digital-business-and-entrepreneurship",
+      "name": "BBA in Digital Business and Entrepreneurship",
+      "aliases": [],
+      "normalizedKey": "bba in digital business and entrepreneurship",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "blended-mba-mba-bpgp",
       "name": "Blended MBA (MBA-BPGP)",
       "aliases": [],
@@ -5267,6 +5315,102 @@
           "city": "Ahmedabad",
           "type": "Institute of National Importance",
           "sourceUrl": "https://www.iima.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-honours-data-sciences",
+      "name": "BSc (Honours) Data Sciences",
+      "aliases": [],
+      "normalizedKey": "bsc honours data sciences",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bsc-honours-economics",
+      "name": "BSc (Honours) Economics",
+      "aliases": [],
+      "normalizedKey": "bsc honours economics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
         }
@@ -5957,6 +6101,54 @@
           "sourceUrl": "https://acu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "doctor-of-philosophy-phd",
+      "name": "Doctor of Philosophy (PhD)",
+      "aliases": [],
+      "normalizedKey": "doctor of philosophy phd",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 33,
@@ -6707,6 +6899,102 @@
       ]
     },
     {
+      "id": "master-of-business-administration-for-working-professionals",
+      "name": "Master of Business Administration for Working Professionals",
+      "aliases": [],
+      "normalizedKey": "master of business administration for working professionals",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-business-administration-in-business-analytics",
+      "name": "Master of Business Administration in Business Analytics",
+      "aliases": [],
+      "normalizedKey": "master of business administration in business analytics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-dental-surgery",
       "name": "Master of Dental Surgery",
       "aliases": [],
@@ -6777,6 +7065,54 @@
           "sourceUrl": "https://www.aiimsraipur.edu.in/",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-management-studies-public-policy",
+      "name": "Master of Management Studies (Public Policy)",
+      "aliases": [],
+      "normalizedKey": "master of management studies public policy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 33,
@@ -7631,6 +7967,102 @@
       ]
     },
     {
+      "id": "n-s-ramaswamy-pre-doctoral-fellowship",
+      "name": "N. S. Ramaswamy Pre-doctoral Fellowship",
+      "aliases": [],
+      "normalizedKey": "n s ramaswamy pre doctoral fellowship",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "one-year-full-time-residential-master-of-business-administration-for-experienced-professionals",
+      "name": "One-Year Full-Time Residential Master of Business Administration for Experienced Professionals",
+      "aliases": [],
+      "normalizedKey": "one year full time residential master of business administration for experienced professionals",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "one-year-mba-mba-pgpx",
       "name": "One-Year MBA (MBA-PGPX)",
       "aliases": [],
@@ -8097,6 +8529,54 @@
           "sourceUrl": "https://dsnlu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "two-year-full-time-master-of-business-administration",
+      "name": "Two-Year Full-Time Master of Business Administration",
+      "aliases": [],
+      "normalizedKey": "two year full time master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 33,

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-07-13
+
+### College Library and national institution coverage
+
+- Added national official-page enrichment pack 21 for Indian Institute of Management Bangalore using institution-owned `iimb.ac.in` programme, admissions, fee-source, programme-specific financial-aid, statutory, facility and contact routes only.
+- Preserved the existing exact-match `iim-bangalore` canonical identity and added six-month review controls through 2027-01-12.
+- Added Pack 21 source audit and regression coverage for identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion, volatile-claim exclusion and runtime fallback.
+- Advanced institute runtime fallback through batch 42.
+- Updated the institution source count to 1,641 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 41 and duplicate source rows merged into canonical identities to 81.
+- Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
+- Internal course candidates increased to 189; rejected generic or unsupported labels increased to 223. Candidate priorities are P0 2, P1 10, P2 25 and P3 152. Named-course candidates are 153, degree-family candidates are 27 and combined degree-family candidates are 9. Candidate pages and sitemap entries remain zero.
+- Kept programme-specific financial-aid guidance distinct from universal scholarship entitlement.
+- Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
+
 ## 2026-07-12
 
 ### College Library and national institution coverage

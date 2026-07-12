@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T16:21:34.422Z",
+  "generatedAt": "2026-07-12T18:20:48.670Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 575,
-    "scholarships": 569,
-    "contactOrLocationDetails": 563,
-    "facilities": 561,
-    "nextReviewAt": 561,
-    "officialAdmissionsLink": 552,
-    "admissionProcess": 551,
-    "coursesOrProgrammes": 551,
-    "accreditationOrApproval": 366,
+    "officialFeeSource": 574,
+    "scholarships": 568,
+    "contactOrLocationDetails": 562,
+    "facilities": 560,
+    "nextReviewAt": 560,
+    "officialAdmissionsLink": 551,
+    "admissionProcess": 550,
+    "coursesOrProgrammes": 550,
+    "accreditationOrApproval": 365,
     "officialWebsite": 239
   },
   "matched": [
@@ -383,42 +383,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimamritsar.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-bangalore",
-      "curatedName": "Indian Institute of Management Bangalore",
-      "curatedState": "Karnataka",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1014",
-      "aisheName": "Indian Institute of Management Bangalore",
-      "aisheState": "Karnataka",
-      "aisheDistrict": "Bengaluru Urban",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.iimb.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4523,6 +4487,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iima.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-bangalore",
+      "curatedName": "Indian Institute of Management Bangalore",
+      "curatedState": "Karnataka",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1014",
+      "aisheName": "Indian Institute of Management Bangalore",
+      "aisheState": "Karnataka",
+      "aisheDistrict": "Bengaluru Urban",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.iimb.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

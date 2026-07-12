@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T16:21:34.422Z",
+  "generatedAt": "2026-07-12T18:20:48.670Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 575,
-    "scholarships": 569,
-    "contactOrLocationDetails": 563,
-    "facilities": 561,
-    "nextReviewAt": 561,
-    "officialAdmissionsLink": 552,
-    "admissionProcess": 551,
-    "coursesOrProgrammes": 551,
-    "accreditationOrApproval": 366,
+    "officialFeeSource": 574,
+    "scholarships": 568,
+    "contactOrLocationDetails": 562,
+    "facilities": 560,
+    "nextReviewAt": 560,
+    "officialAdmissionsLink": 551,
+    "admissionProcess": 550,
+    "coursesOrProgrammes": 550,
+    "accreditationOrApproval": 365,
     "officialWebsite": 239
   },
   "finalization": {
@@ -295,32 +295,6 @@
       "curatedName": "Indian Institute of Management Amritsar",
       "curatedState": "Punjab",
       "aisheCode": "U-1001",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-bangalore",
-      "curatedName": "Indian Institute of Management Bangalore",
-      "curatedState": "Karnataka",
-      "aisheCode": "U-1014",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "Medi-Caps University",
       "curatedState": "Madhya Pradesh",
       "aisheCode": "U-0834",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "m-g-m-university",
+      "curatedName": "MGM University",
+      "curatedState": "Maharashtra",
+      "aisheCode": "U-1101",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

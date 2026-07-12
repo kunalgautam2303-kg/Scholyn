@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,640
+- source rows: 1,641
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 80
-- reviewed official-page enrichments: 40
+- duplicate source IDs merged: 81
+- reviewed official-page enrichments: 41
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -118,25 +118,23 @@ Current national official-page packs cover:
 18. Himachal Pradesh National Law University.
 19. Indian Institute of Management Ahmedabad.
 20. Mahatma Gandhi University, Nalgonda.
+21. Indian Institute of Management Bangalore.
 
 Active source exceptions:
 
+- PCI approved-institution registry: central source remains unreliable; other current official sources only.
 - AIIMS Rajkot: institution-owned website timed out during review.
 - Delhi Pharmaceutical Sciences and Research University: complete institution-owned evidence package was unavailable.
 - Cooch Behar Panchanan Barma University: current dedicated scholarship source was not located.
 - Dr. Rajendra Prasad National Law University: current dedicated scholarship or student-aid source was not located.
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
-- Gati Shakti Vishwavidyalaya: volatile placement and outcome claims were intentionally excluded from the durable record.
-- LNCT University: volatile ranking, placement, offer and salary claims were intentionally excluded from the durable record.
-- Madhusudan Law University: current homepage notices and older dedicated indexes remain distinct; no current numeric claim is inferred from older material.
 - Madhav University: complete current institution-owned evidence package was not reliably retrievable.
+- Maharashtra National Law University Nagpur: institution-owned homepage retrieval fails with a Unicode decoding error; no secondary evidence was substituted.
 - Gujarat Biotechnology University: general scholarship evidence remains limited to institution-published fellowship and support routes.
 - Gujarat Maritime University: no dedicated current scholarship-entitlement page was located; no entitlement is inferred.
-- Guru Gobind Singh Indraprastha University: placements and outcomes remain source-limited and excluded from durable publication until current official verification.
-- Himachal Pradesh National Law University: official admission, programme, fee-source, scholarship, recognition, facility and contact routes are retained without copying volatile numeric or outcome claims.
-- Maharashtra National Law University Nagpur: the institution-owned homepage currently fails direct retrieval with a Unicode decoding error; no secondary or aggregator evidence was substituted.
-- Indian Institute of Management Ahmedabad: current ranking and career-outcome material is excluded from the durable record, and programme-specific financial-aid routes are not represented as a universal scholarship entitlement.
-- Mahatma Gandhi University, Nalgonda: older explanatory CPGET references remain source-limited and are not represented as the current cycle; no unsupported numeric fee, seat, ranking, placement, salary or outcome claim is published.
+- Gati Shakti Vishwavidyalaya and LNCT University: volatile ranking, placement, offer, salary and outcome claims remain excluded.
+- Guru Gobind Singh Indraprastha University, Himachal Pradesh National Law University, Indian Institute of Management Ahmedabad and Mahatma Gandhi University Nalgonda: unsupported volatile numeric or outcome claims remain excluded.
+- Indian Institute of Management Bangalore: programme-specific financial-aid guidance is not represented as universal scholarship entitlement; ranking and career-outcome material remains excluded from the durable record.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
@@ -159,10 +157,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 179
-- rejected generic or unsupported labels: 222
-- priorities: P0 2, P1 10, P2 25, P3 142
-- named-course candidates: 143
+- internal draft candidates: 189
+- rejected generic or unsupported labels: 223
+- priorities: P0 2, P1 10, P2 25, P3 152
+- named-course candidates: 153
 - degree-family candidates: 27
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0
