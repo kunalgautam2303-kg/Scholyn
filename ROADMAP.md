@@ -6,13 +6,13 @@ Last synchronized: 13 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,641
+- Institution source records: 1,642
 - Unique institutions: 1,558
 - Public institution records: 1,417
 - Internal-only records: 141
-- Duplicate source IDs merged into canonical identities: 81
-- Official-page institution enrichment records completed: 41 across AIIMS packs 1-2 and national enrichment packs 1-21
-- Latest national pack: Indian Institute of Management Bangalore
+- Duplicate source IDs merged into canonical identities: 82
+- Official-page institution enrichment records completed: 42 across AIIMS packs 1-2 and national enrichment packs 1-22
+- Latest national pack: Indian Institute of Management Amritsar
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -76,14 +76,14 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 41 reviewed official-page institution enrichments
+- 42 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 42
-- National packs 1-20 as recorded in `data/india-institution-ingestion-backlog.json`
-- National pack 21: Indian Institute of Management Bangalore
+- Runtime detail fallback through institute batch 43
+- National packs 1-21 as recorded in `data/india-institution-ingestion-backlog.json`
+- National pack 22: Indian Institute of Management Amritsar
 
 Active source exceptions:
 
@@ -100,6 +100,7 @@ Active source exceptions:
 - Gati Shakti Vishwavidyalaya and LNCT University: volatile placement, ranking, offer, salary and outcome claims remain excluded.
 - Guru Gobind Singh Indraprastha University, Himachal Pradesh National Law University, Indian Institute of Management Ahmedabad and Mahatma Gandhi University Nalgonda: volatile numeric or outcome claims remain excluded.
 - Indian Institute of Management Bangalore: programme-specific financial-aid guidance is retained without implying universal entitlement; current ranking and placement material is excluded from the durable record.
+- Indian Institute of Management Amritsar: institution-owned scholarship and financial-assistance guidance is retained without implying universal entitlement; intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded.
 
 No aggregator or secondary profile may replace an unavailable institution or regulator source.
 
@@ -107,7 +108,7 @@ Active execution queue:
 
 - Continue exact-match P0 and P1 institution enrichment.
 - Retry Maharashtra National Law University Nagpur only when its complete institution-owned evidence package is retrievable.
-- Continue with the next evidence-complete single-host candidate after Indian Institute of Management Bangalore.
+- Continue with the next evidence-complete single-host candidate after Indian Institute of Management Amritsar.
 - Recheck deferred institutions only when complete current institution-owned evidence packages are retrievable.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.
