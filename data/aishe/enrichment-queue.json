@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T11:49:36.069Z",
+  "generatedAt": "2026-07-12T14:27:39.197Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 577,
-    "scholarships": 571,
-    "contactOrLocationDetails": 565,
-    "facilities": 563,
-    "nextReviewAt": 563,
-    "officialAdmissionsLink": 554,
-    "admissionProcess": 553,
-    "coursesOrProgrammes": 553,
-    "accreditationOrApproval": 368,
+    "officialFeeSource": 576,
+    "scholarships": 570,
+    "contactOrLocationDetails": 564,
+    "facilities": 562,
+    "nextReviewAt": 562,
+    "officialAdmissionsLink": 553,
+    "admissionProcess": 552,
+    "coursesOrProgrammes": 552,
+    "accreditationOrApproval": 367,
     "officialWebsite": 239
   },
   "matched": [
@@ -347,42 +347,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Private University",
       "aisheWebsite": "https://www.iihmr.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-ahmedabad",
-      "curatedName": "Indian Institute of Management Ahmedabad",
-      "curatedState": "Gujarat",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1016",
-      "aisheName": "Indian Institute of Management Ahmedabad",
-      "aisheState": "Gujarat",
-      "aisheDistrict": "Ahmedabad",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.iima.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4568,6 +4532,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.ipu.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-ahmedabad",
+      "curatedName": "Indian Institute of Management Ahmedabad",
+      "curatedState": "Gujarat",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1016",
+      "aisheName": "Indian Institute of Management Ahmedabad",
+      "aisheState": "Gujarat",
+      "aisheDistrict": "Ahmedabad",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.iima.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T11:49:36.069Z",
+  "generatedAt": "2026-07-12T14:27:39.197Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 577,
-    "scholarships": 571,
-    "contactOrLocationDetails": 565,
-    "facilities": 563,
-    "nextReviewAt": 563,
-    "officialAdmissionsLink": 554,
-    "admissionProcess": 553,
-    "coursesOrProgrammes": 553,
-    "accreditationOrApproval": 368,
+    "officialFeeSource": 576,
+    "scholarships": 570,
+    "contactOrLocationDetails": 564,
+    "facilities": 562,
+    "nextReviewAt": 562,
+    "officialAdmissionsLink": 553,
+    "admissionProcess": 552,
+    "coursesOrProgrammes": 552,
+    "accreditationOrApproval": 367,
     "officialWebsite": 239
   },
   "finalization": {
@@ -269,32 +269,6 @@
       "curatedName": "IIHMR University",
       "curatedState": "Rajasthan",
       "aisheCode": "U-0851",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-ahmedabad",
-      "curatedName": "Indian Institute of Management Ahmedabad",
-      "curatedState": "Gujarat",
-      "aisheCode": "U-1016",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "Mahatma Gandhi University Nalgonda",
       "curatedState": "Telangana",
       "aisheCode": "U-0022",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "marwadi-university",
+      "curatedName": "Marwadi University",
+      "curatedState": "Gujarat",
+      "aisheCode": "U-0825",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
