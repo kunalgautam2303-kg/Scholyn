@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T18:20:48.670Z",
+  "generatedAt": "2026-07-13T00:00:00.000Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 189,
-    "rejectedLabels": 223,
-    "priorityP0": 2,
-    "priorityP1": 10,
-    "priorityP2": 25,
-    "priorityP3": 152,
-    "namedCourseCandidates": 153,
+    "candidates": 195,
+    "rejectedLabels": 224,
+    "priorityP0": 3,
+    "priorityP1": 9,
+    "priorityP2": 26,
+    "priorityP3": 157,
+    "namedCourseCandidates": 159,
     "degreeFamilyCandidates": 27,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -46,11 +46,11 @@
       "id": "master-of-business-administration",
       "name": "Master of Business Administration",
       "specificity": "named-course",
-      "institutionCount": 7,
-      "evidenceCount": 7,
-      "verifiedWebsiteCount": 7,
-      "priorityTier": "P1",
-      "priorityScore": 98
+      "institutionCount": 8,
+      "evidenceCount": 8,
+      "verifiedWebsiteCount": 8,
+      "priorityTier": "P0",
+      "priorityScore": 104
     },
     {
       "id": "bachelor-of-technology",
@@ -265,6 +265,16 @@
     {
       "id": "doctor-of-philosophy-in-law",
       "name": "Doctor of Philosophy in Law",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "master-of-business-administration-in-business-analytics",
+      "name": "Master of Business Administration in Business Analytics",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-ayurvedic-medicine-and-surgery",
       "name": "Bachelor of Ayurvedic Medicine and Surgery",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-business-administration-honours",
-      "name": "Bachelor of Business Administration (Honours)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

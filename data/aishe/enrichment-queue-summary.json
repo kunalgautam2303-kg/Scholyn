@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T18:20:48.670Z",
+  "generatedAt": "2026-07-12T21:17:51.310Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -31,19 +31,20 @@
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
-    "exact-official-website-host": 350
+    "exact-official-website-host": 350,
+    "exact-aishe-code": 1
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 574,
-    "scholarships": 568,
-    "contactOrLocationDetails": 562,
-    "facilities": 560,
-    "nextReviewAt": 560,
-    "officialAdmissionsLink": 551,
-    "admissionProcess": 550,
-    "coursesOrProgrammes": 550,
-    "accreditationOrApproval": 365,
+    "officialFeeSource": 573,
+    "scholarships": 567,
+    "contactOrLocationDetails": 561,
+    "facilities": 559,
+    "nextReviewAt": 559,
+    "officialAdmissionsLink": 550,
+    "admissionProcess": 549,
+    "coursesOrProgrammes": 549,
+    "accreditationOrApproval": 364,
     "officialWebsite": 239
   },
   "finalization": {
@@ -56,6 +57,24 @@
     "unmatchedPublic": 25
   },
   "topPriority": [
+    {
+      "curatedId": "iim-amritsar",
+      "curatedName": "Indian Institute of Management Amritsar",
+      "curatedState": "Punjab",
+      "aisheCode": "U-1001",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 280,
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
     {
       "curatedId": "aiims-rajkot",
       "curatedName": "All India Institute of Medical Sciences Rajkot",
@@ -269,32 +288,6 @@
       "curatedName": "IIHMR University",
       "curatedState": "Rajasthan",
       "aisheCode": "U-0851",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-amritsar",
-      "curatedName": "Indian Institute of Management Amritsar",
-      "curatedState": "Punjab",
-      "aisheCode": "U-1001",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
