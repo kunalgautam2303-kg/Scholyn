@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,638
+- source rows: 1,639
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 78
-- reviewed official-page enrichments: 38
+- duplicate source IDs merged: 79
+- reviewed official-page enrichments: 39
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -116,6 +116,7 @@ Current national official-page packs cover:
 16. Gujarat Maritime University.
 17. Guru Gobind Singh Indraprastha University.
 18. Himachal Pradesh National Law University.
+19. Indian Institute of Management Ahmedabad.
 
 Active source exceptions:
 
@@ -132,6 +133,8 @@ Active source exceptions:
 - Gujarat Maritime University: no dedicated current scholarship-entitlement page was located; no entitlement is inferred.
 - Guru Gobind Singh Indraprastha University: placements and outcomes remain source-limited and excluded from durable publication until current official verification.
 - Himachal Pradesh National Law University: official admission, programme, fee-source, scholarship, recognition, facility and contact routes are retained without copying volatile numeric or outcome claims.
+- Maharashtra National Law University Nagpur: the institution-owned homepage currently fails direct retrieval with a Unicode decoding error; no secondary or aggregator evidence was substituted.
+- Indian Institute of Management Ahmedabad: current ranking and career-outcome material is excluded from the durable record, and programme-specific financial-aid routes are not represented as a universal scholarship entitlement.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
@@ -154,10 +157,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 160
-- rejected generic or unsupported labels: 211
-- priorities: P0 2, P1 10, P2 24, P3 124
-- named-course candidates: 131
+- internal draft candidates: 166
+- rejected generic or unsupported labels: 214
+- priorities: P0 2, P1 10, P2 24, P3 130
+- named-course candidates: 137
 - degree-family candidates: 20
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0
