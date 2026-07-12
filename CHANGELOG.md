@@ -4,43 +4,46 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 12 for Gati Shakti Vishwavidyalaya using institution-owned `gsv.ac.in` and official Samarth admissions routes only.
-- Added current 2026–27 programme-family, admissions, fee-navigation, financial-aid, statutory, facility and contact evidence without copying unsupported volatile values.
+- Added national official-page enrichment pack 13 for LNCT University using institution-owned `lnctu.ac.in` and official 2026–27 admissions routes only.
+- Added current programme-family, application, fee-source, scholarship, statutory, facility and contact evidence without copying unsupported volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 33.
-- Updated the institution source count to 1,632 while preserving 1,558 canonical institutions; public records increased to 1,417 and internal-only records decreased to 141 after the reviewed identity became publication-eligible.
-- Increased reviewed official-page institution enrichments to 32 and duplicate source rows merged into canonical identities to 72.
+- Advanced institute runtime fallback through batch 34.
+- Updated the institution source count to 1,633 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 33 and duplicate source rows merged into canonical identities to 73.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Deliberately excluded volatile placement and outcome claims displayed on official pages.
+- Deliberately excluded volatile ranking, placement, offer and salary claims displayed on official pages.
 
 ### Course Library evidence
 
-- Internal draft candidates remain 143 from explicit reviewed institution programme evidence.
-- Rejected generic or unsupported labels remain 193.
-- Current candidate distribution remains P0 2, P1 10, P2 22 and P3 109.
-- Named-course candidates remain 114; degree-family candidates remain 20 and combined degree-family candidates remain 9.
+- Internal draft candidates increased to 149 from explicit reviewed institution programme evidence.
+- Rejected generic or unsupported labels increased to 198.
+- Current candidate distribution is P0 2, P1 10, P2 22 and P3 115.
+- Named-course candidates increased to 120; degree-family candidates remain 20 and combined degree-family candidates remain 9.
 - Public approved courses, candidate pages and candidate sitemap entries remain zero.
 
 ### Release controls
 
-- Site Quality, Scholyn SEO Build and generated-output synchronization passed on Pack 12 head `6bd6a8fb77b15bf0e54a466ae8bd1b3c0ef531d4` before final documentation synchronization.
-- Documentation and the national ingestion backlog were synchronized to the Pack 12 generated state; the protected checks must pass again on the resulting final unchanged head before merge.
+- Site Quality, Scholyn SEO Build and generated-output synchronization passed on the initial Pack 13 head before final documentation synchronization.
+- README, roadmap, context, changelog, national audit and ingestion backlog were synchronized to the Pack 13 generated state.
+- The protected checks must pass again on the final unchanged head before merge.
 - No unsupported intake, seats, fees, cut-offs, rankings, placement rates, salaries or outcomes were introduced.
 - No aggregator was used as regulator or institution evidence.
 
+### Earlier Pack 12 work
+
+- Added national official-page enrichment pack 12 for Gati Shakti Vishwavidyalaya using institution-owned `gsv.ac.in` and official Samarth admissions routes only.
+- Advanced institute runtime fallback through batch 33.
+- Pack 12 established 1,632 source rows, 72 merged duplicate source identities and 32 reviewed official-page enrichments before Pack 13.
+
 ### Earlier Pack 11 work
 
-- Added national official-page enrichment pack 11 for Galgotias University using institution-owned `galgotiasuniversity.edu.in` and `admissions.galgotiasuniversity.edu.in` routes only.
-- Added current programme-family, admissions, fee-navigation, scholarship, accreditation, facility and contact evidence without copying unsupported volatile values.
+- Added national official-page enrichment pack 11 for Galgotias University using institution-owned routes only.
 - Advanced institute runtime fallback through batch 32.
-- Pack 11 established 1,631 source rows, 71 merged duplicate source identities and 31 reviewed official-page enrichments before Pack 12.
 
 ### Earlier Pack 10 work
 
-- Added national official-page enrichment pack 10 for FLAME University using institution-owned `flame.edu.in` and `iqac.flame.edu.in` routes only.
-- Added current programme, admissions, fee-navigation, scholarship and financial-aid, accreditation, IQAC, infrastructure and contact evidence without copying unsupported volatile values.
+- Added national official-page enrichment pack 10 for FLAME University using institution-owned routes only.
 - Advanced institute runtime fallback through batch 31.
-- Pack 10 established 1,630 source rows, 70 merged duplicate source identities and 30 reviewed official-page enrichments before Pack 11.
 
 ## 2026-07-11
 
@@ -52,39 +55,18 @@
 - Updated AISHE registry cards to label links as `AISHE-listed website` until ownership is independently verified.
 - Added national official-page enrichment packs 1-9, ending with Dhanalakshmi Srinivasan University.
 - Added institution-owned programme, admission, fee-source, scholarship or financial-aid, recognition, facility and contact context where directly available.
-- Added pack-specific audits and regression tests for official-host ownership, current route integrity, review dates, omitted volatile claims and runtime fallback coverage.
-- Advanced institute runtime fallback through batch 30 and preserved the batch-26 runtime-gap repair.
-- Updated the institution source count to 1,629 while preserving 1,558 canonical institutions, 1,416 public records and 142 internal-only records.
-- Increased reviewed official-page institution enrichments to 29 and duplicate source rows merged into canonical identities to 69.
-- Deferred AIIMS Rajkot after its institution-owned website timed out; no aggregator or secondary source was substituted.
-- Deferred Delhi Pharmaceutical Sciences and Research University when a complete retrievable institution-owned evidence package was unavailable; no secondary source was substituted.
-- Deferred Cooch Behar Panchanan Barma University when a current dedicated scholarship source could not be located on its official site; no inferred or secondary scholarship claim was substituted.
-- Deferred Dr. Rajendra Prasad National Law University when a current dedicated scholarship or student-aid source could not be located on its official site; no inferred or secondary support claim was substituted.
+- Deferred incomplete official-source cases rather than substituting aggregators or inferred claims.
 
 ### Course Library evidence
 
 - Added a separate approved public course catalogue and generated internal candidate registry.
 - Added internal official-source evidence packs for MBBS, BSc (Hons) Nursing, PhD in Design, MDS and MSc Nursing.
-- The internal candidate registry reached 140 draft candidates after pack 9 generation.
-- Candidate distribution: P0 2, P1 10, P2 22 and P3 106.
-- Named-course candidates: 114; degree-family candidates: 19; combined degree-family candidates: 7.
-- Rejected generic or unsupported labels: 182.
 - Public approved courses, candidate pages and candidate sitemap entries remained zero.
 
-### Quality and safety improvements
+### Quality and release system
 
 - Quarantined authority, aggregator, social and generic hosted-platform links from institution website presentation.
-- Added `aishe.gov.in` to authority-host filtering.
-- Corrected stale regression expectations after reviewed institution enrichment changed generated evidence counts.
-- Replaced exact fallback batch assertions with forward-compatible minimum coverage checks.
-- Recorded fee-source links without copying numeric fee values.
-- No unsupported intake, seat, cut-off, ranking, placement-rate, salary, bond, stipend or outcome values were introduced.
-- No aggregator was used as regulator or institution evidence.
-
-### Release system
-
 - Protected workflows separately validate institution data, duplicate identities, AISHE website status, generated output, SEO pages, crawl access, public-page depth, site integrity, JavaScript syntax and automated tests.
-- Generated-output synchronization covers institution master data, AISHE enrichment queues, website-status files, course candidates, SEO manifests, public pages and sitemaps.
 - AppDeploy access hub remained deployed and QA-passed at the last validated snapshot.
 
 ## 2026-07-10
@@ -116,10 +98,6 @@
 - Added separate data, SEO, crawl, site, syntax and automated-test workflow gates.
 - Added generated-output synchronization for institution and SEO changes.
 - Registry-only AISHE identities remain outside entity pages and sitemaps.
-
-### Source exceptions under active execution
-
-- PCI pharmacy enrichment continues through retrievable official authority and institution sources while the central approved-institution source remains unreliable. Aggregator data is not used as regulator evidence.
 
 ## 2026-07-08
 

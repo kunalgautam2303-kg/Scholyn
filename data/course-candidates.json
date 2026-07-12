@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T00:00:00.000Z",
+    "generatedAt": "2026-07-12T00:18:38.806Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 148,
+    "candidateCount": 149,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -6850,6 +6850,54 @@
           "sourceUrl": "https://dsnlu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "undergraduate-postgraduate-diploma-and-certificate-programmes-across-computing-engineering-commerce-management-and-humanities",
+      "name": "Undergraduate, postgraduate, diploma and certificate programmes across computing, engineering, commerce, management and humanities",
+      "aliases": [],
+      "normalizedKey": "undergraduate postgraduate diploma and certificate programmes across computing engineering commerce management and humanities",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://lnctu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "lnct-university",
+          "name": "LNCT University",
+          "state": "Madhya Pradesh",
+          "city": "Bhopal",
+          "type": "State Private University",
+          "sourceUrl": "https://lnctu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 33,

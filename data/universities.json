@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-11T22:19:20.378Z",
+    "generatedAt": "2026-07-12T00:18:38.806Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -62,6 +62,7 @@
       "institution-overrides-institutes-batch-31.json",
       "institution-overrides-institutes-batch-32.json",
       "institution-overrides-institutes-batch-33.json",
+      "institution-overrides-institutes-batch-34.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -165,6 +166,7 @@
       "government-medical-college-kottayam",
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
+      "lnct-university",
       "mahamaya-rajkiya-allopathic-medical-college-ambedkar-nagar",
       "maharani-laxmi-bai-medical-college-jhansi",
       "rani-durgavati-medical-college-banda",
@@ -27347,9 +27349,86 @@
         "University Admission Process",
         "National entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "LNCT University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "LNCT University Academics and Admissions",
+      "admissionsWebsite": "https://admissions.lnctu.ac.in/",
+      "admissionsWebsiteLabel": "LNCT University Admissions 2026-27",
+      "feeSource": "https://lnctu.ac.in/application-procedure/",
+      "programs": [
+        "Undergraduate, postgraduate, diploma and certificate programmes across computing, engineering, commerce, management and humanities",
+        "Programmes in architecture, law, journalism, hotel management, agriculture and physical education",
+        "Medical, nursing, pharmacy, paramedical, allied-health and Ayurveda programmes subject to applicable regulator and admission requirements",
+        "Doctoral study and research programmes"
+      ],
+      "admissionProcess": "The institution-owned website publishes a 2026-27 admissions route, course and eligibility directory, application procedure, LNCT-CET navigation, online admission process and fee-payment links. Applicants must verify the current programme, accepted examination, eligibility, fee, document, counselling, refund and deadline requirements directly from the current official pages before applying.",
+      "scholarships": [
+        "The university publishes a dedicated scholarship department page and links to institution and government scholarship schemes. Applicants must verify current eligibility, documentation, continuation conditions and deadlines through the official scholarship route."
+      ],
+      "accreditation": [
+        "The official website publishes university ordinances, UGC mandatory disclosures, accreditation navigation, academic calendars and grievance-redressal routes.",
+        "Professional-programme recognition and approvals must be checked for the relevant programme and admission cycle through the university and applicable official regulator pages."
+      ],
+      "facilities": [
+        "University libraries and digital learning resources",
+        "Hostel accommodation",
+        "Classrooms and laboratories",
+        "Sports and NCC activities",
+        "Medical support and campus safety services",
+        "Auditorium, dining, banking and transportation services"
+      ],
+      "contact": {
+        "phone": "+91-755-4049666",
+        "email": "admission@lnctu.ac.in",
+        "address": "LNCT University, J K Town, Kolar Road, Bhopal, Madhya Pradesh 462042, India",
+        "sourceUrl": "https://lnctu.ac.in/contact/"
+      },
+      "officialLinks": [
+        {
+          "name": "Courses Offered",
+          "url": "https://lnctu.ac.in/courses-offered/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admissions 2026-27",
+          "url": "https://admissions.lnctu.ac.in/",
+          "sourceType": "official-admissions-portal"
+        },
+        {
+          "name": "Application Procedure",
+          "url": "https://lnctu.ac.in/application-procedure/",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Scholarships",
+          "url": "https://lnctu.ac.in/scholarship/",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "University Ordinance",
+          "url": "https://lnctu.ac.in/university-ordinance/",
+          "sourceType": "official-statutory-page"
+        },
+        {
+          "name": "UGC Mandatory Disclosures",
+          "url": "https://lnctu.ac.in/ugc-mandatory-disclosures/",
+          "sourceType": "official-statutory-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://lnctu.ac.in/library/",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://lnctu.ac.in/contact/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "lokmanya-tilak-institute-of-architecture-and-design",

@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,632
+- source rows: 1,633
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 72
-- reviewed official-page enrichments: 32
+- duplicate source IDs merged: 73
+- reviewed official-page enrichments: 33
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -110,6 +110,7 @@ Current national official-page packs cover:
 10. FLAME University.
 11. Galgotias University.
 12. Gati Shakti Vishwavidyalaya.
+13. LNCT University.
 
 Active source exceptions:
 
@@ -119,6 +120,7 @@ Active source exceptions:
 - Dr. Rajendra Prasad National Law University: current dedicated scholarship or student-aid source was not located.
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
 - Gati Shakti Vishwavidyalaya: volatile placement and outcome claims were intentionally excluded from the durable record.
+- LNCT University: volatile ranking, placement, offer and salary claims were intentionally excluded from the durable record.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
@@ -141,10 +143,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 143
-- rejected generic or unsupported labels: 193
-- priorities: P0 2, P1 10, P2 22, P3 109
-- named-course candidates: 114
+- internal draft candidates: 149
+- rejected generic or unsupported labels: 198
+- priorities: P0 2, P1 10, P2 22, P3 115
+- named-course candidates: 120
 - degree-family candidates: 20
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0

@@ -6,13 +6,13 @@ Last synchronized: 12 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,632
+- Institution source records: 1,633
 - Unique institutions: 1,558
 - Public institution records: 1,417
 - Internal-only records: 141
-- Duplicate source IDs merged into canonical identities: 72
-- Official-page institution enrichment records completed: 32 across AIIMS packs 1-2 and national enrichment packs 1-12
-- Latest national pack: Gati Shakti Vishwavidyalaya
+- Duplicate source IDs merged into canonical identities: 73
+- Official-page institution enrichment records completed: 33 across AIIMS packs 1-2 and national enrichment packs 1-13
+- Latest national pack: LNCT University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -36,10 +36,10 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 ### Course Library foundation
 
 - Approved public courses: 0
-- Internal course candidates: 143
-- Rejected generic or unsupported labels: 193
-- Candidate priorities: P0 2, P1 10, P2 22, P3 109
-- Named-course candidates: 114
+- Internal course candidates: 149
+- Rejected generic or unsupported labels: 198
+- Candidate priorities: P0 2, P1 10, P2 22, P3 115
+- Named-course candidates: 120
 - Degree-family candidates: 20
 - Combined degree-family candidates: 9
 - Public candidate pages: 0
@@ -62,7 +62,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 4. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
 5. Continue regulator and specialised-institution coverage using current official sources.
 6. Expand Career and Exam libraries and connect them to verified institutions.
-7. Refine the 143 internal course candidates and publish only complete approved courses.
+7. Refine the 149 internal course candidates and publish only complete approved courses.
 8. Build comparison tools from approved entities only.
 9. Complete Firebase profiles and role-based student, school and counsellor workspaces.
 10. Add psychometric assessment and payments only after evidence, privacy and quality controls are ready.
@@ -76,24 +76,14 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 32 reviewed official-page institution enrichments
+- 33 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 33
-- National pack 1: SPA Bhopal, Ahmedabad University, Ashoka University, AIIMS Mangalagiri
-- National pack 2: Adichunchanagiri University, AIIMS Madurai, ASBM University, Atal Medical and Research University
-- National pack 3: Assam Science and Technology University, ATLAS SkillTech University, Bikash Bharati Law College
-- National pack 4: BML Munjal University
-- National pack 5: Cotton University and Damodaram Sanjivayya National Law University
-- National pack 6: Delhi Technological University and Dayananda Sagar University
-- National pack 7: Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar
-- National pack 8: Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University
-- National pack 9: Dhanalakshmi Srinivasan University
-- National pack 10: FLAME University
-- National pack 11: Galgotias University
-- National pack 12: Gati Shakti Vishwavidyalaya
+- Runtime detail fallback through institute batch 34
+- National packs 1-12 as recorded in `data/india-institution-ingestion-backlog.json`
+- National pack 13: LNCT University
 
 Active source exceptions:
 
@@ -102,14 +92,15 @@ Active source exceptions:
 - Cooch Behar Panchanan Barma University: current dedicated scholarship source was not located.
 - Dr. Rajendra Prasad National Law University: current dedicated scholarship or student-aid source was not located.
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
-- Gati Shakti Vishwavidyalaya: volatile placement and outcome claims on official pages were deliberately excluded from the durable institution record.
+- Gati Shakti Vishwavidyalaya: volatile placement and outcome claims on official pages were deliberately excluded.
+- LNCT University: volatile ranking, placement, offer and salary claims on official pages were deliberately excluded.
 
 No aggregator or secondary profile may replace an unavailable institution or regulator source.
 
 Active execution queue:
 
 - Continue exact-match P0 and P1 institution enrichment.
-- Prioritise LNCT University and other evidence-complete single-host candidates.
+- Prioritise Madhav University, Madhusudan Law University and other evidence-complete single-host candidates.
 - Recheck Dr. YSR Architecture and Fine Arts University only when a complete current institution-owned evidence package is retrievable.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.
@@ -127,7 +118,7 @@ Status: Internal evidence foundation active; public catalogue intentionally empt
 Completed:
 
 - Approved public catalogue separated from internal candidates.
-- 143 generated internal candidates from explicit institution programme evidence.
+- 149 generated internal candidates from explicit institution programme evidence.
 - Generic-label rejection and specificity classification.
 - Draft, noindex and publication-ineligible controls.
 - Zero candidate pages and sitemap entries.

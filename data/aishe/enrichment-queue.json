@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-11T22:19:20.378Z",
+  "generatedAt": "2026-07-12T00:18:38.806Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 583,
-    "scholarships": 577,
-    "contactOrLocationDetails": 571,
-    "facilities": 569,
-    "nextReviewAt": 569,
-    "officialAdmissionsLink": 560,
-    "admissionProcess": 559,
-    "coursesOrProgrammes": 559,
-    "accreditationOrApproval": 374,
+    "officialFeeSource": 582,
+    "scholarships": 576,
+    "contactOrLocationDetails": 570,
+    "facilities": 568,
+    "nextReviewAt": 568,
+    "officialAdmissionsLink": 559,
+    "admissionProcess": 558,
+    "coursesOrProgrammes": 558,
+    "accreditationOrApproval": 373,
     "officialWebsite": 239
   },
   "matched": [
@@ -1751,42 +1751,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.luvas.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "lnct-university",
-      "curatedName": "LNCT University",
-      "curatedState": "Madhya Pradesh",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-0813",
-      "aisheName": "LNCT UNIVERSITY",
-      "aisheState": "Madhya Pradesh",
-      "aisheDistrict": "Bhopal",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://www.lnctu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -4667,6 +4631,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Central University",
       "aisheWebsite": "https://gsv.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "lnct-university",
+      "curatedName": "LNCT University",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-0813",
+      "aisheName": "LNCT UNIVERSITY",
+      "aisheState": "Madhya Pradesh",
+      "aisheDistrict": "Bhopal",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://www.lnctu.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

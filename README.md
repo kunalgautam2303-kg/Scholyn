@@ -30,21 +30,21 @@ Module status is maintained in `ROADMAP.md`.
 
 Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,632 source rows. The public master contains 1,417 records and 141 remain internal-only. Seventy-two duplicate source rows are merged into canonical identities.
+1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,633 source rows. The public master contains 1,417 records and 141 remain internal-only. Seventy-three duplicate source rows are merged into canonical identities.
 2. **AISHE registry search** — 71,841 official directory identities available through a worker-powered search. AISHE-only results do not create entity pages or enter sitemaps.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
-Reviewed official-page batches currently enrich 32 existing canonical institutions without creating duplicate identities. National pack 12 adds Gati Shakti Vishwavidyalaya using institution-owned and official Samarth routes only.
+Reviewed official-page batches currently enrich 33 existing canonical institutions without creating duplicate identities. National pack 13 adds LNCT University using institution-owned `lnctu.ac.in` routes only.
 
 ## Course data layers
 
 - Approved public courses: 0
-- Internal draft candidates: 143
-- Rejected generic or unsupported labels: 193
-- Candidate priorities: P0 2, P1 10, P2 22, P3 109
-- Named-course candidates: 114
+- Internal draft candidates: 149
+- Rejected generic or unsupported labels: 198
+- Candidate priorities: P0 2, P1 10, P2 22, P3 115
+- Named-course candidates: 120
 - Degree-family candidates: 20
 - Combined degree-family candidates: 9
 - Candidate pages: 0
