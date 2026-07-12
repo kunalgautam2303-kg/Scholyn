@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T04:19:37.815Z",
+  "generatedAt": "2026-07-12T06:19:25.524Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -35,15 +35,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 580,
-    "scholarships": 574,
-    "contactOrLocationDetails": 568,
-    "facilities": 566,
-    "nextReviewAt": 566,
-    "officialAdmissionsLink": 557,
-    "admissionProcess": 556,
-    "coursesOrProgrammes": 556,
-    "accreditationOrApproval": 371,
+    "officialFeeSource": 579,
+    "scholarships": 573,
+    "contactOrLocationDetails": 567,
+    "facilities": 565,
+    "nextReviewAt": 565,
+    "officialAdmissionsLink": 556,
+    "admissionProcess": 555,
+    "coursesOrProgrammes": 555,
+    "accreditationOrApproval": 370,
     "officialWebsite": 239
   },
   "finalization": {
@@ -217,32 +217,6 @@
       "curatedName": "Government Law College Thrissur",
       "curatedState": "Kerala",
       "aisheCode": "C-8211",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "gujarat-maritime-university",
-      "curatedName": "Gujarat Maritime University",
-      "curatedState": "Gujarat",
-      "aisheCode": "U-1036",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -1335,6 +1309,32 @@
       "curatedName": "Maharashtra National Law University Nagpur",
       "curatedState": "Maharashtra",
       "aisheCode": "U-0880",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "priorityTier": "P0",
+      "priorityScore": 226,
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify current programmes and course pages from the institution or regulator."
+    },
+    {
+      "curatedId": "mahatma-gandhi-university-kottayam",
+      "curatedName": "Mahatma Gandhi University Kottayam",
+      "curatedState": "Kerala",
+      "aisheCode": "U-0262",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T04:19:37.815Z",
+  "generatedAt": "2026-07-12T06:19:25.524Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 580,
-    "scholarships": 574,
-    "contactOrLocationDetails": 568,
-    "facilities": 566,
-    "nextReviewAt": 566,
-    "officialAdmissionsLink": 557,
-    "admissionProcess": 556,
-    "coursesOrProgrammes": 556,
-    "accreditationOrApproval": 371,
+    "officialFeeSource": 579,
+    "scholarships": 573,
+    "contactOrLocationDetails": 567,
+    "facilities": 565,
+    "nextReviewAt": 565,
+    "officialAdmissionsLink": 556,
+    "admissionProcess": 555,
+    "coursesOrProgrammes": 555,
+    "accreditationOrApproval": 370,
     "officialWebsite": 239
   },
   "matched": [
@@ -277,42 +277,6 @@
       "aisheWebsite": "https://www.glcthrissur.com/",
       "aisheAffiliatingUniversityCode": "U-0251",
       "aisheAffiliatingUniversityName": "UNIVERSITY OF CALICUT, MALAPPURAM",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "gujarat-maritime-university",
-      "curatedName": "Gujarat Maritime University",
-      "curatedState": "Gujarat",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-1036",
-      "aisheName": "GUJARAT MARITIME UNIVERSITY",
-      "aisheState": "Gujarat",
-      "aisheDistrict": "Gandhinagar",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://gmu.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -4586,6 +4550,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.gbu.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "gujarat-maritime-university",
+      "curatedName": "Gujarat Maritime University",
+      "curatedState": "Gujarat",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-1036",
+      "aisheName": "GUJARAT MARITIME UNIVERSITY",
+      "aisheState": "Gujarat",
+      "aisheDistrict": "Gandhinagar",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://gmu.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

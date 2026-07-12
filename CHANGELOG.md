@@ -4,36 +4,27 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 15 for Gujarat Biotechnology University using institution-owned `gbu.edu.in`, the official admissions portal and institution-owned facility routes only.
-- Verified exact AISHE match `U-1135` and preserved the existing `gujarat-biotechnology-university` canonical identity.
-- Added current programme-family, 2026 M.Sc. admission, fee-source, fellowship or support, statutory, facility and contact routes without copying unsupported numeric or volatile values.
+- Added national official-page enrichment pack 16 for Gujarat Maritime University using institution-owned `gmu.edu.in` programme, admission, brochure, statutory, quality, facility and contact routes only.
+- Verified exact AISHE match `U-1036` and preserved the existing `gujarat-maritime-university` canonical identity.
+- Added current programme-family, 2026 admission, fee-source, scholarship-source limitation, statutory, facility and contact context without copying unsupported numeric or volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 36.
-- Updated the institution source count to 1,635 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 35 and duplicate source rows merged into canonical identities to 75.
+- Advanced institute runtime fallback through batch 37.
+- Updated the institution source count to 1,636 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 36 and duplicate source rows merged into canonical identities to 76.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
+- Internal course candidates increased to 159; rejected generic or unsupported labels increased to 204. Candidate pages and sitemap entries remain zero.
 - Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
 
-### Course Library evidence
+### Earlier Pack 15 work
 
-- Internal draft candidates remain 149.
-- Rejected generic or unsupported labels remain 198.
-- Current candidate distribution remains P0 2, P1 10, P2 22 and P3 115.
-- Named-course candidates remain 120; degree-family candidates remain 20 and combined degree-family candidates remain 9.
-- Public approved courses, candidate pages and candidate sitemap entries remain zero.
-
-### Release controls
-
-- The initial Pack 15 head passed Site Quality, Scholyn SEO Build and generated-output synchronization.
-- README, roadmap, context, changelog and the national ingestion backlog were synchronized to the Pack 15 generated state before the final protected rerun.
-- Site Quality, Scholyn SEO Build and generated-output synchronization must all pass again on the final unchanged documentation-complete head before merge.
-- No aggregator was used as regulator or institution evidence.
+- Added national official-page enrichment pack 15 for Gujarat Biotechnology University using institution-owned `gbu.edu.in`, the official admissions portal and institution-owned facility routes only.
+- Advanced institute runtime fallback through batch 36.
+- Pack 15 established 1,635 source rows, 75 merged duplicate source identities and 35 reviewed official-page enrichments before Pack 16.
 
 ### Earlier Pack 14 work
 
 - Added national official-page enrichment pack 14 for Madhusudan Law University using institution-owned `mlu.ac.in` and official Samarth routes only.
 - Advanced institute runtime fallback through batch 35.
-- Pack 14 established 1,634 source rows, 74 merged duplicate source identities and 34 reviewed official-page enrichments before Pack 15.
 
 ### Earlier Pack 13 work
 

@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-12T04:19:38.063Z",
+  "generatedAt": "2026-07-12T06:19:25.774Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 98,
-  "rawSourceRecordCount": 1635,
+  "sourceFileCount": 99,
+  "rawSourceRecordCount": 1636,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1417,
   "internalOnlyMasterRecordCount": 141,
-  "duplicateIdCount": 75,
+  "duplicateIdCount": 76,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -560,6 +560,15 @@
       "batch": 36
     },
     {
+      "file": "institution-overrides-institutes-batch-37.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-16",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 37
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -999,8 +1008,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 23,
-    "source-limited": 1348
+    "official-source-enriched": 24,
+    "source-limited": 1347
   },
   "byIndexableFlag": {
     "public": 1417,
@@ -1440,6 +1449,13 @@
       "sources": [
         "institution-overrides-universities-batch-20.json",
         "institution-overrides-institutes-batch-36.json"
+      ]
+    },
+    {
+      "id": "gujarat-maritime-university",
+      "sources": [
+        "institution-overrides-universities-batch-20.json",
+        "institution-overrides-institutes-batch-37.json"
       ]
     },
     {

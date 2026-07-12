@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T04:19:37.815Z",
+    "generatedAt": "2026-07-12T06:19:25.524Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 154,
+    "candidateCount": 159,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -5536,6 +5536,54 @@
       ]
     },
     {
+      "id": "executive-diploma-programmes-in-maritime-law-and-maritime-management-where-currently-notified",
+      "name": "Executive diploma programmes in maritime law and maritime management where currently notified",
+      "aliases": [],
+      "normalizedKey": "executive diploma programmes in maritime law and maritime management where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-maritime-university",
+          "name": "Gujarat Maritime University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "five-year-bachelor-of-arts-and-bachelor-of-laws-honours",
       "name": "Five-year Bachelor of Arts and Bachelor of Laws Honours",
       "aliases": [],
@@ -6498,6 +6546,102 @@
       ]
     },
     {
+      "id": "mba-in-maritime-management-with-shipping-and-logistics-or-port-management-pathways-where-currently-notified",
+      "name": "MBA in Maritime Management with Shipping and Logistics or Port Management pathways where currently notified",
+      "aliases": [],
+      "normalizedKey": "mba in maritime management with shipping and logistics or port management pathways where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-maritime-university",
+          "name": "Gujarat Maritime University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba-in-maritime-regulations-and-compliance-management-where-currently-notified",
+      "name": "MBA in Maritime Regulations and Compliance Management where currently notified",
+      "aliases": [],
+      "normalizedKey": "mba in maritime regulations and compliance management where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-maritime-university",
+          "name": "Gujarat Maritime University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mba-programmes-for-working-professionals",
       "name": "MBA programmes for working professionals",
       "aliases": [],
@@ -6818,6 +6962,106 @@
           "city": "Vadodara",
           "type": "Central University / Transport-focused University",
           "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-in-law-where-currently-notified",
+      "name": "PhD. in Law where currently notified",
+      "aliases": [
+        "Ph.D. in Law where currently notified"
+      ],
+      "normalizedKey": "phd in law where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-maritime-university",
+          "name": "Gujarat Maritime University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gmu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-in-management-where-currently-notified",
+      "name": "PhD. in Management where currently notified",
+      "aliases": [
+        "Ph.D. in Management where currently notified"
+      ],
+      "normalizedKey": "phd in management where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gmu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-maritime-university",
+          "name": "Gujarat Maritime University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
         }
