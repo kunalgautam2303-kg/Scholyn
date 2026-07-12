@@ -30,13 +30,13 @@ Module status is maintained in `ROADMAP.md`.
 
 Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,641 source rows. The public master contains 1,417 records and 141 remain internal-only. Eighty-one duplicate source rows are merged into canonical identities.
+1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,642 source rows. The public master contains 1,417 records and 141 remain internal-only. Eighty-two duplicate source rows are merged into canonical identities.
 2. **AISHE registry search** — 71,841 official directory identities available through a worker-powered search. AISHE-only results do not create entity pages or enter sitemaps.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
-Reviewed official-page batches currently enrich 41 existing canonical institutions without creating duplicate identities. National pack 21 adds Indian Institute of Management Bangalore using institution-owned `iimb.ac.in` programme, admissions, fee-source, programme-specific financial-aid, statutory, facility and contact routes only.
+Reviewed official-page batches currently enrich 42 existing canonical institutions without creating duplicate identities. National pack 22 adds Indian Institute of Management Amritsar using institution-owned `iimamritsar.ac.in` programme, admissions, fee-source, programme-specific scholarship and financial-assistance, statutory, facility and contact routes only.
 
 ## Course data layers
 

@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T18:20:48.670Z",
+    "generatedAt": "2026-07-13T00:00:00.000Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 189,
+    "candidateCount": 195,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -326,10 +326,10 @@
       ],
       "normalizedKey": "master of business administration",
       "specificity": "named-course",
-      "institutionCount": 7,
-      "evidenceCount": 7,
-      "verifiedWebsiteCount": 7,
-      "sourceUrlCount": 7,
+      "institutionCount": 8,
+      "evidenceCount": 8,
+      "verifiedWebsiteCount": 8,
+      "sourceUrlCount": 8,
       "sourceUrls": [
         "https://acu.edu.in/",
         "https://ahduni.edu.in/",
@@ -337,7 +337,8 @@
         "https://dtu.ac.in/",
         "https://mguniversity.ac.in/",
         "https://www.asbm.ac.in/",
-        "https://www.bmu.edu.in/"
+        "https://www.bmu.edu.in/",
+        "https://www.iimamritsar.ac.in/"
       ],
       "institutions": [
         {
@@ -401,6 +402,16 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        },
+        {
           "id": "mahatma-gandhi-university-nalgonda",
           "name": "Mahatma Gandhi University Nalgonda",
           "state": "Telangana",
@@ -411,8 +422,8 @@
           "lastVerifiedAt": "2026-07-12"
         }
       ],
-      "priorityScore": 98,
-      "priorityTier": "P1",
+      "priorityScore": 104,
+      "priorityTier": "P0",
       "reviewStatus": "draft",
       "indexable": false,
       "eligibleForPublication": false,
@@ -2153,6 +2164,65 @@
           "sourceUrl": "https://www.dbranlu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-business-administration-in-business-analytics",
+      "name": "Master of Business Administration in Business Analytics",
+      "aliases": [],
+      "normalizedKey": "master of business administration in business analytics",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://www.iimamritsar.ac.in/",
+        "https://www.iimb.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        },
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 47,
@@ -6175,6 +6245,54 @@
       ]
     },
     {
+      "id": "doctoral-programme-phd",
+      "name": "Doctoral Programme (PhD)",
+      "aliases": [],
+      "normalizedKey": "doctoral programme phd",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimamritsar.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "e-post-graduate-diploma-in-advanced-business-analytics",
       "name": "e-Post Graduate Diploma in Advanced Business Analytics",
       "aliases": [],
@@ -6245,6 +6363,54 @@
           "sourceUrl": "https://gmu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "executive-master-of-business-administration",
+      "name": "Executive Master of Business Administration",
+      "aliases": [],
+      "normalizedKey": "executive master of business administration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimamritsar.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
@@ -6609,6 +6775,54 @@
       ]
     },
     {
+      "id": "integrated-programme-in-management-leading-to-an-mba-with-the-institution-notified-exit-option",
+      "name": "Integrated Programme in Management leading to an MBA, with the institution-notified exit option",
+      "aliases": [],
+      "normalizedKey": "integrated programme in management leading to an mba with the institution notified exit option",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimamritsar.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "m-des-mba-creative",
       "name": "M.Des / MBA Creative",
       "aliases": [
@@ -6947,28 +7161,28 @@
       ]
     },
     {
-      "id": "master-of-business-administration-in-business-analytics",
-      "name": "Master of Business Administration in Business Analytics",
+      "id": "master-of-business-administration-in-human-resources",
+      "name": "Master of Business Administration in Human Resources",
       "aliases": [],
-      "normalizedKey": "master of business administration in business analytics",
+      "normalizedKey": "master of business administration in human resources",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://www.iimb.ac.in/"
+        "https://www.iimamritsar.ac.in/"
       ],
       "institutions": [
         {
-          "id": "iim-bangalore",
-          "name": "Indian Institute of Management Bangalore",
-          "state": "Karnataka",
-          "city": "Bengaluru",
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
           "type": "Institute of National Importance",
-          "sourceUrl": "https://www.iimb.ac.in/",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
           "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-12"
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
@@ -7257,6 +7471,54 @@
           "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-science-in-data-science-and-management-jointly-offered-with-iit-ropar",
+      "name": "Master of Science in Data Science and Management jointly offered with IIT Ropar",
+      "aliases": [],
+      "normalizedKey": "master of science in data science and management jointly offered with iit ropar",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimamritsar.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
@@ -8383,6 +8645,56 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "post-doctoral-fellowship",
+      "name": "Post-Doctoral Fellowship",
+      "aliases": [
+        "Post-Doctoral Fellowship Programme"
+      ],
+      "normalizedKey": "post doctoral fellowship",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimamritsar.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-amritsar",
+          "name": "Indian Institute of Management Amritsar",
+          "state": "Punjab",
+          "city": "Amritsar",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,

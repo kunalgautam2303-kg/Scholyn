@@ -1,0 +1,60 @@
+{
+  "status": "reviewed-official-source-batch",
+  "pack": 22,
+  "reviewedAt": "2026-07-13",
+  "nextReviewAt": "2027-01-13",
+  "records": [
+    {
+      "id": "iim-amritsar",
+      "aisheCode": "U-1001",
+      "identityDecision": "Reuse the existing canonical Scholyn identity. The AISHE code, exact normalized institution name and institution-owned website host support the match; no new identity is created.",
+      "officialWebsite": "https://www.iimamritsar.ac.in/",
+      "ownershipEvidence": [
+        "The institution-owned homepage identifies Indian Institute of Management Amritsar and publishes its academic, statutory, student-service and contact navigation.",
+        "The institution-owned contact page publishes the Manawala campus address, institute telephone and admissions@iimamritsar.ac.in.",
+        "Institution application and payment subdomains are treated only as linked operational routes, not as independent institution evidence."
+      ],
+      "verifiedEvidence": {
+        "programmes": [
+          "MBA, MBA Business Analytics and MBA Human Resources",
+          "Executive MBA",
+          "PhD and Post-Doctoral Fellowship",
+          "Integrated Programme in Management",
+          "MSc Data Science and Management jointly with IIT Ropar",
+          "Current executive-education routes"
+        ],
+        "admissions": "Programme-specific institution pages publish admission, selection, application and current-cycle routes, including a 2026-27 doctoral application route.",
+        "fees": "The institution-owned MBA page exposes dated fee-structure links, including 2026-28, but numeric fee values are intentionally not copied into the durable record.",
+        "scholarships": "The institution-owned fee and financial-aid page publishes limited merit, need-based and external scholarship guidance. No universal award entitlement is inferred.",
+        "recognition": "The institution publishes IIM Act, rules, RTI, governance and other statutory routes. Rankings are excluded.",
+        "facilities": "The official site publishes library, classrooms, computer centre, campus, hostel, student-life, anti-ragging and research-centre routes.",
+        "contacts": "The official contact page publishes the campus address, telephone and institution-domain admissions email."
+      },
+      "excludedClaims": [
+        "Intake and seat counts",
+        "Numeric fee values",
+        "Cut-offs and selection thresholds",
+        "Rankings",
+        "Placement rates, recruiter counts and placement outcomes",
+        "Salary or compensation figures",
+        "Universal scholarship entitlement"
+      ],
+      "sourceExceptions": [
+        "The homepage links an Executive MBA delivery partner and brochure on a third-party host. Those pages are excluded as institution evidence; only institution-owned programme information is retained.",
+        "The official site publishes placement and ranking material. Volatile figures are excluded.",
+        "Scholarship and fee conditions vary by programme and cycle and require current-page verification."
+      ]
+    }
+  ],
+  "publicationControls": {
+    "aggregatorsUsed": false,
+    "newAisheOnlyPublicIdentities": 0,
+    "unsupportedNumericClaimsAdded": 0,
+    "requiresGeneratedOutputSynchronization": true,
+    "requiresFinalUnchangedHeadChecks": [
+      "Site Quality",
+      "Scholyn SEO Build",
+      "Generated-output synchronization"
+    ]
+  }
+}
