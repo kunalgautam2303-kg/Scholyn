@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-12T02:17:08.425Z",
+  "generatedAt": "2026-07-12T04:19:38.063Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 97,
-  "rawSourceRecordCount": 1634,
+  "sourceFileCount": 98,
+  "rawSourceRecordCount": 1635,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1417,
   "internalOnlyMasterRecordCount": 141,
-  "duplicateIdCount": 74,
+  "duplicateIdCount": 75,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -551,6 +551,15 @@
       "batch": 35
     },
     {
+      "file": "institution-overrides-institutes-batch-36.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-15",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 36
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -990,8 +999,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 22,
-    "source-limited": 1349
+    "official-source-enriched": 23,
+    "source-limited": 1348
   },
   "byIndexableFlag": {
     "public": 1417,
@@ -1424,6 +1433,13 @@
       "sources": [
         "institution-overrides-medical-colleges-batch-2.json",
         "institution-overrides-medical-colleges-batch-5.json"
+      ]
+    },
+    {
+      "id": "gujarat-biotechnology-university",
+      "sources": [
+        "institution-overrides-universities-batch-20.json",
+        "institution-overrides-institutes-batch-36.json"
       ]
     },
     {

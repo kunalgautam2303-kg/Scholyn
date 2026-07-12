@@ -4,15 +4,15 @@
 
 ### College Library and national institution coverage
 
-- Added national official-page enrichment pack 14 for Madhusudan Law University using institution-owned `mlu.ac.in` and official Samarth routes only.
-- Added current programme-family, admission-route, prospectus and fee-source, scholarship-support, statutory, facility and contact evidence without copying unsupported numeric or volatile values.
+- Added national official-page enrichment pack 15 for Gujarat Biotechnology University using institution-owned `gbu.edu.in`, the official admissions portal and institution-owned facility routes only.
+- Verified exact AISHE match `U-1135` and preserved the existing `gujarat-biotechnology-university` canonical identity.
+- Added current programme-family, 2026 M.Sc. admission, fee-source, fellowship or support, statutory, facility and contact routes without copying unsupported numeric or volatile values.
 - Added pack-specific audit and regression coverage for canonical identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion and runtime fallback.
-- Advanced institute runtime fallback through batch 35.
-- Updated the institution source count to 1,634 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 34 and duplicate source rows merged into canonical identities to 74.
+- Advanced institute runtime fallback through batch 36.
+- Updated the institution source count to 1,635 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 35 and duplicate source rows merged into canonical identities to 75.
 - Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Recorded that the current 2026–27 admission notice is available on the homepage while dedicated admission and prospectus indexes expose older material; no current numeric claims were inferred from those older documents.
-- Recorded the transient IQAC retrieval exception and deferred Madhav University until a complete current institution-owned evidence package is reliably retrievable.
+- Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
 
 ### Course Library evidence
 
@@ -24,17 +24,21 @@
 
 ### Release controls
 
-- The initial Pack 14 head passed Scholyn SEO Build but failed Site Quality and generated-output synchronization.
-- README, roadmap, context, changelog and the national ingestion backlog were synchronized to the Pack 14 generated state before the final protected rerun.
-- Site Quality, Scholyn SEO Build and generated-output synchronization must all pass on the final unchanged head before merge.
-- No unsupported intake, seats, fees, cut-offs, rankings, placement rates, salaries or outcomes were introduced.
+- The initial Pack 15 head passed Site Quality, Scholyn SEO Build and generated-output synchronization.
+- README, roadmap, context, changelog and the national ingestion backlog were synchronized to the Pack 15 generated state before the final protected rerun.
+- Site Quality, Scholyn SEO Build and generated-output synchronization must all pass again on the final unchanged documentation-complete head before merge.
 - No aggregator was used as regulator or institution evidence.
+
+### Earlier Pack 14 work
+
+- Added national official-page enrichment pack 14 for Madhusudan Law University using institution-owned `mlu.ac.in` and official Samarth routes only.
+- Advanced institute runtime fallback through batch 35.
+- Pack 14 established 1,634 source rows, 74 merged duplicate source identities and 34 reviewed official-page enrichments before Pack 15.
 
 ### Earlier Pack 13 work
 
 - Added national official-page enrichment pack 13 for LNCT University using institution-owned `lnctu.ac.in` and official 2026–27 admissions routes only.
 - Advanced institute runtime fallback through batch 34.
-- Pack 13 established 1,633 source rows, 73 merged duplicate source identities and 33 reviewed official-page enrichments before Pack 14.
 
 ### Earlier Pack 12 work
 

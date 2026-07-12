@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-12T02:17:08.175Z",
+    "generatedAt": "2026-07-12T04:19:37.815Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 149,
+    "candidateCount": 154,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -2432,6 +2432,68 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-biotechnology",
+      "name": "MSc Medical Biotechnology",
+      "aliases": [
+        "M.Sc. Medical Biotechnology",
+        "MSc. Medical Biotechnology"
+      ],
+      "normalizedKey": "msc medical biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://gbu.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "gujarat-biotechnology-university",
+          "name": "Gujarat Biotechnology University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gbu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 47,
@@ -6484,54 +6546,6 @@
       ]
     },
     {
-      "id": "msc-medical-biotechnology",
-      "name": "MSc Medical Biotechnology",
-      "aliases": [],
-      "normalizedKey": "msc medical biotechnology",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://www.aiimsraipur.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aiims-raipur",
-          "name": "All India Institute of Medical Sciences Raipur",
-          "state": "Chhattisgarh",
-          "city": "Raipur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "msc-medical-science",
       "name": "MSc medical science",
       "aliases": [
@@ -6582,6 +6596,206 @@
       ]
     },
     {
+      "id": "msc-animal-biotechnology",
+      "name": "MSc. Animal Biotechnology",
+      "aliases": [
+        "M.Sc. Animal Biotechnology"
+      ],
+      "normalizedKey": "msc animal biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gbu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-biotechnology-university",
+          "name": "Gujarat Biotechnology University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gbu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-environmental-biotechnology",
+      "name": "MSc. Environmental Biotechnology",
+      "aliases": [
+        "M.Sc. Environmental Biotechnology"
+      ],
+      "normalizedKey": "msc environmental biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gbu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-biotechnology-university",
+          "name": "Gujarat Biotechnology University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gbu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-industrial-biotechnology",
+      "name": "MSc. Industrial Biotechnology",
+      "aliases": [
+        "M.Sc. Industrial Biotechnology"
+      ],
+      "normalizedKey": "msc industrial biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gbu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-biotechnology-university",
+          "name": "Gujarat Biotechnology University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gbu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-plant-biotechnology",
+      "name": "MSc. Plant Biotechnology",
+      "aliases": [
+        "M.Sc. Plant Biotechnology"
+      ],
+      "normalizedKey": "msc plant biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gbu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-biotechnology-university",
+          "name": "Gujarat Biotechnology University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gbu.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mtech-programmes-for-working-professionals",
       "name": "MTech programmes for working professionals",
       "aliases": [
@@ -6604,6 +6818,56 @@
           "city": "Vadodara",
           "type": "Central University / Transport-focused University",
           "sourceUrl": "https://gsv.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-programmes-in-biotechnology-and-related-research-areas-where-currently-notified",
+      "name": "PhD. programmes in biotechnology and related research areas where currently notified",
+      "aliases": [
+        "Ph.D. programmes in biotechnology and related research areas where currently notified"
+      ],
+      "normalizedKey": "phd programmes in biotechnology and related research areas where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://gbu.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "gujarat-biotechnology-university",
+          "name": "Gujarat Biotechnology University",
+          "state": "Gujarat",
+          "city": "Gandhinagar",
+          "type": "State University",
+          "sourceUrl": "https://gbu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
         }

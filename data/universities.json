@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-12T02:17:08.175Z",
+    "generatedAt": "2026-07-12T04:19:37.815Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -64,6 +64,7 @@
       "institution-overrides-institutes-batch-33.json",
       "institution-overrides-institutes-batch-34.json",
       "institution-overrides-institutes-batch-35.json",
+      "institution-overrides-institutes-batch-36.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -165,6 +166,7 @@
       "government-medical-college-kannauj",
       "government-medical-college-kanpur-dehat",
       "government-medical-college-kottayam",
+      "gujarat-biotechnology-university",
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
       "lnct-university",
@@ -20495,9 +20497,88 @@
         "University Admission Process",
         "GATE where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Gujarat Biotechnology University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "Gujarat Biotechnology University Academics and Admissions",
+      "admissionsWebsite": "https://admission.gbu.edu.in/",
+      "admissionsWebsiteLabel": "Gujarat Biotechnology University Admissions Portal",
+      "feeSource": "https://gbu.edu.in/fee-structure/",
+      "programs": [
+        "M.Sc. Animal Biotechnology",
+        "M.Sc. Environmental Biotechnology",
+        "M.Sc. Industrial Biotechnology",
+        "M.Sc. Medical Biotechnology",
+        "M.Sc. Plant Biotechnology",
+        "Ph.D. programmes in biotechnology and related research areas where currently notified"
+      ],
+      "admissionProcess": "The institution-owned website publishes a dedicated M.Sc. Biotechnology admission page for 2026, an institution-owned application portal, a dated admission brochure, application instructions, FAQs and fee-detail notices. Applicants must verify the current programme, eligibility, selection process, documents, fee schedule and deadlines directly from the current official admission page, brochure and portal before applying.",
+      "scholarships": [
+        "The university publishes research-fellowship routes and a current Chief Minister's Post-Doctoral Fellowship notice. Applicants must verify whether any scholarship, fellowship or government financial-support scheme applies to their programme and admission cycle through the university and relevant official government portals."
+      ],
+      "accreditation": [
+        "The official website states that Gujarat Biotechnology University was established through Gujarat Act 16 of 2018 under the Department of Science and Technology, Government of Gujarat.",
+        "Programme recognition, statutory status and any applicable approval must be checked through the university and current official authority pages for the relevant admission cycle."
+      ],
+      "facilities": [
+        "Central Instrumentation Facility with institution-owned equipment and booking routes",
+        "Specialised biotechnology laboratories and research equipment",
+        "Library and learning-resource route",
+        "Accessibility report and first-aid support",
+        "Student grievance, anti-ragging and internal-complaints mechanisms",
+        "Startup and incubation support"
+      ],
+      "contact": {
+        "phone": "+91 79-69014-999",
+        "email": "info-gbu@gujarat.gov.in",
+        "address": "Gujarat Biotechnology University, near Gujarat International Finance Tec (GIFT) City, Gandhinagar 382355, Gujarat, India",
+        "sourceUrl": "https://gbu.edu.in/contact/"
+      },
+      "officialLinks": [
+        {
+          "name": "University Home",
+          "url": "https://gbu.edu.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "M.Sc. Admission 2026",
+          "url": "https://gbu.edu.in/msc-admission/",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Admissions Portal",
+          "url": "https://admission.gbu.edu.in/",
+          "sourceType": "official-admissions-portal"
+        },
+        {
+          "name": "Programme Information",
+          "url": "https://gbu.edu.in/programme-info/",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Fee Structure",
+          "url": "https://gbu.edu.in/fee-structure/",
+          "sourceType": "official-fee-page"
+        },
+        {
+          "name": "Support Services",
+          "url": "https://gbu.edu.in/support-services/",
+          "sourceType": "official-student-support-page"
+        },
+        {
+          "name": "Central Instrumentation Facility",
+          "url": "https://cif.gbu.edu.in/",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://gbu.edu.in/contact/",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "gujarat-maritime-university",

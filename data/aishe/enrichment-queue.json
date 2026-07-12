@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T02:17:08.175Z",
+  "generatedAt": "2026-07-12T04:19:37.815Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34,15 +34,15 @@
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 581,
-    "scholarships": 575,
-    "contactOrLocationDetails": 569,
-    "facilities": 567,
-    "nextReviewAt": 567,
-    "officialAdmissionsLink": 558,
-    "admissionProcess": 557,
-    "coursesOrProgrammes": 557,
-    "accreditationOrApproval": 372,
+    "officialFeeSource": 580,
+    "scholarships": 574,
+    "contactOrLocationDetails": 568,
+    "facilities": 566,
+    "nextReviewAt": 566,
+    "officialAdmissionsLink": 557,
+    "admissionProcess": 556,
+    "coursesOrProgrammes": 556,
+    "accreditationOrApproval": 371,
     "officialWebsite": 239
   },
   "matched": [
@@ -277,42 +277,6 @@
       "aisheWebsite": "https://www.glcthrissur.com/",
       "aisheAffiliatingUniversityCode": "U-0251",
       "aisheAffiliatingUniversityName": "UNIVERSITY OF CALICUT, MALAPPURAM",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "gujarat-biotechnology-university",
-      "curatedName": "Gujarat Biotechnology University",
-      "curatedState": "Gujarat",
-      "curatedType": "State University",
-      "public": true,
-      "aisheCode": "U-1135",
-      "aisheName": "GUJARAT BIOTECHNOLOGY UNIVERSITY",
-      "aisheState": "Gujarat",
-      "aisheDistrict": "Gandhinagar",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Public University",
-      "aisheWebsite": "https://www.gbu.edu.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
@@ -4595,6 +4559,33 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Central University",
       "aisheWebsite": "https://gsv.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 180,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "gujarat-biotechnology-university",
+      "curatedName": "Gujarat Biotechnology University",
+      "curatedState": "Gujarat",
+      "curatedType": "State University",
+      "public": true,
+      "aisheCode": "U-1135",
+      "aisheName": "GUJARAT BIOTECHNOLOGY UNIVERSITY",
+      "aisheState": "Gujarat",
+      "aisheDistrict": "Gandhinagar",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Public University",
+      "aisheWebsite": "https://www.gbu.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

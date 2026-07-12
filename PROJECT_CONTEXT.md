@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,634
+- source rows: 1,635
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 74
-- reviewed official-page enrichments: 34
+- duplicate source IDs merged: 75
+- reviewed official-page enrichments: 35
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -112,6 +112,7 @@ Current national official-page packs cover:
 12. Gati Shakti Vishwavidyalaya.
 13. LNCT University.
 14. Madhusudan Law University.
+15. Gujarat Biotechnology University.
 
 Active source exceptions:
 
@@ -124,6 +125,7 @@ Active source exceptions:
 - LNCT University: volatile ranking, placement, offer and salary claims were intentionally excluded from the durable record.
 - Madhusudan Law University: current 2026–27 admission notice is on the homepage, while dedicated admission and prospectus indexes expose older documents; no current numeric claims were inferred. The IQAC route returned a transient retrieval error.
 - Madhav University: complete current institution-owned evidence package was not reliably retrievable.
+- Gujarat Biotechnology University: programme and support evidence is limited to institution-owned routes; no numeric fee, intake, seat, ranking, placement, salary or outcome claim was inferred.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 

@@ -6,13 +6,13 @@ Last synchronized: 12 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,634
+- Institution source records: 1,635
 - Unique institutions: 1,558
 - Public institution records: 1,417
 - Internal-only records: 141
-- Duplicate source IDs merged into canonical identities: 74
-- Official-page institution enrichment records completed: 34 across AIIMS packs 1-2 and national enrichment packs 1-14
-- Latest national pack: Madhusudan Law University
+- Duplicate source IDs merged into canonical identities: 75
+- Official-page institution enrichment records completed: 35 across AIIMS packs 1-2 and national enrichment packs 1-15
+- Latest national pack: Gujarat Biotechnology University
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -76,14 +76,14 @@ Completed:
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
 - 1,558 canonical curated institutions
-- 34 reviewed official-page institution enrichments
+- 35 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 35
-- National packs 1-13 as recorded in `data/india-institution-ingestion-backlog.json`
-- National pack 14: Madhusudan Law University
+- Runtime detail fallback through institute batch 36
+- National packs 1-14 as recorded in `data/india-institution-ingestion-backlog.json`
+- National pack 15: Gujarat Biotechnology University
 
 Active source exceptions:
 
@@ -96,13 +96,14 @@ Active source exceptions:
 - LNCT University: volatile ranking, placement, offer and salary claims on official pages were deliberately excluded.
 - Madhusudan Law University: the homepage carries a current 2026–27 notice, while dedicated admission and prospectus indexes expose older material; no current numeric claim was derived from older documents. The IQAC route also returned a transient retrieval error.
 - Madhav University: complete current institution-owned evidence package was not reliably retrievable.
+- Gujarat Biotechnology University: no unsupported numeric fees, intake, seats, rankings, placements, salaries or outcomes were added; programme and support evidence remains restricted to institution-owned routes.
 
 No aggregator or secondary profile may replace an unavailable institution or regulator source.
 
 Active execution queue:
 
 - Continue exact-match P0 and P1 institution enrichment.
-- Prioritise evidence-complete single-host candidates after Madhusudan Law University.
+- Prioritise the next evidence-complete single-host candidate after Gujarat Biotechnology University.
 - Recheck Madhav University and Dr. YSR Architecture and Fine Arts University only when complete current institution-owned evidence packages are retrievable.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.

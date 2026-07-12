@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import test from 'node:test';
+
+const sourceFile = 'data/institution-overrides-institutes-batch-36.json';
+const expectedId = 'gujarat-biotechnology-university';
+
+async function readJson(path) {
+  return JSON.parse(await fs.readFile(path, 'utf8'));
+}
+
+function host(value) {
+  return new URL(value).hostname.toLowerCase().replace(/^www\./, '');
+}
+
+function isOfficialHost(value) {
+  const valueHost = host(value);
+  return valueHost === 'gbu.edu.in' || valueHost.endsWith('.gbu.edu.in');
+}
+
+test('pack 15 enriches the existing Gujarat Biotechnology University identity with dated controls', async () => {
+  const pack = await readJson(sourceFile);
+  const records = pack.universities || [];
+  assert.equal(pack.meta?.recordCount, 1);
+  assert.equal(records.length, 1);
+  assert.equal(records[0]?.id, expectedId);
+  assert.equal(records[0]?.indexable, true);
+  assert.equal(records[0]?.reviewStatus, 'official-source-enriched');
+  assert.equal(records[0]?.lastVerifiedAt, '2026-07-12');
+  assert.equal(records[0]?.nextReviewAt, '2027-01-12');
+});
+
+test('pack 15 uses institution-owned Gujarat Biotechnology University evidence only', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  assert.equal(record.officialWebsiteVerificationStatus, 'verified');
+  assert.ok(isOfficialHost(record.officialWebsite));
+  assert.ok(isOfficialHost(record.sourceUrl));
+  assert.ok(isOfficialHost(record.admissionsWebsite));
+  assert.ok(isOfficialHost(record.feeSource));
+  assert.ok(isOfficialHost(record.contact?.sourceUrl));
+  assert.ok(record.programs.length >= 5);
+  assert.ok(record.admissionProcess);
+  assert.ok(record.scholarships.length > 0);
+  assert.ok(record.accreditation.length > 0);
+  assert.ok(record.facilities.length > 0);
+  assert.ok(record.officialLinks.length >= 8);
+  for (const link of record.officialLinks) {
+    assert.ok(isOfficialHost(link.url), `${link.url} must remain on an institution-owned host`);
+  }
+});
+
+test('pack 15 includes programme, admission, fee, support, statutory, facility and contact routes', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  const urls = new Set(record.officialLinks.map(link => link.url));
+  assert.equal(record.admissionsWebsite, 'https://admission.gbu.edu.in/');
+  assert.equal(record.feeSource, 'https://gbu.edu.in/fee-structure/');
+  assert.ok(urls.has('https://gbu.edu.in/msc-admission/'));
+  assert.ok(urls.has('https://admission.gbu.edu.in/'));
+  assert.ok(urls.has('https://gbu.edu.in/programme-info/'));
+  assert.ok(urls.has('https://gbu.edu.in/fee-structure/'));
+  assert.ok(urls.has('https://gbu.edu.in/support-services/'));
+  assert.ok(urls.has('https://cif.gbu.edu.in/'));
+  assert.ok(urls.has('https://gbu.edu.in/contact/'));
+});
+
+test('pack 15 excludes aggregators and unsupported volatile claims', async () => {
+  const text = await fs.readFile(sourceFile, 'utf8');
+  for (const blockedHost of ['shiksha.com', 'collegedunia.com', 'careers360.com', 'wikipedia.org']) {
+    assert.equal(text.includes(blockedHost), false, `${blockedHost} must remain absent`);
+  }
+  for (const key of [
+    'annualFee', 'feeAmount', 'approvedIntake', 'seatCount', 'seatMatrix',
+    'cutoff', 'cutOff', 'ranking', 'placementRate', 'averageSalary',
+    'medianSalary', 'highestSalary', 'bondAmount', 'stipend', 'outcomes'
+  ]) {
+    assert.equal(text.includes(`\"${key}\"`), false, `${key} must remain absent`);
+  }
+});
+
+test('runtime institution fallback covers institute batch 36', async () => {
+  const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match);
+  assert.ok(Number(match[1]) >= 36);
+});

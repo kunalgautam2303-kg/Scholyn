@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T02:17:08.175Z",
+  "generatedAt": "2026-07-12T04:19:37.815Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 149,
+    "candidates": 154,
     "rejectedLabels": 202,
     "priorityP0": 2,
     "priorityP1": 10,
-    "priorityP2": 22,
-    "priorityP3": 115,
-    "namedCourseCandidates": 120,
+    "priorityP2": 23,
+    "priorityP3": 119,
+    "namedCourseCandidates": 125,
     "degreeFamilyCandidates": 20,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -323,6 +323,16 @@
       "priorityScore": 47
     },
     {
+      "id": "msc-medical-biotechnology",
+      "name": "MSc Medical Biotechnology",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
       "id": "dm-and-mch",
       "name": "DM and MCh",
       "specificity": "combined-degree-family",
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-business-administration-in-agribusiness-honours",
       "name": "Bachelor of Business Administration in Agribusiness (Honours)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-commerce",
-      "name": "Bachelor of Commerce",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

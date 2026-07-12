@@ -1,0 +1,46 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": 15,
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "recordCount": 1,
+  "institutions": [
+    {
+      "id": "gujarat-biotechnology-university",
+      "name": "Gujarat Biotechnology University",
+      "aisheCode": "U-1135",
+      "identityMatch": "exact-normalized-name-state-and-official-host",
+      "officialHosts": [
+        "gbu.edu.in",
+        "admission.gbu.edu.in",
+        "cif.gbu.edu.in"
+      ],
+      "officialEvidence": {
+        "ownership": "The university website identifies GBU as established through Gujarat Act 16 of 2018 under the Department of Science and Technology, Government of Gujarat; the former government-domain route redirects to gbu.edu.in.",
+        "programmes": "Institution-owned programme pages list M.Sc. biotechnology domains and Ph.D. study routes.",
+        "admissions": "A dedicated 2026 M.Sc. admission page publishes a dated brochure, application manual, FAQs, fee-detail notice and institution-owned application portal.",
+        "fees": "The institution-owned fee-structure page and current admission notice are retained as source links; no numeric fee values are copied into the durable record.",
+        "scholarshipsAndSupport": "Research fellowships, a current post-doctoral fellowship notice, accessibility and first-aid support are published. No unsupported claim of a universal student scholarship is made.",
+        "statutoryAndQuality": "The university Act and government ownership are recorded from institution-owned pages; programme-specific recognition must be rechecked for the active cycle.",
+        "facilities": "Institution-owned pages expose the Central Instrumentation Facility, specialised research equipment, library/resource, grievance, anti-ragging, complaints and incubation routes.",
+        "contacts": "The institution-owned contact page publishes the Gandhinagar address, general phone and government-domain email."
+      },
+      "publicationBoundary": {
+        "aggregatorsUsed": false,
+        "aisheOnlyEntityCreated": false,
+        "unsupportedNumericClaimsAdded": false,
+        "excludedClaims": [
+          "intake",
+          "seats",
+          "numeric fees",
+          "cut-offs",
+          "rankings",
+          "placement rates",
+          "salaries",
+          "outcomes"
+        ]
+      },
+      "sourceException": "The official site publishes research fellowships and a post-doctoral fellowship notice, but a universal institution-wide student scholarship page was not confirmed during this review. Applicants are directed to current university and government portals without inferred eligibility."
+    }
+  ]
+}
