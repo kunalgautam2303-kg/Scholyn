@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-12T06:19:25.524Z",
+    "generatedAt": "2026-07-12T07:19:23.907Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -66,6 +66,7 @@
       "institution-overrides-institutes-batch-35.json",
       "institution-overrides-institutes-batch-36.json",
       "institution-overrides-institutes-batch-37.json",
+      "institution-overrides-institutes-batch-38.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -169,6 +170,7 @@
       "government-medical-college-kottayam",
       "gujarat-biotechnology-university",
       "gujarat-maritime-university",
+      "guru-gobind-singh-indraprastha-university",
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
       "lnct-university",
@@ -20934,8 +20936,8 @@
       "city": "New Delhi",
       "state": "Delhi",
       "country": "India",
-      "officialWebsite": "https://ipu.ac.in/",
-      "sourceUrl": "https://ipu.ac.in/",
+      "officialWebsite": "https://www.ipu.ac.in/",
+      "sourceUrl": "https://www.ipu.ac.in/",
       "streams": [
         "Engineering",
         "Management",
@@ -20949,9 +20951,89 @@
         "CUET where applicable",
         "National entrance exams where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-12",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "officialWebsiteLabel": "Guru Gobind Singh Indraprastha University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "GGSIPU Academics and Admissions",
+      "admissionsWebsite": "https://ipu.admissions.nic.in/",
+      "admissionsWebsiteLabel": "GGSIPU Admission and eCounselling Services 2026",
+      "feeSource": "https://ipu.admissions.nic.in/",
+      "programs": [
+        "Undergraduate programmes across engineering, technology, management, law, medicine, pharmacy, nursing, education, humanities, social sciences, design and related fields where currently notified",
+        "Postgraduate programmes across university schools and affiliated institutions where currently notified",
+        "Doctoral programmes where currently notified",
+        "ODL and online programmes where currently notified"
+      ],
+      "admissionProcess": "The university-owned website and the official NIC-hosted admission portal publish 2026-27 admission brochures, registration, counselling, schedule, programme and fee-source routes. Applicants must verify current eligibility, entrance route, documents, programme availability, fee schedule and deadlines directly from the current official brochure and admission portal before applying.",
+      "scholarships": [
+        "Merit-cum-Means income-linked financial assistance for eligible students of Delhi state universities is linked from the university website.",
+        "Economically Weaker Section financial-assistance and applicable government scholarship routes must be checked through current official university and government notices. No universal entitlement is inferred."
+      ],
+      "accreditation": [
+        "The university states that it is recognised by the University Grants Commission under Sections 2(f) and 12(B) of the UGC Act.",
+        "The university publishes an A++ NAAC accreditation status valid for seven years from 14 February 2023.",
+        "Programme-specific approval and recognition must be rechecked through the relevant official authority and current admission material."
+      ],
+      "facilities": [
+        "University Information Resource Centre and library services",
+        "Hostel and residential facilities",
+        "Sports, NSS and NCC activities",
+        "Health centre and student-welfare services",
+        "Central instrumentation and research facilities",
+        "Innovation, incubation and AICTE IDEA Lab routes",
+        "Anti-ragging, grievance, equal-opportunity and internal-complaints mechanisms"
+      ],
+      "contact": {
+        "phone": "011-25302167, 011-25302169",
+        "email": "admissiongrievances@ipu.ac.in",
+        "address": "Guru Gobind Singh Indraprastha University, Sector 16-C, Dwarka, New Delhi 110078, India",
+        "sourceUrl": "https://www.ipu.ac.in/contact_us.php"
+      },
+      "officialLinks": [
+        {
+          "name": "University Home",
+          "url": "https://www.ipu.ac.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "Admission and eCounselling 2026",
+          "url": "https://ipu.admissions.nic.in/",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Programme List",
+          "url": "https://www.ipu.ac.in/",
+          "sourceType": "official-academic-page"
+        },
+        {
+          "name": "Admission Brochures 2026-27",
+          "url": "https://ipu.admissions.nic.in/",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "Accreditation and Approval",
+          "url": "https://www.ipu.ac.in/",
+          "sourceType": "official-quality-page"
+        },
+        {
+          "name": "Library",
+          "url": "https://www.ipu.ac.in/",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Hostels and Student Services",
+          "url": "https://www.ipu.ac.in/",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.ipu.ac.in/contact_us.php",
+          "sourceType": "official-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-12"
     },
     {
       "id": "guru-gobind-singh-medical-college-faridkot",
