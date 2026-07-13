@@ -43,7 +43,7 @@ An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institu
 
 Reviewed official-page batches currently enrich 45 existing canonical institutions without creating duplicate identities. National pack 25 adds Indian Institute of Management Kashipur using institution-owned `iimkashipur.ac.in` programme, 2026 admissions, fee-source navigation, financial-assistance, statutory, facility and contact routes only.
 
-Nationwide baseline enrichment is complete for all 71,841 identities. Deep official-source review remains a separate continuing layer, partitioned into 144 deterministic work shards of at most 500 identities so missing or pending facts remain explicit instead of being invented.
+Nationwide baseline enrichment is complete for all 71,841 identities. The generated ledger currently identifies 32 exact AISHE-linked records as deep official-source-enriched, 35 as curated-reviewed, 374 as curated source-limited, 60,874 as website candidates pending ownership review and 10,526 as registry-identity-only. Deep official-source review remains a separate continuing layer for 71,809 identities, partitioned into 144 deterministic work shards of at most 500 identities so missing or pending facts remain explicit instead of being invented.
 
 ## Course data layers
 
