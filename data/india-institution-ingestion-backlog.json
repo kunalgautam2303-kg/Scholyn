@@ -1,15 +1,15 @@
 {
   "status": "phase1-national-institution-pages-active-with-official-enrichment-continuing",
-  "version": "2026-07-13-phase1-national-institution-pages-and-official-page-enrichment-pack-24",
+  "version": "2026-07-13-phase1-national-institution-pages-and-official-page-enrichment-pack-25",
   "goal": "Publish permanent identity coverage for every AISHE institution while preserving existing curated data and continuously converting high-value institutions into useful official-source Scholyn profiles.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence. Registry-only values never overwrite populated curated values.",
   "currentCuratedRegistrySnapshot": {
-    "rawSourceRecords": 1644,
+    "rawSourceRecords": 1645,
     "uniqueInstitutions": 1558,
     "publicInstitutions": 1417,
     "internalOnlyInstitutions": 141,
-    "duplicateSourceIdsMerged": 84,
-    "officialPageEnrichmentRecordsTotal": 44,
+    "duplicateSourceIdsMerged": 85,
+    "officialPageEnrichmentRecordsTotal": 45,
     "latestPackRecords": 1,
     "synchronizedAt": "2026-07-13"
   },
@@ -100,47 +100,249 @@
     "publicationPolicy": "Institution programme evidence may expand the internal registry, but every candidate remains draft, non-indexable and publication-ineligible until full verification."
   },
   "officialPageEnrichment": {
-    "status": "active-through-institute-batch-45",
+    "status": "active-through-institute-batch-46",
     "completedPacks": [
-      {"name": "AIIMS official-source enrichment packs 1-2", "count": 8, "status": "source-limited-current-official-routes-added"},
-      {"name": "National official-page enrichment packs 1-9", "count": 21, "status": "audited"},
-      {"name": "National official-page enrichment pack 10", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-10-audit.json", "institutions": ["flame-university"]},
-      {"name": "National official-page enrichment pack 11", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-11-audit.json", "institutions": ["galgotias-university"]},
-      {"name": "National official-page enrichment pack 12", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-12-audit.json", "institutions": ["gati-shakti-vishwavidyalaya"]},
-      {"name": "National official-page enrichment pack 13", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-13-audit.json", "institutions": ["lnct-university"]},
-      {"name": "National official-page enrichment pack 14", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-14-audit.json", "institutions": ["madhusudan-law-university"]},
-      {"name": "National official-page enrichment pack 15", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-15-audit.json", "institutions": ["gujarat-biotechnology-university"]},
-      {"name": "National official-page enrichment pack 16", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-16-audit.json", "institutions": ["gujarat-maritime-university"]},
-      {"name": "National official-page enrichment pack 17", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-17-audit.json", "institutions": ["guru-gobind-singh-indraprastha-university"]},
-      {"name": "National official-page enrichment pack 18", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-18-audit.json", "institutions": ["himachal-pradesh-national-law-university"]},
-      {"name": "National official-page enrichment pack 19", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-19-audit.json", "institutions": ["iim-ahmedabad"]},
-      {"name": "National official-page enrichment pack 20", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-20-audit.json", "institutions": ["mahatma-gandhi-university-nalgonda"]},
-      {"name": "National official-page enrichment pack 21", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-21-audit.json", "institutions": ["iim-bangalore"]},
-      {"name": "National official-page enrichment pack 22", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-22-audit.json", "institutions": ["iim-amritsar"]},
-      {"name": "National official-page enrichment pack 23", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-23-audit.json", "institutions": ["iim-indore"]},
-      {"name": "National official-page enrichment pack 24", "count": 1, "auditFile": "data/national-official-page-enrichment-pack-24-audit.json", "institutions": ["iihmr-university"]}
+      {
+        "name": "AIIMS official-source enrichment packs 1-2",
+        "count": 8,
+        "status": "source-limited-current-official-routes-added"
+      },
+      {
+        "name": "National official-page enrichment packs 1-9",
+        "count": 21,
+        "status": "audited"
+      },
+      {
+        "name": "National official-page enrichment pack 10",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-10-audit.json",
+        "institutions": [
+          "flame-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 11",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-11-audit.json",
+        "institutions": [
+          "galgotias-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 12",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-12-audit.json",
+        "institutions": [
+          "gati-shakti-vishwavidyalaya"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 13",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-13-audit.json",
+        "institutions": [
+          "lnct-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 14",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-14-audit.json",
+        "institutions": [
+          "madhusudan-law-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 15",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-15-audit.json",
+        "institutions": [
+          "gujarat-biotechnology-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 16",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-16-audit.json",
+        "institutions": [
+          "gujarat-maritime-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 17",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-17-audit.json",
+        "institutions": [
+          "guru-gobind-singh-indraprastha-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 18",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-18-audit.json",
+        "institutions": [
+          "himachal-pradesh-national-law-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 19",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-19-audit.json",
+        "institutions": [
+          "iim-ahmedabad"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 20",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-20-audit.json",
+        "institutions": [
+          "mahatma-gandhi-university-nalgonda"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 21",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-21-audit.json",
+        "institutions": [
+          "iim-bangalore"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 22",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-22-audit.json",
+        "institutions": [
+          "iim-amritsar"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 23",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-23-audit.json",
+        "institutions": [
+          "iim-indore"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 24",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-24-audit.json",
+        "institutions": [
+          "iihmr-university"
+        ]
+      },
+      {
+        "name": "National official-page enrichment pack 25",
+        "count": 1,
+        "auditFile": "data/national-official-page-enrichment-pack-25-audit.json",
+        "institutions": [
+          "iim-kashipur"
+        ]
+      }
     ]
   },
   "sourceExceptions": [
-    {"name": "PCI pharmacy approved-institution registry", "status": "central-source-unreliable-use-other-current-official-sources", "executionRule": "Continue institution-owned and retrievable official-source enrichment; never substitute an aggregator for regulator evidence."},
-    {"name": "AIIMS Rajkot institution website", "status": "timed-out-during-active-review", "executionRule": "Retry the institution-owned source; do not substitute aggregators or secondary pages."},
-    {"name": "Delhi Pharmaceutical Sciences and Research University institution website", "status": "complete-evidence-package-not-retrievable", "executionRule": "Retry institution-owned routes together; do not substitute aggregators."},
-    {"name": "Cooch Behar Panchanan Barma University scholarship source", "status": "current-dedicated-source-not-located", "executionRule": "Retry the institution-owned scholarship source; do not infer eligibility."},
-    {"name": "Dr. Rajendra Prasad National Law University scholarship source", "status": "current-dedicated-source-not-located", "executionRule": "Retry the institution-owned student-aid source; do not infer eligibility."},
-    {"name": "Dr. YSR Architecture and Fine Arts University official evidence package", "status": "complete-current-institution-owned-evidence-package-not-retrievable", "executionRule": "Retry the complete institution-owned evidence package; do not substitute aggregators."},
-    {"name": "Madhav University official evidence package", "status": "complete-current-institution-owned-evidence-package-not-reliably-retrievable", "executionRule": "Retry the complete institution-owned evidence package; do not substitute aggregators."},
-    {"name": "Maharashtra National Law University Nagpur institution website", "status": "direct-retrieval-unreliable-unicode-decoding-error", "executionRule": "Retry the institution-owned source; do not substitute aggregators or secondary profiles."},
-    {"name": "Indian Institute of Management Bodh Gaya contact route", "status": "institution-owned-contact-route-resolved-to-unrelated-spam-content", "executionRule": "Do not use the compromised route; retry clean institution-owned contact evidence before enrichment."},
-    {"name": "Gujarat Maritime University scholarship source", "status": "dedicated-current-entitlement-page-not-located", "executionRule": "Retain official admission and government-support guidance without inferring universal scholarship entitlement."},
-    {"name": "Gati Shakti Vishwavidyalaya and LNCT University volatile outcome claims", "status": "excluded-from-durable-record", "executionRule": "Do not publish unsupported or volatile ranking, placement, offer, salary or outcome values."},
-    {"name": "Guru Gobind Singh Indraprastha University placements and outcomes", "status": "current-durable-evidence-not-yet-verified", "executionRule": "Keep volatile placement and outcome claims excluded until verified from current institution-owned evidence."},
-    {"name": "Himachal Pradesh National Law University volatile admission and outcome claims", "status": "excluded-from-durable-record", "executionRule": "Retain official source routes without copying intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes."},
-    {"name": "Indian Institute of Management Ahmedabad volatile ranking and outcome claims", "status": "excluded-from-durable-record", "executionRule": "Retain official programme, admission, fee-source, aid, accreditation, facility and contact routes without copying rankings, placement rates, salaries or outcomes."},
-    {"name": "Mahatma Gandhi University Nalgonda current-cycle and volatile claims", "status": "source-limited-and-excluded-from-durable-record", "executionRule": "Do not represent older CPGET explanatory material as the current cycle and do not publish unsupported intake, seats, numeric fees, cut-offs, rankings, placements, salaries or outcomes."},
-    {"name": "Indian Institute of Management Bangalore financial-aid and volatile outcome claims", "status": "programme-specific-and-excluded-from-durable-record", "executionRule": "Retain programme-specific financial-aid guidance without implying universal entitlement and exclude ranking, placement-rate, salary and outcome claims."},
-    {"name": "Indian Institute of Management Amritsar scholarship and volatile outcome claims", "status": "programme-specific-and-excluded-from-durable-record", "executionRule": "Retain institution-owned scholarship and financial-assistance guidance without implying universal entitlement; exclude intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes."},
-    {"name": "Indian Institute of Management Indore current admissions, scholarship and volatile outcome claims", "status": "programme-specific-and-excluded-from-durable-record", "executionRule": "Retain institution-owned programme, admission, fee-source, scholarship, statutory, accreditation, facility and contact routes; exclude intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes."},
-    {"name": "IIHMR University current admissions, fee and volatile outcome claims", "status": "source-specific-and-excluded-from-durable-record", "executionRule": "Retain institution-owned programme, 2026 admission, fee-source navigation, scholarship-policy, statutory, facility and contact routes; do not copy numeric fees or publish unsupported intake, seats, cut-offs, rankings, placement rates, salaries or outcomes."}
+    {
+      "name": "PCI pharmacy approved-institution registry",
+      "status": "central-source-unreliable-use-other-current-official-sources",
+      "executionRule": "Continue institution-owned and retrievable official-source enrichment; never substitute an aggregator for regulator evidence."
+    },
+    {
+      "name": "AIIMS Rajkot institution website",
+      "status": "timed-out-during-active-review",
+      "executionRule": "Retry the institution-owned source; do not substitute aggregators or secondary pages."
+    },
+    {
+      "name": "Delhi Pharmaceutical Sciences and Research University institution website",
+      "status": "complete-evidence-package-not-retrievable",
+      "executionRule": "Retry institution-owned routes together; do not substitute aggregators."
+    },
+    {
+      "name": "Cooch Behar Panchanan Barma University scholarship source",
+      "status": "current-dedicated-source-not-located",
+      "executionRule": "Retry the institution-owned scholarship source; do not infer eligibility."
+    },
+    {
+      "name": "Dr. Rajendra Prasad National Law University scholarship source",
+      "status": "current-dedicated-source-not-located",
+      "executionRule": "Retry the institution-owned student-aid source; do not infer eligibility."
+    },
+    {
+      "name": "Dr. YSR Architecture and Fine Arts University official evidence package",
+      "status": "complete-current-institution-owned-evidence-package-not-retrievable",
+      "executionRule": "Retry the complete institution-owned evidence package; do not substitute aggregators."
+    },
+    {
+      "name": "Madhav University official evidence package",
+      "status": "complete-current-institution-owned-evidence-package-not-reliably-retrievable",
+      "executionRule": "Retry the complete institution-owned evidence package; do not substitute aggregators."
+    },
+    {
+      "name": "Maharashtra National Law University Nagpur institution website",
+      "status": "direct-retrieval-unreliable-unicode-decoding-error",
+      "executionRule": "Retry the institution-owned source; do not substitute aggregators or secondary profiles."
+    },
+    {
+      "name": "Indian Institute of Management Bodh Gaya contact route",
+      "status": "institution-owned-contact-route-resolved-to-unrelated-spam-content",
+      "executionRule": "Do not use the compromised route; retry clean institution-owned contact evidence before enrichment."
+    },
+    {
+      "name": "Gujarat Maritime University scholarship source",
+      "status": "dedicated-current-entitlement-page-not-located",
+      "executionRule": "Retain official admission and government-support guidance without inferring universal scholarship entitlement."
+    },
+    {
+      "name": "Gati Shakti Vishwavidyalaya and LNCT University volatile outcome claims",
+      "status": "excluded-from-durable-record",
+      "executionRule": "Do not publish unsupported or volatile ranking, placement, offer, salary or outcome values."
+    },
+    {
+      "name": "Guru Gobind Singh Indraprastha University placements and outcomes",
+      "status": "current-durable-evidence-not-yet-verified",
+      "executionRule": "Keep volatile placement and outcome claims excluded until verified from current institution-owned evidence."
+    },
+    {
+      "name": "Himachal Pradesh National Law University volatile admission and outcome claims",
+      "status": "excluded-from-durable-record",
+      "executionRule": "Retain official source routes without copying intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes."
+    },
+    {
+      "name": "Indian Institute of Management Ahmedabad volatile ranking and outcome claims",
+      "status": "excluded-from-durable-record",
+      "executionRule": "Retain official programme, admission, fee-source, aid, accreditation, facility and contact routes without copying rankings, placement rates, salaries or outcomes."
+    },
+    {
+      "name": "Mahatma Gandhi University Nalgonda current-cycle and volatile claims",
+      "status": "source-limited-and-excluded-from-durable-record",
+      "executionRule": "Do not represent older CPGET explanatory material as the current cycle and do not publish unsupported intake, seats, numeric fees, cut-offs, rankings, placements, salaries or outcomes."
+    },
+    {
+      "name": "Indian Institute of Management Bangalore financial-aid and volatile outcome claims",
+      "status": "programme-specific-and-excluded-from-durable-record",
+      "executionRule": "Retain programme-specific financial-aid guidance without implying universal entitlement and exclude ranking, placement-rate, salary and outcome claims."
+    },
+    {
+      "name": "Indian Institute of Management Amritsar scholarship and volatile outcome claims",
+      "status": "programme-specific-and-excluded-from-durable-record",
+      "executionRule": "Retain institution-owned scholarship and financial-assistance guidance without implying universal entitlement; exclude intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes."
+    },
+    {
+      "name": "Indian Institute of Management Indore current admissions, scholarship and volatile outcome claims",
+      "status": "programme-specific-and-excluded-from-durable-record",
+      "executionRule": "Retain institution-owned programme, admission, fee-source, scholarship, statutory, accreditation, facility and contact routes; exclude intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes."
+    },
+    {
+      "name": "IIHMR University current admissions, fee and volatile outcome claims",
+      "status": "source-specific-and-excluded-from-durable-record",
+      "executionRule": "Retain institution-owned programme, 2026 admission, fee-source navigation, scholarship-policy, statutory, facility and contact routes; do not copy numeric fees or publish unsupported intake, seats, cut-offs, rankings, placement rates, salaries or outcomes."
+    },
+    {
+      "name": "Indian Institute of Management Kashipur current admissions, financial assistance and volatile outcome claims",
+      "status": "programme-specific-and-excluded-from-durable-record",
+      "executionRule": "Retain institution-owned programme, 2026 admission, fee-source, financial-assistance, statutory, facility and contact routes; do not copy numeric fees or scholarship values, and exclude intake, seats, cut-offs, rankings, placement rates, salaries and outcomes."
+    }
   ],
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
@@ -148,7 +350,7 @@
     "data/phase1-institution-catalog-policy.json",
     "data/aishe/enrichment-queue.json",
     "data/institution-overrides*.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-45.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-46.json"
   ],
   "nextBatches": [
     "Complete Phase 1 protected validation, guarded merge and production deployment",
@@ -156,7 +358,7 @@
     "Continue P0 and P1 exact-match AISHE-to-curated official-page enrichment",
     "Retry Maharashtra National Law University Nagpur only when its institution-owned site is reliably retrievable",
     "Keep Indian Institute of Management Bodh Gaya deferred until clean institution-owned contact evidence is available",
-    "Prioritize the next evidence-complete single-host candidate after IIHMR University",
+    "Prioritize the next evidence-complete single-host candidate after Indian Institute of Management Kashipur",
     "Recheck deferred institutions only when complete current institution-owned evidence is retrievable",
     "Verify highest-priority single-host website candidates",
     "Resolve shared-host candidates at institution, campus and affiliating-university level",
@@ -175,7 +377,7 @@
     "All 71,841 clean profile paths and every institution sitemap URL are validated in the production artifact.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
-    "Runtime detail fallback covers institute enrichment packs through batch 45.",
+    "Runtime detail fallback covers institute enrichment packs through batch 46.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
     "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
   ]
