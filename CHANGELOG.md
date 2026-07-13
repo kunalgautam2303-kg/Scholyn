@@ -8,6 +8,7 @@
 - Added a compact national enrichment ledger and summary recording registry completeness, source traceability, website state, evidence tier, review state, deterministic review shard and next action for every AISHE code.
 - Partitioned continued deep official-source verification into 144 deterministic work shards of at most 500 identities.
 - Added nationwide generator, validator, regression, generated-output synchronization and Phase 1 artifact gates.
+- Generated 71,841 complete baseline rows: 32 exact AISHE-linked deep official-source-enriched, 35 curated-reviewed, 374 curated source-limited, 60,874 website candidates pending ownership review and 10,526 registry-identity-only.
 - Kept programmes, admissions, fees, scholarships, approvals, accreditation, rankings, placements, salaries and outcomes behind current primary-source review.
 
 - Added `data/phase1-institution-catalog-policy.json` defining the 71,841-identity target, curated-data precedence, deterministic sorting, clean URL policy and publication safeguards.
