@@ -32,13 +32,17 @@ test('package scripts expose source, production and artifact validation', () => 
   assert.match(scripts['phase1:validate'], /validate-phase1-institution-site/);
   assert.match(scripts['production:build'], /phase1:build/);
   assert.match(scripts.build, /data:phase1:validate/);
+  assert.match(scripts['data:aishe:queue'], /data:aishe:national-enrichment/);
+  assert.match(scripts['data:aishe:national-enrichment'], /validate-national-institution-enrichment-index/);
 });
 
 test('Phase 1 scripts pass Node syntax validation', () => {
   for (const file of [
     'scripts/build-phase1-institution-site.mjs',
     'scripts/validate-phase1-institution-source.mjs',
-    'scripts/validate-phase1-institution-site.mjs'
+    'scripts/validate-phase1-institution-site.mjs',
+    'scripts/build-national-institution-enrichment-index.mjs',
+    'scripts/validate-national-institution-enrichment-index.mjs'
   ]) {
     const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
     assert.equal(result.status, 0, `${file} syntax error:\n${result.stderr}`);
@@ -84,4 +88,6 @@ test('validators require all identities, pages and website statuses', () => {
   assert.match(files.artifactValidator, /Entity sitemaps must contain only indexable self-canonical identity pages/);
   assert.match(files.artifactValidator, /Generated directory hub must be self-canonical/);
   assert.match(files.artifactValidator, /Noindex identity alias must remain outside sitemaps/);
+  assert.match(files.artifactValidator, /Nationwide enrichment ledger must cover every AISHE identity/);
+  assert.match(files.artifactValidator, /preserve the existing UI design/);
 });
