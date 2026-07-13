@@ -48,8 +48,8 @@ Current generated institution state:
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 84
-- reviewed official-page enrichments: 44
+- duplicate source IDs merged: 85
+- reviewed official-page enrichments: 45
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -105,7 +105,7 @@ Phase 1 merge precedence is:
 
 Existing curated values are never erased or replaced by registry-only values. Exact AISHE-code matches are preferred; a unique exact normalized institution-name and state match is the fallback. The final national catalogue is sorted by normalized institution name, state, category and AISHE code.
 
-An AISHE-listed URL is a verification candidate only. It must not be called a verified official institution website until identity, ownership, institution naming, location and page context are independently checked. Phase 1 pages may publish identity and website-status context, but they never independently publish current programmes, recognition, approvals, admissions, fees, scholarships, accreditation, rankings, placements, salaries or outcomes.
+An AISHE-listed URL is a verification candidate only. It must not be called a verified official institution website until identity, ownership, institution naming, location and page context are independently checked. Phase 1 pages may publish identity and website-status context, but they never independently publish current programmes, recognition, approvals, admissions, fees, scholarships, intake, seats, cut-offs, accreditation, rankings, placements, salaries or outcomes.
 
 Where a clean reviewed Scholyn entity page already exists, the AISHE identity page yields canonical precedence to that curated page. Otherwise, the registry profile remains self-canonical and clearly labelled as identity-only.
 
@@ -165,7 +165,7 @@ Current course state:
 - approved public courses: 0
 - internal draft candidates: 211
 - rejected generic or unsupported labels: 232
-- priorities: P0 3, P1 9, P2 26, P3 168
+- priorities: P0 3, P1 9, P2 27, P3 172
 - named-course candidates: 173
 - degree-family candidates: 29
 - combined degree-family candidates: 9
