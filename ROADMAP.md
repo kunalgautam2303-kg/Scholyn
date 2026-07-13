@@ -30,6 +30,12 @@ Last synchronized: 13 July 2026
 - Every AISHE identity receives one deterministic website-status row
 - Nationwide evidence-safe enrichment ledger: 71,841 of 71,841 identities
 - Deterministic deep-review work allocation: 144 shards of at most 500 identities
+- Exact AISHE-linked deep official-source-enriched records: 32
+- Curated-reviewed records: 35
+- Curated source-limited records: 374
+- Website candidates pending ownership review: 60,874
+- Registry-identity-only records: 10,526
+- Deep official-source review remaining: 71,809
 - Every ledger row records source traceability, website state, evidence tier, review state and next action
 - Phase 1 clean institution identity pages required at deployment: 71,841
 - Phase 1 page URL pattern: `/institutions/{category}/{aishe-code}/`
