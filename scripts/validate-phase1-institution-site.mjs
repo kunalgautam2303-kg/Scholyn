@@ -27,6 +27,9 @@ assert(Number(policy.deployment?.requiredEntityPageCount) === EXPECTED_TOTAL, 'P
 assert(coverage.curatedMaster?.preservedAsAuthoritative === true, 'Curated institution precedence is not asserted in the coverage report.');
 assert(coverage.publicationControls?.blockedOrInvalidWebsitesLinked === false, 'Blocked or invalid website values must never be linked.');
 assert(coverage.publicationControls?.unsupportedProgrammesAdmissionsFeesApprovalsRankingsPlacementsOutcomesPublished === false, 'Unsupported volatile claims must remain unpublished.');
+assert(Number(coverage.nationalEnrichment?.baselineEnrichedIdentities) === EXPECTED_TOTAL, 'Nationwide enrichment ledger must cover every AISHE identity.');
+assert(Number(coverage.nationalEnrichment?.deepOfficialSourceEnriched) + Number(coverage.nationalEnrichment?.pendingDeepOfficialSourceReview) === EXPECTED_TOTAL, 'Deep enrichment states must cover every AISHE identity.');
+assert(coverage.nationalEnrichment?.uiDesignChanged === false, 'Nationwide data enrichment must preserve the existing UI design.');
 
 const expectedPaths = [];
 const codes = new Set();

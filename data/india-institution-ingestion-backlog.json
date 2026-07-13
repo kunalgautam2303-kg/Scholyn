@@ -1,6 +1,6 @@
 {
-  "status": "phase1-national-institution-pages-active-with-official-enrichment-continuing",
-  "version": "2026-07-13-phase1-national-institution-pages-and-official-page-enrichment-pack-25",
+  "status": "nationwide-evidence-safe-baseline-complete-with-deep-official-enrichment-continuing",
+  "version": "2026-07-13-national-71841-enrichment-ledger-and-official-page-enrichment-pack-25",
   "goal": "Publish permanent identity coverage for every AISHE institution while preserving existing curated data and continuously converting high-value institutions into useful official-source Scholyn profiles.",
   "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence. Registry-only values never overwrite populated curated values.",
   "currentCuratedRegistrySnapshot": {
@@ -350,9 +350,13 @@
     "data/phase1-institution-catalog-policy.json",
     "data/aishe/enrichment-queue.json",
     "data/institution-overrides*.json",
-    "data/institution-overrides-institutes-batch-1.json through batch-46.json"
+    "data/institution-overrides-institutes-batch-1.json through batch-46.json",
+    "data/national-institution-enrichment-policy.json",
+    "data/aishe/national-institution-enrichment-index.json",
+    "data/aishe/national-institution-enrichment-summary.json"
   ],
   "nextBatches": [
+    "Process all 144 deterministic nationwide deep-review shards using current institution-owned and official-authority sources",
     "Complete Phase 1 protected validation, guarded merge and production deployment",
     "Verify the deployed national directory, representative pages, search routing and sitemap shards",
     "Continue P0 and P1 exact-match AISHE-to-curated official-page enrichment",
@@ -379,6 +383,46 @@
     "Institution validation checks duplicate public names against the final merged state.",
     "Runtime detail fallback covers institute enrichment packs through batch 46.",
     "Generated-output synchronization includes institution master, AISHE website status, course candidates, SEO output and sitemaps.",
-    "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims."
-  ]
+    "Source-limited records do not publish unsupported approval, intake, fee, ranking, placement, salary, bond, stipend or outcome claims.",
+    "Nationwide enrichment validation requires one complete ledger row, website state, source trace, review state and next action for every one of the 71,841 AISHE codes.",
+    "Nationwide data enrichment must not change the existing UI design."
+  ],
+  "nationalEnrichmentBaseline": {
+    "status": "complete",
+    "policy": "data/national-institution-enrichment-policy.json",
+    "index": "data/aishe/national-institution-enrichment-index.json",
+    "summary": "data/aishe/national-institution-enrichment-summary.json",
+    "identities": 71841,
+    "permanentProfiles": 71841,
+    "websiteReviewStates": 71841,
+    "deterministicReviewShards": 144,
+    "maximumRecordsPerShard": 500,
+    "dimensions": [
+      "registry metadata completeness",
+      "source traceability",
+      "website state",
+      "evidence tier",
+      "review state",
+      "next action"
+    ],
+    "deepOfficialSourceReview": "continuing",
+    "uiDesignChanged": false,
+    "publicationBoundary": "Baseline completion does not convert pending or missing evidence into programme, admission, fee, approval, ranking, placement, salary or outcome claims.",
+    "generatedCounts": {
+      "baselineEnrichedIdentities": 71841,
+      "deepOfficialSourceEnriched": 32,
+      "pendingDeepOfficialSourceReview": 71809,
+      "curatedMatches": 441,
+      "exactAisheCodeMatches": 4,
+      "exactNormalizedNameStateMatches": 437,
+      "evidenceTiers": {
+        "officialSourceEnriched": 32,
+        "curatedReviewed": 35,
+        "curatedSourceLimited": 374,
+        "singleHostCandidatePending": 47090,
+        "sharedHostCandidatePending": 13784,
+        "registryIdentityOnly": 10526
+      }
+    }
+  }
 }

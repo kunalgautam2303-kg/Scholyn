@@ -29,18 +29,21 @@ Module status is maintained in `ROADMAP.md`.
 
 ## Institution data layers
 
-Scholyn keeps four institution layers separate:
+Scholyn keeps five institution layers separate:
 
 1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,645 source rows. The public master contains 1,417 records and 141 remain internal-only. Eighty-five duplicate source rows are merged into canonical identities.
 2. **AISHE registry source** — 71,841 official directory identities used for nationwide discovery and Phase 1 identity coverage.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 4. **Phase 1 deploy-time profiles** — the production build generates one permanent clean registry URL for every AISHE code, plus national, category and state directory hubs. Dedicated sitemap shards contain indexable self-canonical profiles and hubs only; noindex aliases that yield to curated Scholyn pages stay outside XML sitemaps. Existing curated and reviewed records remain authoritative and are never overwritten by registry-only values.
+5. **Nationwide evidence-safe enrichment ledger** — all 71,841 identities receive a machine-validated baseline row containing metadata completeness, source traceability, website state, evidence tier, review state, deterministic review shard and next action. The ledger creates no automatic programme, admission, fee, approval, ranking, placement, salary or outcome claim.
 
 Phase 1 profiles are identity and discovery pages. They do not independently claim current programmes, recognition, approvals, admissions, fees, scholarships, accreditation, placements or outcomes. Exact matches use AISHE code first and unique normalized institution name plus state second. The national catalogue is sorted by normalized institution name, state, category and AISHE code.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
 Reviewed official-page batches currently enrich 45 existing canonical institutions without creating duplicate identities. National pack 25 adds Indian Institute of Management Kashipur using institution-owned `iimkashipur.ac.in` programme, 2026 admissions, fee-source navigation, financial-assistance, statutory, facility and contact routes only.
+
+Nationwide baseline enrichment is complete for all 71,841 identities. The generated ledger currently identifies 32 exact AISHE-linked records as deep official-source-enriched, 35 as curated-reviewed, 374 as curated source-limited, 60,874 as website candidates pending ownership review and 10,526 as registry-identity-only. Deep official-source review remains a separate continuing layer for 71,809 identities, partitioned into 144 deterministic work shards of at most 500 identities so missing or pending facts remain explicit instead of being invented.
 
 ## Course data layers
 

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "nationwide-evidence-safe-baseline-complete",
+  "generatedAt": "2026-07-09T10:46:46.283Z",
+  "generatedBy": "scripts/build-national-institution-enrichment-index.mjs",
+  "counts": {
+    "registryIdentities": 71841,
+    "baselineEnrichedIdentities": 71841,
+    "deepOfficialSourceEnriched": 32,
+    "pendingDeepOfficialSourceReview": 71809,
+    "curatedMatches": 441,
+    "exactAisheCodeMatches": 4,
+    "exactNormalizedNameStateMatches": 437,
+    "reviewWorkShards": 144,
+    "reviewShardSize": 500
+  },
+  "registryFieldCompleteness": {
+    "aisheCode": 71841,
+    "name": 71841,
+    "state": 71841,
+    "district": 71841,
+    "categoryKey": 71841,
+    "institutionType": 71841,
+    "website": 62355,
+    "management": 69985,
+    "yearOfEstablishment": 60931,
+    "location": 71038,
+    "affiliatingUniversityCode": 53575,
+    "affiliatingUniversityName": 53615
+  },
+  "evidenceTierCounts": {
+    "registry-plus-single-host-candidate": 47090,
+    "registry-plus-shared-host-candidate": 13784,
+    "registry-identity-only": 10526,
+    "curated-source-limited": 374,
+    "official-source-enriched": 32,
+    "curated-reviewed": 35
+  },
+  "websiteStatusCounts": {
+    "candidate-single-host": 47426,
+    "candidate-shared-host": 13876,
+    "missing": 9486,
+    "invalid-url": 406,
+    "blocked-platform": 588,
+    "blocked-social": 27,
+    "blocked-authority": 24,
+    "blocked-aggregator": 8
+  },
+  "nextActionCounts": {
+    "verify-institution-ownership": 47090,
+    "resolve-shared-host-ownership": 13784,
+    "locate-institution-owned-source": 9476,
+    "replace-blocked-or-invalid-source": 1050,
+    "complete-official-source-enrichment": 374,
+    "scheduled-reverification": 32,
+    "complete-remaining-official-source-fields": 35
+  },
+  "completionContract": {
+    "everyAisheIdentityHasLedgerRow": true,
+    "everyIdentityHasPermanentProfile": true,
+    "everyIdentityHasWebsiteReviewState": true,
+    "everyIdentityHasSourceTraceability": true,
+    "everyIdentityHasNextAction": true,
+    "deepClaimsRequireCurrentPrimarySources": true,
+    "unsupportedClaimsPublished": false,
+    "uiDesignChanged": false
+  },
+  "reviewPolicy": {
+    "baselineComplete": "Identity, registry metadata, provenance, website state, evidence tier, review state and next action are recorded for every AISHE code.",
+    "deepEnrichment": "Programmes, admissions, fees, scholarships, recognition, accreditation, facilities and contacts remain publishable only after current institution-owned or official-authority review.",
+    "workPartition": "All identities are assigned deterministically to 144 review shards of at most 500 records."
+  }
+}
