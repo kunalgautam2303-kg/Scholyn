@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "scope": "Phase 1 national institution coverage",
+  "snapshotIdentityCount": 71841,
+  "categories": {
+    "universities": 1420,
+    "colleges": 53615,
+    "standalone": 16806
+  },
+  "mergePrecedence": [
+    "reviewed institution-owned and official-authority enrichment",
+    "curated Scholyn canonical institution record",
+    "professional-regulator or official directory identity record",
+    "AISHE registry-only identity record"
+  ],
+  "sorting": [
+    "normalized institution name",
+    "state or union territory",
+    "institution category",
+    "AISHE code"
+  ],
+  "identityRules": {
+    "oneRegistryPagePerAisheCode": true,
+    "curatedIdentityNeverOverwritten": true,
+    "emptyRegistryValuesNeverEraseCuratedValues": true,
+    "exactAisheCodeMatchPreferred": true,
+    "exactNormalizedNameAndStateFallback": true,
+    "duplicateCanonicalPagesDisallowed": true
+  },
+  "publicationRules": {
+    "registryProfilesAreIdentityPages": true,
+    "registryProfilesDoNotClaimCurrentProgrammes": true,
+    "registryProfilesDoNotClaimRecognitionOrApproval": true,
+    "aisheListedWebsiteIsCandidateOnly": true,
+    "blockedOrInvalidWebsiteValuesAreNeverLinked": true,
+    "verifiedCuratedPageReceivesCanonicalPrecedence": true,
+    "unsupportedIntakeSeatsFeesCutoffsRankingsPlacementsSalariesOutcomes": "never publish"
+  },
+  "deployment": {
+    "generatedAtBuildTime": true,
+    "generatedFilesCommittedToGit": false,
+    "staticEntityPages": true,
+    "cleanUrls": true,
+    "sitemapShardMaximumUrls": 25000,
+    "requiredEntityPageCount": 71841
+  }
+}
