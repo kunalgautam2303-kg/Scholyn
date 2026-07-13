@@ -214,8 +214,9 @@ async function generateDirectoryPages(institutions) {
         ? path.join('institutions', meta.segment, 'index.html')
         : path.join('institutions', meta.segment, 'page', String(pageIndex + 1), 'index.html');
       await writeFile(outputPath, renderListingPage({
+        canonicalPath: publicPath,
         title: meta.label,
-        description: `${format(records.length)} AISHE registry identities in this category, sorted by institution name, state and AISHE code.`,
+        description: `${format(records.length)} AISHE registry identities in this category, sorted by institution name, state and AISHE code. Browse permanent identity profiles and verify current courses, recognition, admissions and fees through institution-owned and official-authority sources.`,
         records: pages[pageIndex],
         pageIndex,
         totalPages: pages.length,
@@ -238,8 +239,9 @@ async function generateDirectoryPages(institutions) {
         ? path.join('institutions', 'state', stateSlug, 'index.html')
         : path.join('institutions', 'state', stateSlug, 'page', String(pageIndex + 1), 'index.html');
       await writeFile(outputPath, renderListingPage({
+        canonicalPath: publicPath,
         title: `Institutions in ${state}`,
-        description: `${format(records.length)} AISHE registry identities in ${state}, sorted by institution name, category and AISHE code.`,
+        description: `${format(records.length)} AISHE registry identities in ${state}, sorted by institution name, category and AISHE code. Browse permanent identity profiles and verify current courses, recognition, admissions and fees through institution-owned and official-authority sources.`,
         records: pages[pageIndex],
         pageIndex,
         totalPages: pages.length,
@@ -256,7 +258,9 @@ async function generateDirectoryPages(institutions) {
 
 async function generateInstitutionSitemaps(institutions, hubPages) {
   const snapshotDate = normalizeDate(websiteStatus?.source?.retrievedAt || websiteStatus?.generatedAt || '2026-07-09');
-  const entityEntries = institutions.map(item => ({ loc: `${SITE_URL}${item.publicPath}`, lastmod: snapshotDate }));
+  const entityEntries = institutions
+    .filter(item => item.indexable)
+    .map(item => ({ loc: `${SITE_URL}${item.publicPath}`, lastmod: snapshotDate }));
   const hubEntries = hubPages.map(item => ({ loc: `${SITE_URL}${item.publicPath}`, lastmod: snapshotDate }));
   const files = [];
 
@@ -309,6 +313,8 @@ function buildCoverageReport(institutions, hubPages, sitemapReport, master, stat
     sourceSnapshotRetrievedAt: statusDocument?.source?.retrievedAt || statusDocument?.generatedAt || '',
     sourceIdentityCount: institutions.length,
     generatedEntityPages: institutions.length,
+    generatedIndexableEntityPages: institutions.filter(item => item.indexable).length,
+    generatedNoindexEntityPages: institutions.filter(item => !item.indexable).length,
     generatedHubPages: hubPages.length,
     cleanUrlPattern: '/institutions/{category}/{aishe-code}/',
     sorting: policy.sorting,
@@ -437,13 +443,14 @@ function renderNationalHub(institutions, byCategory, byState) {
     .join('');
 
   return renderDirectoryDocument({
+    canonicalPath: '/institutions/',
     title: 'India College, University and Institute Directory',
     description: `${format(institutions.length)} AISHE institution identities across universities, colleges and standalone institutions. Existing Scholyn records retain precedence over registry-only data.`,
     body: `<section class="registry-directory-card"><h1>India College, University and Institute Directory</h1><p class="registry-lead">Phase 1 provides one permanent registry profile for every AISHE identity in the audited snapshot. Pages are sorted and deduplicated without replacing Scholyn's existing curated data.</p><div class="registry-directory-grid">${categoryCards}</div></section><section class="registry-directory-card" style="margin-top:20px"><h2>Browse by state or union territory</h2><div class="registry-directory-grid">${stateCards}</div></section>`
   });
 }
 
-function renderListingPage({ title, description, records, pageIndex, totalPages, basePath, parentLabel, parentPath }) {
+function renderListingPage({ title, description, canonicalPath, records, pageIndex, totalPages, basePath, parentLabel, parentPath }) {
   const list = records.map(item => `<li><a href="${item.publicPath}">${escapeHtml(item.name)}<small>${escapeHtml([item.district, item.state, item.code].filter(Boolean).join(' · '))}</small></a></li>`).join('');
   const previousPath = pageIndex === 0 ? '' : pageIndex === 1 ? basePath : `${basePath}page/${pageIndex}/`;
   const nextPath = pageIndex + 1 >= totalPages ? '' : `${basePath}page/${pageIndex + 2}/`;
@@ -452,14 +459,14 @@ function renderListingPage({ title, description, records, pageIndex, totalPages,
     : '';
 
   return renderDirectoryDocument({
+    canonicalPath,
     title: `${title}${totalPages > 1 ? ` – Page ${pageIndex + 1}` : ''}`,
     description,
     body: `<nav class="registry-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="${parentPath}">${escapeHtml(parentLabel)}</a> / ${escapeHtml(title)}</nav><section class="registry-directory-card"><h1>${escapeHtml(title)}</h1><p class="registry-lead">${escapeHtml(description)}</p><ul class="registry-list">${list}</ul>${nav}</section>`
   });
 }
 
-function renderDirectoryDocument({ title, description, body }) {
-  const canonicalPath = title === 'India College, University and Institute Directory' ? '/institutions/' : '';
+function renderDirectoryDocument({ title, description, canonicalPath, body }) {
   return `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -468,7 +475,7 @@ function renderDirectoryDocument({ title, description, body }) {
   <title>${escapeHtml(title)} | Scholyn</title>
   <meta name="description" content="${escapeAttribute(description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  ${canonicalPath ? `<link rel="canonical" href="${SITE_URL}${canonicalPath}">` : ''}
+  <link rel="canonical" href="${SITE_URL}${canonicalPath}">
   <link rel="stylesheet" href="/assets/css/institution-registry-profile.css">
 </head>
 <body>
