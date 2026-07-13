@@ -110,7 +110,7 @@
         empty.hidden = visible.length > 0;
         if (!visible.length) {
             empty.querySelector("p").textContent = suppressed
-                ? "Matching institutions already appear in Scholyn's curated directory above."
+                ? "Matching institutions already appear in Scholyn's curated directory above. Their Phase 1 identity URLs remain available through the national directory."
                 : "Try another name, AISHE code, district, state or category.";
         }
 
@@ -121,21 +121,22 @@
 
     function renderCard(item) {
         const websiteLink = item.website
-            ? `<a href="${escapeAttribute(item.website)}" target="_blank" rel="noopener">AISHE-listed website <i class="bi bi-box-arrow-up-right"></i></a>`
+            ? `<a href="${escapeAttribute(item.website)}" target="_blank" rel="nofollow noopener">AISHE-listed website <i class="bi bi-box-arrow-up-right"></i></a>`
             : `<span class="aishe-link-disabled">No safe website candidate</span>`;
         const websiteStatus = renderWebsiteStatus(item);
         const affiliation = item.affiliatingUniversityName
             ? `<p class="aishe-affiliation"><strong>Affiliating university:</strong> ${escapeHTML(item.affiliatingUniversityName)}</p>`
             : "";
-        const established = item.yearOfEstablishment ? `<span>Established: ${escapeHTML(item.yearOfEstablishment)}</span>` : "";
+        const established = item.yearOfEstablishment ? `<span>Year listed: ${escapeHTML(item.yearOfEstablishment)}</span>` : "";
+        const profilePath = registryProfilePath(item);
 
         return `
             <article class="aishe-registry-card">
                 <div class="aishe-card-head">
-                    <span class="aishe-registry-badge">AISHE registry-only</span>
+                    <span class="aishe-registry-badge">AISHE Registry-only identity</span>
                     <code>${escapeHTML(item.aisheCode)}</code>
                 </div>
-                <h3>${escapeHTML(item.name)}</h3>
+                <h3><a href="${profilePath}">${escapeHTML(item.name)}</a></h3>
                 <p class="aishe-location"><i class="bi bi-geo-alt"></i> ${escapeHTML([item.district, item.state].filter(Boolean).join(", ") || "Location not listed")}</p>
                 <div class="aishe-meta">
                     <span>${escapeHTML(formatCategory(item.categoryKey))}</span>
@@ -146,8 +147,9 @@
                 ${websiteStatus}
                 <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from current institution or regulator sources before making a decision.</p>
                 <div class="aishe-actions">
+                    <a href="${profilePath}">View registry profile</a>
                     ${websiteLink}
-                    <a href="${directoryUrl}" target="_blank" rel="noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
+                    <a href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
                 </div>
             </article>
         `;
@@ -178,6 +180,15 @@
         }
     }
 
+    function registryProfilePath(item) {
+        const categorySegment = ({
+            universities: "universities",
+            colleges: "colleges",
+            standalone: "standalone-institutions"
+        })[item.categoryKey] || "institutions";
+        return `/institutions/${categorySegment}/${String(item.aisheCode || "").toLowerCase()}/`;
+    }
+
     function populateStates(states) {
         if (!stateFilter) return;
         stateFilter.innerHTML = `<option value="">All states and union territories</option>`;
@@ -193,7 +204,7 @@
         ready = false;
         status.textContent = message;
         summary.textContent = "Use Scholyn's curated directory above or open the official AISHE directory.";
-        results.innerHTML = `<a class="aishe-official-fallback" href="${directoryUrl}" target="_blank" rel="noopener">Open the official AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>`;
+        results.innerHTML = `<a class="aishe-official-fallback" href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open the official AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>`;
     }
 
     function identityKey(name, state) {

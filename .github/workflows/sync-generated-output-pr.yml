@@ -8,9 +8,13 @@ on:
       - "data/coa-architecture-directory-*.json"
       - "data/aishe/search-index.json"
       - "data/aishe/search-manifest.json"
+      - "data/phase1-institution-catalog-policy.json"
+      - "assets/css/institution-registry-profile.css"
+      - "assets/js/aishe-registry-search.js"
       - "assets/js/university-directory.js"
       - "assets/js/university-source-transparency.js"
       - "assets/js/university-detail-fallback.js"
+      - "institutions/index.html"
       - "universities/index.html"
       - "universities/details.html"
       - "scripts/build-universities-master.mjs"
@@ -23,6 +27,9 @@ on:
       - "scripts/validate-institution-data.mjs"
       - "scripts/check-deprecated-university-sources.mjs"
       - "scripts/materialize-coa-architecture-packs.mjs"
+      - "scripts/build-phase1-institution-site.mjs"
+      - "scripts/validate-phase1-institution-source.mjs"
+      - "scripts/validate-phase1-institution-site.mjs"
       - "scripts/stage-generated-output.sh"
       - "scripts/scholyn-seo/**"
       - "tests/institution-data.test.mjs"
@@ -30,10 +37,12 @@ on:
       - "tests/architecture-registry-packs.test.mjs"
       - "tests/aishe-enrichment-queue.test.mjs"
       - "tests/generated-output-staging.test.mjs"
+      - "tests/phase1-institution-site.test.mjs"
       - "tests/seo-system.test.mjs"
       - "package.json"
       - ".github/generated-output-sync-trigger"
       - ".github/workflows/sync-generated-output-pr.yml"
+      - ".github/workflows/deploy-phase1-pages.yml"
 
 permissions:
   contents: write
@@ -76,6 +85,7 @@ jobs:
         run: npm run build
         env:
           SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
 
       - name: Commit synchronized output to pull request branch
         if: steps.guard.outputs.skip != 'true'

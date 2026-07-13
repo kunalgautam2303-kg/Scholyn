@@ -1,0 +1,79 @@
+name: Deploy Scholyn Phase 1 national institution coverage
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/**"
+      - "careers/**"
+      - "colleges/**"
+      - "compare/**"
+      - "courses/**"
+      - "data/**"
+      - "exams/**"
+      - "guides/**"
+      - "institutions/**"
+      - "questions/**"
+      - "universities/**"
+      - "scripts/**"
+      - "tests/**"
+      - "*.html"
+      - "sitemap*.xml"
+      - "robots.txt"
+      - "CNAME"
+      - "package.json"
+      - ".github/workflows/deploy-phase1-pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scholyn-production-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout validated main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build and validate Scholyn production snapshot
+        run: npm run production:build
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Record production artifact inventory
+        run: |
+          echo "Generated files: $(find _site -type f | wc -l)"
+          echo "Institution profiles: $(find _site/institutions -path '*/index.html' -type f | wc -l)"
+          du -sh _site
+          test -f _site/data/phase1-institution-coverage.json
+          test -f _site/sitemap_index.xml
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy validated production artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

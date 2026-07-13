@@ -1,8 +1,8 @@
 {
-  "status": "active-national-college-library-enrichment",
-  "version": "2026-07-13-national-official-page-enrichment-pack-24",
-  "goal": "Maintain searchable national identity coverage and continuously convert high-value institutions into useful curated Scholyn profiles using current official sources.",
-  "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence.",
+  "status": "phase1-national-institution-pages-active-with-official-enrichment-continuing",
+  "version": "2026-07-13-phase1-national-institution-pages-and-official-page-enrichment-pack-24",
+  "goal": "Publish permanent identity coverage for every AISHE institution while preserving existing curated data and continuously converting high-value institutions into useful official-source Scholyn profiles.",
+  "rule": "Use official regulator, government, university and institution sources. Treat AISHE-listed websites as candidates until ownership is independently confirmed. Never use aggregators as institution or regulator evidence. Registry-only values never overwrite populated curated values.",
   "currentCuratedRegistrySnapshot": {
     "rawSourceRecords": 1644,
     "uniqueInstitutions": 1558,
@@ -23,9 +23,45 @@
     "standaloneInstitutions": 16806,
     "degreeLinkedInstitutions": 55035,
     "totalRegistryEntries": 71841,
-    "status": "compact-search-and-website-status-active-registry-only",
-    "seoEntityPages": 0,
-    "sitemapEntries": 0
+    "status": "compact-search-website-status-and-phase1-profile-source-active",
+    "committedRegistryEntityPages": 0,
+    "deploymentRegistryEntityPages": 71841,
+    "deploymentRegistrySitemapEntries": 71841,
+    "generatedFilesCommittedToGit": false
+  },
+  "phase1NationalProfiles": {
+    "status": "implemented-in-protected-release-cycle",
+    "policyFile": "data/phase1-institution-catalog-policy.json",
+    "sourceValidator": "scripts/validate-phase1-institution-source.mjs",
+    "productionGenerator": "scripts/build-phase1-institution-site.mjs",
+    "artifactValidator": "scripts/validate-phase1-institution-site.mjs",
+    "deploymentWorkflow": ".github/workflows/deploy-phase1-pages.yml",
+    "requiredEntityPages": 71841,
+    "urlPattern": "/institutions/{category}/{aishe-code}/",
+    "directoryHubs": [
+      "national",
+      "category",
+      "state-and-union-territory",
+      "paginated-listing"
+    ],
+    "sorting": [
+      "normalized-institution-name",
+      "state-or-union-territory",
+      "institution-category",
+      "aishe-code"
+    ],
+    "mergePrecedence": [
+      "reviewed-institution-owned-and-official-authority-enrichment",
+      "curated-scholyn-canonical-record",
+      "professional-regulator-or-official-directory-identity",
+      "aishe-registry-only-identity"
+    ],
+    "matching": {
+      "primary": "exact-aishe-code",
+      "fallback": "unique-exact-normalized-name-and-state"
+    },
+    "sitemapShardMaximumUrls": 25000,
+    "publicationPolicy": "Phase 1 profiles publish identity and website-status context only. They do not infer current programmes, recognition, approvals, admissions, fees, scholarships, intake, seats, cut-offs, accreditation, rankings, placements, salaries or outcomes."
   },
   "nationalWebsiteVerification": {
     "status": "generated-and-validated-on-protected-build",
@@ -46,7 +82,7 @@
       "uniqueCandidateHosts": 51757,
       "sharedCandidateHosts": 4331
     },
-    "publicationPolicy": "Website status generation never independently verifies ownership, creates a curated record, creates an entity page, creates a sitemap URL or publishes programme, recognition, fee or outcome claims."
+    "publicationPolicy": "Website status generation never independently verifies ownership or publishes programme, recognition, fee or outcome claims. Safe values may appear only as AISHE-listed website candidates; blocked or invalid values are never linked."
   },
   "courseEvidenceStatus": {
     "approvedPublicCourses": 0,
@@ -109,11 +145,14 @@
   "activeDataFamilies": [
     "data/aishe/search-index.json with data/aishe/search-manifest.json",
     "data/aishe/official-website-status-index.json with data/aishe/official-website-verification-summary.json",
+    "data/phase1-institution-catalog-policy.json",
     "data/aishe/enrichment-queue.json",
     "data/institution-overrides*.json",
     "data/institution-overrides-institutes-batch-1.json through batch-45.json"
   ],
   "nextBatches": [
+    "Complete Phase 1 protected validation, guarded merge and production deployment",
+    "Verify the deployed national directory, representative pages, search routing and sitemap shards",
     "Continue P0 and P1 exact-match AISHE-to-curated official-page enrichment",
     "Retry Maharashtra National Law University Nagpur only when its institution-owned site is reliably retrievable",
     "Keep Indian Institute of Management Bodh Gaya deferred until clean institution-owned contact evidence is available",
@@ -127,10 +166,13 @@
     "Consolidate and verify the expanded internal course-candidate registry"
   ],
   "qualityControls": [
-    "All 71,841 AISHE rows are validated for counts, codes, URL safety, freshness and registry-only publication controls.",
-    "Every AISHE identity receives exactly one website status row in source order.",
+    "All 71,841 AISHE rows are validated for exact counts, unique codes, category totals, URL safety and Phase 1 publication controls.",
+    "Every AISHE identity receives exactly one website status row.",
+    "Existing curated canonical and reviewed records retain precedence over registry-only values.",
+    "The Phase 1 catalogue is deterministically sorted by normalized name, state, category and AISHE code.",
     "Authority, aggregator, social, hosted-platform and invalid links are not exposed as institution website candidates.",
-    "AISHE-only records never generate Scholyn entity pages or sitemap entries.",
+    "Phase 1 registry profiles publish identity and website-status context only and never imitate reviewed institution pages.",
+    "All 71,841 clean profile paths and every institution sitemap URL are validated in the production artifact.",
     "Exact-match enrichment never auto-publishes facts.",
     "Institution validation checks duplicate public names against the final merged state.",
     "Runtime detail fallback covers institute enrichment packs through batch 45.",

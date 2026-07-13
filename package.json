@@ -10,6 +10,7 @@
     "data:aishe:validate": "node scripts/validate-aishe-compact-registry.mjs",
     "data:aishe:websites": "node scripts/build-aishe-official-website-status.mjs && node scripts/validate-aishe-official-website-status.mjs",
     "data:aishe:queue": "node scripts/build-aishe-enrichment-queue.mjs && node scripts/finalize-aishe-enrichment-queue.mjs && node scripts/summarize-aishe-enrichment-queue.mjs && npm run data:aishe:websites",
+    "data:phase1:validate": "node scripts/validate-phase1-institution-source.mjs",
     "data:courses:candidates": "node scripts/run-course-candidate-registry.mjs && node scripts/validate-course-candidate-registry.mjs",
     "data:check-sources": "node scripts/check-deprecated-university-sources.mjs",
     "data:coverage": "node scripts/report-institution-coverage.mjs",
@@ -25,7 +26,10 @@
     "seo:depth": "node scripts/validate-library-depth.mjs",
     "seo:build": "npm run data:universities && npm run data:courses:candidates && npm run seo:pages && npm run seo:deindex && npm run seo:sitemaps && npm run seo:reports && npm run seo:crawl",
     "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs && npm run seo:depth",
+    "phase1:build": "node scripts/build-phase1-institution-site.mjs",
+    "phase1:validate": "node scripts/validate-phase1-institution-site.mjs",
+    "production:build": "npm run build && npm run phase1:build && npm run phase1:validate",
     "test": "node --test tests/*.test.mjs",
-    "build": "npm run data:aishe:validate && npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test"
+    "build": "npm run data:aishe:validate && npm run data:phase1:validate && npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test"
   }
 }

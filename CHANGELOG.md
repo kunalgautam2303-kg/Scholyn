@@ -2,6 +2,20 @@
 
 ## 2026-07-13
 
+### Phase 1 national institution coverage
+
+- Added `data/phase1-institution-catalog-policy.json` defining the 71,841-identity target, curated-data precedence, deterministic sorting, clean URL policy and publication safeguards.
+- Added strict Phase 1 source validation for exactly 71,841 unique AISHE codes, category totals, complete website-status coverage and duplicate-free curated canonical IDs.
+- Added deploy-time generation of one permanent static registry profile per AISHE code at `/institutions/{category}/{aishe-code}/`.
+- Added national, category and state directory hubs with 250-record pagination and deterministic sorting by normalized institution name, state, category and AISHE code.
+- Added dedicated institution sitemap shards capped at 25,000 URLs and automatic inclusion in the root sitemap index.
+- Added exact curated matching by AISHE code first and unique normalized institution name plus state second. Existing reviewed and curated records remain authoritative and registry-only values never erase populated data.
+- Added website-status-aware profile rendering. Only safe AISHE-listed candidates may be linked, and they remain labelled as candidates rather than verified institution websites.
+- Added decision safeguards and excluded unsupported programmes, recognition, admissions, fees, scholarships, intake, seats, cut-offs, accreditation, rankings, placements, salaries and outcomes.
+- Updated AISHE search results to link to clean Phase 1 profile URLs while clearly marking existing Scholyn records.
+- Added full production-artifact validation for all expected identity pages, directory hubs, canonical tags and sitemap totals.
+- Added a GitHub Pages workflow that builds the validated `_site` artifact after merge without committing 71,841 generated files to Git.
+
 ### College Library and national institution coverage
 
 - Added national official-page enrichment pack 24 for IIHMR University using institution-owned `iihmr.edu.in` programme, 2026 admissions, fee-source navigation, scholarship-policy, statutory, facility and contact routes only.

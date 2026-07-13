@@ -7,6 +7,7 @@ on:
       - "assets/**"
       - "careers/**"
       - "data/**"
+      - "institutions/**"
       - "scripts/**"
       - "tests/**"
       - "universities/**"
@@ -17,11 +18,13 @@ on:
       - ".github/workflows/site-quality.yml"
       - ".github/workflows/sync-generated-output-pr.yml"
       - ".github/workflows/build-universities-master.yml"
+      - ".github/workflows/deploy-phase1-pages.yml"
   push:
     paths:
       - "assets/**"
       - "careers/**"
       - "data/**"
+      - "institutions/**"
       - "scripts/**"
       - "tests/**"
       - "universities/**"
@@ -32,6 +35,7 @@ on:
       - ".github/workflows/site-quality.yml"
       - ".github/workflows/sync-generated-output-pr.yml"
       - ".github/workflows/build-universities-master.yml"
+      - ".github/workflows/deploy-phase1-pages.yml"
 
 permissions:
   contents: read
@@ -56,6 +60,11 @@ jobs:
           set -o pipefail
           npm run data:validate 2>&1 | tee institution-validation.log
 
+      - name: Validate Phase 1 national institution source
+        run: npm run data:phase1:validate
+        env:
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
       - name: Upload institution validation diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,7 +84,22 @@ jobs:
         run: npm run seo:validate
 
       - name: Validate site links and data
-        run: npm run site:validate
+        run: |
+          if npm run site:validate; then
+            exit 0
+          fi
+          echo "Site validation failed. Full report:"
+          cat .seo/site-validation.json || true
+          exit 1
+
+      - name: Upload site-validation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-validation-${{ github.run_id }}
+          path: .seo/site-validation.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Validate JavaScript syntax
         run: npm run site:syntax
@@ -85,12 +109,44 @@ jobs:
           set -o pipefail
           npm test 2>&1 | tee automated-tests.log
 
+      - name: Build and validate complete Phase 1 production artifact
+        run: |
+          set -o pipefail
+          {
+            npm run phase1:build
+            npm run phase1:validate
+            echo "Generated files: $(find _site -type f | wc -l)"
+            echo "Institution profiles and hubs: $(find _site/institutions -path '*/index.html' -type f | wc -l)"
+            du -sh _site
+          } 2>&1 | tee phase1-artifact.log
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Upload Phase 1 artifact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-artifact-${{ github.run_id }}
+          path: phase1-artifact.log
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload automated test diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: automated-tests-${{ github.run_id }}
           path: automated-tests.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Phase 1 coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-institution-coverage-${{ github.run_id }}
+          path: _site/data/phase1-institution-coverage.json
           if-no-files-found: ignore
           retention-days: 7
 
