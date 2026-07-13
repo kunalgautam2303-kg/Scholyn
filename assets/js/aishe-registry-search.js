@@ -18,7 +18,7 @@
     let requestId = 0;
     let debounceTimer = null;
     let ready = false;
-    let curatedRecords = new Map();
+    let curatedKeys = new Set();
 
     if (!workerSupported) {
         renderUnavailable("This browser does not support background registry search.");
@@ -50,7 +50,7 @@
         const message = event.data || {};
         if (message.type === "ready") {
             ready = true;
-            curatedRecords = buildCuratedRecords();
+            curatedKeys = buildCuratedKeys();
             populateStates(message.states || []);
             const websiteCounts = message.websiteStatusCounts || {};
             const usableWebsiteCandidates = Number(websiteCounts["candidate-single-host"] || 0) + Number(websiteCounts["candidate-shared-host"] || 0);
@@ -80,7 +80,7 @@
             summary.textContent = "Enter at least two characters before searching the national registry.";
             return;
         }
-        curatedRecords = buildCuratedRecords();
+        curatedKeys = buildCuratedKeys();
         const currentRequest = ++requestId;
         summary.textContent = "Searching the AISHE registry…";
         results.innerHTML = `<div class="aishe-loading"><i class="bi bi-arrow-repeat"></i> Searching in the background…</div>`;
@@ -96,18 +96,27 @@
 
     function renderResults(message) {
         const registryResults = Array.isArray(message.results) ? message.results : [];
-        const visible = registryResults.map(item => ({
-            ...item,
-            curatedId: curatedRecords.get(identityKey(item.name, item.state)) || ""
-        }));
+        const visible = [];
+        let suppressed = 0;
+        for (const item of registryResults) {
+            if (curatedKeys.has(identityKey(item.name, item.state))) {
+                suppressed += 1;
+                continue;
+            }
+            visible.push(item);
+        }
 
         results.innerHTML = visible.map(renderCard).join("");
         empty.hidden = visible.length > 0;
-        if (!visible.length) empty.querySelector("p").textContent = "Try another name, AISHE code, district, state or category.";
+        if (!visible.length) {
+            empty.querySelector("p").textContent = suppressed
+                ? "Matching institutions already appear in Scholyn's curated directory above. Their Phase 1 identity URLs remain available through the national directory."
+                : "Try another name, AISHE code, district, state or category.";
+        }
 
         const capNote = message.totalMatches > message.resultCap ? ` Showing the highest-ranked ${message.resultCap}.` : "";
-        const curatedNote = visible.some(item => item.curatedId) ? " Existing Scholyn records are clearly marked and remain authoritative." : "";
-        summary.textContent = `${formatNumber(message.totalMatches)} registry match${message.totalMatches === 1 ? "" : "es"}.${capNote}${curatedNote}`;
+        const suppressedNote = suppressed ? ` ${suppressed} exact curated match${suppressed === 1 ? " was" : "es were"} suppressed to avoid duplicate cards.` : "";
+        summary.textContent = `${formatNumber(message.totalMatches)} registry match${message.totalMatches === 1 ? "" : "es"}.${capNote}${suppressedNote}`;
     }
 
     function renderCard(item) {
@@ -119,15 +128,15 @@
             ? `<p class="aishe-affiliation"><strong>Affiliating university:</strong> ${escapeHTML(item.affiliatingUniversityName)}</p>`
             : "";
         const established = item.yearOfEstablishment ? `<span>Year listed: ${escapeHTML(item.yearOfEstablishment)}</span>` : "";
-        const curatedBadge = item.curatedId ? `<span class="aishe-registry-badge">Existing Scholyn record preserved</span>` : `<span class="aishe-registry-badge">AISHE registry identity</span>`;
+        const profilePath = registryProfilePath(item);
 
         return `
             <article class="aishe-registry-card">
                 <div class="aishe-card-head">
-                    ${curatedBadge}
+                    <span class="aishe-registry-badge">AISHE Registry-only identity</span>
                     <code>${escapeHTML(item.aisheCode)}</code>
                 </div>
-                <h3><a href="${registryProfilePath(item)}">${escapeHTML(item.name)}</a></h3>
+                <h3><a href="${profilePath}">${escapeHTML(item.name)}</a></h3>
                 <p class="aishe-location"><i class="bi bi-geo-alt"></i> ${escapeHTML([item.district, item.state].filter(Boolean).join(", ") || "Location not listed")}</p>
                 <div class="aishe-meta">
                     <span>${escapeHTML(formatCategory(item.categoryKey))}</span>
@@ -138,7 +147,7 @@
                 ${websiteStatus}
                 <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from current institution or regulator sources before making a decision.</p>
                 <div class="aishe-actions">
-                    <a href="${registryProfilePath(item)}">View registry profile</a>
+                    <a href="${profilePath}">View registry profile</a>
                     ${websiteLink}
                     <a href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
                 </div>
@@ -162,14 +171,12 @@
         return `<p class="aishe-website-status"><strong>Website status:</strong> ${escapeHTML(note)}</p>`;
     }
 
-    function buildCuratedRecords() {
+    function buildCuratedKeys() {
         try {
-            if (typeof universityState === "undefined" || !Array.isArray(universityState.universities)) return new Map();
-            return new Map(universityState.universities
-                .map(item => [identityKey(item.name, item.state), item.id || item.slug || ""])
-                .filter(([key, id]) => key && id));
+            if (typeof universityState === "undefined" || !Array.isArray(universityState.universities)) return new Set();
+            return new Set(universityState.universities.map(item => identityKey(item.name, item.state)).filter(Boolean));
         } catch {
-            return new Map();
+            return new Set();
         }
     }
 
