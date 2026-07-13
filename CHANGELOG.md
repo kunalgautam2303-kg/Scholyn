@@ -24,6 +24,7 @@
 - Advanced institute runtime fallback through batch 46.
 - Updated the institution source count to 1,645 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
 - Increased reviewed official-page institution enrichments to 45 and duplicate source rows merged into canonical identities to 85.
+- Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests; internal course candidates increased to 211 with P0 3, P1 9, P2 27 and P3 172.
 - Kept numeric fees, scholarship values, rankings, placement rates, salaries and outcomes outside the durable record.
 
 - Added national official-page enrichment pack 24 for IIHMR University using institution-owned `iihmr.edu.in` programme, 2026 admissions, fee-source navigation, scholarship-policy, statutory, facility and contact routes only.
