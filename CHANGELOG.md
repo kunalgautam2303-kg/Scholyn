@@ -18,6 +18,14 @@
 
 ### College Library and national institution coverage
 
+- Added national official-page enrichment pack 25 for Indian Institute of Management Kashipur using institution-owned `iimkashipur.ac.in` programme, 2026 admissions, fee-source navigation, financial-assistance, statutory, facility and contact routes only.
+- Preserved the existing exact-match `iim-kashipur` canonical identity for AISHE `U-1009` and added dated review controls through 2027-01-13.
+- Added Pack 25 source audit and regression coverage for identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion, volatile-claim exclusion and runtime fallback.
+- Advanced institute runtime fallback through batch 46.
+- Updated the institution source count to 1,645 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 45 and duplicate source rows merged into canonical identities to 85.
+- Kept numeric fees, scholarship values, rankings, placement rates, salaries and outcomes outside the durable record.
+
 - Added national official-page enrichment pack 24 for IIHMR University using institution-owned `iihmr.edu.in` programme, 2026 admissions, fee-source navigation, scholarship-policy, statutory, facility and contact routes only.
 - Preserved the existing exact-match `iihmr-university` canonical identity for AISHE `U-0851` and added dated review controls through 2027-01-13.
 - Added Pack 24 source audit and regression coverage for identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion, volatile-claim exclusion and runtime fallback.
