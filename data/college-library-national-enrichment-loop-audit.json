@@ -1,13 +1,13 @@
 {
-  "status": "active-continuous-official-source-enrichment",
-  "reviewedAt": "2026-07-12",
+  "status": "nationwide-evidence-safe-baseline-complete-deep-official-source-enrichment-continuing",
+  "reviewedAt": "2026-07-13",
   "registryIdentities": 71841,
   "curatedInstitutions": 1558,
-  "currentSourceRecords": 1633,
+  "currentSourceRecords": 1645,
   "publicInstitutions": 1417,
   "internalOnlyInstitutions": 141,
-  "duplicateSourceIdsMerged": 73,
-  "officialPageEnrichmentRecords": 33,
+  "duplicateSourceIdsMerged": 85,
+  "officialPageEnrichmentRecords": 45,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
   "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
@@ -26,20 +26,20 @@
   },
   "courseCandidateCounts": {
     "approvedPublicCourses": 0,
-    "internalCandidates": 149,
-    "rejectedLabels": 198,
-    "priorityP0": 2,
-    "priorityP1": 10,
-    "priorityP2": 22,
-    "priorityP3": 115,
-    "namedCourseCandidates": 120,
-    "degreeFamilyCandidates": 20,
+    "internalCandidates": 211,
+    "rejectedLabels": 232,
+    "priorityP0": 3,
+    "priorityP1": 9,
+    "priorityP2": 27,
+    "priorityP3": 172,
+    "namedCourseCandidates": 173,
+    "degreeFamilyCandidates": 29,
     "combinedDegreeFamilyCandidates": 9,
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0
   },
-  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-34.json",
-  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-13-audit.json",
+  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-46.json",
+  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-25-audit.json",
   "completedNationalPacks": [
     "data/national-official-page-enrichment-pack-1-audit.json",
     "data/national-official-page-enrichment-pack-2-audit.json",
@@ -53,11 +53,24 @@
     "data/national-official-page-enrichment-pack-10-audit.json",
     "data/national-official-page-enrichment-pack-11-audit.json",
     "data/national-official-page-enrichment-pack-12-audit.json",
-    "data/national-official-page-enrichment-pack-13-audit.json"
+    "data/national-official-page-enrichment-pack-13-audit.json",
+    "data/national-official-page-enrichment-pack-14-audit.json",
+    "data/national-official-page-enrichment-pack-15-audit.json",
+    "data/national-official-page-enrichment-pack-16-audit.json",
+    "data/national-official-page-enrichment-pack-17-audit.json",
+    "data/national-official-page-enrichment-pack-18-audit.json",
+    "data/national-official-page-enrichment-pack-19-audit.json",
+    "data/national-official-page-enrichment-pack-20-audit.json",
+    "data/national-official-page-enrichment-pack-21-audit.json",
+    "data/national-official-page-enrichment-pack-22-audit.json",
+    "data/national-official-page-enrichment-pack-23-audit.json",
+    "data/national-official-page-enrichment-pack-24-audit.json",
+    "data/national-official-page-enrichment-pack-25-audit.json"
   ],
   "executionOrder": [
     "Validate registry and existing release gates",
     "Generate one website status for every AISHE identity",
+    "Generate and validate one nationwide evidence-safe enrichment ledger row for every AISHE identity",
     "Prioritise exact AISHE matches and high-value missing-field records",
     "Verify institution ownership from institution-owned pages",
     "Collect programme, admission, fee-source, scholarship, accreditation, facility and contact evidence",
@@ -84,16 +97,63 @@
     "automaticRecognitionClaims": false,
     "automaticFeeClaims": false,
     "automaticOutcomeClaims": false,
-    "internalCourseCandidatePublication": false
+    "internalCourseCandidatePublication": false,
+    "phase1IdentityProfiles": 71841,
+    "nationwideBaselineLedgerRows": 71841,
+    "uiDesignChanged": false
   },
   "sourceExceptions": [
-    {"institution": "All India Institute of Medical Sciences Rajkot", "status": "deferred", "reason": "Institution-owned website timed out; no aggregator or secondary source was substituted."},
-    {"institution": "Delhi Pharmaceutical Sciences and Research University", "status": "deferred", "reason": "A complete retrievable institution-owned evidence package was unavailable; no secondary source was substituted."},
-    {"institution": "Cooch Behar Panchanan Barma University", "status": "deferred", "reason": "A current dedicated scholarship source was not located; no inferred or secondary claim was substituted."},
-    {"institution": "Dr. Rajendra Prasad National Law University", "status": "deferred", "reason": "A current dedicated scholarship or student-aid source was not located; no inferred or secondary claim was substituted."},
-    {"institution": "Dr. YSR Architecture and Fine Arts University", "status": "deferred", "reason": "A complete current institution-owned evidence package was not retrievable; no aggregator was substituted."},
-    {"institution": "Gati Shakti Vishwavidyalaya", "status": "volatile-claims-excluded", "reason": "Placement and outcome claims were excluded from the durable record."},
-    {"institution": "LNCT University", "status": "volatile-claims-excluded", "reason": "Ranking, placement, offer and salary claims were excluded from the durable record."}
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website timed out; no aggregator or secondary source was substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "A complete retrievable institution-owned evidence package was unavailable; no secondary source was substituted."
+    },
+    {
+      "institution": "Cooch Behar Panchanan Barma University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship source was not located; no inferred or secondary claim was substituted."
+    },
+    {
+      "institution": "Dr. Rajendra Prasad National Law University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship or student-aid source was not located; no inferred or secondary claim was substituted."
+    },
+    {
+      "institution": "Dr. YSR Architecture and Fine Arts University",
+      "status": "deferred",
+      "reason": "A complete current institution-owned evidence package was not retrievable; no aggregator was substituted."
+    },
+    {
+      "institution": "Gati Shakti Vishwavidyalaya",
+      "status": "volatile-claims-excluded",
+      "reason": "Placement and outcome claims were excluded from the durable record."
+    },
+    {
+      "institution": "LNCT University",
+      "status": "volatile-claims-excluded",
+      "reason": "Ranking, placement, offer and salary claims were excluded from the durable record."
+    }
   ],
-  "nextActiveBatch": "Continue exact-match P0 and P1 AISHE candidates after pack 13, prioritising Madhav University, Madhusudan Law University and other retrievable complete-evidence single-host records."
+  "nextActiveBatch": "Process deterministic deep-review shards across all AISHE identities and continue exact-match official-source enrichment after pack 25.",
+  "nationalEnrichmentBaseline": {
+    "status": "complete",
+    "identities": 71841,
+    "permanentProfiles": 71841,
+    "websiteReviewStates": 71841,
+    "sourceTraces": 71841,
+    "nextActions": 71841,
+    "reviewShardSize": 500,
+    "reviewShardCount": 144,
+    "policy": "data/national-institution-enrichment-policy.json",
+    "generator": "scripts/build-national-institution-enrichment-index.mjs",
+    "validator": "scripts/validate-national-institution-enrichment-index.mjs",
+    "generatedIndex": "data/aishe/national-institution-enrichment-index.json",
+    "generatedSummary": "data/aishe/national-institution-enrichment-summary.json",
+    "uiDesignChanged": false
+  }
 }
