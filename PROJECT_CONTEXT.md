@@ -118,7 +118,7 @@ Where a clean reviewed Scholyn entity page already exists, the AISHE identity pa
 
 ## Institution enrichment standard
 
-The national baseline contract in `data/national-institution-enrichment-policy.json` covers all 71,841 AISHE identities without changing the UI design. Baseline completion means identity, available registry metadata, provenance, website classification, evidence tier, review state, work shard and next action are recorded. It does not mean that unverified programme, admission, fee or outcome facts have been inferred.
+The national baseline contract in `data/national-institution-enrichment-policy.json` covers all 71,841 AISHE identities without changing the UI design. Baseline completion means identity, available registry metadata, provenance, website classification, evidence tier, review state, work shard and next action are recorded. The current ledger contains 32 exact AISHE-linked deep official-source-enriched records, 35 curated-reviewed records, 374 curated source-limited records, 60,874 website candidates pending ownership review and 10,526 registry-identity-only records. It does not mean that unverified programme, admission, fee or outcome facts have been inferred.
 
 Reviewed institution packs may add only facts supported by current institution-owned or authority sources, including:
 
