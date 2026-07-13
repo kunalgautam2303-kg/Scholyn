@@ -39,11 +39,11 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 ### Course Library foundation
 
 - Approved public courses: 0
-- Internal course candidates: 206
+- Internal course candidates: 211
 - Rejected generic or unsupported labels: 232
-- Candidate priorities: P0 3, P1 9, P2 26, P3 168
-- Named-course candidates: 170
-- Degree-family candidates: 27
+- Candidate priorities: P0 3, P1 9, P2 27, P3 172
+- Named-course candidates: 173
+- Degree-family candidates: 29
 - Combined degree-family candidates: 9
 - Public candidate pages: 0
 - Candidate sitemap entries: 0
@@ -70,7 +70,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 6. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
 7. Continue regulator and specialised-institution coverage using current official sources.
 8. Expand Career and Exam libraries and connect them to verified institutions.
-9. Refine the 206 internal course candidates and publish only complete approved courses.
+9. Refine the 211 internal course candidates and publish only complete approved courses.
 10. Complete comparison, Firebase, student, school, counsellor and psychometric modules under the same evidence and privacy controls.
 
 ## College, University and Institute Directory
@@ -148,7 +148,7 @@ Status: Internal evidence foundation active; public catalogue intentionally empt
 Completed:
 
 - Approved public catalogue separated from internal candidates.
-- 206 generated internal candidates from explicit institution programme evidence.
+- 211 generated internal candidates from explicit institution programme evidence.
 - Generic-label rejection and specificity classification.
 - Draft, noindex and publication-ineligible controls.
 - Zero candidate pages and sitemap entries.
