@@ -44,7 +44,7 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,644
+- source rows: 1,645
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
@@ -124,7 +124,7 @@ Reviewed institution packs may add only facts supported by current institution-o
 
 Do not publish estimated or inferred intake, seats, fees, cut-offs, rankings, placement rates, salaries, bonds, stipends or outcomes.
 
-Current national official-page packs cover packs 1-24, ending with IIHMR University. Pack 24 preserves the existing `iihmr-university` identity, exact AISHE match `U-0851`, institution-owned `iihmr.edu.in` evidence and runtime fallback through institute batch 45.
+Current national official-page packs cover packs 1-25, ending with Indian Institute of Management Kashipur. Pack 25 preserves the existing `iim-kashipur` identity, exact AISHE match `U-1009`, institution-owned `iimkashipur.ac.in` evidence and runtime fallback through institute batch 46.
 
 Active source exceptions:
 
@@ -138,6 +138,7 @@ Active source exceptions:
 - Maharashtra National Law University Nagpur: institution-owned homepage retrieval fails with a Unicode decoding error; no secondary evidence was substituted.
 - Indian Institute of Management Bodh Gaya: the institution-owned `/contact-us/` route resolved to unrelated spam content; no evidence was taken from that route.
 - IIHMR University: fee links remain navigation rather than copied numeric claims; programme, scholarship and admission statements remain tied to reviewed official routes and current-cycle context.
+- Indian Institute of Management Kashipur: fee pages remain navigation rather than copied numeric claims; scholarship and financial-assistance guidance remains programme- and cycle-specific, and rankings, placements, salaries and outcomes remain excluded.
 - Scholarship and financial-aid guidance for reviewed institutions remains programme- and cycle-specific unless an official universal entitlement is explicitly published.
 - Volatile admissions, intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded unless current durable official evidence is deliberately reviewed for publication.
 
