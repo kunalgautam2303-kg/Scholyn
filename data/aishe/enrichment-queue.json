@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-12T21:17:51.310Z",
+  "generatedAt": "2026-07-13T00:19:28.103Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -31,19 +31,19 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 350,
-    "exact-aishe-code": 1
+    "exact-aishe-code": 2
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 573,
-    "scholarships": 567,
-    "contactOrLocationDetails": 561,
-    "facilities": 559,
-    "nextReviewAt": 559,
-    "officialAdmissionsLink": 550,
-    "admissionProcess": 549,
-    "coursesOrProgrammes": 549,
-    "accreditationOrApproval": 364,
+    "officialFeeSource": 572,
+    "scholarships": 566,
+    "contactOrLocationDetails": 560,
+    "facilities": 558,
+    "nextReviewAt": 558,
+    "officialAdmissionsLink": 549,
+    "admissionProcess": 548,
+    "coursesOrProgrammes": 548,
+    "accreditationOrApproval": 363,
     "officialWebsite": 239
   },
   "matched": [
@@ -60,6 +60,34 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimamritsar.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 280,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-indore",
+      "curatedName": "Indian Institute of Management Indore",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1012",
+      "aisheName": "Indian Institute of Management Indore",
+      "aisheState": "Madhya Pradesh",
+      "aisheDistrict": "Indore",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.iimidr.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -412,42 +440,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimbg.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-indore",
-      "curatedName": "Indian Institute of Management Indore",
-      "curatedState": "Madhya Pradesh",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1012",
-      "aisheName": "Indian Institute of Management Indore",
-      "aisheState": "Madhya Pradesh",
-      "aisheDistrict": "Indore",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.iimidr.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

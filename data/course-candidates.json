@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-13T00:00:00.000Z",
+    "generatedAt": "2026-07-13T00:19:28.103Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 195,
+    "candidateCount": 197,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -6389,6 +6389,54 @@
       ]
     },
     {
+      "id": "executive-education-degree-diploma-certificate-international-faculty-development-defence-officer-and-customised-programmes-where-currently-notified",
+      "name": "Executive education degree, diploma, certificate, international, faculty-development, defence-officer and customised programmes where currently notified",
+      "aliases": [],
+      "normalizedKey": "executive education degree diploma certificate international faculty development defence officer and customised programmes where currently notified",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iimidr.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-indore",
+          "name": "Indian Institute of Management Indore",
+          "state": "Madhya Pradesh",
+          "city": "Indore",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://iimidr.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "executive-master-of-business-administration",
       "name": "Executive Master of Business Administration",
       "aliases": [],
@@ -8645,6 +8693,54 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "post-graduate-programme-in-management-leading-to-an-mba",
+      "name": "Post Graduate Programme in Management leading to an MBA",
+      "aliases": [],
+      "normalizedKey": "post graduate programme in management leading to an mba",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iimidr.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-indore",
+          "name": "Indian Institute of Management Indore",
+          "state": "Madhya Pradesh",
+          "city": "Indore",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://iimidr.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
