@@ -16,12 +16,13 @@ const CATEGORY_META = {
   standalone: { segment: 'standalone-institutions', label: 'Standalone institutions', singular: 'Standalone institution' }
 };
 
-const [registryRows, websiteStatus, curatedMaster, policy, seoManifest] = await Promise.all([
+const [registryRows, websiteStatus, curatedMaster, policy, seoManifest, nationalEnrichmentSummary] = await Promise.all([
   readJson('data/aishe/search-index.json'),
   readJson('data/aishe/official-website-status-index.json'),
   readJson('data/universities.json'),
   readJson('data/phase1-institution-catalog-policy.json'),
-  readJsonIfExists('.seo/seo-manifest.json', { pages: [] })
+  readJsonIfExists('.seo/seo-manifest.json', { pages: [] }),
+  readJson('data/aishe/national-institution-enrichment-summary.json')
 ]);
 
 assert(Array.isArray(registryRows), 'AISHE search index must be an array.');
@@ -42,7 +43,7 @@ await writeFile('assets/css/institution-registry-profile.css', await fs.readFile
 await generateEntityPages(institutions);
 const hubPages = await generateDirectoryPages(institutions);
 const sitemapReport = await generateInstitutionSitemaps(institutions, hubPages);
-const coverage = buildCoverageReport(institutions, hubPages, sitemapReport, curatedMaster, websiteStatus);
+const coverage = buildCoverageReport(institutions, hubPages, sitemapReport, curatedMaster, websiteStatus, nationalEnrichmentSummary);
 await writeJson('data/phase1-institution-coverage.json', coverage);
 
 console.log(`Phase 1 production site generated in ${path.relative(ROOT, OUTPUT_DIR) || OUTPUT_DIR}.`);
@@ -298,7 +299,7 @@ async function generateInstitutionSitemaps(institutions, hubPages) {
   };
 }
 
-function buildCoverageReport(institutions, hubPages, sitemapReport, master, statusDocument) {
+function buildCoverageReport(institutions, hubPages, sitemapReport, master, statusDocument, enrichmentSummary) {
   const categoryCounts = countBy(institutions, item => item.category);
   const stateCounts = countBy(institutions, item => item.state || 'State not listed');
   const websiteCounts = countBy(institutions, item => item.website.status || 'missing');
@@ -332,6 +333,15 @@ function buildCoverageReport(institutions, hubPages, sitemapReport, master, stat
       exactNormalizedNameAndState: curatedNameStateMatches,
       total: curatedCodeMatches + curatedNameStateMatches,
       canonicalizedToCleanCuratedPage
+    },
+    nationalEnrichment: {
+      status: enrichmentSummary?.status || '',
+      baselineEnrichedIdentities: Number(enrichmentSummary?.counts?.baselineEnrichedIdentities || 0),
+      deepOfficialSourceEnriched: Number(enrichmentSummary?.counts?.deepOfficialSourceEnriched || 0),
+      pendingDeepOfficialSourceReview: Number(enrichmentSummary?.counts?.pendingDeepOfficialSourceReview || 0),
+      reviewWorkShards: Number(enrichmentSummary?.counts?.reviewWorkShards || 0),
+      evidenceTierCounts: enrichmentSummary?.evidenceTierCounts || {},
+      uiDesignChanged: enrichmentSummary?.completionContract?.uiDesignChanged === true
     },
     publicationControls: {
       identityOnlyForRegistryProfiles: true,
