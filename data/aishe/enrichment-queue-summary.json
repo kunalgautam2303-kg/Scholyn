@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-13T00:19:28.103Z",
+  "generatedAt": "2026-07-13T04:18:57.915Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -32,19 +32,19 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 350,
-    "exact-aishe-code": 2
+    "exact-aishe-code": 3
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 572,
-    "scholarships": 566,
-    "contactOrLocationDetails": 560,
-    "facilities": 558,
-    "nextReviewAt": 558,
-    "officialAdmissionsLink": 549,
-    "admissionProcess": 548,
-    "coursesOrProgrammes": 548,
-    "accreditationOrApproval": 363,
+    "officialFeeSource": 571,
+    "scholarships": 565,
+    "contactOrLocationDetails": 559,
+    "facilities": 557,
+    "nextReviewAt": 557,
+    "officialAdmissionsLink": 548,
+    "admissionProcess": 547,
+    "coursesOrProgrammes": 547,
+    "accreditationOrApproval": 362,
     "officialWebsite": 239
   },
   "finalization": {
@@ -57,6 +57,24 @@
     "unmatchedPublic": 25
   },
   "topPriority": [
+    {
+      "curatedId": "iihmr-university",
+      "curatedName": "IIHMR University",
+      "curatedState": "Rajasthan",
+      "aisheCode": "U-0851",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 280,
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
     {
       "curatedId": "iim-amritsar",
       "curatedName": "Indian Institute of Management Amritsar",
@@ -280,32 +298,6 @@
       "curatedName": "Guru Ravidas Ayurved University",
       "curatedState": "Punjab",
       "aisheCode": "U-0660",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iihmr-university",
-      "curatedName": "IIHMR University",
-      "curatedState": "Rajasthan",
-      "aisheCode": "U-0851",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

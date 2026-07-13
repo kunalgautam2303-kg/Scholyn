@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-13T00:19:28.103Z",
+    "generatedAt": "2026-07-13T04:18:57.915Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -73,6 +73,7 @@
       "institution-overrides-institutes-batch-42.json",
       "institution-overrides-institutes-batch-43.json",
       "institution-overrides-institutes-batch-44.json",
+      "institution-overrides-institutes-batch-45.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -178,6 +179,7 @@
       "gujarat-maritime-university",
       "guru-gobind-singh-indraprastha-university",
       "himachal-pradesh-national-law-university",
+      "iihmr-university",
       "iim-ahmedabad",
       "iim-amritsar",
       "iim-bangalore",
@@ -22226,15 +22228,17 @@
       "id": "iihmr-university",
       "name": "IIHMR University",
       "aliases": [
-        "IIHMR Jaipur"
+        "IIHMR Jaipur",
+        "Indian Institute of Health Management Research University",
+        "IIHMR University Jaipur"
       ],
       "type": "State Private University",
       "category": "Private University",
       "city": "Jaipur",
       "state": "Rajasthan",
       "country": "India",
-      "officialWebsite": "https://www.iihmr.edu.in/",
-      "sourceUrl": "https://www.iihmr.edu.in/",
+      "officialWebsite": "https://iihmr.edu.in/",
+      "sourceUrl": "https://iihmr.edu.in/",
       "streams": [
         "Health Management",
         "Hospital Management",
@@ -22247,9 +22251,94 @@
         "CAT where applicable",
         "MAT where applicable"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-13",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "aisheCode": "U-0851",
+      "officialWebsiteLabel": "IIHMR University Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "IIHMR University Academic Programmes, Admissions and University Services",
+      "admissionsWebsite": "https://iihmr.edu.in/admission/about-admission",
+      "admissionsWebsiteLabel": "IIHMR University MBA Admissions 2026",
+      "feeSource": "https://iihmr.edu.in/program/mba-hospital-and-health-management",
+      "programs": [
+        "MBA in Hospital and Health Management",
+        "MBA in Pharmaceutical Management",
+        "MBA in Development Management",
+        "MBA in Healthcare Analytics",
+        "Master of Public Health",
+        "Master of Public Health offered by Johns Hopkins Bloomberg School of Public Health in cooperation with IIHMR University",
+        "PhD Programme",
+        "Master of Public Health Executive",
+        "Master of Hospital Administration Executive",
+        "MBA CSR and ESG Management Executive",
+        "MBA Sustainable Business Management Executive",
+        "Online certificate and management-development programmes where currently notified"
+      ],
+      "admissionProcess": "IIHMR University publishes programme-specific 2026 admission, eligibility, application, entrance-test and selection routes on its institution-owned website. Applicants must verify the latest current programme page, accepted examination route, eligibility, required documents, applicable fee schedule, scholarship policy and deadlines before applying.",
+      "scholarships": [
+        "The institution-owned scholarship page publishes the P D Agarwal Scholarship policy for MBA and MPH programmes for the 2026-28 academic session.",
+        "Scholarship eligibility, availability, conditions and values remain programme- and cycle-specific; no universal entitlement or award amount is represented in this durable record.",
+        "The institution also publishes official education-loan assistance guidance for eligible students."
+      ],
+      "accreditation": [
+        "IIHMR University publishes its university act, statutory bodies, approval under Section 2(f), NAAC and IQAC routes on the institution-owned website.",
+        "Programme-specific approvals and accreditation claims must be rechecked against the current institution-owned or official authority source before publication; ranking claims are excluded."
+      ],
+      "facilities": [
+        "Library and digital academic resources",
+        "Academic blocks and classrooms",
+        "Computer laboratory",
+        "Hostel and residential facilities",
+        "Auditorium and training facilities",
+        "Sports, recreation and fitness facilities",
+        "Research centres and institutional review infrastructure",
+        "Student clubs, committees and grievance-support routes"
+      ],
+      "contact": {
+        "phone": "+91-141-3924700; +91-141-2791431-32",
+        "email": "admissions@iihmr.edu.in",
+        "address": "IIHMR University, 1 Prabhu Dayal Marg, Near Sanganer Airport, Jaipur 302029, Rajasthan, India",
+        "sourceUrl": "https://iihmr.edu.in/contact"
+      },
+      "officialLinks": [
+        {
+          "name": "University Home",
+          "url": "https://iihmr.edu.in/",
+          "sourceType": "official-page"
+        },
+        {
+          "name": "MBA Admissions 2026",
+          "url": "https://iihmr.edu.in/admission/about-admission",
+          "sourceType": "official-admissions-page"
+        },
+        {
+          "name": "MBA Hospital and Health Management Programme and Fee Source",
+          "url": "https://iihmr.edu.in/program/mba-hospital-and-health-management",
+          "sourceType": "official-programme-page"
+        },
+        {
+          "name": "Scholarship Policy",
+          "url": "https://iihmr.edu.in/admission/scholarships",
+          "sourceType": "official-scholarship-page"
+        },
+        {
+          "name": "IIHMR University Act",
+          "url": "https://iihmr.edu.in/uploads/iihmr-university-act.pdf",
+          "sourceType": "official-statutory-document"
+        },
+        {
+          "name": "Campus Infrastructure",
+          "url": "https://iihmr.edu.in/campus-life/life",
+          "sourceType": "official-facility-page"
+        },
+        {
+          "name": "Contact",
+          "url": "https://iihmr.edu.in/contact",
+          "sourceType": "official-contact-page"
+        }
+      ],
+      "nextReviewAt": "2027-01-13"
     },
     {
       "id": "ils-law-college-pune",

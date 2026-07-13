@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-13T00:19:28.103Z",
+  "generatedAt": "2026-07-13T04:18:57.915Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -31,22 +31,50 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 350,
-    "exact-aishe-code": 2
+    "exact-aishe-code": 3
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 572,
-    "scholarships": 566,
-    "contactOrLocationDetails": 560,
-    "facilities": 558,
-    "nextReviewAt": 558,
-    "officialAdmissionsLink": 549,
-    "admissionProcess": 548,
-    "coursesOrProgrammes": 548,
-    "accreditationOrApproval": 363,
+    "officialFeeSource": 571,
+    "scholarships": 565,
+    "contactOrLocationDetails": 559,
+    "facilities": 557,
+    "nextReviewAt": 557,
+    "officialAdmissionsLink": 548,
+    "admissionProcess": 547,
+    "coursesOrProgrammes": 547,
+    "accreditationOrApproval": 362,
     "officialWebsite": 239
   },
   "matched": [
+    {
+      "curatedId": "iihmr-university",
+      "curatedName": "IIHMR University",
+      "curatedState": "Rajasthan",
+      "curatedType": "State Private University",
+      "public": true,
+      "aisheCode": "U-0851",
+      "aisheName": "IIHMR UNIVERSITY",
+      "aisheState": "Rajasthan",
+      "aisheDistrict": "Jaipur",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "State Private University",
+      "aisheWebsite": "https://www.iihmr.edu.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 280,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
     {
       "curatedId": "iim-amritsar",
       "curatedName": "Indian Institute of Management Amritsar",
@@ -368,42 +396,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "State Public University",
       "aisheWebsite": "https://www.graupunjab.org/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iihmr-university",
-      "curatedName": "IIHMR University",
-      "curatedState": "Rajasthan",
-      "curatedType": "State Private University",
-      "public": true,
-      "aisheCode": "U-0851",
-      "aisheName": "IIHMR UNIVERSITY",
-      "aisheState": "Rajasthan",
-      "aisheDistrict": "Jaipur",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "State Private University",
-      "aisheWebsite": "https://www.iihmr.edu.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [

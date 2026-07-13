@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-13T00:19:28.103Z",
+    "generatedAt": "2026-07-13T04:18:57.915Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 197,
+    "candidateCount": 206,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -173,19 +173,21 @@
       "id": "phd",
       "name": "PhD",
       "aliases": [
+        "PhD Programme",
         "PhD programmes"
       ],
       "normalizedKey": "phd",
       "specificity": "degree-family",
-      "institutionCount": 10,
-      "evidenceCount": 10,
-      "verifiedWebsiteCount": 9,
-      "sourceUrlCount": 10,
+      "institutionCount": 11,
+      "evidenceCount": 11,
+      "verifiedWebsiteCount": 10,
+      "sourceUrlCount": 11,
       "sourceUrls": [
         "https://acu.edu.in/",
         "https://aiimsnagpur.edu.in/",
         "https://astu.ac.in/",
         "https://atlasuniversity.edu.in/",
+        "https://iihmr.edu.in/",
         "https://spabhopal.ac.in/",
         "https://www.aiimsjodhpur.edu.in/",
         "https://www.aiimsmangalagiri.edu.in/",
@@ -285,6 +287,16 @@
           "lastVerifiedAt": "2026-07-11"
         },
         {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        },
+        {
           "id": "school-of-planning-and-architecture-bhopal",
           "name": "School of Planning and Architecture Bhopal",
           "state": "Madhya Pradesh",
@@ -295,7 +307,7 @@
           "lastVerifiedAt": "2026-07-10"
         }
       ],
-      "priorityScore": 105,
+      "priorityScore": 110,
       "priorityTier": "P0",
       "reviewStatus": "draft",
       "indexable": false,
@@ -1710,6 +1722,76 @@
       ]
     },
     {
+      "id": "master-of-public-health",
+      "name": "Master of Public Health",
+      "aliases": [],
+      "normalizedKey": "master of public health",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://iihmr.edu.in/",
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsraipur.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aiims-jodhpur",
+          "name": "All India Institute of Medical Sciences Jodhpur",
+          "state": "Rajasthan",
+          "city": "Jodhpur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "aiims-raipur",
+          "name": "All India Institute of Medical Sciences Raipur",
+          "state": "Chhattisgarh",
+          "city": "Raipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/",
+          "reviewStatus": "source-limited",
+          "lastVerifiedAt": "2026-07-10"
+        },
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
       "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
       "aliases": [
@@ -2402,65 +2484,6 @@
           "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 47,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "master-of-public-health",
-      "name": "Master of Public Health",
-      "aliases": [],
-      "normalizedKey": "master of public health",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "sourceUrlCount": 2,
-      "sourceUrls": [
-        "https://www.aiimsjodhpur.edu.in/",
-        "https://www.aiimsraipur.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aiims-jodhpur",
-          "name": "All India Institute of Medical Sciences Jodhpur",
-          "state": "Rajasthan",
-          "city": "Jodhpur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsjodhpur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
-        },
-        {
-          "id": "aiims-raipur",
-          "name": "All India Institute of Medical Sciences Raipur",
-          "state": "Chhattisgarh",
-          "city": "Raipur",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.aiimsraipur.edu.in/",
-          "reviewStatus": "source-limited",
-          "lastVerifiedAt": "2026-07-10"
         }
       ],
       "priorityScore": 47,
@@ -7353,6 +7376,54 @@
       ]
     },
     {
+      "id": "master-of-hospital-administration-executive",
+      "name": "Master of Hospital Administration Executive",
+      "aliases": [],
+      "normalizedKey": "master of hospital administration executive",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-management-studies-public-policy",
       "name": "Master of Management Studies (Public Policy)",
       "aliases": [],
@@ -7471,6 +7542,102 @@
           "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-public-health-executive",
+      "name": "Master of Public Health Executive",
+      "aliases": [],
+      "normalizedKey": "master of public health executive",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-public-health-offered-by-johns-hopkins-bloomberg-school-of-public-health-in-cooperation-with-iihmr-university",
+      "name": "Master of Public Health offered by Johns Hopkins Bloomberg School of Public Health in cooperation with IIHMR University",
+      "aliases": [],
+      "normalizedKey": "master of public health offered by johns hopkins bloomberg school of public health in cooperation with iihmr university",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
@@ -7737,6 +7904,54 @@
       ]
     },
     {
+      "id": "mba-csr-and-esg-management-executive",
+      "name": "MBA CSR and ESG Management Executive",
+      "aliases": [],
+      "normalizedKey": "mba csr and esg management executive",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mba-in-corporate-law-where-currently-notified",
       "name": "MBA in Corporate Law where currently notified",
       "aliases": [],
@@ -7785,6 +8000,54 @@
       ]
     },
     {
+      "id": "mba-in-development-management",
+      "name": "MBA in Development Management",
+      "aliases": [],
+      "normalizedKey": "mba in development management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mba-in-food-and-agri-business-management",
       "name": "MBA in Food and Agri-business Management",
       "aliases": [],
@@ -7807,6 +8070,102 @@
           "sourceUrl": "https://www.iima.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba-in-healthcare-analytics",
+      "name": "MBA in Healthcare Analytics",
+      "aliases": [],
+      "normalizedKey": "mba in healthcare analytics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba-in-hospital-and-health-management",
+      "name": "MBA in Hospital and Health Management",
+      "aliases": [],
+      "normalizedKey": "mba in hospital and health management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
@@ -7929,6 +8288,54 @@
       ]
     },
     {
+      "id": "mba-in-pharmaceutical-management",
+      "name": "MBA in Pharmaceutical Management",
+      "aliases": [],
+      "normalizedKey": "mba in pharmaceutical management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mba-programmes-for-working-professionals",
       "name": "MBA programmes for working professionals",
       "aliases": [],
@@ -7951,6 +8358,54 @@
           "sourceUrl": "https://gsv.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba-sustainable-business-management-executive",
+      "name": "MBA Sustainable Business Management Executive",
+      "aliases": [],
+      "normalizedKey": "mba sustainable business management executive",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://iihmr.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iihmr-university",
+          "name": "IIHMR University",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "State Private University",
+          "sourceUrl": "https://iihmr.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,

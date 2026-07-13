@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-13T00:19:28.103Z",
+  "generatedAt": "2026-07-13T04:18:57.915Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 197,
-    "rejectedLabels": 231,
+    "candidates": 206,
+    "rejectedLabels": 232,
     "priorityP0": 3,
     "priorityP1": 9,
     "priorityP2": 26,
-    "priorityP3": 159,
-    "namedCourseCandidates": 161,
+    "priorityP3": 168,
+    "namedCourseCandidates": 170,
     "degreeFamilyCandidates": 27,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -36,11 +36,11 @@
       "id": "phd",
       "name": "PhD",
       "specificity": "degree-family",
-      "institutionCount": 10,
-      "evidenceCount": 10,
-      "verifiedWebsiteCount": 9,
+      "institutionCount": 11,
+      "evidenceCount": 11,
+      "verifiedWebsiteCount": 10,
       "priorityTier": "P0",
-      "priorityScore": 105
+      "priorityScore": 110
     },
     {
       "id": "master-of-business-administration",
@@ -193,6 +193,16 @@
       "priorityScore": 60
     },
     {
+      "id": "master-of-public-health",
+      "name": "Master of Public Health",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "priorityTier": "P2",
+      "priorityScore": 60
+    },
+    {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
       "name": "Bachelor of Arts and Bachelor of Laws (Honours)",
       "specificity": "named-course",
@@ -305,16 +315,6 @@
     {
       "id": "master-of-pharmacy",
       "name": "Master of Pharmacy",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "priorityTier": "P2",
-      "priorityScore": 47
-    },
-    {
-      "id": "master-of-public-health",
-      "name": "Master of Public Health",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,

@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,643
+- source rows: 1,644
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 83
-- reviewed official-page enrichments: 43
+- duplicate source IDs merged: 84
+- reviewed official-page enrichments: 44
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -96,7 +96,7 @@ Reviewed institution packs may add only facts supported by current institution-o
 
 Do not publish estimated or inferred intake, seats, fees, cut-offs, rankings, placement rates, salaries, bonds, stipends or outcomes.
 
-Current national official-page packs cover packs 1-23, ending with Indian Institute of Management Indore. Pack 23 preserves the existing `iim-indore` identity, exact AISHE match `U-1012`, institution-owned `iimidr.ac.in` evidence and runtime fallback through institute batch 44.
+Current national official-page packs cover packs 1-24, ending with IIHMR University. Pack 24 preserves the existing `iihmr-university` identity, exact AISHE match `U-0851`, institution-owned `iihmr.edu.in` evidence and runtime fallback through institute batch 45.
 
 Active source exceptions:
 
@@ -109,6 +109,7 @@ Active source exceptions:
 - Madhav University: complete current institution-owned evidence package was not reliably retrievable.
 - Maharashtra National Law University Nagpur: institution-owned homepage retrieval fails with a Unicode decoding error; no secondary evidence was substituted.
 - Indian Institute of Management Bodh Gaya: the institution-owned `/contact-us/` route resolved to unrelated spam content; no evidence was taken from that route.
+- IIHMR University: fee links remain navigation rather than copied numeric claims; programme, scholarship and admission statements remain tied to reviewed official routes and current-cycle context.
 - Scholarship and financial-aid guidance for reviewed institutions remains programme- and cycle-specific unless an official universal entitlement is explicitly published.
 - Volatile admissions, intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded unless current durable official evidence is deliberately reviewed for publication.
 
@@ -133,10 +134,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 197
-- rejected generic or unsupported labels: 231
-- priorities: P0 3, P1 9, P2 26, P3 159
-- named-course candidates: 161
+- internal draft candidates: 206
+- rejected generic or unsupported labels: 232
+- priorities: P0 3, P1 9, P2 26, P3 168
+- named-course candidates: 170
 - degree-family candidates: 27
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0

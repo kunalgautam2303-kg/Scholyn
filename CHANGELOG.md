@@ -4,14 +4,23 @@
 
 ### College Library and national institution coverage
 
+- Added national official-page enrichment pack 24 for IIHMR University using institution-owned `iihmr.edu.in` programme, 2026 admissions, fee-source navigation, scholarship-policy, statutory, facility and contact routes only.
+- Preserved the existing exact-match `iihmr-university` canonical identity for AISHE `U-0851` and added dated review controls through 2027-01-13.
+- Added Pack 24 source audit and regression coverage for identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion, volatile-claim exclusion and runtime fallback.
+- Advanced institute runtime fallback through batch 45.
+- Updated the institution source count to 1,644 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
+- Increased reviewed official-page institution enrichments to 44 and duplicate source rows merged into canonical identities to 84.
+- Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
+- Internal course candidates increased to 206; rejected generic or unsupported labels increased to 232. Candidate priorities are P0 3, P1 9, P2 26 and P3 168. Named-course candidates are 170, degree-family candidates are 27 and combined degree-family candidates are 9. Candidate pages and sitemap entries remain zero.
+- Kept fee pages as source navigation without copying numeric values and excluded unsupported intake, seats, cut-offs, rankings, placement rates, salaries and outcomes.
+
+### Earlier Pack 23 work
+
 - Added national official-page enrichment pack 23 for Indian Institute of Management Indore using institution-owned `iimidr.ac.in` programme, admissions, fee-source, scholarship, statutory, accreditation, facility and contact routes only.
 - Preserved the existing exact-match `iim-indore` canonical identity for AISHE `U-1012` and added dated review controls through 2027-01-13.
 - Added Pack 23 source audit and regression coverage for identity, official-host ownership, evidence-route integrity, dated review controls, aggregator exclusion, volatile-claim exclusion and runtime fallback.
 - Advanced institute runtime fallback through batch 44.
-- Updated the institution source count to 1,643 while preserving 1,558 canonical institutions, 1,417 public records and 141 internal-only records.
-- Increased reviewed official-page institution enrichments to 43 and duplicate source rows merged into canonical identities to 83.
-- Regenerated institution master data, AISHE enrichment queues, course candidates, coverage reports and SEO manifests.
-- Internal course candidates increased to 197; rejected generic or unsupported labels increased to 231. Candidate priorities are P0 3, P1 9, P2 26 and P3 159. Named-course candidates are 161, degree-family candidates are 27 and combined degree-family candidates are 9. Candidate pages and sitemap entries remain zero.
+- Pack 23 established 1,643 source rows, 83 merged duplicate source identities, 43 reviewed official-page enrichments and 197 internal course candidates before Pack 24.
 - Excluded unsupported intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes.
 - Deferred Indian Institute of Management Bodh Gaya because its institution-owned `/contact-us/` route resolved to unrelated spam content; no evidence was taken from that compromised route.
 
