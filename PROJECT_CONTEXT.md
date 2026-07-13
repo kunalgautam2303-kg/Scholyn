@@ -43,12 +43,12 @@ curated directory and approved institution pages
 
 Current generated institution state:
 
-- source rows: 1,642
+- source rows: 1,643
 - canonical curated identities: 1,558
 - public records: 1,417
 - internal-only records: 141
-- duplicate source IDs merged: 82
-- reviewed official-page enrichments: 42
+- duplicate source IDs merged: 83
+- reviewed official-page enrichments: 43
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
@@ -96,30 +96,7 @@ Reviewed institution packs may add only facts supported by current institution-o
 
 Do not publish estimated or inferred intake, seats, fees, cut-offs, rankings, placement rates, salaries, bonds, stipends or outcomes.
 
-Current national official-page packs cover:
-
-1. SPA Bhopal, Ahmedabad University, Ashoka University and AIIMS Mangalagiri.
-2. Adichunchanagiri University, AIIMS Madurai, ASBM University and Atal Medical and Research University.
-3. Assam Science and Technology University, ATLAS SkillTech University and Bikash Bharati Law College.
-4. BML Munjal University.
-5. Cotton University and Damodaram Sanjivayya National Law University.
-6. Delhi Technological University and Dayananda Sagar University.
-7. Binod Bihari Mahto Koyalanchal University and Cluster University Srinagar.
-8. Dharmashastra National Law University and Dr. B. R. Ambedkar National Law University.
-9. Dhanalakshmi Srinivasan University.
-10. FLAME University.
-11. Galgotias University.
-12. Gati Shakti Vishwavidyalaya.
-13. LNCT University.
-14. Madhusudan Law University.
-15. Gujarat Biotechnology University.
-16. Gujarat Maritime University.
-17. Guru Gobind Singh Indraprastha University.
-18. Himachal Pradesh National Law University.
-19. Indian Institute of Management Ahmedabad.
-20. Mahatma Gandhi University, Nalgonda.
-21. Indian Institute of Management Bangalore.
-22. Indian Institute of Management Amritsar.
+Current national official-page packs cover packs 1-23, ending with Indian Institute of Management Indore. Pack 23 preserves the existing `iim-indore` identity, exact AISHE match `U-1012`, institution-owned `iimidr.ac.in` evidence and runtime fallback through institute batch 44.
 
 Active source exceptions:
 
@@ -131,12 +108,9 @@ Active source exceptions:
 - Dr. YSR Architecture and Fine Arts University: complete current institution-owned evidence package was not retrievable.
 - Madhav University: complete current institution-owned evidence package was not reliably retrievable.
 - Maharashtra National Law University Nagpur: institution-owned homepage retrieval fails with a Unicode decoding error; no secondary evidence was substituted.
-- Gujarat Biotechnology University: general scholarship evidence remains limited to institution-published fellowship and support routes.
-- Gujarat Maritime University: no dedicated current scholarship-entitlement page was located; no entitlement is inferred.
-- Gati Shakti Vishwavidyalaya and LNCT University: volatile ranking, placement, offer, salary and outcome claims remain excluded.
-- Guru Gobind Singh Indraprastha University, Himachal Pradesh National Law University, Indian Institute of Management Ahmedabad and Mahatma Gandhi University Nalgonda: unsupported volatile numeric or outcome claims remain excluded.
-- Indian Institute of Management Bangalore: programme-specific financial-aid guidance is not represented as universal scholarship entitlement; ranking and career-outcome material remains excluded from the durable record.
-- Indian Institute of Management Amritsar: institution-owned scholarship and financial-assistance guidance is not represented as universal entitlement; intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded.
+- Indian Institute of Management Bodh Gaya: the institution-owned `/contact-us/` route resolved to unrelated spam content; no evidence was taken from that route.
+- Scholarship and financial-aid guidance for reviewed institutions remains programme- and cycle-specific unless an official universal entitlement is explicitly published.
+- Volatile admissions, intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded unless current durable official evidence is deliberately reviewed for publication.
 
 No aggregator or secondary profile may replace unavailable official evidence.
 
@@ -159,10 +133,10 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 189
-- rejected generic or unsupported labels: 223
-- priorities: P0 2, P1 10, P2 25, P3 152
-- named-course candidates: 153
+- internal draft candidates: 197
+- rejected generic or unsupported labels: 231
+- priorities: P0 3, P1 9, P2 26, P3 159
+- named-course candidates: 161
 - degree-family candidates: 27
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0
