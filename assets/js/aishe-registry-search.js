@@ -18,7 +18,7 @@
     let requestId = 0;
     let debounceTimer = null;
     let ready = false;
-    let curatedKeys = new Set();
+    let curatedRecords = new Map();
 
     if (!workerSupported) {
         renderUnavailable("This browser does not support background registry search.");
@@ -50,7 +50,7 @@
         const message = event.data || {};
         if (message.type === "ready") {
             ready = true;
-            curatedKeys = buildCuratedKeys();
+            curatedRecords = buildCuratedRecords();
             populateStates(message.states || []);
             const websiteCounts = message.websiteStatusCounts || {};
             const usableWebsiteCandidates = Number(websiteCounts["candidate-single-host"] || 0) + Number(websiteCounts["candidate-shared-host"] || 0);
@@ -80,7 +80,7 @@
             summary.textContent = "Enter at least two characters before searching the national registry.";
             return;
         }
-        curatedKeys = buildCuratedKeys();
+        curatedRecords = buildCuratedRecords();
         const currentRequest = ++requestId;
         summary.textContent = "Searching the AISHE registry…";
         results.innerHTML = `<div class="aishe-loading"><i class="bi bi-arrow-repeat"></i> Searching in the background…</div>`;
@@ -96,46 +96,41 @@
 
     function renderResults(message) {
         const registryResults = Array.isArray(message.results) ? message.results : [];
-        const visible = [];
-        let suppressed = 0;
-        for (const item of registryResults) {
-            if (curatedKeys.has(identityKey(item.name, item.state))) {
-                suppressed += 1;
-                continue;
-            }
-            visible.push(item);
-        }
+        const visible = registryResults.map(item => ({
+            ...item,
+            curatedId: curatedRecords.get(identityKey(item.name, item.state)) || ""
+        }));
 
         results.innerHTML = visible.map(renderCard).join("");
         empty.hidden = visible.length > 0;
-        if (!visible.length) {
-            empty.querySelector("p").textContent = suppressed
-                ? "Matching institutions already appear in Scholyn's curated directory above."
-                : "Try another name, AISHE code, district, state or category.";
-        }
+        if (!visible.length) empty.querySelector("p").textContent = "Try another name, AISHE code, district, state or category.";
 
         const capNote = message.totalMatches > message.resultCap ? ` Showing the highest-ranked ${message.resultCap}.` : "";
-        const suppressedNote = suppressed ? ` ${suppressed} exact curated match${suppressed === 1 ? " was" : "es were"} suppressed to avoid duplicate cards.` : "";
-        summary.textContent = `${formatNumber(message.totalMatches)} registry match${message.totalMatches === 1 ? "" : "es"}.${capNote}${suppressedNote}`;
+        const curatedNote = visible.some(item => item.curatedId) ? " Existing Scholyn records are clearly marked and remain authoritative." : "";
+        summary.textContent = `${formatNumber(message.totalMatches)} registry match${message.totalMatches === 1 ? "" : "es"}.${capNote}${curatedNote}`;
     }
 
     function renderCard(item) {
         const websiteLink = item.website
-            ? `<a href="${escapeAttribute(item.website)}" target="_blank" rel="noopener">AISHE-listed website <i class="bi bi-box-arrow-up-right"></i></a>`
+            ? `<a href="${escapeAttribute(item.website)}" target="_blank" rel="nofollow noopener">AISHE-listed website <i class="bi bi-box-arrow-up-right"></i></a>`
             : `<span class="aishe-link-disabled">No safe website candidate</span>`;
         const websiteStatus = renderWebsiteStatus(item);
         const affiliation = item.affiliatingUniversityName
             ? `<p class="aishe-affiliation"><strong>Affiliating university:</strong> ${escapeHTML(item.affiliatingUniversityName)}</p>`
             : "";
-        const established = item.yearOfEstablishment ? `<span>Established: ${escapeHTML(item.yearOfEstablishment)}</span>` : "";
+        const established = item.yearOfEstablishment ? `<span>Year listed: ${escapeHTML(item.yearOfEstablishment)}</span>` : "";
+        const curatedBadge = item.curatedId ? `<span class="aishe-registry-badge">Existing Scholyn record preserved</span>` : `<span class="aishe-registry-badge">AISHE registry identity</span>`;
+        const curatedLink = item.curatedId
+            ? `<a href="/universities/details.html?id=${encodeURIComponent(item.curatedId)}">View additional Scholyn details</a>`
+            : "";
 
         return `
             <article class="aishe-registry-card">
                 <div class="aishe-card-head">
-                    <span class="aishe-registry-badge">AISHE registry-only</span>
+                    ${curatedBadge}
                     <code>${escapeHTML(item.aisheCode)}</code>
                 </div>
-                <h3>${escapeHTML(item.name)}</h3>
+                <h3><a href="${registryProfilePath(item)}">${escapeHTML(item.name)}</a></h3>
                 <p class="aishe-location"><i class="bi bi-geo-alt"></i> ${escapeHTML([item.district, item.state].filter(Boolean).join(", ") || "Location not listed")}</p>
                 <div class="aishe-meta">
                     <span>${escapeHTML(formatCategory(item.categoryKey))}</span>
@@ -146,8 +141,10 @@
                 ${websiteStatus}
                 <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from current institution or regulator sources before making a decision.</p>
                 <div class="aishe-actions">
+                    <a href="${registryProfilePath(item)}">View registry profile</a>
+                    ${curatedLink}
                     ${websiteLink}
-                    <a href="${directoryUrl}" target="_blank" rel="noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
+                    <a href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
                 </div>
             </article>
         `;
@@ -169,13 +166,24 @@
         return `<p class="aishe-website-status"><strong>Website status:</strong> ${escapeHTML(note)}</p>`;
     }
 
-    function buildCuratedKeys() {
+    function buildCuratedRecords() {
         try {
-            if (typeof universityState === "undefined" || !Array.isArray(universityState.universities)) return new Set();
-            return new Set(universityState.universities.map(item => identityKey(item.name, item.state)).filter(Boolean));
+            if (typeof universityState === "undefined" || !Array.isArray(universityState.universities)) return new Map();
+            return new Map(universityState.universities
+                .map(item => [identityKey(item.name, item.state), item.id || item.slug || ""])
+                .filter(([key, id]) => key && id));
         } catch {
-            return new Set();
+            return new Map();
         }
+    }
+
+    function registryProfilePath(item) {
+        const categorySegment = ({
+            universities: "universities",
+            colleges: "colleges",
+            standalone: "standalone-institutions"
+        })[item.categoryKey] || "institutions";
+        return `/institutions/${categorySegment}/${String(item.aisheCode || "").toLowerCase()}/`;
     }
 
     function populateStates(states) {
@@ -193,7 +201,7 @@
         ready = false;
         status.textContent = message;
         summary.textContent = "Use Scholyn's curated directory above or open the official AISHE directory.";
-        results.innerHTML = `<a class="aishe-official-fallback" href="${directoryUrl}" target="_blank" rel="noopener">Open the official AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>`;
+        results.innerHTML = `<a class="aishe-official-fallback" href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open the official AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>`;
     }
 
     function identityKey(name, state) {
