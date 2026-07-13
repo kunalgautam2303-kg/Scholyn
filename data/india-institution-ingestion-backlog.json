@@ -407,6 +407,22 @@
     ],
     "deepOfficialSourceReview": "continuing",
     "uiDesignChanged": false,
-    "publicationBoundary": "Baseline completion does not convert pending or missing evidence into programme, admission, fee, approval, ranking, placement, salary or outcome claims."
+    "publicationBoundary": "Baseline completion does not convert pending or missing evidence into programme, admission, fee, approval, ranking, placement, salary or outcome claims.",
+    "generatedCounts": {
+      "baselineEnrichedIdentities": 71841,
+      "deepOfficialSourceEnriched": 32,
+      "pendingDeepOfficialSourceReview": 71809,
+      "curatedMatches": 441,
+      "exactAisheCodeMatches": 4,
+      "exactNormalizedNameStateMatches": 437,
+      "evidenceTiers": {
+        "officialSourceEnriched": 32,
+        "curatedReviewed": 35,
+        "curatedSourceLimited": 374,
+        "singleHostCandidatePending": 47090,
+        "sharedHostCandidatePending": 13784,
+        "registryIdentityOnly": 10526
+      }
+    }
   }
 }
