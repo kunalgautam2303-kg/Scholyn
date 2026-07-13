@@ -28,6 +28,9 @@ Last synchronized: 13 July 2026
 - Missing website values: 9,486
 - Unsafe or invalid values quarantined: 1,053
 - Every AISHE identity receives one deterministic website-status row
+- Nationwide evidence-safe enrichment ledger: 71,841 of 71,841 identities
+- Deterministic deep-review work allocation: 144 shards of at most 500 identities
+- Every ledger row records source traceability, website state, evidence tier, review state and next action
 - Phase 1 clean institution identity pages required at deployment: 71,841
 - Phase 1 page URL pattern: `/institutions/{category}/{aishe-code}/`
 - National, category and state directory hubs: generated and paginated at deployment
@@ -62,20 +65,21 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 ## Priority order
 
-1. Verify the merged Phase 1 production deployment for all 71,841 identity pages and keep its release gates green.
-2. Verify the deployed national directory, sitemap index, representative entity pages and search-to-profile routing.
-3. Keep every protected release gate green on the final unchanged head.
-4. Enrich the College, University and Institute Library in repeatable official-page batches.
-5. Verify 47,426 single-host website candidates and resolve 13,876 shared-host candidates.
-6. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
-7. Continue regulator and specialised-institution coverage using current official sources.
-8. Expand Career and Exam libraries and connect them to verified institutions.
-9. Refine the 211 internal course candidates and publish only complete approved courses.
-10. Complete comparison, Firebase, student, school, counsellor and psychometric modules under the same evidence and privacy controls.
+1. Keep the complete 71,841-row national enrichment ledger and Phase 1 release gates green.
+2. Process all 144 deterministic deep-review shards without publishing unsupported facts.
+3. Verify the deployed national directory, sitemap index, representative entity pages and search-to-profile routing.
+4. Keep every protected release gate green on the final unchanged head.
+5. Enrich the College, University and Institute Library in repeatable official-page batches.
+6. Verify 47,426 single-host website candidates and resolve 13,876 shared-host candidates.
+7. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
+8. Continue regulator and specialised-institution coverage using current official sources.
+9. Expand Career and Exam libraries and connect them to verified institutions.
+10. Refine the 211 internal course candidates and publish only complete approved courses.
+11. Complete comparison, Firebase, student, school, counsellor and psychometric modules under the same evidence and privacy controls.
 
 ## College, University and Institute Directory
 
-Status: Primary active workstream. Phase 1 national page generation is merged; production verification and official-source enrichment are active.
+Status: Primary active workstream. Phase 1 national page generation and evidence-safe baseline enrichment for all 71,841 identities are complete; production verification and deep official-source enrichment remain active.
 
 Completed:
 
