@@ -67,6 +67,13 @@ scripts/build-aishe-official-website-status.mjs
 data/aishe/official-website-status-index.json
 + data/aishe/official-website-verification-summary.json
 ↓
+scripts/build-national-institution-enrichment-index.mjs
++ scripts/validate-national-institution-enrichment-index.mjs
+↓
+71,841 evidence-safe baseline rows
++ 144 deterministic deep-review shards
++ source, website, evidence, review and next-action states
+↓
 scripts/validate-phase1-institution-source.mjs
 ↓
 exact count, unique code, website-status and curated-precedence validation
@@ -110,6 +117,8 @@ An AISHE-listed URL is a verification candidate only. It must not be called a ve
 Where a clean reviewed Scholyn entity page already exists, the AISHE identity page yields canonical precedence to that curated page. Otherwise, the registry profile remains self-canonical and clearly labelled as identity-only.
 
 ## Institution enrichment standard
+
+The national baseline contract in `data/national-institution-enrichment-policy.json` covers all 71,841 AISHE identities without changing the UI design. Baseline completion means identity, available registry metadata, provenance, website classification, evidence tier, review state, work shard and next action are recorded. It does not mean that unverified programme, admission, fee or outcome facts have been inferred.
 
 Reviewed institution packs may add only facts supported by current institution-owned or authority sources, including:
 
@@ -206,10 +215,10 @@ npm run production:build
 
 ## Current development priority
 
-1. Complete Phase 1 validation, guarded merge and production deployment.
-2. Verify the deployed national directory, representative pages, search routing and sitemap shards.
-3. Continue national College Library website verification and official-page enrichment.
-4. Prioritise exact AISHE P0/P1 matches and institutions linked from careers, exams and courses.
+1. Keep the 71,841-row evidence-safe enrichment ledger and Phase 1 deployment gates green.
+2. Process the 144 deterministic review shards using current institution-owned and official-authority sources.
+3. Verify the deployed national directory, representative pages, search routing and sitemap shards.
+4. Continue national College Library website verification and official-page enrichment without UI redesign.
 5. Complete residual professional-regulator and state-affiliation coverage.
 6. Refine and verify internal course candidates without publishing incomplete pages.
 7. Expand careers, exams, comparisons and authenticated workspaces under the same evidence and privacy standards.
