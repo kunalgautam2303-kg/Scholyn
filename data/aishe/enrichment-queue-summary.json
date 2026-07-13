@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-12T21:17:51.310Z",
+  "generatedAt": "2026-07-13T00:19:28.103Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -32,19 +32,19 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 350,
-    "exact-aishe-code": 1
+    "exact-aishe-code": 2
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 573,
-    "scholarships": 567,
-    "contactOrLocationDetails": 561,
-    "facilities": 559,
-    "nextReviewAt": 559,
-    "officialAdmissionsLink": 550,
-    "admissionProcess": 549,
-    "coursesOrProgrammes": 549,
-    "accreditationOrApproval": 364,
+    "officialFeeSource": 572,
+    "scholarships": 566,
+    "contactOrLocationDetails": 560,
+    "facilities": 558,
+    "nextReviewAt": 558,
+    "officialAdmissionsLink": 549,
+    "admissionProcess": 548,
+    "coursesOrProgrammes": 548,
+    "accreditationOrApproval": 363,
     "officialWebsite": 239
   },
   "finalization": {
@@ -62,6 +62,24 @@
       "curatedName": "Indian Institute of Management Amritsar",
       "curatedState": "Punjab",
       "aisheCode": "U-1001",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 280,
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-indore",
+      "curatedName": "Indian Institute of Management Indore",
+      "curatedState": "Madhya Pradesh",
+      "aisheCode": "U-1012",
       "matchSignals": [
         "exact-aishe-code",
         "exact-normalized-name-state",
@@ -314,32 +332,6 @@
       "curatedName": "Indian Institute of Management Bodh Gaya",
       "curatedState": "Bihar",
       "aisheCode": "U-1006",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-indore",
-      "curatedName": "Indian Institute of Management Indore",
-      "curatedState": "Madhya Pradesh",
-      "aisheCode": "U-1012",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"
