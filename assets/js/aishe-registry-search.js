@@ -120,9 +120,6 @@
             : "";
         const established = item.yearOfEstablishment ? `<span>Year listed: ${escapeHTML(item.yearOfEstablishment)}</span>` : "";
         const curatedBadge = item.curatedId ? `<span class="aishe-registry-badge">Existing Scholyn record preserved</span>` : `<span class="aishe-registry-badge">AISHE registry identity</span>`;
-        const curatedLink = item.curatedId
-            ? `<a href="/universities/details.html?id=${encodeURIComponent(item.curatedId)}">View additional Scholyn details</a>`
-            : "";
 
         return `
             <article class="aishe-registry-card">
@@ -142,7 +139,6 @@
                 <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from current institution or regulator sources before making a decision.</p>
                 <div class="aishe-actions">
                     <a href="${registryProfilePath(item)}">View registry profile</a>
-                    ${curatedLink}
                     ${websiteLink}
                     <a href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
                 </div>
