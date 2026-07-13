@@ -12,6 +12,9 @@ node_modules/
 !.seo/seo-manifest.json
 .codex-qa/
 
+# Generated production deployment artifact
+_site/
+
 # Local Firebase and environment files
 .firebaserc
 .env
