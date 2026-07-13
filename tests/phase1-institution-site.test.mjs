@@ -55,12 +55,13 @@ test('generator enforces clean identity URLs, sorting, sitemap sharding and safe
   assert.doesNotMatch(files.generator, /placement percentage|average salary|guaranteed admission/i);
 });
 
-test('AISHE search results link to profiles and no longer hide exact curated identities', () => {
+test('AISHE search links visible registry identities to clean profiles and suppresses exact curated duplicate cards', () => {
   assert.match(files.searchUi, /View registry profile/);
   assert.match(files.searchUi, /registryProfilePath/);
-  assert.match(files.searchUi, /Existing Scholyn record preserved/);
-  assert.doesNotMatch(files.searchUi, /suppressed to avoid duplicate cards/);
-  assert.doesNotMatch(files.searchUi, /curatedKeys\.has/);
+  assert.match(files.searchUi, /curatedKeys\.has\(identityKey\(item\.name, item\.state\)\)/);
+  assert.match(files.searchUi, /suppressed to avoid duplicate cards/);
+  assert.match(files.searchUi, /AISHE Registry-only identity/);
+  assert.doesNotMatch(files.searchUi, /details\.html\?id=/);
 });
 
 test('protected quality and production deployment build the complete artifact', () => {
