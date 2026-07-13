@@ -14,6 +14,7 @@ Public without login:
 - Entrance exams
 - Approved courses
 - College, university and institute discovery
+- National AISHE identity profiles
 - Approved public SEO pages
 
 Login required:
@@ -52,7 +53,7 @@ Current generated institution state:
 
 Source rows may exceed canonical identities because later specialist and enrichment rows update existing canonical records. One canonical public identity must be preserved per institution.
 
-## National AISHE identity and website architecture
+## National AISHE identity, website and Phase 1 architecture
 
 ```text
 AISHE Higher Education Institution Directory
@@ -66,9 +67,19 @@ scripts/build-aishe-official-website-status.mjs
 data/aishe/official-website-status-index.json
 + data/aishe/official-website-verification-summary.json
 ↓
-manual institution-owned website verification
+scripts/validate-phase1-institution-source.mjs
 ↓
-reviewed enrichment batches
+exact count, unique code, website-status and curated-precedence validation
+↓
+scripts/build-phase1-institution-site.mjs
+↓
+_site/institutions/{category}/{aishe-code}/
++ national/category/state directory hubs
++ dedicated sitemap shards
+↓
+scripts/validate-phase1-institution-site.mjs
+↓
+validated production deployment artifact
 ```
 
 Current national website-status counts:
@@ -79,7 +90,24 @@ Current national website-status counts:
 - missing values: 9,486
 - quarantined unsafe or invalid values: 1,053
 
-An AISHE-listed URL is a verification candidate only. It must not be called a verified official institution website until identity, ownership, institution naming, location and page context are independently checked. AISHE-only records never create entity pages or sitemap entries.
+Phase 1 requires exactly 71,841 permanent identity pages at deployment:
+
+- universities / university-level institutions: 1,420
+- colleges: 53,615
+- standalone institutions: 16,806
+
+Phase 1 merge precedence is:
+
+1. reviewed institution-owned and official-authority enrichment;
+2. curated Scholyn canonical record;
+3. professional-regulator or official directory identity record;
+4. AISHE registry-only identity record.
+
+Existing curated values are never erased or replaced by registry-only values. Exact AISHE-code matches are preferred; a unique exact normalized institution-name and state match is the fallback. The final national catalogue is sorted by normalized institution name, state, category and AISHE code.
+
+An AISHE-listed URL is a verification candidate only. It must not be called a verified official institution website until identity, ownership, institution naming, location and page context are independently checked. Phase 1 pages may publish identity and website-status context, but they never independently publish current programmes, recognition, approvals, admissions, fees, scholarships, accreditation, rankings, placements, salaries or outcomes.
+
+Where a clean reviewed Scholyn entity page already exists, the AISHE identity page yields canonical precedence to that curated page. Otherwise, the registry profile remains self-canonical and clearly labelled as identity-only.
 
 ## Institution enrichment standard
 
@@ -146,7 +174,9 @@ The candidate registry expands when reviewed institutions add explicit programme
 
 ## Content completeness and official-source rules
 
-No thin page should be published. The governing standard is `data/content-completeness-standard-weeks-1-4.json`.
+No thin reviewed institution, course, career or exam page should be published. The governing standard is `data/content-completeness-standard-weeks-1-4.json`.
+
+Phase 1 registry identity pages are a separate controlled page type. They must contain complete identity fields, an explicit registry-only explanation, website-status context, official AISHE routing, decision safeguards, canonical handling and structured identity data. They must not imitate a fully enriched institution profile.
 
 Preferred sources include AISHE, UGC, AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE, ICAR, NAAC, NBA, NIRF, official institution websites, admission portals, prospectuses, fee pages and counselling authorities.
 
@@ -161,19 +191,24 @@ Preferred sources include AISHE, UGC, AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE,
 ```bash
 npm run data:universities
 npm run data:aishe:websites
+npm run data:phase1:validate
 npm run data:courses:candidates
 npm run seo:build
 npm run seo:validate
 npm run build
+npm run production:build
 ```
 
-The full build validates AISHE, website status, institution data, duplicate identities, generated output, SEO, crawl access, public-page depth, site integrity, JavaScript and automated tests.
+`npm run build` validates AISHE, website status, institution data, duplicate identities, generated output, SEO, crawl access, public-page depth, site integrity, JavaScript and automated tests.
+
+`npm run production:build` additionally assembles `_site`, generates all 71,841 Phase 1 identity pages and directory hubs, creates institution sitemap shards, and validates every expected page path and sitemap total. The `_site` artifact is not committed to Git.
 
 ## Current development priority
 
-1. Keep all protected release gates green on the final unchanged head.
-2. Continue national College Library website verification and official-page enrichment.
-3. Prioritise exact AISHE P0/P1 matches and institutions linked from careers, exams and courses.
-4. Complete residual professional-regulator and state-affiliation coverage.
-5. Refine and verify internal course candidates without publishing incomplete pages.
-6. Expand careers, exams, comparisons and authenticated workspaces under the same evidence and privacy standards.
+1. Complete Phase 1 validation, guarded merge and production deployment.
+2. Verify the deployed national directory, representative pages, search routing and sitemap shards.
+3. Continue national College Library website verification and official-page enrichment.
+4. Prioritise exact AISHE P0/P1 matches and institutions linked from careers, exams and courses.
+5. Complete residual professional-regulator and state-affiliation coverage.
+6. Refine and verify internal course candidates without publishing incomplete pages.
+7. Expand careers, exams, comparisons and authenticated workspaces under the same evidence and privacy standards.
