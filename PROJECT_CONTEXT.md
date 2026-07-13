@@ -163,11 +163,11 @@ approved course pages and sitemap URLs
 Current course state:
 
 - approved public courses: 0
-- internal draft candidates: 206
+- internal draft candidates: 211
 - rejected generic or unsupported labels: 232
 - priorities: P0 3, P1 9, P2 26, P3 168
-- named-course candidates: 170
-- degree-family candidates: 27
+- named-course candidates: 173
+- degree-family candidates: 29
 - combined degree-family candidates: 9
 - candidate pages and sitemap entries: 0
 
