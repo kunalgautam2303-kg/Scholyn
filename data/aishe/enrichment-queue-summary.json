@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-13T04:18:57.915Z",
+  "generatedAt": "2026-07-13T06:02:47.319Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/aishe/enrichment-queue.json",
   "sourceBoundary": {
@@ -32,19 +32,19 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 350,
-    "exact-aishe-code": 3
+    "exact-aishe-code": 4
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 571,
-    "scholarships": 565,
-    "contactOrLocationDetails": 559,
-    "facilities": 557,
-    "nextReviewAt": 557,
-    "officialAdmissionsLink": 548,
-    "admissionProcess": 547,
-    "coursesOrProgrammes": 547,
-    "accreditationOrApproval": 362,
+    "officialFeeSource": 570,
+    "scholarships": 564,
+    "contactOrLocationDetails": 558,
+    "facilities": 556,
+    "nextReviewAt": 556,
+    "officialAdmissionsLink": 547,
+    "admissionProcess": 546,
+    "coursesOrProgrammes": 546,
+    "accreditationOrApproval": 361,
     "officialWebsite": 239
   },
   "finalization": {
@@ -98,6 +98,24 @@
       "curatedName": "Indian Institute of Management Indore",
       "curatedState": "Madhya Pradesh",
       "aisheCode": "U-1012",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 280,
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-kashipur",
+      "curatedName": "Indian Institute of Management Kashipur",
+      "curatedState": "Uttarakhand",
+      "aisheCode": "U-1009",
       "matchSignals": [
         "exact-aishe-code",
         "exact-normalized-name-state",
@@ -324,32 +342,6 @@
       "curatedName": "Indian Institute of Management Bodh Gaya",
       "curatedState": "Bihar",
       "aisheCode": "U-1006",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "priorityTier": "P0",
-      "priorityScore": 226,
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-kashipur",
-      "curatedName": "Indian Institute of Management Kashipur",
-      "curatedState": "Uttarakhand",
-      "aisheCode": "U-1009",
       "matchSignals": [
         "exact-normalized-name-state",
         "exact-official-website-host"

@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-13T04:18:57.915Z",
+  "generatedAt": "2026-07-13T06:02:47.319Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -31,19 +31,19 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 350,
-    "exact-aishe-code": 3
+    "exact-aishe-code": 4
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 597,
-    "officialFeeSource": 571,
-    "scholarships": 565,
-    "contactOrLocationDetails": 559,
-    "facilities": 557,
-    "nextReviewAt": 557,
-    "officialAdmissionsLink": 548,
-    "admissionProcess": 547,
-    "coursesOrProgrammes": 547,
-    "accreditationOrApproval": 362,
+    "officialFeeSource": 570,
+    "scholarships": 564,
+    "contactOrLocationDetails": 558,
+    "facilities": 556,
+    "nextReviewAt": 556,
+    "officialAdmissionsLink": 547,
+    "admissionProcess": 546,
+    "coursesOrProgrammes": 546,
+    "accreditationOrApproval": 361,
     "officialWebsite": 239
   },
   "matched": [
@@ -116,6 +116,34 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimidr.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 280,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-kashipur",
+      "curatedName": "Indian Institute of Management Kashipur",
+      "curatedState": "Uttarakhand",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1009",
+      "aisheName": "Indian Institute of Management Kashipur",
+      "aisheState": "Uttarakhand",
+      "aisheDistrict": "Udham Singh Nagar",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.iimkashipur.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -432,42 +460,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimbg.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-kashipur",
-      "curatedName": "Indian Institute of Management Kashipur",
-      "curatedState": "Uttarakhand",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1009",
-      "aisheName": "Indian Institute of Management Kashipur",
-      "aisheState": "Uttarakhand",
-      "aisheDistrict": "Udham Singh Nagar",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.iimkashipur.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
