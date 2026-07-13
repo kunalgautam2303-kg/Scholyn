@@ -187,7 +187,7 @@ The regular build validates the committed compact snapshot but does not make AIS
 
 Every AISHE identity is baseline-enriched during the protected build. Baseline completion requires a permanent profile plus registry metadata completeness, source traceability, website state, evidence tier, review state, deterministic work shard and next action. The validator rejects missing or duplicate identities and requires exactly 71,841 ledger rows.
 
-The 71,841 identities are divided into 144 deterministic deep-review shards of at most 500 records. This makes the remaining official-source work measurable without treating pending website candidates or missing values as verified facts.
+The 71,841 identities are divided into 144 deterministic deep-review shards of at most 500 records. The generated baseline currently contains 32 exact AISHE-linked deep official-source-enriched records, 35 curated-reviewed records, 374 curated source-limited records, 60,874 website candidates pending ownership review and 10,526 registry-identity-only records. This makes the remaining 71,809 deep official-source reviews measurable without treating pending website candidates or missing values as verified facts.
 
 Baseline enrichment never auto-publishes programmes, admissions, fees, scholarships, approvals, accreditation, rankings, placements, salaries or outcomes. Those fields still require current institution-owned or official-authority evidence. The existing UI design is unchanged.
 
