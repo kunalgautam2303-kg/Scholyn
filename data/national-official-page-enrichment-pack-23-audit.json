@@ -1,0 +1,41 @@
+{
+  "status": "reviewed-official-source-audit",
+  "pack": 23,
+  "reviewedAt": "2026-07-13",
+  "nextReviewAt": "2027-01-13",
+  "institutionCount": 1,
+  "institutions": [
+    {
+      "id": "iim-indore",
+      "name": "Indian Institute of Management Indore",
+      "aisheCode": "U-1012",
+      "identityMatch": {
+        "status": "exact-high-confidence",
+        "signals": ["exact-normalized-name-state", "exact-official-website-host"],
+        "canonicalIdentityPreserved": true
+      },
+      "officialHosts": ["iimidr.ac.in"],
+      "verifiedEvidence": {
+        "ownership": "Institution footer states that the 2026 website is owned by IIM Indore and provides the official campus address and telephone numbers.",
+        "programmes": "The institution-owned academic-programmes route lists PGP/MBA, EPGP, IPM, PGP-HRM, PGPMX, DPM, EDPM and EDPMG, plus executive-education categories.",
+        "admissions": "The institution homepage publishes current 2026 admission announcements and programme-specific status notices. Applicants are directed to verify the latest current programme route.",
+        "fees": "Programme pages are retained as fee-source navigation only. No numeric fee value is copied into the durable record.",
+        "scholarships": "The institution-owned awards, scholarship and achievements route is retained without inferring universal entitlement or award amounts.",
+        "accreditation": "Institution-owned pages publish IIM Act and regulations, programme-specific AMBA statements and institute accreditation marks. Rankings are excluded.",
+        "facilities": "Institution-owned facility, Learning Centre, wellness, writing studio, internationalization and student-support routes are retained.",
+        "contacts": "The institution homepage publishes the Rau-Pithampur Road address and two institute telephone numbers."
+      },
+      "publicationBoundaries": [
+        "No aggregator or secondary institution profile is used as evidence.",
+        "No intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes are published.",
+        "Current ranking and career-services material visible on the official website is deliberately excluded from durable claims.",
+        "Scholarship and financial-support availability remains programme- and cycle-specific.",
+        "Programme-specific accreditation must be rechecked against the current institution-owned page before publication."
+      ],
+      "sourceExceptions": [
+        "A dedicated universal current fee schedule was not confirmed during this review; programme routes are retained only as official fee-source navigation.",
+        "No general admissions landing page was relied upon; current homepage announcements and programme-specific routes remain the controlling sources."
+      ]
+    }
+  ]
+}
