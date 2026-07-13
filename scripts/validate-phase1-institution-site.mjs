@@ -52,8 +52,10 @@ for (const file of sitemapFiles) {
   const sitemapPath = path.join(OUTPUT_DIR, file.fileName);
   const xml = await fs.readFile(sitemapPath, 'utf8');
   const count = (xml.match(/<url>/g) || []).length;
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert(count === Number(file.urlCount), `${file.fileName} URL count is ${count}; expected ${file.urlCount}.`);
-  assert(!xml.includes('?'), `${file.fileName} contains query-string URLs.`);
+  assert(locations.length === count, `${file.fileName} must contain one location for every URL entry.`);
+  assert(locations.every(location => !location.includes('?')), `${file.fileName} contains query-string URL locations.`);
   sitemapUrlCount += count;
 }
 assert(sitemapUrlCount === EXPECTED_TOTAL + Number(coverage.generatedHubPages || 0), 'Total sitemap URL count is incomplete.');
