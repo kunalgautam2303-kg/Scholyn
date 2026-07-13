@@ -4,6 +4,12 @@
 
 ### Phase 1 national institution coverage
 
+- Added a machine-validated nationwide enrichment contract covering all 71,841 AISHE identities without changing the existing UI design.
+- Added a compact national enrichment ledger and summary recording registry completeness, source traceability, website state, evidence tier, review state, deterministic review shard and next action for every AISHE code.
+- Partitioned continued deep official-source verification into 144 deterministic work shards of at most 500 identities.
+- Added nationwide generator, validator, regression, generated-output synchronization and Phase 1 artifact gates.
+- Kept programmes, admissions, fees, scholarships, approvals, accreditation, rankings, placements, salaries and outcomes behind current primary-source review.
+
 - Added `data/phase1-institution-catalog-policy.json` defining the 71,841-identity target, curated-data precedence, deterministic sorting, clean URL policy and publication safeguards.
 - Added strict Phase 1 source validation for exactly 71,841 unique AISHE codes, category totals, complete website-status coverage and duplicate-free curated canonical IDs.
 - Added deploy-time generation of one permanent static registry profile per AISHE code at `/institutions/{category}/{aishe-code}/`.
