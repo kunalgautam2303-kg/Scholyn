@@ -67,22 +67,31 @@ test('AISHE search runs in a worker with query and result caps', async () => {
   assert.doesNotMatch(client, /details\.html\?id=/);
 });
 
-test('AISHE registry remains separate from curated directory and SEO entity pages', async () => {
-  const html = await fs.readFile('universities/index.html', 'utf8');
-  const manifest = await readJson('.seo/seo-manifest.json');
+test('compact AISHE source stays separate from curated SEO while Phase 1 profiles use a dedicated generator', async () => {
+  const [html, manifest, policy, generator] = await Promise.all([
+    fs.readFile('universities/index.html', 'utf8'),
+    readJson('.seo/seo-manifest.json'),
+    readJson('data/phase1-institution-catalog-policy.json'),
+    fs.readFile('scripts/build-phase1-institution-site.mjs', 'utf8')
+  ]);
   const pagePaths = (manifest.pages || []).map(page => String(page.pathname || ''));
 
   assert.match(html, /id="aisheRegistrySection"/);
   assert.match(html, /registry-only/i);
-  assert.match(html, /excluded from entity-page generation and sitemaps/);
+  assert.match(html, /Phase 1 gives every AISHE code a permanent clean identity profile/);
+  assert.match(html, /Browse the complete national institution directory/);
   assert.match(html, /aishe-registry-search\.js/);
   assert.equal(pagePaths.some(path => /\/universities\/aishe-[^/]+\//.test(path)), false);
+  assert.equal(policy.deployment.requiredEntityPageCount, 71841);
+  assert.match(generator, /\/institutions\/\$\{categoryMeta\.segment\}/);
 });
 
-test('AISHE client suppresses exact curated duplicates and does not enumerate blank searches', async () => {
+test('AISHE client suppresses exact curated duplicates, links clean registry profiles and does not enumerate blank searches', async () => {
   const client = await fs.readFile('assets/js/aishe-registry-search.js', 'utf8');
   assert.match(client, /curatedKeys\.has\(identityKey\(item\.name, item\.state\)\)/);
   assert.match(client, /if \(query\.length < 2\)/);
   assert.match(client, /Registry-only/iu);
+  assert.match(client, /View registry profile/);
+  assert.match(client, /\/institutions\/\$\{categorySegment\}\/\$\{String\(item\.aisheCode/);
   assert.match(client, /Verify current courses, recognition, admissions, fees and approvals/);
 });
