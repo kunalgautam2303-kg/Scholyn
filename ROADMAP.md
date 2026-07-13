@@ -31,7 +31,7 @@ Last synchronized: 13 July 2026
 - Phase 1 clean institution identity pages required at deployment: 71,841
 - Phase 1 page URL pattern: `/institutions/{category}/{aishe-code}/`
 - National, category and state directory hubs: generated and paginated at deployment
-- Institution sitemap shards: generated at deployment with a 25,000-URL maximum per shard
+- Institution sitemap shards: generated at deployment with a 25,000-URL maximum per shard; only indexable self-canonical profiles and hubs are included
 - Existing curated and reviewed records retain canonical and content precedence
 
 Registry identity coverage and an AISHE-listed website are not equivalent to current programme, recognition, admission, fee, accreditation or outcome verification. Phase 1 pages publish basic identity and website-status context only.
@@ -62,7 +62,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 ## Priority order
 
-1. Complete Phase 1 validation, guarded merge and production deployment for all 71,841 identity pages.
+1. Verify the merged Phase 1 production deployment for all 71,841 identity pages and keep its release gates green.
 2. Verify the deployed national directory, sitemap index, representative entity pages and search-to-profile routing.
 3. Keep every protected release gate green on the final unchanged head.
 4. Enrich the College, University and Institute Library in repeatable official-page batches.
@@ -75,7 +75,7 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 
 ## College, University and Institute Directory
 
-Status: Primary active workstream. Phase 1 national page-generation implementation is active in the protected release cycle.
+Status: Primary active workstream. Phase 1 national page generation is merged; production verification and official-source enrichment are active.
 
 Completed:
 
@@ -124,7 +124,7 @@ No aggregator or secondary profile may replace an unavailable institution or reg
 
 Active execution queue:
 
-- Finish Phase 1 protected validation on the final unchanged head.
+- Keep Phase 1 production validation, canonical and sitemap safeguards green on every enrichment release.
 - Deploy the validated `_site` production artifact after merge.
 - Verify `scholyn.in/institutions/`, representative university, college and standalone pages, and the institution sitemap shards.
 - Continue exact-match P0 and P1 institution enrichment.
