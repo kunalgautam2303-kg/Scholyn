@@ -62,6 +62,31 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Capture hosting routing diagnostics
+        run: |
+          mkdir -p post-deploy-qa
+          {
+            echo "Captured: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## scholyn.in IPv4"
+            getent ahostsv4 scholyn.in || true
+            echo
+            echo "## scholyn.in IPv6"
+            getent ahostsv6 scholyn.in || true
+            echo
+            echo "## kunalgautamsa2303.github.io IPv4"
+            getent ahostsv4 kunalgautamsa2303.github.io || true
+            echo
+            echo "## scholyn.in response headers"
+            curl -sSIL --max-time 20 https://scholyn.in/ || true
+            echo
+            echo "## GitHub Pages project URL response headers"
+            curl -sSIL --max-time 20 https://kunalgautamsa2303.github.io/CareerGuide/ || true
+            echo
+            echo "## GitHub Pages account URL response headers"
+            curl -sSIL --max-time 20 https://kunalgautamsa2303.github.io/ || true
+          } | tee post-deploy-qa/hosting-diagnostics.txt
+
       - name: Build and validate Scholyn production snapshot
         run: npm run production:build
         env:
@@ -88,7 +113,6 @@ jobs:
       - name: Verify canonical production edge
         run: |
           set -euo pipefail
-          mkdir -p post-deploy-qa
 
           verify_snapshot() {
             local attempt="$1"
@@ -151,4 +175,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue comment 77 --body "Phase 1 production deployment or canonical edge QA failed for commit \`${GITHUB_SHA}\`. Inspect: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          {
+            echo "Phase 1 production deployment or canonical edge QA failed for commit \`${GITHUB_SHA}\`. Inspect: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            echo 'Hosting diagnostics:'
+            echo '```text'
+            cat post-deploy-qa/hosting-diagnostics.txt 2>/dev/null || true
+            echo '```'
+          } > post-deploy-qa/failure-comment.md
+          gh issue comment 77 --body-file post-deploy-qa/failure-comment.md
