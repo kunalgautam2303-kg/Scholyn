@@ -42,6 +42,9 @@ The earlier supplied AISHE 2023–24 comparison snapshot—1,289 universities, 4
 - `data/aishe/official-website-status-index.json` — one compact website-status row per AISHE identity.
 - `data/aishe/official-website-verification-summary.json` — website candidate, missing, invalid and blocked-link totals with operations previews.
 - `data/phase1-institution-catalog-policy.json` — Phase 1 merge precedence, sorting, clean-URL and publication controls.
+- `data/national-institution-enrichment-policy.json` — evidence-safe baseline and deep-review publication contract for all identities.
+- `data/aishe/national-institution-enrichment-index.json` — compact 71,841-row enrichment ledger generated during the protected build.
+- `data/aishe/national-institution-enrichment-summary.json` — nationwide coverage, evidence-tier, website-state and review-shard totals.
 - `assets/js/aishe-search-worker.js` — off-main-thread index and website-status loading with capped search.
 - `assets/js/aishe-registry-search.js` — search UI and routing to clean registry profiles.
 - `scripts/validate-phase1-institution-source.mjs` — validates all 71,841 codes, categories, website statuses and curated precedence.
@@ -179,6 +182,14 @@ The Phase 1 production workflow:
 8. deploys only after the protected pull-request checks pass and the guarded merge reaches `main`.
 
 The regular build validates the committed compact snapshot but does not make AISHE network requests. This keeps deployment reproducible.
+
+## Nationwide enrichment contract
+
+Every AISHE identity is baseline-enriched during the protected build. Baseline completion requires a permanent profile plus registry metadata completeness, source traceability, website state, evidence tier, review state, deterministic work shard and next action. The validator rejects missing or duplicate identities and requires exactly 71,841 ledger rows.
+
+The 71,841 identities are divided into 144 deterministic deep-review shards of at most 500 records. This makes the remaining official-source work measurable without treating pending website candidates or missing values as verified facts.
+
+Baseline enrichment never auto-publishes programmes, admissions, fees, scholarships, approvals, accreditation, rankings, placements, salaries or outcomes. Those fields still require current institution-owned or official-authority evidence. The existing UI design is unchanged.
 
 ## Enrichment workflow
 
