@@ -201,7 +201,7 @@ npm run production:build
 
 `npm run build` validates AISHE, website status, institution data, duplicate identities, generated output, SEO, crawl access, public-page depth, site integrity, JavaScript and automated tests.
 
-`npm run production:build` additionally assembles `_site`, generates all 71,841 Phase 1 identity pages and directory hubs, creates institution sitemap shards, and validates every expected page path and sitemap total. The `_site` artifact is not committed to Git.
+`npm run production:build` additionally assembles `_site`, generates all 71,841 Phase 1 identity pages and directory hubs, creates institution sitemap shards for indexable self-canonical pages, excludes noindex curated aliases from XML sitemaps, and validates every expected page path, hub canonical and sitemap total. The `_site` artifact is not committed to Git.
 
 ## Current development priority
 
