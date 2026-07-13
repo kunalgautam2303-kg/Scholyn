@@ -154,6 +154,22 @@
     "validator": "scripts/validate-national-institution-enrichment-index.mjs",
     "generatedIndex": "data/aishe/national-institution-enrichment-index.json",
     "generatedSummary": "data/aishe/national-institution-enrichment-summary.json",
-    "uiDesignChanged": false
+    "uiDesignChanged": false,
+    "generatedCounts": {
+      "baselineEnrichedIdentities": 71841,
+      "deepOfficialSourceEnriched": 32,
+      "pendingDeepOfficialSourceReview": 71809,
+      "curatedMatches": 441,
+      "exactAisheCodeMatches": 4,
+      "exactNormalizedNameStateMatches": 437,
+      "evidenceTiers": {
+        "officialSourceEnriched": 32,
+        "curatedReviewed": 35,
+        "curatedSourceLimited": 374,
+        "singleHostCandidatePending": 47090,
+        "sharedHostCandidatePending": 13784,
+        "registryIdentityOnly": 10526
+      }
+    }
   }
 }
