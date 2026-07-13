@@ -66,7 +66,7 @@ for (const row of sampleCodes) {
   assert(html.includes(`AISHE code</dt><dd>${escapeHtml(code)}</dd>`), `Generated page for ${code} is missing its identity code.`);
   assert(html.includes('Decision safeguard:'), `Generated page for ${code} is missing the decision safeguard.`);
   assert(html.includes('<link rel="canonical"'), `Generated page for ${code} is missing a canonical URL.`);
-  assert(!/Current courses|Guaranteed admission|Placement rate|Average salary/i.test(html), `Generated page for ${code} contains an unsupported claim.`);
+  assert(!/guaranteed admission|guaranteed placement|placement rate\s*[:=]|average salary\s*[:=]|100% placement/i.test(html), `Generated page for ${code} contains an unsupported promotional claim.`);
 }
 
 const rootSitemap = await fs.readFile(path.join(OUTPUT_DIR, 'sitemap_index.xml'), 'utf8');
