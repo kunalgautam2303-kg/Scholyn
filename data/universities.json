@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-13T04:18:57.915Z",
+    "generatedAt": "2026-07-13T06:02:47.319Z",
     "generatedBy": "scripts/build-universities-master.mjs",
     "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
     "sourceFiles": [
@@ -74,6 +74,7 @@
       "institution-overrides-institutes-batch-43.json",
       "institution-overrides-institutes-batch-44.json",
       "institution-overrides-institutes-batch-45.json",
+      "institution-overrides-institutes-batch-46.json",
       "institution-overrides-design-batch-1.json",
       "institution-overrides-design-batch-2.json",
       "institution-overrides-design-batch-3.json",
@@ -184,6 +185,7 @@
       "iim-amritsar",
       "iim-bangalore",
       "iim-indore",
+      "iim-kashipur",
       "jogesh-chandra-chaudhuri-law-college",
       "kalyan-singh-government-medical-college-bulandshahr",
       "lnct-university",
@@ -23369,7 +23371,8 @@
       "id": "iim-kashipur",
       "name": "Indian Institute of Management Kashipur",
       "aliases": [
-        "IIM Kashipur"
+        "IIM Kashipur",
+        "IIMK"
       ],
       "type": "Institute of National Importance",
       "category": "IIM",
@@ -23389,9 +23392,97 @@
         "GMAT/GRE where applicable",
         "Institute Admission Process"
       ],
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited",
-      "indexable": true
+      "lastVerifiedAt": "2026-07-13",
+      "reviewStatus": "official-source-enriched",
+      "indexable": true,
+      "aisheCode": "U-1009",
+      "officialWebsiteLabel": "Indian Institute of Management Kashipur Official Website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceLabel": "IIM Kashipur Academics, Admissions and Institute Services",
+      "admissionsWebsite": "https://www.iimkashipur.ac.in/academics/mba/mba-admission",
+      "admissionsWebsiteLabel": "IIM Kashipur MBA Admission 2026-28",
+      "feeSource": "https://www.iimkashipur.ac.in/academics/mba",
+      "programs": [
+        "Master of Business Administration (MBA)",
+        "Master of Business Administration in Business Analytics (MBA Analytics)",
+        "Executive MBA",
+        "Executive MBA in Analytics",
+        "Doctor of Philosophy (PhD)",
+        "Executive PhD"
+      ],
+      "admissionProcess": "The official MBA admission page publishes the current CAT-based admission route, while MBA Analytics, executive and doctoral programmes publish separate institution-owned eligibility, application and selection routes. Applicants must verify the latest programme page, accepted examination route, documents, fee schedule, financial-assistance terms and deadlines before applying.",
+      "scholarships": [
+        "The institution's 2024-25 annual report describes financial assistance assessed using family income and academic performance.",
+        "The current MBA Analytics admission page publishes institute-sponsored need-based, merit-based and need-cum-merit scholarship guidance together with education-loan navigation.",
+        "Eligibility, availability, conditions and values remain programme- and cycle-specific; no universal entitlement or award amount is inferred."
+      ],
+      "accreditation": [
+        "The institution's official performance-review report identifies IIM Kashipur as governed under the Indian Institutes of Management Act, 2017 and its Regulations.",
+        "Programme-specific recognition or accreditation must be rechecked against a current institution-owned or official authority source; ranking claims are excluded."
+      ],
+      "facilities": [
+        "Library and learning resources",
+        "Residential and hostel facilities",
+        "Classrooms and academic infrastructure",
+        "IT and digital infrastructure",
+        "Sports and recreation facilities",
+        "Wellness and medical support",
+        "Student clubs, committees and campus activities",
+        "Research support and centres of excellence"
+      ],
+      "contact": {
+        "phone": "+91-7088270882; +91-7900444090/91/92/93",
+        "email": "admission@iimkashipur.ac.in",
+        "address": "Indian Institute of Management Kashipur, Kundeshwari, Kashipur 244713, District Udham Singh Nagar, Uttarakhand, India",
+        "sourceUrl": "https://www.iimkashipur.ac.in/contact-us"
+      },
+      "officialLinks": [
+        {
+          "label": "Official website",
+          "url": "https://www.iimkashipur.ac.in/"
+        },
+        {
+          "label": "MBA admission 2026-28",
+          "url": "https://www.iimkashipur.ac.in/academics/mba/mba-admission"
+        },
+        {
+          "label": "MBA programme and fee source",
+          "url": "https://www.iimkashipur.ac.in/academics/mba"
+        },
+        {
+          "label": "MBA Analytics admission and financial assistance",
+          "url": "https://www.iimkashipur.ac.in/academics/mba-analytics/mba-analytics-admission"
+        },
+        {
+          "label": "MBA Analytics programme",
+          "url": "https://www.iimkashipur.ac.in/academics/mba-analytics"
+        },
+        {
+          "label": "Doctoral admission procedure",
+          "url": "https://www.iimkashipur.ac.in/academics/doctoral-programme/admission-procedure"
+        },
+        {
+          "label": "Annual report 2024-25",
+          "url": "https://www.iimkashipur.ac.in/uploads/rti/176760553061.pdf"
+        },
+        {
+          "label": "Institution performance review report",
+          "url": "https://www.iimkashipur.ac.in/uploads/IPRC-Report-IIM-Kashipur.pdf"
+        },
+        {
+          "label": "Campus infrastructure",
+          "url": "https://www.iimkashipur.ac.in/iim-kashipur-campus-infrastructure"
+        },
+        {
+          "label": "Wellness facilities",
+          "url": "https://www.iimkashipur.ac.in/students-corner/wellness-facilities"
+        },
+        {
+          "label": "Contact",
+          "url": "https://www.iimkashipur.ac.in/contact-us"
+        }
+      ],
+      "nextReviewAt": "2027-01-13"
     },
     {
       "id": "iim-kozhikode",

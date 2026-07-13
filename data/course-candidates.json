@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-13T04:18:57.915Z",
+    "generatedAt": "2026-07-13T06:02:47.319Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 206,
+    "candidateCount": 211,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -2187,6 +2187,65 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "doctor-of-philosophy-phd",
+      "name": "Doctor of Philosophy (PhD)",
+      "aliases": [],
+      "normalizedKey": "doctor of philosophy phd",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://www.iimb.ac.in/",
+        "https://www.iimkashipur.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-bangalore",
+          "name": "Indian Institute of Management Bangalore",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimb.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
+        },
+        {
+          "id": "iim-kashipur",
+          "name": "Indian Institute of Management Kashipur",
+          "state": "Uttarakhand",
+          "city": "Kashipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimkashipur.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 47,
@@ -6220,54 +6279,6 @@
       ]
     },
     {
-      "id": "doctor-of-philosophy-phd",
-      "name": "Doctor of Philosophy (PhD)",
-      "aliases": [],
-      "normalizedKey": "doctor of philosophy phd",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://www.iimb.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "iim-bangalore",
-          "name": "Indian Institute of Management Bangalore",
-          "state": "Karnataka",
-          "city": "Bengaluru",
-          "type": "Institute of National Importance",
-          "sourceUrl": "https://www.iimb.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-12"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
       "id": "doctoral-programme-phd",
       "name": "Doctoral Programme (PhD)",
       "aliases": [],
@@ -6480,6 +6491,54 @@
           "city": "Amritsar",
           "type": "Institute of National Importance",
           "sourceUrl": "https://www.iimamritsar.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "executive-mba-in-analytics",
+      "name": "Executive MBA in Analytics",
+      "aliases": [],
+      "normalizedKey": "executive mba in analytics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimkashipur.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kashipur",
+          "name": "Indian Institute of Management Kashipur",
+          "state": "Uttarakhand",
+          "city": "Kashipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimkashipur.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-13"
         }
@@ -7184,6 +7243,54 @@
       ]
     },
     {
+      "id": "master-of-business-administration-mba",
+      "name": "Master of Business Administration (MBA)",
+      "aliases": [],
+      "normalizedKey": "master of business administration mba",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimkashipur.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kashipur",
+          "name": "Indian Institute of Management Kashipur",
+          "state": "Uttarakhand",
+          "city": "Kashipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimkashipur.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-business-administration-for-working-professionals",
       "name": "Master of Business Administration for Working Professionals",
       "aliases": [],
@@ -7206,6 +7313,54 @@
           "sourceUrl": "https://www.iimb.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-business-administration-in-business-analytics-mba-analytics",
+      "name": "Master of Business Administration in Business Analytics (MBA Analytics)",
+      "aliases": [],
+      "normalizedKey": "master of business administration in business analytics mba analytics",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimkashipur.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kashipur",
+          "name": "Indian Institute of Management Kashipur",
+          "state": "Uttarakhand",
+          "city": "Kashipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimkashipur.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 33,
@@ -10214,6 +10369,102 @@
           "sourceUrl": "https://worlduniversityofdesign.ac.in/",
           "reviewStatus": "official-fee-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "executive-mba",
+      "name": "Executive MBA",
+      "aliases": [],
+      "normalizedKey": "executive mba",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimkashipur.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kashipur",
+          "name": "Indian Institute of Management Kashipur",
+          "state": "Uttarakhand",
+          "city": "Kashipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimkashipur.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "executive-phd",
+      "name": "Executive PhD",
+      "aliases": [],
+      "normalizedKey": "executive phd",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimkashipur.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kashipur",
+          "name": "Indian Institute of Management Kashipur",
+          "state": "Uttarakhand",
+          "city": "Kashipur",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimkashipur.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-13"
         }
       ],
       "priorityScore": 23,

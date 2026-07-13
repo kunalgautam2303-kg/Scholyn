@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import test from 'node:test';
+
+const sourceFile = 'data/institution-overrides-institutes-batch-46.json';
+const expectedId = 'iim-kashipur';
+
+async function readJson(path) {
+  return JSON.parse(await fs.readFile(path, 'utf8'));
+}
+
+function host(value) {
+  return new URL(value).hostname.toLowerCase().replace(/^www\./, '');
+}
+
+function isInstitutionHost(value) {
+  const valueHost = host(value);
+  return valueHost === 'iimkashipur.ac.in' || valueHost.endsWith('.iimkashipur.ac.in');
+}
+
+test('pack 25 enriches the existing IIM Kashipur identity with dated controls', async () => {
+  const pack = await readJson(sourceFile);
+  const records = pack.universities || [];
+  assert.equal(pack.meta?.recordCount, 1);
+  assert.equal(records.length, 1);
+  assert.equal(records[0]?.id, expectedId);
+  assert.equal(records[0]?.aisheCode, 'U-1009');
+  assert.equal(records[0]?.indexable, true);
+  assert.equal(records[0]?.reviewStatus, 'official-source-enriched');
+  assert.equal(records[0]?.lastVerifiedAt, '2026-07-13');
+  assert.equal(records[0]?.nextReviewAt, '2027-01-13');
+});
+
+test('pack 25 verifies institution ownership through IIM Kashipur pages', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  assert.equal(record.officialWebsiteVerificationStatus, 'verified');
+  assert.ok(isInstitutionHost(record.officialWebsite));
+  assert.ok(isInstitutionHost(record.sourceUrl));
+  assert.ok(isInstitutionHost(record.admissionsWebsite));
+  assert.ok(isInstitutionHost(record.feeSource));
+  assert.ok(isInstitutionHost(record.contact?.sourceUrl));
+  assert.ok(record.programs.length >= 6);
+  assert.ok(record.admissionProcess);
+  assert.ok(record.scholarships.length > 0);
+  assert.ok(record.accreditation.length > 0);
+  assert.ok(record.facilities.length > 0);
+  assert.ok(record.officialLinks.length >= 10);
+  for (const link of record.officialLinks) {
+    assert.ok(isInstitutionHost(link.url), `${link.url} must remain on an institution-owned host`);
+  }
+});
+
+test('pack 25 includes admissions, fee, financial-assistance, statutory, facility and contact routes', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  const urls = new Set(record.officialLinks.map(link => link.url));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/academics/mba/mba-admission'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/academics/mba'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/academics/mba-analytics/mba-analytics-admission'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/academics/doctoral-programme/admission-procedure'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/uploads/rti/176760553061.pdf'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/uploads/IPRC-Report-IIM-Kashipur.pdf'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/iim-kashipur-campus-infrastructure'));
+  assert.ok(urls.has('https://www.iimkashipur.ac.in/contact-us'));
+});
+
+test('pack 25 records scholarship and recognition limits without inferring entitlement', async () => {
+  const record = (await readJson(sourceFile)).universities[0];
+  assert.ok(record.scholarships.some(item => /no universal entitlement|cycle-specific/i.test(item)));
+  assert.ok(record.accreditation.some(item => /rechecked|ranking claims are excluded/i.test(item)));
+  assert.ok(record.admissionProcess.includes('latest'));
+});
+
+test('pack 25 excludes aggregators and unsupported volatile claims', async () => {
+  const text = await fs.readFile(sourceFile, 'utf8');
+  for (const blockedHost of ['shiksha.com', 'collegedunia.com', 'careers360.com', 'wikipedia.org']) {
+    assert.equal(text.includes(blockedHost), false, `${blockedHost} must remain absent`);
+  }
+  for (const key of [
+    'annualFee', 'feeAmount', 'approvedIntake', 'seatCount', 'seatMatrix',
+    'cutoff', 'cutOff', 'ranking', 'placementRate', 'averageSalary',
+    'medianSalary', 'highestSalary', 'bondAmount', 'stipend', 'outcomes'
+  ]) {
+    assert.equal(text.includes(`"${key}"`), false, `${key} must remain absent`);
+  }
+});
+
+test('runtime institution fallback covers institute batch 46', async () => {
+  const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
+  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
+  assert.ok(match);
+  assert.ok(Number(match[1]) >= 46);
+});

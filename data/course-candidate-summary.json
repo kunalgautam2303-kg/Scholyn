@@ -1,17 +1,17 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-13T04:18:57.915Z",
+  "generatedAt": "2026-07-13T06:02:47.319Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 206,
+    "candidates": 211,
     "rejectedLabels": 232,
     "priorityP0": 3,
     "priorityP1": 9,
-    "priorityP2": 26,
-    "priorityP3": 168,
-    "namedCourseCandidates": 170,
-    "degreeFamilyCandidates": 27,
+    "priorityP2": 27,
+    "priorityP3": 172,
+    "namedCourseCandidates": 173,
+    "degreeFamilyCandidates": 29,
     "combinedDegreeFamilyCandidates": 9
   },
   "publicationBoundary": {
@@ -273,6 +273,16 @@
       "priorityScore": 47
     },
     {
+      "id": "doctor-of-philosophy-phd",
+      "name": "Doctor of Philosophy (PhD)",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
       "id": "doctor-of-philosophy-in-law",
       "name": "Doctor of Philosophy in Law",
       "specificity": "named-course",
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-arts-route-for-sports-persons",
       "name": "Bachelor of Arts route for sports persons",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-ayurvedic-medicine-and-surgery",
-      "name": "Bachelor of Ayurvedic Medicine and Surgery",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

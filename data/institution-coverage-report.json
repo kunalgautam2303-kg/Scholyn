@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-13T04:18:58.165Z",
+  "generatedAt": "2026-07-13T06:02:47.520Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "mergePolicy": "generic registry records load first; specialist institute and professional-college records load later; arrays are merged uniquely; empty values never erase populated values",
-  "sourceFileCount": 107,
-  "rawSourceRecordCount": 1644,
+  "sourceFileCount": 108,
+  "rawSourceRecordCount": 1645,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1417,
   "internalOnlyMasterRecordCount": 141,
-  "duplicateIdCount": 84,
+  "duplicateIdCount": 85,
   "sourceFiles": [
     {
       "file": "institution-overrides.json",
@@ -641,6 +641,15 @@
       "batch": 45
     },
     {
+      "file": "institution-overrides-institutes-batch-46.json",
+      "count": 1,
+      "status": "official-source-enrichment",
+      "category": "national-official-page-enrichment-pack-25",
+      "sourceFamily": "institutes",
+      "mergePriority": 200,
+      "batch": 46
+    },
+    {
       "file": "institution-overrides-design-batch-1.json",
       "count": 1,
       "status": "unknown",
@@ -1080,8 +1089,8 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 32,
-    "source-limited": 1339
+    "official-source-enriched": 33,
+    "source-limited": 1338
   },
   "byIndexableFlag": {
     "public": 1417,
@@ -1577,6 +1586,13 @@
       "sources": [
         "institution-overrides-institutes-batch-9.json",
         "institution-overrides-institutes-batch-44.json"
+      ]
+    },
+    {
+      "id": "iim-kashipur",
+      "sources": [
+        "institution-overrides-institutes-batch-10.json",
+        "institution-overrides-institutes-batch-46.json"
       ]
     },
     {
