@@ -85,16 +85,70 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Verify canonical production edge
+        run: |
+          set -euo pipefail
+          mkdir -p post-deploy-qa
+
+          verify_snapshot() {
+            local attempt="$1"
+            local suffix="?phase1qa=${GITHUB_SHA}-${attempt}"
+            local failures=0
+
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/${suffix}" -o post-deploy-qa/home.html || failures=$((failures + 1))
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/institutions/${suffix}" -o post-deploy-qa/directory.html || failures=$((failures + 1))
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/institutions/universities/u-0381/${suffix}" -o post-deploy-qa/university.html || failures=$((failures + 1))
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/institutions/colleges/c-71417/${suffix}" -o post-deploy-qa/college.html || failures=$((failures + 1))
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/institutions/standalone-institutions/s-27216/${suffix}" -o post-deploy-qa/standalone.html || failures=$((failures + 1))
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/sitemap-institutions-001.xml${suffix}" -o post-deploy-qa/institutions-sitemap.xml || failures=$((failures + 1))
+            curl -fsSL --retry 2 --retry-delay 2 -H 'Cache-Control: no-cache' "https://scholyn.in/sitemap_index.xml${suffix}" -o post-deploy-qa/sitemap-index.xml || failures=$((failures + 1))
+
+            grep -Fq 'Browse 71,841 Institutions' post-deploy-qa/home.html || failures=$((failures + 1))
+            grep -Fq 'India College, University and Institute Directory' post-deploy-qa/directory.html || failures=$((failures + 1))
+            grep -Fq 'AISHE code</dt><dd>U-0381</dd>' post-deploy-qa/university.html || failures=$((failures + 1))
+            grep -Fq 'AISHE code</dt><dd>C-71417</dd>' post-deploy-qa/college.html || failures=$((failures + 1))
+            grep -Fq 'AISHE code</dt><dd>S-27216</dd>' post-deploy-qa/standalone.html || failures=$((failures + 1))
+            grep -Fq '<loc>https://scholyn.in/institutions/' post-deploy-qa/institutions-sitemap.xml || failures=$((failures + 1))
+            grep -Fq '<loc>https://scholyn.in/sitemap-institutions-001.xml</loc>' post-deploy-qa/sitemap-index.xml || failures=$((failures + 1))
+
+            if [ "$failures" -eq 0 ]; then
+              printf 'Canonical Phase 1 edge QA passed on attempt %s.\n' "$attempt" | tee post-deploy-qa/result.txt
+              return 0
+            fi
+
+            printf 'Attempt %s failed %s production-edge assertions.\n' "$attempt" "$failures" | tee post-deploy-qa/result.txt
+            return 1
+          }
+
+          for attempt in $(seq 1 30); do
+            if verify_snapshot "$attempt"; then
+              exit 0
+            fi
+            sleep 10
+          done
+
+          echo 'Canonical Phase 1 edge QA did not converge after 30 attempts.' | tee -a post-deploy-qa/result.txt
+          exit 1
+
+      - name: Upload canonical edge QA diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-production-edge-${{ github.run_id }}
+          path: post-deploy-qa/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Report deployment success
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue comment 77 --body "Phase 1 production deployment succeeded for commit \`${GITHUB_SHA}\`. Deployed URL: ${{ steps.deployment.outputs.page_url }}. The artifact passed the 71,841-page, directory-hub and sitemap validations before publication."
+          gh issue comment 77 --body "Phase 1 production deployment and canonical edge QA succeeded for commit \`${GITHUB_SHA}\`. Deployed URL: ${{ steps.deployment.outputs.page_url }}. The live homepage, national directory, university, college, standalone profile and sitemap endpoints passed cache-busted checks."
 
       - name: Report deployment failure
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue comment 77 --body "Phase 1 production deployment failed for commit \`${GITHUB_SHA}\`. Inspect: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          gh issue comment 77 --body "Phase 1 production deployment or canonical edge QA failed for commit \`${GITHUB_SHA}\`. Inspect: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
