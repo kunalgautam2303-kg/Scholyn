@@ -30,21 +30,21 @@ Module status is maintained in `ROADMAP.md`.
 
 Scholyn keeps three institution layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,642 source rows. The public master contains 1,417 records and 141 remain internal-only. Eighty-two duplicate source rows are merged into canonical identities.
+1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,643 source rows. The public master contains 1,417 records and 141 remain internal-only. Eighty-three duplicate source rows are merged into canonical identities.
 2. **AISHE registry search** — 71,841 official directory identities available through a worker-powered search. AISHE-only results do not create entity pages or enter sitemaps.
 3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
 
 An AISHE-listed URL is a verification candidate, not a Scholyn-confirmed institution website. Institution ownership, programmes, recognition, admissions, fees, approvals and outcomes require separate current-source review.
 
-Reviewed official-page batches currently enrich 42 existing canonical institutions without creating duplicate identities. National pack 22 adds Indian Institute of Management Amritsar using institution-owned `iimamritsar.ac.in` programme, admissions, fee-source, programme-specific scholarship and financial-assistance, statutory, facility and contact routes only.
+Reviewed official-page batches currently enrich 43 existing canonical institutions without creating duplicate identities. National pack 23 adds Indian Institute of Management Indore using institution-owned `iimidr.ac.in` programme, admissions, fee-source, scholarship, statutory, accreditation, facility and contact routes only.
 
 ## Course data layers
 
 - Approved public courses: 0
-- Internal draft candidates: 189
-- Rejected generic or unsupported labels: 223
-- Candidate priorities: P0 2, P1 10, P2 25, P3 152
-- Named-course candidates: 153
+- Internal draft candidates: 197
+- Rejected generic or unsupported labels: 231
+- Candidate priorities: P0 3, P1 9, P2 26, P3 159
+- Named-course candidates: 161
 - Degree-family candidates: 27
 - Combined degree-family candidates: 9
 - Candidate pages: 0
