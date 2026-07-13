@@ -1,6 +1,6 @@
-# AISHE Higher Education Institution Registry Search
+# AISHE Higher Education Institution Registry Search and Phase 1 Profiles
 
-Scholyn uses the public Higher Education Institution Directory maintained by the Department of Higher Education, Ministry of Education, Government of India as a separate national identity-search layer.
+Scholyn uses the public Higher Education Institution Directory maintained by the Department of Higher Education, Ministry of Education, Government of India as a separate national identity and discovery layer.
 
 Official source: `https://dashboard.aishe.gov.in/hedirectory/`
 
@@ -16,7 +16,7 @@ An AISHE directory entry is evidence that an institution code and basic identity
 - accreditation, rankings, placements or outcomes;
 - institution ownership of the website value listed in the directory.
 
-For that reason, AISHE-only results are labelled **registry-only**, are not converted into Scholyn entity pages, and are excluded from sitemaps.
+For that reason, every Phase 1 page is labelled as an **AISHE registry identity profile** and contains explicit decision safeguards. It must not imitate or replace a reviewed Scholyn institution profile.
 
 ## Current compact snapshot
 
@@ -36,13 +36,17 @@ The earlier supplied AISHE 2023–24 comparison snapshot—1,289 universities, 4
 
 ## Production files
 
-- `data/aishe/search-manifest.json` — source, counts, schema, discrepancies and publication/performance controls.
+- `data/aishe/search-manifest.json` — source, counts, schema, discrepancies and search/performance controls.
 - `data/aishe/search-index.json` — compact nationwide search rows.
 - `data/aishe/coverage-report.json` — readable snapshot audit.
 - `data/aishe/official-website-status-index.json` — one compact website-status row per AISHE identity.
 - `data/aishe/official-website-verification-summary.json` — website candidate, missing, invalid and blocked-link totals with operations previews.
+- `data/phase1-institution-catalog-policy.json` — Phase 1 merge precedence, sorting, clean-URL and publication controls.
 - `assets/js/aishe-search-worker.js` — off-main-thread index and website-status loading with capped search.
-- `assets/js/aishe-registry-search.js` — registry-only UI, exact curated-duplicate suppression and source warnings.
+- `assets/js/aishe-registry-search.js` — search UI and routing to clean registry profiles.
+- `scripts/validate-phase1-institution-source.mjs` — validates all 71,841 codes, categories, website statuses and curated precedence.
+- `scripts/build-phase1-institution-site.mjs` — generates the complete production directory artifact.
+- `scripts/validate-phase1-institution-site.mjs` — validates every expected identity page and sitemap URL.
 
 Full state/category shards are not required by the production search page and are not downloaded by visitors.
 
@@ -76,7 +80,50 @@ Every one of the 71,841 AISHE identities receives exactly one deterministic stat
 - `blocked-social` — the link points to a social or media platform and is not used as evidence.
 - `blocked-platform` — the link points to a generic email, search or hosted-page platform and cannot establish institution ownership.
 
-The browser displays usable links as **AISHE-listed website**, not **Institution website**. A link becomes a verified Scholyn institution website only after reviewed identity and host-ownership checks.
+The browser displays usable links as **AISHE-listed website candidate**, not **Institution website**. A link becomes a verified Scholyn institution website only after reviewed identity and host-ownership checks.
+
+## Phase 1 page architecture
+
+The production build generates one permanent clean profile for every AISHE code:
+
+```text
+/institutions/universities/u-0001/
+/institutions/colleges/c-0001/
+/institutions/standalone-institutions/s-0001/
+```
+
+The exact code determines identity and prevents slug collisions. The national catalogue is sorted by:
+
+1. normalized institution name;
+2. state or union territory;
+3. category;
+4. AISHE code.
+
+The build also generates:
+
+- `/institutions/` national hub;
+- category hubs;
+- state and union-territory hubs;
+- paginated listings capped at 250 identities per page;
+- institution sitemap shards capped at 25,000 URLs;
+- a deployment coverage report.
+
+Generated Phase 1 files remain in `_site` and are not committed to Git.
+
+## Curated-data precedence and duplicate control
+
+Phase 1 never overwrites the existing College, University and Institute Library.
+
+Merge precedence is:
+
+1. reviewed institution-owned and official-authority enrichment;
+2. curated Scholyn canonical record;
+3. professional-regulator or official directory identity;
+4. AISHE registry identity.
+
+Matching uses exact AISHE code first. A unique exact normalized institution-name and state match is the fallback. Empty registry values never erase populated curated values.
+
+Where an approved clean Scholyn page already exists, the AISHE identity profile yields canonical precedence to that page and remains available for identity routing without creating a duplicate indexed canonical page.
 
 ## Search performance and safety controls
 
@@ -84,17 +131,19 @@ The browser displays usable links as **AISHE-listed website**, not **Institution
 - A blank query returns no registry rows.
 - Search requires at least two characters.
 - No more than 100 results are returned to the page.
-- Exact curated Scholyn name-and-state matches are suppressed from AISHE results to avoid duplicate cards.
-- AISHE-only cards do not link to fabricated Scholyn detail pages.
+- Existing Scholyn records are marked rather than hidden.
+- Search cards link only to clean Phase 1 registry profile URLs, not query-string detail pages.
 - Authority, aggregator, social, generic hosted-platform and invalid links are not exposed as institution website candidates.
-- AISHE-only IDs never enter the SEO manifest or sitemaps.
+- Phase 1 profiles enter dedicated institution sitemap shards only after full production-artifact validation.
 
 ## Refresh and build workflow
 
 ```bash
 npm run data:aishe:refresh
 npm run data:aishe:websites
+npm run data:phase1:validate
 npm run build
+npm run production:build
 ```
 
 The refresh workflow:
@@ -118,11 +167,22 @@ The website-status workflow:
 6. validates count coverage, identity order, status totals and link safety;
 7. stages both generated outputs for protected synchronization.
 
+The Phase 1 production workflow:
+
+1. validates exactly 71,841 unique identities and one website status per identity;
+2. preserves and indexes existing curated records for precedence matching;
+3. sorts the full catalogue deterministically;
+4. assembles a clean `_site` artifact;
+5. generates all entity pages and directory hubs;
+6. generates dedicated sitemap shards and updates the root sitemap index;
+7. validates every expected path, sitemap total, canonical tag and decision safeguard;
+8. deploys only after the protected pull-request checks pass and the guarded merge reaches `main`.
+
 The regular build validates the committed compact snapshot but does not make AISHE network requests. This keeps deployment reproducible.
 
 ## Enrichment workflow
 
-AISHE results become curated Scholyn records only through separate official-source review:
+A Phase 1 identity becomes a fully curated Scholyn record only through separate official-source review:
 
 1. confirm the canonical identity, state, district and institution type;
 2. verify that the website is institution-owned and current;
