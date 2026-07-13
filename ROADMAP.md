@@ -16,9 +16,9 @@ Last synchronized: 13 July 2026
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
-### National College Library identity and website layer
+### National College Library identity, website and Phase 1 page layer
 
-- AISHE registry identities searchable: 71,841
+- AISHE registry identities: 71,841
 - Universities / university-level entries: 1,420
 - College entries: 53,615
 - Standalone-institution entries: 16,806
@@ -28,10 +28,13 @@ Last synchronized: 13 July 2026
 - Missing website values: 9,486
 - Unsafe or invalid values quarantined: 1,053
 - Every AISHE identity receives one deterministic website-status row
-- AISHE-only entity pages: 0
-- AISHE-only sitemap entries: 0
+- Phase 1 clean institution identity pages required at deployment: 71,841
+- Phase 1 page URL pattern: `/institutions/{category}/{aishe-code}/`
+- National, category and state directory hubs: generated and paginated at deployment
+- Institution sitemap shards: generated at deployment with a 25,000-URL maximum per shard
+- Existing curated and reviewed records retain canonical and content precedence
 
-Registry identity coverage and an AISHE-listed website are not equivalent to current programme, recognition, admission, fee, accreditation or outcome verification.
+Registry identity coverage and an AISHE-listed website are not equivalent to current programme, recognition, admission, fee, accreditation or outcome verification. Phase 1 pages publish basic identity and website-status context only.
 
 ### Course Library foundation
 
@@ -53,32 +56,44 @@ Registry identity coverage and an AISHE-listed website are not equivalent to cur
 - Production browser-auth fallback: disabled
 - Firebase writes: authenticated owner-scoped
 - Data, AISHE website, duplicate-identity, generated-output, SEO, crawl, site, JavaScript and automated-test gates: active
+- Phase 1 source validation: exactly 71,841 unique AISHE codes and exactly one website-status row per identity
+- Phase 1 artifact validation: all generated entity pages, hubs, clean URLs, canonical tags and sitemap totals must pass before deployment
+- GitHub Pages production artifact: generated outside Git after a protected merge
 
 ## Priority order
 
-1. Keep every protected release gate green on the final unchanged head.
-2. Enrich the College, University and Institute Library in repeatable official-page batches.
-3. Verify 47,426 single-host website candidates and resolve 13,876 shared-host candidates.
-4. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
-5. Continue regulator and specialised-institution coverage using current official sources.
-6. Expand Career and Exam libraries and connect them to verified institutions.
-7. Refine the 206 internal course candidates and publish only complete approved courses.
-8. Build comparison tools from approved entities only.
-9. Complete Firebase profiles and role-based student, school and counsellor workspaces.
-10. Add psychometric assessment and payments only after evidence, privacy and quality controls are ready.
+1. Complete Phase 1 validation, guarded merge and production deployment for all 71,841 identity pages.
+2. Verify the deployed national directory, sitemap index, representative entity pages and search-to-profile routing.
+3. Keep every protected release gate green on the final unchanged head.
+4. Enrich the College, University and Institute Library in repeatable official-page batches.
+5. Verify 47,426 single-host website candidates and resolve 13,876 shared-host candidates.
+6. Find institution-owned pages for 9,486 identities with missing AISHE websites and repair invalid links.
+7. Continue regulator and specialised-institution coverage using current official sources.
+8. Expand Career and Exam libraries and connect them to verified institutions.
+9. Refine the 206 internal course candidates and publish only complete approved courses.
+10. Complete comparison, Firebase, student, school, counsellor and psychometric modules under the same evidence and privacy controls.
 
 ## College, University and Institute Directory
 
-Status: Primary active workstream.
+Status: Primary active workstream. Phase 1 national page-generation implementation is active in the protected release cycle.
 
 Completed:
 
 - 71,841-row national AISHE identity search
 - 71,841-row deterministic website-status layer
+- Phase 1 policy preserving curated and reviewed data above AISHE registry values
+- Exact AISHE-code matching with unique normalized name-and-state fallback
+- Deterministic sorting by normalized name, state, category and AISHE code
+- Deploy-time generator for 71,841 clean static institution identity pages
+- National, category and state directory hubs with pagination
+- Dedicated institution sitemap sharding capped at 25,000 URLs
+- Search-result routing to clean registry profile URLs
+- Full source and deployment-artifact validators
+- Protected Site Quality generation of the complete Phase 1 artifact
+- Production GitHub Pages deployment workflow
 - 1,558 canonical curated institutions
 - 44 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
-- Safe worker-powered national search
 - Duplicate public-identity controls
 - Institution-owned source transparency
 - Runtime detail fallback through institute batch 45
@@ -109,6 +124,9 @@ No aggregator or secondary profile may replace an unavailable institution or reg
 
 Active execution queue:
 
+- Finish Phase 1 protected validation on the final unchanged head.
+- Deploy the validated `_site` production artifact after merge.
+- Verify `scholyn.in/institutions/`, representative university, college and standalone pages, and the institution sitemap shards.
 - Continue exact-match P0 and P1 institution enrichment.
 - Retry Maharashtra National Law University Nagpur only when its complete institution-owned evidence package is retrievable.
 - Continue with the next evidence-complete single-host candidate after IIHMR University.
@@ -144,4 +162,4 @@ Active execution queue:
 
 ## Other product workstreams
 
-Career, Exam, Student Workspace, School Dashboard, School Counsellor Workspace, Authentication, SEO/AI Discovery, Comparison and Psychometric Assessment remain active or pending under the same evidence, privacy, accessibility and release standards. College Library enrichment remains the primary workstream until national official-source coverage is materially deeper.
+Career, Exam, Student Workspace, School Dashboard, School Counsellor Workspace, Authentication, SEO/AI Discovery, Comparison and Psychometric Assessment remain active or pending under the same evidence, privacy, accessibility and release standards. College Library Phase 1 and official-source enrichment remain the primary workstreams until nationwide deployment and materially deeper verified coverage are complete.
