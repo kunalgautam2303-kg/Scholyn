@@ -49,6 +49,9 @@ test('generator enforces clean identity URLs, sorting, sitemap sharding and safe
   assert.match(files.generator, /\/institutions\/\$\{categoryMeta\.segment\}\/\$\{code\.toLowerCase\(\)\}\//);
   assert.match(files.generator, /normalized institution name/i);
   assert.match(files.generator, /SITEMAP_LIMIT/);
+  assert.match(files.generator, /\.filter\(item => item\.indexable\)/);
+  assert.match(files.generator, /generatedIndexableEntityPages/);
+  assert.match(files.generator, /renderDirectoryDocument\(\{ title, description, canonicalPath, body \}\)/);
   assert.match(files.generator, /candidate-single-host/);
   assert.match(files.generator, /blockedOrInvalidWebsitesLinked: false/);
   assert.match(files.generator, /unsupportedProgrammesAdmissionsFeesApprovalsRankingsPlacementsOutcomesPublished: false/);
@@ -78,5 +81,7 @@ test('validators require all identities, pages and website statuses', () => {
   assert.match(files.sourceValidator, /Every AISHE identity must have exactly one website status/);
   assert.match(files.artifactValidator, /generatedEntityPages/);
   assert.match(files.artifactValidator, /assertFilesExist/);
-  assert.match(files.artifactValidator, /Institution sitemap URL totals do not match generated pages/);
+  assert.match(files.artifactValidator, /Entity sitemaps must contain only indexable self-canonical identity pages/);
+  assert.match(files.artifactValidator, /Generated directory hub must be self-canonical/);
+  assert.match(files.artifactValidator, /Noindex identity alias must remain outside sitemaps/);
 });
