@@ -8,6 +8,8 @@ required_files=(
   "data/aishe/enrichment-queue-summary.json"
   "data/aishe/official-website-status-index.json"
   "data/aishe/official-website-verification-summary.json"
+  "data/aishe/national-institution-enrichment-index.json"
+  "data/aishe/national-institution-enrichment-summary.json"
   "data/course-candidates.json"
   "data/course-candidate-summary.json"
   ".seo/seo-manifest.json"
