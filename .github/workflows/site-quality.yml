@@ -84,7 +84,22 @@ jobs:
         run: npm run seo:validate
 
       - name: Validate site links and data
-        run: npm run site:validate
+        run: |
+          if npm run site:validate; then
+            exit 0
+          fi
+          echo "Site validation failed. Full report:"
+          cat .seo/site-validation.json || true
+          exit 1
+
+      - name: Upload site-validation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-validation-${{ github.run_id }}
+          path: .seo/site-validation.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Validate JavaScript syntax
         run: npm run site:syntax
