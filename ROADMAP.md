@@ -6,13 +6,13 @@ Last synchronized: 13 July 2026
 
 ### Curated Scholyn institution master
 
-- Institution source records: 1,644
+- Institution source records: 1,645
 - Unique institutions: 1,558
 - Public institution records: 1,417
 - Internal-only records: 141
-- Duplicate source IDs merged into canonical identities: 84
-- Official-page institution enrichment records completed: 44 across AIIMS packs 1-2 and national enrichment packs 1-24
-- Latest national pack: IIHMR University
+- Duplicate source IDs merged into canonical identities: 85
+- Official-page institution enrichment records completed: 45 across AIIMS packs 1-2 and national enrichment packs 1-25
+- Latest national pack: Indian Institute of Management Kashipur
 - COA India undergraduate architecture identity coverage: 360 source-limited records
 - ABVMU Uttar Pradesh MBBS identity coverage: 60 source-limited records
 
@@ -92,13 +92,13 @@ Completed:
 - Protected Site Quality generation of the complete Phase 1 artifact
 - Production GitHub Pages deployment workflow
 - 1,558 canonical curated institutions
-- 44 reviewed official-page institution enrichments
+- 45 reviewed official-page institution enrichments
 - Exact-match AISHE-to-curated enrichment queue
 - Duplicate public-identity controls
 - Institution-owned source transparency
-- Runtime detail fallback through institute batch 45
-- National packs 1-23 as recorded in `data/india-institution-ingestion-backlog.json`
-- National pack 24: IIHMR University
+- Runtime detail fallback through institute batch 46
+- National packs 1-24 as recorded in `data/india-institution-ingestion-backlog.json`
+- National pack 25: Indian Institute of Management Kashipur
 
 Active source exceptions:
 
@@ -118,6 +118,7 @@ Active source exceptions:
 - Indian Institute of Management Amritsar: institution-owned scholarship and financial-assistance guidance is retained without implying universal entitlement; intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries and outcomes remain excluded.
 - Indian Institute of Management Indore: official ranking and career-outcome material remains excluded; fee links are retained as source navigation without copying numeric values, and scholarship or accreditation claims remain programme- and cycle-specific.
 - IIHMR University: fee routes are retained as navigation rather than copied numeric values; programme, scholarship and admission claims remain source- and cycle-specific, and unsupported placement or outcome claims remain excluded.
+- Indian Institute of Management Kashipur: fee routes are retained as navigation rather than copied numeric values; financial-assistance guidance remains programme- and cycle-specific, and rankings, placements, salaries and outcomes remain excluded.
 - Indian Institute of Management Bodh Gaya: the institution-controlled main site remains available, but the `/contact-us/` route resolved to unrelated spam content during review; no evidence was taken from that compromised route.
 
 No aggregator or secondary profile may replace an unavailable institution or regulator source.
@@ -129,7 +130,7 @@ Active execution queue:
 - Verify `scholyn.in/institutions/`, representative university, college and standalone pages, and the institution sitemap shards.
 - Continue exact-match P0 and P1 institution enrichment.
 - Retry Maharashtra National Law University Nagpur only when its complete institution-owned evidence package is retrievable.
-- Continue with the next evidence-complete single-host candidate after IIHMR University.
+- Continue with the next evidence-complete single-host candidate after Indian Institute of Management Kashipur.
 - Recheck deferred institutions only when complete current institution-owned evidence packages are retrievable.
 - Verify highest-priority single-host AISHE candidates.
 - Resolve shared domains at institution, campus and affiliating-university level.
