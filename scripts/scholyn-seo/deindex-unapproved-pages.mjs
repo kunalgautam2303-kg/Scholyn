@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { SEO_CONFIG } from './config.mjs';
+import { quarantineUnapprovedEntityHtml } from './unapproved-page-quarantine.mjs';
 import { ensureDir, readJsonIfExists, writeFileSafe } from './utils.mjs';
 
 const manifest = await readJsonIfExists(SEO_CONFIG.manifestFile, { pages: [] });
@@ -23,11 +24,18 @@ const privateRoots = [
 ].map((dir) => path.join(SEO_CONFIG.outputDir, dir));
 const changed = [];
 const alreadyNoindex = [];
+const quarantined = [];
 
 for (const root of roots) {
+  const collection = path.basename(root);
+  const hubHref = await existingHubHref(root, collection);
   for (const file of await entityIndexFiles(root)) {
     if (approvedFiles.has(path.resolve(file))) continue;
-    await markNoindex(file, 'Record has not passed Scholyn publication quality gates.');
+    await quarantineUnapprovedEntity(
+      file,
+      hubHref,
+      'Record has not passed Scholyn publication quality gates.'
+    );
   }
 }
 
@@ -44,12 +52,23 @@ for (const root of privateRoots) {
 await ensureDir('.seo');
 await writeFileSafe('.seo/deindexed-pages.json', JSON.stringify({
   generatedAt: new Date().toISOString(),
-  policy: 'Unapproved, stale, thin and query-template pages remain accessible to users but are noindex,follow and excluded from sitemaps.',
+  policy: 'Unapproved generated entity pages are replaced with a claim-free quality-review notice. Quarantined pages link only to an existing collection hub, otherwise to the homepage. Query templates and private workflow pages remain accessible but noindex,follow.',
   changed,
+  quarantined,
   alreadyNoindex
 }, null, 2));
 
-console.log(`Quality deindex pass complete. Updated: ${changed.length}. Already noindex: ${alreadyNoindex.length}.`);
+console.log(`Quality deindex pass complete. Updated: ${changed.length}. Quarantined: ${quarantined.length}. Already noindex: ${alreadyNoindex.length}.`);
+
+async function existingHubHref(root, collection) {
+  try {
+    await fs.access(path.join(root, 'index.html'));
+    return `/${collection}/`;
+  } catch (error) {
+    if (error.code === 'ENOENT') return '/';
+    throw error;
+  }
+}
 
 async function entityIndexFiles(root) {
   try {
@@ -83,6 +102,34 @@ async function allHtmlFiles(root, output = []) {
   } catch (error) {
     if (error.code === 'ENOENT') return output;
     throw error;
+  }
+}
+
+async function quarantineUnapprovedEntity(file, hubHref, reason) {
+  try {
+    const current = await fs.readFile(file, 'utf8');
+    const fallbackTitle = path.basename(path.dirname(file))
+      .split('-')
+      .filter(Boolean)
+      .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
+      .join(' ');
+    const updated = quarantineUnapprovedEntityHtml(current, {
+      reason,
+      hubHref,
+      fallbackTitle
+    });
+
+    if (updated === current) {
+      alreadyNoindex.push(relative(file));
+      return;
+    }
+
+    await fs.writeFile(file, updated, 'utf8');
+    const relativeFile = relative(file);
+    changed.push(relativeFile);
+    quarantined.push(relativeFile);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
   }
 }
 
