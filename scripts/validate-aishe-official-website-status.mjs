@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-const manifestPath = 'data/aishe/search-manifest.json';
-const indexPath = 'data/aishe/search-index.json';
-const statusPath = 'data/aishe/official-website-status-index.json';
-const summaryPath = 'data/aishe/official-website-verification-summary.json';
+const manifestPath = 'data/registry/aishe/search-manifest.json';
+const indexPath = 'data/registry/aishe/search-index.json';
+const statusPath = 'data/staging/institutions/official-website-status-index.json';
+const summaryPath = 'data/staging/institutions/official-website-verification-summary.json';
 const allowedStatuses = new Set([
   'candidate-single-host',
   'candidate-shared-host',

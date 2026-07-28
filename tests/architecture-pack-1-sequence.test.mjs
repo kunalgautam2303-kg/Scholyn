@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-const packFile = "data/institution-overrides-architecture-institutions-batch-1.json";
+const packFile = "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-1.json";
 const sequenceFile = "data/coa-architecture-directory-pack-1-sequence.json";
 const auditFile = "data/coa-architecture-pack-1-sequence-audit.json";
 

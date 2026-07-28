@@ -31,16 +31,16 @@ Active roles are Admin, School, School Counsellor and Student. University login 
 ## Institution data architecture
 
 ```text
-official regulator, government, university and institution sources
-↓
-data/institution-overrides*.json
-↓
-scripts/build-universities-master.mjs
-↓
-data/universities.json
-↓
-curated directory and approved institution pages
+data/registry/aishe/       audited 71,841-row identity snapshot
+data/staging/institutions/ candidates, review queues and migration reports
+data/institutions/         canonical reviewed data, one file per domain
+data/generated/institutions/ deterministic indexes and deployment joins
+data/archive/institution-batches/ read-only legacy provenance
 ```
+
+All non-identity canonical records have stable IDs and join to `institutions.json` through `institutionId`. Verification is dataset- and record-specific. A verified institution website does not verify programmes, admissions, fees, accreditation, rankings, placements or any other changing claim.
+
+The completed migration preserves all 108 legacy batches, an immutable ID map, 288 explicit conflict resolutions with zero unresolved conflicts, and deep-equality parity with the protected pre-migration output. Runtime loaders and SEO generation now join canonical domain files directly; archived batches are not runtime inputs.
 
 Current generated institution state:
 
@@ -58,14 +58,14 @@ Source rows may exceed canonical identities because later specialist and enrichm
 ```text
 AISHE Higher Education Institution Directory
 ↓
-data/aishe/search-index.json
+data/registry/aishe/search-index.json
 ↓
 71,841 registry identities
 ↓
 scripts/build-aishe-official-website-status.mjs
 ↓
-data/aishe/official-website-status-index.json
-+ data/aishe/official-website-verification-summary.json
+data/staging/institutions/official-website-status-index.json
++ data/staging/institutions/official-website-verification-summary.json
 ↓
 scripts/build-national-institution-enrichment-index.mjs
 + scripts/validate-national-institution-enrichment-index.mjs
@@ -199,6 +199,9 @@ Preferred sources include AISHE, UGC, AICTE, NMC, BCI, PCI, INC, DCI, COA, NCTE,
 ## Build commands
 
 ```bash
+npm run data:institutions:validate
+npm run data:institutions:generate
+npm run data:institutions:check
 npm run data:universities
 npm run data:aishe:websites
 npm run data:phase1:validate

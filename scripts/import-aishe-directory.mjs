@@ -5,7 +5,7 @@ import path from 'node:path';
 import tls from 'node:tls';
 import { ensureDir, slugify, writeFileSafe } from './scholyn-seo/utils.mjs';
 
-const OUTPUT_ROOT = path.resolve(process.env.AISHE_OUTPUT_DIR || 'data/aishe');
+const OUTPUT_ROOT = path.resolve(process.env.AISHE_OUTPUT_DIR || 'data/registry/aishe');
 const DIRECTORY_URL = 'https://dashboard.aishe.gov.in/hedirectory/';
 const API_ROOT = 'https://pdf.aishe.nic.in/aisheinstitutemanagement/institutionDirectory%20';
 const SURVEY_API = 'https://pdf.aishe.nic.in/usermanagement/max-closed-survey-public';
@@ -76,7 +76,7 @@ const manifest = {
     semantics: 'Live AISHE-registered directory entries; not a claim that every field was submitted or verified in a final survey report.'
   },
   searchIndex: {
-    path: '/data/aishe/search-index.json',
+    path: '/data/registry/aishe/search-index.json',
     schema: [
       'aisheCode',
       'name',
@@ -169,7 +169,7 @@ function normalizeRecord(record, categoryKey, category, surveyYear) {
     sourceType: 'regulator',
     reviewStatus: 'registry-only',
     indexable: false,
-    shard: `/data/aishe/${categoryKey}/${stateSlug}.json`
+    shard: `/data/registry/aishe/${categoryKey}/${stateSlug}.json`
   };
 }
 
@@ -190,7 +190,7 @@ async function writeShards(resultsByCategory) {
       descriptors.push({
         category,
         state: stateRecords[0]?.state || 'Unknown',
-        path: `/data/aishe/${category}/${stateSlug}.json`,
+        path: `/data/registry/aishe/${category}/${stateSlug}.json`,
         records: stateRecords.length
       });
     }

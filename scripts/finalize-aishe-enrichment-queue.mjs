@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const queuePath = 'data/aishe/enrichment-queue.json';
+const queuePath = 'data/staging/institutions/aishe-enrichment-queue.json';
 const queue = JSON.parse(await fs.readFile(queuePath, 'utf8'));
 const byAisheCode = new Map();
 

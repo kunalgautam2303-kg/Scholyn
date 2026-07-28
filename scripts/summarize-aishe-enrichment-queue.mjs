@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const queuePath = 'data/aishe/enrichment-queue.json';
-const outputPath = 'data/aishe/enrichment-queue-summary.json';
+const queuePath = 'data/staging/institutions/aishe-enrichment-queue.json';
+const outputPath = 'data/staging/institutions/aishe-enrichment-queue-summary.json';
 const queue = JSON.parse(await fs.readFile(queuePath, 'utf8'));
 
 const topPriority = (queue.matched || []).slice(0, 50).map(record => ({

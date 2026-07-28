@@ -1,134 +1,146 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+#!/usr/bin/env node
+import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { mergeInstitutionRecords, sortInstitutionSourceFiles } from "./institution-data-utils.mjs";
+import {
+  CANONICAL_DIR,
+  DOMAIN_DEFINITIONS,
+  ROOT_DIR
+} from "./institution-domain-config.mjs";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const rootDir = path.resolve(__dirname, "..");
-const dataDir = path.join(rootDir, "data");
-
-const sourceFiles = readdirSync(dataDir)
-  .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
-  .sort(sortInstitutionSourceFiles);
-
-const hardErrors = [];
+const errors = [];
 const warnings = [];
-const publicNameMap = new Map();
-const idMap = new Map();
-const effectiveRecords = new Map();
-let recordCount = 0;
+const requiredFiles = [
+  "institutions.json",
+  ...DOMAIN_DEFINITIONS.map(definition => definition.file),
+  "verification.json",
+  "legacy-id-map.json"
+];
 
-for (const fileName of sourceFiles) {
-  const filePath = path.join(dataDir, fileName);
-  if (!existsSync(filePath)) continue;
+for (const fileName of requiredFiles) {
+  const filePath = path.join(CANONICAL_DIR, fileName);
+  const document = await readJson(filePath);
+  if (document?.schemaVersion !== 1) errors.push(`${fileName}: schemaVersion must be 1.`);
+  if (document?.meta?.layer && document.meta.layer !== "canonical_reviewed") {
+    errors.push(`${fileName}: canonical domain files must declare layer=canonical_reviewed.`);
+  }
+}
 
-  let parsed;
-  try {
-    parsed = JSON.parse(readFileSync(filePath, "utf8"));
-  } catch (error) {
-    hardErrors.push(`${fileName}: invalid JSON (${error.message})`);
-    continue;
+const identityDocument = await readJson(path.join(CANONICAL_DIR, "institutions.json"));
+const institutions = Array.isArray(identityDocument?.institutions)
+  ? identityDocument.institutions
+  : [];
+const ids = new Set();
+
+for (const [index, institution] of institutions.entries()) {
+  const label = `institutions.json#${index + 1}`;
+  const id = clean(institution?.id);
+  if (!id) errors.push(`${label}: missing stable id.`);
+  if (id && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) errors.push(`${label}: invalid id "${id}".`);
+  if (ids.has(id)) errors.push(`${label}: duplicate institution id "${id}".`);
+  ids.add(id);
+
+  if (!clean(institution?.name)) errors.push(`${label}: missing name.`);
+  if (!["verified", "curated", "internal_only"].includes(institution?.publicationStatus)) {
+    errors.push(`${label}: unsupported publicationStatus "${institution?.publicationStatus}".`);
+  }
+  if (institution?.publicationStatus === "internal_only" && institution?.indexable !== false) {
+    errors.push(`${label}: internal_only records must set indexable=false.`);
   }
 
-  const universities = Array.isArray(parsed.universities) ? parsed.universities : [];
-  if (!universities.length) warnings.push(`${fileName}: no universities array records found`);
+  for (const field of ["city", "state", "country"]) {
+    if (!(field in (institution?.location || {}))) warnings.push(`${id}: location.${field} is not populated.`);
+  }
 
-  universities.forEach((item, index) => {
-    recordCount += 1;
-    const label = `${fileName}#${index + 1}`;
-    const id = String(item?.id || "").trim();
-    const name = String(item?.name || "").trim();
-
-    if (!id) {
-      hardErrors.push(`${label}: missing id`);
-      return;
+  validateUrl(institution?.officialWebsite, `${id}.officialWebsite`);
+  if (institution?.logoAsset) {
+    const assetPath = path.join(ROOT_DIR, String(institution.logoAsset).replace(/^\/+/, ""));
+    try {
+      await fs.access(assetPath);
+    } catch {
+      errors.push(`${id}: logoAsset points to missing file ${institution.logoAsset}.`);
     }
-
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
-      hardErrors.push(`${label}: invalid id "${id}"; use lowercase kebab-case`);
-    }
-
-    if (!name) hardErrors.push(`${label}: missing name`);
-
-    const isMigrationMarker = item?.indexable === false
-      && item?.reviewStatus === "superseded"
-      && Array.isArray(item?.supersededBy)
-      && item.supersededBy.length > 0;
-
-    if (isMigrationMarker) {
-      if (item.supersededBy.some(target => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(target || "")))) {
-        hardErrors.push(`${id}: invalid supersededBy target; use lowercase kebab-case IDs`);
-      }
-    } else {
-      if (!item?.type) warnings.push(`${id}: missing type`);
-      if (!item?.city) warnings.push(`${id}: missing city`);
-      if (!item?.state) warnings.push(`${id}: missing state`);
-      if (!item?.country) warnings.push(`${id}: missing country`);
-
-      const sourceUrl = String(item?.sourceUrl || item?.officialWebsite || "").trim();
-      if (!sourceUrl) {
-        warnings.push(`${id}: missing sourceUrl/officialWebsite`);
-      } else if (!/^https?:\/\//.test(sourceUrl)) {
-        hardErrors.push(`${id}: invalid sourceUrl/officialWebsite "${sourceUrl}"`);
-      }
-    }
-
-    if (idMap.has(id)) idMap.get(id).push(fileName);
-    else idMap.set(id, [fileName]);
-
-    const previous = effectiveRecords.get(id);
-    effectiveRecords.set(id, {
-      record: previous ? mergeInstitutionRecords(previous.record, item) : { ...item },
-      files: [...(previous?.files || []), fileName]
-    });
-  });
+  }
 }
 
-for (const [id, files] of idMap.entries()) {
-  const uniqueFiles = Array.from(new Set(files));
-  if (uniqueFiles.length > 1) warnings.push(`${id}: duplicate id merged from ${uniqueFiles.join(", ")}`);
+const stableRecordIds = new Set(ids);
+for (const definition of DOMAIN_DEFINITIONS) {
+  const document = await readJson(path.join(CANONICAL_DIR, definition.file));
+  const records = Array.isArray(document?.[definition.collection])
+    ? document[definition.collection]
+    : [];
+  if (!Array.isArray(document?.[definition.collection])) {
+    errors.push(`${definition.file}: missing ${definition.collection} array.`);
+  }
+
+  for (const [index, record] of records.entries()) {
+    validateDomainRecord(record, `${definition.file}#${index + 1}`, stableRecordIds);
+  }
+
+  if (definition.dataset === "programs") {
+    const streamMappings = Array.isArray(document?.streamMappings) ? document.streamMappings : [];
+    for (const [index, record] of streamMappings.entries()) {
+      validateDomainRecord(record, `programs.json streamMappings#${index + 1}`, stableRecordIds);
+      if (!Array.isArray(record?.streams)) errors.push(`${record?.id}: streams must be an array.`);
+    }
+  }
 }
 
-for (const [id, effective] of effectiveRecords.entries()) {
-  const item = effective.record;
-  const name = String(item?.name || "").trim();
-  if (item?.indexable !== false && name) trackPublicKey(publicNameMap, normalizeName(name), id, effective.files.at(-1));
-}
-
-for (const [nameKey, records] of publicNameMap.entries()) {
-  const uniqueIds = Array.from(new Set(records.map(record => record.id)));
-  if (uniqueIds.length > 1) {
-    hardErrors.push(`public duplicate name "${nameKey}" across ${records.map(record => `${record.id} (${record.fileName})`).join(", ")}; set duplicate marker indexable=false or merge records`);
+const verificationDocument = await readJson(path.join(CANONICAL_DIR, "verification.json"));
+const verifications = Array.isArray(verificationDocument?.verifications)
+  ? verificationDocument.verifications
+  : [];
+for (const [index, verification] of verifications.entries()) {
+  const label = `verification.json#${index + 1}`;
+  validateDomainRecord(verification, label, stableRecordIds);
+  if (!clean(verification?.dataset)) errors.push(`${label}: missing dataset.`);
+  if (!Array.isArray(verification?.recordIds) || !verification.recordIds.length) {
+    errors.push(`${label}: recordIds must contain at least one stable record id.`);
+  }
+  if (!["verified", "source-limited", "pending", "superseded"].includes(verification?.status)) {
+    errors.push(`${label}: unsupported verification status "${verification?.status}".`);
+  }
+  if (verification?.lastVerified && !/^\d{4}-\d{2}-\d{2}/.test(verification.lastVerified)) {
+    errors.push(`${label}: lastVerified must be an ISO date.`);
   }
 }
 
 if (warnings.length) {
-  console.log("Institution data warnings:");
-  warnings.sort().forEach(warning => console.log(`- ${warning}`));
+  console.log(`Institution canonical warnings (${warnings.length}):`);
+  warnings.slice(0, 25).forEach(warning => console.log(`- ${warning}`));
+  if (warnings.length > 25) console.log(`- ${warnings.length - 25} additional location warnings suppressed.`);
 }
 
-if (hardErrors.length) {
-  console.error("Institution data validation failed:");
-  hardErrors.sort().forEach(error => console.error(`- ${error}`));
+if (errors.length) {
+  console.error("Canonical institution validation failed:");
+  errors.forEach(error => console.error(`- ${error}`));
   process.exit(1);
 }
 
-console.log(`Institution data validation passed for ${recordCount} records across ${sourceFiles.length} source files.`);
+console.log(`Canonical institution validation passed for ${institutions.length} identities and ${stableRecordIds.size - institutions.length} domain records.`);
 
-function trackPublicKey(map, key, id, fileName) {
-  if (!key) return;
-  const records = map.get(key) || [];
-  records.push({ id, fileName });
-  map.set(key, records);
+function validateDomainRecord(record, label, idSet) {
+  const id = clean(record?.id);
+  if (!id) errors.push(`${label}: missing stable record id.`);
+  if (id && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) errors.push(`${label}: invalid record id "${id}".`);
+  if (idSet.has(id)) errors.push(`${label}: duplicate stable record id "${id}".`);
+  idSet.add(id);
+  if (!clean(record?.institutionId)) errors.push(`${label}: missing institutionId.`);
 }
 
-function normalizeName(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\b(the|of|and|for|at|in)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+function validateUrl(value, label) {
+  if (value == null || value === "") return;
+  if (!/^https?:\/\//.test(String(value))) errors.push(`${label}: expected an http(s) URL.`);
+}
+
+async function readJson(filePath) {
+  try {
+    return JSON.parse(await fs.readFile(filePath, "utf8"));
+  } catch (error) {
+    errors.push(`${path.relative(ROOT_DIR, filePath)}: ${error.message}`);
+    return null;
+  }
+}
+
+function clean(value) {
+  return String(value ?? "").trim();
 }

@@ -5,7 +5,7 @@
   "targetCountReference": "60 additional public state university records focused on remaining specialised, open, health, agriculture, technical, women, language, skill and regional state universities.",
   "coverageRule": "Index-first registry publication is allowed for these records, but every record remains source-limited until official programme, admission, fee, accreditation, seat and outcome-source details are verified.",
   "sourceFiles": [
-    "data/institution-overrides-universities-batch-20.json"
+    "data/archive/institution-batches/institution-overrides-universities-batch-20.json"
   ],
   "coveredIds": [
     "delhi-pharmaceutical-sciences-and-research-university",
@@ -74,7 +74,7 @@
   "caution": "This is a coverage expansion pack, not a final verified admissions pack. Official website links, current nomenclature, statutory status, active campuses, current programmes and admission routes must be rechecked before moving any record to approved status.",
   "nextVerificationWork": [
     "Run duplicate and source validation through scripts/validate-institution-data.mjs.",
-    "Generate data/universities.json and institution-coverage-report.json through npm run data:universities.",
+    "Generate data/generated/institutions/universities.json and institution-coverage-report.json through npm run data:universities.",
     "Verify official UGC/state listing status for every record.",
     "Confirm official websites, admissions pages, fee pages and current programme lists.",
     "Enrich each page with eligibility, courses, scholarships, accreditation, seat/counselling route and outcome-source details before approved publication status."

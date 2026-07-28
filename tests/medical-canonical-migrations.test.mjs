@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-const migrationFile = "data/institution-overrides-medical-colleges-batch-13-canonical-migrations.json";
+const migrationFile = "data/archive/institution-batches/institution-overrides-medical-colleges-batch-13-canonical-migrations.json";
 const canonicalTargets = new Set([
   "amar-shaheed-jodha-singh-ataiya-thakur-dariyao-singh-medical-college-fatehpur",
   "maharshi-vishwamitra-autonomous-state-medical-college-ghazipur",

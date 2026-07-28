@@ -29,13 +29,22 @@ Module status is maintained in `ROADMAP.md`.
 
 ## Institution data layers
 
-Scholyn keeps five institution layers separate:
+Scholyn uses one canonical source per reviewed data domain and keeps lifecycle layers separate:
 
-1. **Curated Scholyn master** — 1,558 canonical institutions generated from 1,645 source rows. The public master contains 1,417 records and 141 remain internal-only. Eighty-five duplicate source rows are merged into canonical identities.
-2. **AISHE registry source** — 71,841 official directory identities used for nationwide discovery and Phase 1 identity coverage.
-3. **AISHE website verification** — every AISHE identity receives one deterministic website status. The current snapshot contains 61,302 safe candidates, 9,486 missing values and 1,053 unsafe or invalid values quarantined from institution-link presentation.
-4. **Phase 1 deploy-time profiles** — the production build generates one permanent clean registry URL for every AISHE code, plus national, category and state directory hubs. Dedicated sitemap shards contain indexable self-canonical profiles and hubs only; noindex aliases that yield to curated Scholyn pages stay outside XML sitemaps. Existing curated and reviewed records remain authoritative and are never overwritten by registry-only values.
-5. **Nationwide evidence-safe enrichment ledger** — all 71,841 identities receive a machine-validated baseline row containing metadata completeness, source traceability, website state, evidence tier, review state, deterministic review shard and next action. The ledger creates no automatic programme, admission, fee, approval, ranking, placement, salary or outcome claim.
+```text
+data/
+├── institutions/          canonical reviewed identities and claims
+├── registry/              audited AISHE source snapshots
+├── staging/               pending review, migration conflicts and queues
+├── generated/             deterministic build output; never hand-edited
+└── archive/               retired legacy batches retained for audit
+```
+
+The canonical layer contains 1,558 institutions migrated from 1,645 curated source rows. It preserves 1,417 public records, 141 internal-only records and exact pre-migration output parity. The migration records 288 explicit conflict resolutions and an immutable legacy-ID mapping; it does not silently choose or create institution facts.
+
+Every programme, admission, fee, placement, accreditation, ranking, facility, contact, scholarship, hostel and social-link record has a stable ID and joins through `institutionId`. Verification attaches to individual datasets and record IDs. Confirming an official website does not verify other changing claims.
+
+The AISHE registry remains a separate 71,841-record identity source. Website candidates, enrichment queues and migration reports remain in staging. Deployment joins, search indexes, coverage reports and Phase 1 pages are generated and must not be edited manually.
 
 Phase 1 profiles are identity and discovery pages. They do not independently claim current programmes, recognition, approvals, admissions, fees, scholarships, accreditation, placements or outcomes. Exact matches use AISHE code first and unique normalized institution name plus state second. The national catalogue is sorted by normalized institution name, state, category and AISHE code.
 
@@ -73,6 +82,7 @@ The internal course registry is generated from explicit programme evidence in cu
 - Merge production work only after all data, website-status, generated-output, SEO, crawl, site, JavaScript, Phase 1 artifact and automated-test checks pass on the final unchanged head.
 
 The current ingestion state is maintained in `data/india-institution-ingestion-backlog.json`.
+The complete data contract and migration safeguards are documented in `docs/INSTITUTION_DATA_ARCHITECTURE.md`.
 
 ## Local run
 
@@ -98,17 +108,18 @@ npm run production:build
 
 The protected build performs:
 
-1. AISHE compact-registry validation
-2. Phase 1 source, identity-count, sorting and merge-precedence validation
-3. Institution source and duplicate-identity validation
-4. Institution master, coverage and exact-match queue generation
-5. Website-status generation and validation for all 71,841 identities
-6. Internal course-candidate generation and validation
-7. SEO page, sitemap and operations-report generation
-8. Crawl, structured SEO and rendered-depth validation
-9. Site link, asset and JSON validation
-10. JavaScript syntax validation
-11. Automated regression tests
+1. canonical layer, schema, stable-ID, foreign-key and official-source validation
+2. migration conflict resolution, legacy parity and generated-integrity validation
+3. AISHE compact-registry validation
+4. Phase 1 source, identity-count, sorting and merge-precedence validation
+5. canonical institution indexes, coverage and exact-match queue generation
+6. website-status generation and validation for all 71,841 identities
+7. internal course-candidate generation and validation
+8. SEO page, sitemap and operations-report generation
+9. crawl, structured SEO and rendered-depth validation
+10. site link, asset and JSON validation
+11. JavaScript syntax validation
+12. automated regression tests
 
 The production build additionally:
 
@@ -158,6 +169,7 @@ firebase deploy
 - `ROADMAP.md` — module status and execution order
 - `CHANGELOG.md` — significant releases and fixes
 - `docs/AISHE_DIRECTORY.md` — registry and website-verification semantics
+- `docs/INSTITUTION_DATA_ARCHITECTURE.md` — canonical domains, lifecycle layers and migration gates
 - `data/phase1-institution-catalog-policy.json` — Phase 1 sorting, merge and publication rules
 - `data/college-library-national-enrichment-loop-audit.json` — national enrichment operating loop
 - `data/india-institution-ingestion-backlog.json` — counts, completed layers and next batches

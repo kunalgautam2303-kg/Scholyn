@@ -3,6 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const dataDir = path.join(root, "data");
+const legacyArchiveDir = path.join(dataDir, "archive", "institution-batches");
 const dataFiles = await fs.readdir(dataDir);
 const config = await readJson(path.join(dataDir, "coa-architecture-directory-config.json"));
 const supplementalConfigFiles = dataFiles
@@ -66,7 +67,7 @@ for (const seedFile of seedFiles) {
     status: "registry-added-source-limited",
     reviewedAt: config.meta.lastReviewed,
     generatedFrom: seedFile,
-    sourceFile: `data/institution-overrides-architecture-institutions-batch-${packNumber}.json`,
+    sourceFile: `data/archive/institution-batches/institution-overrides-architecture-institutions-batch-${packNumber}.json`,
     recordCount: records.length,
     sourceDirectoryLastUpdated: config.meta.sourceLastUpdated,
     sequenceRule: seed.sequenceRule,
@@ -111,7 +112,7 @@ for (const seedFile of seedFiles) {
   };
 
   await writeIfChanged(
-    path.join(dataDir, `institution-overrides-architecture-institutions-batch-${packNumber}.json`),
+    path.join(legacyArchiveDir, `institution-overrides-architecture-institutions-batch-${packNumber}.json`),
     formatPack(pack)
   );
   await writeIfChanged(

@@ -1,8 +1,8 @@
 "use strict";
 
-const manifestUrl = new URL("../../data/aishe/search-manifest.json", self.location.href);
-const indexUrl = new URL("../../data/aishe/search-index.json", self.location.href);
-const websiteStatusUrl = new URL("../../data/aishe/official-website-status-index.json", self.location.href);
+const manifestUrl = new URL("../../data/registry/aishe/search-manifest.json", self.location.href);
+const indexUrl = new URL("../../data/registry/aishe/search-index.json", self.location.href);
+const websiteStatusUrl = new URL("../../data/staging/institutions/official-website-status-index.json", self.location.href);
 const MAX_RESULTS = 100;
 const MIN_QUERY_LENGTH = 2;
 let manifest = null;

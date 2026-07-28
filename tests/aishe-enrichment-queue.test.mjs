@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 
-const queuePath = 'data/aishe/enrichment-queue.json';
-const summaryPath = 'data/aishe/enrichment-queue-summary.json';
+const queuePath = 'data/staging/institutions/aishe-enrichment-queue.json';
+const summaryPath = 'data/staging/institutions/aishe-enrichment-queue-summary.json';
 
 async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
@@ -12,7 +12,7 @@ async function readJson(path) {
 test('AISHE enrichment queue covers every curated institution exactly once', async () => {
   const [queue, universityPayload] = await Promise.all([
     readJson(queuePath),
-    readJson('data/universities.json')
+    readJson('data/generated/institutions/universities.json')
   ]);
   const curated = Array.isArray(universityPayload) ? universityPayload : universityPayload.universities || [];
   const ids = [
@@ -114,8 +114,8 @@ test('queue generator prohibits fuzzy libraries and generated output stages both
   assert.match(builder, /exact-official-website-host/);
   assert.match(builder, /exact-normalized-name-state/);
   assert.match(summarizer, /enrichment-queue-summary\.json/);
-  assert.match(staging, /data\/aishe\/enrichment-queue\.json/);
-  assert.match(staging, /data\/aishe\/enrichment-queue-summary\.json/);
+  assert.match(staging, /data\/staging\/institutions\/aishe-enrichment-queue\.json/);
+  assert.match(staging, /data\/staging\/institutions\/aishe-enrichment-queue-summary\.json/);
   assert.match(workflow, /build-aishe-enrichment-queue\.mjs/);
   assert.match(workflow, /summarize-aishe-enrichment-queue\.mjs/);
   assert.match(workflow, /aishe-enrichment-queue\.test\.mjs/);

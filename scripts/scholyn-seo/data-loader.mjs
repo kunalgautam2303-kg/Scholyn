@@ -3,6 +3,7 @@ import path from 'node:path';
 import { SEO_CONFIG } from './config.mjs';
 import { readJsonIfExists, slugify } from './utils.mjs';
 import { getEntitySlug, getEntityTitle } from './content-quality.mjs';
+import { loadCanonicalInstitutionData } from '../load-canonical-institutions.mjs';
 
 export async function loadCollections() {
   const output = {};
@@ -10,6 +11,11 @@ export async function loadCollections() {
 
   for (const [type, collectionConfig] of Object.entries(SEO_CONFIG.collections)) {
     let records = [];
+
+    if (type === 'universities') {
+      const canonical = await loadCanonicalInstitutionData();
+      records.push(...tag(canonical.publicInstitutions, 'data/institutions'));
+    }
 
     for (const fileName of collectionConfig.files || []) {
       const json = await readJsonIfExists(path.join(SEO_CONFIG.dataDir, fileName), null);
@@ -127,12 +133,12 @@ function normalizeRecord(entity, type) {
     normalized.examsAccepted ||= entity.entranceExams;
     normalized.scholarships ||= entity.scholarships;
     normalized.placements ||= entity.placement;
-    normalized.officialLinks ||= [
+    normalized.officialLinks = mergeOfficialLinks(normalized.officialLinks, [
       entity.officialWebsite && { name: entity.officialWebsiteLabel || 'Official website', url: entity.officialWebsite, sourceType: 'official-page' },
       entity.admissionsWebsite && { name: entity.admissionsWebsiteLabel || 'Official admissions website', url: entity.admissionsWebsite, sourceType: 'official-page' },
       entity.regulatorSourceUrl && { name: entity.regulatorSourceLabel || entity.sourceLabel || 'Regulator source', url: entity.regulatorSourceUrl, sourceType: 'regulator' },
       ...normalizeObjects(entity.regulatorSources)
-    ].filter(Boolean);
+    ].filter(Boolean));
   }
 
   return normalized;
@@ -140,6 +146,17 @@ function normalizeRecord(entity, type) {
 
 function normalizeObjects(value) {
   return Array.isArray(value) ? value : value ? [value] : [];
+}
+
+function mergeOfficialLinks(existing, additions) {
+  const links = [...normalizeObjects(existing), ...additions];
+  const byUrl = new Map();
+  for (const link of links) {
+    const url = typeof link === 'string' ? link : link?.url;
+    if (!url || byUrl.has(url)) continue;
+    byUrl.set(url, link);
+  }
+  return [...byUrl.values()];
 }
 
 function defaultCareerFaqs(title) {

@@ -226,17 +226,11 @@ async function loadHomeSearchIndex() {
 
         try {
 
-            let universityResponse = await fetch("data/universities.json");
+            if (window.ScholynInstitutionData?.load) {
 
-            if (!universityResponse.ok) {
-
-                universityResponse = await fetch("data/university-index.json");
-
-            }
-
-            if (universityResponse.ok) {
-
-                const universityData = await universityResponse.json();
+                const universityData = await window.ScholynInstitutionData.load({
+                    baseUrl: "data/institutions"
+                });
                 universityItems = (universityData.universities || []).map(university => ({
 
                     id: university.id,

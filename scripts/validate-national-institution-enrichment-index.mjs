@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-const registryPath = 'data/aishe/search-index.json';
-const websiteStatusPath = 'data/aishe/official-website-status-index.json';
+const registryPath = 'data/registry/aishe/search-index.json';
+const websiteStatusPath = 'data/staging/institutions/official-website-status-index.json';
 const policyPath = 'data/national-institution-enrichment-policy.json';
-const indexPath = 'data/aishe/national-institution-enrichment-index.json';
-const summaryPath = 'data/aishe/national-institution-enrichment-summary.json';
+const indexPath = 'data/generated/institutions/national-enrichment-index.json';
+const summaryPath = 'data/generated/institutions/national-enrichment-summary.json';
 
 const [registryRows, websiteStatus, policy, index, summary] = await Promise.all([
   readJson(registryPath),

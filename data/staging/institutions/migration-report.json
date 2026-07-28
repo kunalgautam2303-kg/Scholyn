@@ -1,0 +1,573 @@
+{
+  "migrationId": "institution-domains-v1-2026-07-28",
+  "status": "complete",
+  "sourceLayer": "legacy curated institution batches",
+  "sourceDirectory": "data/archive/institution-batches",
+  "sourceFileCount": 108,
+  "rawRecordCount": 1645,
+  "canonicalInstitutionCount": 1558,
+  "publicInstitutionCount": 1417,
+  "internalOnlyInstitutionCount": 141,
+  "conflictCount": 288,
+  "unresolvedConflictCount": 0,
+  "resolutionPolicy": "Every legacy conflict records the selected value and source. Scalar values preserve the protected legacy source precedence; objects and arrays preserve the existing recursive/unique merge behavior.",
+  "canonicalFiles": [
+    "institutions.json",
+    "programs.json",
+    "admissions.json",
+    "fees.json",
+    "placements.json",
+    "accreditation.json",
+    "rankings.json",
+    "facilities.json",
+    "contacts.json",
+    "scholarships.json",
+    "hostels.json",
+    "social-links.json",
+    "verification.json",
+    "legacy-id-map.json"
+  ],
+  "parityTarget": "The reconstructed public and internal-only record arrays must deep-equal the pre-migration data/generated/institutions/universities.json arrays.",
+  "sourceFiles": [
+    {
+      "file": "data/archive/institution-batches/institution-overrides.json",
+      "records": 3,
+      "sha256": "5ef66c31cf71429bcd9d026b7a5c60acffe55a89138e80bd5831d130d814f4cd"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-1.json",
+      "records": 6,
+      "sha256": "a44c435053ccedb14524705a4bd571e5820adb6578832c9997c20b75c2bfa3b1"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-2.json",
+      "records": 8,
+      "sha256": "c8ec33c099e75697138bdc85c6de9e0704b0044edaaa7a6fa0290212a8dd8ad2"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-3.json",
+      "records": 6,
+      "sha256": "a9660956ac7789d4dffcdbf1ec2a5ab81bcbd15e87e511a02698ff4bd26b57eb"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-4.json",
+      "records": 37,
+      "sha256": "b6a5889caacc14d91e60c8ba35c76914e22330abdfb09d7ec69726d8ba8feae6"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-5.json",
+      "records": 9,
+      "sha256": "9ea802d683f8593463bdba4bfc2f3a1aac19ed1251e15bed2ef23024f3a7a2a3"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-6.json",
+      "records": 9,
+      "sha256": "951ab4878cd620784c5cc483058c3932947ac7809b30c9c6faa426c4f4ec6625"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-7.json",
+      "records": 9,
+      "sha256": "0bfc59f5208775192069b80c5dc59945b9ca21859685d67b38937f05827f8d97"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-8.json",
+      "records": 15,
+      "sha256": "12863a43fb31dbea930dfb6cdaef8843203e4535792c6babe38ccc1c983f11f3"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-9.json",
+      "records": 15,
+      "sha256": "f4dea47cabc16d16f503687bad3b4d9716b3a4d4bc7470c3af9dc27ca210bb90"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-10.json",
+      "records": 15,
+      "sha256": "b50f0f8c8acaab1c7468b03009a75746a091f91611e6af4d891e71de5566d62a"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-11.json",
+      "records": 15,
+      "sha256": "e38457ee0ceaef6a2bee061a5cfe9857528921c0fcc0a50ab6a4428eefa863fc"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-12.json",
+      "records": 15,
+      "sha256": "8baaab060136e258acf06de5dd4f479e34270da07b32ab05c02354928edbec14"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-13.json",
+      "records": 15,
+      "sha256": "d5b161af9bd3a8ea9ab6df8193f22dde34737d93a59fa9905bd595f90c312274"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-14.json",
+      "records": 15,
+      "sha256": "7b33003dbf0087810bbb4000e4f26dfd75423b757175e0dac99d3d020b39028a"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-15.json",
+      "records": 15,
+      "sha256": "ba44650cfb41d7be273849f71e5ee32c3b6df2fac0ed8ea315c1f24d9b42d6c4"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-16.json",
+      "records": 15,
+      "sha256": "e847022089f774f3808a71ea184b2dc060943fc11b7bc8731b35a738e896cbac"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-17.json",
+      "records": 15,
+      "sha256": "d0e922363696ddc1737158d72dcb2650f9d7f9e4ea183af02ee3b6ed12547b4c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-18.json",
+      "records": 15,
+      "sha256": "145dbff443a33f3fd27def99aa8702595b8e1ef944cf3e4fe904cbb2d169ae9d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-19.json",
+      "records": 15,
+      "sha256": "850d11db2dfa8e87de1375a3e0474b56baf02e9be414e148e1b9a692c92d3fa1"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-universities-batch-20.json",
+      "records": 60,
+      "sha256": "4017401a53bc1fd1827131810fc9e7af7b02461c2d84f42871e4b89bcd486153"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-private-universities-batch-1.json",
+      "records": 60,
+      "sha256": "7d529bb1b610df998d78c6ee9867180f7b7c3ecc682bad72ddde62157e357728"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-private-universities-batch-2.json",
+      "records": 30,
+      "sha256": "178edd7c547394d4ebfaa35da15eea19fa8a43161282b8b7ba2e2823f6ecc701"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-private-universities-batch-3.json",
+      "records": 27,
+      "sha256": "67cc828d6ff43ffdc89ad562701b08810eb7ca54eb3d8f34e472c877b9e4ee8d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-deemed-universities-batch-1.json",
+      "records": 25,
+      "sha256": "25c228fbe8db1e9c55ffeb97af69538c6525cba2deb645ebe5fc43dd91daa2f3"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-1.json",
+      "records": 23,
+      "sha256": "781f0a5c4293190bb318d3b83daa5598cc807e07cfe99d070e050b91ae6353ab"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-2.json",
+      "records": 10,
+      "sha256": "ee5aa002bc1697b080c233fb74e6fc56d2c083bf845379702093d4a85fc01166"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-3.json",
+      "records": 10,
+      "sha256": "f27eaf98d7faa0e779d5e6f287cc9461d479c8b88c3901d8610cfbf4bfc87174"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-4.json",
+      "records": 10,
+      "sha256": "84b304ade4aa3a5271aa60d0759e08610c0db52c50f63aed30aa78173dab9bfb"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-5.json",
+      "records": 1,
+      "sha256": "fbed0a704ace2cf7f615ad7e1f3d3c24b7df44d25590ed06cc4abaec4834b21c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-6.json",
+      "records": 8,
+      "sha256": "35c0da2e9a6a58030c7ea6949979f56fa80b52d594f664a9702d1a472232edc2"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-7.json",
+      "records": 8,
+      "sha256": "96282fb4133140dc558c7bc8a7d46defe265096852831f47952a4f34be645021"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-8.json",
+      "records": 9,
+      "sha256": "44fadf1741e3b012c0162f41853a6036c5cd728853f6f1c210f8e39e19e1c472"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-9.json",
+      "records": 7,
+      "sha256": "f560ed575a25c5b99094451fa14b3f07959a34b2f28aa466c7fddbf257d88865"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-10.json",
+      "records": 7,
+      "sha256": "3a3c00a3ebe19b9830a46b288ce6c5ed97af6e079bcd185d4b98e8a37dd0714c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-11.json",
+      "records": 7,
+      "sha256": "c228b691766994356ed4c88452fd752674b69347d83c866679f1693f0409c0f0"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-12.json",
+      "records": 7,
+      "sha256": "314e9d2e8e839481d7d157c9a24ed29a295ace8b1ce0ed4b3104f4e319b5f83a"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-13.json",
+      "records": 7,
+      "sha256": "8017472706d8646d1f51afa1bef701647847d9d4e0ff2a5cd03878a2fb7d2f84"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-14.json",
+      "records": 7,
+      "sha256": "9a5baf92e8cb194dcfc5b5b42cd80b60ecac4d80c2e8e857cd2597bcafc26837"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-15.json",
+      "records": 6,
+      "sha256": "1fa94295cef2d5889a19f545a4a71bc0a28debb79747bd2bb7a2ba8d584161c1"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-16.json",
+      "records": 3,
+      "sha256": "875283054e363c0299a38d4b251126794faaa1a353cf2bd7027fc258ca5a6a6c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-17.json",
+      "records": 4,
+      "sha256": "82365c3009353e4887ed681c5be4be2bc94ed470a81eb5c125fa119b2183c657"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-18.json",
+      "records": 7,
+      "sha256": "bb703b8ffc2cf2b7de81049684aa9291d055f1b42b67ced2e2235979b8991fc3"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-19.json",
+      "records": 4,
+      "sha256": "5a77d9b72c766ab9ae7c0b1c314454a8d381243dc07428ffb755d07092815f23"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-20.json",
+      "records": 4,
+      "sha256": "a644510cfd623c1bf49af2e97f1709fa75037efb230f1491fb506a523e0637fc"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-21.json",
+      "records": 4,
+      "sha256": "1027b1d17d6e0fa2867d4b8828840d9875db1206508bc630cfcf5aeca3659302"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-22.json",
+      "records": 4,
+      "sha256": "1ca7353ef3719697cc0d172a0372a990cc87abe90160ac82521508f045cd78c6"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-23.json",
+      "records": 4,
+      "sha256": "65c7c2d2a9c95454c098114d3bbccb207f0d36ebf3f00d1b9ab43e0243c79278"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-24.json",
+      "records": 3,
+      "sha256": "11b160e7148724f0ecff591cda4914a26e0ed7940ca2e64c0191dd6630dc8aa5"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-25.json",
+      "records": 1,
+      "sha256": "abb40afff8fe716cc506f0edb72ef2762bde0f1bf9136e04c976e126a794da12"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-26.json",
+      "records": 2,
+      "sha256": "327c3e7edf8d10d01c2a48edc60db023cb261f86a7be524904cd2f50673a5665"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-27.json",
+      "records": 2,
+      "sha256": "0c649ad81ac52eb77cb2c8c778da71fb86e08d87e92a06447a0fb84def523866"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-28.json",
+      "records": 2,
+      "sha256": "b30b0368f130b1cdff38629ad9ca74b36ce838ac1dbb7783cc37f286f44ea1fa"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-29.json",
+      "records": 2,
+      "sha256": "e03d670b311658774bc9d3edaa7012139a561e864b89d8b236fae20b6ee239e2"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-30.json",
+      "records": 1,
+      "sha256": "b918859711ad046d7abac9f72f84fbeb958167ddf70e2e0ca1a295a02e4e1036"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-31.json",
+      "records": 1,
+      "sha256": "c434ae2d3810d7583034496d7c1f58243df7876a8bcb2535e88db5b3d158c750"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-32.json",
+      "records": 1,
+      "sha256": "ba240e247f9689ba1159e76fbe32dc0da303556a5e2632bb05a282f8496f958b"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-33.json",
+      "records": 1,
+      "sha256": "ab620c0bbbcd5452439c1fd1da093d6d5e61fa738e504898707e9cceced6fefd"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-34.json",
+      "records": 1,
+      "sha256": "aadaa7c51703e1bf33d2399e78ed16c7942be30d3ce879d470beb4d2ce53cc18"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-35.json",
+      "records": 1,
+      "sha256": "a4556e0ecad856dd13ef5b61dd684c57b43be5d04fd677714449d473794d75bf"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-36.json",
+      "records": 1,
+      "sha256": "6b6bbdc9e1cd6ac378c458fe3fd252fd9318cf2c96d5a9e9826b69462b92d39a"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-37.json",
+      "records": 1,
+      "sha256": "2871f74c17640e3bc43d8d64c6421d03fb83c96ba3698596d4b9da3c6c3c274e"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-38.json",
+      "records": 1,
+      "sha256": "7701534b65f981137a7eac8ac023f077f5d90aeb6ac35fd4b6a1267197e16bc0"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-39.json",
+      "records": 1,
+      "sha256": "8c390182874ef18caaeecca539de8822c647f9ad3736ecb6eb840e8bbca74f90"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-40.json",
+      "records": 1,
+      "sha256": "6257fd15b45c15538c2b06d882073f1fa749156a5280f7beaa35e80bda82fdcd"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-41.json",
+      "records": 1,
+      "sha256": "5b1072ed9a6c9006e7283d480bc6587e4b815173e18467e7243e55cc19e21d4d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-42.json",
+      "records": 1,
+      "sha256": "4d05c27e4a9837e8d4434e6c2c5d17c650dd7471da05202625136a3ad6bfe200"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-43.json",
+      "records": 1,
+      "sha256": "63a7419d74e0100d34b22e4e1f6351e54a50c765a97a005f6a46644a4c379beb"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-44.json",
+      "records": 1,
+      "sha256": "c3a79b76a5bfb471d169026dd07e4f41a09e2b0172c98b8354ed1e67b06475f1"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-45.json",
+      "records": 1,
+      "sha256": "0a1430eb9e5f3eb6029e2624c50fc1786d85a7af3e754df359cb8e430f31f373"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-institutes-batch-46.json",
+      "records": 1,
+      "sha256": "95bbb6eae35421b2e41ab5a15530214e11d5c835e4ba57c88d58c4c3dea41143"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-1.json",
+      "records": 1,
+      "sha256": "97de49e206d0f6639373b07e1a102963df16de0e1c90dae4fbfe0670d2537509"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-2.json",
+      "records": 5,
+      "sha256": "9d6fe57aebf7132481f828d0b60ed5270530d61262220955243b1642b4134d6f"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-3.json",
+      "records": 5,
+      "sha256": "0042f8a69ee701f294b94869ab4b13699aa04e7a1f6e7d02ed3e55e5aa76b2b9"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-4.json",
+      "records": 6,
+      "sha256": "f52a78b6864e2837a0e9e2affb5ef45ce63477a0a00e8b0f8bd99f390a3a9cd3"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-5.json",
+      "records": 2,
+      "sha256": "e04d4e9cd291fc8b1df7fcc0969df2f20c8d49199dcbbdf9a1ca4e74d41de9df"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-6.json",
+      "records": 11,
+      "sha256": "0217efb19614d7d5725f10a69e49a6ecfca2832447d3ccac0a1090dbd1841e3d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-7.json",
+      "records": 6,
+      "sha256": "7bfc1cfb2a3cd9bca0e75ef8771ca3e7d9e91e200099f9b25b835116cc12f3de"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-8.json",
+      "records": 7,
+      "sha256": "d94e69b043ee1cfa40bc2320191a57cdcbf68a51dcfa2a082714b8dc245105f1"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-9.json",
+      "records": 6,
+      "sha256": "824f1531e0cd01b6f572353c8cb51108bf26b8711ef1d27ba50e65b22823deaf"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-design-batch-10.json",
+      "records": 5,
+      "sha256": "06115bf329a19697c5226057e3a2a643fe409a50ec2874f4a271750644e6558c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-fddi-institutes-batch-1.json",
+      "records": 12,
+      "sha256": "9187ab415be7568af7ea292951ccef1a0e94bf6a3048aa49c798991e7c285a61"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-1.json",
+      "records": 20,
+      "sha256": "bd3fd30fc8d30eb7e0029e6b8fda29beb79dc44542bcc3cde75f9d9bc74e44df"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-2.json",
+      "records": 41,
+      "sha256": "4e713fed1945e9dde5202317853df9b59034f4d0325a49e28fa944df7b485888"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-3.json",
+      "records": 40,
+      "sha256": "6b4082304a79ca8b29c6e7aef0a47cd60fecb26deae10d6e9bc03600841888f4"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-4.json",
+      "records": 40,
+      "sha256": "ce23408dcb9888c104fe14709757197e4980227a7933c0b4d00802e549ac682e"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-5.json",
+      "records": 40,
+      "sha256": "19708f175988ee42c428c7c177087646dfd89995d7488c0ae02927d33c4c2e68"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-6.json",
+      "records": 40,
+      "sha256": "f8dc5ceab2ffb2fe4e31173e9a9898b62e80d5e737c3a20fdb4b9c1ff12215d9"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-7.json",
+      "records": 40,
+      "sha256": "6d3e8070c8544611f4938c2dcce00ff4982278c366d4b43be67746241972123e"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-8.json",
+      "records": 40,
+      "sha256": "f91a7beaa61423efc2f17756220f465e062ad69c13db742c8e4d41dda19a5148"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "records": 40,
+      "sha256": "d4ccc65a21c357b0e3136d79abec06139f5732760e15ca15dfaad55751388db8"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "records": 40,
+      "sha256": "4cb0e3dd0cdac843976fd7ec7d80cdfa6287a89b1dc8d9ee406d85165bb2767d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-11.json",
+      "records": 40,
+      "sha256": "98141dcf83447f0ba4139f63c006d5f8319cf41f3d44be00f9183cfcca4821ce"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-12.json",
+      "records": 20,
+      "sha256": "4e6b1f3c23687e2a7c6c7e6179750d32b19da048b79dc29948813a9427fb37a2"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-13-canonical-migrations.json",
+      "records": 4,
+      "sha256": "cd864f0e3dfaf00f260d256f78b992749b4bd0fdd4641a548cb9eb44c39a9d8c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-law-colleges-batch-1.json",
+      "records": 38,
+      "sha256": "01770e6744d50b2e7a88af4530bdaaf50822f10202038bd3a040c84a3089fbd3"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-law-colleges-batch-2.json",
+      "records": 36,
+      "sha256": "8294fec3a03f70f63dc997927da18f44d6ba67941b406bcf0115cea934c9895d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-law-colleges-batch-3-tamil-nadu.json",
+      "records": 27,
+      "sha256": "426a3b045e7edaa5ca2b08ef0463a9b1f54c12f2583b8795466a2c75c3a92e2d"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-law-colleges-batch-3.json",
+      "records": 14,
+      "sha256": "ea01ff133bd0e7839dba8f0f9858c3ca7caf3d3c834818d9c8f567717906adf8"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-1.json",
+      "records": 40,
+      "sha256": "d3ea7f622fd2d6c791177c57507bb9922e5ed484bb805bc2911efb976f75f816"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-2.json",
+      "records": 40,
+      "sha256": "8616edaf481b19adc499a5829dbee4fb45a5b530793e2344320b1e8720581664"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-3.json",
+      "records": 40,
+      "sha256": "9ddba9fbfa950e23b4907ed5ecb66fb750074e0f172f9b08d76a753b501d12c8"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-4.json",
+      "records": 40,
+      "sha256": "ca5f6ab620398939b345c1368a3c1bd9367d4583820b11a2059f5f5cd22167b2"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-5.json",
+      "records": 40,
+      "sha256": "c47286467fde75c2847808488366757621e12ef737f5e0427ac75520e4587c45"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-6.json",
+      "records": 40,
+      "sha256": "fa0d99b8b63c5d3a04caaf0b59b71cb9fc9367140e375e15cc070b4599780c1a"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "records": 40,
+      "sha256": "1d0c63f0eb631e9a1f515cae4411a11d83a2c2f0f63e2e3f666164301fdffd16"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-8.json",
+      "records": 40,
+      "sha256": "8dd7680618afa402934b46018c42dbd2f2e48fddb9549637e499f601eb4a1cec"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-9.json",
+      "records": 40,
+      "sha256": "70d0e3ecccb7532c6be133fbacb988e05a4dca835ecffae76696588f6aca56d5"
+    }
+  ]
+}

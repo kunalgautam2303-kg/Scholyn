@@ -13,7 +13,7 @@ const CATEGORY_SEGMENTS = {
 };
 
 const [registryRows, coverage, policy] = await Promise.all([
-  readJson(path.join(ROOT, 'data/aishe/search-index.json')),
+  readJson(path.join(ROOT, 'data/registry/aishe/search-index.json')),
   readJson(path.join(OUTPUT_DIR, 'data/phase1-institution-coverage.json')),
   readJson(path.join(ROOT, 'data/phase1-institution-catalog-policy.json'))
 ]);

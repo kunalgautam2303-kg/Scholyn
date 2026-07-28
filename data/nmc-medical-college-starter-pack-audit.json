@@ -4,13 +4,13 @@
   "coverageType": "nmc-medical-college-starter-pack-1",
   "targetCountReference": "20 medical college registry records for public discovery expansion.",
   "coverageRule": "Index-first registry publication is allowed, but records remain source-limited until current NMC recognition, seat intake, affiliation, admissions, counselling, hospital and fee details are verified from official sources.",
-  "sourceFiles": ["data/institution-overrides-medical-colleges-batch-1.json"],
+  "sourceFiles": ["data/archive/institution-batches/institution-overrides-medical-colleges-batch-1.json"],
   "registryCount": 20,
   "publicationStatus": "public-indexable-source-limited",
   "caution": "This is a medical-college registry starter pack, not final verified medical counselling data. Students must verify recognition, course availability, intake, state/all-India counselling route, fees and bond rules from official NMC/MCC/state counselling and college sources before applying.",
   "nextVerificationWork": [
     "Run scripts/validate-institution-data.mjs to check ids, source URLs and duplicate names.",
-    "Regenerate data/universities.json and data/institution-coverage-report.json through npm run data:universities.",
+    "Regenerate data/generated/institutions/universities.json and data/generated/institutions/coverage-report.json through npm run data:universities.",
     "Cross-check every record against the current NMC College and Course Search and state counselling authority sources.",
     "Add official college, affiliation, MCC/state counselling, seat matrix and fee-source links before approved status."
   ]

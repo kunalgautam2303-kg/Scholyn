@@ -5,7 +5,7 @@
   "targetCountReference": "30 state private university registry records across Madhya Pradesh, Maharashtra and Karnataka.",
   "coverageRule": "Index-first registry publication is allowed for these records, but every record remains source-limited until current UGC listing, statutory status, official website, active campuses, programmes, admissions, fees, accreditation, seats and outcome-source details are verified.",
   "sourceFiles": [
-    "data/institution-overrides-private-universities-batch-2.json"
+    "data/archive/institution-batches/institution-overrides-private-universities-batch-2.json"
   ],
   "coveredIds": [
     "rabindranath-tagore-university",
@@ -44,7 +44,7 @@
   "caution": "This is a registry expansion pack, not final verified counselling or admissions data. Private university status can change through UGC/state notifications and compliance action; records must remain source-limited until checked against current official UGC/state sources.",
   "nextVerificationWork": [
     "Run scripts/validate-institution-data.mjs to detect invalid ids and duplicate public names.",
-    "Regenerate data/universities.json and data/institution-coverage-report.json through npm run data:universities.",
+    "Regenerate data/generated/institutions/universities.json and data/generated/institutions/coverage-report.json through npm run data:universities.",
     "Cross-check every university against the current UGC private university list and relevant state Act/notification.",
     "Confirm current official website, admissions pages, fee pages, programme lists, accreditation and approval links.",
     "Continue private university pack 3 with remaining Karnataka, Tamil Nadu, Chhattisgarh, Odisha and northeastern institutions."
