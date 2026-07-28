@@ -10,13 +10,15 @@ if (!declaration) {
   throw new Error('Course candidate builder is missing the GENERIC_LABELS declaration.');
 }
 
-const insertionPoint = "const rejected = [];\n";
-if (!source.includes(insertionPoint)) {
+const insertionPattern = /const rejected = \[\];\r?\n/;
+const insertionPoint = source.match(insertionPattern)?.[0];
+
+if (!insertionPoint) {
   throw new Error('Course candidate builder initialization anchor was not found.');
 }
 
 const correctedSource = source
   .replace(declarationPattern, '')
-  .replace(insertionPoint, `${insertionPoint}\n${declaration}\n`);
+  .replace(insertionPattern, `${insertionPoint}\n${declaration}\n`);
 
 await import(`data:text/javascript;base64,${Buffer.from(correctedSource).toString('base64')}`);
