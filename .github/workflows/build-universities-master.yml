@@ -1,4 +1,4 @@
-name: Build universities master data
+name: Build canonical institution data
 
 on:
   workflow_dispatch:
@@ -6,24 +6,20 @@ on:
     branches:
       - main
     paths:
-      - "data/institution-overrides*.json"
+      - "data/institutions/**"
+      - "data/registry/aishe/**"
+      - "data/staging/institutions/**"
+      - "data/generated/institutions/**"
+      - "data/archive/institution-batches/**"
       - "assets/js/university-directory.js"
       - "assets/js/university-source-transparency.js"
       - "assets/js/university-detail-fallback.js"
+      - "assets/js/institution-data-loader.js"
       - "universities/index.html"
       - "universities/details.html"
-      - "scripts/build-universities-master.mjs"
-      - "scripts/report-institution-coverage.mjs"
-      - "scripts/institution-data-utils.mjs"
-      - "scripts/check-institution-build-freshness.mjs"
-      - "scripts/validate-institution-data.mjs"
-      - "scripts/check-deprecated-university-sources.mjs"
-      - "scripts/stage-generated-output.sh"
+      - "scripts/**"
       - "scripts/scholyn-seo/**"
-      - "tests/institution-data.test.mjs"
-      - "tests/institution-directory-sources.test.mjs"
-      - "tests/generated-output-staging.test.mjs"
-      - "tests/seo-system.test.mjs"
+      - "tests/**"
       - "package.json"
       - ".github/workflows/build-universities-master.yml"
 
