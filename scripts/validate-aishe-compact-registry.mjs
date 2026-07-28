@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const manifestPath = 'data/aishe/search-manifest.json';
-const indexPath = 'data/aishe/search-index.json';
+const manifestPath = 'data/registry/aishe/search-manifest.json';
+const indexPath = 'data/registry/aishe/search-index.json';
 const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
 const indexText = await fs.readFile(indexPath, 'utf8');
 const index = JSON.parse(indexText);

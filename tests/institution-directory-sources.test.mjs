@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 
-const medicalPackFiles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(number => `data/institution-overrides-medical-colleges-batch-${number}.json`);
+const medicalPackFiles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(number => `data/archive/institution-batches/institution-overrides-medical-colleges-batch-${number}.json`);
 const lawPackFiles = [
-  "data/institution-overrides-law-colleges-batch-1.json",
-  "data/institution-overrides-law-colleges-batch-2.json",
-  "data/institution-overrides-law-colleges-batch-3.json",
-  "data/institution-overrides-law-colleges-batch-3-tamil-nadu.json"
+  "data/archive/institution-batches/institution-overrides-law-colleges-batch-1.json",
+  "data/archive/institution-batches/institution-overrides-law-colleges-batch-2.json",
+  "data/archive/institution-batches/institution-overrides-law-colleges-batch-3.json",
+  "data/archive/institution-batches/institution-overrides-law-colleges-batch-3-tamil-nadu.json"
 ];
-const architecturePackFiles = ["data/institution-overrides-architecture-institutions-batch-1.json"];
+const architecturePackFiles = ["data/archive/institution-batches/institution-overrides-architecture-institutions-batch-1.json"];
 
 const medicalPackExpectations = new Map([
   [4, { "Madhya Pradesh": 13, Rajasthan: 15, Bihar: 7, Odisha: 5 }],
@@ -23,7 +23,7 @@ const medicalPackExpectations = new Map([
 
 for (const [packNumber, expectedStateCounts] of medicalPackExpectations) {
   test(`NMC medical college pack ${packNumber} adds 40 unique source-limited records`, async () => {
-    const pack = await readJson(`data/institution-overrides-medical-colleges-batch-${packNumber}.json`);
+    const pack = await readJson(`data/archive/institution-batches/institution-overrides-medical-colleges-batch-${packNumber}.json`);
     const records = pack.universities || [];
     const ids = records.map(record => record.id);
     const stateCounts = records.reduce((counts, record) => {
@@ -44,7 +44,7 @@ for (const [packNumber, expectedStateCounts] of medicalPackExpectations) {
   });
 
   test(`source-limited medical pack ${packNumber} does not make volatile claims`, async () => {
-    const text = await fs.readFile(`data/institution-overrides-medical-colleges-batch-${packNumber}.json`, "utf8");
+    const text = await fs.readFile(`data/archive/institution-batches/institution-overrides-medical-colleges-batch-${packNumber}.json`, "utf8");
     const prohibitedKeys = [
       "seatCount",
       "approvedIntake",
@@ -62,8 +62,8 @@ for (const [packNumber, expectedStateCounts] of medicalPackExpectations) {
 }
 
 test("BCI law college pack 3 adds 40 source-limited public records", async () => {
-  const primary = await readJson("data/institution-overrides-law-colleges-batch-3.json");
-  const tamilNadu = await readJson("data/institution-overrides-law-colleges-batch-3-tamil-nadu.json");
+  const primary = await readJson("data/archive/institution-batches/institution-overrides-law-colleges-batch-3.json");
+  const tamilNadu = await readJson("data/archive/institution-batches/institution-overrides-law-colleges-batch-3-tamil-nadu.json");
   const combined = [...(primary.universities || []), ...(tamilNadu.universities || [])];
   const publicRecords = combined.filter(record => record.indexable !== false);
   const ids = publicRecords.map(record => record.id);
@@ -80,7 +80,7 @@ test("BCI law college pack 3 adds 40 source-limited public records", async () =>
 });
 
 test("legacy combined Chennai law college is non-public and points to both current campuses", async () => {
-  const pack = await readJson("data/institution-overrides-law-colleges-batch-3.json");
+  const pack = await readJson("data/archive/institution-batches/institution-overrides-law-colleges-batch-3.json");
   const legacy = (pack.universities || []).find(record => record.id === "dr-ambedkar-government-law-college-chennai");
 
   assert.ok(legacy);
@@ -94,8 +94,8 @@ test("legacy combined Chennai law college is non-public and points to both curre
 
 test("source-limited law pack 3 does not make volatile claims", async () => {
   const texts = await Promise.all([
-    fs.readFile("data/institution-overrides-law-colleges-batch-3.json", "utf8"),
-    fs.readFile("data/institution-overrides-law-colleges-batch-3-tamil-nadu.json", "utf8")
+    fs.readFile("data/archive/institution-batches/institution-overrides-law-colleges-batch-3.json", "utf8"),
+    fs.readFile("data/archive/institution-batches/institution-overrides-law-colleges-batch-3-tamil-nadu.json", "utf8")
   ]);
   const text = texts.join("\n");
   const prohibitedKeys = ["seatCount", "approvedIntake", "annualFee", "approvalStatus", "recognitionStatus", "ranking", "placementRate"];
@@ -179,18 +179,19 @@ test("directory pages load transparent source labels after the base directory sc
   assert.match(detailHtml, /university-source-transparency\.js[\s\S]*university-detail-fallback\.js/);
 });
 
-test("directory labels regulator fallbacks and detail fallback covers current specialist packs", async () => {
+test("directory labels regulator sources and loads canonical specialist records", async () => {
   const transparency = await fs.readFile("assets/js/university-source-transparency.js", "utf8");
   const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
+  const loader = await fs.readFile("assets/js/institution-data-loader.js", "utf8");
 
   assert.match(transparency, /\["nmc\.org\.in", "NMC Registry"\]/);
   assert.match(transparency, /\["ecoa\.in", "COA Approved Institutions"\]/);
   assert.match(transparency, /officialIsRegistryFallback/);
   assert.match(transparency, /Source & Verification/);
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-medical-colleges-batch", 10\)/);
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-law-colleges-batch", 3\)/);
-  assert.match(fallback, /institution-overrides-law-colleges-batch-3-tamil-nadu\.json/);
-  assert.match(fallback, /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 1\)/);
+  assert.match(loader, /institutionId/);
+  assert.match(loader, /verification\.json/);
+  assert.match(fallback, /ScholynInstitutionData/);
+  assert.doesNotMatch(fallback, /institution-overrides/);
 });
 
 async function readJson(fileName) {

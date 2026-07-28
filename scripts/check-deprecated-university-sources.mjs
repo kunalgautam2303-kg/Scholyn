@@ -45,7 +45,7 @@ scanDirectory(rootDir);
 if (hits.length) {
   console.error("Deprecated university source references found:");
   hits.forEach(hit => console.error(`- ${hit.file}:${hit.line} contains ${hit.pattern}`));
-  console.error("Use data/universities.json only. Internal-only records should remain inside internalOnlyUniversities in the generated master file.");
+  console.error("Use data/generated/institutions/universities.json only. Internal-only records should remain inside internalOnlyUniversities in the generated master file.");
   process.exit(1);
 }
 

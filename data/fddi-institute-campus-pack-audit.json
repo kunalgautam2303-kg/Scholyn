@@ -4,13 +4,13 @@
   "coverageType": "fddi-institute-campus-pack-1",
   "targetCountReference": "12 FDDI campus registry records.",
   "coverageRule": "Index-first registry publication is allowed, but records remain source-limited until current FDDI campus status, admissions, programmes, seat structure, fees and official notices are verified.",
-  "sourceFiles": ["data/institution-overrides-fddi-institutes-batch-1.json"],
+  "sourceFiles": ["data/archive/institution-batches/institution-overrides-fddi-institutes-batch-1.json"],
   "registryCount": 12,
   "publicationStatus": "public-indexable-source-limited",
   "caution": "This is a registry expansion pack, not final verified admissions data. Campus status, current programmes and seats must be checked from current FDDI official sources before approved publication.",
   "nextVerificationWork": [
     "Run scripts/validate-institution-data.mjs to check ids, source URLs and duplicate names.",
-    "Regenerate data/universities.json and data/institution-coverage-report.json through npm run data:universities.",
+    "Regenerate data/generated/institutions/universities.json and data/generated/institutions/coverage-report.json through npm run data:universities.",
     "Confirm current FDDI campus list, programmes, seat structure, admission test route and fee links from official sources."
   ]
 }

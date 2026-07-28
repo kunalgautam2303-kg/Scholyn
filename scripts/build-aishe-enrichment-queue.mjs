@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const universitiesPath = 'data/universities.json';
-const aisheManifestPath = 'data/aishe/search-manifest.json';
-const aisheIndexPath = 'data/aishe/search-index.json';
-const outputPath = 'data/aishe/enrichment-queue.json';
+const universitiesPath = 'data/generated/institutions/universities.json';
+const aisheManifestPath = 'data/registry/aishe/search-manifest.json';
+const aisheIndexPath = 'data/registry/aishe/search-index.json';
+const outputPath = 'data/staging/institutions/aishe-enrichment-queue.json';
 
 const [universityPayload, manifest, aisheRows] = await Promise.all([
   readJson(universitiesPath),

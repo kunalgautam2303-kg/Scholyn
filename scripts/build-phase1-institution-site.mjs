@@ -17,12 +17,12 @@ const CATEGORY_META = {
 };
 
 const [registryRows, websiteStatus, curatedMaster, policy, seoManifest, nationalEnrichmentSummary] = await Promise.all([
-  readJson('data/aishe/search-index.json'),
-  readJson('data/aishe/official-website-status-index.json'),
-  readJson('data/universities.json'),
+  readJson('data/registry/aishe/search-index.json'),
+  readJson('data/staging/institutions/official-website-status-index.json'),
+  readJson('data/generated/institutions/universities.json'),
   readJson('data/phase1-institution-catalog-policy.json'),
   readJsonIfExists('.seo/seo-manifest.json', { pages: [] }),
-  readJson('data/aishe/national-institution-enrichment-summary.json')
+  readJson('data/generated/institutions/national-enrichment-summary.json')
 ]);
 
 assert(Array.isArray(registryRows), 'AISHE search index must be an array.');

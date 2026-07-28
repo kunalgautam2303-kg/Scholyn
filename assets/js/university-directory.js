@@ -7,8 +7,6 @@ const universityState = {
     pageSize: 120
 };
 
-const universityDataFiles = ["../data/universities.json"];
-
 const universityExamRouteMap = {
     "aat": "jee-paper-2",
     "aiims nursing": "aiims-b-sc-nursing",
@@ -91,19 +89,12 @@ async function initializeUniversityDirectory() {
 }
 
 async function loadUniversityData() {
-    let lastError = null;
-
-    for (const file of universityDataFiles) {
-        try {
-            const response = await fetch(file, { cache: "no-store" });
-            if (!response.ok) throw new Error(`${file} failed with ${response.status}`);
-            return response.json();
-        } catch (error) {
-            lastError = error;
-        }
+    if (!window.ScholynInstitutionData?.load) {
+        throw new Error("Canonical institution data loader is unavailable.");
     }
-
-    throw lastError || new Error("University data could not be loaded.");
+    return window.ScholynInstitutionData.load({
+        baseUrl: "../data/institutions"
+    });
 }
 
 function normalizeUniversityData(data) {

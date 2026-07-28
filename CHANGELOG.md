@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-07-28
+
+### Canonical institution-domain migration
+
+- Replaced editable batch aggregation with one canonical reviewed file per institution data domain, joined exclusively through stable `institutionId` foreign keys.
+- Separated the audited AISHE registry, pending website and enrichment work, generated deployment artifacts and retired batch provenance into registry, staging, generated and archive layers.
+- Migrated all 1,645 curated source rows into 1,558 canonical identities while preserving exactly 1,417 public and 141 internal-only records.
+- Added an immutable legacy identifier map, SHA-256 source inventory, a complete migration report and 288 explicit conflict resolutions with zero unresolved conflicts.
+- Added stable-ID, foreign-key, official-source, changing-claim freshness, duplicate AISHE ID, missing-asset, layer-boundary, migration-parity and generated-integrity gates.
+- Updated browser and SEO loaders to reconstruct institution profiles from canonical domain files; registry-only AISHE values still cannot create or overwrite reviewed claims.
+- Preserved all retired batches in the read-only archive and retained exact pre-migration output parity. Deep official-source enrichment remains pending for 71,809 AISHE identities.
+
 ## 2026-07-13
 
 ### Phase 1 national institution coverage

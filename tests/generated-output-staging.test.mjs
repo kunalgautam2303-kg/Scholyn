@@ -12,13 +12,14 @@ test("generated-output staging succeeds when optional directories are missing", 
   const fixture = await createFixture();
 
   try {
-    await writeFile(path.join(fixture, "data", "universities.json"), '{"count":2}\n');
-    await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":2}\n');
-    await writeFile(path.join(fixture, "data", "aishe", "enrichment-queue.json"), '{"matched":["updated"]}\n');
-    await writeFile(path.join(fixture, "data", "aishe", "official-website-status-index.json"), '{"rows":["updated"]}\n');
-    await writeFile(path.join(fixture, "data", "aishe", "official-website-verification-summary.json"), '{"count":2}\n');
-    await writeFile(path.join(fixture, "data", "aishe", "national-institution-enrichment-index.json"), '{"rows":["updated"]}\n');
-    await writeFile(path.join(fixture, "data", "aishe", "national-institution-enrichment-summary.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, "data", "generated", "institutions", "universities.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, "data", "generated", "institutions", "search-index.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, "data", "generated", "institutions", "coverage-report.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, "data", "staging", "institutions", "aishe-enrichment-queue.json"), '{"matched":["updated"]}\n');
+    await writeFile(path.join(fixture, "data", "staging", "institutions", "official-website-status-index.json"), '{"rows":["updated"]}\n');
+    await writeFile(path.join(fixture, "data", "staging", "institutions", "official-website-verification-summary.json"), '{"count":2}\n');
+    await writeFile(path.join(fixture, "data", "generated", "institutions", "national-enrichment-index.json"), '{"rows":["updated"]}\n');
+    await writeFile(path.join(fixture, "data", "generated", "institutions", "national-enrichment-summary.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":["updated"]}\n');
     await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex>updated</sitemapindex>\n");
 
@@ -27,13 +28,14 @@ test("generated-output staging succeeds when optional directories are missing", 
 
     assert.deepEqual(staged, [
       ".seo/seo-manifest.json",
-      "data/aishe/enrichment-queue.json",
-      "data/aishe/national-institution-enrichment-index.json",
-      "data/aishe/national-institution-enrichment-summary.json",
-      "data/aishe/official-website-status-index.json",
-      "data/aishe/official-website-verification-summary.json",
-      "data/institution-coverage-report.json",
-      "data/universities.json",
+      "data/generated/institutions/coverage-report.json",
+      "data/generated/institutions/national-enrichment-index.json",
+      "data/generated/institutions/national-enrichment-summary.json",
+      "data/generated/institutions/search-index.json",
+      "data/generated/institutions/universities.json",
+      "data/staging/institutions/aishe-enrichment-queue.json",
+      "data/staging/institutions/official-website-status-index.json",
+      "data/staging/institutions/official-website-verification-summary.json",
       "sitemap.xml"
     ]);
   } finally {
@@ -62,17 +64,19 @@ test("generated-output staging captures deleted generated directories and sitema
 
 async function createFixture({ includeGeneratedDirectory = false } = {}) {
   const fixture = await mkdtemp(path.join(os.tmpdir(), "scholyn-generated-stage-"));
-  await mkdir(path.join(fixture, "data", "aishe"), { recursive: true });
+  await mkdir(path.join(fixture, "data", "generated", "institutions"), { recursive: true });
+  await mkdir(path.join(fixture, "data", "staging", "institutions"), { recursive: true });
   await mkdir(path.join(fixture, ".seo"), { recursive: true });
   await mkdir(path.join(fixture, "scripts"), { recursive: true });
   await copyFile(stagingScript, path.join(fixture, "scripts", "stage-generated-output.sh"));
-  await writeFile(path.join(fixture, "data", "universities.json"), '{"count":1}\n');
-  await writeFile(path.join(fixture, "data", "institution-coverage-report.json"), '{"count":1}\n');
-  await writeFile(path.join(fixture, "data", "aishe", "enrichment-queue.json"), '{"matched":[]}\n');
-  await writeFile(path.join(fixture, "data", "aishe", "official-website-status-index.json"), '{"rows":[]}\n');
-  await writeFile(path.join(fixture, "data", "aishe", "official-website-verification-summary.json"), '{"count":1}\n');
-  await writeFile(path.join(fixture, "data", "aishe", "national-institution-enrichment-index.json"), '{"rows":[]}\n');
-  await writeFile(path.join(fixture, "data", "aishe", "national-institution-enrichment-summary.json"), '{"count":1}\n');
+  await writeFile(path.join(fixture, "data", "generated", "institutions", "universities.json"), '{"count":1}\n');
+  await writeFile(path.join(fixture, "data", "generated", "institutions", "search-index.json"), '{"count":1}\n');
+  await writeFile(path.join(fixture, "data", "generated", "institutions", "coverage-report.json"), '{"count":1}\n');
+  await writeFile(path.join(fixture, "data", "staging", "institutions", "aishe-enrichment-queue.json"), '{"matched":[]}\n');
+  await writeFile(path.join(fixture, "data", "staging", "institutions", "official-website-status-index.json"), '{"rows":[]}\n');
+  await writeFile(path.join(fixture, "data", "staging", "institutions", "official-website-verification-summary.json"), '{"count":1}\n');
+  await writeFile(path.join(fixture, "data", "generated", "institutions", "national-enrichment-index.json"), '{"rows":[]}\n');
+  await writeFile(path.join(fixture, "data", "generated", "institutions", "national-enrichment-summary.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":[]}\n');
   await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex></sitemapindex>\n");
 

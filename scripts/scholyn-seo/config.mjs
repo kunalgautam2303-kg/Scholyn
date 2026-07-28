@@ -65,7 +65,7 @@ export const SEO_CONFIG = {
     },
     universities: {
       prefix: '/universities',
-      files: ['universities.json'],
+      files: [],
       listKeys: ['universities', 'items', 'records', 'data'],
       minWordCount: 1200,
       requiredSections: ['overview', 'coursesOffered', 'eligibility', 'admissions', 'examsAccepted', 'fees', 'scholarships', 'location', 'accreditation', 'placements', 'facilities', 'comparisons', 'faqs', 'officialLinks']

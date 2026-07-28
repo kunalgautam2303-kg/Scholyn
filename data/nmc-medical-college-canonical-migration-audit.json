@@ -2,9 +2,9 @@
   "status": "canonical-duplicate-remediation",
   "reviewedAt": "2026-07-10",
   "sourceFiles": [
-    "data/institution-overrides-medical-colleges-batch-8.json",
-    "data/institution-overrides-medical-colleges-batch-11.json",
-    "data/institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+    "data/archive/institution-batches/institution-overrides-medical-colleges-batch-8.json",
+    "data/archive/institution-batches/institution-overrides-medical-colleges-batch-11.json",
+    "data/archive/institution-batches/institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
   ],
   "duplicateCount": 4,
   "policy": "Keep one public canonical ID per institution. Preserve later source evidence, but retain conflicting duplicate slugs only as non-public migration markers with explicit replacement IDs.",

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const fullManifestPath = 'data/aishe/manifest.json';
-const compactManifestPath = 'data/aishe/search-manifest.json';
+const fullManifestPath = 'data/registry/aishe/manifest.json';
+const compactManifestPath = 'data/registry/aishe/search-manifest.json';
 const full = JSON.parse(await fs.readFile(fullManifestPath, 'utf8'));
 
 const compact = {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 
-const sourceFile = 'data/institution-overrides-institutes-batch-20.json';
+const sourceFile = 'data/archive/institution-batches/institution-overrides-institutes-batch-20.json';
 const auditFile = 'data/aiims-official-source-enrichment-pack-1-audit.json';
 const expectedIds = [
   'aiims-bhopal',
@@ -91,15 +91,19 @@ test('AIIMS enrichment audit preserves source-limited publication boundaries', a
   assert.equal(audit.publicationBoundary?.outcomesPublished, false);
 });
 
-test('runtime institution fallback covers institute batch 20 or later', async () => {
-  const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
-  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
-  assert.ok(match, 'Institute fallback batch family is missing');
-  assert.ok(Number(match[1]) >= 20, `Institute fallback stops at batch ${match[1]}`);
+test("runtime institution loading uses canonical domain joins", async () => {
+  const [loader, fallback] = await Promise.all([
+    fs.readFile("assets/js/institution-data-loader.js", "utf8"),
+    fs.readFile("assets/js/university-detail-fallback.js", "utf8")
+  ]);
+  assert.match(loader, /institutionId/);
+  assert.match(loader, /institutions\.json/);
+  assert.match(fallback, /ScholynInstitutionData/);
+  assert.doesNotMatch(fallback, /institution-overrides/);
 });
 
 test('regenerated AISHE enrichment queue recognizes completed AIIMS fields', async () => {
-  const queue = await readJson('data/aishe/enrichment-queue.json');
+  const queue = await readJson('data/staging/institutions/aishe-enrichment-queue.json');
   const matched = new Map((queue.matched || []).map(record => [record.curatedId, record]));
   const completedFields = [
     'officialWebsite',

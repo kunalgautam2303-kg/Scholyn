@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import test from "node:test";
 
 const packFiles = Array.from({ length: 9 }, (_, index) =>
-  `data/institution-overrides-architecture-institutions-batch-${index + 1}.json`
+  `data/archive/institution-batches/institution-overrides-architecture-institutions-batch-${index + 1}.json`
 );
 
 async function readJson(fileName) {
@@ -40,7 +40,7 @@ test("deterministic COA packs 2 through 9 cover serials 41 through 362 except tw
 
 test("COA completion audit matches generated source coverage", async () => {
   const audit = await readJson("data/coa-undergraduate-india-registry-completion-audit.json");
-  const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
+  const mapping = await readJson("data/institutions/legacy-id-map.json");
 
   assert.equal(audit.status, "identity-coverage-complete-source-limited");
   assert.equal(audit.scope?.sourceDirectoryRows, 362);
@@ -51,7 +51,9 @@ test("COA completion audit matches generated source coverage", async () => {
     audit.scope?.excludedNonIndiaRows?.map(row => row.serial),
     [65, 340]
   );
-  assert.match(fallback, /institution-overrides-architecture-institutions-batch-9\.json/);
+  assert.ok(mapping.mappings.some(item =>
+    item.sourceFiles.includes("data/archive/institution-batches/institution-overrides-architecture-institutions-batch-9.json")
+  ));
 });
 
 test("COA completion layer excludes volatile claims across all nine packs", async () => {

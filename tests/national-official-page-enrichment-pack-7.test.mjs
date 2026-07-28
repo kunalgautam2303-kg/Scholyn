@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 
-const sourceFile = 'data/institution-overrides-institutes-batch-28.json';
+const sourceFile = 'data/archive/institution-batches/institution-overrides-institutes-batch-28.json';
 const auditFile = 'data/national-official-page-enrichment-pack-7-audit.json';
 const expectedIds = [
   'binod-bihari-mahto-koyalanchal-university',
@@ -105,9 +105,13 @@ test('pack 7 audit preserves registry and publication boundaries', async () => {
   assert.ok(audit.activeSourceExceptions.some(item => item.institution.includes('Cooch Behar')));
 });
 
-test('runtime institution fallback covers institute batch 28', async () => {
-  const fallback = await fs.readFile('assets/js/university-detail-fallback.js', 'utf8');
-  const match = fallback.match(/addBatchFiles\(files, "institution-overrides-institutes-batch", (\d+)\)/);
-  assert.ok(match);
-  assert.ok(Number(match[1]) >= 28);
+test("runtime institution loading uses canonical domain joins", async () => {
+  const [loader, fallback] = await Promise.all([
+    fs.readFile("assets/js/institution-data-loader.js", "utf8"),
+    fs.readFile("assets/js/university-detail-fallback.js", "utf8")
+  ]);
+  assert.match(loader, /institutionId/);
+  assert.match(loader, /institutions\.json/);
+  assert.match(fallback, /ScholynInstitutionData/);
+  assert.doesNotMatch(fallback, /institution-overrides/);
 });

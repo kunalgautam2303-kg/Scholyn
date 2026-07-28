@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 
-const manifestPath = 'data/aishe/search-manifest.json';
-const sourceIndexPath = 'data/aishe/search-index.json';
-const statusIndexPath = 'data/aishe/official-website-status-index.json';
-const summaryPath = 'data/aishe/official-website-verification-summary.json';
+const manifestPath = 'data/registry/aishe/search-manifest.json';
+const sourceIndexPath = 'data/registry/aishe/search-index.json';
+const statusIndexPath = 'data/staging/institutions/official-website-status-index.json';
+const summaryPath = 'data/staging/institutions/official-website-verification-summary.json';
 
 async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));

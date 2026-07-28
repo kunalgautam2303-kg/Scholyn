@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const universitiesPath = 'data/universities.json';
+const universitiesPath = 'data/generated/institutions/universities.json';
 const candidatesPath = 'data/course-candidates.json';
 const summaryPath = 'data/course-candidate-summary.json';
 const universityPayload = JSON.parse(await fs.readFile(universitiesPath, 'utf8'));

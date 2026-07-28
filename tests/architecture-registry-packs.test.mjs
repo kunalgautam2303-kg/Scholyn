@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import test from "node:test";
 
 const packFiles = [1, 2, 3, 4, 5, 6, 7].map(number =>
-  `data/institution-overrides-architecture-institutions-batch-${number}.json`
+  `data/archive/institution-batches/institution-overrides-architecture-institutions-batch-${number}.json`
 );
 const seedFiles = [2, 3, 4, 5, 6, 7].map(number =>
   `data/coa-architecture-directory-pack-${number}-seed.json`
@@ -121,8 +121,8 @@ test("COA materializer inputs and supplemental affiliation controls are auditabl
 
   assert.equal(config.meta?.sourceLastUpdated, "2026-07-09");
   assert.match(config.meta?.sourceRegistryUrl || "", /ecoa\.in/);
-  assert.equal(packageJson.scripts?.["data:materialize"], "node scripts/materialize-coa-architecture-packs.mjs");
-  assert.match(packageJson.scripts?.["data:validate"] || "", /npm run data:materialize/);
+  assert.equal(packageJson.scripts?.["data:legacy:materialize"], "node scripts/materialize-coa-architecture-packs.mjs");
+  assert.doesNotMatch(packageJson.scripts?.["data:validate"] || "", /materialize/);
   assert.match(materializer, /coaDirectorySerial/);
   assert.match(materializer, /coa-architecture-directory-affiliations-pack/);
   assert.equal(pack7Config.affiliations?.ANNA, "Anna University, Chennai");
@@ -136,18 +136,15 @@ test("COA materializer inputs and supplemental affiliation controls are auditabl
   }
 });
 
-test("runtime detail fallback covers COA architecture packs 1 through 7", async () => {
-  const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
-  assert.match(
-    fallback,
-    /addBatchFiles\(files, "institution-overrides-architecture-institutions-batch", 1\)/
-  );
-  for (const packNumber of [2, 3, 4, 5, 6, 7]) {
-    assert.match(
-      fallback,
-      new RegExp(`institution-overrides-architecture-institutions-batch-${packNumber}\\.json`)
-    );
-  }
+test("runtime institution loading uses canonical domain joins", async () => {
+  const [loader, fallback] = await Promise.all([
+    fs.readFile("assets/js/institution-data-loader.js", "utf8"),
+    fs.readFile("assets/js/university-detail-fallback.js", "utf8")
+  ]);
+  assert.match(loader, /institutionId/);
+  assert.match(loader, /institutions\.json/);
+  assert.match(fallback, /ScholynInstitutionData/);
+  assert.doesNotMatch(fallback, /institution-overrides/);
 });
 
 async function readJson(fileName) {

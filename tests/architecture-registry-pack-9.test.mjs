@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import test from "node:test";
 
 const packFiles = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(number =>
-  `data/institution-overrides-architecture-institutions-batch-${number}.json`
+  `data/archive/institution-batches/institution-overrides-architecture-institutions-batch-${number}.json`
 );
 const pack9File = packFiles.at(-1);
 
@@ -80,15 +80,17 @@ test("pack 9 remains source-limited and excludes volatile claims", async () => {
   }
 });
 
-test("pack 9 seed, affiliation controls and runtime fallback are wired", async () => {
+test("pack 9 seed, affiliation controls and canonical migration are wired", async () => {
   const seed = await readJson("data/coa-architecture-directory-pack-9-seed.json");
   const controls = await readJson("data/coa-architecture-directory-affiliations-pack-9.json");
-  const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
+  const mapping = await readJson("data/institutions/legacy-id-map.json");
 
   assert.equal((seed.rows || []).length, 40);
   assert.deepEqual(seed.excludedDirectorySerials, [340]);
   assert.equal(controls.affiliations?.IITR, "Indian Institute of Technology Roorkee");
   assert.equal(controls.affiliations?.IITKGP, "Indian Institute of Technology Kharagpur");
   assert.equal(controls.affiliations?.JADAVPUR, "Jadavpur University");
-  assert.match(fallback, /institution-overrides-architecture-institutions-batch-9\.json/);
+  assert.ok(mapping.mappings.some(item =>
+    item.sourceFiles.includes("data/archive/institution-batches/institution-overrides-architecture-institutions-batch-9.json")
+  ));
 });

@@ -36,15 +36,15 @@ The earlier supplied AISHE 2023–24 comparison snapshot—1,289 universities, 4
 
 ## Production files
 
-- `data/aishe/search-manifest.json` — source, counts, schema, discrepancies and search/performance controls.
-- `data/aishe/search-index.json` — compact nationwide search rows.
-- `data/aishe/coverage-report.json` — readable snapshot audit.
-- `data/aishe/official-website-status-index.json` — one compact website-status row per AISHE identity.
-- `data/aishe/official-website-verification-summary.json` — website candidate, missing, invalid and blocked-link totals with operations previews.
+- `data/registry/aishe/search-manifest.json` — source, counts, schema, discrepancies and search/performance controls.
+- `data/registry/aishe/search-index.json` — compact nationwide search rows.
+- `data/registry/aishe/coverage-report.json` — readable snapshot audit.
+- `data/staging/institutions/official-website-status-index.json` — one compact website-status row per AISHE identity.
+- `data/staging/institutions/official-website-verification-summary.json` — website candidate, missing, invalid and blocked-link totals with operations previews.
 - `data/phase1-institution-catalog-policy.json` — Phase 1 merge precedence, sorting, clean-URL and publication controls.
 - `data/national-institution-enrichment-policy.json` — evidence-safe baseline and deep-review publication contract for all identities.
-- `data/aishe/national-institution-enrichment-index.json` — compact 71,841-row enrichment ledger generated during the protected build.
-- `data/aishe/national-institution-enrichment-summary.json` — nationwide coverage, evidence-tier, website-state and review-shard totals.
+- `data/generated/institutions/national-enrichment-index.json` — compact 71,841-row enrichment ledger generated during the protected build.
+- `data/generated/institutions/national-enrichment-summary.json` — nationwide coverage, evidence-tier, website-state and review-shard totals.
 - `assets/js/aishe-search-worker.js` — off-main-thread index and website-status loading with capped search.
 - `assets/js/aishe-registry-search.js` — search UI and routing to clean registry profiles.
 - `scripts/validate-phase1-institution-source.mjs` — validates all 71,841 codes, categories, website statuses and curated precedence.

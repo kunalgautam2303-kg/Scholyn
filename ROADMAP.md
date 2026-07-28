@@ -1,6 +1,6 @@
 # Scholyn Roadmap
 
-Last synchronized: 13 July 2026
+Last synchronized: 28 July 2026
 
 ## Current production candidate snapshot
 
@@ -42,6 +42,8 @@ Last synchronized: 13 July 2026
 - National, category and state directory hubs: generated and paginated at deployment
 - Institution sitemap shards: generated at deployment with a 25,000-URL maximum per shard; only indexable self-canonical profiles and hubs are included
 - Existing curated and reviewed records retain canonical and content precedence
+- Canonical per-domain source migration: complete with separate registry, staging, generated and archive layers
+- Legacy migration parity: 108 batches, 288 explicit conflict resolutions, zero unresolved conflicts
 
 Registry identity coverage and an AISHE-listed website are not equivalent to current programme, recognition, admission, fee, accreditation or outcome verification. Phase 1 pages publish basic identity and website-status context only.
 
@@ -107,6 +109,7 @@ Completed:
 - Duplicate public-identity controls
 - Institution-owned source transparency
 - Runtime detail fallback through institute batch 46
+- Runtime and SEO loaders join canonical domains exclusively through `institutionId`
 - National packs 1-24 as recorded in `data/india-institution-ingestion-backlog.json`
 - National pack 25: Indian Institute of Management Kashipur
 

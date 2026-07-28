@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import test from "node:test";
 
 const packFiles = [1, 2, 3, 4, 5, 6, 7, 8].map(number =>
-  `data/institution-overrides-architecture-institutions-batch-${number}.json`
+  `data/archive/institution-batches/institution-overrides-architecture-institutions-batch-${number}.json`
 );
 const pack8File = packFiles.at(-1);
 
@@ -82,14 +82,16 @@ test("pack 8 omits volatile approval and outcome claims", async () => {
   }
 });
 
-test("pack 8 seed, affiliation controls and runtime fallback are wired", async () => {
+test("pack 8 seed, affiliation controls and canonical migration are wired", async () => {
   const seed = await readJson("data/coa-architecture-directory-pack-8-seed.json");
   const controls = await readJson("data/coa-architecture-directory-affiliations-pack-8.json");
-  const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
+  const mapping = await readJson("data/institutions/legacy-id-map.json");
 
   assert.equal((seed.rows || []).length, 40);
   assert.equal(controls.affiliations?.JNAFAU, "Jawaharlal Nehru Architecture and Fine Arts University, Hyderabad");
   assert.equal(controls.idOverridesByCode?.TN66, "caad-chennai-academy-of-architecture-and-design-thiruvallur");
   assert.equal(controls.idOverridesByCode?.TN79, "caad-chennai-academy-of-architecture-and-design-chennai");
-  assert.match(fallback, /institution-overrides-architecture-institutions-batch-8\.json/);
+  assert.ok(mapping.mappings.some(item =>
+    item.sourceFiles.includes("data/archive/institution-batches/institution-overrides-architecture-institutions-batch-8.json")
+  ));
 });

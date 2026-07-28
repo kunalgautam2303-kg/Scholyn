@@ -3,10 +3,10 @@ import fs from "node:fs/promises";
 import test from "node:test";
 import { mergeInstitutionRecords, sortInstitutionSourceFiles } from "../scripts/institution-data-utils.mjs";
 
-const pack11File = "data/institution-overrides-medical-colleges-batch-11.json";
+const pack11File = "data/archive/institution-batches/institution-overrides-medical-colleges-batch-11.json";
 const medicalPackFiles = [
-  ...Array.from({ length: 12 }, (_, index) => `data/institution-overrides-medical-colleges-batch-${index + 1}.json`),
-  "data/institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
+  ...Array.from({ length: 12 }, (_, index) => `data/archive/institution-batches/institution-overrides-medical-colleges-batch-${index + 1}.json`),
+  "data/archive/institution-batches/institution-overrides-medical-colleges-batch-13-canonical-migrations.json"
 ].sort((first, second) => sortInstitutionSourceFiles(first.split("/").at(-1), second.split("/").at(-1)));
 
 async function readJson(fileName) {
@@ -84,9 +84,15 @@ test("effective public medical names resolve to one canonical ID across all acti
   assert.deepEqual(collisions, []);
 });
 
-test("runtime detail fallback loads medical pack 11", async () => {
-  const fallback = await fs.readFile("assets/js/university-detail-fallback.js", "utf8");
-  assert.match(fallback, /institution-overrides-medical-colleges-batch-11\.json/);
+test("runtime institution loading uses canonical domain joins", async () => {
+  const [loader, fallback] = await Promise.all([
+    fs.readFile("assets/js/institution-data-loader.js", "utf8"),
+    fs.readFile("assets/js/university-detail-fallback.js", "utf8")
+  ]);
+  assert.match(loader, /institutionId/);
+  assert.match(loader, /institutions\.json/);
+  assert.match(fallback, /ScholynInstitutionData/);
+  assert.doesNotMatch(fallback, /institution-overrides/);
 });
 
 function normalizeInstitutionName(value) {

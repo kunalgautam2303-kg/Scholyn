@@ -9,9 +9,9 @@ const EXPECTED_CATEGORIES = {
 };
 
 const [registryRows, websiteStatus, curatedMaster, policy] = await Promise.all([
-  readJson('data/aishe/search-index.json'),
-  readJson('data/aishe/official-website-status-index.json'),
-  readJson('data/universities.json'),
+  readJson('data/registry/aishe/search-index.json'),
+  readJson('data/staging/institutions/official-website-status-index.json'),
+  readJson('data/generated/institutions/universities.json'),
   readJson('data/phase1-institution-catalog-policy.json')
 ]);
 

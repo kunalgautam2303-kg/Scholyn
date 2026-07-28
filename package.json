@@ -4,8 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "data:materialize": "node scripts/materialize-coa-architecture-packs.mjs",
-    "data:validate": "npm run data:materialize && node scripts/validate-institution-data.mjs",
+    "data:legacy:materialize": "node scripts/materialize-coa-architecture-packs.mjs",
+    "data:institutions:migrate": "node scripts/migrate-institution-batches.mjs",
+    "data:institutions:validate": "node scripts/validate-institution-layers.mjs && node scripts/validate-institution-data.mjs && node scripts/validate-foreign-keys.mjs && node scripts/validate-official-sources.mjs && node scripts/detect-duplicate-institutions.mjs && node scripts/validate-institution-migration-parity.mjs",
+    "data:institutions:generate": "node scripts/build-institution-indexes.mjs && node scripts/report-institution-coverage.mjs",
+    "data:institutions:check": "node scripts/build-institution-indexes.mjs --check && node scripts/check-institution-build-freshness.mjs",
+    "data:validate": "npm run data:institutions:validate",
     "data:aishe:refresh": "node scripts/import-aishe-directory.mjs && node scripts/prepare-aishe-compact-registry.mjs && npm run data:aishe:validate",
     "data:aishe:validate": "node scripts/validate-aishe-compact-registry.mjs",
     "data:aishe:websites": "node scripts/build-aishe-official-website-status.mjs && node scripts/validate-aishe-official-website-status.mjs",
@@ -15,7 +19,7 @@
     "data:check-sources": "node scripts/check-deprecated-university-sources.mjs",
     "data:coverage": "node scripts/report-institution-coverage.mjs",
     "data:freshness": "node scripts/check-institution-build-freshness.mjs",
-    "data:universities": "npm run data:check-sources && npm run data:validate && node scripts/build-universities-master.mjs && npm run data:coverage && npm run data:freshness && npm run data:aishe:queue",
+    "data:universities": "npm run data:check-sources && npm run data:validate && npm run data:institutions:check && npm run data:coverage && npm run data:aishe:queue",
     "site:validate": "node scripts/validate-site.mjs",
     "site:syntax": "node scripts/validate-js-syntax.mjs",
     "seo:pages": "node scripts/scholyn-seo/generate-pages.mjs",
@@ -31,7 +35,7 @@
     "phase1:validate": "node scripts/validate-phase1-institution-site.mjs",
     "production:build": "npm run build && npm run phase1:build && npm run phase1:validate",
     "test": "node --test tests/*.test.mjs",
-    "build": "npm run data:aishe:validate && npm run data:phase1:validate && npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test",
+    "build": "npm run data:aishe:validate && npm run data:validate && npm run data:institutions:check && npm run data:phase1:validate && npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test",
     "data:aishe:national-enrichment": "node scripts/build-national-institution-enrichment-index.mjs && node scripts/validate-national-institution-enrichment-index.mjs"
   }
 }

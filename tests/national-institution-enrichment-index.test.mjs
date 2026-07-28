@@ -10,9 +10,9 @@ async function readJson(path) {
 
 test('national enrichment ledger covers every AISHE identity exactly once', async () => {
   const [registry, ledger, summary] = await Promise.all([
-    readJson('data/aishe/search-index.json'),
-    readJson('data/aishe/national-institution-enrichment-index.json'),
-    readJson('data/aishe/national-institution-enrichment-summary.json')
+    readJson('data/registry/aishe/search-index.json'),
+    readJson('data/generated/institutions/national-enrichment-index.json'),
+    readJson('data/generated/institutions/national-enrichment-summary.json')
   ]);
   assert.equal(registry.length, expectedTotal);
   assert.equal(ledger.rows.length, expectedTotal);
@@ -22,7 +22,7 @@ test('national enrichment ledger covers every AISHE identity exactly once', asyn
 });
 
 test('every institution has evidence, website, review, traceability and next-action states', async () => {
-  const ledger = await readJson('data/aishe/national-institution-enrichment-index.json');
+  const ledger = await readJson('data/generated/institutions/national-enrichment-index.json');
   for (const row of ledger.rows) {
     assert.equal(row[1], 'complete');
     assert.ok(row[2]);
@@ -36,8 +36,8 @@ test('every institution has evidence, website, review, traceability and next-act
 
 test('national enrichment never converts pending evidence into unsupported claims', async () => {
   const [ledger, summary, policy] = await Promise.all([
-    readJson('data/aishe/national-institution-enrichment-index.json'),
-    readJson('data/aishe/national-institution-enrichment-summary.json'),
+    readJson('data/generated/institutions/national-enrichment-index.json'),
+    readJson('data/generated/institutions/national-enrichment-summary.json'),
     readJson('data/national-institution-enrichment-policy.json')
   ]);
   assert.equal(ledger.publicationControls.automaticProgrammeClaims, false);
@@ -51,8 +51,8 @@ test('national enrichment never converts pending evidence into unsupported claim
 
 test('nationwide enrichment preserves the existing UI design boundary', async () => {
   const [ledger, summary, policy] = await Promise.all([
-    readJson('data/aishe/national-institution-enrichment-index.json'),
-    readJson('data/aishe/national-institution-enrichment-summary.json'),
+    readJson('data/generated/institutions/national-enrichment-index.json'),
+    readJson('data/generated/institutions/national-enrichment-summary.json'),
     readJson('data/national-institution-enrichment-policy.json')
   ]);
   assert.equal(ledger.publicationControls.changesUiDesign, false);

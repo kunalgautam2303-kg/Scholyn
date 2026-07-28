@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 
-const manifestPath = 'data/aishe/search-manifest.json';
-const indexPath = 'data/aishe/search-index.json';
+const manifestPath = 'data/registry/aishe/search-manifest.json';
+const indexPath = 'data/registry/aishe/search-index.json';
 
 async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));

@@ -10,8 +10,8 @@
   "officialPageEnrichmentRecords": 45,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
-  "generatedWebsiteIndex": "data/aishe/official-website-status-index.json",
-  "generatedWebsiteSummary": "data/aishe/official-website-verification-summary.json",
+  "generatedWebsiteIndex": "data/staging/institutions/official-website-status-index.json",
+  "generatedWebsiteSummary": "data/staging/institutions/official-website-verification-summary.json",
   "websiteStatusCounts": {
     "safeCandidates": 61302,
     "singleHostCandidates": 47426,
@@ -38,7 +38,7 @@
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0
   },
-  "currentEnrichmentPack": "data/institution-overrides-institutes-batch-46.json",
+  "currentEnrichmentPack": "data/archive/institution-batches/institution-overrides-institutes-batch-46.json",
   "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-25-audit.json",
   "completedNationalPacks": [
     "data/national-official-page-enrichment-pack-1-audit.json",
@@ -152,8 +152,8 @@
     "policy": "data/national-institution-enrichment-policy.json",
     "generator": "scripts/build-national-institution-enrichment-index.mjs",
     "validator": "scripts/validate-national-institution-enrichment-index.mjs",
-    "generatedIndex": "data/aishe/national-institution-enrichment-index.json",
-    "generatedSummary": "data/aishe/national-institution-enrichment-summary.json",
+    "generatedIndex": "data/generated/institutions/national-enrichment-index.json",
+    "generatedSummary": "data/generated/institutions/national-enrichment-summary.json",
     "uiDesignChanged": false,
     "generatedCounts": {
       "baselineEnrichedIdentities": 71841,

@@ -1,113 +1,60 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+#!/usr/bin/env node
+import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import {
-  describeInstitutionSourceFile,
-  resolveStableGeneratedAt,
-  sortInstitutionSourceFiles
-} from "./institution-data-utils.mjs";
+  CANONICAL_DIR,
+  GENERATED_DIR,
+  STAGING_DIR
+} from "./institution-domain-config.mjs";
+import { resolveStableGeneratedAt } from "./institution-data-utils.mjs";
+import { loadCanonicalInstitutionData } from "./load-canonical-institutions.mjs";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const rootDir = path.resolve(__dirname, "..");
-const dataDir = path.join(rootDir, "data");
-const outputPath = path.join(dataDir, "institution-coverage-report.json");
-const masterPath = path.join(dataDir, "universities.json");
-
-const sourceFiles = readdirSync(dataDir)
-  .filter(fileName => /^institution-overrides.*\.json$/.test(fileName))
-  .sort(sortInstitutionSourceFiles);
-
-const sourceRecords = [];
-const sourceFileStats = [];
-const idSources = new Map();
-
-for (const fileName of sourceFiles) {
-  const filePath = path.join(dataDir, fileName);
-  const parsed = JSON.parse(readFileSync(filePath, "utf8"));
-  const records = Array.isArray(parsed.universities) ? parsed.universities : [];
-  const descriptor = describeInstitutionSourceFile(fileName);
-
-  sourceFileStats.push({
-    file: fileName,
-    count: records.length,
-    status: parsed.meta?.status || "unknown",
-    category: parsed.meta?.category || inferCategory(fileName),
-    sourceFamily: descriptor.family,
-    mergePriority: descriptor.priority,
-    batch: descriptor.batch
-  });
-
-  records.forEach(record => {
-    if (!record?.id) return;
-    sourceRecords.push({ ...record, sourceFile: fileName });
-    const sources = idSources.get(record.id) || [];
-    sources.push(fileName);
-    idSources.set(record.id, sources);
-  });
-}
-
-const master = existsSync(masterPath) ? JSON.parse(readFileSync(masterPath, "utf8")) : null;
-const previousReport = readExistingReport();
-const publicMasterRecords = Array.isArray(master?.universities) ? master.universities : [];
-const internalOnlyMasterRecords = Array.isArray(master?.internalOnlyUniversities) ? master.internalOnlyUniversities : [];
-const duplicateIds = Array.from(idSources.entries())
-  .filter(([, sources]) => new Set(sources).size > 1)
-  .map(([id, sources]) => ({ id, sources: Array.from(new Set(sources)).sort(sortInstitutionSourceFiles) }))
-  .sort((a, b) => a.id.localeCompare(b.id));
+const outputPath = path.join(GENERATED_DIR, "coverage-report.json");
+const loaded = await loadCanonicalInstitutionData();
+const migration = await readJson(path.join(STAGING_DIR, "migration-report.json"));
+const verification = await readJson(path.join(CANONICAL_DIR, "verification.json"));
+const previous = await readJsonIfExists(outputPath);
+const verifiedByDataset = countBy(
+  (verification?.verifications || []).filter(record => record.status === "verified"),
+  record => record.dataset
+);
+const totalByDataset = countBy(
+  verification?.verifications || [],
+  record => record.dataset
+);
 
 const report = {
   status: "active",
   generatedAt: "",
   generatedBy: "scripts/report-institution-coverage.mjs",
-  mergePolicy: master?.meta?.mergePolicy || "See scripts/institution-data-utils.mjs",
-  sourceFileCount: sourceFiles.length,
-  rawSourceRecordCount: sourceRecords.length,
-  uniqueSourceRecordCount: idSources.size,
-  publicMasterRecordCount: publicMasterRecords.length,
-  internalOnlyMasterRecordCount: internalOnlyMasterRecords.length,
-  duplicateIdCount: duplicateIds.length,
-  sourceFiles: sourceFileStats,
-  byState: countBy(publicMasterRecords, item => item.state || "Unknown"),
-  byType: countBy(publicMasterRecords, item => item.type || "Unknown"),
-  byCategory: countBy(publicMasterRecords, item => item.category || "Uncategorised"),
-  byReviewStatus: countBy(publicMasterRecords, item => item.reviewStatus || "unknown"),
-  byIndexableFlag: {
-    public: publicMasterRecords.length,
-    internalOnly: internalOnlyMasterRecords.length
+  sourceLayer: "data/institutions",
+  sourceFileCount: migration.sourceFileCount,
+  rawSourceRecordCount: migration.rawRecordCount,
+  uniqueSourceRecordCount: loaded.allInstitutions.length,
+  publicMasterRecordCount: loaded.publicInstitutions.length,
+  internalOnlyMasterRecordCount: loaded.internalOnlyInstitutions.length,
+  migrationConflictCount: migration.conflictCount,
+  unresolvedMigrationConflictCount: migration.unresolvedConflictCount,
+  byState: countBy(loaded.publicInstitutions, record => record.state || "Unknown"),
+  byType: countBy(loaded.publicInstitutions, record => record.type || "Unknown"),
+  byCategory: countBy(loaded.publicInstitutions, record => record.category || "Uncategorised"),
+  byReviewStatus: countBy(loaded.publicInstitutions, record => record.reviewStatus || "unknown"),
+  verification: {
+    totalByDataset,
+    verifiedByDataset
   },
-  duplicateIds,
   notes: [
-    "Counts are generated from curated institution override files and the generated master data file.",
-    "Public master records are eligible for public directory and sitemap use unless later blocked by SEO quality rules.",
-    "Internal-only records are preserved for coverage tracking but should not create public pages.",
-    "Source-limited records still need official programme, admission, fee, accreditation, seat and outcome-source enrichment.",
-    "Generic registry sources are merged before specialist institute and professional-college sources so richer specialist data is not overwritten by a later-numbered generic batch."
+    "Counts are generated from canonical domain files joined exclusively through institutionId.",
+    "AISHE registry identities remain outside the canonical reviewed layer.",
+    "A verified identity or website does not verify programmes, admissions, fees, accreditation, rankings, placements or outcomes.",
+    "Source-limited records remain public only under the existing evidence and publication safeguards."
   ]
 };
 
-report.generatedAt = resolveStableGeneratedAt(previousReport, report, ["generatedAt"]);
-writeReportIfChanged(report);
-console.log(`Generated data/institution-coverage-report.json with ${report.publicMasterRecordCount} public records and ${report.internalOnlyMasterRecordCount} internal-only records.`);
-
-function readExistingReport() {
-  if (!existsSync(outputPath)) return null;
-  try {
-    return JSON.parse(readFileSync(outputPath, "utf8"));
-  } catch {
-    return null;
-  }
-}
-
-function writeReportIfChanged(value) {
-  const nextContent = `${JSON.stringify(value, null, 2)}\n`;
-  const currentContent = existsSync(outputPath) ? readFileSync(outputPath, "utf8") : "";
-  if (currentContent === nextContent) {
-    console.log("data/institution-coverage-report.json is already up to date.");
-    return;
-  }
-  writeFileSync(outputPath, nextContent, "utf8");
-}
+report.generatedAt = resolveStableGeneratedAt(previous, report, ["generatedAt"]);
+await fs.mkdir(GENERATED_DIR, { recursive: true });
+await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+console.log(`Generated canonical institution coverage for ${loaded.publicInstitutions.length} public and ${loaded.internalOnlyInstitutions.length} internal-only records.`);
 
 function countBy(records, selector) {
   return Object.fromEntries(
@@ -119,10 +66,14 @@ function countBy(records, selector) {
   );
 }
 
-function inferCategory(fileName) {
-  if (fileName.includes("design")) return "design";
-  if (fileName.includes("universities")) return "universities";
-  if (fileName.includes("institutes")) return "institutes";
-  if (fileName.includes("colleges")) return "colleges";
-  return "general";
+async function readJson(filePath) {
+  return JSON.parse(await fs.readFile(filePath, "utf8"));
+}
+
+async function readJsonIfExists(filePath) {
+  try {
+    return await readJson(filePath);
+  } catch {
+    return null;
+  }
 }

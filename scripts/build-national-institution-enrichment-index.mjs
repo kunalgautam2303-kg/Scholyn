@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 
-const manifestPath = 'data/aishe/search-manifest.json';
-const registryPath = 'data/aishe/search-index.json';
-const websiteStatusPath = 'data/aishe/official-website-status-index.json';
-const curatedPath = 'data/universities.json';
+const manifestPath = 'data/registry/aishe/search-manifest.json';
+const registryPath = 'data/registry/aishe/search-index.json';
+const websiteStatusPath = 'data/staging/institutions/official-website-status-index.json';
+const curatedPath = 'data/generated/institutions/universities.json';
 const policyPath = 'data/national-institution-enrichment-policy.json';
-const outputPath = 'data/aishe/national-institution-enrichment-index.json';
-const summaryPath = 'data/aishe/national-institution-enrichment-summary.json';
+const outputPath = 'data/generated/institutions/national-enrichment-index.json';
+const summaryPath = 'data/generated/institutions/national-enrichment-summary.json';
 const reviewShardSize = Number(process.env.SCHOLYN_NATIONAL_ENRICHMENT_SHARD_SIZE || 500);
 
 const [manifest, registryRows, websiteStatus, curatedMaster, policy] = await Promise.all([
