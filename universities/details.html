@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/university-directory.css">
     <link rel="stylesheet" href="../assets/css/university-directory-polish.css">
+    <link rel="stylesheet" href="../assets/css/institution-library.css">
   <meta name="robots" content="noindex,follow">
   <!-- Scholyn quality gate: Query-driven template; canonical entity pages use clean permanent URLs. -->
 </head>
@@ -99,9 +100,45 @@
                         </div>
                         <div id="feeStructure" class="fee-structure-grid"></div>
                     </section>
+
+                    <section class="uni-info-block">
+                        <div class="uni-section-head compact">
+                            <div>
+                                <span class="uni-kicker">Recognition</span>
+                                <h2>Accreditation, Approvals & Rankings</h2>
+                                <p>Only reviewed institution, regulator, accreditation-body or government sources are shown.</p>
+                            </div>
+                        </div>
+                        <div id="recognitionDetails"></div>
+                    </section>
+
+                    <section class="uni-info-block">
+                        <div class="uni-section-head compact">
+                            <div>
+                                <span class="uni-kicker">Outcomes</span>
+                                <h2>Placement Information</h2>
+                                <p>Packages and recruiters remain unpublished unless explicitly supported by a current institution-owned placement source.</p>
+                            </div>
+                        </div>
+                        <div id="placementDetails"></div>
+                    </section>
+
+                    <section class="uni-info-block">
+                        <div class="uni-section-head compact">
+                            <div>
+                                <span class="uni-kicker">Campus</span>
+                                <h2>Scholarships, Hostel, Facilities & Social Links</h2>
+                            </div>
+                        </div>
+                        <div id="campusDetails"></div>
+                    </section>
                 </div>
 
                 <aside class="uni-detail-sidebar">
+                    <section class="uni-side-card">
+                        <h2>Official Sources</h2>
+                        <div id="officialSourceList" class="library-source-list"></div>
+                    </section>
                     <section class="uni-side-card">
                         <h2>Entrance Exams</h2>
                         <div id="entranceExamList" class="detail-chip-list"></div>
@@ -114,12 +151,21 @@
                         <h2>Student Notes</h2>
                         <div id="studentNotes" class="student-notes"></div>
                     </section>
+                    <section class="uni-side-card">
+                        <h2>Contact & Location</h2>
+                        <div id="contactDetails" class="quick-facts"></div>
+                    </section>
+                    <section class="uni-side-card">
+                        <h2>Verification Coverage</h2>
+                        <div id="verificationCoverage" class="verification-coverage"></div>
+                    </section>
                 </aside>
             </div>
         </section>
     </main>
 
     <script src="../assets/js/institution-data-loader.js" defer></script>
+    <script src="../assets/js/university-directory-runtime.js" defer></script>
     <script src="../assets/js/university-directory.js" defer></script>
     <script src="../assets/js/university-source-transparency.js" defer></script>
     <script src="../assets/js/university-detail-fallback.js" defer></script>

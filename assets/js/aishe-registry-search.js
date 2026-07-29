@@ -8,11 +8,14 @@
     const searchButton = document.getElementById("aisheRegistrySearchBtn");
     const categoryFilter = document.getElementById("aisheCategoryFilter");
     const stateFilter = document.getElementById("aisheStateFilter");
+    const typeFilter = document.getElementById("aisheTypeFilter");
     const status = document.getElementById("aisheSnapshotStatus");
     const summary = document.getElementById("aisheResultsSummary");
     const results = document.getElementById("aisheRegistryGrid");
     const empty = document.getElementById("aisheRegistryEmpty");
     const directoryUrl = "https://dashboard.aishe.gov.in/hedirectory/";
+    const browseMode = root.dataset.browseMode === "true";
+    const suppressCurated = root.dataset.suppressCurated !== "false";
     const workerSupported = typeof Worker !== "undefined";
     let worker = null;
     let requestId = 0;
@@ -45,6 +48,7 @@
     searchButton?.addEventListener("click", runSearch);
     categoryFilter?.addEventListener("change", runSearch);
     stateFilter?.addEventListener("change", runSearch);
+    typeFilter?.addEventListener("change", runSearch);
 
     function handleWorkerMessage(event) {
         const message = event.data || {};
@@ -52,10 +56,14 @@
             ready = true;
             curatedKeys = buildCuratedKeys();
             populateStates(message.states || []);
+            populateTypes(message.types || []);
             const websiteCounts = message.websiteStatusCounts || {};
             const usableWebsiteCandidates = Number(websiteCounts["candidate-single-host"] || 0) + Number(websiteCounts["candidate-shared-host"] || 0);
             status.innerHTML = `<strong>${formatNumber(message.total)}</strong> AISHE registry entries loaded for search, with <strong>${formatNumber(usableWebsiteCandidates)}</strong> safe AISHE-listed website candidates queued for independent verification. Snapshot retrieved ${formatDate(message.retrievedAt)}; closed survey value ${escapeHTML(message.latestClosedSurvey || "not stated")}.`;
-            summary.textContent = "Enter at least two characters, an AISHE code, institution name, district or affiliating university.";
+            summary.textContent = browseMode
+                ? "Showing the first national directory results. Search by name, AISHE code, district, state or institution type."
+                : "Enter at least two characters, an AISHE code, institution name, district or affiliating university.";
+            if (browseMode) runSearch();
             return;
         }
         if (message.type === "results") {
@@ -75,10 +83,12 @@
         if (!ready) return;
         const query = String(searchInput?.value || "").trim();
         if (query.length < 2) {
-            results.innerHTML = "";
-            empty.hidden = true;
-            summary.textContent = "Enter at least two characters before searching the national registry.";
-            return;
+            if (query.length === 1 || !browseMode) {
+                results.innerHTML = "";
+                empty.hidden = true;
+                summary.textContent = "Enter at least two characters before searching the national registry.";
+                return;
+            }
         }
         curatedKeys = buildCuratedKeys();
         const currentRequest = ++requestId;
@@ -90,7 +100,9 @@
             requestId: currentRequest,
             query,
             category: categoryFilter?.value || "",
-            state: stateFilter?.value || ""
+            state: stateFilter?.value || "",
+            institutionType: typeFilter?.value || "",
+            allowBrowse: browseMode
         });
     }
 
@@ -99,7 +111,7 @@
         const visible = [];
         let suppressed = 0;
         for (const item of registryResults) {
-            if (curatedKeys.has(identityKey(item.name, item.state))) {
+            if (suppressCurated && curatedKeys.has(identityKey(item.name, item.state))) {
                 suppressed += 1;
                 continue;
             }
@@ -133,7 +145,7 @@
         return `
             <article class="aishe-registry-card">
                 <div class="aishe-card-head">
-                    <span class="aishe-registry-badge">AISHE Registry-only identity</span>
+                    <span class="aishe-registry-badge">${browseMode ? "AISHE registry identity" : "AISHE Registry-only identity"}</span>
                     <code>${escapeHTML(item.aisheCode)}</code>
                 </div>
                 <h3><a href="${profilePath}">${escapeHTML(item.name)}</a></h3>
@@ -147,7 +159,7 @@
                 ${websiteStatus}
                 <p class="aishe-warning">Identity record only. Verify current courses, recognition, admissions, fees and approvals from current institution or regulator sources before making a decision.</p>
                 <div class="aishe-actions">
-                    <a href="${profilePath}">View registry profile</a>
+                    <a href="${profilePath}">${browseMode ? "View institution profile" : "View registry profile"}</a>
                     ${websiteLink}
                     <a href="${directoryUrl}" target="_blank" rel="nofollow noopener">Open AISHE directory <i class="bi bi-box-arrow-up-right"></i></a>
                 </div>
@@ -197,6 +209,17 @@
             option.value = state;
             option.textContent = state;
             stateFilter.appendChild(option);
+        }
+    }
+
+    function populateTypes(types) {
+        if (!typeFilter) return;
+        typeFilter.innerHTML = `<option value="">All institution types</option>`;
+        for (const type of types) {
+            const option = document.createElement("option");
+            option.value = type;
+            option.textContent = type;
+            typeFilter.appendChild(option);
         }
     }
 

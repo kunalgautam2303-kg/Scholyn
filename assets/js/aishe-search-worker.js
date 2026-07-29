@@ -34,6 +34,7 @@ async function initialize() {
         latestClosedSurvey: manifest.source?.latestClosedSurvey || "",
         discrepancies: manifest.discrepancies || [],
         states: uniqueSorted(rows.map(row => read(row, "state"))),
+        types: uniqueSorted(rows.map(row => read(row, "institutionType"))),
         categories: ["universities", "colleges", "standalone"],
         websiteStatusCounts
     });
@@ -80,10 +81,14 @@ async function search(message) {
     const query = normalize(message.query);
     const category = String(message.category || "").trim();
     const state = String(message.state || "").trim();
+    const institutionType = String(message.institutionType || "").trim();
+    const allowBrowse = message.allowBrowse === true;
 
     if (query.length < MIN_QUERY_LENGTH) {
-        self.postMessage({ type: "results", requestId, query: message.query || "", totalMatches: 0, results: [], requiresQuery: true });
-        return;
+        if (!allowBrowse) {
+            self.postMessage({ type: "results", requestId, query: message.query || "", totalMatches: 0, results: [], requiresQuery: true });
+            return;
+        }
     }
 
     const tokens = query.split(" ").filter(Boolean);
@@ -93,7 +98,8 @@ async function search(message) {
     for (const row of rows) {
         if (category && read(row, "categoryKey") !== category) continue;
         if (state && read(row, "state") !== state) continue;
-        const score = scoreRow(row, tokens, query);
+        if (institutionType && read(row, "institutionType") !== institutionType) continue;
+        const score = query ? scoreRow(row, tokens, query) : 1;
         if (score <= 0) continue;
         totalMatches += 1;
         if (matches.length < MAX_RESULTS || score > matches[matches.length - 1].score) {

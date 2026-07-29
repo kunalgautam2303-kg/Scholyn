@@ -58,7 +58,8 @@
         const sourceList = sourceLinks.length
             ? sourceLinks.map(link => `<a href="${safeAttribute(link.url)}" target="_blank" rel="noopener">${safeHTML(link.label)} <span>Open</span></a>`).join("")
             : `<span>Official source verification pending</span>`;
-        const verificationLabel = item.reviewStatus === "source-limited" ? "Source-limited registry record" : "Verified source record";
+        const verified = typeof window.isDeepOfficialReview === "function" && window.isDeepOfficialReview(item);
+        const verificationLabel = verified ? "Reviewed official-source record" : "Source-limited record";
 
         target.innerHTML = `
             <div class="uni-detail-title">
@@ -120,7 +121,7 @@
         if (item.registrySource) return `${item.registrySource}. Institution-level verification is pending where explicitly marked.`;
         if (item.sourceCategory) return item.sourceCategory;
         if (item.source) return item.source;
-        if (item.reviewStatus === "source-limited") return "Current programmes, fees, approval status, intake and admission rules must be checked from the linked official source before applying.";
+        if (!(typeof window.isDeepOfficialReview === "function" && window.isDeepOfficialReview(item))) return "Current programmes, fees, approval status, intake and admission rules remain unpublished until current institution-owned sources are reviewed.";
         return "Use the linked institution, admission or regulator source for the latest official information.";
     }
 

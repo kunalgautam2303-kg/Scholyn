@@ -10,6 +10,9 @@ const files = {
   sourceValidator: await fs.readFile('scripts/validate-phase1-institution-source.mjs', 'utf8'),
   artifactValidator: await fs.readFile('scripts/validate-phase1-institution-site.mjs', 'utf8'),
   searchUi: await fs.readFile('assets/js/aishe-registry-search.js', 'utf8'),
+  directoryRuntime: await fs.readFile('assets/js/university-directory-runtime.js', 'utf8'),
+  directoryIndex: await fs.readFile('universities/index.html', 'utf8'),
+  directoryDetail: await fs.readFile('universities/details.html', 'utf8'),
   deployment: await fs.readFile('.github/workflows/deploy-phase1-pages.yml', 'utf8'),
   quality: await fs.readFile('.github/workflows/site-quality.yml', 'utf8')
 };
@@ -69,6 +72,23 @@ test('AISHE search links visible registry identities to clean profiles and suppr
   assert.match(files.searchUi, /suppressed to avoid duplicate cards/);
   assert.match(files.searchUi, /AISHE Registry-only identity/);
   assert.doesNotMatch(files.searchUi, /details\.html\?id=/);
+});
+
+test('College Library preserves the familiar UI while enforcing official-source claim boundaries', () => {
+  assert.match(files.directoryIndex, /Find universities, colleges, courses and official admission links/);
+  assert.match(files.directoryIndex, /Evidence-first results/);
+  assert.match(files.directoryIndex, /institution-library\.css/);
+  assert.match(files.directoryIndex, /university-directory-runtime\.js/);
+  assert.match(files.directoryRuntime, /official-source-enriched/);
+  assert.match(files.directoryRuntime, /officialWebsiteVerificationStatus === "verified"/);
+  assert.match(files.directoryRuntime, /Official-source review pending/);
+  assert.match(files.directoryRuntime, /shiksha\.com/);
+  assert.match(files.directoryRuntime, /careers360\.com/);
+  assert.match(files.directoryRuntime, /collegedunia\.com/);
+  assert.match(files.directoryDetail, /Official Sources/);
+  assert.match(files.directoryDetail, /Accreditation, Approvals & Rankings/);
+  assert.match(files.directoryDetail, /Placement Information/);
+  assert.match(files.directoryDetail, /Verification Coverage/);
 });
 
 test('protected quality and production deployment build the complete artifact', () => {

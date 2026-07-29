@@ -5,10 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const ignoredDirs = new Set(['.git', '.seo', 'node_modules']);
+const generatedSite = path.join(root, '_site');
+const validationRoot = await isDirectory(generatedSite) ? generatedSite : root;
+const ignoredDirs = new Set(['.git', '.seo', '_site', 'node_modules']);
 const externalPrefixes = ['http:', 'https:', 'mailto:', 'tel:', 'javascript:', 'data:', '#'];
-const htmlFiles = await walk(root, (file) => file.endsWith('.html'));
-const jsonFiles = await walk(root, (file) => file.endsWith('.json'));
+const htmlFiles = await walk(validationRoot, (file) => file.endsWith('.html'));
+const jsonFiles = await walk(validationRoot, (file) => file.endsWith('.json'));
 const missingLinks = [];
 const jsonErrors = [];
 const placeholderLinks = [];
@@ -31,7 +33,7 @@ for (const file of htmlFiles) {
     const clean = raw.split('#')[0].split('?')[0];
     if (!clean) continue;
     const resolved = clean.startsWith('/')
-      ? path.resolve(root, `.${clean}`)
+      ? path.resolve(validationRoot, `.${clean}`)
       : path.resolve(path.dirname(file), clean);
     if (!isInsideRoot(resolved)) {
       missingLinks.push({ file: relative(file), raw, reason: 'outside project' });
@@ -58,6 +60,7 @@ const missingDescriptions = indexablePages.filter((page) => page.description.len
 const missingCanonicals = indexablePages.filter((page) => !page.canonical);
 const report = {
   generatedAt: new Date().toISOString(),
+  validatedRoot: path.relative(root, validationRoot) || '.',
   htmlFiles: htmlFiles.length,
   jsonFiles: jsonFiles.length,
   indexablePages: indexablePages.length,
@@ -114,12 +117,12 @@ async function existsAsPublicPath(value) {
 }
 
 function isInsideRoot(value) {
-  const relativePath = path.relative(root, value);
+  const relativePath = path.relative(validationRoot, value);
   return relativePath === '' || (!relativePath.startsWith('..') && !path.isAbsolute(relativePath));
 }
 
 function relative(file) {
-  return path.relative(root, file).replace(/\\/g, '/');
+  return path.relative(validationRoot, file).replace(/\\/g, '/');
 }
 
 function decode(value) {
@@ -133,4 +136,12 @@ function groupBy(items, selector) {
     map.set(key, [...(map.get(key) || []), item]);
   }
   return map;
+}
+
+async function isDirectory(value) {
+  try {
+    return (await fs.stat(value)).isDirectory();
+  } catch {
+    return false;
+  }
 }

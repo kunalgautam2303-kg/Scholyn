@@ -10,6 +10,7 @@ const SITEMAP_LIMIT = Number(process.env.SCHOLYN_PHASE1_SITEMAP_LIMIT || 25000);
 const EXPECTED_TOTAL = Number(process.env.SCHOLYN_PHASE1_EXPECTED_TOTAL || 71841);
 const DIRECTORY_URL = 'https://dashboard.aishe.gov.in/hedirectory/';
 const WEBSITE_LINK_STATUSES = new Set(['candidate-single-host', 'candidate-shared-host']);
+const BLOCKED_EVIDENCE_HOSTS = ['shiksha.com', 'careers360.com', 'collegedunia.com', 'collegedekho.com', 'getmyuni.com', 'jagranjosh.com'];
 const CATEGORY_META = {
   universities: { segment: 'universities', label: 'Universities and university-level institutions', singular: 'University or university-level institution' },
   colleges: { segment: 'colleges', label: 'Colleges', singular: 'College' },
@@ -53,7 +54,7 @@ console.log(`Institution sitemap URLs: ${format(sitemapReport.entityUrls + sitem
 console.log(`Curated precedence matches: ${format(coverage.curatedMatches.total)}.`);
 
 async function prepareOutputDirectory() {
-  await fs.rm(OUTPUT_DIR, { recursive: true, force: true });
+  await fs.rm(OUTPUT_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
 
   const excludedDirectories = new Set(['.git', '.github', '.seo', '.codex-qa', '_site', 'node_modules', 'scripts', 'tests', 'docs']);
@@ -175,6 +176,7 @@ function buildInstitution(row, sourceIndex, statusByCode, curatedIndex) {
     curatedMatchMethod: match?.method || '',
     curatedId,
     curatedName: clean(match?.record?.name || match?.record?.title),
+    curatedRecord: match?.record || null,
     curatedCleanPath,
     curatedDetailsPath: curatedId ? `/universities/details.html?id=${encodeURIComponent(curatedId)}` : '',
     canonicalPath: curatedCleanPath || publicPath,
@@ -357,26 +359,23 @@ function renderInstitutionPage(item, previous, next) {
   const canonicalUrl = `${SITE_URL}${item.canonicalPath}`;
   const selfUrl = `${SITE_URL}${item.publicPath}`;
   const robots = item.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow';
-  const title = `${item.name} (${item.code}) | Scholyn Institution Directory`;
-  const description = `${item.name} (${item.code}) is listed in the AISHE higher-education directory for ${[item.district, item.state].filter(Boolean).join(', ') || 'India'}. This registry profile does not claim current courses, recognition, admissions or fees.`;
+  const title = `${item.name} (${item.code}) | Scholyn College Library`;
+  const description = truncateMetaDescription(`${item.name} (${item.code}) is an AISHE-listed institution in ${[item.district, item.state].filter(Boolean).join(', ') || 'India'}. Verify current programmes, admissions and fees from official sources.`);
+  const record = item.curatedRecord || {};
+  const reviewed = isDeepOfficialReview(record);
+  const sources = collectOfficialSources(record);
   const websiteLinkAllowed = WEBSITE_LINK_STATUSES.has(item.website.status) && /^https?:\/\//i.test(item.website.url);
-  const curatedAction = item.curatedCleanPath
-    ? `<a class="registry-button registry-button--primary" href="${escapeAttribute(item.curatedCleanPath)}">View verified Scholyn profile</a>`
-    : item.curatedDetailsPath
-      ? `<a class="registry-button registry-button--secondary" href="${escapeAttribute(item.curatedDetailsPath)}">View additional Scholyn details</a>`
-      : '';
-  const curatedNotice = item.curatedMatch
-    ? `<section class="registry-section"><h2>Curated Scholyn match</h2><p>Scholyn matched this AISHE identity to the existing canonical record <strong>${escapeHtml(item.curatedName || item.name)}</strong> using ${escapeHtml(formatMatchMethod(item.curatedMatchMethod))}. Existing curated and reviewed data remains authoritative and is not overwritten by this registry page.</p>${curatedAction}</section>`
-    : '';
   const websiteAction = websiteLinkAllowed
-    ? `<a class="registry-button registry-button--secondary" href="${escapeAttribute(item.website.url)}" target="_blank" rel="nofollow noopener">Open AISHE-listed website candidate</a>`
+    ? `<a class="uni-outline-link" href="${escapeAttribute(item.website.url)}" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a>`
     : '';
+  const homepage = reviewed ? sources.find(source => source.kind === 'institution') : null;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: item.name,
     identifier: { '@type': 'PropertyValue', propertyID: 'AISHE', value: item.code },
     url: selfUrl,
+    sameAs: homepage ? [homepage.url] : undefined,
     address: {
       '@type': 'PostalAddress',
       addressLocality: item.district || undefined,
@@ -394,45 +393,49 @@ function renderInstitutionPage(item, previous, next) {
   <meta name="description" content="${escapeAttribute(description)}">
   <meta name="robots" content="${robots}">
   <link rel="canonical" href="${escapeAttribute(canonicalUrl)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/university-directory.css">
+  <link rel="stylesheet" href="/assets/css/university-directory-polish.css">
   <link rel="stylesheet" href="/assets/css/institution-registry-profile.css">
+  <link rel="stylesheet" href="/assets/css/institution-library.css">
   <script type="application/ld+json">${safeJson(schema)}</script>
 </head>
-<body>
-  ${renderHeader()}
-  <main class="registry-shell">
-    <nav class="registry-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/institutions/">Institutions</a> / <a href="/institutions/${item.categorySegment}/">${escapeHtml(item.categoryLabel)}</a> / ${escapeHtml(item.code)}</nav>
-    <article class="registry-card">
-      <div class="registry-kickers">
-        <span class="registry-badge">AISHE registry identity</span>
-        ${item.curatedMatch ? '<span class="registry-badge registry-badge--curated">Existing Scholyn record preserved</span>' : ''}
+<body class="university-page">
+  ${renderHeader('directory')}
+  <main class="uni-detail-main">
+    <section class="uni-detail-hero"><div class="uni-shell">
+      <nav class="registry-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/institutions/">College Library</a> / <a href="/institutions/${item.categorySegment}/">${escapeHtml(item.categoryLabel)}</a> / ${escapeHtml(item.code)}</nav>
+      <div class="uni-detail-grid">
+        <article class="uni-detail-title">
+          <span class="uni-kicker">${escapeHtml(item.categorySingular)}</span>
+          <h1>${escapeHtml(item.name)}</h1>
+          <p>${escapeHtml(reviewed ? 'This profile combines reviewed institution-owned evidence with separately labelled AISHE metadata.' : 'This is an AISHE identity profile. Changing claims remain unpublished until current institution-owned sources are reviewed.')}</p>
+          <div class="uni-location"><i class="bi bi-geo-alt"></i>${escapeHtml([item.district, item.state, 'India'].filter(Boolean).join(', '))}</div>
+          <div class="library-profile-status"><span class="library-status ${reviewed ? 'verified' : 'pending'}">${reviewed ? 'Reviewed official-source profile' : 'Official-source review pending'}</span><span class="library-status">AISHE ${escapeHtml(item.code)}</span></div>
+          <div class="uni-detail-actions">${homepage ? `<a href="${escapeAttribute(homepage.url)}" target="_blank" rel="noopener">Official website <i class="bi bi-box-arrow-up-right"></i></a>` : ''}${websiteAction}</div>
+        </article>
+        <aside class="uni-detail-card"><h2>Source priority</h2><div class="student-notes">
+          <div><strong>Primary</strong><span>Institution homepage, admissions, programmes, fees, placements, accreditation, approvals and contact pages.</span></div>
+          <div><strong>Verification only</strong><span>UGC recognition and type; AISHE ID, category, district, state and basic metadata.</span></div>
+          <div><strong>Excluded</strong><span>Shiksha, Careers360, Collegedunia, CollegeDekho, GetMyUni, JagranJosh and unofficial blogs.</span></div>
+        </div></aside>
       </div>
-      <h1>${escapeHtml(item.name)}</h1>
-      <p class="registry-lead">This Phase 1 page makes the AISHE identity publicly addressable while keeping all current programme, admission, fee, recognition, accreditation, placement and outcome claims behind separate official-source review.</p>
-      <dl class="registry-facts">
-        ${fact('AISHE code', item.code)}
-        ${fact('Category', item.categorySingular)}
-        ${fact('Institution type listed by AISHE', item.institutionType || 'Not listed')}
-        ${fact('State or union territory', item.state || 'Not listed')}
-        ${fact('District', item.district || 'Not listed')}
-        ${fact('Management listed by AISHE', item.management || 'Not listed')}
-        ${fact('Area classification', item.area || 'Not listed')}
-        ${fact('Year listed in AISHE', item.yearOfEstablishment || 'Not listed')}
-      </dl>
-      ${item.affiliatingUniversityName ? `<section class="registry-section"><h2>Affiliation listed in AISHE</h2><p>${escapeHtml(item.affiliatingUniversityName)}${item.affiliatingUniversityCode ? ` (${escapeHtml(item.affiliatingUniversityCode)})` : ''}</p></section>` : ''}
-      <section class="registry-section">
-        <h2>Website status</h2>
-        <p class="registry-source-status"><strong>${escapeHtml(formatWebsiteStatus(item.website.status))}</strong> ${escapeHtml(item.website.reason || '')}</p>
-        <div class="registry-actions">${websiteAction}<a class="registry-button registry-button--secondary" href="${DIRECTORY_URL}" target="_blank" rel="nofollow noopener">Open official AISHE directory</a></div>
-      </section>
-      ${curatedNotice}
-      <section class="registry-section">
-        <div class="registry-notice"><strong>Decision safeguard:</strong> Do not use this registry identity alone to confirm current courses, admission eligibility, counselling routes, fees, scholarships, approvals, intake, cut-offs, accreditation, rankings, placements, salaries or outcomes. Verify those facts on current institution-owned and official-authority pages.</div>
-      </section>
-    </article>
-    <nav class="registry-pagination" aria-label="Adjacent institutions">
-      ${previous ? `<a href="${previous.publicPath}">← ${escapeHtml(previous.name)}</a>` : '<span></span>'}
-      ${next ? `<a href="${next.publicPath}">${escapeHtml(next.name)} →</a>` : '<span></span>'}
-    </nav>
+    </div></section>
+    <section class="uni-detail-section"><div class="uni-shell library-profile-layout">
+      <div class="library-profile-content">
+        ${reviewed ? renderReviewedInstitutionSections(item, record, sources) : renderPendingInstitutionSections(item)}
+        <section class="library-section"><div class="library-safeguard"><strong>Decision safeguard:</strong> Do not use an AISHE identity alone to confirm current courses, admission eligibility, counselling routes, fees, scholarships, approvals, intake, cut-offs, accreditation, rankings, placements, salaries or outcomes. Verify those facts on current institution-owned and official-authority pages.</div></section>
+      </div>
+      <aside class="library-profile-sidebar">
+        ${renderOfficialSourcePanel(sources, reviewed)}
+        ${renderAisheFacts(item)}
+        <section class="library-section"><h2>Website candidate status</h2><p><strong>${escapeHtml(formatWebsiteStatus(item.website.status))}</strong> ${escapeHtml(item.website.reason || '')}</p><div class="library-source-list"><a href="${DIRECTORY_URL}" target="_blank" rel="nofollow noopener"><span>Official AISHE directory<small>Verification-only registry source</small></span><i class="bi bi-box-arrow-up-right"></i></a></div></section>
+      </aside>
+    </div></section>
+    <div class="uni-shell"><nav class="registry-pagination" aria-label="Adjacent institutions">${previous ? `<a href="${previous.publicPath}">← ${escapeHtml(previous.name)}</a>` : '<span></span>'}${next ? `<a href="${next.publicPath}">${escapeHtml(next.name)} →</a>` : '<span></span>'}</nav></div>
   </main>
   ${renderFooter()}
 </body>
@@ -441,22 +444,40 @@ function renderInstitutionPage(item, previous, next) {
 }
 
 function renderNationalHub(institutions, byCategory, byState) {
-  const categoryCards = [...byCategory.entries()]
-    .sort(([a], [b]) => a.localeCompare(b, 'en'))
-    .map(([category, records]) => {
-      const meta = CATEGORY_META[category];
-      return `<a href="/institutions/${meta.segment}/">${escapeHtml(meta.label)}<small>${format(records.length)} identities</small></a>`;
-    }).join('');
-  const stateCards = [...byState.entries()]
-    .sort(([a], [b]) => normalize(a).localeCompare(normalize(b), 'en'))
-    .map(([state, records]) => `<a href="/institutions/state/${slugify(state)}/">${escapeHtml(state)}<small>${format(records.length)} identities</small></a>`)
+  const featured = institutions.slice(0, 24).map(renderSearchCard).join('');
+  const stateOptions = [...byState.keys()]
+    .sort((a, b) => normalize(a).localeCompare(normalize(b), 'en'))
+    .map(state => `<option value="${escapeAttribute(state)}">${escapeHtml(state)}</option>`)
     .join('');
+  const stateLinks = [...byState.entries()]
+    .sort(([a], [b]) => normalize(a).localeCompare(normalize(b), 'en'))
+    .map(([state, records]) => `<a href="/institutions/state/${slugify(state)}/">${escapeHtml(state)} · ${format(records.length)}</a>`)
+    .join('');
+  const universityCount = byCategory.get('universities')?.length || 0;
+  const collegeCount = byCategory.get('colleges')?.length || 0;
+  const standaloneCount = byCategory.get('standalone')?.length || 0;
 
-  return renderDirectoryDocument({
+  return renderLibraryDocument({
     canonicalPath: '/institutions/',
     title: 'India College, University and Institute Directory',
     description: `${format(institutions.length)} AISHE institution identities across universities, colleges and standalone institutions. Existing Scholyn records retain precedence over registry-only data.`,
-    body: `<section class="registry-directory-card"><h1>India College, University and Institute Directory</h1><p class="registry-lead">Phase 1 provides one permanent registry profile for every AISHE identity in the audited snapshot. Pages are sorted and deduplicated without replacing Scholyn's existing curated data.</p><div class="registry-directory-grid">${categoryCards}</div></section><section class="registry-directory-card" style="margin-top:20px"><h2>Browse by state or union territory</h2><div class="registry-directory-grid">${stateCards}</div></section>`
+    body: `<main>
+      <section id="aisheRegistrySection" class="uni-hero" data-browse-mode="true" data-suppress-curated="false"><div class="uni-shell uni-hero-grid">
+        <div class="library-directory-copy"><span class="uni-kicker"><i class="bi bi-buildings"></i> College search hub</span><h1>Find universities, colleges, courses and official admission links.</h1><p>Search all ${format(institutions.length)} audited AISHE identities. Institution-owned pages are primary for current programmes, admissions, fees, placements, accreditation and contacts; UGC and AISHE remain verification layers.</p><p>Registry-only profiles are clearly labelled and never create unsupported claims.</p></div>
+        <div class="uni-search-panel"><label for="aisheRegistrySearch">Search by college, university, AISHE ID, district or state</label><div class="uni-search-box"><i class="bi bi-search"></i><input id="aisheRegistrySearch" type="search" autocomplete="off" placeholder="Try Rajasthan University, AISHE code, district..."><button id="aisheRegistrySearchBtn" type="button">Search</button></div>
+          <div class="uni-filter-row"><select id="aisheCategoryFilter"><option value="">All categories</option><option value="universities">Universities</option><option value="colleges">Colleges</option><option value="standalone">Standalone institutions</option></select><select id="aisheStateFilter"><option value="">All states</option>${stateOptions}</select><select id="aisheTypeFilter"><option value="">All types</option></select></div>
+          <div class="library-source-note"><strong>Evidence boundary.</strong> Third-party portals and unofficial blogs are not used as claim sources. An AISHE-listed website remains a candidate until independently verified.</div><p id="aisheSnapshotStatus" class="aishe-snapshot-note" role="status">Loading the audited registry snapshot…</p>
+        </div>
+      </div></section>
+      <section class="uni-stats-band"><div class="uni-shell uni-stat-grid">
+        ${statLink('/institutions/', institutions.length, 'AISHE identities', 'bi-bank')}
+        ${statLink('/institutions/universities/', universityCount, 'Universities', 'bi-mortarboard')}
+        ${statLink('/institutions/colleges/', collegeCount, 'Colleges', 'bi-buildings')}
+        ${statLink('/institutions/standalone-institutions/', standaloneCount, 'Standalone institutions', 'bi-grid-3x3-gap')}
+      </div></section>
+      <section class="uni-directory-section"><div class="uni-shell"><div class="uni-section-head"><div><span class="uni-kicker">National directory</span><h2>Universities & Colleges</h2><p id="aisheResultsSummary">Showing the first 24 of ${format(institutions.length)} searchable institution identities.</p></div><a class="uni-outline-link" href="/universities/">Reviewed Scholyn profiles <i class="bi bi-arrow-right"></i></a></div><div id="aisheRegistryGrid" class="aishe-registry-grid library-grid">${featured}</div><div id="aisheRegistryEmpty" class="aishe-registry-empty" hidden><h3>No institution found</h3><p>Try another name, AISHE code, district, state or category.</p></div><div class="library-browse-links">${stateLinks}</div></div></section>
+    </main>`,
+    scripts: '<script src="/assets/js/aishe-registry-search.js" defer></script>'
   });
 }
 
@@ -483,13 +504,18 @@ function renderDirectoryDocument({ title, description, canonicalPath, body }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escapeHtml(title)} | Scholyn</title>
-  <meta name="description" content="${escapeAttribute(description)}">
+  <meta name="description" content="${escapeAttribute(truncateMetaDescription(description))}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="${SITE_URL}${canonicalPath}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/university-directory.css">
   <link rel="stylesheet" href="/assets/css/institution-registry-profile.css">
+  <link rel="stylesheet" href="/assets/css/institution-library.css">
 </head>
-<body>
-  ${renderHeader()}
+<body class="university-page">
+  ${renderHeader('directory')}
   <main class="registry-shell">${body}</main>
   ${renderFooter()}
 </body>
@@ -497,16 +523,159 @@ function renderDirectoryDocument({ title, description, canonicalPath, body }) {
 `;
 }
 
-function renderHeader() {
-  return `<header class="registry-header"><div class="registry-header__inner"><a class="registry-brand" href="/">Scholyn</a><nav aria-label="Primary"><a href="/careers/">Careers</a><a href="/universities/">Curated institutions</a><a href="/institutions/">National directory</a></nav></div></header>`;
+function renderLibraryDocument({ title, description, canonicalPath, body, scripts = '' }) {
+  return `<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${escapeHtml(title)} | Scholyn</title>
+  <meta name="description" content="${escapeAttribute(truncateMetaDescription(description))}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="${SITE_URL}${canonicalPath}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/university-directory.css"><link rel="stylesheet" href="/assets/css/aishe-registry.css"><link rel="stylesheet" href="/assets/css/institution-library.css">
+</head><body class="university-page">${renderHeader('directory')}${body}${renderFooter()}${scripts}</body></html>`;
+}
+
+function renderHeader(active = '') {
+  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/institutions/"${active === 'directory' ? ' class="active"' : ''}>College Library</a><a href="/assessment/">Career Assessment</a><a href="/university-connect/">University Connect</a></nav></div></header>`;
 }
 
 function renderFooter() {
-  return `<footer class="registry-footer"><div class="registry-footer__inner">Scholyn Phase 1 national institution coverage. Registry identities remain separate from reviewed official-source enrichment.</div></footer>`;
+  return `<footer class="library-footer"><div class="uni-shell">Scholyn College Library keeps raw AISHE identity data, reviewed official-source claims and generated profiles in separate evidence layers.</div></footer>`;
 }
 
 function fact(label, value) {
   return `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+}
+
+function statLink(href, value, label, icon) {
+  return `<a class="library-stat-link" href="${href}"><article><i class="bi ${icon}"></i><span>${format(value)}</span><small>${escapeHtml(label)}</small></article></a>`;
+}
+
+function renderSearchCard(item) {
+  const website = WEBSITE_LINK_STATUSES.has(item.website.status) && /^https?:\/\//i.test(item.website.url)
+    ? `<a href="${escapeAttribute(item.website.url)}" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a>`
+    : '<span class="aishe-link-disabled">Official website review pending</span>';
+  return `<article class="aishe-registry-card"><div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>${escapeHtml(item.code)}</code></div><h3><a href="${item.publicPath}">${escapeHtml(item.name)}</a></h3><p class="aishe-location"><i class="bi bi-geo-alt"></i> ${escapeHtml([item.district, item.state].filter(Boolean).join(', ') || 'Location not listed')}</p><div class="aishe-meta"><span>${escapeHtml(item.categorySingular)}</span><span>${escapeHtml(item.institutionType || 'Type not listed')}</span>${item.yearOfEstablishment ? `<span>Year listed: ${escapeHtml(item.yearOfEstablishment)}</span>` : ''}</div>${item.affiliatingUniversityName ? `<p class="aishe-affiliation"><strong>Affiliating university:</strong> ${escapeHtml(item.affiliatingUniversityName)}</p>` : ''}<p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p><div class="aishe-actions"><a href="${item.publicPath}">View institution profile</a>${website}</div></article>`;
+}
+
+function renderPendingInstitutionSections(item) {
+  const fields = ['Official website', 'Admission page', 'About', 'Programs', 'Specializations', 'Streams', 'Eligibility', 'Duration', 'Entrance exams', 'Fee structure', 'Scholarships', 'Accreditation', 'Approvals', 'Rankings', 'Placements', 'Average package', 'Highest package', 'Recruiters', 'Hostel', 'Facilities', 'Official contact', 'Coordinates', 'Official social links', 'Last verified date', 'Source URL'];
+  return `<section class="library-section"><div class="library-section-head"><div><h2>About & verification</h2><p>Registry identity and reviewed institution claims remain separate.</p></div><span class="library-status pending">Review pending</span></div><p>${escapeHtml(`${item.name} is present in the audited AISHE identity snapshot. No current programme, admission, fee, recognition, placement or campus claim is inferred from registry metadata.`)}</p></section><section class="library-section"><h2>Official-source review checklist</h2><p>Each field remains unpublished until attached to a current institution-owned or relevant official-authority source.</p><div class="library-chip-list">${fields.map(field => `<span>${field} · pending</span>`).join('')}</div></section>`;
+}
+
+function renderReviewedInstitutionSections(item, record, sources) {
+  const programs = asArray(record.programs);
+  const exams = asArray(record.entranceExams);
+  const scholarships = asArray(record.scholarships);
+  const accreditation = asArray(record.accreditation);
+  const rankings = asArray(record.rankings);
+  const facilities = asArray(record.facilities);
+  const fee = sources.find(source => source.kind === 'fees');
+  const placement = sources.find(source => source.kind === 'placements');
+  const approvalSources = sources.filter(source => ['approvals', 'accreditation'].includes(source.kind));
+  const contact = record.contact && typeof record.contact === 'object' ? record.contact : null;
+  return `
+    <section class="library-section"><div class="library-section-head"><div><h2>About & verification</h2><p>Reviewed claims remain separate from AISHE metadata.</p></div><span class="library-evidence-label">Official source reviewed</span></div><p>${escapeHtml(record.summary || `${item.name} has a reviewed institution-owned source record.`)}</p><div class="library-fact-grid">${profileFact('Institution type', record.type || item.institutionType || 'Not stated')}${profileFact('Location', [record.city, record.state || item.state, 'India'].filter(Boolean).join(', '))}${profileFact('Last verified', record.lastVerifiedAt)}${profileFact('Source URL', safeEvidenceUrl(record.sourceUrl) || 'Reviewed source attached')}</div></section>
+    <section class="library-section"><h2>Programs, streams, specializations, eligibility & duration</h2>${programs.length ? `<div class="library-program-grid">${programs.map(renderProgram).join('')}</div>` : pendingPanel('Program-level official-source review is pending.')}</section>
+    <section class="library-section"><h2>Admissions & entrance exams</h2>${record.admissionProcess ? `<p>${escapeHtml(record.admissionProcess)}</p>${exams.length ? `<div class="library-chip-list">${exams.map(value => `<span>${escapeHtml(displayValue(value))}</span>`).join('')}</div>` : ''}${renderSourceLinks(sources.filter(source => source.kind === 'admissions'))}` : pendingPanel('Current official admissions review is pending.')}</section>
+    <section class="library-section"><h2>Fees & scholarships</h2>${fee ? `${renderSourceLinks([fee])}<p>Confirm programme-wise amounts and the applicable cycle on the official fee page.</p>` : pendingPanel('Official fee source review is pending.')}${scholarships.length ? `<h3>Scholarships</h3><ul class="library-text-list">${scholarships.map(value => `<li>${escapeHtml(displayValue(value))}</li>`).join('')}</ul>` : pendingPanel('Official scholarship information is pending.')}</section>
+    <section class="library-section"><h2>Accreditation, approvals & rankings</h2>${accreditation.length ? `<ul class="library-text-list">${accreditation.map(value => `<li>${escapeHtml(displayValue(value))}</li>`).join('')}</ul>` : ''}${renderSourceLinks(approvalSources)}${rankings.length ? `<h3>Official rankings</h3><ul class="library-text-list">${rankings.map(value => `<li>${escapeHtml(displayValue(value))}</li>`).join('')}</ul>` : ''}${!accreditation.length && !approvalSources.length && !rankings.length ? pendingPanel('Official recognition, approval and ranking review is pending.') : ''}</section>
+    <section class="library-section"><h2>Placement information</h2>${placement ? `${renderSourceLinks([placement])}<p>Packages and recruiters are shown only when explicitly present in the reviewed official placement source.</p>` : pendingPanel('Placement reports, average package, highest package and recruiters remain unpublished until official review.')}</section>
+    <section class="library-section"><h2>Hostel, facilities, contact, coordinates & social links</h2>${facilities.length ? `<div class="library-chip-list">${facilities.map(value => `<span>${escapeHtml(displayValue(value))}</span>`).join('')}</div>` : ''}${contact ? `<div class="library-fact-grid">${[['Address', contact.address], ['Phone', contact.phone], ['Admissions phone', contact.admissionsPhone], ['Email', contact.email], ['Admissions email', contact.admissionsEmail]].filter(([, value]) => value).map(([label, value]) => profileFact(label, value)).join('')}</div>` : ''}${record.latitude != null && record.longitude != null ? profileFact('Latitude / Longitude', `${record.latitude}, ${record.longitude}`) : ''}${asArray(record.socialLinks).length ? renderSourceLinks(asArray(record.socialLinks).map(link => ({ url: link.url || link, label: link.name || link.platform || 'Official social link', kind: 'social' }))) : ''}${!facilities.length && !contact ? pendingPanel('Campus, hostel, contact, coordinates and official social-link review is pending.') : ''}</section>
+  `;
+}
+
+function renderProgram(program) {
+  const value = typeof program === 'string' ? { name: program } : program || {};
+  return `<article class="library-program"><h3>${escapeHtml(value.name || 'Officially listed programme')}</h3>${value.level ? `<p><strong>Level:</strong> ${escapeHtml(value.level)}</p>` : ''}${value.stream ? `<p><strong>Stream:</strong> ${escapeHtml(value.stream)}</p>` : ''}${value.duration ? `<p><strong>Duration:</strong> ${escapeHtml(value.duration)}</p>` : ''}${value.eligibility ? `<p><strong>Eligibility:</strong> ${escapeHtml(value.eligibility)}</p>` : ''}${asArray(value.specializations).length ? `<div class="library-chip-list">${asArray(value.specializations).map(item => `<span>${escapeHtml(displayValue(item))}</span>`).join('')}</div>` : ''}${asArray(value.entranceExams).length ? `<p><strong>Entrance route:</strong> ${escapeHtml(asArray(value.entranceExams).map(displayValue).join(', '))}</p>` : ''}${safeEvidenceUrl(value.sourceUrl) ? `<a class="program-source-link" href="${escapeAttribute(value.sourceUrl)}" target="_blank" rel="noopener">Official programme source</a>` : ''}</article>`;
+}
+
+function renderOfficialSourcePanel(sources, reviewed) {
+  const links = reviewed ? sources : sources.filter(source => source.kind === 'regulator');
+  return `<section class="library-section"><h2>Official sources</h2>${links.length ? renderSourceLinks(links) : pendingPanel('No reviewed institution-owned source has been attached yet.')}<p style="margin-top:12px">Institution-owned pages are primary. UGC and AISHE are verification-only.</p></section>`;
+}
+
+function renderAisheFacts(item) {
+  return `<section class="library-section"><h2>AISHE identity metadata</h2><dl class="registry-facts">${fact('AISHE code', item.code)}${fact('Category', item.categorySingular)}${fact('Institution type listed by AISHE', item.institutionType || 'Not listed')}${fact('State or union territory', item.state || 'Not listed')}${fact('District', item.district || 'Not listed')}${fact('Management listed by AISHE', item.management || 'Not listed')}${fact('Area classification', item.area || 'Not listed')}${fact('Year listed in AISHE', item.yearOfEstablishment || 'Not listed')}</dl>${item.affiliatingUniversityName ? `<p><strong>Affiliating university listed by AISHE:</strong> ${escapeHtml(item.affiliatingUniversityName)}</p>` : ''}</section>`;
+}
+
+function collectOfficialSources(record) {
+  const result = [];
+  const seen = new Set();
+  const add = (value, label, kind) => {
+    const url = safeEvidenceUrl(value);
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    result.push({ url, label: clean(label) || 'Official source', kind });
+  };
+  add(record.officialWebsite, record.officialWebsiteLabel || 'Official homepage', 'institution');
+  add(record.admissionsWebsite, record.admissionsWebsiteLabel || 'Official admissions page', 'admissions');
+  add(record.feeSource, 'Official fee source', 'fees');
+  add(record.contact?.sourceUrl, 'Official contact page', 'contact');
+  for (const source of asArray(record.officialLinks)) add(source?.url, source?.name || 'Official institution page', classifySource(source?.name, source?.sourceType));
+  for (const source of asArray(record.regulatorSources)) add(source?.url, source?.name || 'Official regulator source', 'regulator');
+  add(record.sourceUrl, record.sourceLabel || 'Reviewed official source', /ugc|aishe|regulator/i.test(record.sourceLabel || '') ? 'regulator' : 'review');
+  return result;
+}
+
+function classifySource(name, type) {
+  const value = `${name || ''} ${type || ''}`.toLowerCase();
+  if (/admission|application/.test(value)) return 'admissions';
+  if (/fee/.test(value)) return 'fees';
+  if (/program|course|academic|curricul/.test(value)) return 'programmes';
+  if (/placement|career services|recruit/.test(value)) return 'placements';
+  if (/accredit|naac|nba/.test(value)) return 'accreditation';
+  if (/approval|recognition|statutory|mandatory|act|ordinance/.test(value)) return 'approvals';
+  if (/ugc|aishe|regulator/.test(value)) return 'regulator';
+  return 'official-page';
+}
+
+function renderSourceLinks(sources) {
+  const valid = sources.filter(source => safeEvidenceUrl(source?.url));
+  return valid.length ? `<div class="library-source-list">${valid.map(source => `<a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener"><span>${escapeHtml(source.label)}<small>${escapeHtml(source.kind === 'regulator' ? 'Verification-only regulator source' : 'Institution-owned or official source')}</small></span><i class="bi bi-box-arrow-up-right"></i></a>`).join('')}</div>` : '';
+}
+
+function isDeepOfficialReview(record) {
+  return record?.reviewStatus === 'official-source-enriched' && record?.officialWebsiteVerificationStatus === 'verified' && /^\d{4}-\d{2}-\d{2}/.test(clean(record?.lastVerifiedAt));
+}
+
+function safeEvidenceUrl(value) {
+  const text = clean(value);
+  if (!/^https?:\/\//i.test(text)) return '';
+  try {
+    const parsed = new URL(text);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    return BLOCKED_EVIDENCE_HOSTS.some(blocked => host === blocked || host.endsWith(`.${blocked}`)) ? '' : parsed.href;
+  } catch {
+    return '';
+  }
+}
+
+function asArray(value) {
+  return Array.isArray(value) ? value.filter(Boolean) : value ? [value] : [];
+}
+
+function displayValue(value) {
+  return typeof value === 'string' || typeof value === 'number' ? clean(value) : clean(value?.name || value?.title || value?.label);
+}
+
+function profileFact(label, value) {
+  return `<div class="library-fact"><strong>${escapeHtml(label)}</strong><span>${escapeHtml(displayValue(value))}</span></div>`;
+}
+
+function pendingPanel(message) {
+  return `<div class="library-pending"><i class="bi bi-shield-exclamation"></i> ${escapeHtml(message)}</div>`;
+}
+
+function truncateMetaDescription(value) {
+  const text = clean(value);
+  if (escapeAttribute(text).length <= 178) return text;
+  let candidate = text;
+  while (candidate.length > 40 && escapeAttribute(`${candidate}…`).length > 178) candidate = candidate.slice(0, -1);
+  const wordSafe = candidate.replace(/\s+\S*$/, '').trim();
+  return `${wordSafe.length >= 40 ? wordSafe : candidate.trim()}…`;
 }
 
 function renderUrlset(entries) {

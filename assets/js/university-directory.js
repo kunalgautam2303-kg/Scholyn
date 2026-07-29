@@ -30,49 +30,6 @@ const universityExamRouteMap = {
     "university admission process": "institute-specific-admissions"
 };
 
-const programTemplatesByStream = {
-    Engineering: [
-        ["UG", "B.Tech / B.E.", "4 years", "Class 12 PCM; entrance or counselling route as notified"],
-        ["PG", "M.Tech / M.E.", "2 years", "Relevant bachelor's degree; GATE or institute criteria where applicable"]
-    ],
-    Medicine: [
-        ["UG", "MBBS / Allied Health Programs", "4-5.5 years", "Class 12 PCB; NEET or official route where applicable"],
-        ["PG", "Medical PG / Allied Health PG", "2-3 years", "Relevant UG degree; entrance/counselling route as applicable"]
-    ],
-    Design: [
-        ["UG", "B.Des / Undergraduate Design Programs", "4 years", "Class 12; design aptitude, portfolio or institute criteria"],
-        ["PG", "M.Des / Postgraduate Design Programs", "2 years", "Relevant bachelor's degree; CEED/NID/NIFT/institute route where applicable"]
-    ],
-    Management: [
-        ["UG", "BBA / BMS / Integrated Management", "3-5 years", "Class 12; entrance or merit route varies"],
-        ["PG", "MBA / PGDM", "2 years", "Graduation; CAT/XAT/CMAT/GMAT/institute route where applicable"]
-    ],
-    Law: [
-        ["UG", "LLB / Integrated Law Programs", "3-5 years", "Class 12 for integrated law or graduation for LLB"],
-        ["PG", "LLM", "1-2 years", "LLB or equivalent law degree"]
-    ],
-    Architecture: [
-        ["UG", "B.Arch / Planning Programs", "4-5 years", "Class 12 PCM; NATA/JEE Paper 2 or institute rules"],
-        ["PG", "M.Arch / M.Plan", "2 years", "Relevant bachelor's degree"]
-    ],
-    Pharmacy: [
-        ["UG", "B.Pharm / Pharm.D", "4-6 years", "Class 12 PCB/PCM; state or institute route"],
-        ["PG", "M.Pharm", "2 years", "Relevant pharmacy degree; GPAT/institute route where applicable"]
-    ],
-    Commerce: [
-        ["UG", "B.Com / BBA / Economics", "3-4 years", "Class 12; merit or entrance route varies"],
-        ["PG", "M.Com / Finance / Economics", "2 years", "Relevant bachelor's degree"]
-    ],
-    Science: [
-        ["UG", "B.Sc / BS Programs", "3-4 years", "Class 12 with relevant science subjects"],
-        ["PG", "M.Sc Programs", "2 years", "Relevant bachelor's degree"]
-    ],
-    Arts: [
-        ["UG", "BA / Liberal Arts Programs", "3-4 years", "Class 12; merit or entrance route varies"],
-        ["PG", "MA Programs", "2 years", "Relevant bachelor's degree"]
-    ]
-};
-
 document.addEventListener("DOMContentLoaded", initializeUniversityDirectory);
 
 async function initializeUniversityDirectory() {
@@ -138,11 +95,22 @@ function populateSelect(id, values, defaultLabel) {
     });
 }
 
-function updateUniversityStats() {
-    setText("institutionCount", universityState.universities.length);
+async function updateUniversityStats() {
+    setText("institutionCount", 71841);
     setText("programCount", universityState.universities.reduce((total, item) => total + getProgramCount(item), 0));
     setText("stateCount", uniqueSorted(universityState.universities.map(item => item.state)).length);
     setText("streamCount", uniqueSorted(universityState.universities.flatMap(item => item.streams || [])).length);
+
+    try {
+        const response = await fetch("../data/registry/aishe/search-manifest.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const manifest = await response.json();
+        setText("institutionCount", manifest.searchIndex?.records || 71841);
+        const states = Number(manifest.counts?.statesAndUnionTerritories || manifest.counts?.states || 0);
+        if (states) setText("stateCount", states);
+    } catch {
+        // The audited total remains visible when the compact manifest is unavailable.
+    }
 }
 
 function wireUniversitySearch() {
