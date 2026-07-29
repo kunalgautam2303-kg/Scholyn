@@ -4,42 +4,260 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>India College, University and Institute Directory | Scholyn</title>
-  <meta name="description" content="Browse the Scholyn national directory covering 71,841 AISHE university, college and standalone-institution identities across India.">
+  <meta name="description" content="71,841 AISHE institution identities across universities, colleges and standalone institutions. Existing Scholyn records retain precedence over registry-only data.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://scholyn.in/institutions/">
-  <link rel="stylesheet" href="/assets/css/institution-registry-profile.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/university-directory.css">
+  <link rel="stylesheet" href="/assets/css/aishe-registry.css">
+  <link rel="stylesheet" href="/assets/css/institution-library.css">
 </head>
-<body>
-  <header class="registry-header">
-    <div class="registry-header__inner">
-      <a class="registry-brand" href="/">Scholyn</a>
-      <nav aria-label="Primary">
-        <a href="/careers/">Careers</a>
-        <a href="/universities/">Curated institutions</a>
-        <a href="/institutions/" aria-current="page">National directory</a>
-      </nav>
-    </div>
-  </header>
-  <main class="registry-shell">
-    <section class="registry-directory-card">
-      <div class="registry-kickers">
-        <span class="registry-badge">Phase 1 national coverage</span>
-      </div>
-      <h1>India College, University and Institute Directory</h1>
-      <p class="registry-lead">Scholyn's production build generates one permanent identity profile for every AISHE code in the audited 71,841-institution snapshot. Existing curated and reviewed Scholyn records remain authoritative.</p>
-      <dl class="registry-facts">
-        <div><dt>Universities and university-level institutions</dt><dd>1,420</dd></div>
-        <div><dt>Colleges</dt><dd>53,615</dd></div>
-        <div><dt>Standalone institutions</dt><dd>16,806</dd></div>
-        <div><dt>Total AISHE identities</dt><dd>71,841</dd></div>
-      </dl>
-      <div class="registry-notice"><strong>Decision safeguard:</strong> Registry identity pages do not independently confirm current courses, admissions, fees, recognition, approvals, accreditation, rankings, placements, salaries or outcomes.</div>
-      <div class="registry-actions">
-        <a class="registry-button registry-button--primary" href="/universities/">Search institutions</a>
-        <a class="registry-button registry-button--secondary" href="https://dashboard.aishe.gov.in/hedirectory/" target="_blank" rel="nofollow noopener">Open official AISHE directory</a>
-      </div>
-    </section>
-  </main>
-  <footer class="registry-footer"><div class="registry-footer__inner">Scholyn national institution identity coverage with separate official-source enrichment.</div></footer>
+<body class="university-page">
+  <header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/institutions/" class="active">College Library</a><a href="/assessment/">Career Assessment</a><a href="/university-connect/">University Connect</a></nav></div></header>
+  
+      <main>
+        <section id="aisheRegistrySection" class="uni-hero" data-browse-mode="true" data-suppress-curated="false">
+          <div class="uni-shell uni-hero-grid">
+            <div class="library-directory-copy">
+              <span class="uni-kicker"><i class="bi bi-buildings"></i> College search hub</span>
+              <h1>Find universities, colleges, courses and official admission links.</h1>
+              <p>Search all 71,841 audited AISHE identities. Institution-owned pages are primary for current programmes, admissions, fees, placements, accreditation and contacts; UGC and AISHE remain verification layers.</p>
+              <p>Registry-only profiles are clearly labelled and never create unsupported claims.</p>
+            </div>
+            <div class="uni-search-panel">
+              <label for="aisheRegistrySearch">Search by college, university, AISHE ID, district or state</label>
+              <div class="uni-search-box">
+                <i class="bi bi-search"></i>
+                <input id="aisheRegistrySearch" type="search" autocomplete="off" placeholder="Try Rajasthan University, AISHE code, district...">
+                <button id="aisheRegistrySearchBtn" type="button">Search</button>
+              </div>
+              <div class="uni-filter-row">
+                <select id="aisheCategoryFilter" aria-label="Filter by category"><option value="">All categories</option><option value="universities">Universities</option><option value="colleges">Colleges</option><option value="standalone">Standalone institutions</option></select>
+                <select id="aisheStateFilter" aria-label="Filter by state"><option value="">All states</option><option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option><option value="Andhra Pradesh">Andhra Pradesh</option><option value="Arunachal Pradesh">Arunachal Pradesh</option><option value="Assam">Assam</option><option value="Bihar">Bihar</option><option value="Chandigarh">Chandigarh</option><option value="Chhattisgarh">Chhattisgarh</option><option value="The Dadra and Nagar Haveli and Daman and Diu">The Dadra and Nagar Haveli and Daman and Diu</option><option value="Delhi">Delhi</option><option value="Goa">Goa</option><option value="Gujarat">Gujarat</option><option value="Haryana">Haryana</option><option value="Himachal Pradesh">Himachal Pradesh</option><option value="Jammu and Kashmir">Jammu and Kashmir</option><option value="Jharkhand">Jharkhand</option><option value="Karnataka">Karnataka</option><option value="Kerala">Kerala</option><option value="Ladakh">Ladakh</option><option value="Lakshadweep">Lakshadweep</option><option value="Madhya Pradesh">Madhya Pradesh</option><option value="Maharashtra">Maharashtra</option><option value="Manipur">Manipur</option><option value="Meghalaya">Meghalaya</option><option value="Mizoram">Mizoram</option><option value="Nagaland">Nagaland</option><option value="Odisha">Odisha</option><option value="Puducherry">Puducherry</option><option value="Punjab">Punjab</option><option value="Rajasthan">Rajasthan</option><option value="Sikkim">Sikkim</option><option value="Tamil Nadu">Tamil Nadu</option><option value="Telangana">Telangana</option><option value="Tripura">Tripura</option><option value="Uttar Pradesh">Uttar Pradesh</option><option value="Uttarakhand">Uttarakhand</option><option value="West Bengal">West Bengal</option></select>
+                <select id="aisheTypeFilter" aria-label="Filter by institution type"><option value="">All types</option></select>
+              </div>
+              <div class="library-source-note"><strong>Evidence boundary.</strong> Third-party college portals and unofficial blogs are not used as claim sources. An AISHE-listed website remains a candidate until independently verified.</div>
+              <p id="aisheSnapshotStatus" class="aishe-snapshot-note" role="status">Loading the audited registry snapshot…</p>
+            </div>
+          </div>
+        </section>
+        <section class="uni-stats-band" aria-label="National directory summary">
+          <div class="uni-shell uni-stat-grid">
+            <a class="library-stat-link" href="/institutions/"><article><i class="bi bi-bank"></i><span>71,841</span><small>AISHE identities</small></article></a>
+            <a class="library-stat-link" href="/institutions/universities/"><article><i class="bi bi-mortarboard"></i><span>1,420</span><small>Universities</small></article></a>
+            <a class="library-stat-link" href="/institutions/colleges/"><article><i class="bi bi-buildings"></i><span>53,615</span><small>Colleges</small></article></a>
+            <a class="library-stat-link" href="/institutions/standalone-institutions/"><article><i class="bi bi-grid-3x3-gap"></i><span>16,806</span><small>Standalone institutions</small></article></a>
+          </div>
+        </section>
+        <section class="uni-directory-section">
+          <div class="uni-shell">
+            <div class="uni-section-head">
+              <div><span class="uni-kicker">National directory</span><h2>Universities & Colleges</h2><p id="aisheResultsSummary" aria-live="polite">Showing the first 24 of 71,841 searchable institution identities.</p></div>
+              <a class="uni-outline-link" href="/universities/">Reviewed Scholyn profiles <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div id="aisheRegistryGrid" class="aishe-registry-grid library-grid" aria-live="polite"><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-59634</code></div>
+    <h3><a href="/institutions/colleges/c-59634/">061-PT. SRI JAGANNATH PRASAD MAHAVIDHYALAYA,DABRAI,SAMSHABAD,AGRA</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Agra, Uttar Pradesh</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2016</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Dr. B. R. Ambedkar University, Agra</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-59634/">View institution profile</a><a href="https://www.jpcollege.in.com/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8888</code></div>
+    <h3><a href="/institutions/colleges/c-8888/">100001-KCES&#039;S MOOLJEE JAITHA COLLEGE, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1945</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8888/">View institution profile</a><a href="https://www.mjcollege.kces.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8913</code></div>
+    <h3><a href="/institutions/colleges/c-8913/">100002-J.D.M.V.P. SAMAJ&#039;S SHRI S. S. PATIL ARTS, SHRI BHAUSAHEB T.T. SALUNKHE COMMERCE AND SHRI G. R. PANDIT SCIENCE COLLEGE, JALGAON TAL. JALGAON DIST. JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1972</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8913/">View institution profile</a><a href="http://www.jdmvpascjal.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8979</code></div>
+    <h3><a href="/institutions/colleges/c-8979/">100003-EU&#039;S DR. ANNASAHEB G.D.BENDALE MAHILA MAHAVIDYALAYA, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1984</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8979/">View institution profile</a><a href="https://www.agdbmmjal.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8922</code></div>
+    <h3><a href="/institutions/colleges/c-8922/">100004-Khandesh College Education Society&#039;S College of Education And Physical Education, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1965</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8922/">View institution profile</a><a href="https://www.coe.kces.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-9030</code></div>
+    <h3><a href="/institutions/colleges/c-9030/">100005-KCES&#039;S S.S.MANIYAR LAW COLLEGE, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1970</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-9030/">View institution profile</a><a href="https://ssmlc.kces.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-9025</code></div>
+    <h3><a href="/institutions/colleges/c-9025/">100006-KRIDA RASIK EDUCATION SOCIETY INSTITUTE OF MANAGEMENT &amp; RESEARCH JALGAON SANCHALIT ADV.SITARAM (BABANBHAU) ANANDRAMJI BAHETI ARTS,COMMERCE&amp;SCIENCE COLLEGE, JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1983</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-9025/">View institution profile</a><a href="https://www.sabaheticollege.org/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8977</code></div>
+    <h3><a href="/institutions/colleges/c-8977/">100007-SSBT&#039;S COLLEGE OF ENGINEERING &amp; TECHNOLOGY, BAMBHORI.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1983</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8977/">View institution profile</a><a href="https://www.sscoetjalgaon.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8876</code></div>
+    <h3><a href="/institutions/colleges/c-8876/">100008-SES&#039;S COLLEGE OF PHYSICAL EDUCATION, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1990</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8876/">View institution profile</a><a href="https://www.bped.jal.org/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8940</code></div>
+    <h3><a href="/institutions/colleges/c-8940/">100009- IQRA EDUCATION SOCIETY&#039;S H.J.THIM COLLEGE OF ARTS AND SCIENCE MEHRUN, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1991</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8940/">View institution profile</a><a href="https://www.iqrahjtc.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-9027</code></div>
+    <h3><a href="/institutions/colleges/c-9027/">100010-KCES&#039;S INSTITUTE OF MANAGEMENT &amp; RESEARCH, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1986</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-9027/">View institution profile</a><a href="https://www.imr.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8833</code></div>
+    <h3><a href="/institutions/colleges/c-8833/">100043-IES&#039;S IQRA COLLEGE OF EDUCATION, MEHRUN.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1992</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8833/">View institution profile</a><a href="https://www.iqrabed.co.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8946</code></div>
+    <h3><a href="/institutions/colleges/c-8946/">100054-GOVERNMENT COLLEGE OF ENGINEERING, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1996</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8946/">View institution profile</a><a href="https://www.gcoej.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8918</code></div>
+    <h3><a href="/institutions/colleges/c-8918/">100055-DHANAJI NANA CHAUDHARI VIDYA PRABODHINI SANCHALIT LOKSEVAK MADHUKARRAO CHAUDHARI COLLEGE OF SOCIAL WORK, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1996</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8918/">View institution profile</a><a href="https://www.lmccsw.edu.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8862</code></div>
+    <h3><a href="/institutions/colleges/c-8862/">100062-KHASHABA APANG KRIDA PRASHIKSHAN SANSHTA&#039;S COMMERCE AND SCIENCE COLLEGE, JALGAON DIST JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1999</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8862/">View institution profile</a><a href="https://www.vpjal.org/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8836</code></div>
+    <h3><a href="/institutions/colleges/c-8836/">100063-GF&#039;S GODAVARI COLLEGE OF ENGINEERING, JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 1999</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8836/">View institution profile</a><a href="https://www.gfgcoe.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8907</code></div>
+    <h3><a href="/institutions/colleges/c-8907/">100066-Dhanaji Nana Chaudhari Vidya Prabodhini Sanchalit Shirish Madhukarrao Chaudhari College, Jalgaon</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2000</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8907/">View institution profile</a><a href="https://www.dncvp.org/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8905</code></div>
+    <h3><a href="/institutions/colleges/c-8905/">100081-GODAVARI FOUNDATION&#039;S GODAVARI INSTITUTE OF MANAGEMENT &amp; RESEARCH JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2001</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8905/">View institution profile</a><a href="https://www.gimrjal.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-9023</code></div>
+    <h3><a href="/institutions/colleges/c-9023/">100089-GFS&#039;S GODAVARI COLLEGE OF MUSIC &amp; FINE ARTS,JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2002</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-9023/">View institution profile</a><a href="https://gfgcomafa.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8899</code></div>
+    <h3><a href="/institutions/colleges/c-8899/">100090-GODAVARI FOUNDATIONS&#039;S DR.ULHAS PATIL LAW COLLEGE, JALGAON TAL. JALGAON DIST.JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2003</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8899/">View institution profile</a><a href="https://www.duplawcollege.ac.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8852</code></div>
+    <h3><a href="/institutions/colleges/c-8852/">100098-SHELLINO EDUCATION SOCIETY&#039;S ARUNAMAI COLLEGE OF PHARMACY,MAMURABAD,JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2005</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8852/">View institution profile</a><a href="https://www.acopmamurabad.com/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8998</code></div>
+    <h3><a href="/institutions/colleges/c-8998/">100103-SES&#039;S COLLEGE OF EDUCATION, JALGAON.</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2007</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8998/">View institution profile</a><a href="https://www.sesbed.org/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-8864</code></div>
+    <h3><a href="/institutions/colleges/c-8864/">100105-JAI DURGA BHAVANI KRIDA MANDAL&#039;S OM SAI COLLEGE OF EDUCATION, SHIRSOLI</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2008</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-8864/">View institution profile</a><a href="https://www.omsaibed.org/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article><article class="aishe-registry-card">
+    <div class="aishe-card-head"><span class="aishe-registry-badge">AISHE identity</span><code>C-9013</code></div>
+    <h3><a href="/institutions/colleges/c-9013/">100110-SMBKMP&#039;S SHRI.CHHATRAPATI RAJE SAMBHAJI COLLEGE OF EDUCATION, JALGAON</a></h3>
+    <p class="aishe-location"><i class="bi bi-geo-alt"></i> Jalgaon, Maharashtra</p>
+    <div class="aishe-meta"><span>College</span><span>Affiliated College</span><span>Year listed: 2008</span></div>
+    <p class="aishe-affiliation"><strong>Affiliating university:</strong> Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</p>
+    <p class="aishe-warning">Registry identity only unless the profile shows reviewed institution-owned sources. Current programmes, fees, recognition and placements are never inferred.</p>
+    <div class="aishe-actions"><a href="/institutions/colleges/c-9013/">View institution profile</a><a href="https://www.scrsbed.org.in/" target="_blank" rel="nofollow noopener">AISHE-listed website candidate <i class="bi bi-box-arrow-up-right"></i></a></div>
+  </article></div>
+            <div id="aisheRegistryEmpty" class="aishe-registry-empty" hidden><i class="bi bi-search"></i><h3>No institution found</h3><p>Try another name, AISHE code, district, state or category.</p></div>
+            <div class="library-browse-links"><a href="/institutions/state/andaman-and-nicobar-islands/">Andaman and Nicobar Islands · 12</a><a href="/institutions/state/andhra-pradesh/">Andhra Pradesh · 3,473</a><a href="/institutions/state/arunachal-pradesh/">Arunachal Pradesh · 82</a><a href="/institutions/state/assam/">Assam · 905</a><a href="/institutions/state/bihar/">Bihar · 1,909</a><a href="/institutions/state/chandigarh/">Chandigarh · 39</a><a href="/institutions/state/chhattisgarh/">Chhattisgarh · 1,213</a><a href="/institutions/state/dadra-and-nagar-haveli-and-daman-and-diu/">The Dadra and Nagar Haveli and Daman and Diu · 26</a><a href="/institutions/state/delhi/">Delhi · 375</a><a href="/institutions/state/goa/">Goa · 104</a><a href="/institutions/state/gujarat/">Gujarat · 3,839</a><a href="/institutions/state/haryana/">Haryana · 1,669</a><a href="/institutions/state/himachal-pradesh/">Himachal Pradesh · 497</a><a href="/institutions/state/jammu-and-kashmir/">Jammu and Kashmir · 556</a><a href="/institutions/state/jharkhand/">Jharkhand · 908</a><a href="/institutions/state/karnataka/">Karnataka · 7,158</a><a href="/institutions/state/kerala/">Kerala · 2,299</a><a href="/institutions/state/ladakh/">Ladakh · 20</a><a href="/institutions/state/lakshadweep/">Lakshadweep · 8</a><a href="/institutions/state/madhya-pradesh/">Madhya Pradesh · 4,135</a><a href="/institutions/state/maharashtra/">Maharashtra · 8,429</a><a href="/institutions/state/manipur/">Manipur · 177</a><a href="/institutions/state/meghalaya/">Meghalaya · 139</a><a href="/institutions/state/mizoram/">Mizoram · 127</a><a href="/institutions/state/nagaland/">Nagaland · 106</a><a href="/institutions/state/odisha/">Odisha · 2,579</a><a href="/institutions/state/puducherry/">Puducherry · 114</a><a href="/institutions/state/punjab/">Punjab · 1,490</a><a href="/institutions/state/rajasthan/">Rajasthan · 5,859</a><a href="/institutions/state/sikkim/">Sikkim · 59</a><a href="/institutions/state/tamil-nadu/">Tamil Nadu · 4,127</a><a href="/institutions/state/telangana/">Telangana · 2,806</a><a href="/institutions/state/tripura/">Tripura · 95</a><a href="/institutions/state/uttar-pradesh/">Uttar Pradesh · 13,138</a><a href="/institutions/state/uttarakhand/">Uttarakhand · 829</a><a href="/institutions/state/west-bengal/">West Bengal · 2,540</a></div>
+          </div>
+        </section>
+      </main>
+    
+  <footer class="library-footer"><div class="uni-shell">Scholyn College Library keeps raw AISHE identity data, reviewed official-source claims and generated profiles in separate evidence layers.</div></footer>
+  <script src="/assets/js/aishe-registry-search.js" defer></script>
 </body>
 </html>
