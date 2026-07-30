@@ -32,8 +32,9 @@
     "seo:build": "npm run data:universities && npm run data:courses:candidates && npm run seo:pages && npm run seo:deindex && npm run seo:sitemaps && npm run seo:reports && npm run seo:crawl",
     "seo:validate": "node scripts/scholyn-seo/validate-seo-build.mjs && npm run seo:career-integrity && npm run seo:depth",
     "phase1:build": "node scripts/build-phase1-institution-site.mjs",
+    "phase1:polish": "node scripts/polish-public-institution-pages.mjs",
     "phase1:validate": "node scripts/validate-phase1-institution-site.mjs",
-    "production:build": "npm run build && npm run phase1:build && npm run phase1:validate",
+    "production:build": "npm run build && npm run phase1:build && npm run phase1:polish && npm run phase1:validate",
     "test": "node --test tests/*.test.mjs",
     "build": "npm run data:aishe:validate && npm run data:validate && npm run data:institutions:check && npm run data:phase1:validate && npm run seo:build && npm run seo:validate && npm run site:validate && npm run site:syntax && npm test",
     "data:aishe:national-enrichment": "node scripts/build-national-institution-enrichment-index.mjs && node scripts/validate-national-institution-enrichment-index.mjs"
