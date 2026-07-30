@@ -1,13 +1,13 @@
 {
   "status": "nationwide-evidence-safe-baseline-complete-deep-official-source-enrichment-continuing",
-  "reviewedAt": "2026-07-13",
+  "reviewedAt": "2026-07-30",
   "registryIdentities": 71841,
   "curatedInstitutions": 1558,
-  "currentSourceRecords": 1645,
+  "currentSourceRecords": 1654,
   "publicInstitutions": 1417,
   "internalOnlyInstitutions": 141,
-  "duplicateSourceIdsMerged": 85,
-  "officialPageEnrichmentRecords": 45,
+  "duplicateSourceIdsMerged": 96,
+  "officialPageEnrichmentRecords": 44,
   "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
   "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
   "generatedWebsiteIndex": "data/staging/institutions/official-website-status-index.json",
@@ -26,20 +26,20 @@
   },
   "courseCandidateCounts": {
     "approvedPublicCourses": 0,
-    "internalCandidates": 211,
+    "internalCandidates": 245,
     "rejectedLabels": 232,
     "priorityP0": 3,
-    "priorityP1": 9,
-    "priorityP2": 27,
-    "priorityP3": 172,
-    "namedCourseCandidates": 173,
-    "degreeFamilyCandidates": 29,
+    "priorityP1": 10,
+    "priorityP2": 29,
+    "priorityP3": 203,
+    "namedCourseCandidates": 195,
+    "degreeFamilyCandidates": 41,
     "combinedDegreeFamilyCandidates": 9,
     "candidateEntityPages": 0,
     "candidateSitemapEntries": 0
   },
-  "currentEnrichmentPack": "data/archive/institution-batches/institution-overrides-institutes-batch-46.json",
-  "currentEnrichmentAudit": "data/national-official-page-enrichment-pack-25-audit.json",
+  "currentEnrichmentPack": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+  "currentEnrichmentAudit": "data/medical-official-source-enrichment-pack-3-audit.json",
   "completedNationalPacks": [
     "data/national-official-page-enrichment-pack-1-audit.json",
     "data/national-official-page-enrichment-pack-2-audit.json",
@@ -104,6 +104,11 @@
   },
   "sourceExceptions": [
     {
+      "institution": "ADA's Minerva College of Architecture",
+      "status": "deferred",
+      "reason": "The Council of Architecture-listed official website was unavailable during review; no third-party claim source was substituted."
+    },
+    {
       "institution": "All India Institute of Medical Sciences Rajkot",
       "status": "deferred",
       "reason": "Institution-owned website timed out; no aggregator or secondary source was substituted."
@@ -139,7 +144,7 @@
       "reason": "Ranking, placement, offer and salary claims were excluded from the durable record."
     }
   ],
-  "nextActiveBatch": "Process deterministic deep-review shards across all AISHE identities and continue exact-match official-source enrichment after pack 25.",
+  "nextActiveBatch": "Continue the deterministic official-source queue after Adesh Institute of Medical Sciences and Research; retry ADA's Minerva College of Architecture only when its institution-owned website is retrievable.",
   "nationalEnrichmentBaseline": {
     "status": "complete",
     "identities": 71841,
@@ -157,8 +162,8 @@
     "uiDesignChanged": false,
     "generatedCounts": {
       "baselineEnrichedIdentities": 71841,
-      "deepOfficialSourceEnriched": 32,
-      "pendingDeepOfficialSourceReview": 71809,
+      "deepOfficialSourceEnriched": 33,
+      "pendingDeepOfficialSourceReview": 71808,
       "curatedMatches": 441,
       "exactAisheCodeMatches": 4,
       "exactNormalizedNameStateMatches": 437,

@@ -4587,6 +4587,110 @@
       }
     },
     {
+      "id": "cnf-adesh-institute-of-medical-sciences-and-research-bathinda-aliases-1-institution-overrides-medical-colleges-batch-16-json",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "field": "aliases",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+      "previousValue": [
+        "AIMSR Bathinda"
+      ],
+      "incomingValue": [
+        "AIMSR Bathinda",
+        "Adesh Institute of Medical Sciences & Research"
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "AIMSR Bathinda",
+          "Adesh Institute of Medical Sciences & Research"
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-adesh-institute-of-medical-sciences-and-research-bathinda-officialwebsiteverificationstatus-2-institution-overrides-medical-colleges-batch-16-json",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "field": "officialWebsiteVerificationStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+      "previousValue": "pending",
+      "incomingValue": "verified",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+        "value": "verified",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-adesh-institute-of-medical-sciences-and-research-bathinda-sourceurl-3-institution-overrides-medical-colleges-batch-16-json",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+      "previousValue": "https://bfuhs.ac.in/",
+      "incomingValue": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+        "value": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-adesh-institute-of-medical-sciences-and-research-bathinda-sourcelabel-4-institution-overrides-medical-colleges-batch-16-json",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "field": "sourceLabel",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+      "previousValue": "Baba Farid University of Health Sciences",
+      "incomingValue": "AIMSR Official Profile",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+        "value": "AIMSR Official Profile",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-adesh-institute-of-medical-sciences-and-research-bathinda-lastverifiedat-5-institution-overrides-medical-colleges-batch-16-json",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+      "previousValue": "2026-07-10",
+      "incomingValue": "2026-07-30",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+        "value": "2026-07-30",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-adesh-institute-of-medical-sciences-and-research-bathinda-reviewstatus-6-institution-overrides-medical-colleges-batch-16-json",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-10.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
       "id": "cnf-faculty-of-law-aligarh-muslim-university-sourceurl-1-institution-overrides-law-colleges-batch-2-json",
       "institutionId": "faculty-of-law-aligarh-muslim-university",
       "field": "sourceUrl",

@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-30T15:50:35.158Z",
+    "generatedAt": "2026-07-30T16:30:22.192Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 225,
+    "candidateCount": 245,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -1757,6 +1757,76 @@
       ]
     },
     {
+      "id": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+      "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "aliases": [],
+      "normalizedKey": "bachelor of medicine and bachelor of surgery mbbs",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://acsrgmcnlr.com/",
+        "https://aimsr.adeshuniversity.ac.in/",
+        "https://ascomscollege.com/"
+      ],
+      "institutions": [
+        {
+          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
+          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
+          "state": "Jammu and Kashmir",
+          "city": "Jammu",
+          "type": "Medical College",
+          "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "acsr-government-medical-college-nellore",
+          "name": "ACSR Government Medical College, Nellore",
+          "state": "Andhra Pradesh",
+          "city": "Nellore",
+          "type": "Medical College",
+          "sourceUrl": "https://acsrgmcnlr.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-computer-applications",
       "name": "Master of Computer Applications",
       "aliases": [],
@@ -2113,65 +2183,6 @@
           "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 47,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
-      "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
-      "aliases": [],
-      "normalizedKey": "bachelor of medicine and bachelor of surgery mbbs",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "sourceUrlCount": 2,
-      "sourceUrls": [
-        "https://acsrgmcnlr.com/",
-        "https://ascomscollege.com/"
-      ],
-      "institutions": [
-        {
-          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
-          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
-          "state": "Jammu and Kashmir",
-          "city": "Jammu",
-          "type": "Medical College",
-          "sourceUrl": "https://ascomscollege.com/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        },
-        {
-          "id": "acsr-government-medical-college-nellore",
-          "name": "ACSR Government Medical College, Nellore",
-          "state": "Andhra Pradesh",
-          "city": "Nellore",
-          "type": "Medical College",
-          "sourceUrl": "https://acsrgmcnlr.com/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 47,
@@ -2855,6 +2866,65 @@
       ]
     },
     {
+      "id": "ms-general-surgery",
+      "name": "MS General Surgery",
+      "aliases": [],
+      "normalizedKey": "ms general surgery",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/",
+        "https://ascomscollege.com/"
+      ],
+      "institutions": [
+        {
+          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
+          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
+          "state": "Jammu and Kashmir",
+          "city": "Jammu",
+          "type": "Medical College",
+          "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "msc-medical-biotechnology",
       "name": "MSc Medical Biotechnology",
       "aliases": [
@@ -3273,6 +3343,185 @@
           "sourceUrl": "https://worlduniversityofdesign.ac.in/",
           "reviewStatus": "official-fee-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 37,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-anaesthesiology",
+      "name": "MD Anaesthesiology",
+      "aliases": [],
+      "normalizedKey": "md anaesthesiology",
+      "specificity": "degree-family",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/",
+        "https://ascomscollege.com/"
+      ],
+      "institutions": [
+        {
+          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
+          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
+          "state": "Jammu and Kashmir",
+          "city": "Jammu",
+          "type": "Medical College",
+          "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 37,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-pathology",
+      "name": "MD Pathology",
+      "aliases": [],
+      "normalizedKey": "md pathology",
+      "specificity": "degree-family",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/",
+        "https://ascomscollege.com/"
+      ],
+      "institutions": [
+        {
+          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
+          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
+          "state": "Jammu and Kashmir",
+          "city": "Jammu",
+          "type": "Medical College",
+          "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 37,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-biotechnology",
+      "name": "MSc. Biotechnology",
+      "aliases": [
+        "M.Sc. Biotechnology"
+      ],
+      "normalizedKey": "msc biotechnology",
+      "specificity": "degree-family",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/",
+        "https://mguniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "mahatma-gandhi-university-nalgonda",
+          "name": "Mahatma Gandhi University Nalgonda",
+          "state": "Telangana",
+          "city": "Nalgonda",
+          "type": "State University",
+          "sourceUrl": "https://mguniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-12"
         }
       ],
       "priorityScore": 37,
@@ -5951,6 +6200,56 @@
       ]
     },
     {
+      "id": "bsc-medical-anatomy-physiology-and-biochemistry",
+      "name": "BSc. Medical (Anatomy, Physiology and Biochemistry)",
+      "aliases": [
+        "B.Sc. Medical (Anatomy, Physiology and Biochemistry)"
+      ],
+      "normalizedKey": "bsc medical anatomy physiology and biochemistry",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "btech-technology-programs",
       "name": "BTech / Technology Programs",
       "aliases": [
@@ -8175,6 +8474,54 @@
       ]
     },
     {
+      "id": "master-of-public-health-mph",
+      "name": "Master of Public Health (MPH)",
+      "aliases": [],
+      "normalizedKey": "master of public health mph",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-public-health-executive",
       "name": "Master of Public Health Executive",
       "aliases": [],
@@ -9039,6 +9386,54 @@
       ]
     },
     {
+      "id": "md-community-medicine",
+      "name": "MD Community Medicine",
+      "aliases": [],
+      "normalizedKey": "md community medicine",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "md-general-medicine",
       "name": "MD General Medicine",
       "aliases": [],
@@ -9059,6 +9454,54 @@
           "city": "Jammu",
           "type": "Medical College",
           "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-radio-diagnosis",
+      "name": "MD Radio-Diagnosis",
+      "aliases": [],
+      "normalizedKey": "md radio diagnosis",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-30"
         }
@@ -9135,26 +9578,74 @@
       ]
     },
     {
-      "id": "ms-general-surgery",
-      "name": "MS General Surgery",
+      "id": "ms-obstetrics-and-gynaecology",
+      "name": "MS Obstetrics and Gynaecology",
       "aliases": [],
-      "normalizedKey": "ms general surgery",
+      "normalizedKey": "ms obstetrics and gynaecology",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://ascomscollege.com/"
+        "https://aimsr.adeshuniversity.ac.in/"
       ],
       "institutions": [
         {
-          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
-          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
-          "state": "Jammu and Kashmir",
-          "city": "Jammu",
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
           "type": "Medical College",
-          "sourceUrl": "https://ascomscollege.com/",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "ms-otorhinolaryngology-ent",
+      "name": "MS Otorhinolaryngology (ENT)",
+      "aliases": [],
+      "normalizedKey": "ms otorhinolaryngology ent",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-30"
         }
@@ -9357,6 +9848,256 @@
           "sourceUrl": "https://gbu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-anatomy",
+      "name": "MSc. Medical Anatomy",
+      "aliases": [
+        "M.Sc. Medical Anatomy"
+      ],
+      "normalizedKey": "msc medical anatomy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-biochemistry",
+      "name": "MSc. Medical Biochemistry",
+      "aliases": [
+        "M.Sc. Medical Biochemistry"
+      ],
+      "normalizedKey": "msc medical biochemistry",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-microbiology",
+      "name": "MSc. Medical Microbiology",
+      "aliases": [
+        "M.Sc. Medical Microbiology"
+      ],
+      "normalizedKey": "msc medical microbiology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-pharmacology",
+      "name": "MSc. Medical Pharmacology",
+      "aliases": [
+        "M.Sc. Medical Pharmacology"
+      ],
+      "normalizedKey": "msc medical pharmacology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-medical-physiology",
+      "name": "MSc. Medical Physiology",
+      "aliases": [
+        "M.Sc. Medical Physiology"
+      ],
+      "normalizedKey": "msc medical physiology",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 33,
@@ -11087,26 +11828,26 @@
       ]
     },
     {
-      "id": "md-anaesthesiology",
-      "name": "MD Anaesthesiology",
+      "id": "md-anatomy",
+      "name": "MD Anatomy",
       "aliases": [],
-      "normalizedKey": "md anaesthesiology",
+      "normalizedKey": "md anatomy",
       "specificity": "degree-family",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://ascomscollege.com/"
+        "https://aimsr.adeshuniversity.ac.in/"
       ],
       "institutions": [
         {
-          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
-          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
-          "state": "Jammu and Kashmir",
-          "city": "Jammu",
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
           "type": "Medical College",
-          "sourceUrl": "https://ascomscollege.com/",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-30"
         }
@@ -11185,26 +11926,218 @@
       ]
     },
     {
-      "id": "md-pathology",
-      "name": "MD Pathology",
+      "id": "md-biochemistry",
+      "name": "MD Biochemistry",
       "aliases": [],
-      "normalizedKey": "md pathology",
+      "normalizedKey": "md biochemistry",
       "specificity": "degree-family",
       "institutionCount": 1,
       "evidenceCount": 1,
       "verifiedWebsiteCount": 1,
       "sourceUrlCount": 1,
       "sourceUrls": [
-        "https://ascomscollege.com/"
+        "https://aimsr.adeshuniversity.ac.in/"
       ],
       "institutions": [
         {
-          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
-          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
-          "state": "Jammu and Kashmir",
-          "city": "Jammu",
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
           "type": "Medical College",
-          "sourceUrl": "https://ascomscollege.com/",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-microbiology",
+      "name": "MD Microbiology",
+      "aliases": [],
+      "normalizedKey": "md microbiology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-pharmacology",
+      "name": "MD Pharmacology",
+      "aliases": [],
+      "normalizedKey": "md pharmacology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-physiology",
+      "name": "MD Physiology",
+      "aliases": [],
+      "normalizedKey": "md physiology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-psychiatry",
+      "name": "MD Psychiatry",
+      "aliases": [],
+      "normalizedKey": "md psychiatry",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-30"
         }
@@ -11331,6 +12264,102 @@
       ]
     },
     {
+      "id": "ms-ophthalmology",
+      "name": "MS Ophthalmology",
+      "aliases": [],
+      "normalizedKey": "ms ophthalmology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "ms-orthopaedics",
+      "name": "MS Orthopaedics",
+      "aliases": [],
+      "normalizedKey": "ms orthopaedics",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "msc",
       "name": "MSc",
       "aliases": [
@@ -11387,56 +12416,6 @@
         "M.Sc. Biochemistry"
       ],
       "normalizedKey": "msc biochemistry",
-      "specificity": "degree-family",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://mguniversity.ac.in/"
-      ],
-      "institutions": [
-        {
-          "id": "mahatma-gandhi-university-nalgonda",
-          "name": "Mahatma Gandhi University Nalgonda",
-          "state": "Telangana",
-          "city": "Nalgonda",
-          "type": "State University",
-          "sourceUrl": "https://mguniversity.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-12"
-        }
-      ],
-      "priorityScore": 23,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "msc-biotechnology",
-      "name": "MSc. Biotechnology",
-      "aliases": [
-        "M.Sc. Biotechnology"
-      ],
-      "normalizedKey": "msc biotechnology",
       "specificity": "degree-family",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -11605,6 +12584,56 @@
           "sourceUrl": "https://mguniversity.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-12"
+        }
+      ],
+      "priorityScore": 23,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "msc-histopathology",
+      "name": "MSc. Histopathology",
+      "aliases": [
+        "M.Sc. Histopathology"
+      ],
+      "normalizedKey": "msc histopathology",
+      "specificity": "degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://aimsr.adeshuniversity.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "adesh-institute-of-medical-sciences-and-research-bathinda",
+          "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+          "state": "Punjab",
+          "city": "Bathinda",
+          "type": "Medical College",
+          "sourceUrl": "https://aimsr.adeshuniversity.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 23,

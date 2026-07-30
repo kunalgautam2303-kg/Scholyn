@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T15:50:35.158Z",
+  "generatedAt": "2026-07-30T16:30:22.192Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
   "sourceBoundary": {
@@ -2733,16 +2733,8 @@
       "curatedState": "Punjab",
       "curatedType": "Medical College",
       "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
         "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
+        "placementsOrOutcomes"
       ],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },

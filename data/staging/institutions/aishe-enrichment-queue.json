@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-30T15:50:35.158Z",
+  "generatedAt": "2026-07-30T16:30:22.192Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34699,16 +34699,8 @@
       "curatedType": "Medical College",
       "public": true,
       "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
         "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
+        "placementsOrOutcomes"
       ],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },

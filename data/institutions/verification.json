@@ -2447,39 +2447,23 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
-      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-admissions",
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-accreditation",
       "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
-      "dataset": "admissions",
+      "dataset": "accreditation",
       "recordIds": [
-        "adm-adesh-institute-of-medical-sciences-and-research-bathinda"
+        "acr-adesh-institute-of-medical-sciences-and-research-bathinda"
       ],
-      "officialSource": "https://bfuhs.ac.in/",
-      "sourceType": "official_authority",
+      "officialSource": "https://adeshuniversity.ac.in/Accreditations.aspx",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://bfuhs.ac.in/",
-          "label": "Baba Farid University of Health Sciences",
-          "sourceType": "official_authority"
-        }
-      ],
-      "lastVerified": "2026-07-10",
-      "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
-    },
-    {
-      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-institutions",
-      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
-      "dataset": "institutions",
-      "recordIds": [
-        "adesh-institute-of-medical-sciences-and-research-bathinda"
-      ],
-      "officialSource": "https://bfuhs.ac.in/",
-      "sourceType": "official_authority",
-      "sources": [
+          "url": "https://adeshuniversity.ac.in/Accreditations.aspx",
+          "label": "Official Recognition and Accreditation Records",
+          "sourceType": "institution_official"
+        },
         {
-          "url": "https://bfuhs.ac.in/",
-          "label": "Baba Farid University of Health Sciences",
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/aimsrbha",
+          "label": "National Medical Commission College Profile",
           "sourceType": "official_authority"
         },
         {
@@ -2488,18 +2472,244 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-admissions",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "dataset": "admissions",
+      "recordIds": [
+        "adm-adesh-institute-of-medical-sciences-and-research-bathinda"
+      ],
+      "officialSource": "https://adeshuniversity.ac.in/Admissions.aspx",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://adeshuniversity.ac.in/Admissions.aspx",
+          "label": "Adesh University Official 2026-27 Admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://adeshuniversity.ac.in/Programmes.aspx",
+          "label": "Official Programmes, Duration and Eligibility",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://administration.adeshuniversity.ac.in/Assets/Notice/20260604053226.pdf",
+          "label": "Official 2026-27 Admission Information",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+          "label": "AIMSR Official Profile",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-contacts",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-adesh-institute-of-medical-sciences-and-research-bathinda"
+      ],
+      "officialSource": "https://aimsr.adeshuniversity.ac.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-facilities",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-adesh-institute-of-medical-sciences-and-research-bathinda"
+      ],
+      "officialSource": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+          "label": "Official Profile and Campus Facilities",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/Library.aspx",
+          "label": "Official Medical Library",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-fees",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-adesh-institute-of-medical-sciences-and-research-bathinda"
+      ],
+      "officialSource": "https://administration.adeshuniversity.ac.in/Assets/Notice/2_20250718042638.pdf",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://administration.adeshuniversity.ac.in/Assets/Notice/2_20250718042638.pdf",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-hostels",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "dataset": "hostels",
+      "recordIds": [
+        "hst-adesh-institute-of-medical-sciences-and-research-bathinda"
+      ],
+      "officialSource": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+          "label": "Official Hostel and Campus Information",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-adesh-institute-of-medical-sciences-and-research-bathinda-institutions",
+      "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
+      "dataset": "institutions",
+      "recordIds": [
+        "adesh-institute-of-medical-sciences-and-research-bathinda"
+      ],
+      "officialSource": "https://aimsr.adeshuniversity.ac.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/",
+          "label": "Adesh Institute of Medical Sciences and Research Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+          "label": "AIMSR Official Profile",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+          "label": "Baba Farid University of Health Sciences, Punjab",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://bfuhs.ac.in/",
-        "sourceLabel": "Baba Farid University of Health Sciences",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+        "sourceLabel": "AIMSR Official Profile",
         "registrySource": "Baba Farid University of Health Sciences, Punjab",
         "regulatorSourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "regulatorSources": [
+          {
+            "name": "National Medical Commission College Profile",
+            "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/aimsrbha",
+            "sourceType": "official_authority"
+          }
+        ],
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official Institution Website",
+            "url": "https://aimsr.adeshuniversity.ac.in/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Profile and Campus Facilities",
+            "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Programmes, Duration and Eligibility",
+            "url": "https://adeshuniversity.ac.in/Programmes.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official 2026-27 Admissions",
+            "url": "https://adeshuniversity.ac.in/Admissions.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official 2026-27 Admission Information",
+            "url": "https://administration.adeshuniversity.ac.in/Assets/Notice/20260604053226.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Fee and Stipend Disclosure Source",
+            "url": "https://administration.adeshuniversity.ac.in/Assets/Notice/2_20250718042638.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Recognition and Accreditation Records",
+            "url": "https://adeshuniversity.ac.in/Accreditations.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Affiliating University Statement",
+            "url": "https://aimsr.adeshuniversity.ac.in/Affiliating_Uni.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Medical Library",
+            "url": "https://aimsr.adeshuniversity.ac.in/Library.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Hostel and Campus Information",
+            "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "National Medical Commission Identity Profile",
+            "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/aimsrbha",
+            "sourceType": "official_authority"
+          },
+          {
+            "name": "National Medical Commission Attendance Portal",
+            "url": "https://aimsrbha.nmcindia.ac.in/",
+            "sourceType": "official_authority"
+          }
+        ]
       }
     },
     {
@@ -2507,21 +2717,51 @@
       "institutionId": "adesh-institute-of-medical-sciences-and-research-bathinda",
       "dataset": "programs",
       "recordIds": [
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-pathology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-microbiology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-community-medicine",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-pharmacology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-radio-diagnosis",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-anaesthesiology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-anatomy",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-physiology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-biochemistry",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-ms-ophthalmology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-md-psychiatry",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-ms-orthopaedics",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-ms-general-surgery",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-ms-obstetrics-and-gynaecology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-ms-otorhinolaryngology-ent",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-medical-microbiology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-medical-biochemistry",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-medical-anatomy",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-medical-physiology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-biotechnology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-medical-pharmacology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-m-sc-histopathology",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-master-of-public-health-mph",
+        "prg-adesh-institute-of-medical-sciences-and-research-bathinda-b-sc-medical-anatomy-physiology-and-biochemistry",
         "str-adesh-institute-of-medical-sciences-and-research-bathinda"
       ],
-      "officialSource": "https://bfuhs.ac.in/",
-      "sourceType": "official_authority",
+      "officialSource": "https://adeshuniversity.ac.in/Programmes.aspx",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://bfuhs.ac.in/",
-          "label": "Baba Farid University of Health Sciences",
-          "sourceType": "official_authority"
+          "url": "https://adeshuniversity.ac.in/Programmes.aspx",
+          "label": "Bachelor of Medicine and Bachelor of Surgery (MBBS) source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://aimsr.adeshuniversity.ac.in/About_Us.aspx",
+          "label": "AIMSR Official Profile",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-adesh-medical-college-and-hospital-shahbad-admissions",
