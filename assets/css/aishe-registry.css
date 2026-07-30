@@ -89,6 +89,12 @@
     background: #1749ca;
 }
 
+/* Keep the public directory focused on search and institution results.
+   Source-quality rules remain enforced by the data pipeline and validators. */
+.uni-search-panel > .library-source-note {
+    display: none !important;
+}
+
 .aishe-snapshot-note,
 .aishe-results-summary {
     color: #5c6880;
