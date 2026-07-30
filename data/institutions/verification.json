@@ -1519,39 +1519,18 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
-      "id": "ver-acharya-s-nrv-school-of-architecture-admissions",
+      "id": "ver-acharya-s-nrv-school-of-architecture-accreditation",
       "institutionId": "acharya-s-nrv-school-of-architecture",
-      "dataset": "admissions",
+      "dataset": "accreditation",
       "recordIds": [
-        "adm-acharya-s-nrv-school-of-architecture"
+        "acr-acharya-s-nrv-school-of-architecture"
       ],
       "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
       "sourceType": "official_authority",
       "sources": [
         {
           "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
-        }
-      ],
-      "lastVerified": "2026-07-10",
-      "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
-    },
-    {
-      "id": "ver-acharya-s-nrv-school-of-architecture-institutions",
-      "institutionId": "acharya-s-nrv-school-of-architecture",
-      "dataset": "institutions",
-      "recordIds": [
-        "acharya-s-nrv-school-of-architecture"
-      ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
-      "sources": [
-        {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
+          "label": "Council of Architecture Identity and Approval Directory",
           "sourceType": "official_authority"
         },
         {
@@ -1560,40 +1539,320 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-admissions",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "admissions",
+      "recordIds": [
+        "adm-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.acharya.ac.in/admissions",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.acharya.ac.in/admissions",
+          "label": "Acharya Official 2026-27 Admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.acharya.ac.in/acharya%27s-nrv-school-of-architecture",
+          "label": "Official B.Arch Programme and Eligibility",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "ANRVSA Official Institution and Programme Page",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-contacts",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.anrvsa.ac.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-facilities",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.acharya.ac.in/about/infrastructure",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.acharya.ac.in/about/infrastructure",
+          "label": "Official Infrastructure",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.anrvsa.ac.in/life@acharya/hostel",
+          "label": "Official Hostel",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-fees",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.m.acharya.ac.in/files/brochure/Acharya-Architecture.pdf",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.m.acharya.ac.in/files/brochure/Acharya-Architecture.pdf",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-hostels",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "hostels",
+      "recordIds": [
+        "hst-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.anrvsa.ac.in/life@acharya/hostel",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.anrvsa.ac.in/life@acharya/hostel",
+          "label": "Official Hostel",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-institutions",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "institutions",
+      "recordIds": [
+        "acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.anrvsa.ac.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "Acharya's NRV School of Architecture Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.coa.gov.in/",
+          "label": "Council of Architecture undergraduate institution directory",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-        "sourceLabel": "COA Approved Institutions – Undergraduate",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://www.anrvsa.ac.in/",
+        "sourceLabel": "ANRVSA Official Institution and Programme Page",
         "registrySource": "Council of Architecture undergraduate institution directory",
         "regulatorSourceUrl": "https://www.coa.gov.in/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "regulatorSources": [
+          {
+            "name": "Council of Architecture Approved Institutions Directory",
+            "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+            "sourceType": "official_authority"
+          }
+        ],
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official Institution Website",
+            "url": "https://www.anrvsa.ac.in/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official B.Arch Programme and Eligibility",
+            "url": "https://www.acharya.ac.in/acharya%27s-nrv-school-of-architecture",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official 2026-27 Admissions",
+            "url": "https://www.acharya.ac.in/admissions",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Architecture Fee Brochure",
+            "url": "https://www.m.acharya.ac.in/files/brochure/Acharya-Architecture.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Scholarships",
+            "url": "https://www.acharya.ac.in/scholarship",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Infrastructure",
+            "url": "https://www.acharya.ac.in/about/infrastructure",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Hostel",
+            "url": "https://www.anrvsa.ac.in/life@acharya/hostel",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Placement Source",
+            "url": "https://www.anrvsa.ac.in/placement",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Council of Architecture Identity and Approval Directory",
+            "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+            "sourceType": "official_authority"
+          }
+        ]
       }
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-placements",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "placements",
+      "recordIds": [
+        "plc-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.anrvsa.ac.in/placement",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.anrvsa.ac.in/placement",
+          "label": "Official Placement Source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "ANRVSA Official Institution and Programme Page",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-acharya-s-nrv-school-of-architecture-programs",
       "institutionId": "acharya-s-nrv-school-of-architecture",
       "dataset": "programs",
       "recordIds": [
+        "prg-acharya-s-nrv-school-of-architecture-bachelor-of-architecture-b-arch",
         "str-acharya-s-nrv-school-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.acharya.ac.in/acharya%27s-nrv-school-of-architecture",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.acharya.ac.in/acharya%27s-nrv-school-of-architecture",
+          "label": "Bachelor of Architecture (B.Arch) source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "ANRVSA Official Institution and Programme Page",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-scholarships",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "scholarships",
+      "recordIds": [
+        "sch-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.acharya.ac.in/scholarship",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.acharya.ac.in/scholarship",
+          "label": "Official Scholarships",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "ANRVSA Official Institution and Programme Page",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-s-nrv-school-of-architecture-social-links",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "dataset": "social-links",
+      "recordIds": [
+        "soc-acharya-s-nrv-school-of-architecture"
+      ],
+      "officialSource": "https://www.anrvsa.ac.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.anrvsa.ac.in/",
+          "label": "Official website",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-accreditation",

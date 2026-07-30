@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-30T14:56:30.204Z",
+  "generatedAt": "2026-07-30T15:17:10.798Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -34657,18 +34657,7 @@
       "curatedState": "Karnataka",
       "curatedType": "Architecture Institution",
       "public": true,
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
+      "missingFields": [],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },
     {

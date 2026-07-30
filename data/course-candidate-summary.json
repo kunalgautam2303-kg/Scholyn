@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T14:56:30.204Z",
+  "generatedAt": "2026-07-30T15:17:10.798Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
@@ -53,6 +53,16 @@
       "priorityScore": 104
     },
     {
+      "id": "bachelor-of-architecture-barch",
+      "name": "Bachelor of Architecture (BArch)",
+      "specificity": "named-course",
+      "institutionCount": 6,
+      "evidenceCount": 6,
+      "verifiedWebsiteCount": 6,
+      "priorityTier": "P1",
+      "priorityScore": 93
+    },
+    {
       "id": "bachelor-of-technology",
       "name": "Bachelor of Technology",
       "specificity": "named-course",
@@ -71,16 +81,6 @@
       "verifiedWebsiteCount": 6,
       "priorityTier": "P1",
       "priorityScore": 93
-    },
-    {
-      "id": "bachelor-of-architecture-barch",
-      "name": "Bachelor of Architecture (BArch)",
-      "specificity": "named-course",
-      "institutionCount": 5,
-      "evidenceCount": 5,
-      "verifiedWebsiteCount": 5,
-      "priorityTier": "P1",
-      "priorityScore": 87
     },
     {
       "id": "doctor-of-philosophy",

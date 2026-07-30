@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T14:56:30.204Z",
+  "generatedAt": "2026-07-30T15:17:10.798Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
   "sourceBoundary": {
@@ -2694,18 +2694,7 @@
       "curatedName": "Acharya's NRV School of Architecture",
       "curatedState": "Karnataka",
       "curatedType": "Architecture Institution",
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
+      "missingFields": [],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },
     {
