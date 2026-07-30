@@ -26,11 +26,15 @@ migration_audit_files=(
 )
 
 for path in "${canonical_directories[@]}"; do
-  git add -A -- "$path"
+  if [[ -d "$path" ]] || [[ -n "$(git ls-files -- "$path")" ]]; then
+    git add -A -- "$path"
+  fi
 done
 
 for path in "${migration_audit_files[@]}"; do
-  git add -A -- "$path"
+  if [[ -e "$path" ]] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then
+    git add -A -- "$path"
+  fi
 done
 
 optional_directories=(
