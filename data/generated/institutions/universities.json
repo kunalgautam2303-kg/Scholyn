@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-30T12:45:26.706Z",
+    "generatedAt": "2026-07-30T14:24:23.211Z",
     "generatedBy": "scripts/build-institution-indexes.mjs",
     "sourceLayer": "data/institutions",
     "mergePolicy": "Canonical domain records join exclusively through institutionId; verification is dataset-specific; registry-only identities never overwrite reviewed canonical records.",
@@ -599,8 +599,15 @@
     {
       "id": "academy-of-architecture",
       "name": "Academy of Architecture",
+      "aliases": [
+        "Academy of Architecture, Mumbai",
+        "Rachana Sansad's Academy of Architecture"
+      ],
       "type": "Architecture Institution",
       "category": "COA Architecture Institution",
+      "officialWebsite": "https://www.aoamumbai.in/",
+      "officialWebsiteLabel": "Academy of Architecture Mumbai Official Website",
+      "summary": "Architecture institution at Rachana Sansad in Prabhadevi, Mumbai. Its official website publishes the five-year B.Arch programme, admission and fee-source navigation, University of Mumbai affiliation, infrastructure and contact routes.",
       "indexable": true,
       "coaInstitutionCode": "MH03",
       "affiliatingUniversity": "University of Mumbai",
@@ -608,23 +615,103 @@
       "city": "Mumbai",
       "state": "Maharashtra",
       "country": "India",
+      "programs": [
+        {
+          "name": "Bachelor of Architecture (B.Arch)",
+          "level": "UG",
+          "stream": "Architecture",
+          "duration": "5 years",
+          "sourceUrl": "https://www.aoamumbai.in/about"
+        }
+      ],
       "streams": [
         "Architecture",
         "Planning",
         "Design"
       ],
+      "admissionsWebsite": "https://www.aoamumbai.in/admissions",
+      "admissionsWebsiteLabel": "Academy of Architecture Official Admissions",
+      "admissionProcess": "The institution's official admissions page publishes B.Arch course information and links applicants to the applicable Maharashtra Directorate of Technical Education admission process. Applicants should confirm the current schedule and requirements on those official routes.",
       "entranceExams": [
         "NATA where applicable",
         "JEE Main Paper 2 where applicable",
         "Official Admission Process"
       ],
-      "officialWebsiteVerificationStatus": "pending",
-      "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceLabel": "COA Approved Institutions – Undergraduate",
+      "feeSource": "https://www.aoamumbai.in/services-3",
+      "accreditation": {
+        "summary": "The institution's official about page states that Academy of Architecture is affiliated to the University of Mumbai and conducts the five-year B.Arch programme. This record preserves the dated institution-owned source without inferring any additional approval or accreditation status.",
+        "sourceUrl": "https://www.aoamumbai.in/about"
+      },
+      "facilities": [
+        "Wi-Fi enabled architecture studios",
+        "Library and reading area",
+        "Seminar hall",
+        "Carpentry workshop",
+        "Auditorium",
+        "Computer and resource centre",
+        "Art gallery and multipurpose room",
+        "Conference room",
+        "Canteen"
+      ],
+      "contact": {
+        "address": "278, Shankar Ghanekar Marg, Prabhadevi, Mumbai, Maharashtra 400025, India",
+        "phone": "+91 22 2430 1024; +91 22 2431 0807",
+        "sourceUrl": "https://www.aoamumbai.in/"
+      },
+      "socialLinks": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/aoamumbai/"
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://in.linkedin.com/school/rachana-sansad%27s-academy-of-architecture-278-shankar-ghanekar-marg-prabhadevi-mumbai--400025./"
+        },
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/academyofarchitecturemumbai/"
+        }
+      ],
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://www.aoamumbai.in/about",
+      "sourceLabel": "Academy of Architecture Official About and Programme Page",
       "registrySource": "Council of Architecture undergraduate institution directory",
       "regulatorSourceUrl": "https://www.coa.gov.in/",
-      "lastVerifiedAt": "2026-07-10",
-      "reviewStatus": "source-limited"
+      "lastVerifiedAt": "2026-07-30",
+      "nextReviewAt": "2027-01-30",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "name": "Official About and B.Arch Programme",
+          "url": "https://www.aoamumbai.in/about",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Admissions",
+          "url": "https://www.aoamumbai.in/admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Fee Documents",
+          "url": "https://www.aoamumbai.in/services-3",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "University of Mumbai Affiliation Statement",
+          "url": "https://www.aoamumbai.in/about",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Infrastructure",
+          "url": "https://www.aoamumbai.in/s-projects-basic",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.aoamumbai.in/",
+          "sourceType": "institution_official"
+        }
+      ]
     },
     {
       "id": "acharya-nagarjuna-university",

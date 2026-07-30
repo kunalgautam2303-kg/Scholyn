@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-30T12:45:26.706Z",
+  "generatedAt": "2026-07-30T14:24:23.211Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -18,25 +18,25 @@
   "counts": {
     "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
-    "exactMatchedCuratedRecords": 601,
+    "exactMatchedCuratedRecords": 602,
     "ambiguousCuratedRecords": 190,
-    "unmatchedCuratedRecords": 626,
-    "publicMatchedRecords": 601,
+    "unmatchedCuratedRecords": 625,
+    "publicMatchedRecords": 602,
     "priorityP0": 137,
     "priorityP1": 458,
-    "priorityP2": 6,
+    "priorityP2": 7,
     "priorityP3": 0,
     "ambiguousQueueEntries": 179
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
-    "exact-official-website-host": 351,
+    "exact-official-website-host": 352,
     "exact-aishe-code": 4
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 596,
+    "placementsOrOutcomes": 597,
     "officialFeeSource": 570,
-    "scholarships": 564,
+    "scholarships": 565,
     "contactOrLocationDetails": 557,
     "facilities": 555,
     "nextReviewAt": 555,
@@ -20758,6 +20758,33 @@
       "nextAction": "Add a dated official fee source; do not estimate fees."
     },
     {
+      "curatedId": "academy-of-architecture",
+      "curatedName": "Academy of Architecture",
+      "curatedState": "Maharashtra",
+      "curatedType": "Architecture Institution",
+      "public": true,
+      "aisheCode": "C-34159",
+      "aisheName": "Rachana Sansad's Academy of Architecture, 278, Shankar Ghanekar Marg, Prabhadevi, Mumbai -400025.",
+      "aisheState": "Maharashtra",
+      "aisheDistrict": "Mumbai",
+      "aisheCategory": "colleges",
+      "aisheInstitutionType": "Affiliated College",
+      "aisheWebsite": "https://www.aoamumbai.in/",
+      "aisheAffiliatingUniversityCode": "U-0318",
+      "aisheAffiliatingUniversityName": "University of Mumbai",
+      "matchSignals": [
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "medium-high",
+      "missingFields": [
+        "scholarships",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 121,
+      "priorityTier": "P2",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
       "curatedId": "himachal-pradesh-national-law-university",
       "curatedName": "Himachal Pradesh National Law University",
       "curatedState": "Himachal Pradesh",
@@ -34594,26 +34621,6 @@
         "officialFeeSource",
         "scholarships",
         "placementsOrOutcomes"
-      ],
-      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
-    },
-    {
-      "curatedId": "academy-of-architecture",
-      "curatedName": "Academy of Architecture",
-      "curatedState": "Maharashtra",
-      "curatedType": "Architecture Institution",
-      "public": true,
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
       ],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },

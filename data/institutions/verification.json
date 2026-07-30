@@ -1147,25 +1147,119 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
+      "id": "ver-academy-of-architecture-accreditation",
+      "institutionId": "academy-of-architecture",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-academy-of-architecture"
+      ],
+      "officialSource": "https://www.aoamumbai.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aoamumbai.in/",
+          "label": "Contact",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.coa.gov.in/",
+          "label": "Council of Architecture undergraduate institution directory",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
       "id": "ver-academy-of-architecture-admissions",
       "institutionId": "academy-of-architecture",
       "dataset": "admissions",
       "recordIds": [
         "adm-academy-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aoamumbai.in/admissions",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aoamumbai.in/admissions",
+          "label": "Academy of Architecture Official Admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aoamumbai.in/about",
+          "label": "Academy of Architecture Official About and Programme Page",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-academy-of-architecture-contacts",
+      "institutionId": "academy-of-architecture",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-academy-of-architecture"
+      ],
+      "officialSource": "https://www.aoamumbai.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aoamumbai.in/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-academy-of-architecture-facilities",
+      "institutionId": "academy-of-architecture",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-academy-of-architecture"
+      ],
+      "officialSource": "https://www.aoamumbai.in/s-projects-basic",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aoamumbai.in/s-projects-basic",
+          "label": "Infrastructure",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-academy-of-architecture-fees",
+      "institutionId": "academy-of-architecture",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-academy-of-architecture"
+      ],
+      "officialSource": "https://www.aoamumbai.in/services-3",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aoamumbai.in/services-3",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-academy-of-architecture-institutions",
@@ -1174,13 +1268,18 @@
       "recordIds": [
         "academy-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aoamumbai.in/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aoamumbai.in/",
+          "label": "Academy of Architecture Mumbai Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aoamumbai.in/about",
+          "label": "Academy of Architecture Official About and Programme Page",
+          "sourceType": "institution_official"
         },
         {
           "url": "https://www.coa.gov.in/",
@@ -1188,18 +1287,51 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-        "sourceLabel": "COA Approved Institutions – Undergraduate",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://www.aoamumbai.in/about",
+        "sourceLabel": "Academy of Architecture Official About and Programme Page",
         "registrySource": "Council of Architecture undergraduate institution directory",
         "regulatorSourceUrl": "https://www.coa.gov.in/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official About and B.Arch Programme",
+            "url": "https://www.aoamumbai.in/about",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Admissions",
+            "url": "https://www.aoamumbai.in/admissions",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Fee Documents",
+            "url": "https://www.aoamumbai.in/services-3",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "University of Mumbai Affiliation Statement",
+            "url": "https://www.aoamumbai.in/about",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Infrastructure",
+            "url": "https://www.aoamumbai.in/s-projects-basic",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Contact",
+            "url": "https://www.aoamumbai.in/",
+            "sourceType": "institution_official"
+          }
+        ]
       }
     },
     {
@@ -1207,21 +1339,43 @@
       "institutionId": "academy-of-architecture",
       "dataset": "programs",
       "recordIds": [
+        "prg-academy-of-architecture-bachelor-of-architecture-b-arch",
         "str-academy-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aoamumbai.in/about",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aoamumbai.in/about",
+          "label": "Bachelor of Architecture (B.Arch) source",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-academy-of-architecture-social-links",
+      "institutionId": "academy-of-architecture",
+      "dataset": "social-links",
+      "recordIds": [
+        "soc-academy-of-architecture"
+      ],
+      "officialSource": "https://www.aoamumbai.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aoamumbai.in/",
+          "label": "Official website",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-acharya-nagarjuna-university-admissions",

@@ -2,7 +2,7 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-30T12:45:26.706Z",
+    "generatedAt": "2026-07-30T14:24:23.211Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
@@ -666,6 +666,100 @@
       ]
     },
     {
+      "id": "bachelor-of-architecture-barch",
+      "name": "Bachelor of Architecture (BArch)",
+      "aliases": [
+        "Bachelor of Architecture (B.Arch)"
+      ],
+      "normalizedKey": "bachelor of architecture barch",
+      "specificity": "named-course",
+      "institutionCount": 5,
+      "evidenceCount": 5,
+      "verifiedWebsiteCount": 5,
+      "sourceUrlCount": 5,
+      "sourceUrls": [
+        "https://abateinstitutions.com/architecture/",
+        "https://amsarch.ac.in/",
+        "https://www.aayojan.edu.in/",
+        "https://www.aayojan.edu.in/pune/",
+        "https://www.aoamumbai.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aalim-muhammed-salegh-academy-of-architecture",
+          "name": "Aalim Muhammed Salegh Academy of Architecture",
+          "state": "Tamil Nadu",
+          "city": "Chennai",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://amsarch.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "aayojan-school-of-architecture",
+          "name": "Aayojan School of Architecture",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "aayojan-school-of-architecture-and-design",
+          "name": "Aayojan School of Architecture and Design",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "abate-institute-of-architecture",
+          "name": "ABATE Institute of Architecture",
+          "state": "Kerala",
+          "city": "Perinthalmanna",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://abateinstitutions.com/architecture/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "academy-of-architecture",
+          "name": "Academy of Architecture",
+          "state": "Maharashtra",
+          "city": "Mumbai",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aoamumbai.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 87,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "doctor-of-philosophy",
       "name": "Doctor of Philosophy",
       "aliases": [
@@ -1236,89 +1330,6 @@
         }
       ],
       "priorityScore": 77,
-      "priorityTier": "P1",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-architecture-barch",
-      "name": "Bachelor of Architecture (BArch)",
-      "aliases": [
-        "Bachelor of Architecture (B.Arch)"
-      ],
-      "normalizedKey": "bachelor of architecture barch",
-      "specificity": "named-course",
-      "institutionCount": 4,
-      "evidenceCount": 4,
-      "verifiedWebsiteCount": 4,
-      "sourceUrlCount": 4,
-      "sourceUrls": [
-        "https://abateinstitutions.com/architecture/",
-        "https://amsarch.ac.in/",
-        "https://www.aayojan.edu.in/",
-        "https://www.aayojan.edu.in/pune/"
-      ],
-      "institutions": [
-        {
-          "id": "aalim-muhammed-salegh-academy-of-architecture",
-          "name": "Aalim Muhammed Salegh Academy of Architecture",
-          "state": "Tamil Nadu",
-          "city": "Chennai",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://amsarch.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        },
-        {
-          "id": "aayojan-school-of-architecture",
-          "name": "Aayojan School of Architecture",
-          "state": "Rajasthan",
-          "city": "Jaipur",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://www.aayojan.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        },
-        {
-          "id": "aayojan-school-of-architecture-and-design",
-          "name": "Aayojan School of Architecture and Design",
-          "state": "Maharashtra",
-          "city": "Pune",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://www.aayojan.edu.in/pune/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        },
-        {
-          "id": "abate-institute-of-architecture",
-          "name": "ABATE Institute of Architecture",
-          "state": "Kerala",
-          "city": "Perinthalmanna",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://abateinstitutions.com/architecture/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        }
-      ],
-      "priorityScore": 74,
       "priorityTier": "P1",
       "reviewStatus": "draft",
       "indexable": false,
