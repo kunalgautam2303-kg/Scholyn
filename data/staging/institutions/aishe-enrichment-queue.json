@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-28T14:24:42.247Z",
+  "generatedAt": "2026-07-30T11:07:27.639Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -22,29 +22,29 @@
     "ambiguousCuratedRecords": 188,
     "unmatchedCuratedRecords": 628,
     "publicMatchedRecords": 601,
-    "priorityP0": 136,
-    "priorityP1": 459,
+    "priorityP0": 137,
+    "priorityP1": 458,
     "priorityP2": 6,
     "priorityP3": 0,
     "ambiguousQueueEntries": 177
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
-    "exact-official-website-host": 350,
+    "exact-official-website-host": 351,
     "exact-aishe-code": 4
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 597,
+    "placementsOrOutcomes": 596,
     "officialFeeSource": 570,
     "scholarships": 564,
-    "contactOrLocationDetails": 558,
-    "facilities": 556,
-    "nextReviewAt": 556,
-    "officialAdmissionsLink": 547,
-    "admissionProcess": 546,
-    "coursesOrProgrammes": 546,
+    "contactOrLocationDetails": 557,
+    "facilities": 555,
+    "nextReviewAt": 555,
+    "officialAdmissionsLink": 546,
+    "admissionProcess": 545,
+    "coursesOrProgrammes": 545,
     "accreditationOrApproval": 361,
-    "officialWebsite": 239
+    "officialWebsite": 238
   },
   "matched": [
     {
@@ -3826,6 +3826,34 @@
         "placementsOrOutcomes"
       ],
       "priorityScore": 192,
+      "priorityTier": "P0",
+      "nextAction": "Add a dated official fee source; do not estimate fees."
+    },
+    {
+      "curatedId": "aalim-muhammed-salegh-academy-of-architecture",
+      "curatedName": "Aalim Muhammed Salegh Academy of Architecture",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "Architecture Institution",
+      "public": true,
+      "aisheCode": "C-59061",
+      "aisheName": "AALIM MUHAMMED SALEGH ACADEMY OF ARCHITECTURE",
+      "aisheState": "Tamil Nadu",
+      "aisheDistrict": "Thiruvallur",
+      "aisheCategory": "colleges",
+      "aisheInstitutionType": "Affiliated College",
+      "aisheWebsite": "https://www.amsarch.ac.in/",
+      "aisheAffiliatingUniversityCode": "U-0439",
+      "aisheAffiliatingUniversityName": "Anna University, Chennai",
+      "matchSignals": [
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "high",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships"
+      ],
+      "priorityScore": 191,
       "priorityTier": "P0",
       "nextAction": "Add a dated official fee source; do not estimate fees."
     },
@@ -12825,41 +12853,6 @@
         "nextReviewAt"
       ],
       "priorityScore": 165,
-      "priorityTier": "P1",
-      "nextAction": "Verify the institution official website and identity before any field enrichment."
-    },
-    {
-      "curatedId": "aalim-muhammed-salegh-academy-of-architecture",
-      "curatedName": "Aalim Muhammed Salegh Academy of Architecture",
-      "curatedState": "Tamil Nadu",
-      "curatedType": "Architecture Institution",
-      "public": true,
-      "aisheCode": "C-59061",
-      "aisheName": "AALIM MUHAMMED SALEGH ACADEMY OF ARCHITECTURE",
-      "aisheState": "Tamil Nadu",
-      "aisheDistrict": "Thiruvallur",
-      "aisheCategory": "colleges",
-      "aisheInstitutionType": "Affiliated College",
-      "aisheWebsite": "https://www.amsarch.ac.in/",
-      "aisheAffiliatingUniversityCode": "U-0439",
-      "aisheAffiliatingUniversityName": "Anna University, Chennai",
-      "matchSignals": [
-        "exact-normalized-name-state"
-      ],
-      "matchConfidence": "medium",
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 164,
       "priorityTier": "P1",
       "nextAction": "Verify the institution official website and identity before any field enrichment."
     },

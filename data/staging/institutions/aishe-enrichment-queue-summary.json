@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-28T14:24:42.247Z",
+  "generatedAt": "2026-07-30T11:07:27.639Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
   "sourceBoundary": {
@@ -23,29 +23,29 @@
     "ambiguousCuratedRecords": 188,
     "unmatchedCuratedRecords": 628,
     "publicMatchedRecords": 601,
-    "priorityP0": 136,
-    "priorityP1": 459,
+    "priorityP0": 137,
+    "priorityP1": 458,
     "priorityP2": 6,
     "priorityP3": 0,
     "ambiguousQueueEntries": 177
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
-    "exact-official-website-host": 350,
+    "exact-official-website-host": 351,
     "exact-aishe-code": 4
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 597,
+    "placementsOrOutcomes": 596,
     "officialFeeSource": 570,
     "scholarships": 564,
-    "contactOrLocationDetails": 558,
-    "facilities": 556,
-    "nextReviewAt": 556,
-    "officialAdmissionsLink": 547,
-    "admissionProcess": 546,
-    "coursesOrProgrammes": 546,
+    "contactOrLocationDetails": 557,
+    "facilities": 555,
+    "nextReviewAt": 555,
+    "officialAdmissionsLink": 546,
+    "admissionProcess": 545,
+    "coursesOrProgrammes": 545,
     "accreditationOrApproval": 361,
-    "officialWebsite": 239
+    "officialWebsite": 238
   },
   "finalization": {
     "duplicateAisheCodesQuarantined": 9,

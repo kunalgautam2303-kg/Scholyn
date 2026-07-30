@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-28T14:24:42.247Z",
+    "generatedAt": "2026-07-30T11:07:27.639Z",
     "generatedBy": "scripts/build-institution-indexes.mjs",
     "sourceLayer": "data/institutions",
     "mergePolicy": "Canonical domain records join exclusively through institutionId; verification is dataset-specific; registry-only identities never overwrite reviewed canonical records.",
@@ -30,6 +30,9 @@
       "name": "Aalim Muhammed Salegh Academy of Architecture",
       "type": "Architecture Institution",
       "category": "COA Architecture Institution",
+      "officialWebsite": "https://amsarch.ac.in/",
+      "officialWebsiteLabel": "Aalim Muhammed Salegh Academy of Architecture Official Website",
+      "summary": "Architecture institution in Chennai affiliated with Anna University. The institute-owned website publishes its Bachelor of Architecture programme, current admissions guidance, campus infrastructure, placement support and contact details.",
       "indexable": true,
       "coaInstitutionCode": "TN37",
       "affiliatingUniversity": "Anna University, Chennai",
@@ -37,23 +40,107 @@
       "city": "Chennai",
       "state": "Tamil Nadu",
       "country": "India",
+      "programs": [
+        {
+          "name": "Bachelor of Architecture (B.Arch)",
+          "level": "UG",
+          "stream": "Architecture",
+          "duration": "5 years",
+          "eligibility": "Applicants must satisfy the current eligibility criteria published by the institution and the applicable architecture admission authorities.",
+          "entranceExams": [
+            "NATA where applicable",
+            "JEE Main Paper 2 where applicable",
+            "Official counselling process"
+          ],
+          "sourceUrl": "https://amsarch.ac.in/admission/eligibility-criteria/"
+        }
+      ],
       "streams": [
         "Architecture",
         "Planning",
         "Design"
       ],
+      "admissionsWebsite": "https://amsarch.ac.in/admission/eligibility-criteria/",
+      "admissionsWebsiteLabel": "Official Admissions Eligibility",
+      "admissionProcess": "The institute publishes current B.Arch eligibility guidance and admissions contact numbers on its official website. Applicants must verify the current academic qualification, aptitude-test and counselling requirements on the official page before applying.",
       "entranceExams": [
         "NATA where applicable",
         "JEE Main Paper 2 where applicable",
-        "Official Admission Process"
+        "Official Admission Process",
+        "Official counselling process"
       ],
-      "officialWebsiteVerificationStatus": "pending",
-      "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceLabel": "COA Approved Institutions – Undergraduate",
+      "placement": {
+        "summary": "The institution maintains an official placements page. Salary packages, placement rates and recruiter outcomes are not published in this record because no current official figures were verified.",
+        "sourceUrl": "https://amsarch.ac.in/placements/"
+      },
+      "facilities": [
+        "Design studios",
+        "Lecture halls",
+        "Audio-visual halls",
+        "Conference room",
+        "Auditorium",
+        "Library",
+        "Climatology lab",
+        "Material museum",
+        "Display hall",
+        "Computer lab",
+        "Construction yard",
+        "Canteen",
+        "Transport facility",
+        "Sports ground",
+        "Hostel"
+      ],
+      "contact": {
+        "address": "Aalim Muhammed Salegh Academy of Architecture, Nizara Educational Campus, Muthapudupet, IAF Avadi, Chennai 600055, Tamil Nadu, India",
+        "phone": "044-26842333",
+        "admissionsPhone": "8072555492, 044-26842333, 044-26842331",
+        "email": "info@amsarch.ac.in",
+        "sourceUrl": "https://amsarch.ac.in/contact-us/"
+      },
+      "hostel": {
+        "summary": "The official infrastructure page describes separate hostel wings with security and student accommodation facilities.",
+        "sourceUrl": "https://amsarch.ac.in/infrastructure/"
+      },
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://amsarch.ac.in/admission/eligibility-criteria/",
+      "sourceLabel": "Official B.Arch Eligibility Criteria",
       "registrySource": "Council of Architecture undergraduate institution directory",
       "regulatorSourceUrl": "https://www.coa.gov.in/",
-      "lastVerifiedAt": "2026-07-10",
-      "reviewStatus": "source-limited"
+      "lastVerifiedAt": "2026-07-30",
+      "nextReviewAt": "2027-01-30",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "name": "Official Homepage",
+          "url": "https://amsarch.ac.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Admissions and Eligibility",
+          "url": "https://amsarch.ac.in/admission/eligibility-criteria/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Infrastructure and Hostel",
+          "url": "https://amsarch.ac.in/infrastructure/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Placements",
+          "url": "https://amsarch.ac.in/placements/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Contact",
+          "url": "https://amsarch.ac.in/contact-us/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Council of Architecture",
+          "url": "https://www.coa.gov.in/",
+          "sourceType": "official_authority"
+        }
+      ]
     },
     {
       "id": "aayojan-school-of-architecture",

@@ -14,19 +14,82 @@
       "recordIds": [
         "adm-aalim-muhammed-salegh-academy-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://amsarch.ac.in/admission/eligibility-criteria/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://amsarch.ac.in/admission/eligibility-criteria/",
+          "label": "Official Admissions Eligibility",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aalim-muhammed-salegh-academy-of-architecture-contacts",
+      "institutionId": "aalim-muhammed-salegh-academy-of-architecture",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-aalim-muhammed-salegh-academy-of-architecture"
+      ],
+      "officialSource": "https://amsarch.ac.in/contact-us/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://amsarch.ac.in/contact-us/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aalim-muhammed-salegh-academy-of-architecture-facilities",
+      "institutionId": "aalim-muhammed-salegh-academy-of-architecture",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-aalim-muhammed-salegh-academy-of-architecture"
+      ],
+      "officialSource": "https://amsarch.ac.in/infrastructure/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://amsarch.ac.in/infrastructure/",
+          "label": "Infrastructure and Hostel",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aalim-muhammed-salegh-academy-of-architecture-hostels",
+      "institutionId": "aalim-muhammed-salegh-academy-of-architecture",
+      "dataset": "hostels",
+      "recordIds": [
+        "hst-aalim-muhammed-salegh-academy-of-architecture"
+      ],
+      "officialSource": "https://amsarch.ac.in/infrastructure/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://amsarch.ac.in/infrastructure/",
+          "label": "Infrastructure and Hostel",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aalim-muhammed-salegh-academy-of-architecture-institutions",
@@ -35,13 +98,18 @@
       "recordIds": [
         "aalim-muhammed-salegh-academy-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://amsarch.ac.in/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://amsarch.ac.in/",
+          "label": "Aalim Muhammed Salegh Academy of Architecture Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://amsarch.ac.in/admission/eligibility-criteria/",
+          "label": "Official B.Arch Eligibility Criteria",
+          "sourceType": "institution_official"
         },
         {
           "url": "https://www.coa.gov.in/",
@@ -49,40 +117,100 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-        "sourceLabel": "COA Approved Institutions – Undergraduate",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://amsarch.ac.in/admission/eligibility-criteria/",
+        "sourceLabel": "Official B.Arch Eligibility Criteria",
         "registrySource": "Council of Architecture undergraduate institution directory",
         "regulatorSourceUrl": "https://www.coa.gov.in/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official Homepage",
+            "url": "https://amsarch.ac.in/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Admissions and Eligibility",
+            "url": "https://amsarch.ac.in/admission/eligibility-criteria/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Infrastructure and Hostel",
+            "url": "https://amsarch.ac.in/infrastructure/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Placements",
+            "url": "https://amsarch.ac.in/placements/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Contact",
+            "url": "https://amsarch.ac.in/contact-us/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Council of Architecture",
+            "url": "https://www.coa.gov.in/",
+            "sourceType": "official_authority"
+          }
+        ]
       }
+    },
+    {
+      "id": "ver-aalim-muhammed-salegh-academy-of-architecture-placements",
+      "institutionId": "aalim-muhammed-salegh-academy-of-architecture",
+      "dataset": "placements",
+      "recordIds": [
+        "plc-aalim-muhammed-salegh-academy-of-architecture"
+      ],
+      "officialSource": "https://amsarch.ac.in/placements/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://amsarch.ac.in/placements/",
+          "label": "Placements",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://amsarch.ac.in/admission/eligibility-criteria/",
+          "label": "Official B.Arch Eligibility Criteria",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aalim-muhammed-salegh-academy-of-architecture-programs",
       "institutionId": "aalim-muhammed-salegh-academy-of-architecture",
       "dataset": "programs",
       "recordIds": [
+        "prg-aalim-muhammed-salegh-academy-of-architecture-bachelor-of-architecture-b-arch",
         "str-aalim-muhammed-salegh-academy-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://amsarch.ac.in/admission/eligibility-criteria/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://amsarch.ac.in/admission/eligibility-criteria/",
+          "label": "Bachelor of Architecture (B.Arch) source",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aayojan-school-of-architecture-admissions",
