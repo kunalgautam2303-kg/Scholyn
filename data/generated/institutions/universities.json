@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-30T15:17:10.798Z",
+    "generatedAt": "2026-07-30T15:50:35.158Z",
     "generatedBy": "scripts/build-institution-indexes.mjs",
     "sourceLayer": "data/institutions",
     "mergePolicy": "Canonical domain records join exclusively through institutionId; verification is dataset-specific; registry-only identities never overwrite reviewed canonical records.",
@@ -1084,30 +1084,135 @@
       "id": "acsr-government-medical-college-nellore",
       "name": "ACSR Government Medical College, Nellore",
       "aliases": [
-        "ACSR GMC Nellore"
+        "ACSR GMC Nellore",
+        "A.C. Subba Reddy Government Medical College"
       ],
       "type": "Medical College",
       "category": "NMC Medical College",
+      "officialWebsite": "https://acsrgmcnlr.com/",
+      "officialWebsiteLabel": "ACSR Government Medical College Official Website",
+      "summary": "Government medical college and teaching hospital in Nellore. Its official website publishes the MBBS programme, MD/MS programmes in select specialties, admission-document and fee-source navigation, affiliation and permission documents, academic facilities and contact information.",
       "indexable": true,
       "city": "Nellore",
       "state": "Andhra Pradesh",
       "country": "India",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "UG",
+          "stream": "Medicine",
+          "duration": "5.5 years (4.5 years plus 1-year internship)",
+          "sourceUrl": "https://acsrgmcnlr.com/academics"
+        },
+        {
+          "name": "MD/MS Programmes in Select Specialties",
+          "level": "PG",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "sourceUrl": "https://acsrgmcnlr.com/academics"
+        }
+      ],
       "streams": [
         "Medicine",
         "Health Sciences"
       ],
+      "admissionsWebsite": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+      "admissionsWebsiteLabel": "ACSR Official UG and PG Admission Required Documents",
+      "admissionProcess": "The institution publishes official checklists and required-document information for UG and PG admissions, including state-quota and All India quota routes where applicable. Applicants should confirm the current counselling schedule, eligibility, document and fee requirements on the institution and applicable official authority pages before admission.",
       "entranceExams": [
         "NEET UG where applicable",
         "NEET PG where applicable",
         "Official Counselling Process"
       ],
-      "officialWebsiteVerificationStatus": "pending",
-      "sourceUrl": "https://dme.ap.nic.in/",
-      "sourceLabel": "Andhra Pradesh DME Educational Institutions",
+      "feeSource": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+      "accreditation": {
+        "summary": "The institution-owned website identifies affiliation to Dr. NTR University of Health Sciences and publishes a consent-of-affiliation document, an MBBS letter of permission and National Medical Commission recognition statements. The National Medical Commission profile corroborates the institution identity and official website. Current recognition, affiliation and programme permissions must be rechecked on the official sources.",
+        "sourceUrl": "https://acsrgmcnlr.com/static/media/CONSENT-OF-AFFILIATION-GMC.d870a7b0ff1eca4e1030.pdf"
+      },
+      "facilities": [
+        "Government medical teaching hospital",
+        "Clinical and academic departments",
+        "Department laboratories",
+        "Clinical learning facilities",
+        "Department research facilities"
+      ],
+      "contact": {
+        "address": "A.C. Subba Reddy Government Medical College, Government Medical Hospital Campus, Nellore, Andhra Pradesh 524004, India",
+        "email": "info@acsrgmc.edu.in",
+        "sourceUrl": "https://acsrgmcnlr.com/contact"
+      },
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://acsrgmcnlr.com/about",
+      "sourceLabel": "ACSR Government Medical College Official About Page",
       "registrySource": "Directorate of Medical Education, Government of Andhra Pradesh",
       "regulatorSourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
-      "lastVerifiedAt": "2026-07-10",
-      "reviewStatus": "source-limited"
+      "regulatorSources": [
+        {
+          "name": "National Medical Commission College Profile",
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/acsrgmc",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerifiedAt": "2026-07-30",
+      "nextReviewAt": "2027-01-30",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "name": "Official Institution Website",
+          "url": "https://acsrgmcnlr.com/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official About",
+          "url": "https://acsrgmcnlr.com/about",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Medical Programmes",
+          "url": "https://acsrgmcnlr.com/academics",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official UG and PG Admission Required Documents and Fee Source",
+          "url": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Statutory Consent of Affiliation",
+          "url": "https://acsrgmcnlr.com/static/media/CONSENT-OF-AFFILIATION-GMC.d870a7b0ff1eca4e1030.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official MBBS Letter of Permission",
+          "url": "https://acsrgmcnlr.com/static/media/mbbs-lop-letter.31eed7559a0247061e64.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official NIRF 2025 Submission",
+          "url": "https://acsrgmcnlr.com/static/media/2025.000a6cc0a1f04f94b1db.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Contact",
+          "url": "https://acsrgmcnlr.com/contact",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Campus Facilities",
+          "url": "https://acsrgmcnlr.com/about",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "National Medical Commission Identity Profile",
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/acsrgmc",
+          "sourceType": "official_authority"
+        },
+        {
+          "name": "National Medical Commission Attendance Portal",
+          "url": "https://acsrgmc.nmcindia.ac.in/",
+          "sourceType": "official_authority"
+        }
+      ]
     },
     {
       "id": "ada-s-minerva-college-of-architecture",

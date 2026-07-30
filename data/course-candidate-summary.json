@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T15:17:10.798Z",
+  "generatedAt": "2026-07-30T15:50:35.158Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 224,
+    "candidates": 225,
     "rejectedLabels": 232,
     "priorityP0": 3,
     "priorityP1": 10,
-    "priorityP2": 27,
+    "priorityP2": 28,
     "priorityP3": 184,
-    "namedCourseCandidates": 183,
+    "namedCourseCandidates": 184,
     "degreeFamilyCandidates": 32,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -245,6 +245,16 @@
     {
       "id": "bachelor-of-computer-applications",
       "name": "Bachelor of Computer Applications",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
+    },
+    {
+      "id": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+      "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
       "specificity": "named-course",
       "institutionCount": 2,
       "evidenceCount": 2,
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-arts-in-liberal-arts-honours-or-research",
       "name": "Bachelor of Arts in Liberal Arts (Honours or Research)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-arts-in-psychology-honours-or-research",
-      "name": "Bachelor of Arts in Psychology (Honours or Research)",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-30T15:17:10.798Z",
+    "generatedAt": "2026-07-30T15:50:35.158Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 224,
+    "candidateCount": 225,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -2113,6 +2113,65 @@
           "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 47,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+      "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "aliases": [],
+      "normalizedKey": "bachelor of medicine and bachelor of surgery mbbs",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://acsrgmcnlr.com/",
+        "https://ascomscollege.com/"
+      ],
+      "institutions": [
+        {
+          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
+          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
+          "state": "Jammu and Kashmir",
+          "city": "Jammu",
+          "type": "Medical College",
+          "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "acsr-government-medical-college-nellore",
+          "name": "ACSR Government Medical College, Nellore",
+          "state": "Andhra Pradesh",
+          "city": "Nellore",
+          "type": "Medical College",
+          "sourceUrl": "https://acsrgmcnlr.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 47,
@@ -4708,54 +4767,6 @@
           "sourceUrl": "https://acu.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
-        }
-      ],
-      "priorityScore": 33,
-      "priorityTier": "P3",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
-      "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
-      "aliases": [],
-      "normalizedKey": "bachelor of medicine and bachelor of surgery mbbs",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "sourceUrlCount": 1,
-      "sourceUrls": [
-        "https://ascomscollege.com/"
-      ],
-      "institutions": [
-        {
-          "id": "acharya-shri-chander-college-of-medical-sciences-jammu",
-          "name": "Acharya Shri Chander College of Medical Sciences, Jammu",
-          "state": "Jammu and Kashmir",
-          "city": "Jammu",
-          "type": "Medical College",
-          "sourceUrl": "https://ascomscollege.com/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 33,
@@ -9048,6 +9059,54 @@
           "city": "Jammu",
           "type": "Medical College",
           "sourceUrl": "https://ascomscollege.com/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "md-ms-programmes-in-select-specialties",
+      "name": "MD/MS Programmes in Select Specialties",
+      "aliases": [],
+      "normalizedKey": "md ms programmes in select specialties",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://acsrgmcnlr.com/"
+      ],
+      "institutions": [
+        {
+          "id": "acsr-government-medical-college-nellore",
+          "name": "ACSR Government Medical College, Nellore",
+          "state": "Andhra Pradesh",
+          "city": "Nellore",
+          "type": "Medical College",
+          "sourceUrl": "https://acsrgmcnlr.com/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-30"
         }

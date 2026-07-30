@@ -1,14 +1,14 @@
 {
   "status": "active",
-  "generatedAt": "2026-07-30T15:17:11.030Z",
+  "generatedAt": "2026-07-30T15:50:35.403Z",
   "generatedBy": "scripts/report-institution-coverage.mjs",
   "sourceLayer": "data/institutions",
-  "sourceFileCount": 115,
-  "rawSourceRecordCount": 1652,
+  "sourceFileCount": 116,
+  "rawSourceRecordCount": 1653,
   "uniqueSourceRecordCount": 1558,
   "publicMasterRecordCount": 1417,
   "internalOnlyMasterRecordCount": 141,
-  "migrationConflictCount": 329,
+  "migrationConflictCount": 335,
   "unresolvedMigrationConflictCount": 0,
   "byState": {
     "Andhra Pradesh": 45,
@@ -116,16 +116,16 @@
     "needs-official-fee-verification": 8,
     "official-admission-source-added": 28,
     "official-fee-source-added": 8,
-    "official-source-enriched": 40,
-    "source-limited": 1331
+    "official-source-enriched": 41,
+    "source-limited": 1330
   },
   "verification": {
     "totalByDataset": {
-      "accreditation": 32,
+      "accreditation": 33,
       "admissions": 1558,
-      "contacts": 50,
-      "facilities": 52,
-      "fees": 36,
+      "contacts": 51,
+      "facilities": 53,
+      "fees": 37,
       "hostels": 26,
       "institutions": 1558,
       "placements": 25,
@@ -134,15 +134,15 @@
       "social-links": 3
     },
     "verifiedByDataset": {
-      "accreditation": 32,
-      "admissions": 40,
-      "contacts": 38,
-      "facilities": 32,
-      "fees": 34,
+      "accreditation": 33,
+      "admissions": 41,
+      "contacts": 39,
+      "facilities": 33,
+      "fees": 35,
       "hostels": 4,
-      "institutions": 51,
+      "institutions": 52,
       "placements": 3,
-      "programs": 40,
+      "programs": 41,
       "scholarships": 31,
       "social-links": 3
     }

@@ -2112,39 +2112,28 @@
       "notes": null
     },
     {
-      "id": "ver-acsr-government-medical-college-nellore-admissions",
+      "id": "ver-acsr-government-medical-college-nellore-accreditation",
       "institutionId": "acsr-government-medical-college-nellore",
-      "dataset": "admissions",
+      "dataset": "accreditation",
       "recordIds": [
-        "adm-acsr-government-medical-college-nellore"
+        "acr-acsr-government-medical-college-nellore"
       ],
-      "officialSource": "https://dme.ap.nic.in/",
-      "sourceType": "official_authority",
+      "officialSource": "https://acsrgmcnlr.com/static/media/CONSENT-OF-AFFILIATION-GMC.d870a7b0ff1eca4e1030.pdf",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://dme.ap.nic.in/",
-          "label": "Andhra Pradesh DME Educational Institutions",
-          "sourceType": "official_authority"
-        }
-      ],
-      "lastVerified": "2026-07-10",
-      "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
-    },
-    {
-      "id": "ver-acsr-government-medical-college-nellore-institutions",
-      "institutionId": "acsr-government-medical-college-nellore",
-      "dataset": "institutions",
-      "recordIds": [
-        "acsr-government-medical-college-nellore"
-      ],
-      "officialSource": "https://dme.ap.nic.in/",
-      "sourceType": "official_authority",
-      "sources": [
+          "url": "https://acsrgmcnlr.com/static/media/CONSENT-OF-AFFILIATION-GMC.d870a7b0ff1eca4e1030.pdf",
+          "label": "Official Statutory Consent of Affiliation",
+          "sourceType": "institution_official"
+        },
         {
-          "url": "https://dme.ap.nic.in/",
-          "label": "Andhra Pradesh DME Educational Institutions",
+          "url": "https://acsrgmcnlr.com/contact",
+          "label": "Official Contact",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/acsrgmc",
+          "label": "National Medical Commission College Profile",
           "sourceType": "official_authority"
         },
         {
@@ -2153,18 +2142,203 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acsr-government-medical-college-nellore-admissions",
+      "institutionId": "acsr-government-medical-college-nellore",
+      "dataset": "admissions",
+      "recordIds": [
+        "adm-acsr-government-medical-college-nellore"
+      ],
+      "officialSource": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+          "label": "ACSR Official UG and PG Admission Required Documents",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://acsrgmcnlr.com/about",
+          "label": "ACSR Government Medical College Official About Page",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acsr-government-medical-college-nellore-contacts",
+      "institutionId": "acsr-government-medical-college-nellore",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-acsr-government-medical-college-nellore"
+      ],
+      "officialSource": "https://acsrgmcnlr.com/contact",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://acsrgmcnlr.com/contact",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acsr-government-medical-college-nellore-facilities",
+      "institutionId": "acsr-government-medical-college-nellore",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-acsr-government-medical-college-nellore"
+      ],
+      "officialSource": "https://acsrgmcnlr.com/about",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://acsrgmcnlr.com/about",
+          "label": "Official Campus Facilities",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acsr-government-medical-college-nellore-fees",
+      "institutionId": "acsr-government-medical-college-nellore",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-acsr-government-medical-college-nellore"
+      ],
+      "officialSource": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acsr-government-medical-college-nellore-institutions",
+      "institutionId": "acsr-government-medical-college-nellore",
+      "dataset": "institutions",
+      "recordIds": [
+        "acsr-government-medical-college-nellore"
+      ],
+      "officialSource": "https://acsrgmcnlr.com/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://acsrgmcnlr.com/",
+          "label": "ACSR Government Medical College Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://acsrgmcnlr.com/about",
+          "label": "ACSR Government Medical College Official About Page",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+          "label": "Directorate of Medical Education, Government of Andhra Pradesh",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://dme.ap.nic.in/",
-        "sourceLabel": "Andhra Pradesh DME Educational Institutions",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://acsrgmcnlr.com/about",
+        "sourceLabel": "ACSR Government Medical College Official About Page",
         "registrySource": "Directorate of Medical Education, Government of Andhra Pradesh",
         "regulatorSourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "regulatorSources": [
+          {
+            "name": "National Medical Commission College Profile",
+            "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/acsrgmc",
+            "sourceType": "official_authority"
+          }
+        ],
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official Institution Website",
+            "url": "https://acsrgmcnlr.com/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official About",
+            "url": "https://acsrgmcnlr.com/about",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Medical Programmes",
+            "url": "https://acsrgmcnlr.com/academics",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official UG and PG Admission Required Documents and Fee Source",
+            "url": "https://acsrgmcnlr.com/static/media/UG%20%26%20PG%20Require%20doctm.404c0182d4ccb0b43f9a.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Statutory Consent of Affiliation",
+            "url": "https://acsrgmcnlr.com/static/media/CONSENT-OF-AFFILIATION-GMC.d870a7b0ff1eca4e1030.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official MBBS Letter of Permission",
+            "url": "https://acsrgmcnlr.com/static/media/mbbs-lop-letter.31eed7559a0247061e64.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official NIRF 2025 Submission",
+            "url": "https://acsrgmcnlr.com/static/media/2025.000a6cc0a1f04f94b1db.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Contact",
+            "url": "https://acsrgmcnlr.com/contact",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Campus Facilities",
+            "url": "https://acsrgmcnlr.com/about",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "National Medical Commission Identity Profile",
+            "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/acsrgmc",
+            "sourceType": "official_authority"
+          },
+          {
+            "name": "National Medical Commission Attendance Portal",
+            "url": "https://acsrgmc.nmcindia.ac.in/",
+            "sourceType": "official_authority"
+          }
+        ]
       }
     },
     {
@@ -2172,21 +2346,28 @@
       "institutionId": "acsr-government-medical-college-nellore",
       "dataset": "programs",
       "recordIds": [
+        "prg-acsr-government-medical-college-nellore-bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+        "prg-acsr-government-medical-college-nellore-md-ms-programmes-in-select-specialties",
         "str-acsr-government-medical-college-nellore"
       ],
-      "officialSource": "https://dme.ap.nic.in/",
-      "sourceType": "official_authority",
+      "officialSource": "https://acsrgmcnlr.com/academics",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://dme.ap.nic.in/",
-          "label": "Andhra Pradesh DME Educational Institutions",
-          "sourceType": "official_authority"
+          "url": "https://acsrgmcnlr.com/academics",
+          "label": "Bachelor of Medicine and Bachelor of Surgery (MBBS) source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://acsrgmcnlr.com/about",
+          "label": "ACSR Government Medical College Official About Page",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-ada-s-minerva-college-of-architecture-admissions",
