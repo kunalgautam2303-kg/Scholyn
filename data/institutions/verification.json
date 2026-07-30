@@ -492,25 +492,150 @@
       "notes": null
     },
     {
+      "id": "ver-aayojan-school-of-architecture-and-design-accreditation",
+      "institutionId": "aayojan-school-of-architecture-and-design",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-aayojan-school-of-architecture-and-design"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/pune/contact-us/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/pune/contact-us/",
+          "label": "Contact",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.coa.gov.in/",
+          "label": "Council of Architecture undergraduate institution directory",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
       "id": "ver-aayojan-school-of-architecture-and-design-admissions",
       "institutionId": "aayojan-school-of-architecture-and-design",
       "dataset": "admissions",
       "recordIds": [
         "adm-aayojan-school-of-architecture-and-design"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aayojan.edu.in/pune/process-b-arch/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aayojan.edu.in/pune/process-b-arch/",
+          "label": "Official B.Arch Admission Process",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/process-m-arch/",
+          "label": "M.Arch Admission Process",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/academics/",
+          "label": "Aayojan Pune Official Academics",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-and-design-contacts",
+      "institutionId": "aayojan-school-of-architecture-and-design",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-aayojan-school-of-architecture-and-design"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/pune/contact-us/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/pune/contact-us/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-and-design-facilities",
+      "institutionId": "aayojan-school-of-architecture-and-design",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-aayojan-school-of-architecture-and-design"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/pune/faqs/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "label": "Hostel Information",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://sites.google.com/aayojan.edu.in/asad-library/home",
+          "label": "ASAD Pune Library",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-and-design-fees",
+      "institutionId": "aayojan-school-of-architecture-and-design",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-aayojan-school-of-architecture-and-design"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/pune/faqs/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-and-design-hostels",
+      "institutionId": "aayojan-school-of-architecture-and-design",
+      "dataset": "hostels",
+      "recordIds": [
+        "hst-aayojan-school-of-architecture-and-design"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/pune/faqs/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "label": "Hostel Information",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aayojan-school-of-architecture-and-design-institutions",
@@ -519,13 +644,18 @@
       "recordIds": [
         "aayojan-school-of-architecture-and-design"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aayojan.edu.in/pune/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aayojan.edu.in/pune/",
+          "label": "Aayojan School of Architecture and Design Pune Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/academics/",
+          "label": "Aayojan Pune Official Academics",
+          "sourceType": "institution_official"
         },
         {
           "url": "https://www.coa.gov.in/",
@@ -533,40 +663,138 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-        "sourceLabel": "COA Approved Institutions – Undergraduate",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://www.aayojan.edu.in/pune/academics/",
+        "sourceLabel": "Aayojan Pune Official Academics",
         "registrySource": "Council of Architecture undergraduate institution directory",
         "regulatorSourceUrl": "https://www.coa.gov.in/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official Academics",
+            "url": "https://www.aayojan.edu.in/pune/academics/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "B.Arch Admission Process",
+            "url": "https://www.aayojan.edu.in/pune/process-b-arch/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "M.Arch Admission Process",
+            "url": "https://www.aayojan.edu.in/pune/process-m-arch/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Diploma Course Details",
+            "url": "https://www.aayojan.edu.in/pune/diploma-course-detail/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Affiliations and Association",
+            "url": "https://www.aayojan.edu.in/pune/affiliations-association/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Fee Policy and FAQs",
+            "url": "https://www.aayojan.edu.in/pune/faqs/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Hostel Information",
+            "url": "https://www.aayojan.edu.in/pune/faqs/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Placement and Internship Guidance",
+            "url": "https://www.aayojan.edu.in/pune/faqs/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "ASAD Pune Library",
+            "url": "https://sites.google.com/aayojan.edu.in/asad-library/home",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Contact",
+            "url": "https://www.aayojan.edu.in/pune/contact-us/",
+            "sourceType": "institution_official"
+          }
+        ]
       }
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-and-design-placements",
+      "institutionId": "aayojan-school-of-architecture-and-design",
+      "dataset": "placements",
+      "recordIds": [
+        "plc-aayojan-school-of-architecture-and-design"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/pune/faqs/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "label": "Placement and Internship Guidance",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/academics/",
+          "label": "Aayojan Pune Official Academics",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aayojan-school-of-architecture-and-design-programs",
       "institutionId": "aayojan-school-of-architecture-and-design",
       "dataset": "programs",
       "recordIds": [
+        "prg-aayojan-school-of-architecture-and-design-bachelor-of-architecture-b-arch",
+        "prg-aayojan-school-of-architecture-and-design-master-of-architecture-in-urban-design",
+        "prg-aayojan-school-of-architecture-and-design-diploma-in-architecture",
+        "prg-aayojan-school-of-architecture-and-design-diploma-in-interior-design-and-decoration",
         "str-aayojan-school-of-architecture-and-design"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aayojan.edu.in/pune/ug-course/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aayojan.edu.in/pune/ug-course/",
+          "label": "Bachelor of Architecture (B.Arch) source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/p-g-urban-design/",
+          "label": "Master of Architecture in Urban Design source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/diploma-course-detail/",
+          "label": "Diploma in Architecture source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/pune/academics/",
+          "label": "Official Academics",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-abate-institute-of-architecture-admissions",

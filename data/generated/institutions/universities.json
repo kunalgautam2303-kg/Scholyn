@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-30T11:19:00.188Z",
+    "generatedAt": "2026-07-30T13:43:22.686Z",
     "generatedBy": "scripts/build-institution-indexes.mjs",
     "sourceLayer": "data/institutions",
     "mergePolicy": "Canonical domain records join exclusively through institutionId; verification is dataset-specific; registry-only identities never overwrite reviewed canonical records.",
@@ -307,6 +307,9 @@
       "name": "Aayojan School of Architecture and Design",
       "type": "Architecture Institution",
       "category": "COA Architecture Institution",
+      "officialWebsite": "https://www.aayojan.edu.in/pune/",
+      "officialWebsiteLabel": "Aayojan School of Architecture and Design Pune Official Website",
+      "summary": "Architecture and design institution at Warawadi in Pune district. Its official website publishes programme, admission, fee-policy, affiliation, library, hostel, placement-guidance and contact information.",
       "indexable": true,
       "coaInstitutionCode": "MH62",
       "affiliatingUniversity": "Savitribai Phule Pune University, Pune",
@@ -314,23 +317,146 @@
       "city": "Pune",
       "state": "Maharashtra",
       "country": "India",
+      "programs": [
+        {
+          "name": "Bachelor of Architecture (B.Arch)",
+          "level": "UG",
+          "stream": "Architecture",
+          "duration": "5 years",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/ug-course/"
+        },
+        {
+          "name": "Master of Architecture in Urban Design",
+          "level": "PG",
+          "stream": "Architecture",
+          "specialization": "Urban Design",
+          "duration": "2 years",
+          "eligibility": "B.Arch followed by the applicable official admission process.",
+          "entranceExams": [
+            "MH-CET where applicable"
+          ],
+          "sourceUrl": "https://www.aayojan.edu.in/pune/p-g-urban-design/"
+        },
+        {
+          "name": "Diploma in Architecture",
+          "level": "Diploma",
+          "stream": "Architecture",
+          "duration": "3 years",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/diploma-course-detail/"
+        },
+        {
+          "name": "Diploma in Interior Design and Decoration",
+          "level": "Diploma",
+          "stream": "Design",
+          "specialization": "Interior Design and Decoration",
+          "duration": "3 years",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/diploma-course-detail/"
+        }
+      ],
       "streams": [
         "Architecture",
         "Planning",
         "Design"
       ],
+      "admissionsWebsite": "https://www.aayojan.edu.in/pune/process-b-arch/",
+      "admissionsWebsiteLabel": "Official B.Arch Admission Process",
+      "admissionProcess": "The institution publishes separate official admission pages for B.Arch, M.Arch and diploma programmes. Applicants must use the current programme page and applicable Maharashtra admission authority process.",
       "entranceExams": [
         "NATA where applicable",
         "JEE Main Paper 2 where applicable",
-        "Official Admission Process"
+        "Official Admission Process",
+        "MH-CET where applicable",
+        "Official Maharashtra admission process"
       ],
-      "officialWebsiteVerificationStatus": "pending",
-      "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceLabel": "COA Approved Institutions – Undergraduate",
+      "feeSource": "https://www.aayojan.edu.in/pune/faqs/",
+      "placement": {
+        "summary": "The official FAQ states that faculty provide informal mentoring and placement or internship assistance, while the college does not conduct placement or internship drives. No placement rate, salary package or recruiter outcome is published.",
+        "sourceUrl": "https://www.aayojan.edu.in/pune/faqs/"
+      },
+      "accreditation": {
+        "summary": "The official institution pages state Council of Architecture and Government of Maharashtra approval and affiliation to Savitribai Phule Pune University. This record links the official source without extending that statement to an undated approval conclusion.",
+        "sourceUrl": "https://www.aayojan.edu.in/pune/affiliations-association/"
+      },
+      "facilities": [
+        "Architecture studios",
+        "Library and reading hall",
+        "Digital library resources",
+        "Hostels",
+        "College transport",
+        "Canteen and mess",
+        "Sports facilities",
+        "Campus first-aid support"
+      ],
+      "contact": {
+        "address": "Gat No. 289, Village Warawadi, Taluka Purandar, District Pune, Maharashtra, India",
+        "phone": "+91 9423001021",
+        "email": "aayojan.pune@aayojan.edu.in",
+        "sourceUrl": "https://www.aayojan.edu.in/pune/contact-us/"
+      },
+      "hostel": {
+        "summary": "The official FAQ describes separate hostel accommodation for women and men within the campus. Availability and current charges must be confirmed directly with the institution.",
+        "sourceUrl": "https://www.aayojan.edu.in/pune/faqs/"
+      },
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://www.aayojan.edu.in/pune/academics/",
+      "sourceLabel": "Aayojan Pune Official Academics",
       "registrySource": "Council of Architecture undergraduate institution directory",
       "regulatorSourceUrl": "https://www.coa.gov.in/",
-      "lastVerifiedAt": "2026-07-10",
-      "reviewStatus": "source-limited"
+      "lastVerifiedAt": "2026-07-30",
+      "nextReviewAt": "2027-01-30",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "name": "Official Academics",
+          "url": "https://www.aayojan.edu.in/pune/academics/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "B.Arch Admission Process",
+          "url": "https://www.aayojan.edu.in/pune/process-b-arch/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "M.Arch Admission Process",
+          "url": "https://www.aayojan.edu.in/pune/process-m-arch/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Diploma Course Details",
+          "url": "https://www.aayojan.edu.in/pune/diploma-course-detail/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Affiliations and Association",
+          "url": "https://www.aayojan.edu.in/pune/affiliations-association/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Official Fee Policy and FAQs",
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Hostel Information",
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Placement and Internship Guidance",
+          "url": "https://www.aayojan.edu.in/pune/faqs/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "ASAD Pune Library",
+          "url": "https://sites.google.com/aayojan.edu.in/asad-library/home",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Contact",
+          "url": "https://www.aayojan.edu.in/pune/contact-us/",
+          "sourceType": "institution_official"
+        }
+      ]
     },
     {
       "id": "abate-institute-of-architecture",

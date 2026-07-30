@@ -37,7 +37,7 @@ permissions:
 
 concurrency:
   group: generated-output-pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   synchronize:

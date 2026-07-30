@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T11:19:00.188Z",
+  "generatedAt": "2026-07-30T13:43:22.686Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 215,
+    "candidates": 218,
     "rejectedLabels": 232,
     "priorityP0": 3,
     "priorityP1": 9,
     "priorityP2": 28,
-    "priorityP3": 175,
-    "namedCourseCandidates": 177,
+    "priorityP3": 178,
+    "namedCourseCandidates": 180,
     "degreeFamilyCandidates": 29,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -163,6 +163,16 @@
       "priorityScore": 64
     },
     {
+      "id": "bachelor-of-architecture-barch",
+      "name": "Bachelor of Architecture (BArch)",
+      "specificity": "named-course",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "priorityTier": "P2",
+      "priorityScore": 60
+    },
+    {
       "id": "bachelor-of-business-administration",
       "name": "Bachelor of Business Administration",
       "specificity": "named-course",
@@ -201,16 +211,6 @@
       "verifiedWebsiteCount": 3,
       "priorityTier": "P2",
       "priorityScore": 60
-    },
-    {
-      "id": "bachelor-of-architecture-barch",
-      "name": "Bachelor of Architecture (BArch)",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "priorityTier": "P2",
-      "priorityScore": 47
     },
     {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
