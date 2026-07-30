@@ -1,0 +1,30 @@
+/* Public institution pages should focus on useful information, not internal review language. */
+
+.uni-search-panel > .library-source-note,
+.uni-detail-hero .uni-detail-card,
+.library-safeguard,
+.library-pending,
+.library-status.pending,
+.aishe-warning {
+    display: none !important;
+}
+
+.uni-detail-hero .uni-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.uni-detail-title {
+    max-width: 980px;
+}
+
+.uni-search-panel .aishe-snapshot-note {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e3e9f3;
+}
+
+.uni-info-block:has(> .library-pending:only-child),
+.uni-side-card:has(> .library-pending:only-child),
+.library-section:has(> .library-pending:only-child) {
+    display: none !important;
+}
