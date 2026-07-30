@@ -1,16 +1,16 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-28T14:24:42.247Z",
+  "generatedAt": "2026-07-30T11:19:00.188Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 211,
+    "candidates": 215,
     "rejectedLabels": 232,
     "priorityP0": 3,
     "priorityP1": 9,
-    "priorityP2": 27,
-    "priorityP3": 172,
-    "namedCourseCandidates": 173,
+    "priorityP2": 28,
+    "priorityP3": 175,
+    "namedCourseCandidates": 177,
     "degreeFamilyCandidates": 29,
     "combinedDegreeFamilyCandidates": 9
   },
@@ -201,6 +201,16 @@
       "verifiedWebsiteCount": 3,
       "priorityTier": "P2",
       "priorityScore": 60
+    },
+    {
+      "id": "bachelor-of-architecture-barch",
+      "name": "Bachelor of Architecture (BArch)",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "priorityTier": "P2",
+      "priorityScore": 47
     },
     {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-arts-in-psychology-honours-or-research",
       "name": "Bachelor of Arts in Psychology (Honours or Research)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-arts-route-for-sports-persons",
-      "name": "Bachelor of Arts route for sports persons",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,

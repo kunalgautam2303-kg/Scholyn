@@ -5442,6 +5442,121 @@
         "value": "official-source-enriched",
         "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
       }
+    },
+    {
+      "id": "cnf-aayojan-school-of-architecture-officialwebsiteverificationstatus-1-institution-overrides-architecture-institutions-batch-11-json",
+      "institutionId": "aayojan-school-of-architecture",
+      "field": "officialWebsiteVerificationStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "previousValue": "pending",
+      "incomingValue": "verified",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+        "value": "verified",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-aayojan-school-of-architecture-sourceurl-2-institution-overrides-architecture-institutions-batch-11-json",
+      "institutionId": "aayojan-school-of-architecture",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "previousValue": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+      "incomingValue": "https://www.aayojan.edu.in/academics/",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+        "value": "https://www.aayojan.edu.in/academics/",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-aayojan-school-of-architecture-sourcelabel-3-institution-overrides-architecture-institutions-batch-11-json",
+      "institutionId": "aayojan-school-of-architecture",
+      "field": "sourceLabel",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "previousValue": "COA Approved Institutions – Undergraduate",
+      "incomingValue": "Aayojan Jaipur Official Academics",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+        "value": "Aayojan Jaipur Official Academics",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-aayojan-school-of-architecture-entranceexams-4-institution-overrides-architecture-institutions-batch-11-json",
+      "institutionId": "aayojan-school-of-architecture",
+      "field": "entranceExams",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "previousValue": [
+        "NATA where applicable",
+        "JEE Main Paper 2 where applicable",
+        "Official Admission Process"
+      ],
+      "incomingValue": [
+        "NATA",
+        "JEE Main Paper II",
+        "REAP counselling",
+        "Centralized Admission for Masters Programmes",
+        "Portfolio assessment and interview for B.Des"
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "NATA where applicable",
+          "JEE Main Paper 2 where applicable",
+          "Official Admission Process",
+          "NATA",
+          "JEE Main Paper II",
+          "REAP counselling",
+          "Centralized Admission for Masters Programmes",
+          "Portfolio assessment and interview for B.Des"
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-aayojan-school-of-architecture-lastverifiedat-5-institution-overrides-architecture-institutions-batch-11-json",
+      "institutionId": "aayojan-school-of-architecture",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "previousValue": "2026-07-10",
+      "incomingValue": "2026-07-30",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+        "value": "2026-07-30",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-aayojan-school-of-architecture-reviewstatus-6-institution-overrides-architecture-institutions-batch-11-json",
+      "institutionId": "aayojan-school-of-architecture",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
     }
   ]
 }

@@ -213,25 +213,160 @@
       "notes": null
     },
     {
+      "id": "ver-aayojan-school-of-architecture-accreditation",
+      "institutionId": "aayojan-school-of-architecture",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-aayojan-school-of-architecture"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/recognition-approval/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/recognition-approval/",
+          "label": "Recognition and Approval",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/accredations/",
+          "label": "Accreditations",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/contact-us/",
+          "label": "Contact",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.coa.gov.in/",
+          "label": "Council of Architecture undergraduate institution directory",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
       "id": "ver-aayojan-school-of-architecture-admissions",
       "institutionId": "aayojan-school-of-architecture",
       "dataset": "admissions",
       "recordIds": [
         "adm-aayojan-school-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aayojan.edu.in/admission-process-and-guidelines/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aayojan.edu.in/admission-process-and-guidelines/",
+          "label": "Official Admission Process and Guidelines",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/academics/",
+          "label": "Aayojan Jaipur Official Academics",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-contacts",
+      "institutionId": "aayojan-school-of-architecture",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-aayojan-school-of-architecture"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/contact-us/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/contact-us/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-facilities",
+      "institutionId": "aayojan-school-of-architecture",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-aayojan-school-of-architecture"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/library/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/library/",
+          "label": "Library",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/life-at-aayojan/",
+          "label": "Campus Life",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/contact-us/",
+          "label": "Hostel Accommodation Information",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-fees",
+      "institutionId": "aayojan-school-of-architecture",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-aayojan-school-of-architecture"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/fees/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/fees/",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-aayojan-school-of-architecture-hostels",
+      "institutionId": "aayojan-school-of-architecture",
+      "dataset": "hostels",
+      "recordIds": [
+        "hst-aayojan-school-of-architecture"
+      ],
+      "officialSource": "https://www.aayojan.edu.in/contact-us/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.aayojan.edu.in/contact-us/",
+          "label": "Hostel Accommodation Information",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aayojan-school-of-architecture-institutions",
@@ -240,13 +375,18 @@
       "recordIds": [
         "aayojan-school-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aayojan.edu.in/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aayojan.edu.in/",
+          "label": "Aayojan School of Architecture Jaipur Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/academics/",
+          "label": "Aayojan Jaipur Official Academics",
+          "sourceType": "institution_official"
         },
         {
           "url": "https://www.coa.gov.in/",
@@ -254,18 +394,66 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-        "sourceLabel": "COA Approved Institutions – Undergraduate",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://www.aayojan.edu.in/academics/",
+        "sourceLabel": "Aayojan Jaipur Official Academics",
         "registrySource": "Council of Architecture undergraduate institution directory",
         "regulatorSourceUrl": "https://www.coa.gov.in/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official Academics",
+            "url": "https://www.aayojan.edu.in/academics/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Admission Process and Guidelines",
+            "url": "https://www.aayojan.edu.in/admission-process-and-guidelines/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Fee Structure",
+            "url": "https://www.aayojan.edu.in/fees/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Recognition and Approval",
+            "url": "https://www.aayojan.edu.in/recognition-approval/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Accreditations",
+            "url": "https://www.aayojan.edu.in/accredations/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Library",
+            "url": "https://www.aayojan.edu.in/library/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Campus Life",
+            "url": "https://www.aayojan.edu.in/life-at-aayojan/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Hostel Accommodation Information",
+            "url": "https://www.aayojan.edu.in/contact-us/",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Contact",
+            "url": "https://www.aayojan.edu.in/contact-us/",
+            "sourceType": "institution_official"
+          }
+        ]
       }
     },
     {
@@ -273,21 +461,35 @@
       "institutionId": "aayojan-school-of-architecture",
       "dataset": "programs",
       "recordIds": [
+        "prg-aayojan-school-of-architecture-bachelor-of-architecture-b-arch",
+        "prg-aayojan-school-of-architecture-bachelor-of-design-in-interior-design",
+        "prg-aayojan-school-of-architecture-master-of-architecture-in-architecture-conservation",
+        "prg-aayojan-school-of-architecture-master-of-planning-in-urban-and-regional-planning",
         "str-aayojan-school-of-architecture"
       ],
-      "officialSource": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-      "sourceType": "official_authority",
+      "officialSource": "https://www.aayojan.edu.in/admission-process-and-guidelines/",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
-          "label": "COA Approved Institutions – Undergraduate",
-          "sourceType": "official_authority"
+          "url": "https://www.aayojan.edu.in/admission-process-and-guidelines/",
+          "label": "Bachelor of Architecture (B.Arch) source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/b-des/",
+          "label": "Bachelor of Design in Interior Design source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.aayojan.edu.in/academics/",
+          "label": "Official Academics",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-aayojan-school-of-architecture-and-design-admissions",

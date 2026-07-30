@@ -3,12 +3,12 @@
   "status": "complete",
   "sourceLayer": "legacy curated institution batches",
   "sourceDirectory": "data/archive/institution-batches",
-  "sourceFileCount": 109,
-  "rawRecordCount": 1646,
+  "sourceFileCount": 110,
+  "rawRecordCount": 1647,
   "canonicalInstitutionCount": 1558,
   "publicInstitutionCount": 1417,
   "internalOnlyInstitutionCount": 141,
-  "conflictCount": 294,
+  "conflictCount": 300,
   "unresolvedConflictCount": 0,
   "resolutionPolicy": "Every legacy conflict records the selected value and source. Scalar values preserve the protected legacy source precedence; objects and arrays preserve the existing recursive/unique merge behavior.",
   "canonicalFiles": [
@@ -573,6 +573,11 @@
       "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-10.json",
       "records": 1,
       "sha256": "4c553ae05550acc82a7f7b110de920718622627f4f436716eb19a2d72ea265a5"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-11.json",
+      "records": 1,
+      "sha256": "962fb6dfdc594ce369d5c8e366c359f7a1c4e925be937c848f40af622fd99ea8"
     }
   ]
 }

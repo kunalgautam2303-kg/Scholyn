@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-28T14:24:42.247Z",
+    "generatedAt": "2026-07-30T11:19:00.188Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 211,
+    "candidateCount": 215,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -1769,6 +1769,67 @@
         }
       ],
       "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-architecture-barch",
+      "name": "Bachelor of Architecture (BArch)",
+      "aliases": [
+        "Bachelor of Architecture (B.Arch)"
+      ],
+      "normalizedKey": "bachelor of architecture barch",
+      "specificity": "named-course",
+      "institutionCount": 2,
+      "evidenceCount": 2,
+      "verifiedWebsiteCount": 2,
+      "sourceUrlCount": 2,
+      "sourceUrls": [
+        "https://amsarch.ac.in/",
+        "https://www.aayojan.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aalim-muhammed-salegh-academy-of-architecture",
+          "name": "Aalim Muhammed Salegh Academy of Architecture",
+          "state": "Tamil Nadu",
+          "city": "Chennai",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://amsarch.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "aayojan-school-of-architecture",
+          "name": "Aayojan School of Architecture",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 47,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -4119,6 +4180,54 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-design-in-interior-design",
+      "name": "Bachelor of Design in Interior Design",
+      "aliases": [],
+      "normalizedKey": "bachelor of design in interior design",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aayojan.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aayojan-school-of-architecture",
+          "name": "Aayojan School of Architecture",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 33,
@@ -7051,6 +7160,54 @@
       ]
     },
     {
+      "id": "master-of-architecture-in-architecture-conservation",
+      "name": "Master of Architecture in Architecture Conservation",
+      "aliases": [],
+      "normalizedKey": "master of architecture in architecture conservation",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aayojan.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aayojan-school-of-architecture",
+          "name": "Aayojan School of Architecture",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-arts-in-applied-psychology",
       "name": "Master of Arts in Applied Psychology",
       "aliases": [],
@@ -7697,6 +7854,54 @@
           "sourceUrl": "https://astu.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-planning-in-urban-and-regional-planning",
+      "name": "Master of Planning in Urban and Regional Planning",
+      "aliases": [],
+      "normalizedKey": "master of planning in urban and regional planning",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aayojan.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "aayojan-school-of-architecture",
+          "name": "Aayojan School of Architecture",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
         }
       ],
       "priorityScore": 33,

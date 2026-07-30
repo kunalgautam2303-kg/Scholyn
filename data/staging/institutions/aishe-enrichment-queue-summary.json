@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T11:07:27.639Z",
+  "generatedAt": "2026-07-30T11:19:00.188Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
   "sourceBoundary": {
@@ -20,14 +20,14 @@
     "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
     "exactMatchedCuratedRecords": 601,
-    "ambiguousCuratedRecords": 188,
-    "unmatchedCuratedRecords": 628,
+    "ambiguousCuratedRecords": 189,
+    "unmatchedCuratedRecords": 627,
     "publicMatchedRecords": 601,
     "priorityP0": 137,
     "priorityP1": 458,
     "priorityP2": 6,
     "priorityP3": 0,
-    "ambiguousQueueEntries": 177
+    "ambiguousQueueEntries": 178
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
@@ -1327,6 +1327,32 @@
     }
   ],
   "ambiguousPreview": [
+    {
+      "curatedId": "aayojan-school-of-architecture",
+      "curatedName": "Aayojan School of Architecture",
+      "curatedState": "Rajasthan",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-25126",
+          "name": "Aayojan School of Architecture,Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-45883",
+          "name": "SOCIETY FOR EDUCATION DEVLOPMENT AND RESEARCH IN ARCHITECTURE AND ARTS AAYOJAN SCHOOL OF ARCHITECTURE AND DESIGN, PUNE",
+          "state": "Maharashtra",
+          "district": "Pune",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
     {
       "curatedId": "acharya-nagarjuna-university",
       "curatedName": "Acharya Nagarjuna University",
@@ -2666,64 +2692,9 @@
           ]
         }
       ]
-    },
-    {
-      "curatedId": "bengaluru-city-university",
-      "curatedName": "Bengaluru City University",
-      "curatedState": "Karnataka",
-      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
-      "candidates": [
-        {
-          "aisheCode": "U-0956",
-          "name": "BENGALURU CITY UNIVERSITY",
-          "state": "Karnataka",
-          "district": "Bengaluru Urban",
-          "signals": [
-            "exact-normalized-name-state",
-            "exact-official-website-host"
-          ]
-        },
-        {
-          "aisheCode": "C-76765",
-          "name": "PG CENTRE OF DR MMS BCU",
-          "state": "Karnataka",
-          "district": "Bengaluru Urban",
-          "signals": [
-            "exact-official-website-host"
-          ]
-        },
-        {
-          "aisheCode": "C-67223",
-          "name": "UNIVERSITY COLLEGE FOR WOMEN",
-          "state": "Karnataka",
-          "district": "Bengaluru Urban",
-          "signals": [
-            "exact-official-website-host"
-          ]
-        }
-      ]
     }
   ],
   "unmatchedPublicPreview": [
-    {
-      "curatedId": "aayojan-school-of-architecture",
-      "curatedName": "Aayojan School of Architecture",
-      "curatedState": "Rajasthan",
-      "curatedType": "Architecture Institution",
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
-    },
     {
       "curatedId": "aayojan-school-of-architecture-and-design",
       "curatedName": "Aayojan School of Architecture and Design",
@@ -3166,6 +3137,25 @@
       "curatedName": "Amrita School of Medicine, Faridabad",
       "curatedState": "Haryana",
       "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "anandam-law-college",
+      "curatedName": "Anandam Law College",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "Law College",
       "missingFields": [
         "officialWebsite",
         "coursesOrProgrammes",

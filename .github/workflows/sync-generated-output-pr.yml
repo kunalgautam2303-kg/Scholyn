@@ -69,7 +69,10 @@ jobs:
 
       - name: Build and validate generated output
         if: steps.guard.outputs.skip != 'true'
-        run: npm run build
+        run: |
+          npm run data:institutions:migrate -- --force
+          npm run data:institutions:generate
+          npm run build
         env:
           SCHOLYN_SITE_URL: https://scholyn.in
           SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
