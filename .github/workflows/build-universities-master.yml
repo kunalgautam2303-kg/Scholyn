@@ -42,7 +42,10 @@ jobs:
           node-version: 20
 
       - name: Validate and generate institution master data
-        run: npm run data:universities
+        run: |
+          npm run data:institutions:migrate -- --force
+          npm run data:institutions:generate
+          npm run data:universities
 
       - name: Run institution data, directory-source and staging tests
         run: node --test tests/institution-data.test.mjs tests/institution-directory-sources.test.mjs tests/generated-output-staging.test.mjs
