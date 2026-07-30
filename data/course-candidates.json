@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-30T11:19:00.188Z",
+    "generatedAt": "2026-07-30T12:45:26.706Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 215,
+    "candidateCount": 218,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -1259,6 +1259,89 @@
       ]
     },
     {
+      "id": "bachelor-of-architecture-barch",
+      "name": "Bachelor of Architecture (BArch)",
+      "aliases": [
+        "Bachelor of Architecture (B.Arch)"
+      ],
+      "normalizedKey": "bachelor of architecture barch",
+      "specificity": "named-course",
+      "institutionCount": 4,
+      "evidenceCount": 4,
+      "verifiedWebsiteCount": 4,
+      "sourceUrlCount": 4,
+      "sourceUrls": [
+        "https://abateinstitutions.com/architecture/",
+        "https://amsarch.ac.in/",
+        "https://www.aayojan.edu.in/",
+        "https://www.aayojan.edu.in/pune/"
+      ],
+      "institutions": [
+        {
+          "id": "aalim-muhammed-salegh-academy-of-architecture",
+          "name": "Aalim Muhammed Salegh Academy of Architecture",
+          "state": "Tamil Nadu",
+          "city": "Chennai",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://amsarch.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "aayojan-school-of-architecture",
+          "name": "Aayojan School of Architecture",
+          "state": "Rajasthan",
+          "city": "Jaipur",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "aayojan-school-of-architecture-and-design",
+          "name": "Aayojan School of Architecture and Design",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        },
+        {
+          "id": "abate-institute-of-architecture",
+          "name": "ABATE Institute of Architecture",
+          "state": "Kerala",
+          "city": "Perinthalmanna",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://abateinstitutions.com/architecture/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 74,
+      "priorityTier": "P1",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-technology",
       "name": "Master of Technology",
       "aliases": [
@@ -1769,67 +1852,6 @@
         }
       ],
       "priorityScore": 60,
-      "priorityTier": "P2",
-      "reviewStatus": "draft",
-      "indexable": false,
-      "eligibleForPublication": false,
-      "requiredVerificationFields": [
-        "courseOverview",
-        "eligibility",
-        "duration",
-        "curriculumOrSubjects",
-        "admissionProcess",
-        "entranceExams",
-        "officialFeeSource",
-        "institutionsOffering",
-        "careerOutcomes",
-        "salaryContext",
-        "futureScope",
-        "faqs",
-        "primarySources",
-        "lastVerifiedAt",
-        "nextReviewAt"
-      ]
-    },
-    {
-      "id": "bachelor-of-architecture-barch",
-      "name": "Bachelor of Architecture (BArch)",
-      "aliases": [
-        "Bachelor of Architecture (B.Arch)"
-      ],
-      "normalizedKey": "bachelor of architecture barch",
-      "specificity": "named-course",
-      "institutionCount": 2,
-      "evidenceCount": 2,
-      "verifiedWebsiteCount": 2,
-      "sourceUrlCount": 2,
-      "sourceUrls": [
-        "https://amsarch.ac.in/",
-        "https://www.aayojan.edu.in/"
-      ],
-      "institutions": [
-        {
-          "id": "aalim-muhammed-salegh-academy-of-architecture",
-          "name": "Aalim Muhammed Salegh Academy of Architecture",
-          "state": "Tamil Nadu",
-          "city": "Chennai",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://amsarch.ac.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        },
-        {
-          "id": "aayojan-school-of-architecture",
-          "name": "Aayojan School of Architecture",
-          "state": "Rajasthan",
-          "city": "Jaipur",
-          "type": "Architecture Institution",
-          "sourceUrl": "https://www.aayojan.edu.in/",
-          "reviewStatus": "official-source-enriched",
-          "lastVerifiedAt": "2026-07-30"
-        }
-      ],
-      "priorityScore": 47,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -6244,6 +6266,102 @@
       ]
     },
     {
+      "id": "diploma-in-architecture",
+      "name": "Diploma in Architecture",
+      "aliases": [],
+      "normalizedKey": "diploma in architecture",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aayojan.edu.in/pune/"
+      ],
+      "institutions": [
+        {
+          "id": "aayojan-school-of-architecture-and-design",
+          "name": "Aayojan School of Architecture and Design",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "diploma-in-interior-design-and-decoration",
+      "name": "Diploma in Interior Design and Decoration",
+      "aliases": [],
+      "normalizedKey": "diploma in interior design and decoration",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aayojan.edu.in/pune/"
+      ],
+      "institutions": [
+        {
+          "id": "aayojan-school-of-architecture-and-design",
+          "name": "Aayojan School of Architecture and Design",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "diploma-in-pharmacy",
       "name": "Diploma in Pharmacy",
       "aliases": [],
@@ -7180,6 +7298,54 @@
           "city": "Jaipur",
           "type": "Architecture Institution",
           "sourceUrl": "https://www.aayojan.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-30"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "master-of-architecture-in-urban-design",
+      "name": "Master of Architecture in Urban Design",
+      "aliases": [],
+      "normalizedKey": "master of architecture in urban design",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.aayojan.edu.in/pune/"
+      ],
+      "institutions": [
+        {
+          "id": "aayojan-school-of-architecture-and-design",
+          "name": "Aayojan School of Architecture and Design",
+          "state": "Maharashtra",
+          "city": "Pune",
+          "type": "Architecture Institution",
+          "sourceUrl": "https://www.aayojan.edu.in/pune/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-30"
         }

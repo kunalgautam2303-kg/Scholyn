@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-30T11:19:00.188Z",
+  "generatedAt": "2026-07-30T12:45:26.706Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -19,14 +19,14 @@
     "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
     "exactMatchedCuratedRecords": 601,
-    "ambiguousCuratedRecords": 189,
-    "unmatchedCuratedRecords": 627,
+    "ambiguousCuratedRecords": 190,
+    "unmatchedCuratedRecords": 626,
     "publicMatchedRecords": 601,
     "priorityP0": 137,
     "priorityP1": 458,
     "priorityP2": 6,
     "priorityP3": 0,
-    "ambiguousQueueEntries": 178
+    "ambiguousQueueEntries": 179
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
@@ -20872,6 +20872,32 @@
       ]
     },
     {
+      "curatedId": "aayojan-school-of-architecture-and-design",
+      "curatedName": "Aayojan School of Architecture and Design",
+      "curatedState": "Maharashtra",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-25126",
+          "name": "Aayojan School of Architecture,Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-45883",
+          "name": "SOCIETY FOR EDUCATION DEVLOPMENT AND RESEARCH IN ARCHITECTURE AND ARTS AAYOJAN SCHOOL OF ARCHITECTURE AND DESIGN, PUNE",
+          "state": "Maharashtra",
+          "district": "Pune",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
       "curatedId": "acharya-nagarjuna-university",
       "curatedName": "Acharya Nagarjuna University",
       "curatedState": "Andhra Pradesh",
@@ -34559,42 +34585,15 @@
   ],
   "unmatched": [
     {
-      "curatedId": "aayojan-school-of-architecture-and-design",
-      "curatedName": "Aayojan School of Architecture and Design",
-      "curatedState": "Maharashtra",
-      "curatedType": "Architecture Institution",
-      "public": true,
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
-    },
-    {
       "curatedId": "abate-institute-of-architecture",
       "curatedName": "ABATE Institute of Architecture",
       "curatedState": "Kerala",
       "curatedType": "Architecture Institution",
       "public": true,
       "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
         "officialFeeSource",
         "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
+        "placementsOrOutcomes"
       ],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },

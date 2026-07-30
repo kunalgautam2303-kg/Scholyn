@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T11:19:00.188Z",
+  "generatedAt": "2026-07-30T12:45:26.706Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
   "sourceBoundary": {
@@ -20,14 +20,14 @@
     "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
     "exactMatchedCuratedRecords": 601,
-    "ambiguousCuratedRecords": 189,
-    "unmatchedCuratedRecords": 627,
+    "ambiguousCuratedRecords": 190,
+    "unmatchedCuratedRecords": 626,
     "publicMatchedRecords": 601,
     "priorityP0": 137,
     "priorityP1": 458,
     "priorityP2": 6,
     "priorityP3": 0,
-    "ambiguousQueueEntries": 178
+    "ambiguousQueueEntries": 179
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
@@ -1354,6 +1354,32 @@
       ]
     },
     {
+      "curatedId": "aayojan-school-of-architecture-and-design",
+      "curatedName": "Aayojan School of Architecture and Design",
+      "curatedState": "Maharashtra",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-25126",
+          "name": "Aayojan School of Architecture,Jaipur",
+          "state": "Rajasthan",
+          "district": "Jaipur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-45883",
+          "name": "SOCIETY FOR EDUCATION DEVLOPMENT AND RESEARCH IN ARCHITECTURE AND ARTS AAYOJAN SCHOOL OF ARCHITECTURE AND DESIGN, PUNE",
+          "state": "Maharashtra",
+          "district": "Pune",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
       "curatedId": "acharya-nagarjuna-university",
       "curatedName": "Acharya Nagarjuna University",
       "curatedState": "Andhra Pradesh",
@@ -2648,88 +2674,18 @@
           ]
         }
       ]
-    },
-    {
-      "curatedId": "babasaheb-bhimrao-ambedkar-bihar-university",
-      "curatedName": "Babasaheb Bhimrao Ambedkar Bihar University",
-      "curatedState": "Bihar",
-      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
-      "candidates": [
-        {
-          "aisheCode": "U-0058",
-          "name": "Babasaheb Bhimrao Ambedkar Bihar University, Muzaffarpur",
-          "state": "Bihar",
-          "district": "Muzaffarpur",
-          "signals": [
-            "exact-official-website-host"
-          ]
-        },
-        {
-          "aisheCode": "C-68522",
-          "name": "DR GANESH RAY DEGREE COLLEGE, SITAMARHI",
-          "state": "Bihar",
-          "district": "Sitamarhi",
-          "signals": [
-            "exact-official-website-host"
-          ]
-        },
-        {
-          "aisheCode": "C-19005",
-          "name": "Priya Rani Rai Degree College, Bairgania",
-          "state": "Bihar",
-          "district": "Sitamarhi",
-          "signals": [
-            "exact-official-website-host"
-          ]
-        },
-        {
-          "aisheCode": "C-18984",
-          "name": "Pt. U.S.T.M. College, Bagaha",
-          "state": "Bihar",
-          "district": "Pashchim Champaran",
-          "signals": [
-            "exact-official-website-host"
-          ]
-        }
-      ]
     }
   ],
   "unmatchedPublicPreview": [
-    {
-      "curatedId": "aayojan-school-of-architecture-and-design",
-      "curatedName": "Aayojan School of Architecture and Design",
-      "curatedState": "Maharashtra",
-      "curatedType": "Architecture Institution",
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
-    },
     {
       "curatedId": "abate-institute-of-architecture",
       "curatedName": "ABATE Institute of Architecture",
       "curatedState": "Kerala",
       "curatedType": "Architecture Institution",
       "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
         "officialFeeSource",
         "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
+        "placementsOrOutcomes"
       ],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },
@@ -3163,6 +3119,26 @@
         "officialAdmissionsLink",
         "officialFeeSource",
         "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "andhra-medical-college",
+      "curatedName": "Andhra Medical College",
+      "curatedState": "Andhra Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
         "facilities",
         "placementsOrOutcomes",
         "contactOrLocationDetails",

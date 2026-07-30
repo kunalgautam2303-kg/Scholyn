@@ -6,5 +6,24 @@
     "editable": true,
     "note": "Canonical socialLinks records joined only through institutionId."
   },
-  "socialLinks": []
+  "socialLinks": [
+    {
+      "id": "soc-abate-institute-of-architecture",
+      "institutionId": "abate-institute-of-architecture",
+      "socialLinks": [
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/abateinstitutions"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/abateinstitutions"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@AbateInstitutions"
+        }
+      ]
+    }
+  ]
 }
