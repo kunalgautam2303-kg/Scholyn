@@ -3,7 +3,9 @@ import { normalizeArray, pick, wordCount } from './utils.mjs';
 
 const OFFICIAL_SOURCE_TYPES = new Set(['official', 'official-page', 'official-pdf', 'college-official', 'university-official', 'exam-authority', 'regulator']);
 const FINAL_REVIEW_STATUSES = new Set(['approved', 'verified', 'published', 'final']);
+const VERIFIED_INSTITUTION_REVIEW_STATUSES = new Set(['official-source-enriched']);
 const BLOCKED_REVIEW_STATUSES = new Set(['draft', 'needs-review', 'needs-official-fee-verification', 'source-limited', 'retired']);
+const VERIFIED_INSTITUTION_REQUIRED_SECTIONS = ['overview', 'coursesOffered', 'admissions', 'location', 'officialLinks'];
 
 export function getEntityTitle(entity) {
   return String(pick(entity, ['title', 'name', 'career', 'examName', 'collegeName', 'universityName', 'courseName', 'question'], '')).trim();
@@ -133,17 +135,45 @@ export function hasOfficialCourseAndFeeSources(entity) {
   return { ok: errors.length === 0, errors };
 }
 
+export function hasVerifiedInstitutionPublicationEvidence(entity) {
+  const courses = getCoursesOffered(entity);
+  const errors = [];
+  const reviewStatus = String(entity.reviewStatus || '').toLowerCase();
+  const sharedFeeSource = entity.feeSource || entity.admissionProfile?.feeStructure?.sourceUrl;
+
+  if (entity.officialWebsiteVerificationStatus !== 'verified') errors.push('Official institution website is not verified');
+  if (!VERIFIED_INSTITUTION_REVIEW_STATUSES.has(reviewStatus)) errors.push('Institution profile is not marked official-source-enriched');
+  if (!courses.length) errors.push('Missing coursesOffered list');
+  if (!hasValue(entity.admissions) && !hasValue(entity.admissionProcess) && !validHttpUrl(entity.admissionsWebsite)) {
+    errors.push('Missing official admissions evidence');
+  }
+
+  for (const course of courses) {
+    if (!validHttpUrl(course.courseSourceUrl)) errors.push(`Missing official course source URL for ${course.courseName}`);
+    const feeIsKnown = hasValue(course.annualFee) || hasValue(course.totalFee);
+    if (feeIsKnown && !validHttpUrl(course.feeSourceUrl) && !validHttpUrl(sharedFeeSource)) {
+      errors.push(`Fee is present but official fee source URL is missing for ${course.courseName}`);
+    }
+  }
+
+  return { ok: errors.length === 0, errors };
+}
+
 export function qualityReport(type, entity, collectionConfig) {
   const title = getEntityTitle(entity);
   const slug = getEntitySlug(entity);
   const contentWords = wordCount(collectText(entity));
-  const missingSections = (collectionConfig.requiredSections || []).filter((section) => !sectionValue(entity, section));
+  const verifiedInstitutionProfile = isVerifiedInstitutionProfile(type, entity);
+  const requiredSections = verifiedInstitutionProfile
+    ? VERIFIED_INSTITUTION_REQUIRED_SECTIONS
+    : (collectionConfig.requiredSections || []);
+  const missingSections = requiredSections.filter((section) => !sectionValue(entity, section));
   const sourceOk = hasSources(entity);
   const officialSourceOk = hasOfficialSources(entity);
   const reviewStatus = String(entity.reviewStatus || '').toLowerCase();
   const explicitlyDraft = entity.indexable === false || entity.noindex === true || BLOCKED_REVIEW_STATUSES.has(reviewStatus);
-  const approvedStatusOk = FINAL_REVIEW_STATUSES.has(reviewStatus);
-  const minimumWords = Number(process.env.SCHOLYN_MIN_WORDS || collectionConfig.minWordCount || 80);
+  const approvedStatusOk = verifiedInstitutionProfile || FINAL_REVIEW_STATUSES.has(reviewStatus);
+  const minimumWords = verifiedInstitutionProfile ? 0 : Number(process.env.SCHOLYN_MIN_WORDS || collectionConfig.minWordCount || 80);
   const sources = extractSources(entity);
   const typedOfficialSourceOk = sources.some((source) => source.isOfficial && OFFICIAL_SOURCE_TYPES.has(source.sourceType));
 
@@ -156,9 +186,9 @@ export function qualityReport(type, entity, collectionConfig) {
   if (SEO_CONFIG.qualityGate.enforceSources && !sourceOk) errors.push('Missing source URL');
   if (SEO_CONFIG.qualityGate.enforceSources && !officialSourceOk) errors.push('Missing official source URL');
   if (SEO_CONFIG.qualityGate.enforceSources && !typedOfficialSourceOk) errors.push('Official sources must include an allowed sourceType');
-  if (contentWords < minimumWords) errors.push(`Content is thin: ${contentWords} words; minimum is ${minimumWords}`);
+  if (minimumWords && contentWords < minimumWords) errors.push(`Content is thin: ${contentWords} words; minimum is ${minimumWords}`);
   if (SEO_CONFIG.qualityGate.enforceSections && missingSections.length) errors.push(`Missing required sections: ${missingSections.join(', ')}`);
-  if (SEO_CONFIG.qualityGate.requireApprovedStatus && !approvedStatusOk) errors.push('reviewStatus must be approved, verified, published, or final');
+  if (SEO_CONFIG.qualityGate.requireApprovedStatus && !approvedStatusOk) errors.push('reviewStatus must be approved, verified, published, final, or official-source-enriched for verified institution profiles');
   if (SEO_CONFIG.qualityGate.requireLastVerifiedAt && !entity.lastVerifiedAt) errors.push('Missing lastVerifiedAt');
   if (!entity.nextReviewAt) errors.push('Missing nextReviewAt');
   if (entity.lastVerifiedAt && !validIsoDate(entity.lastVerifiedAt)) errors.push('lastVerifiedAt must use YYYY-MM-DD');
@@ -168,7 +198,9 @@ export function qualityReport(type, entity, collectionConfig) {
   if (explicitlyDraft) errors.push('Marked draft/noindex/blocked review status');
 
   if (['colleges', 'universities'].includes(type)) {
-    const courseGate = hasOfficialCourseAndFeeSources(entity);
+    const courseGate = verifiedInstitutionProfile
+      ? hasVerifiedInstitutionPublicationEvidence(entity)
+      : hasOfficialCourseAndFeeSources(entity);
     if (!courseGate.ok) errors.push(...courseGate.errors);
   }
 
@@ -190,6 +222,12 @@ export function qualityReport(type, entity, collectionConfig) {
   }
 
   return { type, title, slug, contentWords, missingSections, sourceOk, officialSourceOk, typedOfficialSourceOk, approvedStatusOk, publishable: errors.length === 0, errors, warnings };
+}
+
+function isVerifiedInstitutionProfile(type, entity) {
+  return ['colleges', 'universities'].includes(type)
+    && entity?.officialWebsiteVerificationStatus === 'verified'
+    && VERIFIED_INSTITUTION_REVIEW_STATUSES.has(String(entity?.reviewStatus || '').toLowerCase());
 }
 
 function normalizeSource(source) {
