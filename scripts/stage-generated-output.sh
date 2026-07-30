@@ -16,6 +16,23 @@ required_files=(
   ".seo/seo-manifest.json"
 )
 
+canonical_directories=(
+  "data/institutions"
+)
+
+migration_audit_files=(
+  "data/staging/institutions/migration-report.json"
+  "data/staging/institutions/migration-conflicts.json"
+)
+
+for path in "${canonical_directories[@]}"; do
+  git add -A -- "$path"
+done
+
+for path in "${migration_audit_files[@]}"; do
+  git add -A -- "$path"
+done
+
 optional_directories=(
   "careers"
   "exams"
