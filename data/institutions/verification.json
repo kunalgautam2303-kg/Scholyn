@@ -1596,39 +1596,28 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
-      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-admissions",
+      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-accreditation",
       "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
-      "dataset": "admissions",
+      "dataset": "accreditation",
       "recordIds": [
-        "adm-acharya-shri-chander-college-of-medical-sciences-jammu"
+        "acr-acharya-shri-chander-college-of-medical-sciences-jammu"
       ],
-      "officialSource": "https://www.jkbopee.gov.in/",
-      "sourceType": "official_authority",
+      "officialSource": "https://ascomscollege.com/Courses.htm",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://www.jkbopee.gov.in/",
-          "label": "Jammu and Kashmir Board of Professional Entrance Examinations",
-          "sourceType": "official_authority"
-        }
-      ],
-      "lastVerified": "2026-07-10",
-      "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
-    },
-    {
-      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-institutions",
-      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
-      "dataset": "institutions",
-      "recordIds": [
-        "acharya-shri-chander-college-of-medical-sciences-jammu"
-      ],
-      "officialSource": "https://www.jkbopee.gov.in/",
-      "sourceType": "official_authority",
-      "sources": [
+          "url": "https://ascomscollege.com/Courses.htm",
+          "label": "Official Medical Programmes and Recognition Orders",
+          "sourceType": "institution_official"
+        },
         {
-          "url": "https://www.jkbopee.gov.in/",
-          "label": "Jammu and Kashmir Board of Professional Entrance Examinations",
+          "url": "https://ascomscollege.com/ContactUs.htm",
+          "label": "Contact",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/asccmsj",
+          "label": "National Medical Commission College Profile",
           "sourceType": "official_authority"
         },
         {
@@ -1637,18 +1626,198 @@
           "sourceType": "official_authority"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-admissions",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "dataset": "admissions",
+      "recordIds": [
+        "adm-acharya-shri-chander-college-of-medical-sciences-jammu"
+      ],
+      "officialSource": "https://ascomscollege.com/Notices/2025/2025-09-15%20Documents%20required%20for%20MBBS%20Admission.pdf",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://ascomscollege.com/Notices/2025/2025-09-15%20Documents%20required%20for%20MBBS%20Admission.pdf",
+          "label": "ASCOMS Official 2025 MBBS Admission Documents",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://ascomscollege.com/Admissions.htm",
+          "label": "Official Admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://ascomscollege.com/Notices.htm",
+          "label": "Official Fee and Admission Notices",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://ascomscollege.com/AboutUs.htm",
+          "label": "ASCOMS Official About and Affiliation Page",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-contacts",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-acharya-shri-chander-college-of-medical-sciences-jammu"
+      ],
+      "officialSource": "https://ascomscollege.com/ContactUs.htm",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://ascomscollege.com/ContactUs.htm",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-facilities",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-acharya-shri-chander-college-of-medical-sciences-jammu"
+      ],
+      "officialSource": "https://ascomscollege.com/Infrastructure.htm",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://ascomscollege.com/Infrastructure.htm",
+          "label": "Infrastructure",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-fees",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-acharya-shri-chander-college-of-medical-sciences-jammu"
+      ],
+      "officialSource": "https://ascomscollege.com/Notices.htm",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://ascomscollege.com/Notices.htm",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-acharya-shri-chander-college-of-medical-sciences-jammu-institutions",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "dataset": "institutions",
+      "recordIds": [
+        "acharya-shri-chander-college-of-medical-sciences-jammu"
+      ],
+      "officialSource": "https://ascomscollege.com/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://ascomscollege.com/",
+          "label": "Acharya Shri Chander College of Medical Sciences Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://ascomscollege.com/AboutUs.htm",
+          "label": "ASCOMS Official About and Affiliation Page",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+          "label": "Jammu and Kashmir Board of Professional Entrance Examinations",
+          "sourceType": "official_authority"
+        }
+      ],
+      "lastVerified": "2026-07-30",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "officialWebsiteVerificationStatus": "pending",
-        "sourceUrl": "https://www.jkbopee.gov.in/",
-        "sourceLabel": "Jammu and Kashmir Board of Professional Entrance Examinations",
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://ascomscollege.com/AboutUs.htm",
+        "sourceLabel": "ASCOMS Official About and Affiliation Page",
         "registrySource": "Jammu and Kashmir Board of Professional Entrance Examinations",
         "regulatorSourceUrl": "https://www.nmc.org.in/information-desk/college-and-course-search/",
-        "lastVerifiedAt": "2026-07-10",
-        "reviewStatus": "source-limited"
+        "regulatorSources": [
+          {
+            "name": "National Medical Commission College Profile",
+            "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/asccmsj",
+            "sourceType": "official_authority"
+          }
+        ],
+        "lastVerifiedAt": "2026-07-30",
+        "nextReviewAt": "2027-01-30",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "name": "Official About and Affiliation",
+            "url": "https://ascomscollege.com/AboutUs.htm",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Medical Programmes and Recognition Orders",
+            "url": "https://ascomscollege.com/Courses.htm",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Admissions",
+            "url": "https://ascomscollege.com/Admissions.htm",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official 2025 MBBS Admission Documents",
+            "url": "https://ascomscollege.com/Notices/2025/2025-09-15%20Documents%20required%20for%20MBBS%20Admission.pdf",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Official Fee and Admission Notices",
+            "url": "https://ascomscollege.com/Notices.htm",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Infrastructure",
+            "url": "https://ascomscollege.com/Infrastructure.htm",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "Contact",
+            "url": "https://ascomscollege.com/ContactUs.htm",
+            "sourceType": "institution_official"
+          },
+          {
+            "name": "National Medical Commission Identity Profile",
+            "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/asccmsj",
+            "sourceType": "official_authority"
+          }
+        ]
       }
     },
     {
@@ -1656,21 +1825,32 @@
       "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
       "dataset": "programs",
       "recordIds": [
+        "prg-acharya-shri-chander-college-of-medical-sciences-jammu-bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+        "prg-acharya-shri-chander-college-of-medical-sciences-jammu-md-radiodiagnosis",
+        "prg-acharya-shri-chander-college-of-medical-sciences-jammu-md-pathology",
+        "prg-acharya-shri-chander-college-of-medical-sciences-jammu-ms-general-surgery",
+        "prg-acharya-shri-chander-college-of-medical-sciences-jammu-md-general-medicine",
+        "prg-acharya-shri-chander-college-of-medical-sciences-jammu-md-anaesthesiology",
         "str-acharya-shri-chander-college-of-medical-sciences-jammu"
       ],
-      "officialSource": "https://www.jkbopee.gov.in/",
-      "sourceType": "official_authority",
+      "officialSource": "https://ascomscollege.com/Courses.htm",
+      "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://www.jkbopee.gov.in/",
-          "label": "Jammu and Kashmir Board of Professional Entrance Examinations",
-          "sourceType": "official_authority"
+          "url": "https://ascomscollege.com/Courses.htm",
+          "label": "Bachelor of Medicine and Bachelor of Surgery (MBBS) source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://ascomscollege.com/AboutUs.htm",
+          "label": "ASCOMS Official About and Affiliation Page",
+          "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-10",
+      "lastVerified": "2026-07-30",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-acsr-government-medical-college-nellore-admissions",

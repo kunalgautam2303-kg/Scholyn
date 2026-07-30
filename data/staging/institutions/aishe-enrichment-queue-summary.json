@@ -1,6 +1,6 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-30T14:24:23.211Z",
+  "generatedAt": "2026-07-30T14:56:30.204Z",
   "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
   "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
   "sourceBoundary": {
@@ -19,25 +19,25 @@
   "counts": {
     "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
-    "exactMatchedCuratedRecords": 602,
+    "exactMatchedCuratedRecords": 603,
     "ambiguousCuratedRecords": 190,
-    "unmatchedCuratedRecords": 625,
-    "publicMatchedRecords": 602,
+    "unmatchedCuratedRecords": 624,
+    "publicMatchedRecords": 603,
     "priorityP0": 137,
     "priorityP1": 458,
-    "priorityP2": 7,
+    "priorityP2": 8,
     "priorityP3": 0,
     "ambiguousQueueEntries": 179
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
-    "exact-official-website-host": 352,
+    "exact-official-website-host": 353,
     "exact-aishe-code": 4
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 597,
+    "placementsOrOutcomes": 598,
     "officialFeeSource": 570,
-    "scholarships": 565,
+    "scholarships": 566,
     "contactOrLocationDetails": 557,
     "facilities": 555,
     "nextReviewAt": 555,
@@ -2690,25 +2690,6 @@
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },
     {
-      "curatedId": "acharya-shri-chander-college-of-medical-sciences-jammu",
-      "curatedName": "Acharya Shri Chander College of Medical Sciences, Jammu",
-      "curatedState": "Jammu and Kashmir",
-      "curatedType": "Medical College",
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
-    },
-    {
       "curatedId": "acharya-s-nrv-school-of-architecture",
       "curatedName": "Acharya's NRV School of Architecture",
       "curatedState": "Karnataka",
@@ -3132,6 +3113,25 @@
       "curatedName": "Angadi School of Architecture",
       "curatedState": "Karnataka",
       "curatedType": "Architecture Institution",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "anjini-law-college",
+      "curatedName": "Anjini Law College",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
       "missingFields": [
         "officialWebsite",
         "coursesOrProgrammes",

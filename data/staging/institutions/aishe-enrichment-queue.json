@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-30T14:24:23.211Z",
+  "generatedAt": "2026-07-30T14:56:30.204Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -18,25 +18,25 @@
   "counts": {
     "curatedRecords": 1417,
     "aisheRegistryRecords": 71841,
-    "exactMatchedCuratedRecords": 602,
+    "exactMatchedCuratedRecords": 603,
     "ambiguousCuratedRecords": 190,
-    "unmatchedCuratedRecords": 625,
-    "publicMatchedRecords": 602,
+    "unmatchedCuratedRecords": 624,
+    "publicMatchedRecords": 603,
     "priorityP0": 137,
     "priorityP1": 458,
-    "priorityP2": 7,
+    "priorityP2": 8,
     "priorityP3": 0,
     "ambiguousQueueEntries": 179
   },
   "signalCounts": {
     "exact-normalized-name-state": 385,
-    "exact-official-website-host": 352,
+    "exact-official-website-host": 353,
     "exact-aishe-code": 4
   },
   "missingFieldCounts": {
-    "placementsOrOutcomes": 597,
+    "placementsOrOutcomes": 598,
     "officialFeeSource": 570,
-    "scholarships": 565,
+    "scholarships": 566,
     "contactOrLocationDetails": 557,
     "facilities": 555,
     "nextReviewAt": 555,
@@ -20785,6 +20785,33 @@
       "nextAction": "Complete the remaining official-source fields and set dated review controls."
     },
     {
+      "curatedId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "curatedName": "Acharya Shri Chander College of Medical Sciences, Jammu",
+      "curatedState": "Jammu and Kashmir",
+      "curatedType": "Medical College",
+      "public": true,
+      "aisheCode": "C-22936",
+      "aisheName": "Acharya Sri Chander College of Medical Science & Hospital",
+      "aisheState": "Jammu and Kashmir",
+      "aisheDistrict": "Jammu",
+      "aisheCategory": "colleges",
+      "aisheInstitutionType": "Affiliated College",
+      "aisheWebsite": "https://www.ascomscollege.com/",
+      "aisheAffiliatingUniversityCode": "U-0195",
+      "aisheAffiliatingUniversityName": "University of Jammu, Jammu Tawi",
+      "matchSignals": [
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "medium-high",
+      "missingFields": [
+        "scholarships",
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 121,
+      "priorityTier": "P2",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
       "curatedId": "himachal-pradesh-national-law-university",
       "curatedName": "Himachal Pradesh National Law University",
       "curatedState": "Himachal Pradesh",
@@ -34621,26 +34648,6 @@
         "officialFeeSource",
         "scholarships",
         "placementsOrOutcomes"
-      ],
-      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
-    },
-    {
-      "curatedId": "acharya-shri-chander-college-of-medical-sciences-jammu",
-      "curatedName": "Acharya Shri Chander College of Medical Sciences, Jammu",
-      "curatedState": "Jammu and Kashmir",
-      "curatedType": "Medical College",
-      "public": true,
-      "missingFields": [
-        "officialWebsite",
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
       ],
       "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
     },

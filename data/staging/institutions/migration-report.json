@@ -3,12 +3,12 @@
   "status": "complete",
   "sourceLayer": "legacy curated institution batches",
   "sourceDirectory": "data/archive/institution-batches",
-  "sourceFileCount": 113,
-  "rawRecordCount": 1650,
+  "sourceFileCount": 114,
+  "rawRecordCount": 1651,
   "canonicalInstitutionCount": 1558,
   "publicInstitutionCount": 1417,
   "internalOnlyInstitutionCount": 141,
-  "conflictCount": 317,
+  "conflictCount": 323,
   "unresolvedConflictCount": 0,
   "resolutionPolicy": "Every legacy conflict records the selected value and source. Scalar values preserve the protected legacy source precedence; objects and arrays preserve the existing recursive/unique merge behavior.",
   "canonicalFiles": [
@@ -503,6 +503,11 @@
       "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-13-canonical-migrations.json",
       "records": 4,
       "sha256": "cd864f0e3dfaf00f260d256f78b992749b4bd0fdd4641a548cb9eb44c39a9d8c"
+    },
+    {
+      "file": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "records": 1,
+      "sha256": "36ff414bd00bfe93ae894b41da29601608ad31ce2f1568382cf63cba19c90819"
     },
     {
       "file": "data/archive/institution-batches/institution-overrides-law-colleges-batch-1.json",

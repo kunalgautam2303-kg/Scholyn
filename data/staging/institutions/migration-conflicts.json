@@ -4379,6 +4379,110 @@
       }
     },
     {
+      "id": "cnf-acharya-shri-chander-college-of-medical-sciences-jammu-aliases-1-institution-overrides-medical-colleges-batch-14-json",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "field": "aliases",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "previousValue": [
+        "ASCOMS Jammu"
+      ],
+      "incomingValue": [
+        "ASCOMS Jammu",
+        "Acharya Shri Chander College of Medical Sciences and Hospital"
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "ASCOMS Jammu",
+          "Acharya Shri Chander College of Medical Sciences and Hospital"
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-acharya-shri-chander-college-of-medical-sciences-jammu-officialwebsiteverificationstatus-2-institution-overrides-medical-colleges-batch-14-json",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "field": "officialWebsiteVerificationStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "previousValue": "pending",
+      "incomingValue": "verified",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+        "value": "verified",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-acharya-shri-chander-college-of-medical-sciences-jammu-sourceurl-3-institution-overrides-medical-colleges-batch-14-json",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "previousValue": "https://www.jkbopee.gov.in/",
+      "incomingValue": "https://ascomscollege.com/AboutUs.htm",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+        "value": "https://ascomscollege.com/AboutUs.htm",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-acharya-shri-chander-college-of-medical-sciences-jammu-sourcelabel-4-institution-overrides-medical-colleges-batch-14-json",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "field": "sourceLabel",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "previousValue": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "incomingValue": "ASCOMS Official About and Affiliation Page",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+        "value": "ASCOMS Official About and Affiliation Page",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-acharya-shri-chander-college-of-medical-sciences-jammu-lastverifiedat-5-institution-overrides-medical-colleges-batch-14-json",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "previousValue": "2026-07-10",
+      "incomingValue": "2026-07-30",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+        "value": "2026-07-30",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-acharya-shri-chander-college-of-medical-sciences-jammu-reviewstatus-6-institution-overrides-medical-colleges-batch-14-json",
+      "institutionId": "acharya-shri-chander-college-of-medical-sciences-jammu",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-14.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
       "id": "cnf-faculty-of-law-aligarh-muslim-university-sourceurl-1-institution-overrides-law-colleges-batch-2-json",
       "institutionId": "faculty-of-law-aligarh-muslim-university",
       "field": "sourceUrl",
