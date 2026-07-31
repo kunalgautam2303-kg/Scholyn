@@ -2070,6 +2070,70 @@
       }
     },
     {
+      "id": "cnf-iim-kozhikode-officialwebsite-1-institution-overrides-institutes-batch-47-json",
+      "institutionId": "iim-kozhikode",
+      "field": "officialWebsite",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-institutes-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+      "previousValue": "https://iimk.ac.in/",
+      "incomingValue": "https://www.iimk.ac.in/",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+        "value": "https://www.iimk.ac.in/",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-iim-kozhikode-sourceurl-2-institution-overrides-institutes-batch-47-json",
+      "institutionId": "iim-kozhikode",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-institutes-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+      "previousValue": "https://iimk.ac.in/",
+      "incomingValue": "https://www.iimk.ac.in/academic-programmes",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+        "value": "https://www.iimk.ac.in/academic-programmes",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-iim-kozhikode-lastverifiedat-3-institution-overrides-institutes-batch-47-json",
+      "institutionId": "iim-kozhikode",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-institutes-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+      "previousValue": "2026-07-08",
+      "incomingValue": "2026-07-31",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+        "value": "2026-07-31",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-iim-kozhikode-reviewstatus-4-institution-overrides-institutes-batch-47-json",
+      "institutionId": "iim-kozhikode",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-institutes-batch-9.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-47.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
       "id": "cnf-world-university-of-design-aliases-1-institution-overrides-design-batch-1-json",
       "institutionId": "world-university-of-design",
       "field": "aliases",

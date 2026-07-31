@@ -59394,25 +59394,134 @@
       "notes": null
     },
     {
+      "id": "ver-iim-kozhikode-accreditation",
+      "institutionId": "iim-kozhikode",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-iim-kozhikode"
+      ],
+      "officialSource": "https://www.iimk.ac.in/student-affairs-contact-us",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.iimk.ac.in/student-affairs-contact-us",
+          "label": "Student affairs and hostel contact",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
       "id": "ver-iim-kozhikode-admissions",
       "institutionId": "iim-kozhikode",
       "dataset": "admissions",
       "recordIds": [
         "adm-iim-kozhikode"
       ],
-      "officialSource": "https://iimk.ac.in/",
+      "officialSource": "https://www.iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Business-Leadership/admission-pgpbl",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://iimk.ac.in/",
-          "label": "Admissions source",
+          "url": "https://www.iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Business-Leadership/admission-pgpbl",
+          "label": "IIM Kozhikode PGP-BL Admission",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/academic-programmes",
+          "label": "IIM Kozhikode Academic Programmes and Institute Services",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-iim-kozhikode-contacts",
+      "institutionId": "iim-kozhikode",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-iim-kozhikode"
+      ],
+      "officialSource": "https://www.iimk.ac.in/",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.iimk.ac.in/",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/student-affairs-contact-us",
+          "label": "Student affairs and hostel contact",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-iim-kozhikode-facilities",
+      "institutionId": "iim-kozhikode",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-iim-kozhikode"
+      ],
+      "officialSource": "https://www.iimk.ac.in/hostels-",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.iimk.ac.in/hostels-",
+          "label": "Hostels",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/campus-network",
+          "label": "Campus network",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/student-affairs-contact-us",
+          "label": "Student affairs and hostel contact",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-iim-kozhikode-fees",
+      "institutionId": "iim-kozhikode",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-iim-kozhikode"
+      ],
+      "officialSource": "https://www.iimk.ac.in/fees",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.iimk.ac.in/fees",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/iimk-scholarships",
+          "label": "Scholarships and need-based financial assistance",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-iim-kozhikode-institutions",
@@ -59421,23 +59530,73 @@
       "recordIds": [
         "iim-kozhikode"
       ],
-      "officialSource": "https://iimk.ac.in/",
+      "officialSource": "https://www.iimk.ac.in/",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://iimk.ac.in/",
-          "label": "Official website",
+          "url": "https://www.iimk.ac.in/",
+          "label": "Indian Institute of Management Kozhikode Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/academic-programmes",
+          "label": "IIM Kozhikode Academic Programmes and Institute Services",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "sourceUrl": "https://iimk.ac.in/",
-        "lastVerifiedAt": "2026-07-08",
-        "reviewStatus": "source-limited"
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://www.iimk.ac.in/academic-programmes",
+        "sourceLabel": "IIM Kozhikode Academic Programmes and Institute Services",
+        "lastVerifiedAt": "2026-07-31",
+        "nextReviewAt": "2027-01-31",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "label": "Official website",
+            "url": "https://www.iimk.ac.in/"
+          },
+          {
+            "label": "Academic programmes",
+            "url": "https://www.iimk.ac.in/academic-programmes"
+          },
+          {
+            "label": "Doctoral programmes",
+            "url": "https://www.iimk.ac.in/academic-programmes/DP"
+          },
+          {
+            "label": "Bachelor of Management Studies",
+            "url": "https://www.iimk.ac.in/academic-programmes/BMS"
+          },
+          {
+            "label": "PGP-BL admission",
+            "url": "https://www.iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Business-Leadership/admission-pgpbl"
+          },
+          {
+            "label": "PGP-BL fees and financial assistance",
+            "url": "https://www.iimk.ac.in/fees"
+          },
+          {
+            "label": "Scholarships and need-based financial assistance",
+            "url": "https://www.iimk.ac.in/iimk-scholarships"
+          },
+          {
+            "label": "Hostels",
+            "url": "https://www.iimk.ac.in/hostels-"
+          },
+          {
+            "label": "Campus network",
+            "url": "https://www.iimk.ac.in/campus-network"
+          },
+          {
+            "label": "Student affairs and hostel contact",
+            "url": "https://www.iimk.ac.in/student-affairs-contact-us"
+          }
+        ]
       }
     },
     {
@@ -59445,21 +59604,67 @@
       "institutionId": "iim-kozhikode",
       "dataset": "programs",
       "recordIds": [
+        "prg-iim-kozhikode-doctoral-programme-in-management-dpm-phd",
+        "prg-iim-kozhikode-doctoral-programme-in-management-teaching-track",
+        "prg-iim-kozhikode-doctoral-programme-in-management-practice-track",
+        "prg-iim-kozhikode-post-graduate-programme-in-management-pgp-mba",
+        "prg-iim-kozhikode-post-graduate-programme-in-finance-pgp-finance",
+        "prg-iim-kozhikode-post-graduate-programme-in-liberal-studies-and-management-pgp-lsm",
+        "prg-iim-kozhikode-post-graduate-programme-in-business-leadership-pgp-bl",
+        "prg-iim-kozhikode-bachelor-of-management-studies-honours-with-research",
+        "prg-iim-kozhikode-mba-for-working-executives-interactive-learning-kozhikode",
+        "prg-iim-kozhikode-mba-for-working-executives-kochi-campus",
         "str-iim-kozhikode"
       ],
-      "officialSource": "https://iimk.ac.in/",
+      "officialSource": "https://www.iimk.ac.in/academic-programmes",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://iimk.ac.in/",
-          "label": "Programme source",
+          "url": "https://www.iimk.ac.in/academic-programmes",
+          "label": "Academic programmes",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/academic-programmes/DP",
+          "label": "Doctoral programmes",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-iim-kozhikode-scholarships",
+      "institutionId": "iim-kozhikode",
+      "dataset": "scholarships",
+      "recordIds": [
+        "sch-iim-kozhikode"
+      ],
+      "officialSource": "https://www.iimk.ac.in/fees",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.iimk.ac.in/fees",
+          "label": "PGP-BL fees and financial assistance",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/iimk-scholarships",
+          "label": "Scholarships and need-based financial assistance",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.iimk.ac.in/academic-programmes",
+          "label": "IIM Kozhikode Academic Programmes and Institute Services",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-iim-lucknow-admissions",

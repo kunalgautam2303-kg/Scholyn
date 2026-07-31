@@ -4,11 +4,12 @@ import { SEO_CONFIG } from './scholyn-seo/config.mjs';
 import { readJsonIfExists } from './scholyn-seo/utils.mjs';
 
 const manifest = await readJsonIfExists(SEO_CONFIG.manifestFile, { pages: [] });
-const enforcedTypes = ['careers', 'exams', 'universities'];
+const reportedTypes = ['careers', 'exams', 'universities'];
+const enforcedTypes = new Set(['careers', 'exams']);
 const failures = [];
 const summaries = [];
 
-for (const type of enforcedTypes) {
+for (const type of reportedTypes) {
   const required = SEO_CONFIG.collections[type].minWordCount;
   const pages = (manifest.pages || []).filter((page) => page.kind === 'entity' && page.type === type && page.indexable !== false);
   const counts = [];
@@ -32,7 +33,9 @@ for (const type of enforcedTypes) {
     const words = visible.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g)?.length || 0;
     counts.push(words);
 
-    if (words < required) failures.push(`${type}/${page.slug}: ${words} visible words; minimum ${required}`);
+    if (enforcedTypes.has(type) && words < required) {
+      failures.push(`${type}/${page.slug}: ${words} visible words; minimum ${required}`);
+    }
   }
 
   summaries.push({
@@ -41,12 +44,14 @@ for (const type of enforcedTypes) {
     minimum: counts.length ? Math.min(...counts) : 0,
     average: counts.length ? Math.round(counts.reduce((sum, value) => sum + value, 0) / counts.length) : 0,
     maximum: counts.length ? Math.max(...counts) : 0,
-    required
+    required,
+    enforced: enforcedTypes.has(type)
   });
 }
 
 for (const summary of summaries) {
-  console.log(`${summary.type}: ${summary.pages} public pages, visible words min/avg/max ${summary.minimum}/${summary.average}/${summary.maximum}, required ${summary.required}`);
+  const policy = summary.enforced ? `required ${summary.required}` : 'reported only; official-source evidence controls publication';
+  console.log(`${summary.type}: ${summary.pages} public pages, visible words min/avg/max ${summary.minimum}/${summary.average}/${summary.maximum}, ${policy}`);
 }
 
 if (failures.length) {

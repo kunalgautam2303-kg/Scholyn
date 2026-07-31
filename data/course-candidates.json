@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-30T16:30:22.192Z",
+    "generatedAt": "2026-07-31T03:33:00.809Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 245,
+    "candidateCount": 250,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -4946,6 +4946,54 @@
       ]
     },
     {
+      "id": "bachelor-of-management-studies-honours-with-research",
+      "name": "Bachelor of Management Studies (Honours with Research)",
+      "aliases": [],
+      "normalizedKey": "bachelor of management studies honours with research",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimk.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kozhikode",
+          "name": "Indian Institute of Management Kozhikode",
+          "state": "Kerala",
+          "city": "Kozhikode",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimk.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-medical-laboratory-science",
       "name": "Bachelor of Medical Laboratory Science",
       "aliases": [],
@@ -6908,6 +6956,54 @@
           "sourceUrl": "https://www.iimamritsar.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "doctoral-programme-in-management-dpm-phd",
+      "name": "Doctoral Programme in Management (DPM/PhD)",
+      "aliases": [],
+      "normalizedKey": "doctoral programme in management dpm phd",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimk.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kozhikode",
+          "name": "Indian Institute of Management Kozhikode",
+          "state": "Kerala",
+          "city": "Kozhikode",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimk.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 33,
@@ -8906,6 +9002,102 @@
       ]
     },
     {
+      "id": "mba-for-working-executives-interactive-learning-kozhikode",
+      "name": "MBA for Working Executives - Interactive Learning, Kozhikode",
+      "aliases": [],
+      "normalizedKey": "mba for working executives interactive learning kozhikode",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimk.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kozhikode",
+          "name": "Indian Institute of Management Kozhikode",
+          "state": "Kerala",
+          "city": "Kozhikode",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimk.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba-for-working-executives-kochi-campus",
+      "name": "MBA for Working Executives - Kochi Campus",
+      "aliases": [],
+      "normalizedKey": "mba for working executives kochi campus",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimk.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kozhikode",
+          "name": "Indian Institute of Management Kozhikode",
+          "state": "Kerala",
+          "city": "Kozhikode",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimk.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mba-in-corporate-law-where-currently-notified",
       "name": "MBA in Corporate Law where currently notified",
       "aliases": [],
@@ -10640,6 +10832,54 @@
           "sourceUrl": "https://amruhp.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "post-graduate-programme-in-management-pgp-mba",
+      "name": "Post Graduate Programme in Management (PGP/MBA)",
+      "aliases": [],
+      "normalizedKey": "post graduate programme in management pgp mba",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://www.iimk.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "iim-kozhikode",
+          "name": "Indian Institute of Management Kozhikode",
+          "state": "Kerala",
+          "city": "Kozhikode",
+          "type": "Institute of National Importance",
+          "sourceUrl": "https://www.iimk.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 33,

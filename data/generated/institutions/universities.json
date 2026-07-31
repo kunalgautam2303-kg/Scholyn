@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-30T16:30:22.192Z",
+    "generatedAt": "2026-07-31T03:33:00.809Z",
     "generatedBy": "scripts/build-institution-indexes.mjs",
     "sourceLayer": "data/institutions",
     "mergePolicy": "Canonical domain records join exclusively through institutionId; verification is dataset-specific; registry-only identities never overwrite reviewed canonical records.",
@@ -24495,25 +24495,114 @@
       ],
       "type": "Institute of National Importance",
       "category": "IIM",
-      "officialWebsite": "https://iimk.ac.in/",
+      "officialWebsite": "https://www.iimk.ac.in/",
+      "officialWebsiteLabel": "Indian Institute of Management Kozhikode Official Website",
       "indexable": true,
+      "aisheCode": "U-1013",
       "city": "Kozhikode",
       "state": "Kerala",
       "country": "India",
+      "programs": [
+        "Doctoral Programme in Management (DPM/PhD)",
+        "Doctoral Programme in Management - Teaching Track",
+        "Doctoral Programme in Management - Practice Track",
+        "Post Graduate Programme in Management (PGP/MBA)",
+        "Post Graduate Programme in Finance (PGP-Finance)",
+        "Post Graduate Programme in Liberal Studies and Management (PGP-LSM)",
+        "Post Graduate Programme in Business Leadership (PGP-BL)",
+        "Bachelor of Management Studies (Honours with Research)",
+        "MBA for Working Executives - Interactive Learning, Kozhikode",
+        "MBA for Working Executives - Kochi Campus"
+      ],
       "streams": [
         "Management",
         "Business Administration",
         "Liberal Studies",
         "Research"
       ],
+      "admissionsWebsite": "https://www.iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Business-Leadership/admission-pgpbl",
+      "admissionsWebsiteLabel": "IIM Kozhikode PGP-BL Admission",
+      "admissionProcess": "The institution publishes separate admission routes for its flagship postgraduate, finance, liberal-studies, business-leadership, undergraduate, executive and doctoral programmes. Applicants must use the current programme page to verify accepted examinations, work-experience conditions, eligibility, selection stages, documents, fees and deadlines before applying.",
       "entranceExams": [
         "CAT",
         "GMAT/GRE where applicable",
         "Institute Admission Process"
       ],
-      "sourceUrl": "https://iimk.ac.in/",
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited"
+      "feeSource": "https://www.iimk.ac.in/fees",
+      "accreditation": [
+        "Indian Institute of Management Kozhikode is an Institute of National Importance governed under the Indian Institutes of Management Act framework.",
+        "Programme-specific accreditation and current ranking claims are not inferred from general institutional status and must be checked against a current institution-owned or official-authority source."
+      ],
+      "facilities": [
+        "Residential hostels",
+        "Classrooms and auditoriums",
+        "Library and learning resources",
+        "Campus-wide network and Wi-Fi",
+        "Computer and business intelligence laboratories",
+        "Sports and recreation facilities",
+        "Student dining and eating points",
+        "Guest-care and executive education facilities",
+        "Student affairs and wellness support"
+      ],
+      "contact": {
+        "phone": "+91-495-2809100",
+        "email": "admissions@iimk.ac.in",
+        "address": "Indian Institute of Management Kozhikode, IIMK Campus P.O., Kozhikode, Kerala 673570, India",
+        "sourceUrl": "https://www.iimk.ac.in/"
+      },
+      "scholarships": [
+        "The institution publishes IIMK Need Based Financial Assistance and institution or government scholarship routes for eligible students.",
+        "Programme-specific and international-candidate scholarship pages publish separate conditions and fee-waiver guidance.",
+        "Eligibility, availability, award values and continuation conditions remain programme- and cycle-specific; no universal entitlement is inferred."
+      ],
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://www.iimk.ac.in/academic-programmes",
+      "sourceLabel": "IIM Kozhikode Academic Programmes and Institute Services",
+      "lastVerifiedAt": "2026-07-31",
+      "nextReviewAt": "2027-01-31",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "label": "Official website",
+          "url": "https://www.iimk.ac.in/"
+        },
+        {
+          "label": "Academic programmes",
+          "url": "https://www.iimk.ac.in/academic-programmes"
+        },
+        {
+          "label": "Doctoral programmes",
+          "url": "https://www.iimk.ac.in/academic-programmes/DP"
+        },
+        {
+          "label": "Bachelor of Management Studies",
+          "url": "https://www.iimk.ac.in/academic-programmes/BMS"
+        },
+        {
+          "label": "PGP-BL admission",
+          "url": "https://www.iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Business-Leadership/admission-pgpbl"
+        },
+        {
+          "label": "PGP-BL fees and financial assistance",
+          "url": "https://www.iimk.ac.in/fees"
+        },
+        {
+          "label": "Scholarships and need-based financial assistance",
+          "url": "https://www.iimk.ac.in/iimk-scholarships"
+        },
+        {
+          "label": "Hostels",
+          "url": "https://www.iimk.ac.in/hostels-"
+        },
+        {
+          "label": "Campus network",
+          "url": "https://www.iimk.ac.in/campus-network"
+        },
+        {
+          "label": "Student affairs and hostel contact",
+          "url": "https://www.iimk.ac.in/student-affairs-contact-us"
+        }
+      ]
     },
     {
       "id": "iim-lucknow",

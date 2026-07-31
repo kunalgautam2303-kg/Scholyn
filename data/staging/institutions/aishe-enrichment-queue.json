@@ -1,6 +1,6 @@
 {
   "status": "review-queue-only",
-  "generatedAt": "2026-07-30T16:30:22.192Z",
+  "generatedAt": "2026-07-31T03:33:00.809Z",
   "generatedBy": "scripts/build-aishe-enrichment-queue.mjs",
   "sourceBoundary": {
     "aisheSource": {
@@ -31,19 +31,19 @@
   "signalCounts": {
     "exact-normalized-name-state": 385,
     "exact-official-website-host": 353,
-    "exact-aishe-code": 4
+    "exact-aishe-code": 5
   },
   "missingFieldCounts": {
     "placementsOrOutcomes": 598,
-    "officialFeeSource": 570,
-    "scholarships": 566,
-    "contactOrLocationDetails": 557,
-    "facilities": 555,
-    "nextReviewAt": 555,
-    "officialAdmissionsLink": 546,
-    "admissionProcess": 545,
-    "coursesOrProgrammes": 545,
-    "accreditationOrApproval": 361,
+    "officialFeeSource": 569,
+    "scholarships": 565,
+    "contactOrLocationDetails": 556,
+    "facilities": 554,
+    "nextReviewAt": 554,
+    "officialAdmissionsLink": 545,
+    "admissionProcess": 544,
+    "coursesOrProgrammes": 544,
+    "accreditationOrApproval": 360,
     "officialWebsite": 238
   },
   "matched": [
@@ -144,6 +144,34 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimkashipur.ac.in/",
+      "aisheAffiliatingUniversityCode": "",
+      "aisheAffiliatingUniversityName": "",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "missingFields": [
+        "placementsOrOutcomes"
+      ],
+      "priorityScore": 280,
+      "priorityTier": "P0",
+      "nextAction": "Complete the remaining official-source fields and set dated review controls."
+    },
+    {
+      "curatedId": "iim-kozhikode",
+      "curatedName": "Indian Institute of Management Kozhikode",
+      "curatedState": "Kerala",
+      "curatedType": "Institute of National Importance",
+      "public": true,
+      "aisheCode": "U-1013",
+      "aisheName": "Indian Institute of Management Kozhikode",
+      "aisheState": "Kerala",
+      "aisheDistrict": "Kozhikode",
+      "aisheCategory": "universities",
+      "aisheInstitutionType": "Institute of National Importance",
+      "aisheWebsite": "https://www.iimk.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
@@ -460,42 +488,6 @@
       "aisheCategory": "universities",
       "aisheInstitutionType": "Institute of National Importance",
       "aisheWebsite": "https://www.iimbg.ac.in/",
-      "aisheAffiliatingUniversityCode": "",
-      "aisheAffiliatingUniversityName": "",
-      "matchSignals": [
-        "exact-normalized-name-state",
-        "exact-official-website-host"
-      ],
-      "matchConfidence": "high",
-      "missingFields": [
-        "coursesOrProgrammes",
-        "admissionProcess",
-        "officialAdmissionsLink",
-        "officialFeeSource",
-        "scholarships",
-        "accreditationOrApproval",
-        "facilities",
-        "placementsOrOutcomes",
-        "contactOrLocationDetails",
-        "nextReviewAt"
-      ],
-      "priorityScore": 226,
-      "priorityTier": "P0",
-      "nextAction": "Verify current programmes and course pages from the institution or regulator."
-    },
-    {
-      "curatedId": "iim-kozhikode",
-      "curatedName": "Indian Institute of Management Kozhikode",
-      "curatedState": "Kerala",
-      "curatedType": "Institute of National Importance",
-      "public": true,
-      "aisheCode": "U-1013",
-      "aisheName": "Indian Institute of Management Kozhikode",
-      "aisheState": "Kerala",
-      "aisheDistrict": "Kozhikode",
-      "aisheCategory": "universities",
-      "aisheInstitutionType": "Institute of National Importance",
-      "aisheWebsite": "https://www.iimk.ac.in/",
       "aisheAffiliatingUniversityCode": "",
       "aisheAffiliatingUniversityName": "",
       "matchSignals": [
