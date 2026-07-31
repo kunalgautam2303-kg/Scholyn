@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-07-31T03:33:00.809Z",
+    "generatedAt": "2026-07-31T05:30:16.633Z",
     "generatedBy": "scripts/build-institution-indexes.mjs",
     "sourceLayer": "data/institutions",
     "mergePolicy": "Canonical domain records join exclusively through institutionId; verification is dataset-specific; registry-only identities never overwrite reviewed canonical records.",
@@ -9476,10 +9476,24 @@
       "type": "State University",
       "category": "Public State University",
       "officialWebsite": "https://cbpbu.ac.in/",
+      "officialWebsiteLabel": "Cooch Behar Panchanan Barma University Official Website",
       "indexable": true,
+      "aisheCode": "U-0787",
       "city": "Cooch Behar",
       "state": "West Bengal",
       "country": "India",
+      "programs": [
+        "Postgraduate programmes in Bengali, Sanskrit, Hindi and English",
+        "Postgraduate programmes in History, Philosophy, Political Science and Education",
+        "Postgraduate programmes in Commerce and Economics",
+        "Postgraduate programmes in Physics, Chemistry, Mathematics, Geography, Zoology and Botany",
+        "Law programmes including LL.M.",
+        "Library and Information Science programmes",
+        "Mass Communication and Journalism programmes",
+        "Undergraduate programmes and four-year undergraduate curricula through university and affiliated-college routes",
+        "Ph.D. research programmes",
+        "Certificate, diploma and postgraduate diploma programmes published through current notices"
+      ],
       "streams": [
         "Arts",
         "Science",
@@ -9487,13 +9501,78 @@
         "Education",
         "Research"
       ],
+      "admissionsWebsite": "https://cbpbu.ac.in/pg-admission.php",
+      "admissionsWebsiteLabel": "CBPBU Official Admissions",
+      "admissionProcess": "The university publishes separate official routes and notices for undergraduate, postgraduate, doctoral, law, library-science, certificate, diploma and hostel admissions. Applicants must use the current programme notice to verify eligibility, merit or entrance requirements, documents, fees, seat availability and deadlines before applying.",
       "entranceExams": [
         "University Admission Process",
-        "WB entrance exams where applicable"
+        "WB entrance exams where applicable",
+        "Programme-specific merit or entrance requirements are published in the current official admission notification.",
+        "Research Entrance Test and viva-voce routes apply where stated in current Ph.D. admission notices."
       ],
-      "sourceUrl": "https://cbpbu.ac.in/",
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited"
+      "feeSource": "https://cbpbu.ac.in/pg-admission.php",
+      "accreditation": [
+        "The university publishes its establishment, statute and UGC recognition material through its official administration pages.",
+        "Programme-specific professional recognition, including legal education approvals where applicable, must be verified from the current university or statutory-authority notice before application."
+      ],
+      "facilities": [
+        "University hostels with a separate official admission and fee-payment route",
+        "Central library and official electronic-resource access",
+        "Academic departments and faculty facilities",
+        "Second campus at Khalishamari",
+        "Sports and student-welfare committees",
+        "Anti-ragging, grievance-redressal and student-support cells",
+        "National Service Scheme activities"
+      ],
+      "contact": {
+        "phone": "+91-3582-230218",
+        "email": "info@cbpbu.ac.in",
+        "address": "Cooch Behar Panchanan Barma University, Panchanan Nagar, Vivekananda Street, Cooch Behar, West Bengal 736101, India",
+        "sourceUrl": "https://cbpbu.ac.in/contact-us.php"
+      },
+      "scholarships": [
+        "No durable institution-wide scholarship entitlement is published in this record; applicants should verify current university notices and applicable official government scholarship portals."
+      ],
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://www.cbpbu.ac.in/academics.php",
+      "sourceLabel": "CBPBU Academics and University Services",
+      "lastVerifiedAt": "2026-07-31",
+      "nextReviewAt": "2027-01-31",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "label": "Official website",
+          "url": "https://cbpbu.ac.in/"
+        },
+        {
+          "label": "Academics",
+          "url": "https://www.cbpbu.ac.in/academics.php"
+        },
+        {
+          "label": "Departments and postgraduate programmes",
+          "url": "https://cbpbu.ac.in/pg-programmes.php"
+        },
+        {
+          "label": "Postgraduate admissions and fee notices",
+          "url": "https://cbpbu.ac.in/pg-admission.php"
+        },
+        {
+          "label": "Undergraduate admissions",
+          "url": "https://cbpbu.ac.in/ug-admission.php"
+        },
+        {
+          "label": "Official admission portal",
+          "url": "https://www.ug.cbpbu.ac.in/"
+        },
+        {
+          "label": "Hostel fee and admission portal",
+          "url": "https://student.cbpbu.ac.in/hostel/index.php"
+        },
+        {
+          "label": "Contact directory",
+          "url": "https://cbpbu.ac.in/contact-us.php"
+        }
+      ]
     },
     {
       "id": "cotton-university",
@@ -10393,29 +10472,109 @@
       "id": "delhi-pharmaceutical-sciences-and-research-university",
       "name": "Delhi Pharmaceutical Sciences and Research University",
       "aliases": [
-        "DPSRU Delhi"
+        "DPSRU Delhi",
+        "DPSRU"
       ],
       "type": "State University",
       "category": "Public State Pharmacy University",
       "officialWebsite": "https://dpsru.edu.in/",
+      "officialWebsiteLabel": "Delhi Pharmaceutical Sciences and Research University Official Website",
       "indexable": true,
+      "aisheCode": "U-0853",
       "city": "New Delhi",
       "state": "Delhi",
       "country": "India",
+      "programs": [
+        "Diploma and undergraduate pharmacy programmes",
+        "Bachelor of Physiotherapy and postgraduate physiotherapy programmes",
+        "Postgraduate pharmacy programmes across published specialisations",
+        "Management programmes in healthcare, pharmaceutical and related domains",
+        "Master of Public Health and hospital or healthcare management programmes",
+        "M.Sc. programmes including clinical research and artificial intelligence in medicine where listed in the current prospectus",
+        "Executive and industry-oriented postgraduate programmes published in the current prospectus",
+        "Ph.D. research programmes"
+      ],
       "streams": [
         "Pharmacy",
         "Allied Health",
         "Science",
         "Research"
       ],
+      "admissionsWebsite": "https://dpsru.edu.in/admissions2026_27",
+      "admissionsWebsiteLabel": "DPSRU Admissions 2026-27",
+      "admissionProcess": "DPSRU publishes a current admissions page, prospectus, application portal and programme-specific counselling or entrance notices. Applicants must verify the current prospectus for programme eligibility, accepted qualifying examinations, counselling stages, document requirements, fees, seats and deadlines.",
       "entranceExams": [
         "University Admission Process",
         "GPAT where applicable",
-        "CUET where applicable"
+        "CUET where applicable",
+        "Programme-specific entrance, merit or counselling requirements are defined in the current DPSRU prospectus and admission notices.",
+        "Ph.D. applicants follow the university entrance-test and interview route unless the current notice places them in an officially exempted direct-interview category."
       ],
-      "sourceUrl": "https://dpsru.edu.in/",
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited"
+      "feeSource": "https://dpsru.edu.in/admissions2026_27",
+      "accreditation": [
+        "The university publishes statutory and mandatory-disclosure material through its official website.",
+        "Programme-specific approvals and professional recognition must be verified from the current prospectus and relevant statutory authority before application."
+      ],
+      "facilities": [
+        "Boys and girls hostels with official allotment, fee and mess notices",
+        "Central academic and laboratory facilities",
+        "Library and learning resources",
+        "Sports and campus amenities",
+        "Health facilities",
+        "Research and Development Cell",
+        "Innovation, incubation and entrepreneurship support",
+        "NSS, grievance-redressal, anti-ragging and student-support structures"
+      ],
+      "contact": {
+        "phone": "+91-11-29552039",
+        "email": "admissions@dpsru.edu.in",
+        "address": "DIPSAR Campus, Pushp Vihar, Sector 3, Mehrauli-Badarpur Road, New Delhi 110017, India",
+        "sourceUrl": "https://dpsru.edu.in/admissions2026_27"
+      },
+      "scholarships": [
+        "The university student-services pages publish a Financially Weaker Student assistance scheme.",
+        "Official notices also provide navigation for minority, National Scholarship Portal and AICTE postgraduate scholarship routes; eligibility and award values remain scheme-specific."
+      ],
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://dpsru.edu.in/admissions2026_27",
+      "sourceLabel": "DPSRU Admissions, Student Services and Mandatory Disclosures",
+      "lastVerifiedAt": "2026-07-31",
+      "nextReviewAt": "2027-01-31",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "label": "Official website",
+          "url": "https://dpsru.edu.in/"
+        },
+        {
+          "label": "Admissions 2026-27",
+          "url": "https://dpsru.edu.in/admissions2026_27"
+        },
+        {
+          "label": "Current notifications",
+          "url": "https://dpsru.edu.in/notifications"
+        },
+        {
+          "label": "Student scholarships and fee notices",
+          "url": "https://dpsru.edu.in/students"
+        },
+        {
+          "label": "Hostel",
+          "url": "https://dpsru.edu.in/hostel"
+        },
+        {
+          "label": "Mandatory disclosures",
+          "url": "https://dpsru.edu.in/mandatory-disclosures"
+        },
+        {
+          "label": "Placement cell",
+          "url": "https://dpsru.edu.in/placement"
+        },
+        {
+          "label": "Campus amenities",
+          "url": "https://dpsru.edu.in/campusAmenities"
+        }
+      ]
     },
     {
       "id": "delhi-skill-and-entrepreneurship-university",
@@ -12089,15 +12248,29 @@
       "id": "dhanamanjuri-university",
       "name": "Dhanamanjuri University",
       "aliases": [
-        "DM University Imphal"
+        "DM University Imphal",
+        "DM University",
+        "DMU"
       ],
       "type": "State University",
       "category": "Public State University",
       "officialWebsite": "https://dmu.ac.in/",
+      "officialWebsiteLabel": "Dhanamanjuri University Official Website",
       "indexable": true,
+      "aisheCode": "U-1058",
       "city": "Imphal",
       "state": "Manipur",
       "country": "India",
+      "programs": [
+        "Four-year undergraduate B.A., B.Sc., B.Com. and B.P.E.S. programmes",
+        "B.B.A. programme",
+        "LL.B. programme",
+        "Postgraduate M.A., M.Sc., M.Com., M.P.E.S. and LL.M. programmes",
+        "MBA programme where published through current university notices",
+        "Postgraduate Diploma in Data Science",
+        "Bachelor of Vocation programmes across current university and constituent-college offerings",
+        "Ph.D. research programmes"
+      ],
       "streams": [
         "Arts",
         "Science",
@@ -12105,13 +12278,65 @@
         "Education",
         "Research"
       ],
+      "admissionsWebsite": "https://admission.dmu.ac.in/",
+      "admissionsWebsiteLabel": "Dhanamanjuri University Official Admission Portal",
+      "admissionProcess": "The university publishes current undergraduate, postgraduate, diploma and doctoral notices through its official notifications area and admission portal. For the 2026-27 postgraduate cycle, the portal requires applicants to follow the Post Graduate Entrance Test route and programme-specific eligibility. Applicants must verify the current prospectus, notice and portal for documents, fees, dates and selection rules.",
       "entranceExams": [
         "University Admission Process",
-        "Manipur entrance exams where applicable"
+        "Manipur entrance exams where applicable",
+        "The official 2026-27 postgraduate admission portal specifies the Dhanamanjuri University Post Graduate Entrance Test for listed postgraduate programmes.",
+        "Doctoral and other programme-specific entrance or interview requirements must be verified from the current university notice."
       ],
-      "sourceUrl": "https://dmu.ac.in/",
-      "lastVerifiedAt": "2026-07-08",
-      "reviewStatus": "source-limited"
+      "feeSource": "https://dmu.ac.in/p/admission-fees",
+      "accreditation": [
+        "Dhanamanjuri University identifies itself as a state university on its official website.",
+        "Programme-specific professional recognition must be verified from the current university notice and relevant statutory authority."
+      ],
+      "facilities": [
+        "Academic departments and constituent-college teaching facilities",
+        "University examination and student-service systems",
+        "Online admission and application services",
+        "Library, laboratory, sports and student-support facilities as published by the relevant university department or constituent college",
+        "Anti-ragging, grievance and statutory student-support mechanisms where published through current notices"
+      ],
+      "contact": {
+        "phone": "+91-385-3599582",
+        "email": "dmumanipur@dmu.ac.in",
+        "address": "Dhanamanjuri University, Thangmeiband, Imphal, Manipur 795001, India",
+        "sourceUrl": "https://dmu.ac.in/p/admission-fees"
+      },
+      "scholarships": [
+        "No durable university-wide scholarship entitlement or award value is published in this record because a current institution-owned scholarship schedule was not verified.",
+        "Applicants should check current university notices and applicable official government scholarship portals."
+      ],
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://dmu.ac.in/notifications/1",
+      "sourceLabel": "Dhanamanjuri University Admissions, Notifications and Fee Sources",
+      "lastVerifiedAt": "2026-07-31",
+      "nextReviewAt": "2027-01-31",
+      "reviewStatus": "official-source-enriched",
+      "officialLinks": [
+        {
+          "label": "Official website",
+          "url": "https://dmu.ac.in/"
+        },
+        {
+          "label": "Official admission portal",
+          "url": "https://admission.dmu.ac.in/"
+        },
+        {
+          "label": "Current notifications",
+          "url": "https://dmu.ac.in/notifications/1"
+        },
+        {
+          "label": "Admission fee sources",
+          "url": "https://dmu.ac.in/p/admission-fees"
+        },
+        {
+          "label": "University public home",
+          "url": "https://www.dmu.ac.in/public/index.php"
+        }
+      ]
     },
     {
       "id": "dhanvanth-law-college",

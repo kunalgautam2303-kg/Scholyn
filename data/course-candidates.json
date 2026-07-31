@@ -2,11 +2,11 @@
   "meta": {
     "status": "internal-review-candidates",
     "schemaVersion": 1,
-    "generatedAt": "2026-07-31T03:33:00.809Z",
+    "generatedAt": "2026-07-31T05:30:16.633Z",
     "generatedBy": "scripts/build-course-candidate-registry.mjs",
     "source": "data/generated/institutions/universities.json",
     "sourceInstitutionCount": 1417,
-    "candidateCount": 250,
+    "candidateCount": 261,
     "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
     "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected."
   },
@@ -1944,6 +1944,78 @@
         }
       ],
       "priorityScore": 60,
+      "priorityTier": "P2",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "phd-research",
+      "name": "PhD. research",
+      "aliases": [
+        "Ph.D. research programmes"
+      ],
+      "normalizedKey": "phd research",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "sourceUrlCount": 3,
+      "sourceUrls": [
+        "https://cbpbu.ac.in/",
+        "https://dmu.ac.in/",
+        "https://dpsru.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "cooch-behar-panchanan-barma-university",
+          "name": "Cooch Behar Panchanan Barma University",
+          "state": "West Bengal",
+          "city": "Cooch Behar",
+          "type": "State University",
+          "sourceUrl": "https://cbpbu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        },
+        {
+          "id": "delhi-pharmaceutical-sciences-and-research-university",
+          "name": "Delhi Pharmaceutical Sciences and Research University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dpsru.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        },
+        {
+          "id": "dhanamanjuri-university",
+          "name": "Dhanamanjuri University",
+          "state": "Manipur",
+          "city": "Imphal",
+          "type": "State University",
+          "sourceUrl": "https://dmu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 50,
       "priorityTier": "P2",
       "reviewStatus": "draft",
       "indexable": false,
@@ -5234,6 +5306,56 @@
       ]
     },
     {
+      "id": "bachelor-of-physiotherapy-and-postgraduate-physiotherapy",
+      "name": "Bachelor of Physiotherapy and postgraduate physiotherapy",
+      "aliases": [
+        "Bachelor of Physiotherapy and postgraduate physiotherapy programmes"
+      ],
+      "normalizedKey": "bachelor of physiotherapy and postgraduate physiotherapy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dpsru.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "delhi-pharmaceutical-sciences-and-research-university",
+          "name": "Delhi Pharmaceutical Sciences and Research University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dpsru.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "bachelor-of-science-honours",
       "name": "Bachelor of Science (Honours)",
       "aliases": [],
@@ -5736,6 +5858,54 @@
           "sourceUrl": "https://www.asbm.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-11"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "bachelor-of-vocation-programmes-across-current-university-and-constituent-college-offerings",
+      "name": "Bachelor of Vocation programmes across current university and constituent-college offerings",
+      "aliases": [],
+      "normalizedKey": "bachelor of vocation programmes across current university and constituent college offerings",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dmu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "dhanamanjuri-university",
+          "name": "Dhanamanjuri University",
+          "state": "Manipur",
+          "city": "Imphal",
+          "type": "State University",
+          "sourceUrl": "https://dmu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 33,
@@ -6646,6 +6816,54 @@
       ]
     },
     {
+      "id": "certificate-diploma-and-postgraduate-diploma-programmes-published-through-current-notices",
+      "name": "Certificate, diploma and postgraduate diploma programmes published through current notices",
+      "aliases": [],
+      "normalizedKey": "certificate diploma and postgraduate diploma programmes published through current notices",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://cbpbu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "cooch-behar-panchanan-barma-university",
+          "name": "Cooch Behar Panchanan Barma University",
+          "state": "West Bengal",
+          "city": "Cooch Behar",
+          "type": "State University",
+          "sourceUrl": "https://cbpbu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "design-diploma-professional-programs",
       "name": "Design Diploma / Professional Programs",
       "aliases": [],
@@ -6668,6 +6886,56 @@
           "sourceUrl": "https://www.mitid.edu.in/",
           "reviewStatus": "official-admission-source-added",
           "lastVerifiedAt": "2026-07-08"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "diploma-and-undergraduate-pharmacy",
+      "name": "Diploma and undergraduate pharmacy",
+      "aliases": [
+        "Diploma and undergraduate pharmacy programmes"
+      ],
+      "normalizedKey": "diploma and undergraduate pharmacy",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dpsru.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "delhi-pharmaceutical-sciences-and-research-university",
+          "name": "Delhi Pharmaceutical Sciences and Research University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dpsru.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 33,
@@ -8618,6 +8886,56 @@
       ]
     },
     {
+      "id": "master-of-public-health-and-hospital-or-healthcare-management",
+      "name": "Master of Public Health and hospital or healthcare management",
+      "aliases": [
+        "Master of Public Health and hospital or healthcare management programmes"
+      ],
+      "normalizedKey": "master of public health and hospital or healthcare management",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dpsru.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "delhi-pharmaceutical-sciences-and-research-university",
+          "name": "Delhi Pharmaceutical Sciences and Research University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dpsru.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "master-of-public-health-executive",
       "name": "Master of Public Health Executive",
       "aliases": [],
@@ -9456,6 +9774,54 @@
           "sourceUrl": "https://iihmr.edu.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "mba-programme-where-published-through-current-university-notices",
+      "name": "MBA programme where published through current university notices",
+      "aliases": [],
+      "normalizedKey": "mba programme where published through current university notices",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dmu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "dhanamanjuri-university",
+          "name": "Dhanamanjuri University",
+          "state": "Manipur",
+          "city": "Imphal",
+          "type": "State University",
+          "sourceUrl": "https://dmu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 33,
@@ -10366,6 +10732,56 @@
       ]
     },
     {
+      "id": "msc-programmes-including-clinical-research-and-artificial-intelligence-in-medicine-where-listed-in-the-current-prospectus",
+      "name": "MSc. programmes including clinical research and artificial intelligence in medicine where listed in the current prospectus",
+      "aliases": [
+        "M.Sc. programmes including clinical research and artificial intelligence in medicine where listed in the current prospectus"
+      ],
+      "normalizedKey": "msc programmes including clinical research and artificial intelligence in medicine where listed in the current prospectus",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dpsru.edu.in/"
+      ],
+      "institutions": [
+        {
+          "id": "delhi-pharmaceutical-sciences-and-research-university",
+          "name": "Delhi Pharmaceutical Sciences and Research University",
+          "state": "Delhi",
+          "city": "New Delhi",
+          "type": "State University",
+          "sourceUrl": "https://dpsru.edu.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "mtech-programmes-for-working-professionals",
       "name": "MTech programmes for working professionals",
       "aliases": [
@@ -10978,6 +11394,54 @@
           "sourceUrl": "https://www.iimamritsar.ac.in/",
           "reviewStatus": "official-source-enriched",
           "lastVerifiedAt": "2026-07-13"
+        }
+      ],
+      "priorityScore": 33,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "postgraduate-diploma-in-data-science",
+      "name": "Postgraduate Diploma in Data Science",
+      "aliases": [],
+      "normalizedKey": "postgraduate diploma in data science",
+      "specificity": "named-course",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dmu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "dhanamanjuri-university",
+          "name": "Dhanamanjuri University",
+          "state": "Manipur",
+          "city": "Imphal",
+          "type": "State University",
+          "sourceUrl": "https://dmu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 33,
@@ -13148,6 +13612,56 @@
       ]
     },
     {
+      "id": "four-year-undergraduate-b-a-bsc-bcom-and-b-p-e-s",
+      "name": "Four-year undergraduate B.A., BSc., BCom. and B.P.E.S.",
+      "aliases": [
+        "Four-year undergraduate B.A., B.Sc., B.Com. and B.P.E.S. programmes"
+      ],
+      "normalizedKey": "four year undergraduate b a bsc bcom and b p e s",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dmu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "dhanamanjuri-university",
+          "name": "Dhanamanjuri University",
+          "state": "Manipur",
+          "city": "Imphal",
+          "type": "State University",
+          "sourceUrl": "https://dmu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
       "id": "graduate-ma-and-msc",
       "name": "Graduate MA and MSc",
       "aliases": [
@@ -13272,6 +13786,56 @@
           "sourceUrl": "https://www.aiims.edu/index.php/en",
           "reviewStatus": "source-limited",
           "lastVerifiedAt": "2026-07-10"
+        }
+      ],
+      "priorityScore": 17,
+      "priorityTier": "P3",
+      "reviewStatus": "draft",
+      "indexable": false,
+      "eligibleForPublication": false,
+      "requiredVerificationFields": [
+        "courseOverview",
+        "eligibility",
+        "duration",
+        "curriculumOrSubjects",
+        "admissionProcess",
+        "entranceExams",
+        "officialFeeSource",
+        "institutionsOffering",
+        "careerOutcomes",
+        "salaryContext",
+        "futureScope",
+        "faqs",
+        "primarySources",
+        "lastVerifiedAt",
+        "nextReviewAt"
+      ]
+    },
+    {
+      "id": "postgraduate-m-a-msc-mcom-m-p-e-s-and-ll-m",
+      "name": "Postgraduate M.A., MSc., MCom., M.P.E.S. and LL.M.",
+      "aliases": [
+        "Postgraduate M.A., M.Sc., M.Com., M.P.E.S. and LL.M. programmes"
+      ],
+      "normalizedKey": "postgraduate m a msc mcom m p e s and ll m",
+      "specificity": "combined-degree-family",
+      "institutionCount": 1,
+      "evidenceCount": 1,
+      "verifiedWebsiteCount": 1,
+      "sourceUrlCount": 1,
+      "sourceUrls": [
+        "https://dmu.ac.in/"
+      ],
+      "institutions": [
+        {
+          "id": "dhanamanjuri-university",
+          "name": "Dhanamanjuri University",
+          "state": "Manipur",
+          "city": "Imphal",
+          "type": "State University",
+          "sourceUrl": "https://dmu.ac.in/",
+          "reviewStatus": "official-source-enriched",
+          "lastVerifiedAt": "2026-07-31"
         }
       ],
       "priorityScore": 17,

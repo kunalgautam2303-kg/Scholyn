@@ -23228,25 +23228,134 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
+      "id": "ver-cooch-behar-panchanan-barma-university-accreditation",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-cooch-behar-panchanan-barma-university"
+      ],
+      "officialSource": "https://cbpbu.ac.in/contact-us.php",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://cbpbu.ac.in/contact-us.php",
+          "label": "Contact directory",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
       "id": "ver-cooch-behar-panchanan-barma-university-admissions",
       "institutionId": "cooch-behar-panchanan-barma-university",
       "dataset": "admissions",
       "recordIds": [
         "adm-cooch-behar-panchanan-barma-university"
       ],
-      "officialSource": "https://cbpbu.ac.in/",
+      "officialSource": "https://cbpbu.ac.in/pg-admission.php",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://cbpbu.ac.in/",
-          "label": "Admissions source",
+          "url": "https://cbpbu.ac.in/pg-admission.php",
+          "label": "CBPBU Official Admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://cbpbu.ac.in/ug-admission.php",
+          "label": "Undergraduate admissions",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.ug.cbpbu.ac.in/",
+          "label": "Official admission portal",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://student.cbpbu.ac.in/hostel/index.php",
+          "label": "Hostel fee and admission portal",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.cbpbu.ac.in/academics.php",
+          "label": "CBPBU Academics and University Services",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-cooch-behar-panchanan-barma-university-contacts",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-cooch-behar-panchanan-barma-university"
+      ],
+      "officialSource": "https://cbpbu.ac.in/contact-us.php",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://cbpbu.ac.in/contact-us.php",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-cooch-behar-panchanan-barma-university-facilities",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-cooch-behar-panchanan-barma-university"
+      ],
+      "officialSource": "https://student.cbpbu.ac.in/hostel/index.php",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://student.cbpbu.ac.in/hostel/index.php",
+          "label": "Hostel fee and admission portal",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-cooch-behar-panchanan-barma-university-fees",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-cooch-behar-panchanan-barma-university"
+      ],
+      "officialSource": "https://cbpbu.ac.in/pg-admission.php",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://cbpbu.ac.in/pg-admission.php",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://student.cbpbu.ac.in/hostel/index.php",
+          "label": "Hostel fee and admission portal",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-cooch-behar-panchanan-barma-university-institutions",
@@ -23260,18 +23369,60 @@
       "sources": [
         {
           "url": "https://cbpbu.ac.in/",
-          "label": "Official website",
+          "label": "Cooch Behar Panchanan Barma University Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://www.cbpbu.ac.in/academics.php",
+          "label": "CBPBU Academics and University Services",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "sourceUrl": "https://cbpbu.ac.in/",
-        "lastVerifiedAt": "2026-07-08",
-        "reviewStatus": "source-limited"
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://www.cbpbu.ac.in/academics.php",
+        "sourceLabel": "CBPBU Academics and University Services",
+        "lastVerifiedAt": "2026-07-31",
+        "nextReviewAt": "2027-01-31",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "label": "Official website",
+            "url": "https://cbpbu.ac.in/"
+          },
+          {
+            "label": "Academics",
+            "url": "https://www.cbpbu.ac.in/academics.php"
+          },
+          {
+            "label": "Departments and postgraduate programmes",
+            "url": "https://cbpbu.ac.in/pg-programmes.php"
+          },
+          {
+            "label": "Postgraduate admissions and fee notices",
+            "url": "https://cbpbu.ac.in/pg-admission.php"
+          },
+          {
+            "label": "Undergraduate admissions",
+            "url": "https://cbpbu.ac.in/ug-admission.php"
+          },
+          {
+            "label": "Official admission portal",
+            "url": "https://www.ug.cbpbu.ac.in/"
+          },
+          {
+            "label": "Hostel fee and admission portal",
+            "url": "https://student.cbpbu.ac.in/hostel/index.php"
+          },
+          {
+            "label": "Contact directory",
+            "url": "https://cbpbu.ac.in/contact-us.php"
+          }
+        ]
       }
     },
     {
@@ -23279,21 +23430,57 @@
       "institutionId": "cooch-behar-panchanan-barma-university",
       "dataset": "programs",
       "recordIds": [
+        "prg-cooch-behar-panchanan-barma-university-postgraduate-programmes-in-bengali-sanskrit-hindi-and-english",
+        "prg-cooch-behar-panchanan-barma-university-postgraduate-programmes-in-history-philosophy-political-science-and-education",
+        "prg-cooch-behar-panchanan-barma-university-postgraduate-programmes-in-commerce-and-economics",
+        "prg-cooch-behar-panchanan-barma-university-postgraduate-programmes-in-physics-chemistry-mathematics-geography-zoology-and-botany",
+        "prg-cooch-behar-panchanan-barma-university-law-programmes-including-ll-m",
+        "prg-cooch-behar-panchanan-barma-university-library-and-information-science-programmes",
+        "prg-cooch-behar-panchanan-barma-university-mass-communication-and-journalism-programmes",
+        "prg-cooch-behar-panchanan-barma-university-undergraduate-programmes-and-four-year-undergraduate-curricula-through-university-and-affiliated-college-routes",
+        "prg-cooch-behar-panchanan-barma-university-ph-d-research-programmes",
+        "prg-cooch-behar-panchanan-barma-university-certificate-diploma-and-postgraduate-diploma-programmes-published-through-current-notices",
         "str-cooch-behar-panchanan-barma-university"
       ],
-      "officialSource": "https://cbpbu.ac.in/",
+      "officialSource": "https://www.cbpbu.ac.in/academics.php",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://cbpbu.ac.in/",
-          "label": "Programme source",
+          "url": "https://www.cbpbu.ac.in/academics.php",
+          "label": "Academics",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://cbpbu.ac.in/pg-programmes.php",
+          "label": "Departments and postgraduate programmes",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-cooch-behar-panchanan-barma-university-scholarships",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "dataset": "scholarships",
+      "recordIds": [
+        "sch-cooch-behar-panchanan-barma-university"
+      ],
+      "officialSource": "https://www.cbpbu.ac.in/academics.php",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://www.cbpbu.ac.in/academics.php",
+          "label": "CBPBU Academics and University Services",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-cotton-university-accreditation",
@@ -25522,25 +25709,113 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
+      "id": "ver-delhi-pharmaceutical-sciences-and-research-university-accreditation",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-delhi-pharmaceutical-sciences-and-research-university"
+      ],
+      "officialSource": null,
+      "sourceType": null,
+      "sources": [],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "pending",
+      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+    },
+    {
       "id": "ver-delhi-pharmaceutical-sciences-and-research-university-admissions",
       "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
       "dataset": "admissions",
       "recordIds": [
         "adm-delhi-pharmaceutical-sciences-and-research-university"
       ],
-      "officialSource": "https://dpsru.edu.in/",
+      "officialSource": "https://dpsru.edu.in/admissions2026_27",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://dpsru.edu.in/",
-          "label": "Admissions source",
+          "url": "https://dpsru.edu.in/admissions2026_27",
+          "label": "DPSRU Admissions 2026-27",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-delhi-pharmaceutical-sciences-and-research-university-contacts",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-delhi-pharmaceutical-sciences-and-research-university"
+      ],
+      "officialSource": "https://dpsru.edu.in/admissions2026_27",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dpsru.edu.in/admissions2026_27",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-delhi-pharmaceutical-sciences-and-research-university-facilities",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-delhi-pharmaceutical-sciences-and-research-university"
+      ],
+      "officialSource": "https://dpsru.edu.in/hostel",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dpsru.edu.in/hostel",
+          "label": "Hostel",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dpsru.edu.in/campusAmenities",
+          "label": "Campus amenities",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-delhi-pharmaceutical-sciences-and-research-university-fees",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-delhi-pharmaceutical-sciences-and-research-university"
+      ],
+      "officialSource": "https://dpsru.edu.in/admissions2026_27",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dpsru.edu.in/admissions2026_27",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dpsru.edu.in/students",
+          "label": "Student scholarships and fee notices",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-delhi-pharmaceutical-sciences-and-research-university-institutions",
@@ -25554,18 +25829,60 @@
       "sources": [
         {
           "url": "https://dpsru.edu.in/",
-          "label": "Official website",
+          "label": "Delhi Pharmaceutical Sciences and Research University Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dpsru.edu.in/admissions2026_27",
+          "label": "DPSRU Admissions, Student Services and Mandatory Disclosures",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "sourceUrl": "https://dpsru.edu.in/",
-        "lastVerifiedAt": "2026-07-08",
-        "reviewStatus": "source-limited"
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://dpsru.edu.in/admissions2026_27",
+        "sourceLabel": "DPSRU Admissions, Student Services and Mandatory Disclosures",
+        "lastVerifiedAt": "2026-07-31",
+        "nextReviewAt": "2027-01-31",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "label": "Official website",
+            "url": "https://dpsru.edu.in/"
+          },
+          {
+            "label": "Admissions 2026-27",
+            "url": "https://dpsru.edu.in/admissions2026_27"
+          },
+          {
+            "label": "Current notifications",
+            "url": "https://dpsru.edu.in/notifications"
+          },
+          {
+            "label": "Student scholarships and fee notices",
+            "url": "https://dpsru.edu.in/students"
+          },
+          {
+            "label": "Hostel",
+            "url": "https://dpsru.edu.in/hostel"
+          },
+          {
+            "label": "Mandatory disclosures",
+            "url": "https://dpsru.edu.in/mandatory-disclosures"
+          },
+          {
+            "label": "Placement cell",
+            "url": "https://dpsru.edu.in/placement"
+          },
+          {
+            "label": "Campus amenities",
+            "url": "https://dpsru.edu.in/campusAmenities"
+          }
+        ]
       }
     },
     {
@@ -25573,21 +25890,55 @@
       "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
       "dataset": "programs",
       "recordIds": [
+        "prg-delhi-pharmaceutical-sciences-and-research-university-diploma-and-undergraduate-pharmacy-programmes",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-bachelor-of-physiotherapy-and-postgraduate-physiotherapy-programmes",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-postgraduate-pharmacy-programmes-across-published-specialisations",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-management-programmes-in-healthcare-pharmaceutical-and-related-domains",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-master-of-public-health-and-hospital-or-healthcare-management-programmes",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-m-sc-programmes-including-clinical-research-and-artificial-intelligence-in-medicine-where-listed-in-the-current-prospectus",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-executive-and-industry-oriented-postgraduate-programmes-published-in-the-current-prospectus",
+        "prg-delhi-pharmaceutical-sciences-and-research-university-ph-d-research-programmes",
         "str-delhi-pharmaceutical-sciences-and-research-university"
       ],
-      "officialSource": "https://dpsru.edu.in/",
+      "officialSource": "https://dpsru.edu.in/admissions2026_27",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://dpsru.edu.in/",
-          "label": "Programme source",
+          "url": "https://dpsru.edu.in/admissions2026_27",
+          "label": "DPSRU Admissions, Student Services and Mandatory Disclosures",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-delhi-pharmaceutical-sciences-and-research-university-scholarships",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "dataset": "scholarships",
+      "recordIds": [
+        "sch-delhi-pharmaceutical-sciences-and-research-university"
+      ],
+      "officialSource": "https://dpsru.edu.in/students",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dpsru.edu.in/students",
+          "label": "Student scholarships and fee notices",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dpsru.edu.in/admissions2026_27",
+          "label": "DPSRU Admissions, Student Services and Mandatory Disclosures",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-delhi-skill-and-entrepreneurship-university-admissions",
@@ -28445,25 +28796,107 @@
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
     },
     {
+      "id": "ver-dhanamanjuri-university-accreditation",
+      "institutionId": "dhanamanjuri-university",
+      "dataset": "accreditation",
+      "recordIds": [
+        "acr-dhanamanjuri-university"
+      ],
+      "officialSource": null,
+      "sourceType": null,
+      "sources": [],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "pending",
+      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+    },
+    {
       "id": "ver-dhanamanjuri-university-admissions",
       "institutionId": "dhanamanjuri-university",
       "dataset": "admissions",
       "recordIds": [
         "adm-dhanamanjuri-university"
       ],
-      "officialSource": "https://dmu.ac.in/",
+      "officialSource": "https://admission.dmu.ac.in/",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://dmu.ac.in/",
-          "label": "Admissions source",
+          "url": "https://admission.dmu.ac.in/",
+          "label": "Dhanamanjuri University Official Admission Portal",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dmu.ac.in/p/admission-fees",
+          "label": "Admission fee sources",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dmu.ac.in/notifications/1",
+          "label": "Dhanamanjuri University Admissions, Notifications and Fee Sources",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-dhanamanjuri-university-contacts",
+      "institutionId": "dhanamanjuri-university",
+      "dataset": "contacts",
+      "recordIds": [
+        "cnt-dhanamanjuri-university"
+      ],
+      "officialSource": "https://dmu.ac.in/p/admission-fees",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dmu.ac.in/p/admission-fees",
+          "label": "Official contact source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-dhanamanjuri-university-facilities",
+      "institutionId": "dhanamanjuri-university",
+      "dataset": "facilities",
+      "recordIds": [
+        "fac-dhanamanjuri-university"
+      ],
+      "officialSource": null,
+      "sourceType": null,
+      "sources": [],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "pending",
       "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+    },
+    {
+      "id": "ver-dhanamanjuri-university-fees",
+      "institutionId": "dhanamanjuri-university",
+      "dataset": "fees",
+      "recordIds": [
+        "fee-dhanamanjuri-university"
+      ],
+      "officialSource": "https://dmu.ac.in/p/admission-fees",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dmu.ac.in/p/admission-fees",
+          "label": "Official fee source",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-dhanamanjuri-university-institutions",
@@ -28477,18 +28910,48 @@
       "sources": [
         {
           "url": "https://dmu.ac.in/",
-          "label": "Official website",
+          "label": "Dhanamanjuri University Official Website",
+          "sourceType": "institution_official"
+        },
+        {
+          "url": "https://dmu.ac.in/notifications/1",
+          "label": "Dhanamanjuri University Admissions, Notifications and Fee Sources",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified.",
+      "status": "verified",
+      "notes": null,
       "legacyFields": {
-        "sourceUrl": "https://dmu.ac.in/",
-        "lastVerifiedAt": "2026-07-08",
-        "reviewStatus": "source-limited"
+        "officialWebsiteVerificationStatus": "verified",
+        "sourceUrl": "https://dmu.ac.in/notifications/1",
+        "sourceLabel": "Dhanamanjuri University Admissions, Notifications and Fee Sources",
+        "lastVerifiedAt": "2026-07-31",
+        "nextReviewAt": "2027-01-31",
+        "reviewStatus": "official-source-enriched",
+        "officialLinks": [
+          {
+            "label": "Official website",
+            "url": "https://dmu.ac.in/"
+          },
+          {
+            "label": "Official admission portal",
+            "url": "https://admission.dmu.ac.in/"
+          },
+          {
+            "label": "Current notifications",
+            "url": "https://dmu.ac.in/notifications/1"
+          },
+          {
+            "label": "Admission fee sources",
+            "url": "https://dmu.ac.in/p/admission-fees"
+          },
+          {
+            "label": "University public home",
+            "url": "https://www.dmu.ac.in/public/index.php"
+          }
+        ]
       }
     },
     {
@@ -28496,21 +28959,50 @@
       "institutionId": "dhanamanjuri-university",
       "dataset": "programs",
       "recordIds": [
+        "prg-dhanamanjuri-university-four-year-undergraduate-b-a-b-sc-b-com-and-b-p-e-s-programmes",
+        "prg-dhanamanjuri-university-b-b-a-programme",
+        "prg-dhanamanjuri-university-ll-b-programme",
+        "prg-dhanamanjuri-university-postgraduate-m-a-m-sc-m-com-m-p-e-s-and-ll-m-programmes",
+        "prg-dhanamanjuri-university-mba-programme-where-published-through-current-university-notices",
+        "prg-dhanamanjuri-university-postgraduate-diploma-in-data-science",
+        "prg-dhanamanjuri-university-bachelor-of-vocation-programmes-across-current-university-and-constituent-college-offerings",
+        "prg-dhanamanjuri-university-ph-d-research-programmes",
         "str-dhanamanjuri-university"
       ],
-      "officialSource": "https://dmu.ac.in/",
+      "officialSource": "https://dmu.ac.in/notifications/1",
       "sourceType": "institution_official",
       "sources": [
         {
-          "url": "https://dmu.ac.in/",
-          "label": "Programme source",
+          "url": "https://dmu.ac.in/notifications/1",
+          "label": "Dhanamanjuri University Admissions, Notifications and Fee Sources",
           "sourceType": "institution_official"
         }
       ],
-      "lastVerified": "2026-07-08",
+      "lastVerified": "2026-07-31",
       "verifiedBy": "legacy-reviewed-migration",
-      "status": "source-limited",
-      "notes": "Preserved from the curated legacy source without elevating the dataset to fully verified."
+      "status": "verified",
+      "notes": null
+    },
+    {
+      "id": "ver-dhanamanjuri-university-scholarships",
+      "institutionId": "dhanamanjuri-university",
+      "dataset": "scholarships",
+      "recordIds": [
+        "sch-dhanamanjuri-university"
+      ],
+      "officialSource": "https://dmu.ac.in/notifications/1",
+      "sourceType": "institution_official",
+      "sources": [
+        {
+          "url": "https://dmu.ac.in/notifications/1",
+          "label": "Dhanamanjuri University Admissions, Notifications and Fee Sources",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "legacy-reviewed-migration",
+      "status": "verified",
+      "notes": null
     },
     {
       "id": "ver-dhanvanth-law-college-admissions",

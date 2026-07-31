@@ -1,18 +1,18 @@
 {
   "status": "operations-summary-only",
-  "generatedAt": "2026-07-31T03:33:00.809Z",
+  "generatedAt": "2026-07-31T05:30:16.633Z",
   "generatedBy": "scripts/build-course-candidate-registry.mjs",
   "sourceInstitutionCount": 1417,
   "counts": {
-    "candidates": 250,
-    "rejectedLabels": 237,
+    "candidates": 261,
+    "rejectedLabels": 250,
     "priorityP0": 3,
     "priorityP1": 10,
-    "priorityP2": 29,
-    "priorityP3": 208,
-    "namedCourseCandidates": 200,
-    "degreeFamilyCandidates": 41,
-    "combinedDegreeFamilyCandidates": 9
+    "priorityP2": 30,
+    "priorityP3": 218,
+    "namedCourseCandidates": 208,
+    "degreeFamilyCandidates": 42,
+    "combinedDegreeFamilyCandidates": 11
   },
   "publicationBoundary": {
     "publicCatalogue": "data/courses.json",
@@ -221,6 +221,16 @@
       "verifiedWebsiteCount": 3,
       "priorityTier": "P2",
       "priorityScore": 60
+    },
+    {
+      "id": "phd-research",
+      "name": "PhD. research",
+      "specificity": "degree-family",
+      "institutionCount": 3,
+      "evidenceCount": 3,
+      "verifiedWebsiteCount": 3,
+      "priorityTier": "P2",
+      "priorityScore": 50
     },
     {
       "id": "bachelor-of-arts-and-bachelor-of-laws-honours",
@@ -505,16 +515,6 @@
     {
       "id": "bachelor-of-arts-honours",
       "name": "Bachelor of Arts (Honours)",
-      "specificity": "named-course",
-      "institutionCount": 1,
-      "evidenceCount": 1,
-      "verifiedWebsiteCount": 1,
-      "priorityTier": "P3",
-      "priorityScore": 33
-    },
-    {
-      "id": "bachelor-of-arts-honours-in-economics",
-      "name": "Bachelor of Arts Honours in Economics",
       "specificity": "named-course",
       "institutionCount": 1,
       "evidenceCount": 1,
@@ -807,22 +807,22 @@
       "reason": "no-recognised-course-or-degree-marker"
     },
     {
-      "institutionId": "cotton-university",
-      "institutionName": "Cotton University",
-      "rawLabel": "Undergraduate programmes",
-      "reason": "generic-stream-or-programme-family"
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "institutionName": "Cooch Behar Panchanan Barma University",
+      "rawLabel": "Postgraduate programmes in Bengali, Sanskrit, Hindi and English",
+      "reason": "no-recognised-course-or-degree-marker"
     },
     {
-      "institutionId": "cotton-university",
-      "institutionName": "Cotton University",
-      "rawLabel": "Postgraduate programmes",
-      "reason": "generic-stream-or-programme-family"
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "institutionName": "Cooch Behar Panchanan Barma University",
+      "rawLabel": "Postgraduate programmes in History, Philosophy, Political Science and Education",
+      "reason": "no-recognised-course-or-degree-marker"
     },
     {
-      "institutionId": "dayananda-sagar-university",
-      "institutionName": "Dayananda Sagar University",
-      "rawLabel": "Law programmes",
-      "reason": "generic-programme-family"
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "institutionName": "Cooch Behar Panchanan Barma University",
+      "rawLabel": "Postgraduate programmes in Commerce and Economics",
+      "reason": "no-recognised-course-or-degree-marker"
     }
   ]
 }

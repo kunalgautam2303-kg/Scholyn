@@ -2134,6 +2134,281 @@
       }
     },
     {
+      "id": "cnf-cooch-behar-panchanan-barma-university-sourceurl-1-institution-overrides-institutes-batch-48-json",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-13.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "https://cbpbu.ac.in/",
+      "incomingValue": "https://www.cbpbu.ac.in/academics.php",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "https://www.cbpbu.ac.in/academics.php",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-cooch-behar-panchanan-barma-university-entranceexams-2-institution-overrides-institutes-batch-48-json",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "field": "entranceExams",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-13.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": [
+        "University Admission Process",
+        "WB entrance exams where applicable"
+      ],
+      "incomingValue": [
+        "Programme-specific merit or entrance requirements are published in the current official admission notification.",
+        "Research Entrance Test and viva-voce routes apply where stated in current Ph.D. admission notices."
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "University Admission Process",
+          "WB entrance exams where applicable",
+          "Programme-specific merit or entrance requirements are published in the current official admission notification.",
+          "Research Entrance Test and viva-voce routes apply where stated in current Ph.D. admission notices."
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-cooch-behar-panchanan-barma-university-lastverifiedat-3-institution-overrides-institutes-batch-48-json",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-13.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "2026-07-08",
+      "incomingValue": "2026-07-31",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "2026-07-31",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-cooch-behar-panchanan-barma-university-reviewstatus-4-institution-overrides-institutes-batch-48-json",
+      "institutionId": "cooch-behar-panchanan-barma-university",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-13.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-delhi-pharmaceutical-sciences-and-research-university-aliases-1-institution-overrides-institutes-batch-48-json",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "field": "aliases",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-20.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": [
+        "DPSRU Delhi"
+      ],
+      "incomingValue": [
+        "DPSRU"
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "DPSRU Delhi",
+          "DPSRU"
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-delhi-pharmaceutical-sciences-and-research-university-sourceurl-2-institution-overrides-institutes-batch-48-json",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-20.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "https://dpsru.edu.in/",
+      "incomingValue": "https://dpsru.edu.in/admissions2026_27",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "https://dpsru.edu.in/admissions2026_27",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-delhi-pharmaceutical-sciences-and-research-university-entranceexams-3-institution-overrides-institutes-batch-48-json",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "field": "entranceExams",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-20.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": [
+        "University Admission Process",
+        "GPAT where applicable",
+        "CUET where applicable"
+      ],
+      "incomingValue": [
+        "Programme-specific entrance, merit or counselling requirements are defined in the current DPSRU prospectus and admission notices.",
+        "Ph.D. applicants follow the university entrance-test and interview route unless the current notice places them in an officially exempted direct-interview category."
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "University Admission Process",
+          "GPAT where applicable",
+          "CUET where applicable",
+          "Programme-specific entrance, merit or counselling requirements are defined in the current DPSRU prospectus and admission notices.",
+          "Ph.D. applicants follow the university entrance-test and interview route unless the current notice places them in an officially exempted direct-interview category."
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-delhi-pharmaceutical-sciences-and-research-university-lastverifiedat-4-institution-overrides-institutes-batch-48-json",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-20.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "2026-07-08",
+      "incomingValue": "2026-07-31",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "2026-07-31",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-delhi-pharmaceutical-sciences-and-research-university-reviewstatus-5-institution-overrides-institutes-batch-48-json",
+      "institutionId": "delhi-pharmaceutical-sciences-and-research-university",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-20.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-dhanamanjuri-university-aliases-1-institution-overrides-institutes-batch-48-json",
+      "institutionId": "dhanamanjuri-university",
+      "field": "aliases",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-19.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": [
+        "DM University Imphal"
+      ],
+      "incomingValue": [
+        "DM University",
+        "DMU"
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "DM University Imphal",
+          "DM University",
+          "DMU"
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-dhanamanjuri-university-sourceurl-2-institution-overrides-institutes-batch-48-json",
+      "institutionId": "dhanamanjuri-university",
+      "field": "sourceUrl",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-19.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "https://dmu.ac.in/",
+      "incomingValue": "https://dmu.ac.in/notifications/1",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "https://dmu.ac.in/notifications/1",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-dhanamanjuri-university-entranceexams-3-institution-overrides-institutes-batch-48-json",
+      "institutionId": "dhanamanjuri-university",
+      "field": "entranceExams",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-19.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": [
+        "University Admission Process",
+        "Manipur entrance exams where applicable"
+      ],
+      "incomingValue": [
+        "The official 2026-27 postgraduate admission portal specifies the Dhanamanjuri University Post Graduate Entrance Test for listed postgraduate programmes.",
+        "Doctoral and other programme-specific entrance or interview requirements must be verified from the current university notice."
+      ],
+      "resolution": {
+        "strategy": "legacy_unique_union",
+        "chosenSource": "merged_from_both_sources",
+        "value": [
+          "University Admission Process",
+          "Manipur entrance exams where applicable",
+          "The official 2026-27 postgraduate admission portal specifies the Dhanamanjuri University Post Graduate Entrance Test for listed postgraduate programmes.",
+          "Doctoral and other programme-specific entrance or interview requirements must be verified from the current university notice."
+        ],
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-dhanamanjuri-university-lastverifiedat-4-institution-overrides-institutes-batch-48-json",
+      "institutionId": "dhanamanjuri-university",
+      "field": "lastVerifiedAt",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-19.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "2026-07-08",
+      "incomingValue": "2026-07-31",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "2026-07-31",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
+      "id": "cnf-dhanamanjuri-university-reviewstatus-5-institution-overrides-institutes-batch-48-json",
+      "institutionId": "dhanamanjuri-university",
+      "field": "reviewStatus",
+      "status": "resolved",
+      "previousSource": "data/archive/institution-batches/institution-overrides-universities-batch-19.json",
+      "incomingSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+      "previousValue": "source-limited",
+      "incomingValue": "official-source-enriched",
+      "resolution": {
+        "strategy": "legacy_source_precedence",
+        "chosenSource": "data/archive/institution-batches/institution-overrides-institutes-batch-48.json",
+        "value": "official-source-enriched",
+        "reason": "Preserve the previously protected build output exactly; no new factual claim is selected during migration."
+      }
+    },
+    {
       "id": "cnf-world-university-of-design-aliases-1-institution-overrides-design-batch-1-json",
       "institutionId": "world-university-of-design",
       "field": "aliases",
