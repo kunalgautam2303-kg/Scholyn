@@ -1,0 +1,24 @@
+{
+  "status": "blocked-official-source-access",
+  "regulator": "Pharmacy Council of India",
+  "reviewedAt": "2026-07-10",
+  "officialRootUrl": "https://pci.gov.in/",
+  "approvedInstituteUrl": "https://pci.gov.in/approved-institute/",
+  "purpose": "Obtain the current official approved-institution export with programme-level approval status before starting Scholyn's PCI pharmacy-college ingestion.",
+  "finding": "The official approved-institute surface was not reliably retrievable through the current automated access paths. No third-party or aggregator list was substituted.",
+  "publicationDecision": "PCI pharmacy ingestion remains blocked. No pharmacy-college batch may be published until an official PCI export, accessible official search result, or current official state/university source can be reconciled with PCI approval data.",
+  "attemptedAccess": [
+    "official PCI root and approved-institute paths",
+    "official-domain web search",
+    "direct HTTP retrieval with a standard browser user agent",
+    "legacy PCI domain fallback"
+  ],
+  "requiredNextAction": [
+    "retry the current PCI approved-institute portal",
+    "locate a current official downloadable approval list or public search endpoint",
+    "capture programme, academic-session and approval-status fields from the official source",
+    "cross-check institution identity against official institution or affiliating-university sources",
+    "only then create PCI pharmacy-college pack 1"
+  ],
+  "qualityRule": "Do not use Shiksha, Careers360, Collegedunia or another aggregator as the registry source for regulator approval status."
+}

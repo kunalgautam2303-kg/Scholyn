@@ -1,0 +1,45 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": 17,
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "recordCount": 1,
+  "institutions": [
+    {
+      "id": "guru-gobind-singh-indraprastha-university",
+      "name": "Guru Gobind Singh Indraprastha University",
+      "aisheCode": "U-0099",
+      "identityMatch": "exact-normalized-name-state-and-official-host",
+      "officialHosts": [
+        "ipu.ac.in",
+        "ipu.admissions.nic.in"
+      ],
+      "officialEvidence": {
+        "ownership": "The institution-owned ipu.ac.in website identifies Guru Gobind Singh Indraprastha University and publishes official university, statutory, academic and contact information. The NIC-hosted admission service identifies itself as the university's 2026 admission and eCounselling portal.",
+        "programmes": "The university-owned academic routes and current admission brochures cover undergraduate, postgraduate, doctoral, ODL and online programme families where currently notified.",
+        "admissions": "The official NIC admission portal publishes the 2026-27 admission, brochure, registration, counselling and schedule routes.",
+        "fees": "The official admission portal is retained as fee-source navigation. No numeric fee values are copied into the durable record.",
+        "scholarshipsAndSupport": "The university publishes Merit-cum-Means and EWS financial-assistance routes and applicable government support navigation. No universal entitlement is asserted.",
+        "statutoryAndQuality": "The institution-owned site publishes UGC recognition statements, A++ NAAC accreditation information and programme-specific authority navigation.",
+        "facilities": "The institution-owned site publishes library, hostel, sports, health-centre, student-welfare, research, instrumentation, innovation and grievance-support routes.",
+        "contacts": "The institution-owned contact page publishes the Dwarka campus address, university telephone numbers and admission-grievance email."
+      },
+      "publicationBoundary": {
+        "aggregatorsUsed": false,
+        "aisheOnlyEntityCreated": false,
+        "unsupportedNumericClaimsAdded": false,
+        "excludedClaims": [
+          "intake",
+          "seats",
+          "numeric fees",
+          "cut-offs",
+          "rankings",
+          "placement rates",
+          "salaries",
+          "outcomes"
+        ]
+      },
+      "sourceException": "The official admission portal exposes volatile intake, seat-status, cut-off and numeric-fee documents. These remain official navigation only and their values were not copied. Financial assistance is recorded as a route rather than a universal scholarship entitlement, and programme-specific regulator approval must be rechecked for the current programme cycle."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-9.json",
+  "recordCount": 40,
+  "stateCounts": {"West Bengal":24,"Chhattisgarh":10,"Jammu and Kashmir":6},
+  "sources": [
+    {"authority":"West Bengal Medical Counselling Committee","url":"https://wbmcc.nic.in/","role":"state MBBS counselling and participating-institution discovery source"},
+    {"authority":"West Bengal University of Health Sciences","url":"https://wbuhs.ac.in/","role":"health-university affiliation and constituent-college source"},
+    {"authority":"Commissionerate of Medical Education, Government of Chhattisgarh","url":"https://cgdme.in/MBBS.php","role":"state MBBS counselling and institution discovery source"},
+    {"authority":"Jammu and Kashmir Board of Professional Entrance Examinations","url":"https://www.jkbopee.gov.in/","role":"UT medical counselling discovery source"},
+    {"authority":"National Medical Commission","url":"https://www.nmc.org.in/information-desk/college-and-course-search/","role":"required regulator re-verification source"}
+  ],
+  "publicationControls": {"indexFirstDiscovery":true,"reviewStatus":"source-limited","officialInstitutionWebsiteRequiredForEnrichment":true,"nmcRecognitionVerificationRequired":true,"programmeAndIntakeVerificationRequired":true,"feeAndCounsellingVerificationRequired":true},
+  "omittedClaims": ["recognition status","approved intake or seat count","fees","bond or stipend","attached hospital capacity","rankings","placements","institution website claims not independently verified"],
+  "qualityChecks": ["exactly 40 unique record IDs","24 West Bengal, 10 Chhattisgarh and 6 Jammu and Kashmir records","no unverified officialWebsite field","NMC regulator source present on every record","volatile claims prohibited by automated tests","canonical public names checked across medical packs 1 through 9","detail fallback loads medical packs 1 through 9"]
+}

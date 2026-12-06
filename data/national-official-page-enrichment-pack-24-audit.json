@@ -1,0 +1,42 @@
+{
+  "status": "reviewed-official-source-audit",
+  "pack": 24,
+  "reviewedAt": "2026-07-13",
+  "nextReviewAt": "2027-01-13",
+  "institutionCount": 1,
+  "institutions": [
+    {
+      "id": "iihmr-university",
+      "name": "IIHMR University",
+      "aisheCode": "U-0851",
+      "identityMatch": {
+        "status": "exact-high-confidence",
+        "signals": ["exact-normalized-name-state", "exact-official-website-host"],
+        "canonicalIdentityPreserved": true
+      },
+      "officialHosts": ["iihmr.edu.in", "applications.iihmr.edu.in", "mph.iihmr.edu.in"],
+      "verifiedEvidence": {
+        "ownership": "The institution-owned website identifies IIHMR University, publishes the Jaipur campus address and contact details, and states that the site is designed and developed by IIHMR University.",
+        "programmes": "The official academic navigation lists MBA programmes in Hospital and Health Management, Pharmaceutical Management, Development Management and Healthcare Analytics; MPH routes; PhD; executive master's and MBA routes; online certificates and management-development programmes.",
+        "admissions": "The institution-owned admissions and programme pages publish 2026 application, eligibility, entrance-test and selection guidance. Applicants are directed to verify the latest current programme route.",
+        "fees": "Programme pages are retained as official fee-source navigation only. No numeric fee value is copied into the durable record.",
+        "scholarships": "The institution-owned scholarship page publishes the P D Agarwal Scholarship policy for MBA and MPH programmes for the 2026-28 academic session; no universal entitlement or award amount is inferred.",
+        "accreditation": "The institution-owned website publishes the IIHMR University Act, statutory bodies, Section 2(f), NAAC and IQAC routes. Programme-specific approval claims require current re-verification.",
+        "facilities": "The official campus pages publish library, digital resources, academic blocks, computer lab, hostel, auditorium, sports, recreation, research and student-support facilities.",
+        "contacts": "The official contact page publishes the Prabhu Dayal Marg Jaipur address, university telephone numbers and institution-owned admissions email."
+      },
+      "publicationBoundaries": [
+        "No aggregator or secondary institution profile is used as evidence.",
+        "No intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes are published.",
+        "Current placement dossiers, recruiter material, ranking statements, alumni outcomes and promotional success figures visible on the official website are deliberately excluded from durable claims.",
+        "Scholarship eligibility, availability, conditions and values remain programme- and cycle-specific.",
+        "Programme-specific approval and accreditation must be rechecked against the current institution-owned or official authority source before publication."
+      ],
+      "sourceExceptions": [
+        "The official website publishes numeric fees and scholarship values, but those volatile values are intentionally excluded from the durable Scholyn record.",
+        "The Johns Hopkins-cooperation MPH route uses an institution-linked subdomain and is retained only as an official programme route.",
+        "Application and payment subdomains are treated as operational routes, not independent evidence of institutional or regulatory status."
+      ]
+    }
+  ]
+}

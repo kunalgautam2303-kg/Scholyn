@@ -1,0 +1,45 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-08",
+  "coverageType": "aiims-registry",
+  "targetCountReference": "20 AIIMS records used as the current working registry target from the operating/announced AIIMS reference set. Re-check periodically against official Ministry of Health and Family Welfare, PMSSY and AIIMS examination/admission sources.",
+  "coverageRule": "AIIMS records can be publicly indexable under Scholyn's index-first SEO rule for universities and institutes, but they remain source-limited internally until official course, admission, fee, seat and outcome-source details are verified.",
+  "sourceFiles": [
+    "data/archive/institution-batches/institution-overrides-institutes-batch-13.json",
+    "data/archive/institution-batches/institution-overrides-institutes-batch-14.json",
+    "data/archive/institution-batches/institution-overrides-institutes-batch-15.json"
+  ],
+  "coveredRegistryIds": [
+    "aiims-new-delhi",
+    "aiims-bhopal",
+    "aiims-bhubaneswar",
+    "aiims-jodhpur",
+    "aiims-patna",
+    "aiims-raipur",
+    "aiims-rishikesh",
+    "aiims-raebareli",
+    "aiims-mangalagiri",
+    "aiims-nagpur",
+    "aiims-kalyani",
+    "aiims-gorakhpur",
+    "aiims-bathinda",
+    "aiims-guwahati",
+    "aiims-jammu",
+    "aiims-bilaspur",
+    "aiims-madurai",
+    "aiims-bibinagar",
+    "aiims-deoghar",
+    "aiims-rajkot"
+  ],
+  "registryCount": 20,
+  "publicationStatus": "registry complete, index-first publication allowed, details still pending enrichment",
+  "knownCaution": "AIIMS Madurai needs special verification because public references describe academic activity separately from full campus completion/operation. Keep source-limited until official status is confirmed.",
+  "nextVerificationWork": [
+    "Cross-check all AIIMS records against official Ministry of Health and Family Welfare, PMSSY, MCC, NMC and AIIMS examination/admission sources.",
+    "Attach official MBBS, BSc Nursing, MD/MS/MDS/DM/MCh and other programme pages where applicable.",
+    "Attach official fee/prospectus/admission links for each programme family.",
+    "Add NEET UG, INI CET, AIIMS nursing and institute-specific admission context where applicable.",
+    "Attach official seat, counselling and outcome/source context where available.",
+    "Move records from source-limited to approved after official details are complete."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "status": "official-source-enrichment",
+  "category": "college-library-deep-official-source-enrichment-pack-24",
+  "generatedAt": "2026-08-13T00:00:00.000Z",
+  "recordCount": 4,
+  "sourcePolicy": {
+    "officialSourcesOnly": true,
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "unsupportedPlacementClaimsUsed": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "sourceConflictsAreRecordedInsteadOfCollapsed": true
+  },
+  "publicationBoundary": {
+    "studentFacingRegistryLabelsRemoved": true,
+    "registryDirectoryUsedOnlyForIdentityAndQueueing": true,
+    "officialInstitutionAuthorityAndRegulatorLinksUsed": true,
+    "noThirdPartyCollegePortalsUsed": true
+  },
+  "sourceFiles": [
+    "data/archive/institution-batches/institution-overrides-colleges-batch-2050-deep-official-source-enrichment.json",
+    "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-2050-deep-official-source-enrichment.json",
+    "data/archive/institution-batches/institution-overrides-law-colleges-batch-2050-deep-official-source-enrichment.json"
+  ],
+  "records": [
+    {
+      "id": "niper-kolkata",
+      "verifiedSources": [
+        "https://www.niperkolkata.edu.in/",
+        "https://www.niperkolkata.edu.in/academicprogram.aspx",
+        "https://www.niperkolkata.edu.in/Admission.aspx",
+        "https://www.niper.gov.in/niperjee2026/",
+        "https://www.niper.gov.in/niperjee2026/include/2026_Masters_Brochure_Revised_19June.pdf",
+        "https://www.niperkolkata.edu.in/library.aspx",
+        "https://www.niperkolkata.edu.in/hostel.aspx",
+        "https://www.niperkolkata.edu.in/onlinepaymentservice.aspx",
+        "https://www.niperkolkata.edu.in/contact.aspx",
+        "https://www.niperkolkata.edu.in/right-to-information.aspx"
+      ],
+      "sourceLimitations": [
+        "No separate NIPER Kolkata scholarship table beyond NIPER JEE 2026 financial assistance/stipend rules was found.",
+        "No separate NIPER Kolkata year-wise placement percentage, median salary table or audited placement report was found.",
+        "No official social-media profile link was found in the reviewed NIPER Kolkata source set."
+      ]
+    },
+    {
+      "id": "pp-savani-school-of-architecture",
+      "verifiedSources": [
+        "https://www.ppsu.ac.in/school-of-architecture-and-planning/",
+        "https://jacpcldce.ac.in/Archi.asp",
+        "https://www.ppsu.ac.in/pp-savani-university-fees-structure-2026-2027",
+        "https://www.ppsu.ac.in/all-types-of-scholarships-for-academic-year-2025-2026",
+        "https://www.ppsu.ac.in/placements/",
+        "https://www.ppsu.ac.in/hostel-facilities-fees-admission-procedure-events-and-more",
+        "https://www.ppsu.ac.in/library/",
+        "https://www.ppsu.ac.in/contactUs",
+        "https://ecoa.in/academic/public/Approved-Institution-UG-2026"
+      ],
+      "sourceLimitations": [
+        "B.Arch intake conflict is recorded: school page 40 seats, current 2026-27 fee page 20 seats.",
+        "No architecture-specific audited placement rate, salary table or graduate-outcome metric was found.",
+        "No official ranking position for the school was promoted."
+      ]
+    },
+    {
+      "id": "papni-school-of-architecture",
+      "verifiedSources": [
+        "https://papniarch.ac.in/",
+        "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/",
+        "https://papniarch.ac.in/accreditation/",
+        "https://papniarch.ac.in/campus/",
+        "https://papniarch.ac.in/contact-us/",
+        "https://ecoa.in/academic/public/Approved-Institution-UG-2026"
+      ],
+      "sourceLimitations": [
+        "No Papni-specific official fee table was found; generic B.Arch fee-range text on the official site is not published as the college's fee.",
+        "No Papni-specific scholarship schedule, hostel-fee table, placement percentage, salary table, recruiter list, ranking position or official social-media link was found.",
+        "The official accreditation page's detailed CoA intake text is for academic year 2021-2022; current COA directory identity is retained separately."
+      ]
+    },
+    {
+      "id": "pendekanti-law-college",
+      "verifiedSources": [
+        "https://www.plchyd.ac.in/",
+        "https://plchyd.ac.in/about-college.html",
+        "https://plchyd.ac.in/academics-courses-offered.html",
+        "https://catbplc2025.plchyd.ac.in/",
+        "https://catbplc2025.plchyd.ac.in/Downloads/Notification_2025-2026.pdf",
+        "https://plchyd.ac.in/facilities-computer-centre.html",
+        "https://plchyd.ac.in/facilities-library.html",
+        "https://plchyd.ac.in/facilities-legal-aid-cell.html",
+        "https://plchyd.ac.in/contact.html"
+      ],
+      "sourceLimitations": [
+        "No machine-readable full tuition table, scholarship schedule, hostel source, ranking position, placement salary/package/outcome metric or official social-media link was found.",
+        "The CAT-B admission notice PDF is image-based in local extraction; it is retained as an official admission/fee boundary without promoting unsupported fee amounts."
+      ]
+    }
+  ]
+}

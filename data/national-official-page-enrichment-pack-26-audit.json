@@ -1,0 +1,48 @@
+{
+  "status": "reviewed-official-source-audit",
+  "pack": 26,
+  "reviewedAt": "2026-07-31",
+  "nextReviewAt": "2027-01-31",
+  "institutionCount": 1,
+  "institutions": [
+    {
+      "id": "iim-kozhikode",
+      "name": "Indian Institute of Management Kozhikode",
+      "aisheCode": "U-1013",
+      "identityMatch": {
+        "status": "exact-high-confidence",
+        "signals": [
+          "exact-normalized-name-state",
+          "exact-official-website-host",
+          "official-government-aishe-code-confirmation"
+        ],
+        "canonicalIdentityPreserved": true
+      },
+      "officialHosts": [
+        "iimk.ac.in"
+      ],
+      "verifiedEvidence": {
+        "ownership": "The institution-owned website identifies Indian Institute of Management Kozhikode and publishes the IIMK Campus P.O., Kozhikode address and central telephone number.",
+        "programmes": "The official academic-programmes navigation publishes doctoral, postgraduate management, finance, liberal-studies, business-leadership, undergraduate and executive programme routes.",
+        "admissions": "Current institution-owned programme pages publish separate admission and selection routes. Volatile dates and thresholds are retained only as source navigation.",
+        "fees": "The official fees page is retained as programme-specific fee-source navigation. Numeric fee values are intentionally not copied into the durable record.",
+        "scholarships": "The institution publishes need-based financial assistance and separate programme or international scholarship guidance without creating a universal entitlement.",
+        "recognition": "The AISHE identity is U-1013, and the institution is treated as an Institute of National Importance under the Indian Institutes of Management statutory framework.",
+        "facilities": "Official infrastructure pages publish hostels, classrooms, auditoriums, library, campus networking, computing and laboratory resources, recreation, dining and student-support facilities.",
+        "contacts": "The institution-owned website publishes the campus address, main telephone and admissions contact route."
+      },
+      "publicationBoundaries": [
+        "No aggregator or secondary institution profile is used as claim evidence.",
+        "No intake, seats, copied numeric fees, cut-offs, ranking positions, placement rates, salaries, recruiter claims or outcomes are published.",
+        "Scholarship and financial-assistance eligibility, availability, conditions and values remain programme- and cycle-specific.",
+        "Admissions pages are cycle-specific and retained as navigation rather than durable deadline or threshold claims.",
+        "Programme-specific accreditation must be verified from a current institution-owned or official authority source before publication."
+      ],
+      "sourceExceptions": [
+        "The official website publishes current numeric fee and scholarship conditions, but those volatile values are excluded from the durable profile.",
+        "Placement and ranking material is not used for durable claims in this pack.",
+        "The BMS programme is new for the 2026-27 academic year; its current institution-owned page is retained and must be rechecked at the next review."
+      ]
+    }
+  ]
+}

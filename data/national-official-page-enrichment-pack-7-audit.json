@@ -1,0 +1,85 @@
+{
+  "auditId": "national-official-page-enrichment-pack-7",
+  "status": "protected-validation-passed",
+  "reviewedAt": "2026-07-11",
+  "validationRetriggeredAt": "2026-07-11",
+  "scope": {
+    "records": 2,
+    "existingCanonicalIdentitiesOnly": true,
+    "aisheRegistryIdentityCount": 71841,
+    "aisheOnlyPublicPages": 0,
+    "aisheOnlySitemapEntries": 0
+  },
+  "institutions": [
+    {
+      "id": "binod-bihari-mahto-koyalanchal-university",
+      "officialHost": "bbmku.ac.in",
+      "evidence": [
+        "programme families and regulations",
+        "2026 admissions and selection notices",
+        "official course-fee source",
+        "scholarship routes and 2026 E-Kalyan notice",
+        "UGC recognition and NAAC or IQAC resources",
+        "library, hostel, sports, health and accessibility facilities",
+        "contact"
+      ],
+      "sourceException": "Department pages contain intake values and the homepage contains numeric marketing claims; none were copied into Scholyn."
+    },
+    {
+      "id": "cluster-university-srinagar",
+      "officialHost": "cusrinagar.edu.in",
+      "evidence": [
+        "undergraduate, integrated, professional, postgraduate, education, engineering, research and skill programmes",
+        "2026 postgraduate admissions",
+        "official fee-source page",
+        "National Scholarship Portal route linked by the university",
+        "university Act and statutes",
+        "constituent-college academic, physical and technical infrastructure",
+        "contact directory"
+      ],
+      "sourceException": "The fee page includes older notifications and numeric values; Scholyn records only the official source route. No current NAAC grade or score is asserted."
+    }
+  ],
+  "generatedOutput": {
+    "synchronizedHead": "56b67f11056e8a95a9b62f9f9b9bc5881ba38f26",
+    "institutionSourceRecords": 1626,
+    "canonicalInstitutions": 1558,
+    "publicInstitutions": 1416,
+    "internalOnlyInstitutions": 142,
+    "duplicateSourceIdsMerged": 66,
+    "internalCourseCandidates": 139,
+    "rejectedCourseLabels": 164,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "protectedValidation": {
+    "validatedHeadBeforeAuditFinalization": "0f11fa6513bc5ceca7515629e6fcdbd38cb16c46",
+    "siteQuality": "success",
+    "seoBuild": "success",
+    "generatedOutputSynchronization": "success"
+  },
+  "publicationControls": {
+    "institutionOwnedOrOfficialAuthoritySourcesOnly": true,
+    "aggregatorsExcluded": true,
+    "unsupportedNumericClaimsExcluded": true,
+    "registryOnlyPublicationPrevented": true,
+    "nextReviewAt": "2027-01-11"
+  },
+  "activeSourceExceptions": [
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website was not reliably retrievable during the active review window; no secondary source substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "A complete retrievable institution-owned evidence package was unavailable during review; no secondary source substituted."
+    },
+    {
+      "institution": "Cooch Behar Panchanan Barma University",
+      "status": "deferred",
+      "reason": "Official programme, admission, fee, IQAC, facility and contact routes were retrievable, but a current dedicated scholarship source was not located. No inferred or secondary scholarship claim was substituted."
+    }
+  ]
+}

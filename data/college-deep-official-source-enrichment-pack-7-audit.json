@@ -1,0 +1,42 @@
+{
+  "status": "official-source-enriched",
+  "recordCount": 6,
+  "institutions": [
+    "autonomous-state-medical-college-gonda",
+    "autonomous-state-medical-college-hardoi",
+    "autonomous-state-medical-college-kaushambi",
+    "autonomous-state-medical-college-kushinagar",
+    "autonomous-state-medical-college-lakhimpur-kheri",
+    "autonomous-state-medical-college-pilibhit"
+  ],
+  "reviewedAt": "2026-08-01",
+  "nextReviewAt": "2027-02-01",
+  "sourcePolicy": {
+    "institutionOwnedClaimsOnly": true,
+    "governmentSourcesForVerificationOnly": true,
+    "thirdPartyClaimsUsed": false,
+    "brokenOfficialLinksNotUsedForClaims": true
+  },
+  "publicationBoundary": {
+    "officialWebsitePublished": true,
+    "programmePublished": true,
+    "admissionsPublished": true,
+    "facilitiesPublished": true,
+    "hostelPublished": true,
+    "contactPublished": true,
+    "feeSourcePublished": true,
+    "feeAmountsPublishedOnlyWhenOfficialSourceCarriesValues": true,
+    "scholarshipAmountPublished": false,
+    "rankingPublished": false,
+    "placementOutcomesPublished": false,
+    "salaryPackagesPublished": false,
+    "recruitersPublished": false,
+    "thirdPartySummariesPublished": false
+  },
+  "notes": [
+    "Gonda, Hardoi, Kushinagar and Lakhimpur Kheri fee values are copied from institution-owned fee PDFs/pages.",
+    "Kaushambi has an official fee-structure page but no extractable numeric fee table in the reviewed HTML content.",
+    "Pilibhit's fee-structure menu item resolved to a homepage anchor, so no fee source or amount is published.",
+    "No scholarship amount, placement outcome, salary, recruiter, cut-off, ranking or third-party profile claim is published."
+  ]
+}

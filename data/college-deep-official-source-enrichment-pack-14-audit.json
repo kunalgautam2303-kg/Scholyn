@@ -1,0 +1,189 @@
+{
+  "pack": "college-deep-official-source-enrichment-pack-14",
+  "recordCount": 10,
+  "reviewedAt": "2026-08-01",
+  "sourcePolicy": {
+    "allowedSources": [
+      "institution_official",
+      "official_authority"
+    ],
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "estimatedPlacementsUsed": false
+  },
+  "publicationBoundary": {
+    "unsupportedFeesPublished": false,
+    "unsupportedPlacementOutcomesPublished": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "notes": [
+      "Reviewed institution-owned websites, official government college domains, institution-hosted PDFs and official admission authority prospectuses only.",
+      "Fee amounts are published only where an official page, prospectus, fee table or rendered official PDF exposed the amount.",
+      "Placement and scholarship sections use visible source-limited notes where the reviewed official pages do not publish current outcome or award details."
+    ]
+  },
+  "records": [
+    {
+      "id": "government-medical-college-and-hospital-phulbani",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://gmchphulbani.odisha.gov.in/academic/courses-offered/",
+        "https://gmchphulbani.odisha.gov.in/students/admission/",
+        "https://gmchphulbani.odisha.gov.in/academic/course-fees-structure/",
+        "https://gmchphulbani.odisha.gov.in/students/scholarship/",
+        "https://gmchphulbani.odisha.gov.in/students/library/",
+        "https://gmchphulbani.odisha.gov.in/contact-us/"
+      ],
+      "sourceLimits": [
+        "No official placement or graduate-outcome metric was found.",
+        "The contact page publishes the campus address and emergency ambulance number but no standard college email on the reviewed page."
+      ]
+    },
+    {
+      "id": "government-medical-college-thiruvananthapuram",
+      "status": "official-source-enriched-with-official-nirf-outcomes",
+      "officialSources": [
+        "https://tmc.kerala.gov.in/updates/courses",
+        "https://tmc.kerala.gov.in/intake_capacity",
+        "https://tmc.kerala.gov.in/central_library",
+        "https://tmc.kerala.gov.in/nirf2026",
+        "https://tmc.kerala.gov.in/contactus",
+        "https://cee.kerala.gov.in/keam2026/pdf/Prospectus.pdf"
+      ],
+      "sourceLimits": [
+        "The Kerala CEE prospectus says Government/Aided College fees will be fixed by Government and published before CAP 2026; no college-specific 2026 fee table was found on the reviewed pages."
+      ]
+    },
+    {
+      "id": "government-medical-college-thrissur",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://gmctcr.kerala.gov.in/content?cid=4&title=Medical+Courses",
+        "https://gmctcr.kerala.gov.in/content?cid=10&title=Students+List+%2F+Intake",
+        "https://gmctcr.kerala.gov.in/content?cid=6&title=MBBS+Admissions+2025-26",
+        "https://gmctcr.kerala.gov.in/content?cid=5&title=PG+Admissions+2025-26",
+        "https://gmctcr.kerala.gov.in/content?cid=56&title=Curriculum+%26+Fees",
+        "https://gmctcr.kerala.gov.in/content?cid=20&title=Central+Library",
+        "https://gmctcr.kerala.gov.in/content?cid=21&title=Hostels+%26+Quarters",
+        "https://gmctcr.kerala.gov.in/contact"
+      ],
+      "sourceLimits": [
+        "Legacy mctsr.org host was not reachable; canonical gmctcr.kerala.gov.in was used.",
+        "Reviewed official pages publish intake and student information but not placement metrics."
+      ]
+    },
+    {
+      "id": "government-medical-college-anantnag",
+      "status": "official-source-enriched-with-fees-read-from-official-rendered-pdf",
+      "officialSources": [
+        "https://gmcanantnag.ac.in/Abouts/CollegeOverview",
+        "https://gmcanantnag.ac.in/Abouts/KnowTheCampus",
+        "https://gmcanantnag.ac.in/Academics/ProgrammesOffered",
+        "https://gmcanantnag.ac.in/Academics/IntakeCapacity",
+        "https://admissions.gmcanantnag.ac.in/Login.aspx",
+        "https://gmcanantnag.ac.in/PDFs/NewFEE%20STRUCTURE%20DETAILS.pdf",
+        "https://gmcanantnag.ac.in/Academics/Library",
+        "https://gmcanantnag.ac.in/Abouts/Contact"
+      ],
+      "sourceLimits": [
+        "Fee values were read from rendered official scanned PDF pages.",
+        "No official scholarship or placement outcome page was found."
+      ]
+    },
+    {
+      "id": "government-medical-college-ariyalur",
+      "status": "official-source-enriched-with-official-prospectus-fees",
+      "officialSources": [
+        "https://www.gmcariyalur.tn.gov.in/",
+        "https://www.gmcariyalur.tn.gov.in/?page_id=2388",
+        "https://www.gmcariyalur.tn.gov.in/wp-content/uploads/2025/08/MBBS-PROSPECTUS-2025-2026.pdf",
+        "https://www.gmcariyalur.tn.gov.in/?page_id=1695",
+        "https://www.gmcariyalur.tn.gov.in/?page_id=1693",
+        "https://www.gmcariyalur.tn.gov.in/?page_id=29"
+      ],
+      "sourceLimits": [
+        "The college website required TLS bypass during review because of a certificate-chain issue.",
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-medical-college-azamgarh",
+      "status": "official-source-enriched-with-fee-link-boundary",
+      "officialSources": [
+        "https://gmcazamgarh.com/",
+        "https://gmcazamgarh.com/mbbs.html",
+        "https://gmcazamgarh.com/nursing.html",
+        "https://gmcazamgarh.com/student-notice.html",
+        "https://gmcazamgarh.com/Central%20library.html",
+        "https://gmcazamgarh.com/departments.html",
+        "https://gmcazamgarh.com/contact-us.html"
+      ],
+      "sourceLimits": [
+        "The official student-notice page lists a UG/PG fee-structure order, but the linked PDF returned 404 during review.",
+        "No official current scholarship PDF or placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-medical-college-badaun",
+      "status": "official-source-enriched-with-fees-read-from-official-rendered-pdf",
+      "officialSources": [
+        "https://www.gmcbadaunup.com/courses-mbbs.aspx",
+        "https://www.gmcbadaunup.com/admission-rules.aspx",
+        "https://www.gmcbadaunup.com/Fee-stupid-structure.aspx",
+        "https://www.gmcbadaunup.com/Slider/186556431.pdf",
+        "https://www.gmcbadaunup.com/scholarship.aspx",
+        "https://www.gmcbadaunup.com/infrastructure.aspx",
+        "https://www.gmcbadaunup.com/Contact-Us.aspx"
+      ],
+      "sourceLimits": [
+        "MBBS fee values were read from the rendered official scanned PDF.",
+        "The contact page exposes a phone number and address; the email is obfuscated on-page and was not inferred."
+      ]
+    },
+    {
+      "id": "government-medical-college-baramati",
+      "status": "official-source-enriched-with-official-brochure-fees",
+      "officialSources": [
+        "https://gmcbaramati.org/courses-offered",
+        "https://gmcbaramati.org/admission",
+        "https://gmcbaramati.org/brcp/whatsnew/whatsnew_31_07_2025_01_29_16_ADMISSION%20PROFORMA%20ACADEMIC%20YEAR%202025-26%20(1).pdf",
+        "https://gmcbaramati.org/brcp/library/library_07_02_2025_06_34_03_Library%20Data%20for%20College%20Website%20(1).pdf",
+        "https://gmcbaramati.org/contactus"
+      ],
+      "sourceLimits": [
+        "The official courses page table was empty during review; the institution-hosted MBBS admission brochure and footer were used for intake and facilities.",
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-medical-college-baramulla",
+      "status": "official-source-enriched-with-fee-scholarship-and-placement-boundaries",
+      "officialSources": [
+        "https://gmcbaramulla.ac.in/aboutus/collegeoverview",
+        "https://gmcbaramulla.ac.in/academics/programs",
+        "https://gmcbaramulla.ac.in/academics/intakecapacity",
+        "https://gmcbaramulla.ac.in/academics/library",
+        "https://gmcbaramulla.ac.in/nmcinfo"
+      ],
+      "sourceLimits": [
+        "Legacy gmcbaramulla.com was not used because the current official .ac.in host is reachable and authoritative.",
+        "Reviewed official pages did not publish current fee amounts, scholarship details or placement metrics."
+      ]
+    },
+    {
+      "id": "government-medical-college-chandrapur",
+      "status": "official-source-enriched-with-fees-read-from-official-rendered-pdf",
+      "officialSources": [
+        "https://gmcchandrapur.org/about_college.php",
+        "https://gmcchandrapur.org/UG_admission.php",
+        "https://gmcchandrapur.org/uploads/documents/28.pdf",
+        "https://gmcchandrapur.org/library.php",
+        "https://gmcchandrapur.org/hostel.php",
+        "https://gmcchandrapur.org/contact.php"
+      ],
+      "sourceLimits": [
+        "MBBS fee values were read from the rendered official scanned PDF.",
+        "No official placement outcome metric was found."
+      ]
+    }
+  ]
+}

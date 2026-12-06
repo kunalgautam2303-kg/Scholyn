@@ -1,0 +1,47 @@
+{
+  "status": "reviewed-official-source-audit",
+  "pack": 25,
+  "reviewedAt": "2026-07-13",
+  "nextReviewAt": "2027-01-13",
+  "institutionCount": 1,
+  "institutions": [
+    {
+      "id": "iim-kashipur",
+      "name": "Indian Institute of Management Kashipur",
+      "aisheCode": "U-1009",
+      "identityMatch": {
+        "status": "exact-high-confidence",
+        "signals": [
+          "exact-normalized-name-state",
+          "exact-official-website-host"
+        ],
+        "canonicalIdentityPreserved": true
+      },
+      "officialHosts": [
+        "iimkashipur.ac.in"
+      ],
+      "verifiedEvidence": {
+        "ownership": "The institution-owned website identifies Indian Institute of Management Kashipur and publishes its Kundeshwari campus address and official contact channels.",
+        "programmes": "The official academic navigation publishes MBA, MBA Analytics, Executive MBA, Executive MBA in Analytics, PhD and Executive PhD routes.",
+        "admissions": "The institution-owned programme pages publish current 2026 MBA and MBA Analytics admission routes and separate executive and doctoral admission guidance.",
+        "fees": "The MBA programme page is retained as current official fee-source navigation only. No numeric fee value is copied into the durable record.",
+        "scholarships": "The current MBA Analytics admission page and the 2024-25 annual report publish programme-specific scholarship, financial-assistance and education-loan guidance without creating a universal entitlement.",
+        "accreditation": "The official institution performance-review report publishes the IIM Act and Regulations governance basis. No programme-specific accreditation or ranking inference is made.",
+        "facilities": "Official campus and student-support pages publish learning, residential, academic, digital, sports, recreation, wellness, medical, student-activity and research facilities.",
+        "contacts": "The official contact page publishes the Kundeshwari address, main telephone numbers and an institution-owned admissions email."
+      },
+      "publicationBoundaries": [
+        "No aggregator or secondary institution profile is used as evidence.",
+        "No intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes are published.",
+        "Placement reports, recruiter material, ranking statements and promotional success figures are deliberately excluded from durable claims.",
+        "Scholarship and financial-assistance eligibility, availability, conditions and values remain programme- and cycle-specific.",
+        "Programme-specific recognition or accreditation must be rechecked against a current institution-owned or official authority source before publication."
+      ],
+      "sourceExceptions": [
+        "The official programme pages publish numeric fees and scholarship terms, but those volatile values are intentionally excluded from the durable Scholyn record.",
+        "Current admission pages are cycle-specific and retained as navigation rather than permanent deadline or selection claims.",
+        "The official performance-review and annual-report documents are used only for durable governance and financial-assistance context; rankings, placements, salaries and outcomes are excluded."
+      ]
+    }
+  ]
+}

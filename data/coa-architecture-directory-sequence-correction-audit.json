@@ -1,0 +1,38 @@
+{
+  "status": "corrected-pending-release",
+  "reviewedAt": "2026-07-10",
+  "officialSource": {
+    "authority": "Council of Architecture",
+    "directoryUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+    "directoryLastUpdated": "2026-07-09",
+    "regulatorUrl": "https://www.coa.gov.in/"
+  },
+  "finding": "Manual COA pack continuation introduced code-to-institution mapping errors in packs 2 and 3. Several records did not correspond to the institution displayed against the same COA code in the current official undergraduate directory.",
+  "rootCause": [
+    "Pack rows were manually transcribed without retaining the official directory serial as a primary sequence control.",
+    "The continuation boundary was inferred from a stale or misaligned list instead of an audited serial range.",
+    "Record-count and uniqueness tests could pass while a unique COA code was attached to the wrong institution identity."
+  ],
+  "correctionScope": {
+    "pack2": "Rebuild from official directory serials 41 through 81, excluding serial 65 / KA02A because the campus is in Dubai and Scholyn's current registry scope is India-only.",
+    "pack3": "Rebuild from official directory serials 82 through 121.",
+    "pack4": "Add official directory serials 122 through 161.",
+    "recordsPerPack": 40,
+    "totalControlledRecordsAcrossPacks1To4": 160
+  },
+  "engineeringControls": [
+    "Store compact audited seed rows with directory serial, COA code, institution name, city, state and affiliation key.",
+    "Materialize source-limited institution JSON and pack audits deterministically before validation.",
+    "Commit materialized pack and audit outputs through the generated-output synchronization workflow.",
+    "Validate exact serial ranges, documented exclusions, state distributions, 160 unique COA codes and 160 unique Scholyn IDs.",
+    "Keep runtime fallback coverage aligned with packs 1 through 4.",
+    "Treat the COA institution code plus official directory serial as the source identity; do not infer identity from institution name alone."
+  ],
+  "publicationControls": [
+    "No current approval-status claim is published from these discovery records.",
+    "Approval period and intake displayed by the regulator directory are omitted until dated re-verification policy is implemented.",
+    "Fees, admission rules, rankings, placements and institution websites require institution-level official verification.",
+    "All records remain reviewStatus=source-limited and officialWebsiteVerificationStatus=pending."
+  ],
+  "releaseGate": "Merge only after deterministic materialization, institution validation, generated-master synchronization, full SEO build, crawl validation, site validation, JavaScript syntax validation and all automated tests pass."
+}

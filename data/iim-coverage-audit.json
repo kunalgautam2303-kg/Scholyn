@@ -1,0 +1,45 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-08",
+  "coverageType": "iim-registry",
+  "targetCountReference": "21 IIMs used as the current working registry target; periodically check against official Ministry of Education/IIM Act/IIM Council sources.",
+  "coverageRule": "IIM records can be publicly indexable under Scholyn's index-first SEO rule for universities and institutes, but they remain source-limited internally until course, admission, fee and placement-source details are verified.",
+  "sourceFiles": [
+    "data/archive/institution-batches/institution-overrides-institutes-batch-9.json",
+    "data/archive/institution-batches/institution-overrides-institutes-batch-10.json",
+    "data/archive/institution-batches/institution-overrides-institutes-batch-11.json"
+  ],
+  "coveredRegistryIds": [
+    "iim-ahmedabad",
+    "iim-bangalore",
+    "iim-calcutta",
+    "iim-lucknow",
+    "iim-indore",
+    "iim-kozhikode",
+    "iim-shillong",
+    "iim-rohtak",
+    "iim-ranchi",
+    "iim-raipur",
+    "iim-tiruchirappalli",
+    "iim-udaipur",
+    "iim-kashipur",
+    "iim-nagpur",
+    "iim-amritsar",
+    "iim-bodh-gaya",
+    "iim-sambalpur",
+    "iim-sirmaur",
+    "iim-visakhapatnam",
+    "iim-jammu",
+    "iim-mumbai"
+  ],
+  "registryCount": 21,
+  "publicationStatus": "registry complete, index-first publication allowed, details still pending enrichment",
+  "nextVerificationWork": [
+    "Cross-check all IIM records against official Ministry of Education/IIM Act/IIM Council sources.",
+    "Attach official PGP/MBA, doctoral, executive and integrated programme pages for each IIM.",
+    "Attach official fee/prospectus/admission links for each programme family.",
+    "Add CAT, GMAT/GRE, IPMAT/JIPMAT and institute-specific admission context where applicable.",
+    "Attach official placement report/source context with year and cohort where available.",
+    "Move records from source-limited to approved after official details are complete."
+  ]
+}

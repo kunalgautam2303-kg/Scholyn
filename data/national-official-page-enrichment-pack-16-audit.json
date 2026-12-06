@@ -1,0 +1,44 @@
+{
+  "status": "reviewed-official-source-enrichment",
+  "pack": 16,
+  "reviewedAt": "2026-07-12",
+  "nextReviewAt": "2027-01-12",
+  "recordCount": 1,
+  "institutions": [
+    {
+      "id": "gujarat-maritime-university",
+      "name": "Gujarat Maritime University",
+      "identityMatch": "exact-normalized-name-state-and-official-host",
+      "officialHosts": [
+        "gmu.edu.in",
+        "gmu.servergi.com"
+      ],
+      "officialEvidence": {
+        "ownership": "The institution-owned website identifies Gujarat Maritime University, publishes its structure, promoting-organization context, Acts, mandatory disclosures, UGC material and official contacts.",
+        "programmes": "Institution-owned academic pages list LL.M. maritime and international-trade-law programmes, MBA maritime-management pathways, doctoral routes and executive programmes where currently notified.",
+        "admissions": "The university publishes a 2026 admission notification, admission-brochure route and an institution-linked application system.",
+        "fees": "The current admission brochure and programme pages are retained as fee-source navigation; no numeric fee values are copied into the durable record.",
+        "scholarshipsAndSupport": "Applicants are directed to current university notices, admission material and applicable government portals. No unsupported universal scholarship entitlement is asserted.",
+        "statutoryAndQuality": "The institution-owned site publishes Acts and Notifications, mandatory disclosures, UGC application material, governing bodies, committees and IQAC routes.",
+        "facilities": "Institution-owned pages expose the transitory campus, library-resource route, hostel, banking, healthcare, student-support and research-centre information.",
+        "contacts": "The institution-owned contact page publishes the Gandhinagar campus address, university email, telephone and admission-query routes."
+      },
+      "publicationBoundary": {
+        "aggregatorsUsed": false,
+        "aisheOnlyEntityCreated": false,
+        "unsupportedNumericClaimsAdded": false,
+        "excludedClaims": [
+          "intake",
+          "seats",
+          "numeric fees",
+          "cut-offs",
+          "rankings",
+          "placement rates",
+          "salaries",
+          "outcomes"
+        ]
+      },
+      "sourceException": "The official site exposes placement and recruiter material and routes applicants through an institution-linked ERP host. Volatile placement claims were excluded, and the ERP host is used only as an application route rather than independent institutional evidence. A universal scholarship page was not confirmed."
+    }
+  ]
+}

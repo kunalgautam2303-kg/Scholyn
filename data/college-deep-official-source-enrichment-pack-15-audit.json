@@ -1,0 +1,177 @@
+{
+  "pack": "college-deep-official-source-enrichment-pack-15",
+  "recordCount": 10,
+  "reviewedAt": "2026-08-01",
+  "sourcePolicy": {
+    "allowedSources": [
+      "institution_official",
+      "government_portal",
+      "official_authority"
+    ],
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "estimatedPlacementsUsed": false
+  },
+  "publicationBoundary": {
+    "unsupportedFeesPublished": false,
+    "unsupportedPlacementOutcomesPublished": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "notes": [
+      "Reviewed institution-owned websites, official government portals, institution-hosted PDFs, state-admission authority material and NMC official sources only.",
+      "Fee amounts are published only where a reviewed official page, PDF, student list or NMC/state authority document exposed the amount.",
+      "Placement and scholarship sections use visible source-limited notes where the reviewed official pages do not publish current outcome or award details."
+    ]
+  },
+  "records": [
+    {
+      "id": "government-medical-college-chittorgarh",
+      "status": "official-source-enriched-with-fee-placement-boundary",
+      "officialSources": [
+        "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/home/dptHome",
+        "https://medicalportal.rajasthan.gov.in/webapi/PublicPortal/DepartmentWebsite/GetDepartmentDetailByDptCode?dptCode=501&isOtherDept=false",
+        "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcchittorg",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Rajasthan fee route was exposed in the government menu but did not return amount data during review.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-dindigul",
+      "status": "official-source-enriched-with-fee-amount-boundary",
+      "officialSources": [
+        "https://www.gmcdindigul.tn.gov.in/",
+        "https://www.gmcdindigul.tn.gov.in/?page_id=1386",
+        "https://www.gmcdindigul.tn.gov.in/?page_id=1418",
+        "https://www.gmcdindigul.tn.gov.in/?page_id=1629",
+        "https://www.gmcdindigul.tn.gov.in/?page_id=1399",
+        "https://www.gmcdindigul.tn.gov.in/?page_id=29",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Official college fee page points to university fee navigation but did not publish Dindigul-specific fee amounts.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-dungarpur",
+      "status": "official-source-enriched-with-fee-placement-boundary",
+      "officialSources": [
+        "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/home/dptHome",
+        "https://medicalportal.rajasthan.gov.in/webapi/PublicPortal/DepartmentWebsite/GetDepartmentDetailByDptCode?dptCode=492&isOtherDept=false",
+        "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcdun",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Rajasthan fee route was exposed in the government menu but did not return amount data during review.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-eluru",
+      "status": "official-source-enriched-with-official-fee-pdf",
+      "officialSources": [
+        "https://gmceluru-ap-gov.com/",
+        "https://gmceluru-ap-gov.com/admissions/",
+        "https://gmceluru-ap-gov.com/wp-content/uploads/2025/08/GMC-ELURU-FEE-STRUCTURE.pdf",
+        "https://gmceluru-ap-gov.com/contact-us/",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Some linked official PDFs returned HTML error content during local download and were not used for extracted claims.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-ernakulam",
+      "status": "official-source-enriched-with-official-mbbs-pg-fees",
+      "officialSources": [
+        "https://www.cmccochin.org/academics/",
+        "https://cmccochin.org/mbbs-admission-2021/",
+        "https://cmccochin.org/pg-admission-2025/",
+        "https://cmccochin.org/departments/",
+        "https://cmccochin.org/contact-us/",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Specialty-wise PG intake was not found on reviewed official pages.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-handwara",
+      "status": "official-source-enriched-with-student-list-fee",
+      "officialSources": [
+        "https://www.gmchandwara.co.in/",
+        "https://www.gmchandwara.co.in/pdf/LIST%20OF%20STUDENTS%20MBBS%202025-26,%20GMC%20HANDWARA.pdf",
+        "https://www.gmchandwara.co.in/pdf/Fee%20structure%20MBBS%20GMCH.compressed.pdf",
+        "https://www.gmchandwara.co.in/Library.php",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Fee-structure PDF text extraction was unreliable; admitted-student list fee column was used.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-haridwar",
+      "status": "official-source-enriched-with-official-fee-page",
+      "officialSources": [
+        "https://gmcharidwar.com/",
+        "https://gmcharidwar.com/mbbs-courses-details",
+        "https://gmcharidwar.com/contact-us",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Contact page phone differs from top-bar phone; top-bar phone is used as primary.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-idukki",
+      "status": "official-source-enriched-with-official-fee-pdf-and-scholarship-note",
+      "officialSources": [
+        "http://www.gmci.in/",
+        "http://www.gmci.in/download/2025-adm/1.%20Instruction%20to%20candidates%20for%20MBBS%20admission%20process%20at%20GMC%20Idukki.pdf",
+        "http://www.gmci.in/download/2025-adm/2.%20Fee%20Details%20new.pdf",
+        "https://health.kerala.gov.in/assets/backend/uploads/publicrelation/1774592253_69c620fddc70b.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "HTTPS timed out during local review; official gmci.in content was reachable over HTTP.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-jalgaon",
+      "status": "official-source-enriched-with-official-brochure-fees",
+      "officialSources": [
+        "https://www.gmcjalgaon.org/",
+        "https://www.gmcjalgaon.org/ug-admission.php",
+        "https://www.gmcjalgaon.org/assets/pdf/admission-broucher/MBBS-admission-brouchure-2025-26-college.pdf",
+        "https://www.gmcjalgaon.org/contact.html",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Admission page links are JavaScript flipbook entries; the official PDF paths were extracted from page markup.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-jayashankar-bhupalpally",
+      "status": "official-source-enriched-with-official-guideline-fees",
+      "officialSources": [
+        "https://www.gmcbhpl.com/",
+        "https://www.gmcbhpl.com/gmc_bhpl.html",
+        "https://www.gmcbhpl.com/admissions.html",
+        "https://www.gmcbhpl.com/assets/images/pdf/GMC-BHPL%20_MBBS-ADMISSION-GUIDELINES-2023-24.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Official page prints email ending gmail.co; the record preserves official text and does not infer a correction.",
+        "No official scholarship or placement metrics were found."
+      ]
+    }
+  ]
+}

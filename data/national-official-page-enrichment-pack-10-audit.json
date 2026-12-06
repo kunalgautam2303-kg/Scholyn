@@ -1,0 +1,86 @@
+{
+  "auditId": "national-official-page-enrichment-pack-10",
+  "status": "protected-validation-passed-before-documentation-sync",
+  "reviewedAt": "2026-07-12",
+  "scope": {
+    "records": 1,
+    "existingCanonicalIdentitiesOnly": true,
+    "aisheRegistryIdentityCount": 71841,
+    "aisheOnlyPublicPages": 0,
+    "aisheOnlySitemapEntries": 0
+  },
+  "institutions": [
+    {
+      "id": "flame-university",
+      "officialHosts": [
+        "flame.edu.in",
+        "iqac.flame.edu.in"
+      ],
+      "evidence": [
+        "current 2026-27 admissions route",
+        "undergraduate, postgraduate, doctoral and immersion programme routes",
+        "official fee-structure navigation without copied numeric fees",
+        "scholarship and financial-aid routes",
+        "accreditation, IQAC and statutory evidence routes",
+        "infrastructure and student-facility routes",
+        "current institution contact channels"
+      ],
+      "sourceException": "Only institution-owned FLAME University and IQAC routes were used. No intake, seats, numeric fees, cut-offs, rankings, placement rates, salaries or outcomes were copied or inferred."
+    }
+  ],
+  "generatedOutput": {
+    "validatedHeadBeforeAuditFinalization": "fdafd75bd84ca632f318349596c9b347f7079867",
+    "institutionSourceRecords": 1630,
+    "canonicalInstitutions": 1558,
+    "publicInstitutions": 1416,
+    "internalOnlyInstitutions": 142,
+    "duplicateSourceIdsMerged": 70,
+    "internalCourseCandidates": 143,
+    "rejectedCourseLabels": 186,
+    "priorityP0": 2,
+    "priorityP1": 10,
+    "priorityP2": 22,
+    "priorityP3": 109,
+    "namedCourseCandidates": 114,
+    "degreeFamilyCandidates": 20,
+    "combinedDegreeFamilyCandidates": 9,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "protectedValidation": {
+    "validatedHeadBeforeAuditFinalization": "fdafd75bd84ca632f318349596c9b347f7079867",
+    "siteQuality": "success",
+    "seoBuild": "success",
+    "generatedOutputSynchronization": "success",
+    "finalHeadRevalidationRequired": true
+  },
+  "publicationControls": {
+    "institutionOwnedSourcesOnly": true,
+    "aggregatorsExcluded": true,
+    "unsupportedNumericClaimsExcluded": true,
+    "registryOnlyPublicationPrevented": true,
+    "nextReviewAt": "2027-01-11"
+  },
+  "activeSourceExceptions": [
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website was not reliably retrievable; no secondary source substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "A complete retrievable institution-owned evidence package remained unavailable; no secondary source substituted."
+    },
+    {
+      "institution": "Cooch Behar Panchanan Barma University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship source was not located on the official site; no inferred or secondary claim substituted."
+    },
+    {
+      "institution": "Dr. Rajendra Prasad National Law University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship or student-aid source was not located on the official site; no inferred or secondary claim substituted."
+    }
+  ]
+}

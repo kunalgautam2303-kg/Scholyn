@@ -1,0 +1,29 @@
+{
+  "status": "active",
+  "lastReviewed": "2026-07-08",
+  "coverageType": "iiser-registry",
+  "targetCountReference": "7 IISERs used as the current working registry target; periodically check against official IISER admission/system and Ministry of Education sources.",
+  "coverageRule": "IISER records can be publicly indexable under Scholyn's index-first SEO rule for universities and institutes, but they remain source-limited internally until official course, admission, fee and placement/source-context details are verified.",
+  "sourceFiles": [
+    "data/archive/institution-batches/institution-overrides-institutes-batch-12.json"
+  ],
+  "coveredRegistryIds": [
+    "iiser-kolkata",
+    "iiser-pune",
+    "iiser-mohali",
+    "iiser-bhopal",
+    "iiser-thiruvananthapuram",
+    "iiser-tirupati",
+    "iiser-berhampur"
+  ],
+  "registryCount": 7,
+  "publicationStatus": "registry complete, index-first publication allowed, details still pending enrichment",
+  "nextVerificationWork": [
+    "Cross-check all IISER records against official IISER admission/system and Ministry of Education sources.",
+    "Attach official BS-MS/BS/Integrated/PhD programme pages for each IISER.",
+    "Attach official fee/prospectus/admission links for each programme family.",
+    "Add IAT, IISER admission process and JEE Advanced route context where applicable.",
+    "Attach official placement or outcome/source context where available.",
+    "Move records from source-limited to approved after official details are complete."
+  ]
+}

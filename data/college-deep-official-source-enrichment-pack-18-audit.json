@@ -1,0 +1,177 @@
+{
+  "audit": "college-deep-official-source-enrichment-pack-18",
+  "recordCount": 10,
+  "lastVerifiedAt": "2026-08-01",
+  "sourcePolicy": {
+    "officialSourcesOnly": true,
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "visualReviewUsedForScannedOfficialPdfs": true
+  },
+  "publicationBoundary": {
+    "unsupportedPlacementOutcomesPublished": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "notes": [
+      "Scholarship and placement sections remain source-limited where reviewed official pages did not publish scheme-level or outcome metrics.",
+      "Scanned official fee PDFs were visually inspected only when text extraction returned blank or near-blank output.",
+      "No non-official portal data was used."
+    ]
+  },
+  "records": [
+    {
+      "id": "government-medical-college-rajamahendravaram",
+      "status": "official-source-enriched",
+      "officialSources": [
+        "https://gmcrajamahendravaram.ap.gov.in/",
+        "https://gmcrajamahendravaram.ap.gov.in/ugadmission.aspx",
+        "https://gmcrajamahendravaram.ap.gov.in/theme/images/principal/uga.pdf",
+        "https://gmcrajamahendravaram.ap.gov.in/theme/images/principal/pga.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Official scholarship and placement metrics were not found.",
+        "PG specialty-wise intake was not found."
+      ]
+    },
+    {
+      "id": "government-medical-college-ramagundam",
+      "status": "official-source-enriched",
+      "officialSources": [
+        "https://www.gmcramagundam.in/",
+        "https://www.gmcramagundam.in/?page=9",
+        "https://www.gmcramagundam.in/_GALLERY_/1753783876_Admission%20Guidlines%202025-26..docx",
+        "https://www.gmcramagundam.in/_GALLERY_/1765868018_PG%20Admission%20Guidelines%202025-26.pdf",
+        "https://www.knruhs.telangana.gov.in/affiliated-colleges/",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "PG specialty-wise intake was not found.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-ramanathapuram",
+      "status": "official-source-enriched-with-nmc-and-tn-prospectus",
+      "officialSources": [
+        "https://www.gmcramnad.tn.gov.in/",
+        "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcram",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Generated college domain did not resolve during local review.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-ratlam",
+      "status": "official-source-enriched-with-scanned-official-fee-pdfs",
+      "officialSources": [
+        "https://www.gmcratlam.org/",
+        "https://gmcratlam.org/uploads/1118.pdf",
+        "https://gmcratlam.org/uploads/1204.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Official HTML pages served a placeholder/error page locally; official-domain PDFs were readable visually.",
+        "No official scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-satna",
+      "status": "official-source-enriched",
+      "officialSources": [
+        "https://www.gmcsatna.mp.gov.in/",
+        "https://www.gmcsatna.mp.gov.in/under-graduate-mbbs",
+        "https://www.gmcsatna.mp.gov.in/admission",
+        "https://www.gmcsatna.mp.gov.in/fees-structure",
+        "https://www.gmcsatna.mp.gov.in/scholarships",
+        "https://www.gmcsatna.mp.gov.in/hostel-facility",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Scholarships page exists but did not publish scheme-level details.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-siddipet",
+      "status": "official-source-enriched",
+      "officialSources": [
+        "https://www.gmcsiddipet.org/",
+        "https://gmcsiddipet.org/wp-content/uploads/2025/09/UG-Admissions-2025-26-v3.pdf",
+        "https://gmcsiddipet.org/wp-content/uploads/2026/01/BSc-AHS-Admissions-2025-26-final.pdf",
+        "https://gmcsiddipet.org/wp-content/uploads/2025/11/GMC-Siddipet-PG-admissions-2025-26.pdf",
+        "https://gmcsiddipet.org/wp-content/uploads/2026/03/GMC-SDPT-Stipend-FY-2024-25001.pdf",
+        "https://www.knruhs.telangana.gov.in/affiliated-colleges/",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "PG specialty-wise intake was not found.",
+        "Dedicated scholarship scheme details were not found."
+      ]
+    },
+    {
+      "id": "government-medical-college-the-nilgiris",
+      "status": "official-source-enriched",
+      "officialSources": [
+        "https://www.gmchnilgiris.ac.in/",
+        "https://gmchnilgiris.ac.in/page/coures-offered",
+        "https://gmchnilgiris.ac.in/page/admission-process",
+        "https://gmchnilgiris.ac.in/page/fee-structure",
+        "https://gmchnilgiris.ac.in/assets/images/fees/Fees%202025-26.pdf",
+        "https://gmchnilgiris.ac.in/page/hostel",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "DGNM duration/intake were not published on the reviewed official courses page.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-tiruppur",
+      "status": "official-source-enriched-with-nmc-and-tn-prospectus",
+      "officialSources": [
+        "https://www.gmctiruppur.tn.gov.in/",
+        "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmctir",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Generated college domain did not resolve during local review.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-udhampur",
+      "status": "official-source-enriched",
+      "officialSources": [
+        "https://gmcudhampur.in/",
+        "https://gmcudhampur.in/pdf/MBBS%20Admission%20committee%20and%20Nodal%20officer%20.compressed.pdf",
+        "https://gmcudhampur.in/pdf/induction%20ceremony%20of%20MBBS%20batch%202025-26.pdf",
+        "https://gmcudhampur.in/stipend.php",
+        "https://gmcudhampur.in/library.php",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Current official hostel-fee amount was not found.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-virudhunagar",
+      "status": "official-source-enriched-with-nmc-and-tn-prospectus",
+      "officialSources": [
+        "https://www.gmcvirudhunagar.tn.gov.in/",
+        "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcvir",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Generated college domain did not resolve during local review.",
+        "No official placement metrics were found."
+      ]
+    }
+  ]
+}

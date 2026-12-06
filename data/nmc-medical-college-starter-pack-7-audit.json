@@ -1,0 +1,60 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-7.json",
+  "recordCount": 40,
+  "stateCounts": {
+    "Tamil Nadu": 15,
+    "Gujarat": 15,
+    "Uttar Pradesh": 10
+  },
+  "sources": [
+    {
+      "authority": "Selection Committee, Directorate of Medical Education and Research, Government of Tamil Nadu",
+      "url": "https://tnmedicalselection.net/",
+      "role": "state medical-education and counselling discovery source"
+    },
+    {
+      "authority": "Admission Committee for Professional Medical Educational Courses, Government of Gujarat",
+      "url": "https://www.medadmgujarat.org/",
+      "role": "state medical admission and institution discovery source"
+    },
+    {
+      "authority": "Directorate General of Medical Education and Training, Government of Uttar Pradesh",
+      "url": "https://dgme.up.gov.in/",
+      "role": "state medical-education institution discovery source"
+    },
+    {
+      "authority": "National Medical Commission",
+      "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "role": "required regulator re-verification source"
+    }
+  ],
+  "publicationControls": {
+    "indexFirstDiscovery": true,
+    "reviewStatus": "source-limited",
+    "officialInstitutionWebsiteRequiredForEnrichment": true,
+    "nmcRecognitionVerificationRequired": true,
+    "programmeAndIntakeVerificationRequired": true,
+    "feeAndCounsellingVerificationRequired": true
+  },
+  "omittedClaims": [
+    "recognition status",
+    "approved intake or seat count",
+    "fees",
+    "bond or stipend",
+    "attached hospital capacity",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ],
+  "qualityChecks": [
+    "exactly 40 unique record IDs",
+    "15 Tamil Nadu, 15 Gujarat and 10 Uttar Pradesh records",
+    "no unverified officialWebsite field",
+    "NMC regulator source present on every record",
+    "volatile claims prohibited by automated tests",
+    "canonical public names checked across medical packs 1 through 7",
+    "detail fallback loads medical packs 1 through 7"
+  ]
+}

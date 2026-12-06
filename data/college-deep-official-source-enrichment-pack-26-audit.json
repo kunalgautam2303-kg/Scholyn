@@ -1,0 +1,74 @@
+{
+  "pack": 26,
+  "status": "programmes-and-fees-priority-enrichment",
+  "lastReviewed": "2026-08-13",
+  "nextReviewAt": "2027-02-13",
+  "recordCount": 2,
+  "sourceDiscovery": {
+    "script": "scripts/discover-programme-fee-official-sources.mjs",
+    "discoveryOutput": "data/staging/institutions/programme-fee-official-discovery.json",
+    "categoryFilter": "COA Architecture",
+    "recordsScanned": 40,
+    "programmePagesFound": 31,
+    "feePagesFound": 16,
+    "feeAmountsDetected": 7,
+    "promotedAfterManualOfficialReview": 2
+  },
+  "priorityFields": [
+    "programs",
+    "feeSource",
+    "admissionProfile.feeStructure"
+  ],
+  "sourcePolicy": {
+    "officialSourcesOnly": true,
+    "institutionOwnedPagesAllowed": true,
+    "officialAdmissionAuthoritySourcesAllowed": true,
+    "officialRegulatorSourcesAllowed": true,
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "genericCareerGuideFeeRangesUsed": false,
+    "unsupportedProgrammeClaimsUsed": false,
+    "crawlerFindingsRequireManualPromotion": true
+  },
+  "publicationBoundary": {
+    "studentFacingRegistryLabelsRemoved": true,
+    "sourceLimitedFieldsRemainOnlyWhereOfficialSourcesDidNotPublishValues": true,
+    "programmeAndFeePrioritySatisfiedForPackRecords": true
+  },
+  "records": [
+    {
+      "id": "yashoda-college-of-architecture-satara",
+      "officialSources": [
+        "https://www.ycoa.org.in/admission",
+        "https://www.ycoa.org.in/fra-fee-approved",
+        "https://www.coa.gov.in/",
+        "https://www.dtemaharashtra.gov.in/"
+      ],
+      "programmeBoundary": "B. Architecture duration, eligibility and entrance route plus Diploma in Interior Design are promoted from the official admission and fee page.",
+      "feeBoundary": "B. Architecture, Diploma in Interior Design and hostel fee rows are promoted from the official 2025-26 fee table.",
+      "remainingSourceLimits": [
+        "Interim fees remain subject to Fee Regulating Authority fixation.",
+        "Excluded fee heads remain excluded exactly as stated by the official page."
+      ]
+    },
+    {
+      "id": "st-andrews-college-of-architecture-and-planning",
+      "officialSources": [
+        "https://saca.edu.in/",
+        "https://saca.edu.in/courses/",
+        "https://www.coa.gov.in/"
+      ],
+      "programmeBoundary": "B.Arch programme and eligibility are promoted from the official homepage/FAQ.",
+      "feeBoundary": "B.Arch INR 1,56,528 per annum is promoted from the official homepage FAQ, not from the inconsistent B.Tech-labelled course-page sentence.",
+      "remainingSourceLimits": [
+        "B.Arch duration and hostel fee were not found in reviewed official source text.",
+        "Marketing placement claims are not promoted as audited outcomes."
+      ]
+    }
+  ],
+  "sourceLimitedBoundary": {
+    "recordsWithoutOfficialProgrammeData": 0,
+    "recordsWithoutOfficialFeeSource": 0,
+    "recordsStillMissingNonPriorityDetails": 2
+  }
+}

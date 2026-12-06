@@ -1,0 +1,159 @@
+{
+  "pack": "college-deep-official-source-enrichment-pack-12",
+  "recordCount": 10,
+  "reviewedAt": "2026-08-01",
+  "sourcePolicy": {
+    "allowedSources": [
+      "institution_official",
+      "official_authority"
+    ],
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "estimatedPlacementsUsed": false
+  },
+  "publicationBoundary": {
+    "unsupportedFeesPublished": false,
+    "unsupportedPlacementOutcomesPublished": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "notes": [
+      "Records with blocked, parked or unreachable official sites use visible source-limited section text rather than empty accordions.",
+      "No third-party college portal values, estimated fees, estimated cutoffs, estimated rankings, salary packages or placement percentages are used."
+    ]
+  },
+  "records": [
+    {
+      "id": "ganga-institute-of-architecture-and-town-planning",
+      "status": "fully-official-source-enriched",
+      "officialSources": [
+        "https://www.architectureganga.com/eligibility/",
+        "https://www.architectureganga.com/fee-structure/",
+        "https://www.architectureganga.com/library/",
+        "https://www.architectureganga.com/hostel-mess/",
+        "https://www.architectureganga.com/training-and-placements/",
+        "https://www.architectureganga.com/contact-us/"
+      ],
+      "sourceLimits": [
+        "No aggregate placement percentage, salary package or scholarship amount table was published in the reviewed official source set."
+      ]
+    },
+    {
+      "id": "gateway-college-of-architecture-and-design",
+      "status": "official-source-enriched-with-fee-boundary",
+      "officialSources": [
+        "https://gateway.edu.in/gcad/academics/courses/",
+        "https://gateway.edu.in/gcad/admission/",
+        "https://gateway.edu.in/pdf/fee-structure.pdf?p=2026",
+        "https://gateway.edu.in/pdf/scholarship-giet.pdf",
+        "https://gateway.edu.in/gcad/library/",
+        "https://gateway.edu.in/gcad/contact-us/",
+        "https://gateway.edu.in/gcad-approvals-and-affiliations/"
+      ],
+      "sourceLimits": [
+        "The GCAD B.Arch fee PDF link resolved to the Gateway home page during review, so B.Arch tuition is source-limited.",
+        "GCAD placement URLs did not publish architecture-specific outcome metrics."
+      ]
+    },
+    {
+      "id": "global-institute-of-architecture",
+      "status": "source-limited-official-review",
+      "officialSources": [
+        "https://www.gia.org.in/",
+        "https://dashboard.aishe.gov.in/hedirectory/"
+      ],
+      "sourceLimits": [
+        "HTTPS failed and HTTP resolved to a minimal parked page; no official course, admission, fee, facility or contact content was reachable."
+      ]
+    },
+    {
+      "id": "gmers-medical-college-himmatnagar",
+      "status": "source-limited-official-review",
+      "officialSources": [
+        "https://www.gmersmedicalcollegehimmatnagar.com/",
+        "https://dashboard.aishe.gov.in/hedirectory/"
+      ],
+      "sourceLimits": [
+        "Homepage and direct course/admission/fee/contact/facility official endpoints failed during review."
+      ]
+    },
+    {
+      "id": "gmers-medical-college-morbi",
+      "status": "source-limited-official-review",
+      "officialSources": [
+        "https://www.gmersmorbi.com/",
+        "https://dashboard.aishe.gov.in/hedirectory/"
+      ],
+      "sourceLimits": [
+        "Homepage and direct course/admission/fee/contact/facility official endpoints failed during review."
+      ]
+    },
+    {
+      "id": "gmers-medical-college-porbandar",
+      "status": "source-limited-official-review",
+      "officialSources": [
+        "http://www.gmersporbandar.com/",
+        "https://dashboard.aishe.gov.in/hedirectory/"
+      ],
+      "sourceLimits": [
+        "Official host returned Web Page Blocked responses for homepage and direct course/admission/fee/contact/facility official endpoints."
+      ]
+    },
+    {
+      "id": "gmers-medical-college-rajpipla",
+      "status": "source-limited-official-review",
+      "officialSources": [
+        "https://gmersrajpipla.com/",
+        "https://dashboard.aishe.gov.in/hedirectory/"
+      ],
+      "sourceLimits": [
+        "Homepage and direct course/admission/fee/contact/facility official endpoints failed during review."
+      ]
+    },
+    {
+      "id": "gmers-medical-college-valsad",
+      "status": "fully-official-source-enriched",
+      "officialSources": [
+        "https://www.gmersmcvalsad.com/MBBSCourse",
+        "https://www.gmersmcvalsad.com/Files/MD-MS-DNBCourse.pdf",
+        "https://www.gmersmcvalsad.com/Files/FeesStructureMBBS-MD-MS.pdf",
+        "https://www.gmersmcvalsad.com/Admissions",
+        "https://www.gmersmcvalsad.com/ContactUs",
+        "https://www.gmersmcvalsad.com/AffiliatedUniversity"
+      ],
+      "sourceLimits": [
+        "Fee/course PDFs are image-based; values were read from rendered official PDF pages.",
+        "No official scholarship or placement-outcome page was found."
+      ]
+    },
+    {
+      "id": "gndec-school-of-architecture",
+      "status": "fully-official-source-enriched",
+      "officialSources": [
+        "https://www.gndec.ac.in/?q=node/506",
+        "https://gndec.ac.in/sites/default/files/DIRECT%20ADMISSION_B.ARCHITECTURE.pdf",
+        "https://library.gndec.ac.in/",
+        "https://gndec.ac.in/sites/default/files/Hostel%20Rules_24.pdf",
+        "https://www.gndec.ac.in/?q=node/53"
+      ],
+      "sourceLimits": [
+        "The academics.gndec.ac.in programmes endpoint failed during review; the institution-hosted B.Architecture direct-counselling PDF was reachable and used.",
+        "No School of Architecture-specific placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "gouri-devi-institute-of-medical-sciences-and-hospital",
+      "status": "fully-official-source-enriched",
+      "officialSources": [
+        "https://gimsh.in/courses/mbbs/",
+        "https://gimsh.in/admissions/ug-admissions/",
+        "https://gimsh.in/admissions/ug-fee-structure/",
+        "https://gimsh.in/admissions/eligibility/",
+        "https://gimsh.in/clinical-material/",
+        "https://gimsh.in/contact-us-2/"
+      ],
+      "sourceLimits": [
+        "The PG course URL in navigation returned 404; PG specialities are published only from the official fee/enquiry source set.",
+        "No official placement outcome metric was found."
+      ]
+    }
+  ]
+}

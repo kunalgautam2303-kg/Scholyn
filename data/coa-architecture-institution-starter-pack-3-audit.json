@@ -1,0 +1,61 @@
+{
+  "status": "registry-added-source-limited",
+  "reviewedAt": "2026-07-10",
+  "generatedFrom": "coa-architecture-directory-pack-3-seed.json",
+  "sourceFile": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-3.json",
+  "recordCount": 40,
+  "sourceDirectoryLastUpdated": "2026-07-09",
+  "sequenceRule": "Official directory serials 82 through 121.",
+  "excludedDirectorySerials": [],
+  "directorySerialRange": {
+    "first": 82,
+    "last": 121
+  },
+  "stateCounts": {
+    "Karnataka": 21,
+    "Kerala": 19
+  },
+  "sources": [
+    {
+      "authority": "Council of Architecture",
+      "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+      "role": "official undergraduate architecture institution directory"
+    },
+    {
+      "authority": "Council of Architecture",
+      "url": "https://www.coa.gov.in/",
+      "role": "regulator re-verification source"
+    }
+  ],
+  "publicationControls": {
+    "indexFirstDiscovery": true,
+    "reviewStatus": "source-limited",
+    "officialInstitutionWebsiteRequiredForEnrichment": true,
+    "currentApprovalVerificationRequired": true,
+    "programmeContinuityVerificationRequired": true,
+    "intakeVerificationRequired": true,
+    "admissionAndFeeVerificationRequired": true
+  },
+  "omittedClaims": [
+    "current approval status",
+    "approval period",
+    "approved intake or seat count",
+    "fees",
+    "admission route beyond general applicable examinations",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ],
+  "qualityChecks": [
+    "exactly 40 source rows",
+    "unique COA institution code in every materialized pack",
+    "unique directory serial in every materialized pack",
+    "affiliation key resolves through the audited base or pack-specific config",
+    "code-specific affiliation overrides are applied where configured",
+    "code-specific canonical ID overrides merge university rows where configured",
+    "code-specific canonical display-name overrides disambiguate same-name campuses while retaining source aliases",
+    "India-only scope",
+    "volatile approval, intake, fee and outcome claims omitted",
+    "deterministic generated source and audit output"
+  ]
+}

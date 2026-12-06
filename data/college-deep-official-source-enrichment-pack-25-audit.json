@@ -1,0 +1,95 @@
+{
+  "pack": 25,
+  "status": "programmes-and-fees-priority-enrichment",
+  "lastReviewed": "2026-08-13",
+  "nextReviewAt": "2027-02-13",
+  "recordCount": 4,
+  "priorityFields": [
+    "programs",
+    "feeSource",
+    "admissionProfile.feeStructure"
+  ],
+  "sourcePolicy": {
+    "officialSourcesOnly": true,
+    "institutionOwnedPagesAllowed": true,
+    "officialAdmissionAuthoritySourcesAllowed": true,
+    "officialRegulatorSourcesAllowed": true,
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "unsupportedProgrammeClaimsUsed": false,
+    "sourceConflictsAreRecordedInsteadOfCollapsed": true
+  },
+  "publicationBoundary": {
+    "studentFacingRegistryLabelsRemoved": true,
+    "sourceLimitedFieldsRemainOnlyWhereOfficialSourcesDidNotPublishValues": true,
+    "programmeAndFeePrioritySatisfiedForPackRecords": true
+  },
+  "records": [
+    {
+      "id": "pimpri-chinchwad-education-trust-s-b-patil-college-of-architecture-and-design",
+      "officialSources": [
+        "https://www.sbpatilarchitecture.com/admission.php",
+        "https://www.sbpatilarchitecture.com/fee-structure.php",
+        "http://www.sbpatilarchitecture.com/pdf/Fee-Structure-B.Arch-A.Y-2026-2027.pdf",
+        "http://cetcell.mahacet.org/",
+        "https://www.coa.gov.in/"
+      ],
+      "programmeBoundary": "B.Arch promoted from the official SBPCOAD admission criteria page.",
+      "feeBoundary": "B.Arch tuition, development and management-seat fee values promoted from the official SBPCOAD 2026-2027 fee PDF.",
+      "remainingSourceLimits": [
+        "B.Arch intake conflict retained.",
+        "No audited placement outcome metric promoted."
+      ]
+    },
+    {
+      "id": "parul-institute-of-architecture-and-research",
+      "officialSources": [
+        "https://www.paruluniversity.ac.in/program/bachelor-of-architecture/",
+        "https://admissions.paruluniversity.ac.in/course/barch",
+        "https://www.paruluniversity.ac.in/domestic-students-fees-structure/",
+        "https://www.coa.gov.in/"
+      ],
+      "programmeBoundary": "B.Arch duration, credits, seats, eligibility and entrance-exam details promoted from Parul University official pages.",
+      "feeBoundary": "B.Arch INR 1,60,000 per annum promoted from Parul University official programme/admissions pages.",
+      "remainingSourceLimits": [
+        "No PIAR-specific audited placement outcome metric promoted.",
+        "No PIAR-specific hostel or scholarship amount table promoted in this priority batch."
+      ]
+    },
+    {
+      "id": "prafulla-chandra-sen-government-medical-college-and-hospital",
+      "officialSources": [
+        "https://www.pcsgmch.ac.in/students/courses",
+        "https://www.pcsgmch.ac.in/students/admissions",
+        "https://www.pcsgmch.ac.in/students",
+        "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/pcsgmch"
+      ],
+      "programmeBoundary": "MBBS and seven paramedical diploma programmes promoted from the official PCSGMCH Courses and Fees page.",
+      "feeBoundary": "MBBS tuition and hostel fee heads promoted from the official PCSGMCH Courses and Fees page; other fee heads remain tied to WBUHS or GoWB notifications.",
+      "remainingSourceLimits": [
+        "Paramedical-specific fee amounts were not found in the reviewed official source set.",
+        "No placement outcome metric promoted."
+      ]
+    },
+    {
+      "id": "punjab-institute-of-medical-sciences-jalandhar",
+      "officialSources": [
+        "https://pimsj.com/college/admission/",
+        "https://pimsj.com/college/paramedical-course/",
+        "https://pimsj.com/college/",
+        "http://bfuhs.ac.in/"
+      ],
+      "programmeBoundary": "MBBS intake and paramedical programme names promoted from official PIMS pages.",
+      "feeBoundary": "MBBS 2025-26 government, management and NRI quota fees promoted from the official PIMS admission page.",
+      "remainingSourceLimits": [
+        "MBBS duration was not promoted because the reviewed official PIMS page text did not publish it.",
+        "Paramedical-specific fee amounts were not found in the reviewed official source set."
+      ]
+    }
+  ],
+  "sourceLimitedBoundary": {
+    "recordsWithoutOfficialProgrammeData": 0,
+    "recordsWithoutOfficialFeeSource": 0,
+    "recordsStillMissingNonPriorityDetails": 4
+  }
+}

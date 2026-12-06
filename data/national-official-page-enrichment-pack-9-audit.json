@@ -1,0 +1,78 @@
+{
+  "auditId": "national-official-page-enrichment-pack-9",
+  "status": "protected-validation-passed",
+  "reviewedAt": "2026-07-11",
+  "generatedOutputSynchronizedAt": "2026-07-11",
+  "validationRetriggeredAt": "2026-07-11",
+  "scope": {
+    "records": 1,
+    "existingCanonicalIdentitiesOnly": true,
+    "aisheRegistryIdentityCount": 71841,
+    "aisheOnlyPublicPages": 0,
+    "aisheOnlySitemapEntries": 0
+  },
+  "institutions": [
+    {
+      "id": "dhanalakshmi-srinivasan-university",
+      "officialHost": "dsuniversity.ac.in",
+      "evidence": [
+        "medicine, engineering, allied health, agriculture, physiotherapy, nursing, pharmacy, architecture, management, law, arts and science, and research programme routes",
+        "Admissions Open 2026-27 institution-owned portal",
+        "official 2026-27 fee-source route",
+        "dedicated scholarship route",
+        "Tamil Nadu statutory establishment, Act and Statutes, accreditation and IQAC routes",
+        "library, hostel and student-support facilities",
+        "current contact and admissions channels"
+      ],
+      "sourceException": "The official website contains numeric fees, library holdings, infrastructure and marketing claims. Scholyn records only source routes and non-volatile facility descriptions; no numeric fee, intake, seat, ranking, placement, salary or outcome claim was copied."
+    }
+  ],
+  "generatedOutput": {
+    "synchronizedHead": "43d3384005b8b74b4219a050379c61fd4bd29820",
+    "institutionSourceRecords": 1629,
+    "canonicalInstitutions": 1558,
+    "publicInstitutions": 1416,
+    "internalOnlyInstitutions": 142,
+    "duplicateSourceIdsMerged": 69,
+    "internalCourseCandidates": 140,
+    "rejectedCourseLabels": 182,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "protectedValidation": {
+    "validatedHeadBeforeAuditFinalization": "9660860ca989c7e37e97a937818a7892f9d1b599",
+    "siteQuality": "success",
+    "seoBuild": "success",
+    "generatedOutputSynchronization": "success"
+  },
+  "publicationControls": {
+    "institutionOwnedSourcesOnly": true,
+    "aggregatorsExcluded": true,
+    "unsupportedNumericClaimsExcluded": true,
+    "registryOnlyPublicationPrevented": true,
+    "generatedOutputSynchronized": true,
+    "nextReviewAt": "2027-01-11"
+  },
+  "activeSourceExceptions": [
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website was not reliably retrievable during active review; no secondary source substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "A complete retrievable institution-owned evidence package was unavailable during review; no secondary source substituted."
+    },
+    {
+      "institution": "Cooch Behar Panchanan Barma University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship source was not located on the official site; no inferred or secondary scholarship claim was substituted."
+    },
+    {
+      "institution": "Dr. Rajendra Prasad National Law University",
+      "status": "deferred",
+      "reason": "Current programme, admission, fee, statutory, IQAC, facility and contact routes were retrievable, but a dedicated current scholarship or student-aid source was not located. No inferred or secondary support claim was substituted."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "pack": "college-deep-official-source-enrichment-pack-16",
+  "recordCount": 10,
+  "reviewedAt": "2026-08-01",
+  "sourcePolicy": {
+    "allowedSources": [
+      "institution_official",
+      "government_portal",
+      "official_authority"
+    ],
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "estimatedPlacementsUsed": false
+  },
+  "publicationBoundary": {
+    "unsupportedFeesPublished": false,
+    "unsupportedPlacementOutcomesPublished": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "notes": [
+      "Reviewed institution-owned websites, official government portals, institution-hosted PDFs/images, state admission authority sources, affiliating-university official pages and NMC official sources only.",
+      "Fee amounts are published only where a reviewed official page, PDF or image exposed the amount; scanned or unreadable fee PDFs remain source-limited.",
+      "Placement and scholarship sections use visible source-limited notes where the reviewed official pages do not publish current outcome or award details."
+    ]
+  },
+  "records": [
+    {
+      "id": "government-medical-college-kallakurichi",
+      "status": "official-source-enriched-with-placeholder-site-boundary-and-current-tn-fees",
+      "officialSources": [
+        "https://www.gmckallakurichi.tn.gov.in/",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "College-owned site carried placeholder content during review, so state admission authority and NMC sources were used.",
+        "No official college-specific scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-kamareddy",
+      "status": "official-source-enriched-with-affiliating-university-source",
+      "officialSources": [
+        "https://www.knruhs.telangana.gov.in/affiliated-colleges/",
+        "https://www.knruhs.telangana.gov.in/category/admissions/mbbs-bds/",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Generated college-domain URL was unreachable during review.",
+        "No official Kamareddy-specific fee amount, scholarship or placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-kannur",
+      "status": "official-source-enriched-with-official-site-and-kerala-cee-fee",
+      "officialSources": [
+        "https://gmckannur.edu.in/",
+        "https://gmckannur.edu.in/annualintake.php",
+        "https://gmckannur.edu.in/performa.php",
+        "https://cee.kerala.gov.in/keam2025/noti_view/726/Upload1",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Local command-line fetches from gmckannur.edu.in were blocked by ModSecurity.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-karur",
+      "status": "official-source-enriched-with-college-fee-pdfs-and-current-tn-prospectus",
+      "officialSources": [
+        "https://www.karurgmc.ac.in/",
+        "https://www.karurgmc.ac.in/course",
+        "https://www.karurgmc.ac.in/ktgadmin/userdata/images/course/250819040846_AIQ_FEES.pdf",
+        "https://www.karurgmc.ac.in/ktgadmin/userdata/images/course/250819040846_SQ_FEES.pdf",
+        "https://www.karurgmc.ac.in/ktgadmin/userdata/images/course/250805020846_2025-2026_Hostel_fees.pdf",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "College-hosted fee PDFs are labelled 2025-26; current state-level fee source is the 2026-27 Tamil Nadu prospectus.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-kathua",
+      "status": "official-source-enriched-with-facilities-and-scholarship-source",
+      "officialSources": [
+        "https://www.gmckathua.in/",
+        "https://www.gmckathua.in/facilities.php",
+        "https://www.gmckathua.in/pdf/scholarship%20details%20(1).pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Reviewed official pages did not publish a current MBBS fee amount table in readable form.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-kollam",
+      "status": "official-source-enriched-with-facilities-and-kerala-cee-fee",
+      "officialSources": [
+        "https://www.gmckollam.edu.in/",
+        "https://www.gmckollam.edu.in/facilities",
+        "https://cee.kerala.gov.in/keam2025/noti_view/726/Upload1",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Reviewed official college pages did not publish a current Kollam-specific MBBS fee table; Kerala CEE government-college fee notification is used.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-konni",
+      "status": "official-source-enriched-with-live-domain-and-fee-image",
+      "officialSources": [
+        "https://konnimedicalcollege.org/",
+        "https://konnimedicalcollege.org/courses/mbbs",
+        "https://konnimedicalcollege.org/admission",
+        "https://konnimedicalcollege.org/admission/ebc45ce0-9ea6-46a8-9cc1-55f929362679.jpg",
+        "https://konnimedicalcollege.org/admission/c953d3aa-c2a4-4b13-95b9-640361b53fb4.pdf",
+        "https://cee.kerala.gov.in/keam2025/noti_view/726/Upload1",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Generated .org.in URL was stale/unreachable; live official domain is .org.",
+        "Official fee image had a blank total cell; the visible line-item sum is labelled as computed.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-korba",
+      "status": "official-source-enriched-with-live-domain-and-scanned-fee-boundary",
+      "officialSources": [
+        "https://sbdmscm.edu.in/",
+        "https://sbdmscm.edu.in/admission",
+        "https://sbdmscm.edu.in/intake",
+        "https://sbdmscm.edu.in/contact",
+        "https://sbdmscm.edu.in/wp-content/uploads/2024/01/permission_letter.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "Generated sbdmsmc.edu.in URL was stale/unreachable; live official domain is sbdmscm.edu.in.",
+        "Official fee/checklist PDFs were scanned or unreliable for text extraction; no fee amount was guessed.",
+        "No official placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-krishnagiri",
+      "status": "official-source-enriched-with-current-tn-fees-and-admission-checklist",
+      "officialSources": [
+        "https://gmckrishnagiri.ac.in/",
+        "https://gmckrishnagiri.ac.in/assets/frontend/pdf/documents-required-for-mbbs-admission-2025-2026.pdf",
+        "https://gmckrishnagiri.ac.in/public/image/pdf/adobe-scan-25-jun-2026-1782380433.pdf",
+        "https://tnmedicalselection.net/news/30062026003157.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "CRMI stipend is used only as internship stipend context, not as placement outcome.",
+        "No official broader placement metrics were found."
+      ]
+    },
+    {
+      "id": "government-medical-college-machilipatnam",
+      "status": "official-source-enriched-with-official-admission-and-fee-pdfs",
+      "officialSources": [
+        "https://www.gmcmachilipatnam-ap-gov.com/",
+        "https://www.gmcmachilipatnam-ap-gov.com/wp-content/uploads/2024/09/Check-list-for-admissions.pdf",
+        "https://www.gmcmachilipatnam-ap-gov.com/wp-content/uploads/2024/09/FEE-STRUCTURE.pdf",
+        "https://www.gmcmachilipatnam-ap-gov.com/wp-content/uploads/2024/09/Application-for-Admissions.pdf",
+        "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+      ],
+      "sourceLimits": [
+        "The official college fee PDF reviewed was labelled 2024-25.",
+        "No official scholarship or placement metrics were found."
+      ]
+    }
+  ]
+}

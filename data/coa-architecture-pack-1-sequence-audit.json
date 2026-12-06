@@ -1,0 +1,30 @@
+{
+  "status": "sequence-locked-source-limited",
+  "reviewedAt": "2026-07-10",
+  "sourceFile": "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-1.json",
+  "sequenceFile": "data/coa-architecture-directory-pack-1-sequence.json",
+  "recordCount": 40,
+  "directorySerialRange": {"first": 1, "last": 40},
+  "sourceDirectoryLastUpdated": "2026-07-09",
+  "sources": [
+    {"authority": "Council of Architecture", "url": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List", "role": "official undergraduate architecture institution directory"},
+    {"authority": "Council of Architecture", "url": "https://www.coa.gov.in/", "role": "regulator re-verification source"}
+  ],
+  "controls": [
+    "official serial-to-code sequence 1 through 40 is stored independently from presentation fields",
+    "pack record order must match the official directory code sequence",
+    "all 40 COA codes must be unique",
+    "all records remain India-only and source-limited",
+    "canonical record IDs are preserved",
+    "current approval, intake, approval period, fees, rankings and outcomes remain omitted"
+  ],
+  "omittedClaims": [
+    "current approval status",
+    "approval period",
+    "approved intake or seat count",
+    "fees",
+    "rankings",
+    "placements",
+    "institution website claims not independently verified"
+  ]
+}

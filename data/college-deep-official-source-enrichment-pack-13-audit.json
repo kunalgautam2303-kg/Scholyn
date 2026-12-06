@@ -1,0 +1,202 @@
+{
+  "pack": "college-deep-official-source-enrichment-pack-13",
+  "recordCount": 10,
+  "reviewedAt": "2026-08-01",
+  "sourcePolicy": {
+    "allowedSources": [
+      "institution_official",
+      "official_authority"
+    ],
+    "thirdPartyClaimsUsed": false,
+    "estimatedFeesUsed": false,
+    "estimatedPlacementsUsed": false
+  },
+  "publicationBoundary": {
+    "unsupportedFeesPublished": false,
+    "unsupportedPlacementOutcomesPublished": false,
+    "sourceLimitedSectionsAreVisible": true,
+    "notes": [
+      "Tamil Nadu Government Law College records use institution-owned React pages backed by the official Tamil Nadu Directorate of Legal Studies portal API plus current TNDALU 2026-27 admission notices.",
+      "Thrissur uses the canonical institution-owned WordPress site and institution-hosted official fee PDFs.",
+      "No third-party college portal values, estimated fees, estimated cutoffs, estimated rankings, salary packages or placement percentages are used."
+    ]
+  },
+  "records": [
+    {
+      "id": "government-law-college-coimbatore",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://www.glccbe.ac.in/courses-offered",
+        "https://www.glccbe.ac.in/admission-procdure",
+        "https://www.glccbe.ac.in/fees-structure",
+        "https://www.glccbe.ac.in/college-scholarship",
+        "https://www.glccbe.ac.in/infrastructure",
+        "https://www.glccbe.ac.in/library-services",
+        "https://www.glccbe.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-madurai",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://www.glcmadurai.ac.in/courses-offered",
+        "https://www.glcmadurai.ac.in/admission-procedure",
+        "https://www.glcmadurai.ac.in/fees-details",
+        "https://www.glcmadurai.ac.in/scholarship",
+        "https://www.glcmadurai.ac.in/collections",
+        "https://www.glcmadurai.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-thrissur",
+      "status": "official-source-enriched-with-placement-outcome-boundary",
+      "officialSources": [
+        "https://glcthrissur.com/courses/",
+        "https://glcthrissur.com/admission-process/",
+        "https://glcthrissur.com/wp-content/uploads/2025/11/LLB.pdf",
+        "https://glcthrissur.com/wp-content/uploads/2025/11/LLM.pdf",
+        "https://glcthrissur.com/scholarships-and-financial/",
+        "https://glcthrissur.com/library/",
+        "https://glcthrissur.com/career-guidance-and-placement-cell/",
+        "https://glcthrissur.com/contact-us/"
+      ],
+      "sourceLimits": [
+        "www.glcthrissur.com hung during review; canonical glcthrissur.com was reachable and used.",
+        "LL.M. fee PDF is scanned; values were read from rendered official PDF image.",
+        "Career-guidance page does not publish placement outcome metrics."
+      ]
+    },
+    {
+      "id": "government-law-college-chengalpattu",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://glccgl.ac.in/courses-offered",
+        "https://glccgl.ac.in/admission-procedure",
+        "https://glccgl.ac.in/fee-structure",
+        "https://glccgl.ac.in/scholarships",
+        "https://glccgl.ac.in/library",
+        "https://glccgl.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-dharmapuri",
+      "status": "official-source-enriched-with-facility-and-placement-boundaries",
+      "officialSources": [
+        "https://www.glcdpi.ac.in/courses-offered",
+        "https://www.glcdpi.ac.in/admission-procedure",
+        "https://www.glcdpi.ac.in/fees-details",
+        "https://www.glcdpi.ac.in/scholarships",
+        "https://www.glcdpi.ac.in/moot-court",
+        "https://www.glcdpi.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No detailed library/hostel page or official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-namakkal",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://glcnamakkal.ac.in/courses-offered",
+        "https://glcnamakkal.ac.in/admission-procedure",
+        "https://glcnamakkal.ac.in/fees-details",
+        "https://glcnamakkal.ac.in/college-scholarships",
+        "https://glcnamakkal.ac.in/library",
+        "https://glcnamakkal.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-salem",
+      "status": "official-source-enriched-with-facility-and-placement-boundaries",
+      "officialSources": [
+        "https://glcsalem.ac.in/courses-offered",
+        "https://glcsalem.ac.in/admission-procedure",
+        "https://glcsalem.ac.in/fees-details",
+        "https://glcsalem.ac.in/scholarships",
+        "https://glcsalem.ac.in/moot-court",
+        "https://glcsalem.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "AISHE-stored www.glcsalem.nic.in failed; current official glcsalem.ac.in was used.",
+        "No detailed library/hostel page or official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-tirunelveli",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://www.glctvl.ac.in/courses-offered",
+        "https://www.glctvl.ac.in/admission-procedure",
+        "https://www.glctvl.ac.in/fees-details",
+        "https://www.glctvl.ac.in/scholarships",
+        "https://www.glctvl.ac.in/library",
+        "https://www.glctvl.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-vellore",
+      "status": "official-source-enriched-with-placement-boundary",
+      "officialSources": [
+        "https://www.glcvellore.ac.in/courses-offered",
+        "https://www.glcvellore.ac.in/admission-procedure",
+        "https://www.glcvellore.ac.in/fees-details",
+        "https://www.glcvellore.ac.in/scholarship",
+        "https://www.glcvellore.ac.in/infrastructure",
+        "https://www.glcvellore.ac.in/library",
+        "https://www.glcvellore.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "No official placement outcome metric was found."
+      ]
+    },
+    {
+      "id": "government-law-college-villupuram",
+      "status": "official-source-enriched-with-facility-and-placement-boundaries",
+      "officialSources": [
+        "https://www.glcvpm.ac.in/courses-offered",
+        "https://www.glcvpm.ac.in/admission-procedure",
+        "https://www.glcvpm.ac.in/fees-details",
+        "https://www.glcvpm.ac.in/scholarships",
+        "https://www.glcvpm.ac.in/moot-court",
+        "https://www.glcvpm.ac.in/contact",
+        "https://www.tndalu.ac.in/storage/cms/6a0570703e683.pdf",
+        "https://www.tndalu.ac.in/storage/cms/6a4231e7763c0.pdf"
+      ],
+      "sourceLimits": [
+        "Non-www HTTP host displayed an ISP warning page; current www HTTPS official host was used.",
+        "Reviewed library and sports pages did not publish detail text, and no official placement outcome metric was found."
+      ]
+    }
+  ]
+}

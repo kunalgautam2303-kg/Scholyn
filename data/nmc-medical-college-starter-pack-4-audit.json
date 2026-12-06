@@ -1,0 +1,68 @@
+{
+  "status": "registry-added-source-limited",
+  "pack": "NMC medical college starter pack 4",
+  "version": "2026-07-10",
+  "recordCount": 40,
+  "coverage": {
+    "Madhya Pradesh": 13,
+    "Rajasthan": 15,
+    "Bihar": 7,
+    "Odisha": 5
+  },
+  "sources": [
+    {
+      "name": "Directorate of Medical Education, Government of Madhya Pradesh – Medical Colleges",
+      "url": "https://medicaleducation.mp.gov.in/medical-colleges",
+      "status": "retrieved-current",
+      "lastUpdatedShownBySource": "2026-07-09",
+      "recordsSupported": 13
+    },
+    {
+      "name": "Medical Education Department, Government of Rajasthan",
+      "url": "https://medicaleducation.rajasthan.gov.in/",
+      "status": "official-portal-source-limited",
+      "recordsSupported": 15
+    },
+    {
+      "name": "Bihar Combined Entrance Competitive Examination Board – UGMAC",
+      "url": "https://bceceboard.bihar.gov.in/",
+      "status": "official-counselling-source-limited",
+      "recordsSupported": 7
+    },
+    {
+      "name": "Directorate of Medical Education and Training, Government of Odisha",
+      "url": "https://dmetodisha.gov.in/",
+      "status": "official-portal-source-limited",
+      "recordsSupported": 5
+    },
+    {
+      "name": "National Medical Commission College and Course Search",
+      "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+      "status": "required-regulator-reverification-before-enrichment",
+      "recordsSupported": 40
+    }
+  ],
+  "qualityControls": {
+    "duplicatePolicy": "Every record must pass repository-wide ID and normalized public-name validation against medical-college packs 1 through 4 and the generated institution master.",
+    "publicationPolicy": "Records are directory-discovery entries only. They must not receive full indexable institution pages until current regulator status, official institution website, affiliation, programmes, intake, fees and admission sources are verified.",
+    "officialWebsitePolicy": "No institution-level website is stored unless separately verified. State authority and NMC links are labelled as sources, not as the institution's official website.",
+    "omittedClaims": [
+      "current NMC recognition or permission status",
+      "approved MBBS or postgraduate intake",
+      "fees, bonds or stipend",
+      "current university affiliation",
+      "attached hospital capacity",
+      "quota or counselling seat distribution",
+      "rankings, placement or outcome claims"
+    ],
+    "requiredNextPass": [
+      "verify the current NMC college record",
+      "verify and add the official institution website",
+      "confirm the current affiliating university",
+      "confirm the current state and all-India counselling route",
+      "add official programme and intake sources",
+      "add current official fee, bond and admission notices"
+    ]
+  },
+  "outputFile": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-4.json"
+}

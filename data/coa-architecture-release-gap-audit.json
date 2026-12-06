@@ -1,0 +1,22 @@
+{
+  "status": "corrected-pending-release",
+  "reviewedAt": "2026-07-10",
+  "issue": "COA architecture pack 2 was reported as merged, but its source file and audit were absent from main after a head-branch modification prevented the original pull request merge.",
+  "affectedPullRequest": 15,
+  "rootCause": "The original merge attempt returned a head-branch-modified conflict. Subsequent work continued from main without first confirming that pack 2 existed on the target branch.",
+  "correction": [
+    "Restore the exact pack 2 source blob from the reviewed branch onto a new branch based on current main.",
+    "Restore the dedicated pack 2 source audit.",
+    "Extend runtime detail fallback across architecture packs 1 through 3.",
+    "Add an independent test suite that fails when any architecture pack file is missing.",
+    "Validate 120 unique COA institution codes and canonical names across packs 1 through 3.",
+    "Regenerate master data, coverage reports, public output and sitemaps before merge."
+  ],
+  "preventionControls": [
+    "Never report a pull request as merged until GitHub returns merged=true and a follow-up target-branch file check succeeds.",
+    "Every specialist pack family must have an independent file-presence and cross-pack uniqueness test.",
+    "Runtime fallback coverage must equal the highest merged specialist pack number.",
+    "Generated coverage sourceFileCount and family counts must be inspected after every repaired release."
+  ],
+  "qualityGate": "Merge only after generated-output synchronization, institution validation, SEO build, site-quality checks, JavaScript syntax validation and all automated tests succeed."
+}
