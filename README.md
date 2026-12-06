@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Scholyn
 
 Scholyn is a career, entrance-exam, course, college, university and counselling guidance platform for students, schools and school counsellors.
@@ -192,3 +193,6 @@ Open `http://127.0.0.1:5501/`.
 - `docs/INSTITUTION_DATA_ARCHITECTURE.md` — canonical domains, lifecycle layers and migration gates
 - `data/phase1-institution-catalog-policy.json` — Phase 1 sorting, merge and publication rules
 - `data/india-institution-ingestion-backlog.json` — current ingestion counts and next batches
+=======
+# Scholyn
+>>>>>>> 758d5f8dba77336b47e61d24670ad41e74d8aa83
