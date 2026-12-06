@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/uae/nyu-abu-dhabi.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "nyu-abu-dhabi",
+    "officialName": "NYU Abu Dhabi",
+    "countryId": "uae",
+    "city": "Abu Dhabi",
+    "type": "Liberal arts and research university",
+    "officialWebsite": "https://nyuad.nyu.edu/",
+    "internationalAdmissionsUrl": "https://nyuad.nyu.edu/en/apply/undergraduate/apply.html",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Computer Science",
+      "Engineering",
+      "Economics",
+      "Arts",
+      "Public Policy"
+    ],
+    "applicationLevels": [
+      "Bachelor's"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on NYU Abu Dhabi official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official admissions route indexed; exact programme availability must be verified on the university programme page for the chosen intake.",
+    "officialFeeSourceStatus": "Source-limited until the university fee schedule or programme fee page is opened for the chosen intake, campus and level.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter."
+  }
+}

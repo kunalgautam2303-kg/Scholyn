@@ -1,0 +1,162 @@
+# Scholyn crawl policy
+# Search engines may crawl public guidance for discovery.
+# Automated AI search crawlers are limited to the homepage only.
+# Training-focused crawlers remain blocked, and private/raw data stays protected.
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /$
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /$
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+# ChatGPT-User is user-initiated access, not an automatic search/training crawler.
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /auth/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /dashboard/
+Disallow: /dashboards/
+Disallow: /student-dashboard/
+Disallow: /school-dashboard/
+Disallow: /counsellor-dashboard/
+Disallow: /counselor-dashboard/
+Disallow: /student/
+Disallow: /school/dashboard
+Disallow: /counselor/dashboard
+Disallow: /assessment/
+Disallow: /tools/
+Disallow: /saved/
+Disallow: /profile/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /institutions/
+Disallow: /data/registry/
+Disallow: /data/staging/
+
+User-agent: Googlebot
+Allow: /
+Allow: /careers/
+Allow: /exams/
+Allow: /universities/
+Allow: /colleges/
+Allow: /courses/
+Allow: /questions/
+Allow: /compare/
+Disallow: /auth/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /dashboard/
+Disallow: /dashboards/
+Disallow: /student-dashboard/
+Disallow: /school-dashboard/
+Disallow: /counsellor-dashboard/
+Disallow: /counselor-dashboard/
+Disallow: /student/
+Disallow: /school/dashboard
+Disallow: /counselor/dashboard
+Disallow: /assessment/
+Disallow: /tools/
+Disallow: /saved/
+Disallow: /profile/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /institutions/
+Disallow: /data/registry/
+Disallow: /data/staging/
+Disallow: /university/
+Disallow: /university-connect/
+Disallow: /counselor-library/
+Disallow: /counselor-academy/
+Disallow: /school-connect/
+Disallow: /experts/
+Disallow: /faq/
+
+User-agent: Bingbot
+Allow: /
+Allow: /careers/
+Allow: /exams/
+Allow: /universities/
+Allow: /colleges/
+Allow: /courses/
+Allow: /questions/
+Allow: /compare/
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /assessment/
+Disallow: /saved/
+Disallow: /profile/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /institutions/
+Disallow: /data/registry/
+Disallow: /data/staging/
+
+User-agent: *
+Allow: /
+Allow: /careers/
+Allow: /exams/
+Allow: /universities/
+Allow: /colleges/
+Allow: /courses/
+Allow: /questions/
+Allow: /compare/
+Disallow: /auth/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /dashboard/
+Disallow: /dashboards/
+Disallow: /student-dashboard/
+Disallow: /school-dashboard/
+Disallow: /counsellor-dashboard/
+Disallow: /counselor-dashboard/
+Disallow: /student/
+Disallow: /school/dashboard
+Disallow: /counselor/dashboard
+Disallow: /assessment/
+Disallow: /tools/
+Disallow: /saved/
+Disallow: /profile/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /institutions/
+Disallow: /data/registry/
+Disallow: /data/staging/
+Disallow: /university/
+Disallow: /university-connect/
+Disallow: /counselor-library/
+Disallow: /counselor-academy/
+Disallow: /school-connect/
+Disallow: /experts/
+Disallow: /faq/
+
+Sitemap: https://scholyn.in/sitemap.xml

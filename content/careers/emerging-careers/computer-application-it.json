@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/computer-application-it.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/emerging-careers/computer-application-it.json",
+    "targetRole": "emerging-careers career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "computer-application-it",
+    "name": "Computer Application & IT",
+    "icon": "💻",
+    "description": "Software, applications, cloud, networking and IT service careers.",
+    "file": "computer-application-it.json"
+  },
+  "records": [
+    {
+      "id": "software-developer",
+      "name": "Software Developer",
+      "overview": "Software developers build applications, websites, systems and digital products using programming and problem-solving skills.",
+      "eligibility": "Class 12 followed by BCA, B.Sc IT, B.Tech CSE or related course.",
+      "futureScope": "High demand in technology companies, startups, IT services, fintech and product firms.",
+      "skills": [
+        "Programming",
+        "Problem solving",
+        "Databases",
+        "Web development"
+      ]
+    },
+    {
+      "id": "cloud-engineer",
+      "name": "Cloud Engineer",
+      "overview": "Cloud engineers design and manage cloud infrastructure, deployment, storage and computing services.",
+      "eligibility": "IT/computer science background with cloud platform certifications preferred.",
+      "futureScope": "Growing scope in SaaS, enterprise IT, data platforms and digital transformation.",
+      "skills": [
+        "Cloud platforms",
+        "Networking",
+        "Linux",
+        "Automation"
+      ]
+    },
+    {
+      "id": "it-support-specialist",
+      "name": "IT Support Specialist",
+      "overview": "IT support specialists maintain computers, networks, software access and technical support for users.",
+      "eligibility": "Computer application, IT diploma, BCA or networking certification.",
+      "futureScope": "Stable entry route into IT operations, systems administration and technical support.",
+      "skills": [
+        "Troubleshooting",
+        "Networking",
+        "Customer support",
+        "Systems"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Computer Application & IT",
+    "careers": [
+      {
+        "id": "software-developer",
+        "name": "Software Developer",
+        "overview": "Software developers build applications, websites, systems and digital products using programming and problem-solving skills.",
+        "eligibility": "Class 12 followed by BCA, B.Sc IT, B.Tech CSE or related course.",
+        "futureScope": "High demand in technology companies, startups, IT services, fintech and product firms.",
+        "skills": [
+          "Programming",
+          "Problem solving",
+          "Databases",
+          "Web development"
+        ]
+      },
+      {
+        "id": "cloud-engineer",
+        "name": "Cloud Engineer",
+        "overview": "Cloud engineers design and manage cloud infrastructure, deployment, storage and computing services.",
+        "eligibility": "IT/computer science background with cloud platform certifications preferred.",
+        "futureScope": "Growing scope in SaaS, enterprise IT, data platforms and digital transformation.",
+        "skills": [
+          "Cloud platforms",
+          "Networking",
+          "Linux",
+          "Automation"
+        ]
+      },
+      {
+        "id": "it-support-specialist",
+        "name": "IT Support Specialist",
+        "overview": "IT support specialists maintain computers, networks, software access and technical support for users.",
+        "eligibility": "Computer application, IT diploma, BCA or networking certification.",
+        "futureScope": "Stable entry route into IT operations, systems administration and technical support.",
+        "skills": [
+          "Troubleshooting",
+          "Networking",
+          "Customer support",
+          "Systems"
+        ]
+      }
+    ]
+  }
+}

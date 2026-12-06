@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/design/jee-paper-2.json",
+    "targetRole": "design exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "jee-paper-2",
+    "name": "JEE Paper 2",
+    "fullName": "JEE Main Paper 2",
+    "authority": {
+      "name": "Official authority for JEE Paper 2",
+      "officialWebsite": "https://jeemain.nta.nic.in/"
+    },
+    "category": "architecture",
+    "level": "Undergraduate",
+    "scope": "national",
+    "examType": [
+      "architecture",
+      "recruitment"
+    ],
+    "officialWebsite": "https://jeemain.nta.nic.in/",
+    "overview": "JEE Main Paper 2 (JEE Paper 2) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by Official authority for JEE Paper 2. It is used for Undergraduate programs in participating universities; Postgraduate programs where applicable; Course-specific university admission. Recorded accepting institutions or services include Participating universities; Private institutes; Government institutions. The selection path includes JEE Paper 2 application and eligibility verification through the official process. JEE Paper 2 assessment according to the official pattern. Candidates should use the official JEE Paper 2 notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Eligibility varies by course, level and institution. Students should check the official notification before applying.",
+    "mode": "Computer-based and drawing/aptitude format depending on paper",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Aptitude",
+      "Subject Knowledge",
+      "Language",
+      "Reasoning",
+      "General Awareness"
+    ],
+    "examPattern": "Exam pattern varies by the conducting body and selected course.",
+    "admissionOptions": [
+      "Undergraduate programs in participating universities",
+      "Postgraduate programs where applicable",
+      "Course-specific university admission",
+      "Institute counselling or merit-list based admission"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Participating universities",
+      "Private institutes",
+      "Government institutions",
+      "Professional programs"
+    ],
+    "relatedCareers": [
+      "Architect",
+      "Interior Architect",
+      "Urban Planner",
+      "Landscape Architect",
+      "Sustainable Design Consultant",
+      "Conservation Architect",
+      "Urban Designer",
+      "Regional Planner",
+      "Transportation Planner",
+      "Housing Planner",
+      "Industrial Planner",
+      "Architectural Technologist"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility varies by course, level and institution. Students should check the official notification before applying.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current JEE Paper 2 notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for JEE Paper 2, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for JEE Paper 2 are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the JEE Paper 2 route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official JEE Paper 2 notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based and drawing/aptitude format depending on paper",
+      "stages": [
+        "JEE Paper 2 examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Aptitude",
+          "note": "See the current official JEE Paper 2 pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Subject Knowledge",
+          "note": "See the current official JEE Paper 2 pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Language",
+          "note": "See the current official JEE Paper 2 pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Reasoning",
+          "note": "See the current official JEE Paper 2 pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Awareness",
+          "note": "See the current official JEE Paper 2 pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Exam pattern varies by the conducting body and selected course.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for JEE Paper 2 to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official JEE Paper 2 syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-jee-paper-2"
+      },
+      {
+        "subject": "Subject Knowledge",
+        "topics": [
+          "Use the current official JEE Paper 2 syllabus for the exact topics under Subject Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-jee-paper-2"
+      },
+      {
+        "subject": "Language",
+        "topics": [
+          "Use the current official JEE Paper 2 syllabus for the exact topics under Language."
+        ],
+        "officialSyllabusSourceRef": "official-jee-paper-2"
+      },
+      {
+        "subject": "Reasoning",
+        "topics": [
+          "Use the current official JEE Paper 2 syllabus for the exact topics under Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-jee-paper-2"
+      },
+      {
+        "subject": "General Awareness",
+        "topics": [
+          "Use the current official JEE Paper 2 syllabus for the exact topics under General Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-jee-paper-2"
+      }
+    ],
+    "selectionProcess": [
+      "JEE Paper 2 application and eligibility verification through the official process.",
+      "JEE Paper 2 assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Undergraduate programs in participating universities",
+        "Postgraduate programs where applicable",
+        "Course-specific university admission",
+        "Institute counselling or merit-list based admission"
+      ],
+      "institutionsOrServices": [
+        "Participating universities",
+        "Private institutes",
+        "Government institutions",
+        "Professional programs"
+      ],
+      "nextStepAfterResult": "After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in JEE Paper 2 depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed JEE Paper 2 mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated JEE Paper 2 pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official JEE Paper 2 website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CEPT Admissions",
+      "NATA"
+    ],
+    "sources": [
+      {
+        "id": "official-jee-paper-2",
+        "label": "Official JEE Paper 2 page",
+        "name": "Official JEE Paper 2 page",
+        "url": "https://jeemain.nta.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for JEE Paper 2; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "jee-paper-2-purpose",
+        "question": "What is JEE Paper 2 used for?",
+        "answer": "JEE Main Paper 2 (JEE Paper 2) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by Official authority for JEE Paper 2. It is used for Undergraduate programs in participating universities; Postgraduate programs where applicable; Course-specific university admission. Recorded accepting institutions or services include Participating universities; Private institutes; Government institutions. The selection path includes JEE Paper 2 application and eligibility verification through the official process. JEE Paper 2 assessment according to the official pattern. Candidates should use the official JEE Paper 2 notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-authority",
+        "question": "Who conducts or governs JEE Paper 2?",
+        "answer": "Official authority for JEE Paper 2 is the official authority recorded for JEE Paper 2. Use https://jeemain.nta.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-eligibility",
+        "question": "Who is eligible for JEE Paper 2?",
+        "answer": "Eligibility varies by course, level and institution. Students should check the official notification before applying. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-subjects",
+        "question": "Which subjects are required for JEE Paper 2?",
+        "answer": "No universal subject list is published in this stable profile because JEE Paper 2 subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-age-attempts",
+        "question": "Is there an age limit or attempt limit for JEE Paper 2?",
+        "answer": "Check the current JEE Paper 2 notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for JEE Paper 2, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-mode",
+        "question": "What is the mode of JEE Paper 2?",
+        "answer": "Computer-based and drawing/aptitude format depending on paper The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-pattern",
+        "question": "What is the exam pattern of JEE Paper 2?",
+        "answer": "Exam pattern varies by the conducting body and selected course. The assessment or selection stages recorded here are JEE Paper 2 examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-syllabus",
+        "question": "What is the syllabus for JEE Paper 2?",
+        "answer": "The stable syllabus framework currently records Aptitude, Subject Knowledge, Language, Reasoning, General Awareness. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-negative-marking",
+        "question": "Does JEE Paper 2 have negative marking?",
+        "answer": "Exam pattern varies by the conducting body and selected course. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-selection",
+        "question": "What happens after the JEE Paper 2 exam or assessment?",
+        "answer": "JEE Paper 2 application and eligibility verification through the official process. JEE Paper 2 assessment according to the official pattern. Download admit card and follow exam-day instructions. After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-outcomes",
+        "question": "Which courses, posts or outcomes are available through JEE Paper 2?",
+        "answer": "Undergraduate programs in participating universities; Postgraduate programs where applicable; Course-specific university admission; Institute counselling or merit-list based admission Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-accepted-by",
+        "question": "Which institutions or services accept JEE Paper 2?",
+        "answer": "Participating universities, Private institutes, Government institutions, Professional programs are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-preparation",
+        "question": "How should I prepare for JEE Paper 2?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-after-result",
+        "question": "What should I do after the JEE Paper 2 result?",
+        "answer": "After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-alternatives",
+        "question": "What are alternatives or related exams to JEE Paper 2?",
+        "answer": "Related exams in the same broad category include CEPT Admissions, NATA.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-application-process",
+        "question": "How do I apply for JEE Paper 2?",
+        "answer": "The recorded application route for JEE Paper 2 is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-application-documents",
+        "question": "Which documents are required for the JEE Paper 2 application?",
+        "answer": "The exact document and upload-specification list for JEE Paper 2 belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://jeemain.nta.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-application-correction",
+        "question": "Can I correct my JEE Paper 2 application after submitting it?",
+        "answer": "A correction facility for JEE Paper 2, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://jeemain.nta.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-result-score-rank",
+        "question": "How are the JEE Paper 2 result, score or rank used?",
+        "answer": "After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-counselling",
+        "question": "Is counselling or another selection stage required after JEE Paper 2?",
+        "answer": "After the JEE Paper 2 result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-exam-day",
+        "question": "What should I carry on the JEE Paper 2 exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for JEE Paper 2 are current-cycle rules. Follow the current admit card and official exam-day instructions at https://jeemain.nta.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-dates-fees",
+        "question": "Where should I check the latest JEE Paper 2 dates and fees?",
+        "answer": "Use https://jeemain.nta.nic.in/ for the latest JEE Paper 2 notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-eligibility-check",
+        "question": "How can I confirm that I am eligible for JEE Paper 2?",
+        "answer": "Eligibility varies by course, level and institution. Students should check the official notification before applying. Check the current JEE Paper 2 notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for JEE Paper 2, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-language-calculator",
+        "question": "Which languages and calculator rules apply to JEE Paper 2?",
+        "answer": "Language availability is not treated as universal in the stable JEE Paper 2 profile. Follow the current official exam-day instructions for JEE Paper 2 to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      },
+      {
+        "id": "jee-paper-2-preparation-resources",
+        "question": "Which official preparation resources should I use for JEE Paper 2?",
+        "answer": "For JEE Paper 2, the stable profile recommends: Check the official JEE Paper 2 website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-jee-paper-2"
+        ]
+      }
+    ],
+    "metaDescription": "JEE Paper 2: JEE Main Paper 2 (JEE Paper 2) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by Official...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

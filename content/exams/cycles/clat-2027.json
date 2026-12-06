@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "examId": "clat",
+  "cycle": "CLAT 2027",
+  "status": "registration-open",
+  "currentPhase": "Online registration is open for CLAT 2027. The examination is scheduled for 6 December 2026.",
+  "dates": {
+    "notification": {"value": "2026-07-20", "status": "announced", "sourceRef": "clat-2027-ug-instructions"},
+    "registrationOpen": {"value": "2026-08-03", "status": "announced", "sourceRef": "clat-2027-ug-instructions"},
+    "registrationClose": {"value": "2026-10-31 23:59 IST", "status": "announced", "sourceRef": "clat-2027-ug-instructions"},
+    "correctionWindow": {"status": "awaiting-notification", "sourceRef": "clat-2027-ug-instructions"},
+    "admitCard": {"status": "awaiting-notification", "sourceRef": "clat-2027-ug-instructions"},
+    "examDates": [{"value": "2026-12-06 14:00-16:00 IST; eligible PwD candidates 14:00-16:40 IST", "status": "announced", "sourceRef": "clat-2027-ug-instructions"}],
+    "answerKey": {"status": "awaiting-notification", "sourceRef": "clat-2027-ug-instructions"},
+    "result": {"status": "awaiting-notification", "sourceRef": "clat-2027-ug-instructions"},
+    "counselling": {"status": "awaiting-notification", "sourceRef": "clat-2027-ug-instructions"}
+  },
+  "application": {
+    "officialApplyUrl": "https://clat2027.consortiumofnlus.ac.in/",
+    "fees": [
+      {"category": "General/OBC", "amount": "₹4,000", "note": "Online application fee; bank transaction charges are additional."},
+      {"category": "SC/ST/BPL/PwD", "amount": "₹3,500", "note": "Online application fee; bank transaction charges are additional."},
+      {"category": "Previous years' question papers", "amount": "₹500", "note": "Optional additional cost; not included in the application fee."}
+    ],
+    "documents": ["Recent passport-size photograph", "Candidate signature", "Category certificate where applicable", "PwD certificate where applicable", "BPL certificate where applicable"],
+    "uploadSpecifications": ["Certificates/documents are uploaded in PDF format; photograph and signature do not require attestation."],
+    "correctionPolicy": "After payment and submission, programme, category and BPL fields cannot be changed. Candidates should use any correction instructions subsequently published by the Consortium for fields it permits.",
+    "helpline": []
+  },
+  "currentPatternOverrides": {
+    "mode": "Offline",
+    "duration": "2 hours; eligible PwD candidates receive the notified compensatory duration",
+    "totalQuestions": 120,
+    "totalMarks": 120,
+    "marking": "+1 for each correct answer and -0.25 for each incorrect answer"
+  },
+  "currentEligibilityOverrides": {
+    "nationality": "Indian nationals and NRIs may appear for CLAT; foreign nationals do not appear for CLAT and apply directly to the relevant NLU under its rules."
+  },
+  "examDay": {
+    "reporting": "Follow the reporting time printed on the CLAT 2027 admit card when released.",
+    "documentsToCarry": ["CLAT 2027 admit card when released", "Valid identification as specified in the admit-card instructions"],
+    "prohibitedItems": [],
+    "dressCode": "Follow the exam-day instructions issued with the admit card.",
+    "lateEntryRule": "Follow the admit-card and centre instructions issued for CLAT 2027.",
+    "scribeOrPwDArrangements": "The official schedule provides an extended exam window until 4:40 PM for eligible PwD candidates."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "CLAT 2027 uses the examination score and rank for the Consortium's NLU admission process, subject to each participating NLU's programme, reservation and eligibility rules.",
+    "tieBreaking": "For UG CLAT 2027, ties are resolved by higher marks in Legal Aptitude, then higher age, then a computerised draw of lots.",
+    "scoreValidity": "Used for the CLAT 2027 admission cycle.",
+    "answerKeyChallenge": "Follow the CLAT 2027 answer-key notice when published.",
+    "counsellingOrNextStep": "Eligible candidates follow the Consortium's CLAT 2027 counselling and seat-allotment process; NRI/NRI-sponsored and foreign-national routes may require direct action with the relevant NLU.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "clat-2027-ug-instructions", "name": "Consortium of NLUs — CLAT 2027 UG Instructions", "url": "https://clat2027.consortiumofnlus.ac.in/clat-2027/ug-instructions.html", "sourceType": "official-exam-authority", "claimsSupported": ["Registration dates", "exam date and mode", "application fees", "documents", "admit-card status", "tie-breaking and admission instructions"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

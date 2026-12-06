@@ -1,0 +1,73 @@
+{
+  "id": "official-slug",
+  "name": "Official Institution Name",
+  "slug": "official-institution-name",
+  "overview": "Original Scholyn overview written after checking the official website, approvals, courses and admission information.",
+  "location": {
+    "city": "City",
+    "state": "State",
+    "country": "India"
+  },
+  "accreditation": [
+    {
+      "name": "Approval/accreditation name",
+      "sourceUrl": "https://official-source-url",
+      "sourceType": "official"
+    }
+  ],
+  "coursesOffered": [
+    {
+      "courseName": "B.Des Fashion Design",
+      "level": "UG",
+      "duration": "4 years",
+      "eligibility": "Class 12 from a recognized board",
+      "annualFee": "Official annual fee only",
+      "totalFee": "Official total fee only if available",
+      "feeCurrency": "INR",
+      "courseSourceUrl": "https://official-course-page-url",
+      "feeSourceUrl": "https://official-fee-page-url",
+      "lastVerifiedAt": "YYYY-MM-DD",
+      "reviewStatus": "approved"
+    }
+  ],
+  "eligibility": "Course-wise eligibility summary from official pages.",
+  "admissions": "Admission process from official admission page.",
+  "examsAccepted": ["Official accepted exam names only"],
+  "fees": "Use only official fee values. Do not estimate.",
+  "scholarships": "Official scholarship information or 'Not verified from official source yet' in draft only.",
+  "placements": {
+    "summary": "Placement summary with source context only.",
+    "sourceUrl": "https://official-placement-page-or-report",
+    "sourceType": "official"
+  },
+  "facilities": ["Official facility names only"],
+  "comparisons": ["related-comparison-slug"],
+  "faqs": [
+    {
+      "question": "What courses are offered?",
+      "answer": "Answer using the official course list only."
+    }
+  ],
+  "officialLinks": [
+    {
+      "name": "Official website",
+      "url": "https://official-institution-domain",
+      "sourceType": "official"
+    },
+    {
+      "name": "Official courses page",
+      "url": "https://official-course-page-url",
+      "sourceType": "official"
+    },
+    {
+      "name": "Official fees page",
+      "url": "https://official-fee-page-url",
+      "sourceType": "official"
+    }
+  ],
+  "sourceUrl": "https://official-institution-domain",
+  "sourceType": "official",
+  "lastVerifiedAt": "YYYY-MM-DD",
+  "nextReviewAt": "YYYY-MM-DD",
+  "reviewStatus": "approved"
+}

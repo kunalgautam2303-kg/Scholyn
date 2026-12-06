@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Details | Scholyn</title>
+  <meta name="description" content="Explore role-specific career information reviewed against authoritative sources.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/career-details.css">
+  <link rel="stylesheet" href="../assets/css/career-premium-details.css">
+  <link rel="stylesheet" href="../assets/css/career-library-completion.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/career-readable-layout.css">
+  <!-- Query-driven template remains noindex. Canonical entity pages are generated only after publication-quality validation. -->
+</head>
+<body>
+<header class="page-header">
+  <div class="container">
+    <a href="../index.html" class="logo">
+      <div class="logo-mark"><img src="../assets/images/logo.png" alt="Scholyn Logo"></div>
+      <div class="logo-info"><h2>Scholyn</h2><span>Career Discovery & Education Network</span></div>
+    </a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Career Library</a>
+      <a href="../universities/index.html">College & University Library</a>
+      <a href="../counselor-academy/index.html">Counselor Academy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="breadcrumb-section">
+  <div class="container"><a href="index.html"><i class="bi bi-arrow-left"></i> Career Library</a><span>/</span><span id="careerDomain">Career</span></div>
+</section>
+
+<section class="career-details-hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-tag">Interactive Career Profile</span>
+      <h1 id="careerName">Loading Career...</h1>
+      <p id="careerOverview">Loading career overview...</p>
+      <p id="careerVerificationMeta" class="career-verification-meta"></p>
+      <div class="hero-buttons">
+        <button id="saveCareerBtn" class="btn btn-primary"><i class="bi bi-bookmark"></i> Save Career</button>
+        <button id="shareCareerBtn" class="btn btn-outline"><i class="bi bi-share"></i> Share</button>
+        <button id="compareCareerBtn" class="btn btn-outline"><i class="bi bi-columns-gap"></i> Compare</button>
+      </div>
+    </div>
+    <div class="hero-summary" aria-label="Career highlights">
+      <div class="summary-card">
+        <div class="summary-item"><span><i class="bi bi-currency-rupee"></i> Salary</span><strong id="salaryRange">--</strong></div>
+        <div class="summary-item"><span><i class="bi bi-graph-up-arrow"></i> Future Scope</span><strong id="futureScope">--</strong></div>
+        <div class="summary-item"><span><i class="bi bi-cpu"></i> AI Impact</span><strong id="aiImpact">--</strong></div>
+        <div class="summary-item"><span><i class="bi bi-mortarboard"></i> Education</span><strong id="education">--</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="career-section career-quick-nav" aria-label="Career page navigation">
+  <div class="container">
+    <nav>
+      <a href="#careerOverviewSection">Overview</a>
+      <a href="#careerWorkSection">Work</a>
+      <a href="#careerGlanceSection">Salary & Outlook</a>
+      <a href="#careerEducationSection">Education</a>
+      <a href="#careerSkillsSection">Skills</a>
+      <a href="#careerStudyRoutesSection">Study Routes</a>
+    </nav>
+  </div>
+</section>
+
+<section class="career-section career-quick-read" id="careerOverviewSection">
+  <div class="container">
+    <div class="section-title"><span class="section-kicker">Start here</span><h2>Understand This Career</h2></div>
+    <div class="quick-read-grid">
+      <article class="content-card quick-read-card">
+        <div class="card-label"><i class="bi bi-compass"></i> Career Overview</div>
+        <p id="overviewText">Loading...</p>
+      </article>
+      <article class="content-card quick-read-card">
+        <div class="card-label"><i class="bi bi-person-check"></i> Is This Career For You?</div>
+        <p id="whyChoose">Loading...</p>
+      </article>
+      <article class="content-card quick-read-card">
+        <div class="card-label"><i class="bi bi-stars"></i> Future Scope</div>
+        <p id="futureScopeDetail">--</p>
+      </article>
+      <article class="content-card quick-read-card">
+        <div class="card-label"><i class="bi bi-cpu"></i> AI & Technology Impact</div>
+        <p id="aiImpactDetail">--</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="career-section light" id="careerWorkSection">
+  <div class="container">
+    <div class="section-title"><span class="section-kicker">Day-to-day reality</span><h2>What You’ll Actually Do</h2></div>
+    <div class="work-snapshot-grid">
+      <div class="content-card work-activities-card"><ul id="dailyWorkList"></ul></div>
+      <aside class="content-card work-environment-card">
+        <div class="card-label"><i class="bi bi-building"></i> Work Environment</div>
+        <p id="workEnvironment">--</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="career-section" id="careerGlanceSection">
+  <div class="container">
+    <div class="section-title"><span class="section-kicker">Career stages</span><h2>Career At A Glance</h2></div>
+    <div class="glance-grid">
+      <div class="glance-card"><i class="bi bi-currency-rupee"></i><h4>Fresher</h4><p id="salaryFresher">--</p></div>
+      <div class="glance-card"><i class="bi bi-graph-up-arrow"></i><h4>Mid Level</h4><p id="salaryMid">--</p></div>
+      <div class="glance-card"><i class="bi bi-trophy"></i><h4>Senior Level</h4><p id="salarySenior">--</p></div>
+      <div class="glance-card outlook-card"><i class="bi bi-stars"></i><h4>Career Outlook</h4><p id="futureScopeCard">--</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="career-section light" id="careerEducationSection">
+  <div class="container">
+    <div class="section-title"><span class="section-kicker">Step by step</span><h2>Education Path</h2></div>
+    <div id="educationPath" class="timeline"></div>
+  </div>
+</section>
+
+<section class="career-section" id="careerSkillsSection">
+  <div class="container">
+    <div class="section-title"><span class="section-kicker">Build your toolkit</span><h2>Required Skills</h2></div>
+    <div id="skillsGrid" class="chip-grid"></div>
+  </div>
+</section>
+
+<section class="career-section light">
+  <div class="container">
+    <div class="section-title"><h2>Relevant Entrance Routes</h2></div>
+    <div id="entranceExamGrid" class="chip-grid"></div>
+  </div>
+</section>
+
+<section class="career-section" id="careerStudyRoutesSection">
+  <div class="container">
+    <div class="section-title"><h2>Relevant Study Routes & Institutions</h2></div>
+    <div id="collegeGrid" class="card-grid"></div>
+  </div>
+</section>
+
+<section class="career-section light"><div class="container"><div class="section-title"><h2>Employer Types</h2></div><div id="recruiterGrid" class="chip-grid"></div></div></section>
+<section class="career-section"><div class="container"><div class="section-title"><h2>Career Progression & Adjacent Roles</h2></div><div id="opportunityGrid" class="chip-grid"></div></div></section>
+<section class="career-section light"><div class="container pros-cons-grid"><div class="content-card"><h3><i class="bi bi-check-circle-fill"></i> Advantages</h3><ul id="prosList"></ul></div><div class="content-card"><h3><i class="bi bi-x-circle-fill"></i> Challenges</h3><ul id="consList"></ul></div></div></section>
+
+<section class="career-section">
+  <div class="container">
+    <div class="section-title"><h2>Verification Sources</h2></div>
+    <div class="content-card">
+      <p>Scholyn uses these sources to support role, education and pathway claims. Source links are shown so students can verify the information directly.</p>
+      <ul id="careerSources"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="career-section" id="relatedCareers"><div class="container"><div class="section-title"><h2>Students Also Explored</h2></div><div id="relatedCareerGrid" class="card-grid"></div></div></section>
+
+<section class="career-cta"><div class="container"><div class="cta-card"><span class="cta-tag">Career Profile</span><h2>Ready to explore colleges and universities?</h2><p>Compare institutions, courses, eligibility, fees, scholarships, placements and admissions.</p><div class="cta-buttons"><a href="../universities/index.html" class="btn btn-light">Explore Colleges & Universities</a><a href="../counselor-academy/index.html" class="btn btn-outline-light">Open Counselor Academy</a></div></div></div></section>
+
+<footer class="page-footer"><div class="container"><div class="footer-logo">Scholyn</div><p>Career Discovery & Education Network</p><div class="footer-links"><a href="../index.html">Home</a><a href="index.html">Careers</a><a href="../universities/index.html">Colleges & Universities</a><a href="../counselor-academy/index.html">Counselor Academy</a></div><p class="footer-bottom">© 2026 Scholyn. All Rights Reserved.</p></div></footer>
+<script src="../assets/js/firebase-config.js"></script>
+<script type="module" src="../assets/js/firebase-service.js"></script>
+<script src="../assets/js/career-details.js"></script>
+<script src="../assets/js/career-v2-sections.js"></script>
+<script src="../assets/js/decision-crosslinks.js"></script>
+<script src="../assets/js/career-market-research.js"></script>
+<script src="../assets/js/career-library-completion.js"></script>
+<script src="../assets/js/career-readable-layout.js"></script>
+<script src="../assets/js/career-flow-unification.js"></script>
+</body>
+</html>

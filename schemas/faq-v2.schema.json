@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/faq-v2.schema.json",
+  "title": "Scholyn FAQ V2",
+  "description": "Entity-specific FAQ contract. Questions may follow a common research framework, but answers must be specific to the career or exam and source-backed where factual claims are made.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "entityType", "entityId", "question", "answer", "intent", "sourceRefs", "lastVerifiedAt"],
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "entityType": { "enum": ["career", "exam", "global-career", "global-exam"] },
+    "entityId": { "type": ["string", "null"] },
+    "question": { "type": "string", "minLength": 12 },
+    "answer": { "type": "string", "minLength": 50 },
+    "intent": {
+      "enum": [
+        "definition", "fit", "eligibility", "subjects", "education-route", "entrance-route",
+        "portfolio", "work", "skills", "salary", "future-scope", "ai-impact", "comparison",
+        "application", "dates", "fees", "documents", "pattern", "syllabus", "attempts", "age",
+        "cutoff", "score", "rank", "counselling", "colleges", "courses", "preparation", "exam-day",
+        "alternatives", "career-progression", "licensing", "other"
+      ]
+    },
+    "sourceRefs": { "type": "array", "items": { "type": "string" } },
+    "lastVerifiedAt": { "type": "string" },
+    "validForCycle": { "type": ["string", "null"] }
+  }
+}

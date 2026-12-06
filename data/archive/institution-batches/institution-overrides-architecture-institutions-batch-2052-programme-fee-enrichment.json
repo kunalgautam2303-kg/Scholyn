@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "college-library-programme-fee-priority-pack-26",
+    "family": "architecturePriorityQueue",
+    "batch": 2052,
+    "lastReviewed": "2026-08-13",
+    "nextReviewAt": "2027-02-13",
+    "recordCount": 2,
+    "scope": "Priority official-source enrichment for architecture college-library records where the programme and fee fields were still source-limited after the first programme/fee crawler shard. Values are promoted only when institution-owned pages clearly publish programme and fee details."
+  },
+  "universities": [
+    {
+      "id": "yashoda-college-of-architecture-satara",
+      "name": "Yashoda College of Architecture Satara",
+      "aliases": [
+        "Yashoda College of Architecture, Satara",
+        "YASHODA COLLEGE OF ARCHITECTURE, SATARA"
+      ],
+      "type": "Architecture Institution",
+      "category": "COA Architecture Institution",
+      "city": "Satara",
+      "state": "Maharashtra",
+      "country": "India",
+      "officialWebsite": "https://www.ycoa.org.in/",
+      "officialWebsiteLabel": "Yashoda College of Architecture official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-and-current-admission-fee-page",
+      "summary": "Yashoda College of Architecture, Satara publishes a current admission page with B.Arch eligibility, 5-year duration, NATA/NTA-JEE aptitude-test route, a 2025-26 fee table for B. Architecture and Diploma in Interior Design, hostel fee rows, admission documents, scholarship/free-ship references, approvals, affiliation, NAAC status and contact details.",
+      "aisheCode": "C-52468",
+      "coaInstitutionCode": "MH84",
+      "affiliatingUniversity": "Shivaji University, Kolhapur",
+      "sourceUrl": "https://www.ycoa.org.in/admission",
+      "sourceLabel": "Yashoda College of Architecture official admission and fee page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "B. Architecture",
+          "level": "Undergraduate",
+          "stream": "Architecture",
+          "duration": "5 years",
+          "eligibility": "For Maharashtra State, All India, Jammu and Kashmir and Ladakh migrant candidates: Indian National; passed 10+2 with Physics, Chemistry and Mathematics; qualified an aptitude test in architecture conducted by NTA/JEE or NATA conducted by the Council of Architecture; plus any other criterion declared by the appropriate authority. For NRI/OCI/PIO/children of Indian workers in Gulf countries/foreign national candidates: passed 10+2 with Physics, Chemistry and Mathematics or 10+3 Diploma with Mathematics as compulsory subject; qualified NTA/JEE or NATA aptitude test.",
+          "entranceExams": [
+            "NATA",
+            "NTA/JEE architecture aptitude test"
+          ],
+          "sourceUrl": "https://www.ycoa.org.in/admission"
+        },
+        {
+          "name": "Diploma in Interior Design",
+          "level": "Diploma",
+          "stream": "Interior Design",
+          "sourceUrl": "https://www.ycoa.org.in/admission"
+        }
+      ],
+      "streams": [
+        "Architecture",
+        "Interior Design"
+      ],
+      "admissionsWebsite": "https://www.ycoa.org.in/admission",
+      "admissionsWebsiteLabel": "Yashoda College of Architecture official admission page",
+      "admissionProcess": "The official admission page publishes eligibility for First Year Architecture, requires NATA or NTA/JEE architecture aptitude-test qualification where applicable, lists required admission documents and states that admission procedure is governed by the Admission Regulating Authority, Director of Technical Education and Council of Architecture.",
+      "entranceExams": [
+        "NATA",
+        "NTA/JEE architecture aptitude test",
+        "Maharashtra DTE / Admission Regulating Authority process"
+      ],
+      "feeSource": "https://www.ycoa.org.in/admission",
+      "admissionProfile": {
+        "selectionProcess": "Admission follows the published First Year Architecture eligibility route and the Maharashtra admission authority/DTE/COA process. The official page requires a valid NATA score card among admission documents.",
+        "eligibility": [
+          "B. Architecture: 10+2 with Physics, Chemistry and Mathematics and NATA or NTA/JEE architecture aptitude-test qualification for Maharashtra State, All India, Jammu and Kashmir and Ladakh migrant candidates.",
+          "B. Architecture: NRI/OCI/PIO/foreign-national route also permits 10+3 Diploma with Mathematics as compulsory subject plus NATA or NTA/JEE architecture aptitude-test qualification.",
+          "Diploma in Interior Design: fee row is published on the official admission page; detailed eligibility was not separately published in the reviewed source text."
+        ],
+        "feeStructure": {
+          "title": "Yashoda College of Architecture Fee Structure A.Y. 2025-26",
+          "note": "The official page states that tuition and development fees are interim and subject to final fixation by the Fee Regulating Authority; security deposit, student insurance, uniform, college bag, training and placement fees are not included.",
+          "items": [
+            {
+              "program": "Diploma in Interior Design - OBC/OPEN/EWS/SEBC boys",
+              "amount": "INR 24,545.50",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "Diploma in Interior Design - VJNT/SBC/TFWS boys and all category girls",
+              "amount": "INR 4,091",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "Diploma in Interior Design - SC/ST",
+              "amount": "INR 0",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "B. Architecture - OBC/OPEN/EWS/SEBC boys",
+              "amount": "INR 79,168.50",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "B. Architecture - VJNT/SBC/TFWS boys and all category girls",
+              "amount": "INR 16,337",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "B. Architecture - SC/ST",
+              "amount": "INR 0",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "Hostel Fee - Female",
+              "amount": "INR 75,500",
+              "frequency": "Academic Year 2025-26"
+            },
+            {
+              "program": "Hostel Fee - Male",
+              "amount": "INR 80,500",
+              "frequency": "Academic Year 2025-26"
+            }
+          ],
+          "sourceUrl": "https://www.ycoa.org.in/admission"
+        }
+      },
+      "scholarships": [
+        "Official admission page references Maharashtra State backward-class scholarship/free-ship/concession routes and minority Merit-cum-Means scholarship references; exact entitlement depends on the listed government scheme rules."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official 2025-26 fee table lists hostel fee rows for female and male hostel options.",
+        "sourceUrl": "https://www.ycoa.org.in/admission"
+      },
+      "contact": {
+        "address": "Satara Wadhe, NH-4, Satara, Maharashtra - 415001",
+        "phone": "+91-9665550226 / +91-9172220775",
+        "email": "principalarch@yes.edu.in",
+        "sourceUrl": "https://www.ycoa.org.in/admission"
+      },
+      "accreditation": [
+        "Official website states approval by COA, New Delhi; Government of Maharashtra; DTE, Mumbai; and AICTE, New Delhi.",
+        "Official website states affiliation to Shivaji University, Kolhapur and NAAC B++ accreditation."
+      ],
+      "officialLinks": [
+        {
+          "name": "Yashoda College of Architecture official admission and fee page",
+          "url": "https://www.ycoa.org.in/admission",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Yashoda College of Architecture official FRA fee structure navigation",
+          "url": "https://www.ycoa.org.in/fra-fee-approved",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Council of Architecture official website",
+          "url": "https://www.coa.gov.in/",
+          "sourceType": "official_authority"
+        },
+        {
+          "name": "Maharashtra DTE official website",
+          "url": "https://www.dtemaharashtra.gov.in/",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The official fee table marks tuition and development fees as interim and subject to Fee Regulating Authority fixation.",
+        "Security deposit, student insurance, uniform, college bag, training and placement fees are explicitly not included in the listed fee table.",
+        "No audited placement outcome metric is promoted in this programme/fee priority batch."
+      ],
+      "fieldNotes": {
+        "programs": "B. Architecture and Diploma in Interior Design are promoted from the official admission and fee page.",
+        "fees": "Current fee values are promoted only from the official 2025-26 table on the Yashoda admission page.",
+        "admissions": "Admission eligibility and required documents are copied from the official admission page.",
+        "placements": "No audited placement outcome metric was found in the reviewed official source set."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-13",
+      "lastReviewed": "2026-08-13",
+      "nextReviewAt": "2027-02-13",
+      "indexable": true
+    },
+    {
+      "id": "st-andrews-college-of-architecture-and-planning",
+      "name": "St. Andrews College of Architecture and Planning",
+      "aliases": [
+        "St Andrews College of Architecture and Planning",
+        "SACA Gurugram",
+        "ST ANDREWS COLLEGE OF ARCHITECTURE AND PLANNING"
+      ],
+      "type": "Architecture Institution",
+      "category": "COA Architecture Institution",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "country": "India",
+      "officialWebsite": "https://saca.edu.in/",
+      "officialWebsiteLabel": "St. Andrews College of Architecture and Planning official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-and-current-barch-fee-page",
+      "summary": "St. Andrews College of Architecture and Planning publishes B.Arch admissions for 2026, an official Bachelor of Architecture programme section, FAQ eligibility for architecture admission through 10+2 PCM or diploma plus NATA/JEE Main Paper 2, and a B.Arch fee of INR 1,56,528 per annum on the institution website.",
+      "aisheCode": "C-72593",
+      "coaInstitutionCode": "HR32",
+      "affiliatingUniversity": "Gurugram University, Gurugram",
+      "sourceUrl": "https://saca.edu.in/",
+      "sourceLabel": "SACA official homepage and B.Arch admission page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Architecture (B.Arch)",
+          "level": "Undergraduate",
+          "stream": "Architecture",
+          "eligibility": "Official FAQ states applicants must have completed 10+2 with Physics, Chemistry and Mathematics, or hold a Diploma in Architecture; admission is based on NATA or JEE Main Paper 2 performance.",
+          "entranceExams": [
+            "NATA",
+            "JEE Main Paper 2"
+          ],
+          "sourceUrl": "https://saca.edu.in/"
+        }
+      ],
+      "streams": [
+        "Architecture"
+      ],
+      "admissionsWebsite": "https://saca.edu.in/",
+      "admissionsWebsiteLabel": "SACA official B.Arch admissions page",
+      "admissionProcess": "The official site advertises B.Arch admissions 2026. Its FAQ states that applicants need 10+2 with Physics, Chemistry and Mathematics or a Diploma in Architecture, and that admission is based on NATA or JEE Main Paper 2 performance.",
+      "entranceExams": [
+        "NATA",
+        "JEE Main Paper 2"
+      ],
+      "feeSource": "https://saca.edu.in/",
+      "admissionProfile": {
+        "selectionProcess": "B.Arch admission follows the institution's official 2026 admission route with NATA or JEE Main Paper 2 performance under the published eligibility.",
+        "eligibility": [
+          "10+2 with Physics, Chemistry and Mathematics, or Diploma in Architecture.",
+          "Admission based on NATA or JEE Main Paper 2 performance."
+        ],
+        "feeStructure": {
+          "title": "SACA B.Arch official fee",
+          "note": "The official homepage FAQ publishes the exact B.Arch fee amount per annum. A separate course page contains an inconsistent B.Tech label around another amount and is not used for the promoted fee value.",
+          "items": [
+            {
+              "program": "Bachelor of Architecture (B.Arch)",
+              "amount": "INR 1,56,528",
+              "frequency": "Per annum",
+              "note": "Published on the official institution homepage FAQ."
+            }
+          ],
+          "sourceUrl": "https://saca.edu.in/"
+        }
+      },
+      "scholarships": [
+        "Official homepage states scholarships are available for meritorious students and the FAQ states scholarships are available based on merit, financial need and specific categories, with details available through the admissions portal."
+      ],
+      "facilities": [
+        "Official homepage states in-campus hostel facilities.",
+        "Official homepage lists a 22-acre campus and world-class infrastructure."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official homepage states in-campus hostel facilities; no separate hostel fee was promoted in this pack.",
+        "sourceUrl": "https://saca.edu.in/"
+      },
+      "contact": {
+        "address": "St. Andrews College of Architecture & Planning, Farrukhnagar, Gurugram - 122506",
+        "phone": "+91-8505937772",
+        "email": "admissions@saitm.org",
+        "sourceUrl": "https://saca.edu.in/"
+      },
+      "accreditation": [
+        "Official homepage states COA approval and affiliation to Gurugram University."
+      ],
+      "officialLinks": [
+        {
+          "name": "SACA official B.Arch admission and fee page",
+          "url": "https://saca.edu.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "SACA official courses page",
+          "url": "https://saca.edu.in/courses/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Council of Architecture official website",
+          "url": "https://www.coa.gov.in/",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "A separate official course page contains an inconsistent B.Tech label around another fee sentence; this pack promotes only the homepage FAQ value that explicitly says B.Arch.",
+        "The reviewed official source set did not publish a separate hostel fee, audited placement outcome metric or B.Arch duration statement."
+      ],
+      "fieldNotes": {
+        "programs": "B.Arch programme and admission eligibility are promoted from the official SACA homepage/FAQ.",
+        "fees": "B.Arch fee is promoted only from the official homepage FAQ statement that explicitly says B.Arch.",
+        "placements": "No audited placement outcome metric is promoted; marketing placement claims are not copied."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-13",
+      "lastReviewed": "2026-08-13",
+      "nextReviewAt": "2027-02-13",
+      "indexable": true
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "examId": "cuet",
+  "cycle": "CUET UG 2026",
+  "status": "result-declared",
+  "currentPhase": "CUET UG 2026 results/NTA scores and final answer keys are published. Participating universities now apply their own programme eligibility, merit/admission and counselling processes using CUET scores where applicable.",
+  "dates": {
+    "notification": {"value": "2026-01-03", "status": "announced", "sourceRef": "cuet-ug-2026-ib"},
+    "registrationOpen": {"value": "2026-01-03; special registration window re-opened 2026-02-23", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+    "registrationClose": {"value": "Extended to 2026-02-04; special re-opened window closed 2026-02-26 23:50 IST", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+    "correctionWindow": {"value": "09-11 February 2026 after the extended main window; no correction facility after the special 23-26 February re-opened window", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+    "admitCard": {"value": "Released by NTA for scheduled and re-scheduled candidates", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+    "examDates": [
+      {"value": "Main examination: 11-31 May 2026", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+      {"value": "Re-scheduled candidates: 06-07 June 2026", "status": "announced", "sourceRef": "cuet-ug-2026-notices"}
+    ],
+    "answerKey": {"value": "Final answer keys published", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+    "result": {"value": "CUET UG 2026 result/NTA scores and score cards published", "status": "announced", "sourceRef": "cuet-ug-2026-notices"},
+    "counselling": {"value": "Handled separately by participating universities/institutions according to their programme-specific admission schedules", "status": "announced", "sourceRef": "cuet-ug-2026-ib"}
+  },
+  "application": {
+    "officialApplyUrl": "https://cuet.nta.nic.in/",
+    "fees": [
+      {"category": "General (UR) — up to 3 subjects", "amount": "₹1,000", "note": "₹400 for each additional subject"},
+      {"category": "OBC-NCL/EWS — up to 3 subjects", "amount": "₹900", "note": "₹375 for each additional subject"},
+      {"category": "SC/ST/PwD/PwBD/Third gender — up to 3 subjects", "amount": "₹800", "note": "₹350 for each additional subject"},
+      {"category": "Centres outside India — up to 3 subjects", "amount": "₹4,500", "note": "₹1,800 for each additional subject"}
+    ],
+    "documents": [
+      "Live photograph captured during application",
+      "Recent scanned passport-size photograph",
+      "Scanned signature",
+      "Identity proof when identity verification is through a method other than Aadhaar or DigiLocker",
+      "Disability/UDID certificate where applicable"
+    ],
+    "uploadSpecifications": [
+      "Photograph: JPG/JPEG, 10-200 KB",
+      "Signature: JPG/JPEG, 10-50 KB",
+      "Identity proof where required: JPG/JPEG, 10-200 KB",
+      "Disability/UDID certificate where applicable: PDF, 50-300 KB"
+    ],
+    "correctionPolicy": "NTA allowed corrections only in notified fields during the correction window. The special 23-26 February 2026 re-opened application window did not provide a subsequent correction facility.",
+    "helpline": ["011-40759000", "011-69227700", "cuet-ug@nta.ac.in"]
+  },
+  "currentPatternOverrides": {
+    "mode": "Computer Based Test (CBT)",
+    "duration": "60 minutes for each test paper",
+    "totalQuestions": "50 questions per test paper; all questions compulsory",
+    "marking": "+5 for a correct answer and -1 for an incorrect answer",
+    "subjects": "Candidates could choose up to five subjects including languages and General Aptitude Test, subject to the target university/programme eligibility rules."
+  },
+  "currentEligibilityOverrides": {
+    "academicQualification": "Candidates who passed Class 12/equivalent or were appearing in 2026 could take CUET UG, but admission eligibility is determined separately by each participating university and programme.",
+    "requiredSubjects": [],
+    "ageRules": "NTA did not impose a general CUET UG age limit in the examination framework; candidates must satisfy any age rule of the university/programme to which they apply.",
+    "attemptRules": "CUET UG 2026 participation itself did not use a fixed lifetime attempt limit; target universities may apply their own admission conditions."
+  },
+  "examDay": {
+    "reporting": "Follow the date, shift, reporting time and centre instructions printed on the CUET UG 2026 admit card.",
+    "documentsToCarry": ["CUET UG 2026 admit card", "Permitted identity/document set stated in the NTA admit-card instructions"],
+    "prohibitedItems": ["Barred electronic/personal items listed in the NTA CUET UG exam-day instructions"],
+    "dressCode": "NTA issued a specific CUET UG 2026 advisory on dress code and permissible items; candidates were required to follow it with the admit card.",
+    "lateEntryRule": "Centre entry follows the reporting and gate-closing instructions stated on the admit card.",
+    "scribeOrPwDArrangements": "PwD/PwBD scribe and compensatory-time arrangements followed the 2026 NTA bulletin and subsequent scribe-detail notices."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "NTA publishes CUET UG NTA scores/score cards. The score does not itself guarantee admission; each participating university applies its programme eligibility and admission/merit rules.",
+    "normalisation": "NTA uses the multi-shift NTA-score compilation procedure described in the CUET UG 2026 Information Bulletin when applicable.",
+    "tieBreaking": "University-level merit and tie-breaking are governed by the participating university/programme admission rules rather than one universal CUET counselling rule.",
+    "scoreValidity": "Used for the 2026-27 undergraduate admission cycle by participating institutions according to their rules.",
+    "answerKeyChallenge": "NTA displayed provisional answer keys and recorded responses for challenge before publishing final answer keys.",
+    "counsellingOrNextStep": "After receiving the CUET UG score, candidates must apply to or participate in the admission/counselling process of each target university as required. Subject combinations, minimum marks, reservation and programme eligibility remain university-specific.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "cuet-ug-2026-ib", "name": "NTA — CUET UG 2026 Information Bulletin", "url": "https://cuet.nta.nic.in/information-bulletin/", "sourceType": "official-exam-authority", "claimsSupported": ["fees", "pattern", "subjects", "application uploads", "eligibility framework", "admission role of participating universities"]},
+    {"id": "cuet-ug-2026-notices", "name": "NTA — CUET UG 2026 Public Notices and Results", "url": "https://cuet.nta.nic.in/document-category/public-notice/", "sourceType": "official-exam-authority", "claimsSupported": ["extended and re-opened registration", "exam and re-scheduled dates", "admit cards", "final answer keys", "result/NTA scores"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

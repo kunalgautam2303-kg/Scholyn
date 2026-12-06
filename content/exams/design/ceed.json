@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/design/ceed.json",
+    "targetRole": "design exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "ceed",
+    "name": "CEED",
+    "fullName": "Common Entrance Examination for Design",
+    "authority": {
+      "name": "IIT Bombay — CEED",
+      "officialWebsite": "https://www.ceed.iitb.ac.in/"
+    },
+    "category": "design",
+    "level": "Postgraduate",
+    "scope": "national",
+    "examType": [
+      "design",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.ceed.iitb.ac.in/",
+    "overview": "Common Entrance Examination for Design (CEED) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by IIT Bombay — CEED. It is used for B.Des programs; M.Des programs; Fashion/design/communication programs. Recorded accepting institutions or services include Design institutes; Fashion institutes; Creative universities. The selection path includes CEED application and eligibility verification through the official process. CEED assessment according to the official pattern. Candidates should use the official CEED notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Usually Class 12 in any stream for undergraduate programs. Portfolio or creative aptitude may be required.",
+    "mode": "Design aptitude assessment",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Design Aptitude",
+      "Drawing",
+      "Visualization",
+      "Creativity",
+      "General Awareness"
+    ],
+    "examPattern": "Creative aptitude tests, drawing tasks, portfolio review or studio tests depending on the institute.",
+    "admissionOptions": [
+      "B.Des programs",
+      "M.Des programs",
+      "Fashion/design/communication programs",
+      "Portfolio or studio-test based admission where applicable"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Design institutes",
+      "Fashion institutes",
+      "Creative universities",
+      "Participating private colleges"
+    ],
+    "relatedCareers": [
+      "UI Designer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually Class 12 in any stream for undergraduate programs. Portfolio or creative aptitude may be required.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current CEED notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for CEED, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for CEED are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the CEED route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official CEED notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Design aptitude assessment",
+      "stages": [
+        "CEED examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Design Aptitude",
+          "note": "See the current official CEED pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Drawing",
+          "note": "See the current official CEED pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Visualization",
+          "note": "See the current official CEED pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Creativity",
+          "note": "See the current official CEED pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Awareness",
+          "note": "See the current official CEED pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Creative aptitude tests, drawing tasks, portfolio review or studio tests depending on the institute.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for CEED to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Design Aptitude",
+        "topics": [
+          "Use the current official CEED syllabus for the exact topics under Design Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-ceed"
+      },
+      {
+        "subject": "Drawing",
+        "topics": [
+          "Use the current official CEED syllabus for the exact topics under Drawing."
+        ],
+        "officialSyllabusSourceRef": "official-ceed"
+      },
+      {
+        "subject": "Visualization",
+        "topics": [
+          "Use the current official CEED syllabus for the exact topics under Visualization."
+        ],
+        "officialSyllabusSourceRef": "official-ceed"
+      },
+      {
+        "subject": "Creativity",
+        "topics": [
+          "Use the current official CEED syllabus for the exact topics under Creativity."
+        ],
+        "officialSyllabusSourceRef": "official-ceed"
+      },
+      {
+        "subject": "General Awareness",
+        "topics": [
+          "Use the current official CEED syllabus for the exact topics under General Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-ceed"
+      }
+    ],
+    "selectionProcess": [
+      "CEED application and eligibility verification through the official process.",
+      "CEED assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "B.Des programs",
+        "M.Des programs",
+        "Fashion/design/communication programs",
+        "Portfolio or studio-test based admission where applicable"
+      ],
+      "institutionsOrServices": [
+        "Design institutes",
+        "Fashion institutes",
+        "Creative universities",
+        "Participating private colleges"
+      ],
+      "nextStepAfterResult": "After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in CEED depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed CEED mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated CEED pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official CEED website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "MITID DAT",
+      "NID DAT",
+      "NIFT Entrance",
+      "Private Design Tests",
+      "UCEED"
+    ],
+    "sources": [
+      {
+        "id": "official-ceed",
+        "label": "Official CEED page",
+        "name": "Official CEED page",
+        "url": "https://www.ceed.iitb.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for CEED; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "ceed-purpose",
+        "question": "What is CEED used for?",
+        "answer": "Common Entrance Examination for Design (CEED) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by IIT Bombay — CEED. It is used for B.Des programs; M.Des programs; Fashion/design/communication programs. Recorded accepting institutions or services include Design institutes; Fashion institutes; Creative universities. The selection path includes CEED application and eligibility verification through the official process. CEED assessment according to the official pattern. Candidates should use the official CEED notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-authority",
+        "question": "Who conducts or governs CEED?",
+        "answer": "IIT Bombay — CEED is the official authority recorded for CEED. Use https://www.ceed.iitb.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-eligibility",
+        "question": "Who is eligible for CEED?",
+        "answer": "Usually Class 12 in any stream for undergraduate programs. Portfolio or creative aptitude may be required. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-subjects",
+        "question": "Which subjects are required for CEED?",
+        "answer": "No universal subject list is published in this stable profile because CEED subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-age-attempts",
+        "question": "Is there an age limit or attempt limit for CEED?",
+        "answer": "Check the current CEED notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CEED, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-mode",
+        "question": "What is the mode of CEED?",
+        "answer": "Design aptitude assessment The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-pattern",
+        "question": "What is the exam pattern of CEED?",
+        "answer": "Creative aptitude tests, drawing tasks, portfolio review or studio tests depending on the institute. The assessment or selection stages recorded here are CEED examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-syllabus",
+        "question": "What is the syllabus for CEED?",
+        "answer": "The stable syllabus framework currently records Design Aptitude, Drawing, Visualization, Creativity, General Awareness. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-negative-marking",
+        "question": "Does CEED have negative marking?",
+        "answer": "Creative aptitude tests, drawing tasks, portfolio review or studio tests depending on the institute. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-selection",
+        "question": "What happens after the CEED exam or assessment?",
+        "answer": "CEED application and eligibility verification through the official process. CEED assessment according to the official pattern. Download admit card and follow exam-day instructions. After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-outcomes",
+        "question": "Which courses, posts or outcomes are available through CEED?",
+        "answer": "B.Des programs; M.Des programs; Fashion/design/communication programs; Portfolio or studio-test based admission where applicable Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-accepted-by",
+        "question": "Which institutions or services accept CEED?",
+        "answer": "Design institutes, Fashion institutes, Creative universities, Participating private colleges are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-preparation",
+        "question": "How should I prepare for CEED?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-after-result",
+        "question": "What should I do after the CEED result?",
+        "answer": "After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-alternatives",
+        "question": "What are alternatives or related exams to CEED?",
+        "answer": "Related exams in the same broad category include MITID DAT, NID DAT, NIFT Entrance, Private Design Tests, UCEED.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-application-process",
+        "question": "How do I apply for CEED?",
+        "answer": "The recorded application route for CEED is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-application-documents",
+        "question": "Which documents are required for the CEED application?",
+        "answer": "The exact document and upload-specification list for CEED belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.ceed.iitb.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-application-correction",
+        "question": "Can I correct my CEED application after submitting it?",
+        "answer": "A correction facility for CEED, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.ceed.iitb.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-result-score-rank",
+        "question": "How are the CEED result, score or rank used?",
+        "answer": "After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-counselling",
+        "question": "Is counselling or another selection stage required after CEED?",
+        "answer": "After the CEED result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-exam-day",
+        "question": "What should I carry on the CEED exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for CEED are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.ceed.iitb.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-dates-fees",
+        "question": "Where should I check the latest CEED dates and fees?",
+        "answer": "Use https://www.ceed.iitb.ac.in/ for the latest CEED notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-eligibility-check",
+        "question": "How can I confirm that I am eligible for CEED?",
+        "answer": "Usually Class 12 in any stream for undergraduate programs. Portfolio or creative aptitude may be required. Check the current CEED notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CEED, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-language-calculator",
+        "question": "Which languages and calculator rules apply to CEED?",
+        "answer": "Language availability is not treated as universal in the stable CEED profile. Follow the current official exam-day instructions for CEED to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      },
+      {
+        "id": "ceed-preparation-resources",
+        "question": "Which official preparation resources should I use for CEED?",
+        "answer": "For CEED, the stable profile recommends: Check the official CEED website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-ceed"
+        ]
+      }
+    ],
+    "metaDescription": "CEED: Common Entrance Examination for Design (CEED) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

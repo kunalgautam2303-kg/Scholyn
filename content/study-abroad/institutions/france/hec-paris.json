@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/france/hec-paris.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "hec-paris",
+    "officialName": "HEC Paris",
+    "countryId": "france",
+    "city": "Jouy-en-Josas / Paris",
+    "type": "Business school",
+    "officialWebsite": "https://www.hec.edu/",
+    "internationalAdmissionsUrl": "https://www.hec.edu/en/master-s-programs/master-management/admissions",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Business",
+      "Finance",
+      "Management",
+      "Data Science"
+    ],
+    "applicationLevels": [
+      "Master's",
+      "MBA",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on HEC Paris official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Master in Management. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Master in Management: Total tuition fees EUR 57,700, shown as EUR 28,850 for M1 2026/2027 and EUR 28,850 for M2/optional gap year 2027/2028.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "hec-paris-master-management-2026"
+    ]
+  }
+}

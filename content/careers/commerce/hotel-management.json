@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/hotel-management.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/hotel-management.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "hotel-management",
+    "name": "Hotel Management",
+    "icon": "🏨",
+    "description": "Hospitality, hotel operations, events, tourism and guest experience careers.",
+    "file": "hotel-management.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

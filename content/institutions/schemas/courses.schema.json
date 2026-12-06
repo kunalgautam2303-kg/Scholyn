@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/institutions/courses.schema.json",
+  "title": "Scholyn Institution Courses",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "institutionId", "courses"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "institutionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "level", "evidenceIds"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const PROJECT_ID = 'scholyn-49ea2';
+const SITE_URL = 'https://scholyn.in';
+const REPOSITORY = 'kunalgautamsa2303/CareerGuide';
+const FIREBASE_VERSION = '14.15.2';
+
+function run(command, args, options = {}) {
+  const result = spawnSync(command, args, { stdio: 'inherit', shell: process.platform === 'win32', ...options });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed with exit code ${result.status}.`);
+}
+
+function output(command, args) {
+  const result = spawnSync(command, args, { encoding: 'utf8', shell: process.platform === 'win32' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(String(result.stderr || result.stdout || '').trim() || `${command} failed.`);
+  return String(result.stdout || '').trim();
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function walkFiles(root) {
+  const files = [];
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    const absolute = path.join(root, entry.name);
+    if (entry.isDirectory()) files.push(...walkFiles(absolute));
+    else if (entry.isFile()) files.push(absolute);
+  }
+  return files;
+}
+
+function artifactHash() {
+  const files = walkFiles('_site')
+    .filter((file) => path.basename(file) !== 'deployment-manifest.json')
+    .sort((a, b) => a.split(path.sep).join('/').localeCompare(b.split(path.sep).join('/')));
+  const lines = files.map((file) => {
+    const digest = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    return `${digest}  ${file.split(path.sep).join('/')}`;
+  }).join('\n') + '\n';
+  return crypto.createHash('sha256').update(lines).digest('hex');
+}
+
+function read(file) {
+  assert(fs.existsSync(file), `Missing required production file: ${file}`);
+  return fs.readFileSync(file, 'utf8');
+}
+
+function verifyArtifact(commit) {
+  const courses = read('_site/courses/index.html');
+  const engineering = read('_site/courses/engineering/index.html');
+  const bca = read('_site/courses/bca/index.html');
+  const bscCs = read('_site/courses/bsc-computer-science/index.html');
+  const publication = JSON.parse(read('_site/data/generated/institutions/publication-index.json'));
+  const courseData = JSON.parse(read('_site/data/courses.json'));
+  const integrity = JSON.parse(read('_site/data/generated/library-integrity.json'));
+
+  assert(courses.includes('Start with your question.'), 'Course hub is not the counselor-style version.');
+  assert(engineering.includes('What if Engineering is not the right fit for me?'), 'Engineering counselor alternative section is missing.');
+  assert(engineering.includes('If Maths is the part you do not want'), 'Engineering Maths alternative guidance is missing.');
+  assert(bca.includes('Bachelor of Computer Applications'), 'BCA guide is missing.');
+  assert(bscCs.includes('B.Sc Computer Science'), 'B.Sc Computer Science guide is missing.');
+  assert(publication.status === 'government-public-only', 'Institution publication policy is not government/public-only.');
+  assert(courseData?.meta?.approvedCourseCount === 229, `Expected 229 approved course profiles, found ${courseData?.meta?.approvedCourseCount ?? 'unknown'}.`);
+  assert(courseData?.meta?.productionTarget === 229, 'Course production target is not 229.');
+  assert(integrity?.courseLibrary?.targetProfiles === 229, 'Library integrity target is not 229 courses.');
+  assert(integrity?.courseLibrary?.catalogueRecords === integrity?.courseLibrary?.approvedProfiles, 'Course catalogue/approved integrity mismatch.');
+  assert(integrity?.courseLibrary?.approvedProfiles === integrity?.courseLibrary?.generatedPages, 'Course approved/generated integrity mismatch.');
+  assert(integrity?.courseLibrary?.generatedPages === integrity?.courseLibrary?.sitemapProfiles, 'Course generated/sitemap integrity mismatch.');
+  assert(integrity?.careerLibrary?.activeDomains >= 39, `Expected at least 39 canonical Career domains, found ${integrity?.careerLibrary?.activeDomains ?? 'unknown'}.`);
+  assert(integrity?.careerLibrary?.canonicalProfiles === integrity?.careerLibrary?.generatedPages, 'Career canonical/generated integrity mismatch.');
+  assert(integrity?.careerLibrary?.generatedPages === integrity?.careerLibrary?.sitemapProfiles, 'Career generated/sitemap integrity mismatch.');
+
+  const manifest = JSON.parse(read('_site/deployment-manifest.json'));
+  assert(manifest.commit === commit, 'Deployment manifest commit does not match the checked-out commit.');
+  assert(manifest.hosting === 'firebase', 'Deployment manifest hosting target is not Firebase.');
+}
+
+function assertCurrentRemoteMain(commit) {
+  const remoteMain = output('git', ['rev-parse', 'origin/main']);
+  assert(
+    remoteMain === commit,
+    `Production deploy blocked: checked-out commit ${commit} does not match current origin/main ${remoteMain}.`
+  );
+}
+
+async function verifyLive(expected) {
+  const paths = [
+    ['/deployment-manifest.json', (body) => JSON.stringify(JSON.parse(body)) === JSON.stringify(expected)],
+    ['/courses/', (body) => body.includes('Start with your question.')],
+    ['/courses/engineering/', (body) => body.includes('If Maths is the part you do not want')],
+    ['/courses/bca/', (body) => body.includes('Bachelor of Computer Applications')],
+    ['/courses/bsc-computer-science/', (body) => body.includes('B.Sc Computer Science')],
+    ['/data/generated/institutions/publication-index.json', (body) => JSON.parse(body).status === 'government-public-only']
+  ];
+
+  for (let attempt = 1; attempt <= 18; attempt += 1) {
+    let ok = true;
+    for (const [pathname, validate] of paths) {
+      try {
+        const joiner = pathname.includes('?') ? '&' : '?';
+        const response = await fetch(`${SITE_URL}${pathname}${joiner}manualqa=${expected.commit}-${attempt}`, {
+          headers: { 'Cache-Control': 'no-cache' }
+        });
+        if (!response.ok || !validate(await response.text())) ok = false;
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) return true;
+    if (attempt < 18) await new Promise((resolve) => setTimeout(resolve, 10000));
+  }
+  return false;
+}
+
+const branch = output('git', ['rev-parse', '--abbrev-ref', 'HEAD']);
+const commit = output('git', ['rev-parse', 'HEAD']);
+const allowDetached = process.env.SCHOLYN_ALLOW_DETACHED_DEPLOY === '1';
+const expectedDetachedCommit = String(process.env.SCHOLYN_DEPLOY_EXPECTED_SHA || '').trim();
+
+if (branch !== 'main') {
+  assert(
+    allowDetached && branch === 'HEAD' && expectedDetachedCommit === commit,
+    `Production deploy must run from main, or from the guarded detached worktree created by the Windows deploy wrapper. Current branch: ${branch}.`
+  );
+}
+assert(output('git', ['status', '--porcelain']) === '', 'Working tree must be clean before production deployment.');
+assertCurrentRemoteMain(commit);
+
+console.log(`Building exact Scholyn production artifact for ${commit}...`);
+run('npm', ['run', 'production:build']);
+
+const manifest = {
+  commit,
+  artifactHash: artifactHash(),
+  workflowRunId: 'manual-local',
+  repository: REPOSITORY,
+  canonicalOrigin: SITE_URL,
+  hosting: 'firebase',
+  firestoreRules: 'firestore.rules',
+  generatedAt: new Date().toISOString()
+};
+fs.writeFileSync('_site/deployment-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+
+verifyArtifact(commit);
+console.log('Production artifact validation passed. Deploying Firestore rules and Firebase Hosting...');
+run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'firestore:rules,hosting', '--project', PROJECT_ID, '--non-interactive']);
+
+console.log('Firebase deploy command succeeded. Verifying the exact release on scholyn.in...');
+if (!(await verifyLive(manifest))) {
+  throw new Error('Firebase accepted the deploy, but scholyn.in did not converge to the exact validated artifact within the verification window.');
+}
+
+console.log(`Scholyn production deployment verified live for ${commit}.`);

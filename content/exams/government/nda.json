@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/government/nda.json",
+    "targetRole": "government exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "nda",
+    "name": "NDA",
+    "fullName": "National Defence Academy and Naval Academy Examination",
+    "authority": {
+      "name": "Union Public Service Commission",
+      "officialWebsite": "https://upsc.gov.in/"
+    },
+    "category": "defence-public-services",
+    "level": "Class 12 officer entry",
+    "scope": "national",
+    "examType": [
+      "defence-public-services",
+      "recruitment"
+    ],
+    "officialWebsite": "https://upsc.gov.in/",
+    "overview": "National Defence Academy and Naval Academy Examination (NDA) is a Class 12 officer entry examination, admission or professional-selection route associated with Defence & Public Services. NDA/NA is conducted by UPSC for Class 12-level entry into National Defence Academy and Naval Academy officer-training routes. The recorded outcomes include National Defence Academy officer training for Army, Navy and Air Force wings and Naval Academy route where notified. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Candidates must meet age, nationality, gender, marital status, education and physical/medical standards. Mathematics and Physics/Chemistry requirements apply for some wings as notified.",
+    "mode": "Written examination followed by SSB interview and medical examination",
+    "frequency": "Usually twice a year as notified by UPSC",
+    "syllabus": [
+      "Mathematics",
+      "English",
+      "General Knowledge",
+      "Science",
+      "History",
+      "Geography",
+      "Current events",
+      "Officer aptitude"
+    ],
+    "examPattern": "The written exam includes Mathematics and General Ability Test papers. Shortlisted candidates attend SSB interview and medical examination before final merit.",
+    "admissionOptions": [
+      "National Defence Academy officer training for Army, Navy and Air Force wings",
+      "Naval Academy route where notified",
+      "Armed forces officer career after training and commissioning"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "National Defence Academy",
+      "Indian Naval Academy",
+      "UPSC defence entry process",
+      "Indian Armed Forces"
+    ],
+    "relatedCareers": [
+      "Army Officer",
+      "Navy Officer",
+      "Air Force Officer",
+      "Police Officer",
+      "IAS Officer",
+      "IPS Officer",
+      "IFS Officer",
+      "Defence Scientist",
+      "Paramilitary Officer",
+      "Disaster Management Specialist",
+      "Intelligence Analyst",
+      "Fire Safety Officer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates must meet age, nationality, gender, marital status, education and physical/medical standards. Mathematics and Physics/Chemistry requirements apply for some wings as notified.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current NDA notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for NDA, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for NDA are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the NDA route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official NDA notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Written examination followed by SSB interview and medical examination",
+      "stages": [
+        "NDA examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Mathematics",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "English",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Knowledge",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Science",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "History",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Geography",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Current events",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Officer aptitude",
+          "note": "See the current official NDA pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The written exam includes Mathematics and General Ability Test papers. Shortlisted candidates attend SSB interview and medical examination before final merit.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for NDA to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "English",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under English."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "General Knowledge",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under General Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "Science",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under Science."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "History",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under History."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "Geography",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under Geography."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "Current events",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under Current events."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      },
+      {
+        "subject": "Officer aptitude",
+        "topics": [
+          "Use the current official NDA syllabus for the exact topics under Officer aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-nda"
+      }
+    ],
+    "selectionProcess": [
+      "NDA application and eligibility verification through the official process.",
+      "NDA assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "National Defence Academy officer training for Army, Navy and Air Force wings",
+        "Naval Academy route where notified",
+        "Armed forces officer career after training and commissioning"
+      ],
+      "institutionsOrServices": [
+        "National Defence Academy",
+        "Indian Naval Academy",
+        "UPSC defence entry process",
+        "Indian Armed Forces"
+      ],
+      "nextStepAfterResult": "After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in NDA depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed NDA mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated NDA pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official NDA website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AFCAT",
+      "Agniveervayu",
+      "Army Agniveer CEE",
+      "CDS",
+      "Coast Guard CGEPT",
+      "Navy Agniveer MR"
+    ],
+    "sources": [
+      {
+        "id": "official-nda",
+        "label": "Official NDA page",
+        "name": "Official NDA page",
+        "url": "https://upsc.gov.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for NDA; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "nda-purpose",
+        "question": "What is NDA used for?",
+        "answer": "National Defence Academy and Naval Academy Examination (NDA) is a Class 12 officer entry examination, admission or professional-selection route associated with Defence & Public Services. NDA/NA is conducted by UPSC for Class 12-level entry into National Defence Academy and Naval Academy officer-training routes. The recorded outcomes include National Defence Academy officer training for Army, Navy and Air Force wings and Naval Academy route where notified. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-authority",
+        "question": "Who conducts or governs NDA?",
+        "answer": "Union Public Service Commission is the official authority recorded for NDA. Use https://upsc.gov.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-eligibility",
+        "question": "Who is eligible for NDA?",
+        "answer": "Candidates must meet age, nationality, gender, marital status, education and physical/medical standards. Mathematics and Physics/Chemistry requirements apply for some wings as notified. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-subjects",
+        "question": "Which subjects are required for NDA?",
+        "answer": "No universal subject list is published in this stable profile because NDA subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-age-attempts",
+        "question": "Is there an age limit or attempt limit for NDA?",
+        "answer": "Check the current NDA notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NDA, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-mode",
+        "question": "What is the mode of NDA?",
+        "answer": "Written examination followed by SSB interview and medical examination The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-pattern",
+        "question": "What is the exam pattern of NDA?",
+        "answer": "The written exam includes Mathematics and General Ability Test papers. Shortlisted candidates attend SSB interview and medical examination before final merit. The assessment or selection stages recorded here are NDA examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-syllabus",
+        "question": "What is the syllabus for NDA?",
+        "answer": "The stable syllabus framework currently records Mathematics, English, General Knowledge, Science, History. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-negative-marking",
+        "question": "Does NDA have negative marking?",
+        "answer": "The written exam includes Mathematics and General Ability Test papers. Shortlisted candidates attend SSB interview and medical examination before final merit. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-selection",
+        "question": "What happens after the NDA exam or assessment?",
+        "answer": "NDA application and eligibility verification through the official process. NDA assessment according to the official pattern. Download admit card and follow exam-day instructions. After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-outcomes",
+        "question": "Which courses, posts or outcomes are available through NDA?",
+        "answer": "National Defence Academy officer training for Army, Navy and Air Force wings; Naval Academy route where notified; Armed forces officer career after training and commissioning Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-accepted-by",
+        "question": "Which institutions or services accept NDA?",
+        "answer": "National Defence Academy, Indian Naval Academy, UPSC defence entry process, Indian Armed Forces are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-preparation",
+        "question": "How should I prepare for NDA?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-after-result",
+        "question": "What should I do after the NDA result?",
+        "answer": "After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-alternatives",
+        "question": "What are alternatives or related exams to NDA?",
+        "answer": "Related exams in the same broad category include AFCAT, Agniveervayu, Army Agniveer CEE, CDS, Coast Guard CGEPT.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-application-process",
+        "question": "How do I apply for NDA?",
+        "answer": "The recorded application route for NDA is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-application-documents",
+        "question": "Which documents are required for the NDA application?",
+        "answer": "The exact document and upload-specification list for NDA belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://upsc.gov.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-application-correction",
+        "question": "Can I correct my NDA application after submitting it?",
+        "answer": "A correction facility for NDA, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://upsc.gov.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-result-score-rank",
+        "question": "How are the NDA result, score or rank used?",
+        "answer": "After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-counselling",
+        "question": "Is counselling or another selection stage required after NDA?",
+        "answer": "After the NDA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-exam-day",
+        "question": "What should I carry on the NDA exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for NDA are current-cycle rules. Follow the current admit card and official exam-day instructions at https://upsc.gov.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-dates-fees",
+        "question": "Where should I check the latest NDA dates and fees?",
+        "answer": "Use https://upsc.gov.in/ for the latest NDA notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-eligibility-check",
+        "question": "How can I confirm that I am eligible for NDA?",
+        "answer": "Candidates must meet age, nationality, gender, marital status, education and physical/medical standards. Mathematics and Physics/Chemistry requirements apply for some wings as notified. Check the current NDA notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NDA, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-language-calculator",
+        "question": "Which languages and calculator rules apply to NDA?",
+        "answer": "Language availability is not treated as universal in the stable NDA profile. Follow the current official exam-day instructions for NDA to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      },
+      {
+        "id": "nda-preparation-resources",
+        "question": "Which official preparation resources should I use for NDA?",
+        "answer": "For NDA, the stable profile recommends: Check the official NDA website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-nda"
+        ]
+      }
+    ],
+    "metaDescription": "NDA: National Defence Academy and Naval Academy Examination (NDA) is a Class 12 officer entry examination, admission or professional-selection route...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": "NDA & NA Examination (II) 2026",
+      "currentCycleStatus": "registration-closed",
+      "placeholderCount": 13,
+      "faqCount": 25,
+      "status": "source-limited-cycle-verified"
+    }
+  }
+}

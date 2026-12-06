@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "examId": "nda",
+  "cycle": "NDA & NA Examination (II) 2026",
+  "status": "registration-closed",
+  "currentPhase": "Registration is closed. UPSC lists NDA & NA Examination (II), 2026 for 13 September 2026; the current UPSC examination page reflects an application deadline of 11 June 2026 at 6:00 PM.",
+  "dates": {
+    "notification": {"value": "2026-05-20", "status": "announced", "sourceRef": "upsc-nda2-2026-notice"},
+    "registrationOpen": {"value": "2026-05-20", "status": "announced", "sourceRef": "upsc-nda2-2026-notice"},
+    "registrationClose": {"value": "2026-06-11 18:00 IST", "status": "announced", "sourceRef": "upsc-nda2-2026-page"},
+    "correctionWindow": {"status": "not-applicable", "sourceRef": "upsc-nda2-2026-notice"},
+    "admitCard": {"value": "UPSC states the e-Admit Card is issued on the last working day of the week preceding the examination", "status": "announced", "sourceRef": "upsc-nda2-2026-notice"},
+    "examDates": [{"value": "2026-09-13", "status": "announced", "sourceRef": "upsc-nda2-2026-page"}],
+    "answerKey": {"status": "awaiting-notification", "sourceRef": "upsc-nda2-2026-notice"},
+    "result": {"value": "Written result is indicated as likely in October 2026 in the examination notice", "status": "tentative", "sourceRef": "upsc-nda2-2026-notice"},
+    "counselling": {"status": "not-applicable", "sourceRef": "upsc-nda2-2026-notice"}
+  },
+  "application": {
+    "officialApplyUrl": "https://upsconline.nic.in/",
+    "fees": [
+      {"category": "Non-exempt candidates", "amount": "₹100"},
+      {"category": "SC/ST candidates and female candidates", "amount": "Exempt"},
+      {"category": "Eligible wards of JCOs/NCOs/ORs studying in the specified Military/Sainik Schools", "amount": "Exempt", "note": "Subject to the certificate requirement in the UPSC notice."}
+    ],
+    "documents": ["URN/Common Application Form information", "Photograph and live photograph", "Signature", "Photo ID details", "Educational and other supporting documents requested in the application"],
+    "uploadSpecifications": ["UPSC requires live-photo capture and a clear uploaded photograph; signature instructions are provided in the UPSC online portal."],
+    "correctionPolicy": "The NDA II 2026 notice states that applications cannot be withdrawn and no correction, alteration or modification in application fields is allowed after submission.",
+    "helpline": ["011-24041001", "011-40303444", "upscsoap@nic.in"]
+  },
+  "currentPatternOverrides": {
+    "mode": "Offline OMR-based written examination followed by SSB for candidates who qualify",
+    "negativeMarking": "Negative marking applies to wrong answers in the objective papers."
+  },
+  "currentEligibilityOverrides": {
+    "ageAndMaritalStatus": "Only unmarried male/female candidates born not earlier than 1 January 2008 and not later than 1 January 2011 are eligible for NDA & NA Examination (II), 2026.",
+    "education": "Army Wing requires 12th Class pass or equivalent; Air Force/Naval Wings and the 10+2 Cadet Entry Scheme require 12th Class pass with Physics, Chemistry and Mathematics, subject to the detailed UPSC rules. Candidates appearing in Class 12 may apply subject to proof by the prescribed date."
+  },
+  "examDay": {
+    "reporting": "Entry closes 30 minutes before the commencement of each session; candidates should arrive earlier for identity verification and face authentication.",
+    "documentsToCarry": ["e-Admit Card", "The Photo ID recorded in the UPSC application"],
+    "prohibitedItems": ["Mobile phones", "Pagers", "Programmable/electronic devices", "Storage media", "Smart watches", "Cameras", "Bluetooth devices", "Bags and valuables where prohibited"],
+    "dressCode": "Follow the NDA II 2026 e-Admit Card and UPSC examination instructions.",
+    "lateEntryRule": "No entry is allowed after the venue closes 30 minutes before the commencement of a session.",
+    "scribeOrPwDArrangements": "Follow the disability and examination-assistance rules stated in the NDA II 2026 notice where applicable."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "UPSC's written examination is followed by the Services Selection Board intelligence/personality testing for candidates who qualify; final selection is subject to merit, preferences, vacancies, eligibility and medical standards.",
+    "tieBreaking": "Follow the NDA & NA Examination (II), 2026 rules and service-allocation provisions.",
+    "scoreValidity": "Applies to NDA & NA Examination (II), 2026 for the courses identified in the notification.",
+    "answerKeyChallenge": "UPSC provides a five-day representation window on questions and provisional answer keys beginning from the third day after the examination, as described in the 2026 notice.",
+    "counsellingOrNextStep": "Candidates qualifying the written examination register for the SSB process using the recruiting-service instructions stated by UPSC; SSB, medical fitness and final merit determine selection.",
+    "counsellingRounds": ["Written examination", "SSB intelligence/personality testing", "Medical examination and final merit/service allocation"]
+  },
+  "sources": [
+    {"id": "upsc-nda2-2026-page", "name": "UPSC NDA & NA Examination (II), 2026 page", "url": "https://www.upsc.gov.in/examinations/National%20Defence%20Academy%20and%20Naval%20Academy%20Examination%20%28II%29%2C%202026", "sourceType": "official-exam-authority", "claimsSupported": ["Notification date", "current application deadline", "exam date"]},
+    {"id": "upsc-nda2-2026-notice", "name": "UPSC NDA & NA Examination (II), 2026 Notice", "url": "https://www.upsc.gov.in/sites/default/files/Notif-NDA-II-2026-Engl-200526.pdf", "sourceType": "official-exam-authority", "claimsSupported": ["Fee exemptions", "application documents", "eligibility", "correction policy", "exam-day rules", "SSB process"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

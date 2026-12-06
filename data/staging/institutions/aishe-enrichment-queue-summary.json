@@ -1,0 +1,2568 @@
+{
+  "status": "operations-summary-only",
+  "generatedAt": "2026-08-13T00:00:00.000Z",
+  "generatedBy": "scripts/summarize-aishe-enrichment-queue.mjs",
+  "sourceQueue": "data/staging/institutions/aishe-enrichment-queue.json",
+  "sourceBoundary": {
+    "aisheSource": {
+      "name": "AISHE Higher Education Institution Directory",
+      "owner": "Department of Higher Education, Ministry of Education, Government of India",
+      "url": "https://dashboard.aishe.gov.in/hedirectory/",
+      "latestClosedSurvey": 2024,
+      "retrievedAt": "2026-07-09T10:46:46.283Z",
+      "semantics": "Live AISHE-registered directory entries; not a claim that every field was submitted or verified in a final survey report."
+    },
+    "curatedSource": "data/generated/institutions/universities.json",
+    "matchingPolicy": "Only exact AISHE code, exact normalized official website host, or exact normalized name plus state can create a candidate match. Exact AISHE code takes precedence over shared-host candidates. Fuzzy matching is prohibited.",
+    "publicationPolicy": "Queue generation never changes public records, reviewStatus, indexable status, entity pages or sitemaps."
+  },
+  "counts": {
+    "curatedRecords": 15683,
+    "aisheRegistryRecords": 71841,
+    "exactMatchedCuratedRecords": 15021,
+    "ambiguousCuratedRecords": 462,
+    "unmatchedCuratedRecords": 200,
+    "publicMatchedRecords": 15021,
+    "priorityP0": 14888,
+    "priorityP1": 124,
+    "priorityP2": 9,
+    "priorityP3": 0,
+    "ambiguousQueueEntries": 266
+  },
+  "signalCounts": {
+    "exact-aishe-code": 15012,
+    "exact-normalized-name-state": 14846,
+    "exact-official-website-host": 4889
+  },
+  "missingFieldCounts": {
+    "placementsOrOutcomes": 14482,
+    "facilities": 14433,
+    "scholarships": 14433,
+    "contactOrLocationDetails": 14432,
+    "admissionProcess": 14431,
+    "officialAdmissionsLink": 14431,
+    "officialWebsite": 10115,
+    "accreditationOrApproval": 9,
+    "nextReviewAt": 9
+  },
+  "finalization": {
+    "duplicateAisheCodesQuarantined": 194,
+    "policy": "A single AISHE identity cannot remain matched to more than one curated Scholyn record."
+  },
+  "previewLimits": {
+    "topPriority": 50,
+    "ambiguous": 25,
+    "unmatchedPublic": 25
+  },
+  "topPriority": [
+    {
+      "curatedId": "raiganj-government-medical-college-and-hospital",
+      "aisheCode": "C-61429",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 297,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "shimoga-institute-of-medical-sciences",
+      "aisheCode": "C-40333",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 297,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "sunderlal-patwa-government-medical-college-mandsaur",
+      "aisheCode": "C-73713",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 297,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "tamralipto-government-medical-college-and-hospital",
+      "aisheCode": "C-68681",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 297,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "atal-bihari-vajpayee-government-medical-college-vidisha",
+      "aisheCode": "C-63395",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 296,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "bhima-bhoi-medical-college-balangir",
+      "aisheCode": "C-60852",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 296,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "dr-radhakrishnan-government-medical-college-hamirpur",
+      "aisheCode": "C-60474",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 296,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-c-40818",
+      "aisheCode": "C-40818",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-c-8946",
+      "aisheCode": "C-8946",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1802",
+      "aisheCode": "S-1802",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1783",
+      "aisheCode": "S-1783",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1797",
+      "aisheCode": "S-1797",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1814",
+      "aisheCode": "S-1814",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1818",
+      "aisheCode": "S-1818",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-18079",
+      "aisheCode": "S-18079",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-2772",
+      "aisheCode": "S-2772",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1785",
+      "aisheCode": "S-1785",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1787",
+      "aisheCode": "S-1787",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1792",
+      "aisheCode": "S-1792",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1782",
+      "aisheCode": "S-1782",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1794",
+      "aisheCode": "S-1794",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1803",
+      "aisheCode": "S-1803",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1806",
+      "aisheCode": "S-1806",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1795",
+      "aisheCode": "S-1795",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1801",
+      "aisheCode": "S-1801",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1807",
+      "aisheCode": "S-1807",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1809",
+      "aisheCode": "S-1809",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1799",
+      "aisheCode": "S-1799",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1813",
+      "aisheCode": "S-1813",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-13761",
+      "aisheCode": "S-13761",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1811",
+      "aisheCode": "S-1811",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1788",
+      "aisheCode": "S-1788",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1790",
+      "aisheCode": "S-1790",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1791",
+      "aisheCode": "S-1791",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1810",
+      "aisheCode": "S-1810",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1784",
+      "aisheCode": "S-1784",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1779",
+      "aisheCode": "S-1779",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1781",
+      "aisheCode": "S-1781",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1789",
+      "aisheCode": "S-1789",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1793",
+      "aisheCode": "S-1793",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1804",
+      "aisheCode": "S-1804",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1805",
+      "aisheCode": "S-1805",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1798",
+      "aisheCode": "S-1798",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1786",
+      "aisheCode": "S-1786",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1808",
+      "aisheCode": "S-1808",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1800",
+      "aisheCode": "S-1800",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1796",
+      "aisheCode": "S-1796",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-1812",
+      "aisheCode": "S-1812",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-s-18967",
+      "aisheCode": "S-18967",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    },
+    {
+      "curatedId": "aishe-c-35789",
+      "aisheCode": "C-35789",
+      "matchSignals": [
+        "exact-aishe-code",
+        "exact-normalized-name-state",
+        "exact-official-website-host"
+      ],
+      "matchConfidence": "very-high",
+      "priorityTier": "P0",
+      "priorityScore": 283,
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "nextAction": "Add the current official admission process and admission link."
+    }
+  ],
+  "ambiguousPreview": [
+    {
+      "curatedId": "aishe-u-0786|apj-abdul-kalam-technological-university-kerala",
+      "curatedName": "A P J ABDUL KALAM TECHNOLOGICAL UNIVERSITY / APJ Abdul Kalam Technological University",
+      "curatedState": "Kerala / Kerala",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0786",
+          "name": "A P J ABDUL KALAM TECHNOLOGICAL UNIVERSITY",
+          "state": "Kerala",
+          "district": "Thiruvananthapuram",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0786",
+          "curatedName": "A P J ABDUL KALAM TECHNOLOGICAL UNIVERSITY"
+        },
+        {
+          "aisheCode": "U-0786",
+          "name": "A P J ABDUL KALAM TECHNOLOGICAL UNIVERSITY",
+          "state": "Kerala",
+          "district": "Thiruvananthapuram",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "apj-abdul-kalam-technological-university-kerala",
+          "curatedName": "APJ Abdul Kalam Technological University"
+        }
+      ]
+    },
+    {
+      "curatedId": "acharya-nagarjuna-university",
+      "curatedName": "Acharya Nagarjuna University",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-32637",
+          "name": "University College of Arts, Commerce and Law",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-32742",
+          "name": "University Collge of Sciences",
+          "state": "Andhra Pradesh",
+          "district": "Guntur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "adikavi-nannaya-university",
+      "curatedName": "Adikavi Nannaya University",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0005",
+          "name": "Adikavi Nannaya University, Rajahmundry, East Godawari",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24461",
+          "name": "AKNU Campus, T.P.Gudem",
+          "state": "Andhra Pradesh",
+          "district": "West Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24165",
+          "name": "AKNU M.S.N. CAMPUS, KKD",
+          "state": "Andhra Pradesh",
+          "district": "Kakinada",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55112",
+          "name": "University College of Education",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55113",
+          "name": "University College of Engineering",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-55114",
+          "name": "University College of Science and Technology",
+          "state": "Andhra Pradesh",
+          "district": "East Godavari",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0435|alagappa-university",
+      "curatedName": "Alagappa University, Alagappa Nagar, Karaikudi / Alagappa University",
+      "curatedState": "Tamil Nadu / Tamil Nadu",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0435",
+          "name": "Alagappa University, Alagappa Nagar, Karaikudi",
+          "state": "Tamil Nadu",
+          "district": "Sivaganga",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0435",
+          "curatedName": "Alagappa University, Alagappa Nagar, Karaikudi"
+        },
+        {
+          "aisheCode": "U-0435",
+          "name": "Alagappa University, Alagappa Nagar, Karaikudi",
+          "state": "Tamil Nadu",
+          "district": "Sivaganga",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "alagappa-university",
+          "curatedName": "Alagappa University"
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0567|aliah-university",
+      "curatedName": "Aliah University, Kolkata / Aliah University",
+      "curatedState": "West Bengal / West Bengal",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0567",
+          "name": "Aliah University, Kolkata",
+          "state": "West Bengal",
+          "district": "Kolkata",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0567",
+          "curatedName": "Aliah University, Kolkata"
+        },
+        {
+          "aisheCode": "U-0567",
+          "name": "Aliah University, Kolkata",
+          "state": "West Bengal",
+          "district": "Kolkata",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "aliah-university",
+          "curatedName": "Aliah University"
+        }
+      ]
+    },
+    {
+      "curatedId": "aligarh-muslim-university",
+      "curatedName": "Aligarh Muslim University",
+      "curatedState": "Uttar Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-68536",
+          "name": "ALIGARH MUSLIM UNIVERSITY KISHANGANJ CENTRE, BIHAR",
+          "state": "Bihar",
+          "district": "Kishanganj",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0496",
+          "name": "Aligarh Muslim University, Aligarh",
+          "state": "Uttar Pradesh",
+          "district": "Aligarh",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-22861",
+          "name": "Aligarh Muslim University, Malappuram Centre.",
+          "state": "Kerala",
+          "district": "Malappuram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-22859",
+          "name": "AMU MURSHIDABAD CENTRE",
+          "state": "West Bengal",
+          "district": "Murshidabad",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "S-5425",
+          "name": "J N MEDICAL COLLEGE HOSPITAL ALIGARH",
+          "state": "Uttar Pradesh",
+          "district": "Aligarh",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-22860",
+          "name": "WOMEN' S COLLEGE",
+          "state": "Uttar Pradesh",
+          "district": "Aligarh",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-1092|aiims-raebareli",
+      "curatedName": "All India Institute of Medical Sciences (AIIMS), Raebareli / All India Institute of Medical Sciences Raebareli",
+      "curatedState": "Uttar Pradesh / Uttar Pradesh",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-1092",
+          "name": "All India Institute of Medical Sciences (AIIMS), Raebareli",
+          "state": "Uttar Pradesh",
+          "district": "Rae Bareli",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-1092",
+          "curatedName": "All India Institute of Medical Sciences (AIIMS), Raebareli"
+        },
+        {
+          "aisheCode": "U-1092",
+          "name": "All India Institute of Medical Sciences (AIIMS), Raebareli",
+          "state": "Uttar Pradesh",
+          "district": "Rae Bareli",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "aiims-raebareli",
+          "curatedName": "All India Institute of Medical Sciences Raebareli"
+        }
+      ]
+    },
+    {
+      "curatedId": "andhra-university",
+      "curatedName": "Andhra University",
+      "curatedState": "Andhra Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-24004",
+          "name": "Andhra University College of Engineering(A)",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0006",
+          "name": "Andhra University, Visakhapatnam",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24240",
+          "name": "College of Arts & Commerce",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-23966",
+          "name": "College of Engineering for Women",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24055",
+          "name": "College of Pharmaceutical Sciences",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-24101",
+          "name": "College of Science & Technology",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-23907",
+          "name": "Dr.B.R.Ambedkar College of Law",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-68039",
+          "name": "INSTITUTE OF ADVANCED STUDIES IN EDUCATION IASE",
+          "state": "Andhra Pradesh",
+          "district": "Visakhapatnam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "anna-university",
+      "curatedName": "Anna University",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-25071",
+          "name": "Alagappa College of Technology Campus",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0439",
+          "name": "Anna University, Chennai",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-25072",
+          "name": "College of Engineering, Guindy Campus",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-25073",
+          "name": "School of Architecture & Planning Campus",
+          "state": "Tamil Nadu",
+          "district": "Chennai",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "annamalai-university",
+      "curatedName": "Annamalai University",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-36355",
+          "name": "Annamalai University PG Extension Centre , Salamedu",
+          "state": "Tamil Nadu",
+          "district": "Viluppuram",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0443",
+          "name": "Annamalai University, Annamalainagar",
+          "state": "Tamil Nadu",
+          "district": "Cuddalore",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-69033",
+          "name": "GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, CUDDALORE DISTRICT, ANNAMALAINAGAR",
+          "state": "Tamil Nadu",
+          "district": "Cuddalore",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0057|aryabhatta-knowledge-university",
+      "curatedName": "Aryabhatta Knoweledge University , Patna / Aryabhatta Knowledge University",
+      "curatedState": "Bihar / Bihar",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0057",
+          "name": "Aryabhatta Knoweledge University , Patna",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0057",
+          "curatedName": "Aryabhatta Knoweledge University , Patna"
+        },
+        {
+          "aisheCode": "U-0057",
+          "name": "Aryabhatta Knoweledge University , Patna",
+          "state": "Bihar",
+          "district": "Patna",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "aryabhatta-knowledge-university",
+          "curatedName": "Aryabhatta Knowledge University"
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0050|assam-university",
+      "curatedName": "Assam University, Silchar / Assam University",
+      "curatedState": "Assam / Assam",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0050",
+          "name": "Assam University, Silchar",
+          "state": "Assam",
+          "district": "Cachar",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0050",
+          "curatedName": "Assam University, Silchar"
+        },
+        {
+          "aisheCode": "U-0050",
+          "name": "Assam University, Silchar",
+          "state": "Assam",
+          "district": "Cachar",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "assam-university",
+          "curatedName": "Assam University"
+        }
+      ]
+    },
+    {
+      "curatedId": "awadhesh-pratap-singh-university",
+      "curatedName": "Awadhesh Pratap Singh University",
+      "curatedState": "Madhya Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0268",
+          "name": "Awadesh Pratap Singh University, Rewa",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72389",
+          "name": "GURUKUL COLLEGE OF EDUCATION MAUHARIYA",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72394",
+          "name": "NEERANCHLAM COLLEGE MANKAHRI",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72387",
+          "name": "NIVEDITA BED COLLEGE",
+          "state": "Madhya Pradesh",
+          "district": "Rewa",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72388",
+          "name": "SHRI RAM COLLEGE PARSIYA",
+          "state": "Madhya Pradesh",
+          "district": "Satna",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0191|baba-ghulam-shah-badshah-university",
+      "curatedName": "Baba Ghulam Shah Badshah University, Jammu / Baba Ghulam Shah Badshah University",
+      "curatedState": "Jammu and Kashmir / Jammu and Kashmir",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0191",
+          "name": "Baba Ghulam Shah Badshah University, Jammu",
+          "state": "Jammu and Kashmir",
+          "district": "Rajouri",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0191",
+          "curatedName": "Baba Ghulam Shah Badshah University, Jammu"
+        },
+        {
+          "aisheCode": "U-0191",
+          "name": "Baba Ghulam Shah Badshah University, Jammu",
+          "state": "Jammu and Kashmir",
+          "district": "Rajouri",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "baba-ghulam-shah-badshah-university",
+          "curatedName": "Baba Ghulam Shah Badshah University"
+        }
+      ]
+    },
+    {
+      "curatedId": "babasaheb-bhimrao-ambedkar-bihar-university",
+      "curatedName": "Babasaheb Bhimrao Ambedkar Bihar University",
+      "curatedState": "Bihar",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0058",
+          "name": "Babasaheb Bhimrao Ambedkar Bihar University, Muzaffarpur",
+          "state": "Bihar",
+          "district": "Muzaffarpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-68522",
+          "name": "DR GANESH RAY DEGREE COLLEGE, SITAMARHI",
+          "state": "Bihar",
+          "district": "Sitamarhi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-19005",
+          "name": "Priya Rani Rai Degree College, Bairgania",
+          "state": "Bihar",
+          "district": "Sitamarhi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-18984",
+          "name": "Pt. U.S.T.M. College, Bagaha",
+          "state": "Bihar",
+          "district": "Pashchim Champaran",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0498|babasaheb-bhimrao-ambedkar-university",
+      "curatedName": "Babasaheb Bhimrao Ambedkar University, Lucknow / Babasaheb Bhimrao Ambedkar University",
+      "curatedState": "Uttar Pradesh / Uttar Pradesh",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0498",
+          "name": "Babasaheb Bhimrao Ambedkar University, Lucknow",
+          "state": "Uttar Pradesh",
+          "district": "Lucknow",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0498",
+          "curatedName": "Babasaheb Bhimrao Ambedkar University, Lucknow"
+        },
+        {
+          "aisheCode": "U-0498",
+          "name": "Babasaheb Bhimrao Ambedkar University, Lucknow",
+          "state": "Uttar Pradesh",
+          "district": "Lucknow",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "babasaheb-bhimrao-ambedkar-university",
+          "curatedName": "Babasaheb Bhimrao Ambedkar University"
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0500|banaras-hindu-university",
+      "curatedName": "Banaras Hindu University, Banaras / Banaras Hindu University",
+      "curatedState": "Uttar Pradesh / Uttar Pradesh",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0500",
+          "name": "Banaras Hindu University, Banaras",
+          "state": "Uttar Pradesh",
+          "district": "Varanasi",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0500",
+          "curatedName": "Banaras Hindu University, Banaras"
+        },
+        {
+          "aisheCode": "U-0500",
+          "name": "Banaras Hindu University, Banaras",
+          "state": "Uttar Pradesh",
+          "district": "Varanasi",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "banaras-hindu-university",
+          "curatedName": "Banaras Hindu University"
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0772|bankura-university",
+      "curatedName": "BANKURA UNIVERSITY, BANKURA / Bankura University",
+      "curatedState": "West Bengal / West Bengal",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0772",
+          "name": "BANKURA UNIVERSITY, BANKURA",
+          "state": "West Bengal",
+          "district": "Bankura",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0772",
+          "curatedName": "BANKURA UNIVERSITY, BANKURA"
+        },
+        {
+          "aisheCode": "U-0772",
+          "name": "BANKURA UNIVERSITY, BANKURA",
+          "state": "West Bengal",
+          "district": "Bankura",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "bankura-university",
+          "curatedName": "Bankura University"
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0269|barkatullah-university",
+      "curatedName": "Barkatullah University, Bhopal / Barkatullah University",
+      "curatedState": "Madhya Pradesh / Madhya Pradesh",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0269",
+          "name": "Barkatullah University, Bhopal",
+          "state": "Madhya Pradesh",
+          "district": "Bhopal",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0269",
+          "curatedName": "Barkatullah University, Bhopal"
+        },
+        {
+          "aisheCode": "U-0269",
+          "name": "Barkatullah University, Bhopal",
+          "state": "Madhya Pradesh",
+          "district": "Bhopal",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "barkatullah-university",
+          "curatedName": "Barkatullah University"
+        }
+      ]
+    },
+    {
+      "curatedId": "bhagat-phool-singh-mahila-vishwavidyalaya",
+      "curatedName": "Bhagat Phool Singh Mahila Vishwavidyalaya",
+      "curatedState": "Haryana",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0157",
+          "name": "Bhagat Phool Singh Mahila University, Khanpur Kalan, Sonipat",
+          "state": "Haryana",
+          "district": "Sonipat",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "S-929",
+          "name": "BPS MAHILA POLYTECHNIC",
+          "state": "Haryana",
+          "district": "Sonipat",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "bharathiar-university",
+      "curatedName": "Bharathiar University",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-68812",
+          "name": "BHARATHIAR UNIVERSITY PG EXTENSION AND RESEARCH CENTRE",
+          "state": "Tamil Nadu",
+          "district": "Erode",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0447",
+          "name": "Bharathiar University, Coimbatore",
+          "state": "Tamil Nadu",
+          "district": "Coimbatore",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-41041",
+          "name": "Government Arts and Science College, Modakkurichi, Erode",
+          "state": "Tamil Nadu",
+          "district": "Erode",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "bharathidasan-university",
+      "curatedName": "Bharathidasan University",
+      "curatedState": "Tamil Nadu",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "C-35785",
+          "name": "Bharathidasan University Constituent Arts & Science College (Co-education), Kaadambadi",
+          "state": "Tamil Nadu",
+          "district": "Nagapattinam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-35806",
+          "name": "Bharathidasan University Constituent College, Lalgudi - 621 601",
+          "state": "Tamil Nadu",
+          "district": "Tiruchirappalli",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-35779",
+          "name": "Bharathidasan University Model College, Vedaranyam - 614 810",
+          "state": "Tamil Nadu",
+          "district": "Nagapattinam",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-69045",
+          "name": "BHARATHIDASAN UNIVERSITY POST GRADUATE EXTENSION CENTRE",
+          "state": "Tamil Nadu",
+          "district": "Perambalur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "U-0448",
+          "name": "Bharathidasan University, Tiruchirappalli",
+          "state": "Tamil Nadu",
+          "district": "Tiruchirappalli",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "aishe-u-0351|biju-patnaik-university-of-technology",
+      "curatedName": "Biju Patnaik University of Technology, Rourkela / Biju Patnaik University of Technology",
+      "curatedState": "Odisha / Odisha",
+      "reason": "One AISHE identity matched multiple curated Scholyn records; all candidates were removed from automatic enrichment.",
+      "candidates": [
+        {
+          "aisheCode": "U-0351",
+          "name": "Biju Patnaik University of Technology, Rourkela",
+          "state": "Odisha",
+          "district": "Sundargarh",
+          "signals": [
+            "exact-aishe-code",
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ],
+          "curatedId": "aishe-u-0351",
+          "curatedName": "Biju Patnaik University of Technology, Rourkela"
+        },
+        {
+          "aisheCode": "U-0351",
+          "name": "Biju Patnaik University of Technology, Rourkela",
+          "state": "Odisha",
+          "district": "Sundargarh",
+          "signals": [
+            "exact-official-website-host"
+          ],
+          "curatedId": "biju-patnaik-university-of-technology",
+          "curatedName": "Biju Patnaik University of Technology"
+        }
+      ]
+    },
+    {
+      "curatedId": "bundelkhand-university",
+      "curatedName": "Bundelkhand University",
+      "curatedState": "Uttar Pradesh",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0502",
+          "name": "Bundelkhand University, Jhansi",
+          "state": "Uttar Pradesh",
+          "district": "Jhansi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-62594",
+          "name": "Dr Sonelal Patel Mahavidyalaya Birdha Lalitpur",
+          "state": "Uttar Pradesh",
+          "district": "Lalitpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-67989",
+          "name": "RAJKIYA MAHAVIDYALAYA JAKHORA LALITPUR",
+          "state": "Uttar Pradesh",
+          "district": "Lalitpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-72861",
+          "name": "RAJKIYA MAHAVIDYALAYA, KATERA",
+          "state": "Uttar Pradesh",
+          "district": "Jhansi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-57868",
+          "name": "RANI LAXMI BAI MAHAVIDHYALAYA BUDHWAR ROAD LALITPUR",
+          "state": "Uttar Pradesh",
+          "district": "Lalitpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-57934",
+          "name": "SHRI RAM MAHAVIDYALAY PATAUWA, LALITPUR",
+          "state": "Uttar Pradesh",
+          "district": "Lalitpur",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    },
+    {
+      "curatedId": "central-sanskrit-university",
+      "curatedName": "Central Sanskrit University",
+      "curatedState": "Delhi",
+      "reason": "Multiple exact-signal AISHE candidates; no automatic match is permitted.",
+      "candidates": [
+        {
+          "aisheCode": "U-0115",
+          "name": "Central Sanskrit University",
+          "state": "Delhi",
+          "district": "West",
+          "signals": [
+            "exact-normalized-name-state",
+            "exact-official-website-host"
+          ]
+        },
+        {
+          "aisheCode": "C-71404",
+          "name": "SHRI BATUKNATH SANSKRIT MAHAVIDYALAYA",
+          "state": "Uttar Pradesh",
+          "district": "Varanasi",
+          "signals": [
+            "exact-official-website-host"
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatchedPublicPreview": [
+    {
+      "curatedId": "acsr-government-medical-college-nellore",
+      "curatedName": "ACSR Government Medical College, Nellore",
+      "curatedState": "Andhra Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "scholarships",
+        "placementsOrOutcomes"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "adesh-medical-college-and-hospital-shahbad",
+      "curatedName": "Adesh Medical College and Hospital, Shahbad",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "al-falah-school-of-medical-sciences-and-research-centre",
+      "curatedName": "Al-Falah School of Medical Sciences and Research Centre",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amar-shaheed-jodha-singh-ataiya-thakur-dariyao-singh-medical-college-fatehpur",
+      "curatedName": "Amar Shaheed Jodha Singh Ataiya Thakur Dariyao Singh Medical College, Fatehpur",
+      "curatedState": "Uttar Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "amrita-school-of-medicine-faridabad",
+      "curatedName": "Amrita School of Medicine, Faridabad",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "anjini-law-college",
+      "curatedName": "Anjini Law College",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "anjuman-law-college-vijayapur",
+      "curatedName": "Anjuman Law College",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "anugrah-narayan-magadh-medical-college-gaya",
+      "curatedName": "Anugrah Narayan Magadh Medical College and Hospital, Gaya",
+      "curatedState": "Bihar",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "arundhati-law-college",
+      "curatedName": "Arundhati Law College",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "arunodaya-institute-of-legal-studies",
+      "curatedName": "Arunodaya Institute of Legal Studies",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "assam-rajiv-gandhi-university-of-cooperative-management",
+      "curatedName": "Assam Rajiv Gandhi University of Cooperative Management",
+      "curatedState": "Assam",
+      "curatedType": "State University",
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "bes-college-of-law",
+      "curatedName": "B.E.S. College of Law",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "bj-government-medical-college-pune",
+      "curatedName": "B.J. Government Medical College Pune",
+      "curatedState": "Maharashtra",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "blde-associations-law-college-jamkhandi",
+      "curatedName": "B.L.D.E. Association's Law College",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "bangalore-institute-of-legal-studies",
+      "curatedName": "Bangalore Institute of Legal Studies",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "bangalore-university",
+      "curatedName": "Bangalore University",
+      "curatedState": "Karnataka",
+      "curatedType": "State University",
+      "missingFields": [
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "barasat-government-medical-college-and-hospital",
+      "curatedName": "Barasat Government Medical College and Hospital",
+      "curatedState": "West Bengal",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "basavashree-college-of-law",
+      "curatedName": "Basavashree College of Law",
+      "curatedState": "Karnataka",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "belagavi-institute-of-medical-sciences",
+      "curatedName": "Belagavi Institute of Medical Sciences",
+      "curatedState": "Karnataka",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "bhagat-phool-singh-government-medical-college-for-women",
+      "curatedName": "Bhagat Phool Singh Government Medical College for Women, Khanpur Kalan",
+      "curatedState": "Haryana",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "accreditationOrApproval",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "birsa-munda-government-medical-college-shahdol",
+      "curatedName": "Birsa Munda Government Medical College, Shahdol",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "bundelkhand-medical-college-sagar",
+      "curatedName": "Bundelkhand Medical College, Sagar",
+      "curatedState": "Madhya Pradesh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "chandulal-chandrakar-memorial-government-medical-college-durg",
+      "curatedName": "Chandulal Chandrakar Memorial Government Medical College, Durg",
+      "curatedState": "Chhattisgarh",
+      "curatedType": "Medical College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "dr-ambedkar-government-law-college-pattarai-perambudur",
+      "curatedName": "Chennai Dr. Ambedkar Government Law College, Pattarai Perambudur",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    },
+    {
+      "curatedId": "dr-ambedkar-government-law-college-pudupakkam",
+      "curatedName": "Chennai Dr. Ambedkar Government Law College, Pudupakkam",
+      "curatedState": "Tamil Nadu",
+      "curatedType": "Law College",
+      "missingFields": [
+        "officialWebsite",
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails",
+        "nextReviewAt"
+      ],
+      "nextAction": "Verify identity manually against AISHE, UGC, regulator, government or institution sources; do not fuzzy-match automatically."
+    }
+  ]
+}

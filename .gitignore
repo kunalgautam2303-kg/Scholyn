@@ -1,0 +1,40 @@
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Node Modules
+node_modules/
+
+# Generated local SEO and QA reports
+.seo/
+.codex-qa/
+.deployment/
+tmp/
+coverage/
+artifacts/
+.artifacts/
+reports/generated/
+*.trace.json
+data/**/*audit*.json
+!data/generated/courses/evidence-audit.json
+data/**/coverage-report.json
+data/**/migration-report.json
+data/**/migration-conflicts.json
+
+# Build-only generated master (over GitHub's normal file-size limit; browser runtime uses split canonical data)
+data/generated/institutions/universities.json
+
+# Generated production deployment artifact
+_site/
+
+# Local Firebase and environment files
+.firebase/
+.firebaserc
+.env
+.env.*
+
+# OS Files
+Thumbs.db
+.DS_Store

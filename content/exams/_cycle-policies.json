@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "defaultModel": "single-cycle",
+  "policies": {
+    "auditions": {
+      "model": "distributed-by-authority",
+      "summary": "Audition schedules are published separately by the institution, programme or recruiting authority; there is no single national annual application window."
+    },
+    "private-design-tests": {
+      "model": "distributed-by-authority",
+      "summary": "Private design entrance tests use institution-specific schedules, fees and application portals rather than one common national cycle."
+    },
+    "institute-entrance": {
+      "model": "distributed-by-authority",
+      "summary": "Institute entrance routes are scheduled independently by each institution; candidates must use the institution named in their target programme."
+    },
+    "institute-specific-admissions": {
+      "model": "distributed-by-authority",
+      "summary": "Institute-specific admissions follow the calendar and fee rules of the individual institution rather than a single shared cycle."
+    },
+    "institute-specific": {
+      "model": "distributed-by-authority",
+      "summary": "Institute-specific examinations and selection routes are announced independently by the relevant institution."
+    },
+    "sports-trials": {
+      "model": "distributed-by-authority",
+      "summary": "Sports trials and sports-quota selection dates are published by the individual university, federation, service or recruiting body."
+    },
+    "state-agriculture-entrance-tests": {
+      "model": "distributed-by-authority",
+      "summary": "State agriculture entrance tests are run by different state authorities and universities with separate calendars."
+    },
+    "university-entrance-exams": {
+      "model": "distributed-by-authority",
+      "summary": "University entrance examinations are announced by individual universities and therefore have different dates, fees and application systems."
+    },
+    "university-entrance-tests": {
+      "model": "distributed-by-authority",
+      "summary": "University entrance tests are institution-specific and do not share one authoritative national annual window."
+    },
+    "ssc-exams": {
+      "model": "multiple-windows",
+      "summary": "SSC conducts multiple distinct recruitment examinations during the year; each notification has its own eligibility, application window and examination schedule."
+    },
+    "state-psc": {
+      "model": "distributed-by-authority",
+      "summary": "State Public Service Commissions publish separate recruitment calendars and notifications for their own states."
+    },
+    "state-public-service-exams": {
+      "model": "distributed-by-authority",
+      "summary": "State public-service examinations are governed by separate State PSC notifications rather than one national cycle."
+    },
+    "state-law-entrance-tests": {
+      "model": "distributed-by-authority",
+      "summary": "State and university law entrance tests use separate state or institution schedules."
+    },
+    "b-voc-admissions": {
+      "model": "distributed-by-authority",
+      "summary": "B.Voc admissions are offered by different institutions through their own merit or entrance processes and calendars."
+    },
+    "bank-exams": {
+      "model": "multiple-windows",
+      "summary": "Bank recruitment includes multiple IBPS, SBI and other bank notifications during the year; each recruitment has a separate application and examination cycle."
+    },
+    "cybersecurity-certifications": {
+      "model": "multiple-windows",
+      "summary": "Cybersecurity certification exams are provider-based and commonly offer multiple or on-demand testing windows instead of one annual national date."
+    },
+    "iti-admissions": {
+      "model": "distributed-by-authority",
+      "summary": "ITI admissions are administered by states and institutes through separate counselling or merit schedules."
+    },
+    "nism-certifications": {
+      "model": "multiple-windows",
+      "summary": "NISM certification examinations use module-specific booking windows and test-centre availability rather than one annual application cycle."
+    },
+    "nsqf-certifications": {
+      "model": "distributed-by-authority",
+      "summary": "NSQF-aligned certifications are delivered by different awarding bodies and training providers, so assessment schedules vary by qualification and provider."
+    },
+    "physical-education-tests": {
+      "model": "distributed-by-authority",
+      "summary": "Physical-education entrance and fitness tests are scheduled by the individual institution or recruiting authority."
+    },
+    "polytechnic-entrance-tests": {
+      "model": "distributed-by-authority",
+      "summary": "Polytechnic entrance tests are usually state or institution based and follow separate calendars."
+    },
+    "state-polytechnic-entrance": {
+      "model": "distributed-by-authority",
+      "summary": "State polytechnic admission tests and counselling are announced by the relevant state authority."
+    },
+    "tet": {
+      "model": "distributed-by-authority",
+      "summary": "Teacher Eligibility Tests are conducted by different central and state authorities with separate notifications and schedules."
+    },
+    "aiims-exams": {
+      "model": "multiple-windows",
+      "summary": "AIIMS uses different entrance and recruitment examinations for different programmes and posts; each named exam has its own notification and cycle."
+    },
+    "state-pharmacy-entrance": {
+      "model": "distributed-by-authority",
+      "summary": "State pharmacy entrance and admission routes are governed by separate state or university notifications."
+    }
+  }
+}

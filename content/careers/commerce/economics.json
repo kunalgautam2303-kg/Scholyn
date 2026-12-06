@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/economics.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/economics.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "economics",
+    "name": "Economics",
+    "icon": "📈",
+    "description": "Economics, policy, research, development and analytical careers.",
+    "file": "economics.json"
+  },
+  "records": [
+    {
+      "id": "economist",
+      "name": "Economist",
+      "overview": "Economists study markets, policy, data and human behaviour to explain and forecast economic outcomes.",
+      "eligibility": "Class 12 with mathematics preferred; BA/BSc Economics followed by advanced study or analytics skills.",
+      "futureScope": "Scope in policy, consulting, finance, research, development and analytics.",
+      "skills": [
+        "Economic analysis",
+        "Statistics",
+        "Research",
+        "Policy understanding"
+      ]
+    },
+    {
+      "id": "policy-analyst",
+      "name": "Policy Analyst",
+      "overview": "Policy analysts research public issues, evaluate programmes and recommend evidence-based policy solutions.",
+      "eligibility": "Economics, public policy, political science, development studies or related degree.",
+      "futureScope": "Scope in think tanks, government projects, NGOs, consulting and international organisations.",
+      "skills": [
+        "Research",
+        "Writing",
+        "Data interpretation",
+        "Policy evaluation"
+      ]
+    },
+    {
+      "id": "development-economist",
+      "name": "Development Economist",
+      "overview": "Development economists work on poverty, education, health, labour, sustainability and inclusive growth issues.",
+      "eligibility": "Economics or development studies with strong quantitative and field-research skills.",
+      "futureScope": "Good scope in research institutes, NGOs, foundations, government and global organisations.",
+      "skills": [
+        "Impact evaluation",
+        "Field research",
+        "Statistics",
+        "Development policy"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Economics",
+    "careers": [
+      {
+        "id": "economist",
+        "name": "Economist",
+        "overview": "Economists study markets, policy, data and human behaviour to explain and forecast economic outcomes.",
+        "eligibility": "Class 12 with mathematics preferred; BA/BSc Economics followed by advanced study or analytics skills.",
+        "futureScope": "Scope in policy, consulting, finance, research, development and analytics.",
+        "skills": [
+          "Economic analysis",
+          "Statistics",
+          "Research",
+          "Policy understanding"
+        ]
+      },
+      {
+        "id": "policy-analyst",
+        "name": "Policy Analyst",
+        "overview": "Policy analysts research public issues, evaluate programmes and recommend evidence-based policy solutions.",
+        "eligibility": "Economics, public policy, political science, development studies or related degree.",
+        "futureScope": "Scope in think tanks, government projects, NGOs, consulting and international organisations.",
+        "skills": [
+          "Research",
+          "Writing",
+          "Data interpretation",
+          "Policy evaluation"
+        ]
+      },
+      {
+        "id": "development-economist",
+        "name": "Development Economist",
+        "overview": "Development economists work on poverty, education, health, labour, sustainability and inclusive growth issues.",
+        "eligibility": "Economics or development studies with strong quantitative and field-research skills.",
+        "futureScope": "Good scope in research institutes, NGOs, foundations, government and global organisations.",
+        "skills": [
+          "Impact evaluation",
+          "Field research",
+          "Statistics",
+          "Development policy"
+        ]
+      }
+    ]
+  }
+}

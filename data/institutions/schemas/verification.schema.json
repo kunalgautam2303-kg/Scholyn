@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/verification.schema.json",
+  "title": "Scholyn claim-level verification",
+  "type": "object",
+  "required": ["id", "institutionId", "dataset", "recordIds", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "institutionId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "dataset": {
+      "enum": [
+        "institutions",
+        "programs",
+        "admissions",
+        "fees",
+        "placements",
+        "accreditation",
+        "rankings",
+        "facilities",
+        "contacts",
+        "scholarships",
+        "hostels",
+        "social-links"
+      ]
+    },
+    "recordIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "officialSource": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "lastVerified": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "status": {
+      "enum": ["verified", "source-limited", "pending", "superseded"]
+    }
+  },
+  "additionalProperties": true
+}

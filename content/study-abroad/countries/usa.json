@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "country profile",
+    "targetPath": "content/study-abroad/countries/usa.json",
+    "targetRole": "country profile",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "country": {
+    "id": "usa",
+    "slug": "usa",
+    "name": "United States",
+    "shortName": "USA",
+    "flagCode": "US",
+    "capital": "Washington, DC",
+    "currency": "USD",
+    "languages": [
+      "English"
+    ],
+    "timeDifferenceFromIndia": "India is generally 9.5 to 12.5 hours ahead, depending on the U.S. time zone and daylight saving.",
+    "climate": "Highly varied: cold northern states, temperate coasts, desert regions and humid southern states.",
+    "majorStudentCities": [
+      "Boston",
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "San Francisco Bay Area",
+      "Seattle",
+      "Austin"
+    ],
+    "overview": "The United States is one of the broadest study destinations for Indian students, with research universities, liberal arts colleges, community colleges, public universities, private institutions and specialist schools. The strongest plan is not simply to chase rankings; students should match course fit, accreditation, cost, scholarships, location, internships, visa status rules and long-term career goals.",
+    "whyStudy": [
+      "Large course choice across bachelor's, master's, MBA, PhD, certificate and transfer routes",
+      "Flexible credit-based education with electives, minors and interdisciplinary combinations",
+      "Strong research, technology, business, health, design and liberal arts ecosystems",
+      "Campus-based support services, student clubs, libraries, labs and career offices",
+      "Large alumni networks and internship-linked learning in many programs",
+      "Multiple institution types, from community colleges to major research universities"
+    ],
+    "rightForYou": [
+      "You want flexibility in majors, electives, research or interdisciplinary study.",
+      "You are ready for a detailed application process with essays, recommendations and program-specific evidence.",
+      "You can compare total cost carefully, including tuition, living, insurance, deposits, travel and currency movement.",
+      "You want to explore research, technology, business, liberal arts, life sciences, design or specialist programs.",
+      "You are comfortable checking visa, work and post-study rules only from official U.S. government sources."
+    ],
+    "cautions": [
+      "Costs vary widely by university, state, city, housing type and scholarship outcome.",
+      "Application documents, testing, essays, deadlines and funding forms differ by institution.",
+      "A high ranking does not automatically mean best fit, affordable cost or strong support for your course.",
+      "No counselling claim can guarantee admission, visa approval, scholarship or post-study work.",
+      "Visa, SEVIS, work authorization and post-study rules must be checked from U.S. government sources before decisions."
+    ],
+    "educationSystem": {
+      "afterClass12": [
+        "Bachelor's degree in a four-year undergraduate structure where students may explore majors and electives",
+        "Associate degree at a community college with a possible transfer route to a bachelor's degree",
+        "Community college transfer pathway when articulation, credits and target university transfer rules are clear",
+        "Foundation or pathway program where a university officially offers it for international students"
+      ],
+      "afterGraduation": [
+        "Master's degree for academic or professional specialization",
+        "MBA or management master's where work experience and test expectations vary by school",
+        "Professional master's in fields such as data science, engineering, public health, policy, education or design",
+        "Graduate certificate where a shorter professional credential is the right fit"
+      ],
+      "research": [
+        "PhD and doctoral research programs with faculty fit, funding and assistantship checks",
+        "Research master's or thesis-based pathways where officially offered"
+      ],
+      "notes": [
+        "Credit-based semesters are common, and students should understand credits, prerequisites, majors, minors and general education requirements.",
+        "University and college names do not always signal academic level; verify accreditation, program recognition and official admissions pages.",
+        "Public and private institutions both operate at high and accessible tiers, so fit and funding matter more than label alone.",
+        "Professional licensing fields such as medicine, nursing, law, psychology, architecture and teaching need separate licensing checks before choosing a program."
+      ]
+    },
+    "intakes": [
+      {
+        "name": "Fall",
+        "typicalMonths": "August to September",
+        "status": "major"
+      },
+      {
+        "name": "Spring",
+        "typicalMonths": "January",
+        "status": "secondary"
+      },
+      {
+        "name": "Summer",
+        "typicalMonths": "May to June",
+        "status": "limited"
+      }
+    ],
+    "popularFields": [
+      "Computer Science",
+      "Engineering",
+      "Business",
+      "Data Science",
+      "Public Health",
+      "Design",
+      "Life Sciences"
+    ],
+    "costProfile": {
+      "annualTuitionPlanningRange": "Wide range by institution type, level and program; confirm exact tuition, mandatory fees and deposits on each university program page.",
+      "monthlyLivingPlanningRange": "City-dependent planning estimate only; housing, meal plan, transport, insurance and personal expenses can change the budget sharply.",
+      "planningEstimate": true
+    },
+    "visa": {
+      "name": "F-1 or relevant student visa route",
+      "sourceIds": [
+        "usa-student-visa",
+        "usa-sevp-school-search",
+        "usa-study-in-the-states",
+        "educationusa-steps",
+        "uscis-students-employment",
+        "uscis-opt",
+        "uscis-stem-opt"
+      ],
+      "sourceLimitedNotice": "Visa category, SEVP school status, Form I-20, SEVIS, DS-160, interview, entry timing, dependants, work and post-study details must be verified from U.S. government sources for the student's exact case."
+    },
+    "work": {
+      "duringStudy": "Do not assume open work rights. F-1 work options such as on-campus employment, CPT or other training routes depend on status, DSO authorization and official rules.",
+      "afterGraduation": "OPT and possible STEM OPT extension routes depend on visa status, degree, employer, timing and USCIS/DHS rules. They are planning factors, not guarantees.",
+      "sourceIds": [
+        "usa-study-in-the-states",
+        "uscis-students-employment",
+        "uscis-opt",
+        "uscis-stem-opt"
+      ]
+    },
+    "sourceIds": [
+      "educationusa",
+      "educationusa-steps",
+      "educationusa-finance-studies",
+      "educationusa-undergraduate-application",
+      "usa-student-visa",
+      "usa-study-in-the-states",
+      "usa-sevp-school-search",
+      "uscis-students-employment",
+      "uscis-opt",
+      "uscis-stem-opt"
+    ],
+    "planningDefaults": {
+      "annualTuitionInr": 3000000,
+      "monthlyLivingInr": 120000,
+      "visaInsuranceTravelInr": 350000
+    },
+    "studentQueryMap": [
+      "Can I study in the USA after Class 12, graduation or work experience?",
+      "Which course, major, university type and city fit my profile?",
+      "Which intake should I target and when should I start?",
+      "Do I need IELTS, TOEFL, SAT, ACT, GRE, GMAT or a portfolio?",
+      "How much money should my family plan before applications and visa?",
+      "How do scholarships, assistantships and financial aid work?",
+      "What documents are needed for admission, scholarship and visa stages?",
+      "What is SEVP, SEVIS, Form I-20 and DS-160?",
+      "Can I work while studying, intern during the course or stay after graduation?",
+      "How should parents or sponsors check safety, cost and official credibility?"
+    ],
+    "studyLevelGuidance": [
+      {
+        "title": "After Class 12",
+        "items": [
+          "Target bachelor's, associate degree, transfer or official pathway routes.",
+          "Check subject prerequisites such as mathematics, science, portfolio or writing evidence.",
+          "Confirm whether SAT or ACT is required, optional or not considered by each university.",
+          "Build a balanced shortlist across reach, match, safer and affordable options."
+        ]
+      },
+      {
+        "title": "After Graduation",
+        "items": [
+          "Shortlist master's, MBA, graduate certificate or professional master's programs by subject fit.",
+          "Check whether the program accepts your Indian degree length, credits, CGPA scale and prerequisites.",
+          "Verify GRE, GMAT, portfolio, work experience and English-test requirements on the program page.",
+          "Compare net cost after scholarships, assistantships and duration, not only the headline tuition."
+        ]
+      },
+      {
+        "title": "Research or PhD",
+        "items": [
+          "Start with research area, faculty fit, lab fit and funding model.",
+          "Prepare research statement, writing sample, academic CV and strong academic recommendations where required.",
+          "Check assistantship, fellowship, tuition waiver and stipend rules from the department.",
+          "Do not apply only by ranking; supervisor alignment and funding clarity are critical."
+        ]
+      },
+      {
+        "title": "Community College or Transfer",
+        "items": [
+          "Can reduce first-stage cost when the transfer pathway is clearly planned.",
+          "Confirm accreditation, transfer agreements, credit transfer limits and target university requirements.",
+          "Check housing, transport and local support carefully because campus experience varies.",
+          "Keep visa intent and full academic plan consistent from the beginning."
+        ]
+      }
+    ],
+    "applicationPlan": [
+      {
+        "title": "18 to 12 months before intake",
+        "items": [
+          "Choose course family, target level and country fit.",
+          "Create a budget ceiling with parents or sponsors.",
+          "Research official university pages and EducationUSA guidance.",
+          "Plan English, SAT, ACT, GRE or GMAT only where target programs need them."
+        ]
+      },
+      {
+        "title": "12 to 8 months before intake",
+        "items": [
+          "Build a shortlist by program fit, accreditation, cost, scholarship route, location and career support.",
+          "Collect transcripts, marksheets, passport and test scores.",
+          "Request recommendation letters early.",
+          "Start essays, SOP, CV and portfolio if required."
+        ]
+      },
+      {
+        "title": "8 to 4 months before intake",
+        "items": [
+          "Submit applications through official university or approved application routes.",
+          "Track scholarship, assistantship, financial-aid and housing deadlines.",
+          "Compare offers using total cost, program value and student support.",
+          "Avoid paying any deposit until the official offer, refund policy and deadline are clear."
+        ]
+      },
+      {
+        "title": "After admission",
+        "items": [
+          "Confirm SEVP school status where a student visa is needed.",
+          "Follow the university process for Form I-20 and SEVIS information.",
+          "Prepare DS-160, visa interview documents and financial proof from official instructions.",
+          "Book travel only after checking visa, entry timing, housing and orientation details."
+        ]
+      }
+    ],
+    "documentGuidance": [
+      {
+        "title": "Academic documents",
+        "items": [
+          "Class 10 and Class 12 marksheets or predicted scores for undergraduate routes.",
+          "Undergraduate transcripts, degree certificate and grading explanation for postgraduate routes.",
+          "Official translations if documents are not in English.",
+          "Course descriptions or syllabus where credit evaluation is required."
+        ]
+      },
+      {
+        "title": "Application documents",
+        "items": [
+          "Passport, application form and university-specific questions.",
+          "SOP, personal statement or essays tailored to each program.",
+          "Letters of recommendation from teachers, professors, employers or mentors who know your work.",
+          "CV, resume, portfolio, writing sample or research statement where required."
+        ]
+      },
+      {
+        "title": "Testing documents",
+        "items": [
+          "English proficiency test score if required by the institution.",
+          "SAT or ACT for selected undergraduate programs where required or useful.",
+          "GRE or GMAT for selected graduate, STEM, business or MBA programs.",
+          "Specialist tests or portfolios for medicine, design, law, arts or professional fields."
+        ]
+      },
+      {
+        "title": "Money and visa documents",
+        "items": [
+          "Official admission letter and Form I-20 where applicable.",
+          "SEVIS and DS-160 related confirmations as instructed by official sources.",
+          "Bank, sponsor, scholarship, assistantship or loan documents that match the university and visa instructions.",
+          "Accommodation, insurance, immunization and travel records where required."
+        ]
+      }
+    ],
+    "budgetGuidance": [
+      {
+        "title": "Build the full cost, not only tuition",
+        "items": [
+          "Add tuition, mandatory fees, housing, meals, transport, books, laptop, health insurance, visa-related costs and travel.",
+          "Use city-level housing checks because Boston, New York, San Francisco Bay Area and Seattle can differ sharply from smaller cities.",
+          "Keep a currency buffer because INR-USD movement can change the family budget.",
+          "Check deposit and refund terms before paying."
+        ]
+      },
+      {
+        "title": "Funding routes to compare",
+        "items": [
+          "University merit scholarships and need-aware or need-based aid where offered.",
+          "Graduate assistantships, teaching assistantships, research assistantships and fellowships where officially available.",
+          "Department scholarships, honors college awards and external scholarships.",
+          "Education loans, family sponsorship and documented sponsor support."
+        ]
+      },
+      {
+        "title": "Scholarship reality check",
+        "items": [
+          "Scholarship deadlines may close before admission deadlines.",
+          "Awards can be partial, competitive and renewable only if conditions are met.",
+          "Assistantships usually depend on department funding and student fit.",
+          "No agent or listing should be treated as final unless the official provider confirms it."
+        ]
+      },
+      {
+        "title": "Affordable-shortlist strategy",
+        "items": [
+          "Mix high-ambition universities with realistic admission and funding options.",
+          "Compare public, private, regional, liberal arts and community college routes.",
+          "Look at graduation outcomes, support services and internship location, not only annual tuition.",
+          "Keep at least one financially workable option before visa planning."
+        ]
+      }
+    ],
+    "visaStatusGuidance": [
+      {
+        "title": "Before applying for visa",
+        "items": [
+          "Confirm that the school is SEVP-approved for the route you need.",
+          "Receive the official admission decision and Form I-20 from the school where applicable.",
+          "Check SEVIS, DS-160, fee, interview and document instructions from U.S. government and embassy sources.",
+          "Make sure your course plan, finances and intent are consistent across documents."
+        ]
+      },
+      {
+        "title": "Visa interview preparation",
+        "items": [
+          "Be ready to explain why this course, university, city and career direction fit your background.",
+          "Carry academic documents, test scores, financial proof and university documents as instructed.",
+          "Do not memorize generic answers; keep answers honest, specific and document-backed.",
+          "Understand that a visa allows travel to a port of entry, while admission is decided by U.S. border officials."
+        ]
+      },
+      {
+        "title": "Maintaining status after arrival",
+        "items": [
+          "Attend the school listed in SEVIS unless an official transfer process is followed.",
+          "Keep passport, I-20, address, enrollment and travel records updated as instructed by the DSO.",
+          "Ask the DSO before dropping credits, changing program, working, taking CPT or planning OPT.",
+          "Track program end date, grace period, transfer, extension and practical training timelines from official sources."
+        ]
+      },
+      {
+        "title": "Family and dependants",
+        "items": [
+          "Spouse or children may need separate SEVIS and visa steps depending on the case.",
+          "Funding must account for family living costs where dependants are included.",
+          "Dependant study and work rules are separate and must be checked from official sources.",
+          "Do not assume a dependant plan until the university and government instructions are clear."
+        ]
+      }
+    ],
+    "workCareerGuidance": [
+      {
+        "title": "During study",
+        "items": [
+          "F-1 students should treat work as authorization-based, not automatic.",
+          "On-campus work, CPT and other training routes have different conditions and approval steps.",
+          "The Designated School Official is the first campus contact for status and work questions.",
+          "Unauthorized work can create serious immigration risk."
+        ]
+      },
+      {
+        "title": "Internships and CPT",
+        "items": [
+          "CPT is tied to the curriculum and must be handled through the school process.",
+          "Check whether internships are required, optional, credit-bearing or restricted by the program.",
+          "Do not accept off-campus work before written authorization is clear.",
+          "Full-time CPT can affect later OPT eligibility, so students should verify before deciding."
+        ]
+      },
+      {
+        "title": "After graduation",
+        "items": [
+          "OPT may allow practical training connected to the field of study when eligibility and timing rules are met.",
+          "STEM graduates may have an additional extension route only when degree, employer and rule conditions match.",
+          "Post-study work is not the same as permanent residence or a job guarantee.",
+          "Career planning should include employer demand, networking, internships and return-on-investment scenarios."
+        ]
+      },
+      {
+        "title": "Career planning",
+        "items": [
+          "Compare university career services, alumni outcomes, internship access and local employer ecosystem.",
+          "For regulated careers, check licensing before enrolling.",
+          "Build projects, research, internships and networking from the first semester.",
+          "Keep a backup plan for India or another destination if work authorization or job market conditions change."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Choosing a university only by ranking without checking course fit, cost, location and outcomes.",
+      "Assuming every U.S. college follows the same deadline, test policy or scholarship process.",
+      "Ignoring total cost by looking only at tuition and not housing, insurance, food, travel and fees.",
+      "Applying late for scholarships or assistantships.",
+      "Using generic SOP, essay or recommendation content for every application.",
+      "Treating visa, work or post-study claims from non-official sources as final.",
+      "Not checking accreditation, professional licensing or SEVP school status.",
+      "Accepting unauthorized work or internship arrangements.",
+      "Paying deposits before understanding offer conditions and refund policy.",
+      "Booking travel before visa, entry timing, housing and orientation details are confirmed."
+    ],
+    "studentFaqs": [
+      {
+        "question": "Can I study in the USA after Class 12?",
+        "answer": "Yes. Students commonly explore bachelor's degrees, associate degrees, transfer pathways or official pathway programs. The right route depends on marks, subjects, budget, English readiness, test policy and the university's official requirements."
+      },
+      {
+        "question": "Can I go after graduation from India?",
+        "answer": "Yes. Students can explore master's, MBA, graduate certificate, professional master's and PhD routes. Check whether your Indian degree length, CGPA, prerequisites, work experience and tests match the program page."
+      },
+      {
+        "question": "Is Fall intake better than Spring?",
+        "answer": "Fall usually has the widest course and funding availability, while Spring can work for selected programs. Summer is more limited. The final answer is always program-specific."
+      },
+      {
+        "question": "Is SAT or ACT compulsory?",
+        "answer": "Not for every university. Some programs require scores, some are test optional and some do not consider them. Check each undergraduate admissions page before spending time and money."
+      },
+      {
+        "question": "Do I need IELTS or TOEFL?",
+        "answer": "Many institutions ask for English proficiency evidence, but accepted tests and waiver rules vary. Check the exact university and program page."
+      },
+      {
+        "question": "Is GRE or GMAT required for master's or MBA?",
+        "answer": "It depends on the program and admission cycle. Some graduate programs require, recommend, waive or ignore these tests. Use official program pages as the source."
+      },
+      {
+        "question": "How many universities should I apply to?",
+        "answer": "A balanced shortlist usually mixes ambitious, realistic and financially workable options. The number depends on budget, application fees, document effort and how specialized your course is."
+      },
+      {
+        "question": "How much will it cost?",
+        "answer": "Costs vary widely. Build a full budget with tuition, fees, living cost, health insurance, books, visa-related costs, travel and emergency buffer, then replace estimates with official university figures."
+      },
+      {
+        "question": "Can I get a full scholarship?",
+        "answer": "Possible in some cases, especially at competitive undergraduate institutions or funded graduate/research programs, but never guaranteed. Check university, department and official scholarship pages early."
+      },
+      {
+        "question": "Can I work while studying?",
+        "answer": "Work is rule-bound and authorization-based. On-campus work, CPT and other options have conditions. Students should verify through DHS, USCIS and their Designated School Official."
+      },
+      {
+        "question": "What is Form I-20 and SEVIS?",
+        "answer": "After acceptance by a SEVP-approved school, the school provides Form I-20 for eligible F or M student visa processes and registers the student in SEVIS. Use the State Department and DHS pages for the current sequence."
+      },
+      {
+        "question": "Can I stay after graduation?",
+        "answer": "F-1 students may explore OPT, and some STEM graduates may explore a STEM OPT extension if all rules match. This is not guaranteed employment or immigration status beyond the official route."
+      },
+      {
+        "question": "Is community college a good option?",
+        "answer": "It can be useful for affordability or transfer planning, but only when accreditation, transfer agreement, credits, housing, support and visa plan are clear."
+      },
+      {
+        "question": "How should parents verify safety and authenticity?",
+        "answer": "Use official university pages, EducationUSA, DHS school search and government visa pages. Also check campus housing, health insurance, local transport, emergency support and total cost before deposit."
+      }
+    ],
+    "officialProgrammeFeeRecordIds": [
+      "asu-computer-science-ms-official-fee-2026"
+    ]
+  }
+}

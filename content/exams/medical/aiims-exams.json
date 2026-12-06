@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/medical/aiims-exams.json",
+    "targetRole": "medical exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "aiims-exams",
+    "name": "AIIMS Exams",
+    "fullName": "AIIMS Exams Portal and AIIMS-linked Examinations",
+    "authority": {
+      "name": "All India Institute of Medical Sciences",
+      "officialWebsite": "https://www.aiimsexams.ac.in/"
+    },
+    "category": "medicine",
+    "level": "Undergraduate / postgraduate / recruitment depending on exam",
+    "scope": "institution",
+    "examType": [
+      "medicine",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.aiimsexams.ac.in/",
+    "overview": "AIIMS Exams is the official examination portal for AIIMS-linked admissions and recruitment. There is no separate AIIMS MBBS entrance exam now; MBBS admission to AIIMS campuses is through NEET UG. Other AIIMS-related examinations include INI-CET, INI-SS, AIIMS nursing entrance tests and NORCET.",
+    "eligibility": "For AIIMS MBBS, students must qualify NEET UG and satisfy the official eligibility criteria including Class 12 with Physics, Chemistry, Biology/Biotechnology and English. For INI-CET, INI-SS, nursing and NORCET, eligibility depends on the specific course or recruitment notification.",
+    "mode": "Varies by examination",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "NEET UG for AIIMS MBBS",
+      "INI-CET for PG medical seats",
+      "INI-SS for super-specialty courses",
+      "AIIMS Nursing entrance tests",
+      "NORCET for Nursing Officer recruitment"
+    ],
+    "examPattern": "AIIMS does not conduct a separate MBBS entrance exam. NEET UG is a pen-and-paper MCQ exam for undergraduate medical admission. INI-CET, INI-SS, nursing exams and NORCET follow separate AIIMS notifications and patterns.",
+    "admissionOptions": [
+      "AIIMS MBBS admission through NEET UG, not through a separate AIIMS MBBS entrance exam",
+      "MD, MS, MDS, DM (6 years) and MCh (6 years) admission through INI-CET",
+      "DM, MCh and MD Hospital Administration super-specialty admission through INI-SS",
+      "AIIMS B.Sc Nursing and M.Sc Nursing programs through AIIMS nursing entrance processes",
+      "Nursing Officer recruitment through NORCET"
+    ],
+    "applicationProcess": [
+      "Identify the correct AIIMS-linked exam: NEET UG for MBBS, INI-CET for PG, INI-SS for super-specialty, nursing entrance or NORCET.",
+      "Read the latest official notification on the relevant official portal.",
+      "Register online and complete the application form.",
+      "Upload documents, pay the fee and download admit card when released.",
+      "Appear for the exam and participate in counselling, admission or recruitment process as applicable."
+    ],
+    "preparationTips": [
+      "For AIIMS MBBS, prepare through NEET UG and focus strongly on NCERT Biology.",
+      "Revise Physics concepts and practice numerical questions regularly.",
+      "For Chemistry, combine NCERT theory with daily problem practice.",
+      "Solve previous NEET papers and full-length mock tests.",
+      "For INI-CET/INI-SS/NORCET/nursing exams, follow the exact syllabus in the official AIIMS notification."
+    ],
+    "acceptedBy": [
+      "AIIMS campuses",
+      "Institutes of National Importance",
+      "Participating medical institutions",
+      "AIIMS nursing programs"
+    ],
+    "relatedCareers": [
+      "Doctor (MBBS)",
+      "Dentist",
+      "Physiotherapist",
+      "Nurse",
+      "Pharmacist",
+      "Occupational Therapist",
+      "Nutritionist",
+      "Public Health Specialist"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "For AIIMS MBBS, students must qualify NEET UG and satisfy the official eligibility criteria including Class 12 with Physics, Chemistry, Biology/Biotechnology and English. For INI-CET, INI-SS, nursing and NORCET, eligibility depends on the specific course or recruitment notification.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current AIIMS Exams notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for AIIMS Exams, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for AIIMS Exams are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the AIIMS Exams route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official AIIMS Exams notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Varies by examination",
+      "stages": [
+        "AIIMS Exams examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "NEET UG for AIIMS MBBS",
+          "note": "See the current official AIIMS Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "INI-CET for PG medical seats",
+          "note": "See the current official AIIMS Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "INI-SS for super-specialty courses",
+          "note": "See the current official AIIMS Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "AIIMS Nursing entrance tests",
+          "note": "See the current official AIIMS Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "NORCET for Nursing Officer recruitment",
+          "note": "See the current official AIIMS Exams pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "AIIMS does not conduct a separate MBBS entrance exam. NEET UG is a pen-and-paper MCQ exam for undergraduate medical admission. INI-CET, INI-SS, nursing exams and NORCET follow separate AIIMS notifications and patterns.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for AIIMS Exams to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "NEET UG for AIIMS MBBS",
+        "topics": [
+          "Use the current official AIIMS Exams syllabus for the exact topics under NEET UG for AIIMS MBBS."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-exams"
+      },
+      {
+        "subject": "INI-CET for PG medical seats",
+        "topics": [
+          "Use the current official AIIMS Exams syllabus for the exact topics under INI-CET for PG medical seats."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-exams"
+      },
+      {
+        "subject": "INI-SS for super-specialty courses",
+        "topics": [
+          "Use the current official AIIMS Exams syllabus for the exact topics under INI-SS for super-specialty courses."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-exams"
+      },
+      {
+        "subject": "AIIMS Nursing entrance tests",
+        "topics": [
+          "Use the current official AIIMS Exams syllabus for the exact topics under AIIMS Nursing entrance tests."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-exams"
+      },
+      {
+        "subject": "NORCET for Nursing Officer recruitment",
+        "topics": [
+          "Use the current official AIIMS Exams syllabus for the exact topics under NORCET for Nursing Officer recruitment."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-exams"
+      }
+    ],
+    "selectionProcess": [
+      "AIIMS Exams application and eligibility verification through the official process.",
+      "AIIMS Exams assessment according to the official pattern.",
+      "Appear for the exam and participate in counselling, admission or recruitment process as applicable.",
+      "After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "AIIMS MBBS admission through NEET UG, not through a separate AIIMS MBBS entrance exam",
+        "MD, MS, MDS, DM (6 years) and MCh (6 years) admission through INI-CET",
+        "DM, MCh and MD Hospital Administration super-specialty admission through INI-SS",
+        "AIIMS B.Sc Nursing and M.Sc Nursing programs through AIIMS nursing entrance processes",
+        "Nursing Officer recruitment through NORCET"
+      ],
+      "institutionsOrServices": [
+        "AIIMS campuses",
+        "Institutes of National Importance",
+        "Participating medical institutions",
+        "AIIMS nursing programs"
+      ],
+      "nextStepAfterResult": "After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in AIIMS Exams depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "For AIIMS MBBS, prepare through NEET UG and focus strongly on NCERT Biology.",
+        "Revise Physics concepts and practice numerical questions regularly.",
+        "For Chemistry, combine NCERT theory with daily problem practice.",
+        "Solve previous NEET papers and full-length mock tests.",
+        "For INI-CET/INI-SS/NORCET/nursing exams, follow the exact syllabus in the official AIIMS notification."
+      ],
+      "mockTestStrategy": [
+        "Use timed AIIMS Exams mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated AIIMS Exams pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official AIIMS Exams website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AIAPGET",
+      "AIIMS B.Sc Nursing",
+      "AIIMS M.Sc Nursing",
+      "DNB PDCET",
+      "FMGE",
+      "GPAT"
+    ],
+    "sources": [
+      {
+        "id": "official-aiims-exams",
+        "label": "Official AIIMS Exams page",
+        "name": "Official AIIMS Exams page",
+        "url": "https://www.aiimsexams.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for AIIMS Exams; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "aiims-exams-purpose",
+        "question": "What is AIIMS Exams used for?",
+        "answer": "AIIMS Exams is the official examination portal for AIIMS-linked admissions and recruitment. There is no separate AIIMS MBBS entrance exam now; MBBS admission to AIIMS campuses is through NEET UG. Other AIIMS-related examinations include INI-CET, INI-SS, AIIMS nursing entrance tests and NORCET.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-authority",
+        "question": "Who conducts or governs AIIMS Exams?",
+        "answer": "All India Institute of Medical Sciences is the official authority recorded for AIIMS Exams. Use https://www.aiimsexams.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-eligibility",
+        "question": "Who is eligible for AIIMS Exams?",
+        "answer": "For AIIMS MBBS, students must qualify NEET UG and satisfy the official eligibility criteria including Class 12 with Physics, Chemistry, Biology/Biotechnology and English. For INI-CET, INI-SS, nursing and NORCET, eligibility depends on the specific course or recruitment notification. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-subjects",
+        "question": "Which subjects are required for AIIMS Exams?",
+        "answer": "No universal subject list is published in this stable profile because AIIMS Exams subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-age-attempts",
+        "question": "Is there an age limit or attempt limit for AIIMS Exams?",
+        "answer": "Check the current AIIMS Exams notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for AIIMS Exams, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-mode",
+        "question": "What is the mode of AIIMS Exams?",
+        "answer": "Varies by examination The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-pattern",
+        "question": "What is the exam pattern of AIIMS Exams?",
+        "answer": "AIIMS does not conduct a separate MBBS entrance exam. NEET UG is a pen-and-paper MCQ exam for undergraduate medical admission. INI-CET, INI-SS, nursing exams and NORCET follow separate AIIMS notifications and patterns. The assessment or selection stages recorded here are AIIMS Exams examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-syllabus",
+        "question": "What is the syllabus for AIIMS Exams?",
+        "answer": "The stable syllabus framework currently records NEET UG for AIIMS MBBS, INI-CET for PG medical seats, INI-SS for super-specialty courses, AIIMS Nursing entrance tests, NORCET for Nursing Officer recruitment. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-negative-marking",
+        "question": "Does AIIMS Exams have negative marking?",
+        "answer": "AIIMS does not conduct a separate MBBS entrance exam. NEET UG is a pen-and-paper MCQ exam for undergraduate medical admission. INI-CET, INI-SS, nursing exams and NORCET follow separate AIIMS notifications and patterns. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-selection",
+        "question": "What happens after the AIIMS Exams exam or assessment?",
+        "answer": "AIIMS Exams application and eligibility verification through the official process. AIIMS Exams assessment according to the official pattern. Appear for the exam and participate in counselling, admission or recruitment process as applicable. After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-outcomes",
+        "question": "Which courses, posts or outcomes are available through AIIMS Exams?",
+        "answer": "AIIMS MBBS admission through NEET UG, not through a separate AIIMS MBBS entrance exam; MD, MS, MDS, DM (6 years) and MCh (6 years) admission through INI-CET; DM, MCh and MD Hospital Administration super-specialty admission through INI-SS; AIIMS B.Sc Nursing and M.Sc Nursing programs through AIIMS nursing entrance processes Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-accepted-by",
+        "question": "Which institutions or services accept AIIMS Exams?",
+        "answer": "AIIMS campuses, Institutes of National Importance, Participating medical institutions, AIIMS nursing programs are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-preparation",
+        "question": "How should I prepare for AIIMS Exams?",
+        "answer": "For AIIMS MBBS, prepare through NEET UG and focus strongly on NCERT Biology. Revise Physics concepts and practice numerical questions regularly. For Chemistry, combine NCERT theory with daily problem practice. Solve previous NEET papers and full-length mock tests. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-after-result",
+        "question": "What should I do after the AIIMS Exams result?",
+        "answer": "After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-alternatives",
+        "question": "What are alternatives or related exams to AIIMS Exams?",
+        "answer": "Related exams in the same broad category include AIAPGET, AIIMS B.Sc Nursing, AIIMS M.Sc Nursing, DNB PDCET, FMGE.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-application-process",
+        "question": "How do I apply for AIIMS Exams?",
+        "answer": "The recorded application route for AIIMS Exams is: Identify the correct AIIMS-linked exam: NEET UG for MBBS, INI-CET for PG, INI-SS for super-specialty, nursing entrance or NORCET; Read the latest official notification on the relevant official portal; Register online and complete the application form; Upload documents, pay the fee and download admit card when released; Appear for the exam and participate in counselling, admission or recruitment process as applicable.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-application-documents",
+        "question": "Which documents are required for the AIIMS Exams application?",
+        "answer": "The exact document and upload-specification list for AIIMS Exams belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.aiimsexams.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-application-correction",
+        "question": "Can I correct my AIIMS Exams application after submitting it?",
+        "answer": "A correction facility for AIIMS Exams, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.aiimsexams.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-result-score-rank",
+        "question": "How are the AIIMS Exams result, score or rank used?",
+        "answer": "After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-counselling",
+        "question": "Is counselling or another selection stage required after AIIMS Exams?",
+        "answer": "After the AIIMS Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-exam-day",
+        "question": "What should I carry on the AIIMS Exams exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for AIIMS Exams are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.aiimsexams.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-dates-fees",
+        "question": "Where should I check the latest AIIMS Exams dates and fees?",
+        "answer": "Use https://www.aiimsexams.ac.in/ for the latest AIIMS Exams notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-eligibility-check",
+        "question": "How can I confirm that I am eligible for AIIMS Exams?",
+        "answer": "For AIIMS MBBS, students must qualify NEET UG and satisfy the official eligibility criteria including Class 12 with Physics, Chemistry, Biology/Biotechnology and English. For INI-CET, INI-SS, nursing and NORCET, eligibility depends on the specific course or recruitment notification. Check the current AIIMS Exams notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for AIIMS Exams, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-language-calculator",
+        "question": "Which languages and calculator rules apply to AIIMS Exams?",
+        "answer": "Language availability is not treated as universal in the stable AIIMS Exams profile. Follow the current official exam-day instructions for AIIMS Exams to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      },
+      {
+        "id": "aiims-exams-preparation-resources",
+        "question": "Which official preparation resources should I use for AIIMS Exams?",
+        "answer": "For AIIMS Exams, the stable profile recommends: Check the official AIIMS Exams website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-aiims-exams"
+        ]
+      }
+    ],
+    "metaDescription": "AIIMS Exams: AIIMS Exams is the official examination portal for AIIMS-linked admissions and recruitment. There is no separate AIIMS MBBS entrance exam now;...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

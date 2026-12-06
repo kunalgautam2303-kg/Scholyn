@@ -1,0 +1,839 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "college-library-deep-official-source-enrichment-pack-23",
+    "family": "medicalPriorityQueue",
+    "batch": 2022,
+    "lastReviewed": "2026-08-08",
+    "nextReviewAt": "2027-02-08",
+    "recordCount": 5,
+    "scope": "Deep official-source review for the next medical college-library queue records, using government/institution-owned pages, NMC/MSMER public pro-forma pages, official state admission authority fee PDFs, official college fee pages and source-limited boundaries where official outcome or scholarship data was not published."
+  },
+  "universities": [
+    {
+      "id": "nagaon-medical-college",
+      "name": "Nagaon Medical College and Hospital",
+      "aliases": [
+        "Nagaon Medical College",
+        "NagaonMCH",
+        "Nagaon MCH"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Nagaon",
+      "state": "Assam",
+      "country": "India",
+      "officialWebsite": "https://nagaonmch.assam.gov.in/",
+      "officialWebsiteLabel": "Nagaon Medical College and Hospital Government of Assam website",
+      "officialWebsiteVerificationStatus": "verified-government-domain-and-nmc-profile",
+      "summary": "Nagaon Medical College and Hospital is a Government of Assam medical college at Mohkhuli, Nagaon. The official Assam site states that the college was established in 2023 and presently offers the MBBS curriculum. The official fee page publishes admission fee and annual fee amounts, the library page gives collection details, the facilities page lists clinical services, and the NMC/MSMER 2025-26 public profile lists 100 permitted MBBS seats and 504 hospital beds.",
+      "affiliatingUniversity": "Srimanta Sankaradeva University of Health Sciences",
+      "sourceUrl": "https://nagaonmch.assam.gov.in/about-us",
+      "sourceLabel": "Nagaon Medical College official about page",
+      "sourceCategory": "government_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotating internship",
+          "approvedIntake": "100 seats",
+          "eligibility": "Admission is through NEET UG and applicable Assam/all-India medical counselling requirements for the active cycle.",
+          "entranceExams": [
+            "NEET UG"
+          ],
+          "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/nagmch"
+        }
+      ],
+      "admissionsWebsite": "https://nagaonmch.assam.gov.in/information-and-services/fee-structure",
+      "admissionsWebsiteLabel": "Nagaon official fee and admission document page",
+      "admissionProcess": "The official fee page lists documents required at admission for All India quota students, including NEET admit card, NEET rank letter, allotment letter, Class 10 and 12 documents, domicile/PRC where applicable and category certificates. Admission route remains NEET UG counselling through the applicable authority.",
+      "entranceExams": [
+        "NEET UG"
+      ],
+      "feeSource": "https://nagaonmch.assam.gov.in/information-and-services/fee-structure",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG counselling and document verification under the applicable admission authority; Nagaon's official page publishes the document checklist and fee amount for admitted students.",
+        "eligibility": [
+          "NEET UG qualification and counselling allotment as applicable.",
+          "Class 10 and Class 12 documents, domicile/PRC or Mul Nivas certificate where applicable, and category/EWS/PWD certificates where applicable."
+        ],
+        "feeStructure": {
+          "title": "Nagaon Medical College official fee structure",
+          "note": "Amounts are from the official Government of Assam Nagaon Medical College fee page last updated 01 August 2025.",
+          "items": [
+            {
+              "program": "MBBS admission fee",
+              "amount": "INR 23,900",
+              "frequency": "At admission",
+              "note": "Official page states this amount is paid at the time of admission."
+            },
+            {
+              "program": "MBBS annual fee",
+              "amount": "INR 12,000",
+              "frequency": "Annual",
+              "note": "Official page states the annual fee is subject to change year on year."
+            },
+            {
+              "program": "Hostel mess dues",
+              "amount": "Variable",
+              "frequency": "Monthly",
+              "note": "Official page states hostel mess dues are paid monthly and depend on hostel and mess type."
+            }
+          ],
+          "sourceUrl": "https://nagaonmch.assam.gov.in/information-and-services/fee-structure"
+        }
+      },
+      "scholarships": [
+        "The official site links Assam and Government health schemes such as Ayushman Bharat, Congenital Heart Disease/RBSK, MMLSAY and Assam Arogya Nidhi for patient services. Student scholarship or tuition-concession rules were not published on the reviewed college pages.",
+        "Will be added when Nagaon Medical College publishes an official student scholarship or fee-concession page."
+      ],
+      "facilities": [
+        "Official special-services page lists daily OPD, indoor and emergency treatment facilities.",
+        "Round-the-clock laboratory services for emergency tests, ART center, antenatal clinic, MCH clinic, child/infant vaccination clinic, ICU facilities and pulmonary medicine clinic.",
+        "Official library page states the library is on the second floor, spread across 3000 sq. m., with reading areas for students and faculty.",
+        "Library collection includes 3434 books, 174 print journals and a computer access section with 25 computers.",
+        "NMC/MSMER hospital profile lists 504 total beds and 30 emergency beds."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "NMC/MSMER 2025-26 college profile marks 75 percent student accommodation as available. Hostel mess dues are variable monthly as per the official fee page.",
+        "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nagmch"
+      },
+      "placement": {
+        "summary": "As a government medical college, student progression is through clinical training, internship and medical registration/counselling routes. Reviewed official pages did not publish placement-rate or salary metrics; such metrics will be added only from official outcome data.",
+        "sourceUrl": "https://nagaonmch.assam.gov.in/about-us"
+      },
+      "contact": {
+        "address": "Office of the Principal-cum-Chief Superintendent, Nagaon Medical College, Nagaon, Assam",
+        "phone": "+91 3672458703",
+        "email": "nagaonmch@gmail.com",
+        "sourceUrl": "https://nagaonmch.assam.gov.in/contact-us"
+      },
+      "accreditation": [
+        "NMC/MSMER 2025-26 profile lists Nagaon Medical College as a government college affiliated to Srimanta Sankaradeva University of Health Sciences.",
+        "NMC/MSMER student-admission profile lists 100 permitted MBBS seats for 2024-25."
+      ],
+      "officialLinks": [
+        {
+          "name": "Nagaon official website",
+          "url": "https://nagaonmch.assam.gov.in/"
+        },
+        {
+          "name": "Nagaon official about and MBBS course status page",
+          "url": "https://nagaonmch.assam.gov.in/about-us"
+        },
+        {
+          "name": "Nagaon official fee and admission document page",
+          "url": "https://nagaonmch.assam.gov.in/information-and-services/fee-structure"
+        },
+        {
+          "name": "Nagaon official library page",
+          "url": "https://nagaonmch.assam.gov.in/information-and-services/library"
+        },
+        {
+          "name": "Nagaon official facilities page",
+          "url": "https://nagaonmch.assam.gov.in/information-and-services/special-servicesfacility-available"
+        },
+        {
+          "name": "Nagaon official contact page",
+          "url": "https://nagaonmch.assam.gov.in/contact-us"
+        },
+        {
+          "name": "NMC/MSMER official college profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nagmch"
+        },
+        {
+          "name": "NMC/MSMER official student admission intake profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/nagmch"
+        }
+      ],
+      "sourceLimitations": [
+        "Reviewed official pages did not publish student scholarship/tuition-concession rules or placement-rate/salary metrics.",
+        "NMC profile lists an older alternate college website, while the reviewed live Government of Assam domain is the active official source used here."
+      ],
+      "fieldNotes": {
+        "scholarships": "Only health-service schemes were found; no student scholarship table was found.",
+        "placementsOrOutcomes": "No official placement metrics were found."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "naraina-medical-college-and-research-centre",
+      "name": "Naraina Medical College and Research Centre",
+      "aliases": [
+        "NMCRC Kanpur",
+        "Naraina Medical College Kanpur",
+        "Naraina Medical College Panki"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "country": "India",
+      "officialWebsite": "http://www.narainamedicalcollege.com/",
+      "officialWebsiteLabel": "Naraina Medical College and Research Centre official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-http-and-nmc-profile",
+      "summary": "Naraina Medical College and Research Centre, Panki, Kanpur, publishes official MBBS course and 2025-26 fee details on its HTTP domain, while the HTTPS endpoint was unavailable during review. The official fee page lists MBBS duration, 150 seats, tuition, hostel, security deposit and miscellaneous charges for 2025-26, and NMC/MSMER confirms 150 permitted UG seats and a 1023-bed associated hospital profile.",
+      "affiliatingUniversity": "Atal Bihari Vajpayee Medical University, Lucknow, Uttar Pradesh",
+      "sourceUrl": "http://www.narainamedicalcollege.com/fee-structure/",
+      "sourceLabel": "Naraina official fee structure page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including 1 year internship",
+          "approvedIntake": "150 seats",
+          "eligibility": "Admission is through NEET UG and applicable Uttar Pradesh/all-India medical counselling requirements for the active cycle.",
+          "entranceExams": [
+            "NEET UG"
+          ],
+          "sourceUrl": "http://www.narainamedicalcollege.com/fee-structure/"
+        }
+      ],
+      "admissionsWebsite": "https://upneet.gov.in/Default.aspx",
+      "admissionsWebsiteLabel": "UP NEET official counselling portal",
+      "admissionProcess": "Naraina's official fee page publishes 2025-26 MBBS seats and fees; Uttar Pradesh NEET counselling is conducted through the UPNEET/NIC portal for state counselling. Candidates must follow NEET UG counselling, allotment and document verification requirements for the current cycle.",
+      "entranceExams": [
+        "NEET UG"
+      ],
+      "feeSource": "http://www.narainamedicalcollege.com/fee-structure/",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG counselling through the appropriate state/all-India authority, followed by college reporting and document/fee completion.",
+        "eligibility": [
+          "NEET UG qualification and counselling allotment as applicable.",
+          "Medical admission eligibility and documents as prescribed by the counselling authority and affiliating university."
+        ],
+        "feeStructure": {
+          "title": "Naraina official MBBS fee structure 2025-26",
+          "note": "Amounts are from Naraina's official fee page, which states the fee was fixed by Director General Medical Education, Uttar Pradesh letter No. ME-3/2025/1687 dated 25-07-2025.",
+          "items": [
+            {
+              "program": "MBBS tuition fee",
+              "amount": "INR 12,14,683",
+              "frequency": "Per annum",
+              "note": "Official 2025-26 fee table."
+            },
+            {
+              "program": "MBBS hostel fee - AC double-seated",
+              "amount": "INR 2,02,125",
+              "frequency": "Per annum",
+              "note": "Official page notes single-occupancy rooms are also available."
+            },
+            {
+              "program": "MBBS security deposit",
+              "amount": "INR 3,00,000",
+              "frequency": "One time",
+              "note": "Refundable only after end of the course, as stated on the official page."
+            },
+            {
+              "program": "MBBS miscellaneous charges",
+              "amount": "INR 94,160",
+              "frequency": "Per annum",
+              "note": "Official 2025-26 fee table."
+            }
+          ],
+          "sourceUrl": "http://www.narainamedicalcollege.com/fee-structure/"
+        }
+      },
+      "scholarships": [
+        "Will be added when Naraina Medical College publishes an official student scholarship or fee-concession page. No official scholarship table was found during review."
+      ],
+      "facilities": [
+        "Official site menu lists hospital specialties, diagnostic services, OPD, ICU, emergency and trauma care, day care, critical care unit, blood bank and sample collection at home.",
+        "Official site lists NMC information, clinical material, bed distribution, citizen charter, departments, teaching/non-teaching staff and central library sections.",
+        "NMC/MSMER 2025-26 hospital profile lists Naraina Medical College and Research Centre with 1023 total beds and 30 emergency beds."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official 2025-26 fee table lists hostel fee for AC double-seated accommodation and NMC/MSMER marks 75 percent student accommodation as available.",
+        "sourceUrl": "http://www.narainamedicalcollege.com/fee-structure/"
+      },
+      "placement": {
+        "summary": "Reviewed official sources did not publish placement-rate, salary or recruiter metrics for MBBS. Medical progression and internship/counselling outcomes will be added only from official outcome data.",
+        "sourceUrl": "http://www.narainamedicalcollege.com/stipend-payment/"
+      },
+      "contact": {
+        "address": "Naraina Medical College and Research Centre, Panki, Kanpur 208020, Uttar Pradesh",
+        "phone": "9838901472; 7307081512; 7307081515; 9918402161; Helpline 07800007704",
+        "email": "admission.medical@narainagroup.net; nhrc@narainagroup.net",
+        "fax": "0512 2260070",
+        "sourceUrl": "http://www.narainamedicalcollege.com/contact-us/"
+      },
+      "accreditation": [
+        "NMC/MSMER 2025-26 college profile lists Naraina Medical College and Research Centre as a non-government college affiliated to Atal Bihari Vajpayee Medical University, Lucknow.",
+        "NMC/MSMER 2025-26 student-admission profile lists 150 permitted UG seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "Naraina official website",
+          "url": "http://www.narainamedicalcollege.com/"
+        },
+        {
+          "name": "Naraina official fee and MBBS seat page",
+          "url": "http://www.narainamedicalcollege.com/fee-structure/"
+        },
+        {
+          "name": "UP NEET official admission counselling portal",
+          "url": "https://upneet.gov.in/Default.aspx"
+        },
+        {
+          "name": "Naraina official contact page",
+          "url": "http://www.narainamedicalcollege.com/contact-us/"
+        },
+        {
+          "name": "Naraina official central library page",
+          "url": "http://www.narainamedicalcollege.com/library/"
+        },
+        {
+          "name": "Naraina official stipend/outcome publication source",
+          "url": "http://www.narainamedicalcollege.com/stipend-payment/"
+        },
+        {
+          "name": "NMC/MSMER official college profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nmcrcup"
+        },
+        {
+          "name": "NMC/MSMER official student admission intake profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/nmcrcup"
+        }
+      ],
+      "sourceLimitations": [
+        "HTTPS endpoint did not connect during review; the HTTP institution domain and NMC/MSMER official pages were used.",
+        "Reviewed official pages did not publish a scholarship table or placement metrics."
+      ],
+      "fieldNotes": {
+        "scholarships": "No official scholarship table was found.",
+        "placementsOrOutcomes": "No official placement metrics were found."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "narendra-modi-medical-college",
+      "name": "Narendra Modi Medical College",
+      "aliases": [
+        "Narendra Modi Medical College Ahmedabad",
+        "AMC MET Medical College",
+        "AMC Medical Education Trust Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India",
+      "officialWebsite": "https://www.narendramodimedicalcollege.edu.in/",
+      "officialWebsiteLabel": "Narendra Modi Medical College official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-nmc-profile-and-gujarat-admission-authority",
+      "summary": "Narendra Modi Medical College, formerly AMC MET Medical College, is a Gujarat University-affiliated medical college at L.G. Hospital Campus, Maninagar, Ahmedabad. The official college site publishes MBBS and MD/MS admission links, current fee and stipend details, library information and contact details. NMC/MSMER 2025-26 lists 200 permitted MBBS seats and multiple PG departments; Gujarat's official 2025-26 medical seat-intake/fee PDF lists government, management and NRI fee lines.",
+      "affiliatingUniversity": "Gujarat University",
+      "sourceUrl": "https://www.narendramodimedicalcollege.edu.in/student-cell/admission-information/",
+      "sourceLabel": "Narendra Modi Medical College official admission information",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotating internship",
+          "approvedIntake": "200 seats",
+          "eligibility": "Admission is through NEET UG and Gujarat/all-India medical counselling requirements for the active cycle.",
+          "entranceExams": [
+            "NEET UG"
+          ],
+          "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/amcmetmcahm"
+        },
+        {
+          "name": "Doctor of Medicine / Master of Surgery (MD/MS)",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "eligibility": "Admission through NEET PG and applicable Gujarat/all-India medical counselling requirements.",
+          "sourceUrl": "https://www.narendramodimedicalcollege.edu.in/student-cell/admission-information/"
+        }
+      ],
+      "admissionsWebsite": "https://www.narendramodimedicalcollege.edu.in/student-cell/admission-information/",
+      "admissionsWebsiteLabel": "Narendra Modi Medical College official admission page",
+      "admissionProcess": "The official admission page directs MBBS applicants to the Admission Committee for Professional Undergraduate Medical Courses, Government of Gujarat, and MD/MS applicants to the Admission Committee for Professional Medical Educational Courses. Candidates should follow the active NEET UG/PG counselling rules for the current cycle.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG"
+      ],
+      "feeSource": "https://www.narendramodimedicalcollege.edu.in/about-college/fees-structure/",
+      "admissionProfile": {
+        "selectionProcess": "Medical admissions are routed through the official Gujarat admission committees for UG and PG medical courses and applicable NEET counselling processes.",
+        "eligibility": [
+          "MBBS: NEET UG qualification and counselling allotment as applicable.",
+          "MD/MS: NEET PG qualification and counselling allotment as applicable."
+        ],
+        "feeStructure": {
+          "title": "Narendra Modi Medical College official fee and stipend details",
+          "note": "College page publishes admitted-batch fee amounts, while the Gujarat admission authority PDF publishes 2025-26 seat-intake and fee matrix.",
+          "items": [
+            {
+              "program": "MBBS Government quota - 2024-25 admitted batch",
+              "amount": "INR 4,57,000",
+              "frequency": "Per semester",
+              "note": "Official college fee page."
+            },
+            {
+              "program": "MBBS Management quota - 2024-25 admitted batch",
+              "amount": "INR 11,50,000",
+              "frequency": "Per semester",
+              "note": "Official college fee page."
+            },
+            {
+              "program": "MBBS NRI quota - 2024-25 admitted batch",
+              "amount": "USD 33,750",
+              "frequency": "Per year",
+              "note": "Official college fee page."
+            },
+            {
+              "program": "MBBS Government quota - Gujarat 2025-26 matrix",
+              "amount": "INR 10,23,000",
+              "frequency": "Annual",
+              "note": "Official Gujarat admission authority PDF lists GQ fee for 2025-26."
+            },
+            {
+              "program": "Intern stipend",
+              "amount": "INR 21,840",
+              "frequency": "Per month",
+              "note": "Official college fee/stipend page."
+            }
+          ],
+          "sourceUrl": "https://www.narendramodimedicalcollege.edu.in/about-college/fees-structure/"
+        }
+      },
+      "scholarships": [
+        "Will be added when Narendra Modi Medical College publishes an official student scholarship or fee-concession page. The reviewed official pages did not publish a scholarship table."
+      ],
+      "facilities": [
+        "Official facilities page lists A/C lecture hall, central library, college canteen, conference room, computer lab and counselling hall.",
+        "Official central library page states the library covers 2400 sq. m., has separate reading areas, OPAC, reprography/scanning/printing, browsing, SOUL-II automation, e-resources and Wi-Fi connectivity.",
+        "Central library page lists 15,508 books, 114 subscribed journals, 1,847 back volumes, 1,143 audio-visual materials and 223 theses.",
+        "NMC/MSMER hospital profile lists Sheth L.G. General Hospital with 1220 total beds and 40 emergency beds."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "NMC/MSMER 2025-26 college profile marks 75 percent student accommodation as available; the official site also lists a hostel committee. Hostel fee table was not published on the reviewed pages.",
+        "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/amcmetmcahm"
+      },
+      "placement": {
+        "summary": "The official college fee page publishes internship and resident stipend amounts. Reviewed official pages did not publish placement-rate, salary or recruiter metrics; medical progression data will be added only from official reports.",
+        "sourceUrl": "https://www.narendramodimedicalcollege.edu.in/about-college/fees-structure/"
+      },
+      "contact": {
+        "address": "L.G. Hospital Campus, Opp. Adani CNG Station, Near Rambaug, Maninagar, Ahmedabad 380008, Gujarat",
+        "phone": "+91 (079) 25472109; 07925472100",
+        "email": "dean.metmedical@ahmedabadcity.gov.in",
+        "sourceUrl": "https://www.narendramodimedicalcollege.edu.in/contact-us/"
+      },
+      "accreditation": [
+        "NMC/MSMER 2025-26 college profile lists Narendra Modi Medical College, Ahmedabad as a government college affiliated to Gujarat University.",
+        "NMC/MSMER 2025-26 student-admission profile lists 200 MBBS seats and PG departments including Anaesthesiology, General Medicine, General Surgery, Paediatrics, Pathology and other specialties."
+      ],
+      "officialLinks": [
+        {
+          "name": "Narendra Modi Medical College official website",
+          "url": "https://www.narendramodimedicalcollege.edu.in/"
+        },
+        {
+          "name": "Narendra Modi official admission information page",
+          "url": "https://www.narendramodimedicalcollege.edu.in/student-cell/admission-information/"
+        },
+        {
+          "name": "Narendra Modi official fee and stipend details page",
+          "url": "https://www.narendramodimedicalcollege.edu.in/about-college/fees-structure/"
+        },
+        {
+          "name": "Narendra Modi official online fee submission page",
+          "url": "https://www.narendramodimedicalcollege.edu.in/student-cell/online-fee-submission/"
+        },
+        {
+          "name": "Narendra Modi official facility page",
+          "url": "https://www.narendramodimedicalcollege.edu.in/about-college/facility/"
+        },
+        {
+          "name": "Narendra Modi official central library page",
+          "url": "https://www.narendramodimedicalcollege.edu.in/academic/central-library/"
+        },
+        {
+          "name": "Narendra Modi official contact page",
+          "url": "https://www.narendramodimedicalcollege.edu.in/contact-us/"
+        },
+        {
+          "name": "Gujarat official medical seat-intake and fees PDF 2025-26",
+          "url": "https://medadmgujarat.ncode.in/web/UG2025/Medical%20Seat%20Intake_Fees%202025-26.pdf?v=1"
+        },
+        {
+          "name": "NMC/MSMER official student admission intake profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/amcmetmcahm"
+        }
+      ],
+      "sourceLimitations": [
+        "Reviewed official pages did not publish a student scholarship table or placement metrics."
+      ],
+      "fieldNotes": {
+        "scholarships": "No official scholarship table was found.",
+        "placementsOrOutcomes": "Only official stipend amounts were published; no placement metrics were found."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "netaji-subhash-chandra-bose-medical-college-jabalpur",
+      "name": "Netaji Subhash Chandra Bose Medical College, Jabalpur",
+      "aliases": [
+        "NSCB Medical College Jabalpur",
+        "NSCBMC Jabalpur",
+        "Netaji Subhash Chandra Bose Medical College Jabalpur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "officialWebsite": "https://www.nscbmc.ac.in/",
+      "officialWebsiteLabel": "NSCB Medical College official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-angular-api-and-nmc-profile",
+      "summary": "Netaji Subhash Chandra Bose Medical College, Jabalpur, publishes an Angular official site backed by an official API. The API exposes downloadable course PDFs and facilities PDFs; the course PDF lists MBBS, PG diploma, PG degree, nursing, paramedical and physiotherapy programmes, while NMC/MSMER 2025-26 lists 250 permitted MBBS seats and a 2200-bed hospital profile. Contact details are published through the official API.",
+      "affiliatingUniversity": "Madhya Pradesh Medical Science University, Jabalpur",
+      "sourceUrl": "https://www.nscbmc.ac.in/",
+      "sourceLabel": "NSCB official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotating internship",
+          "approvedIntake": "250 seats",
+          "eligibility": "Admission is through NEET UG and Madhya Pradesh/all-India medical counselling requirements for the active cycle.",
+          "entranceExams": [
+            "NEET UG"
+          ],
+          "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/nscbmcjab"
+        },
+        {
+          "name": "MD/MS and PG diploma programmes",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "sourceUrl": "https://api.nscbmc.ac.in/images/courses/7IRvm.pdf"
+        },
+        {
+          "name": "GNM Nursing",
+          "level": "Diploma",
+          "stream": "Nursing",
+          "sourceUrl": "https://api.nscbmc.ac.in/images/courses/hSmTV.pdf"
+        },
+        {
+          "name": "Paramedical certificate and diploma programmes",
+          "level": "Certificate/Diploma",
+          "stream": "Paramedical",
+          "sourceUrl": "https://api.nscbmc.ac.in/images/courses/3Rv14.pdf"
+        },
+        {
+          "name": "Bachelor of Physiotherapy (BPT)",
+          "level": "Undergraduate",
+          "stream": "Physiotherapy",
+          "approvedIntake": "50 seats",
+          "sourceUrl": "https://api.nscbmc.ac.in/images/courses/AeZ2E.pdf"
+        }
+      ],
+      "admissionsWebsite": "https://www.nscbmc.ac.in/admission",
+      "admissionsWebsiteLabel": "NSCB official admission route",
+      "admissionProcess": "NSCB's official route exposes UG, PG, paramedical, nursing and physiotherapy admission sections; medical-degree admissions follow NEET UG/PG and the applicable Madhya Pradesh/all-India counselling processes. The official API course PDF provides current programme categories and seat details, and NMC/MSMER provides the controlling MBBS intake profile.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG"
+      ],
+      "feeSource": "https://www.nscbmc.ac.in/admission",
+      "admissionProfile": {
+        "selectionProcess": "Admissions follow the relevant counselling authority and NSCB's official admission route for UG, PG, paramedical, nursing and physiotherapy programmes.",
+        "eligibility": [
+          "MBBS: NEET UG qualification and counselling allotment as applicable.",
+          "MD/MS/PG diploma: NEET PG qualification and counselling allotment as applicable.",
+          "Nursing, paramedical and physiotherapy programmes follow the applicable state/university admission rules."
+        ],
+        "feeStructure": {
+          "title": "NSCB official fee publication status",
+          "note": "The reviewed official website and API routes did not publish a current numeric fee table. Scholyn will add fee amounts when NSCB or the state authority publishes a current official fee schedule.",
+          "items": [
+            {
+              "program": "MBBS and other programme fees",
+              "amount": "Will be added when NSCB or the Madhya Pradesh admission authority publishes a current official fee table",
+              "frequency": "Admission cycle",
+              "note": "No current numeric fee table was found on the reviewed official routes."
+            }
+          ],
+          "sourceUrl": "https://www.nscbmc.ac.in/admission"
+        }
+      },
+      "scholarships": [
+        "Will be added when NSCB Medical College or the state authority publishes an official student scholarship or fee-concession page. No scholarship table was found during review."
+      ],
+      "facilities": [
+        "Official API facilities PDF lists casualty and department units for medicine, TB/chest, surgery, obstetrics and gynaecology, paediatrics, orthopaedics, ENT, ophthalmology, dermatology, anaesthesia, radiotherapy, radiodiagnosis, pathology, microbiology, pharmacology, forensic medicine, anatomy, physiology, biochemistry, PSM, psychiatry, neurosurgery, paediatric surgery and dental units.",
+        "Official API contact configuration lists the college address, phone numbers and email.",
+        "NMC/MSMER 2025-26 hospital profile lists 2200 total beds and 30 emergency beds."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "NMC/MSMER 2025-26 college profile marks 75 percent student accommodation as available. Hostel fee details were not published on the reviewed official routes.",
+        "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nscbmcjab"
+      },
+      "placement": {
+        "summary": "Reviewed official routes did not publish placement-rate, salary or recruiter metrics. Medical internship, PG admission and service outcomes will be added only from official reports.",
+        "sourceUrl": "https://www.nscbmc.ac.in/"
+      },
+      "contact": {
+        "address": "Tilwara Road, Doctors Colony, Medical College Colony, Jabalpur, Madhya Pradesh 482003",
+        "phone": "0761-267364; 0761-267365",
+        "email": "nscbmcjb@gmail.com",
+        "sourceUrl": "https://api.nscbmc.ac.in/api/config/get-config/contact"
+      },
+      "accreditation": [
+        "NMC/MSMER 2025-26 college profile lists NSCB Medical College as a government college affiliated to Madhya Pradesh Medical Science University, Jabalpur.",
+        "NMC/MSMER 2025-26 student-admission profile lists 250 MBBS permitted seats for 2024-25."
+      ],
+      "officialLinks": [
+        {
+          "name": "NSCB official website",
+          "url": "https://www.nscbmc.ac.in/"
+        },
+        {
+          "name": "NSCB official courses API",
+          "url": "https://api.nscbmc.ac.in/api/courses"
+        },
+        {
+          "name": "NSCB official UG course PDF",
+          "url": "https://api.nscbmc.ac.in/images/courses/t0GpS.pdf"
+        },
+        {
+          "name": "NSCB official PG course PDF",
+          "url": "https://api.nscbmc.ac.in/images/courses/7IRvm.pdf"
+        },
+        {
+          "name": "NSCB official facilities PDF",
+          "url": "https://api.nscbmc.ac.in/images/facilities/rNW7S.pdf"
+        },
+        {
+          "name": "NSCB official admission route and fee-publication source",
+          "url": "https://www.nscbmc.ac.in/admission"
+        },
+        {
+          "name": "NMC/MSMER official college profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nscbmcjab"
+        },
+        {
+          "name": "NMC/MSMER official student admission intake profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/nscbmcjab"
+        }
+      ],
+      "sourceLimitations": [
+        "The official site is an Angular app; direct route pages return a shell, so official API endpoints and PDFs were used for content.",
+        "Official API course PDF lists MBBS 150 seats, while NMC/MSMER 2025-26 lists 250 permitted MBBS seats. The NMC figure is used as the controlling current regulator figure, and the conflict should be rechecked at the next review.",
+        "Reviewed official routes did not publish current numeric fees, scholarship rules or placement metrics."
+      ],
+      "fieldNotes": {
+        "fees": "No current official numeric fee table was found.",
+        "scholarships": "No official scholarship table was found.",
+        "placementsOrOutcomes": "No official placement metrics were found."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "nootan-medical-college-and-research-centre",
+      "name": "Nootan Medical College and Research Centre",
+      "aliases": [
+        "NMCRC Mehsana",
+        "Nootan Medical College Visnagar",
+        "Nootan Medical College and Research Centre Mehsana"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Visnagar",
+      "state": "Gujarat",
+      "country": "India",
+      "officialWebsite": "https://mbbs.spu.ac.in/",
+      "officialWebsiteLabel": "Nootan Medical College and Research Centre official MBBS site",
+      "officialWebsiteVerificationStatus": "verified-institution-subdomain-nmc-profile-and-gujarat-admission-authority",
+      "summary": "Nootan Medical College and Research Centre is part of Sankalchand Patel University at Visnagar. NMC/MSMER lists the official college website as mbbs.spu.ac.in, the official site publishes MBBS/PG programme pages, UG fee structure, hostel and library details, and Gujarat's official 2025-26 medical seat-intake/fee PDF lists the college's MBBS fee matrix. The reviewed sources show a current intake conflict, so Scholyn uses NMC/Gujarat admission authority figures and keeps the conflict visible.",
+      "affiliatingUniversity": "Sankalchand Patel University",
+      "sourceUrl": "https://mbbs.spu.ac.in/under-graduate-program/",
+      "sourceLabel": "Nootan official undergraduate programme page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including 1 year internship",
+          "approvedIntake": "150 seats",
+          "eligibility": "Official UG page lists 10+2 Science (PCB), minimum 50% for General, 45% for General-PH and 40% for reserved categories including physically disabled, plus NEET qualification.",
+          "entranceExams": [
+            "NEET UG"
+          ],
+          "sourceUrl": "https://mbbs.spu.ac.in/under-graduate-program/"
+        },
+        {
+          "name": "MD/MS postgraduate programmes",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "sourceUrl": "https://mbbs.spu.ac.in/post-graduate-program/"
+        }
+      ],
+      "admissionsWebsite": "https://mbbs.spu.ac.in/under-graduate-program/",
+      "admissionsWebsiteLabel": "Nootan official UG admission page",
+      "admissionProcess": "The official UG programme page states that first MBBS seats are filled by the Admission Committee as per its guidelines and directs candidates to the Gujarat medical admission site for regular admission updates. The page lists NEET qualification and required documents including SSC/HSC marksheets, leaving certificate, attempt certificate, NEET marksheet, admission order, fee receipt, Aadhaar, parent PAN, category certificate where applicable, photographs, medical certificate and address proof.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG"
+      ],
+      "feeSource": "https://mbbs.spu.ac.in/fee-structure-ug/",
+      "admissionProfile": {
+        "selectionProcess": "First MBBS seats are filled by the Gujarat Admission Committee according to its guidelines, followed by institutional document and fee completion.",
+        "eligibility": [
+          "10+2 Science (PCB), minimum 50% for General category, 45% for General-PH and 40% for reserved categories including physically disabled.",
+          "NEET UG qualification for MBBS.",
+          "Required documents include NEET marksheet, admission order, fee receipt, Aadhaar, parent PAN, category certificate where applicable, medical certificate and address proof."
+        ],
+        "feeStructure": {
+          "title": "Nootan official UG fee structure",
+          "note": "College official UG fee page and Gujarat admission authority PDF both publish fee details; the authority PDF is used for the 2025-26 counselling matrix.",
+          "items": [
+            {
+              "program": "MBBS tuition fee - Government quota",
+              "amount": "INR 10,00,000",
+              "frequency": "Yearly",
+              "note": "Official Nootan UG fee page."
+            },
+            {
+              "program": "MBBS tuition fee - Management quota",
+              "amount": "INR 18,90,000",
+              "frequency": "Yearly",
+              "note": "Official Nootan UG fee page."
+            },
+            {
+              "program": "MBBS tuition fee - NRI quota",
+              "amount": "INR 25,00,000",
+              "frequency": "Yearly",
+              "note": "Official Nootan UG fee page."
+            },
+            {
+              "program": "Enrollment fee",
+              "amount": "INR 10,000",
+              "frequency": "One time",
+              "note": "Official Nootan UG fee page."
+            },
+            {
+              "program": "Hostel charges - non-AC two sharing",
+              "amount": "INR 80,000",
+              "frequency": "Yearly",
+              "note": "Official Nootan UG fee page."
+            },
+            {
+              "program": "Mess charges",
+              "amount": "INR 60,000",
+              "frequency": "Yearly",
+              "note": "Official Nootan UG fee page."
+            }
+          ],
+          "sourceUrl": "https://mbbs.spu.ac.in/fee-structure-ug/"
+        }
+      },
+      "scholarships": [
+        "Official site lists Government Scheme page for patient service schemes such as JSSK, VAS, PM-JAY, MAA-Vatsalya and MAA Yojana. No student scholarship or tuition-concession table was found during review.",
+        "Will be added when Nootan Medical College or Sankalchand Patel University publishes an official student scholarship page for MBBS."
+      ],
+      "facilities": [
+        "Official hostel page lists separate hostel accommodation with mess for boys and girls, located on campus.",
+        "Official hostel page states boys hostel capacity 648 and girls hostel capacity 240.",
+        "Official library page states 17,993 books and more than 18,000 resources including textbooks, reference books, magazines, newspapers and commercial books.",
+        "Official facilities menu lists sport ground, hospital, canteen, hostel, transportation, library, medical services, Nootan General Hospital, ambulance services, CT scan, dialysis, trauma center, ICU/MICU/SICU, operation theater, pharmacy, ultrasonography, central laboratory and skill lab.",
+        "NMC/MSMER 2025-26 hospital profile lists Nootan General Hospital with 812 total beds and 30 emergency beds."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official hostel page lists separate accommodation and mess for boys and girls, with boys capacity 648 and girls capacity 240. UG fee page lists hostel deposits and yearly hostel charges by AC/non-AC and two-/three-sharing categories.",
+        "sourceUrl": "https://mbbs.spu.ac.in/hostel/"
+      },
+      "placement": {
+        "summary": "Reviewed official pages did not publish placement-rate, salary or recruiter metrics. Medical internship/progression outcomes will be added only from official reports.",
+        "sourceUrl": "https://mbbs.spu.ac.in/under-graduate-program/"
+      },
+      "contact": {
+        "address": "Nootan Medical College and Research Centre, Sankalchand Patel University, Ambaji-Gandhinagar Link Road, Visnagar, Mahesana 384315, Gujarat",
+        "phone": "9016467157; 7977908336",
+        "email": "dean.medical@spu.ac.in",
+        "sourceUrl": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nmcrcmeh"
+      },
+      "accreditation": [
+        "NMC/MSMER 2025-26 college profile lists Nootan Medical College and Research Centre, Mehsana as a non-government college affiliated to Sankalchand Patel University.",
+        "NMC/MSMER 2025-26 student-admission profile lists 150 MBBS permitted seats for 2024-25.",
+        "Gujarat official 2025-26 medical seat-intake/fee PDF lists Nootan Medical College and Research Centre, Visnagar, with Sankalchand Patel University and recognized status."
+      ],
+      "officialLinks": [
+        {
+          "name": "Nootan official MBBS website",
+          "url": "https://mbbs.spu.ac.in/"
+        },
+        {
+          "name": "Nootan official UG admission and programme page",
+          "url": "https://mbbs.spu.ac.in/under-graduate-program/"
+        },
+        {
+          "name": "Nootan official PG programme page",
+          "url": "https://mbbs.spu.ac.in/post-graduate-program/"
+        },
+        {
+          "name": "Nootan official UG fee structure page",
+          "url": "https://mbbs.spu.ac.in/fee-structure-ug/"
+        },
+        {
+          "name": "Nootan official hostel page",
+          "url": "https://mbbs.spu.ac.in/hostel/"
+        },
+        {
+          "name": "Nootan official library page",
+          "url": "https://mbbs.spu.ac.in/library/"
+        },
+        {
+          "name": "Nootan official government schemes page",
+          "url": "https://mbbs.spu.ac.in/government-scheme/"
+        },
+        {
+          "name": "Gujarat official medical seat-intake and fees PDF 2025-26",
+          "url": "https://medadmgujarat.ncode.in/web/UG2025/Medical%20Seat%20Intake_Fees%202025-26.pdf?v=1"
+        },
+        {
+          "name": "NMC/MSMER official college profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminCollegeDetails/nmcrcmeh"
+        },
+        {
+          "name": "NMC/MSMER official student admission intake profile",
+          "url": "https://msmer.nmc.org.in/public-2025-26/performaAdminStudentAdmissionDetails/nmcrcmeh"
+        }
+      ],
+      "sourceLimitations": [
+        "The older nootanmedical.edu.in host did not resolve; NMC/MSMER lists mbbs.spu.ac.in as the current college website and that official subdomain was used.",
+        "Official Nootan sanctioned-intake page lists MBBS 200, while the official UG page, NMC/MSMER 2025-26 profile and Gujarat admission authority PDF list 150. The 150-seat figure is used as the current regulator/admission-authority value and the conflict should be rechecked at next review.",
+        "Reviewed official pages did not publish a student scholarship table or placement metrics."
+      ],
+      "fieldNotes": {
+        "scholarships": "Only health-service schemes were found; no student scholarship table was found.",
+        "placementsOrOutcomes": "No official placement metrics were found."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/law/clat.json",
+    "targetRole": "law exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "clat",
+    "name": "CLAT",
+    "fullName": "Common Law Admission Test",
+    "authority": {
+      "name": "Consortium of National Law Universities",
+      "officialWebsite": "https://consortiumofnlus.ac.in/"
+    },
+    "category": "law",
+    "level": "Undergraduate / postgraduate",
+    "scope": "national",
+    "examType": [
+      "law",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://consortiumofnlus.ac.in/",
+    "overview": "CLAT is a national-level law entrance examination for admission to undergraduate and postgraduate law programs offered by National Law Universities and other participating institutions.",
+    "eligibility": "For the undergraduate program, candidates generally need Class 12 or equivalent with the required minimum marks. For postgraduate law, candidates need an LL.B. or equivalent qualification as per the latest notification.",
+    "mode": "Objective entrance test",
+    "frequency": "Usually once a year",
+    "syllabus": [
+      "English Language",
+      "Current Affairs including General Knowledge",
+      "Legal Reasoning",
+      "Logical Reasoning",
+      "Quantitative Techniques"
+    ],
+    "examPattern": "CLAT UG is an objective comprehension-based test covering language, current affairs, legal reasoning, logical reasoning and quantitative techniques. PG pattern and eligibility follow the official consortium notification.",
+    "admissionOptions": [
+      "5-year integrated law programs such as B.A. LL.B., B.B.A. LL.B., B.Com LL.B., B.Sc. LL.B. where offered",
+      "LL.M. programs through CLAT PG",
+      "National Law University admission through counselling and rank-based seat allotment",
+      "Private law schools and universities that accept CLAT scores"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Read newspapers and legal-current-affairs summaries consistently.",
+      "Practice passage-based legal and logical reasoning questions.",
+      "Build speed in comprehension without losing accuracy.",
+      "Revise basic quantitative techniques and data interpretation.",
+      "Attempt mock tests and analyze wrong reasoning patterns."
+    ],
+    "acceptedBy": [
+      "National Law Universities",
+      "Law schools using CLAT scores",
+      "Participating private universities"
+    ],
+    "relatedCareers": [
+      "Lawyer",
+      "Corporate Lawyer",
+      "Criminal Lawyer",
+      "Civil Lawyer",
+      "Constitutional Lawyer",
+      "Cyber Lawyer",
+      "Intellectual Property Lawyer",
+      "Tax Lawyer",
+      "Environmental Lawyer",
+      "Labour Lawyer",
+      "Judge",
+      "Legal Advisor"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "For the undergraduate program, candidates generally need Class 12 or equivalent with the required minimum marks. For postgraduate law, candidates need an LL.B. or equivalent qualification as per the latest notification.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current CLAT notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for CLAT, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for CLAT are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the CLAT route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official CLAT notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Objective entrance test",
+      "stages": [
+        "CLAT examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "English Language",
+          "note": "See the current official CLAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Current Affairs including General Knowledge",
+          "note": "See the current official CLAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Legal Reasoning",
+          "note": "See the current official CLAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Logical Reasoning",
+          "note": "See the current official CLAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Quantitative Techniques",
+          "note": "See the current official CLAT pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "CLAT UG is an objective comprehension-based test covering language, current affairs, legal reasoning, logical reasoning and quantitative techniques. PG pattern and eligibility follow the official consortium notification.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for CLAT to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "English Language",
+        "topics": [
+          "Use the current official CLAT syllabus for the exact topics under English Language."
+        ],
+        "officialSyllabusSourceRef": "official-clat"
+      },
+      {
+        "subject": "Current Affairs including General Knowledge",
+        "topics": [
+          "Use the current official CLAT syllabus for the exact topics under Current Affairs including General Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-clat"
+      },
+      {
+        "subject": "Legal Reasoning",
+        "topics": [
+          "Use the current official CLAT syllabus for the exact topics under Legal Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-clat"
+      },
+      {
+        "subject": "Logical Reasoning",
+        "topics": [
+          "Use the current official CLAT syllabus for the exact topics under Logical Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-clat"
+      },
+      {
+        "subject": "Quantitative Techniques",
+        "topics": [
+          "Use the current official CLAT syllabus for the exact topics under Quantitative Techniques."
+        ],
+        "officialSyllabusSourceRef": "official-clat"
+      }
+    ],
+    "selectionProcess": [
+      "CLAT application and eligibility verification through the official process.",
+      "CLAT assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "5-year integrated law programs such as B.A. LL.B., B.B.A. LL.B., B.Com LL.B., B.Sc. LL.B. where offered",
+        "LL.M. programs through CLAT PG",
+        "National Law University admission through counselling and rank-based seat allotment",
+        "Private law schools and universities that accept CLAT scores"
+      ],
+      "institutionsOrServices": [
+        "National Law Universities",
+        "Law schools using CLAT scores",
+        "Participating private universities"
+      ],
+      "nextStepAfterResult": "After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in CLAT depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Read newspapers and legal-current-affairs summaries consistently.",
+        "Practice passage-based legal and logical reasoning questions.",
+        "Build speed in comprehension without losing accuracy.",
+        "Revise basic quantitative techniques and data interpretation.",
+        "Attempt mock tests and analyze wrong reasoning patterns."
+      ],
+      "mockTestStrategy": [
+        "Use timed CLAT mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated CLAT pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official CLAT website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AILET",
+      "LSAT India",
+      "MH CET Law",
+      "SLAT",
+      "State Law Entrance Tests"
+    ],
+    "sources": [
+      {
+        "id": "official-clat",
+        "label": "Official CLAT page",
+        "name": "Official CLAT page",
+        "url": "https://consortiumofnlus.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for CLAT; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "clat-purpose",
+        "question": "What is CLAT used for?",
+        "answer": "CLAT is a national-level law entrance examination for admission to undergraduate and postgraduate law programs offered by National Law Universities and other participating institutions.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-authority",
+        "question": "Who conducts or governs CLAT?",
+        "answer": "Consortium of National Law Universities is the official authority recorded for CLAT. Use https://consortiumofnlus.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-eligibility",
+        "question": "Who is eligible for CLAT?",
+        "answer": "For the undergraduate program, candidates generally need Class 12 or equivalent with the required minimum marks. For postgraduate law, candidates need an LL.B. or equivalent qualification as per the latest notification. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-subjects",
+        "question": "Which subjects are required for CLAT?",
+        "answer": "No universal subject list is published in this stable profile because CLAT subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-age-attempts",
+        "question": "Is there an age limit or attempt limit for CLAT?",
+        "answer": "Check the current CLAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CLAT, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-mode",
+        "question": "What is the mode of CLAT?",
+        "answer": "Objective entrance test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-pattern",
+        "question": "What is the exam pattern of CLAT?",
+        "answer": "CLAT UG is an objective comprehension-based test covering language, current affairs, legal reasoning, logical reasoning and quantitative techniques. PG pattern and eligibility follow the official consortium notification. The assessment or selection stages recorded here are CLAT examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-syllabus",
+        "question": "What is the syllabus for CLAT?",
+        "answer": "The stable syllabus framework currently records English Language, Current Affairs including General Knowledge, Legal Reasoning, Logical Reasoning, Quantitative Techniques. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-negative-marking",
+        "question": "Does CLAT have negative marking?",
+        "answer": "CLAT UG is an objective comprehension-based test covering language, current affairs, legal reasoning, logical reasoning and quantitative techniques. PG pattern and eligibility follow the official consortium notification. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-selection",
+        "question": "What happens after the CLAT exam or assessment?",
+        "answer": "CLAT application and eligibility verification through the official process. CLAT assessment according to the official pattern. Download admit card and follow exam-day instructions. After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-outcomes",
+        "question": "Which courses, posts or outcomes are available through CLAT?",
+        "answer": "5-year integrated law programs such as B.A. LL.B., B.B.A. LL.B., B.Com LL.B., B.Sc. LL.B. where offered; LL.M. programs through CLAT PG; National Law University admission through counselling and rank-based seat allotment; Private law schools and universities that accept CLAT scores Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-accepted-by",
+        "question": "Which institutions or services accept CLAT?",
+        "answer": "National Law Universities, Law schools using CLAT scores, Participating private universities are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-preparation",
+        "question": "How should I prepare for CLAT?",
+        "answer": "Read newspapers and legal-current-affairs summaries consistently. Practice passage-based legal and logical reasoning questions. Build speed in comprehension without losing accuracy. Revise basic quantitative techniques and data interpretation. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-after-result",
+        "question": "What should I do after the CLAT result?",
+        "answer": "After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-alternatives",
+        "question": "What are alternatives or related exams to CLAT?",
+        "answer": "Related exams in the same broad category include AILET, LSAT India, MH CET Law, SLAT, State Law Entrance Tests.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-application-process",
+        "question": "How do I apply for CLAT?",
+        "answer": "The recorded application route for CLAT is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-application-documents",
+        "question": "Which documents are required for the CLAT application?",
+        "answer": "The exact document and upload-specification list for CLAT belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://consortiumofnlus.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-application-correction",
+        "question": "Can I correct my CLAT application after submitting it?",
+        "answer": "A correction facility for CLAT, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://consortiumofnlus.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-result-score-rank",
+        "question": "How are the CLAT result, score or rank used?",
+        "answer": "After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-counselling",
+        "question": "Is counselling or another selection stage required after CLAT?",
+        "answer": "After the CLAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-exam-day",
+        "question": "What should I carry on the CLAT exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for CLAT are current-cycle rules. Follow the current admit card and official exam-day instructions at https://consortiumofnlus.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-dates-fees",
+        "question": "Where should I check the latest CLAT dates and fees?",
+        "answer": "Use https://consortiumofnlus.ac.in/ for the latest CLAT notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-eligibility-check",
+        "question": "How can I confirm that I am eligible for CLAT?",
+        "answer": "For the undergraduate program, candidates generally need Class 12 or equivalent with the required minimum marks. For postgraduate law, candidates need an LL.B. or equivalent qualification as per the latest notification. Check the current CLAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CLAT, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-language-calculator",
+        "question": "Which languages and calculator rules apply to CLAT?",
+        "answer": "Language availability is not treated as universal in the stable CLAT profile. Follow the current official exam-day instructions for CLAT to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      },
+      {
+        "id": "clat-preparation-resources",
+        "question": "Which official preparation resources should I use for CLAT?",
+        "answer": "For CLAT, the stable profile recommends: Check the official CLAT website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-clat"
+        ]
+      }
+    ],
+    "metaDescription": "CLAT: CLAT is a national-level law entrance examination for admission to undergraduate and postgraduate law programs offered by National Law Universities...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": "CLAT 2027",
+      "currentCycleStatus": "registration-open",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-cycle-verified"
+    }
+  }
+}

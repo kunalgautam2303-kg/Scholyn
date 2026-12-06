@@ -1,0 +1,98 @@
+name: Site quality checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prove canonical generation is deterministic
+        run: npm run generated:idempotence
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Run complete repository validation
+        run: |
+          set -o pipefail
+          npm run validate 2>&1 | tee site-quality-validation.log
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Build and validate complete production artifact
+        run: |
+          set -o pipefail
+          {
+            npm run phase1:build
+            npm run phase1:polish
+            npm run phase1:validate
+            echo "Generated files: $(find _site -type f | wc -l)"
+            echo "Institution profiles and hubs: $(find _site/institutions -path '*/index.html' -type f | wc -l)"
+            du -sh _site
+          } 2>&1 | tee production-artifact.log
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Capture generated synchronization status
+        if: always()
+        run: |
+          bash scripts/stage-generated-output.sh
+          {
+            echo "# staged generated-output status"
+            git diff --cached --name-status
+            echo
+            echo "# generated diff summary"
+            git diff --cached --stat
+          } > generated-file-status.log
+          cat generated-file-status.log
+          git reset -q
+
+      - name: Upload quality diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scholyn-quality-${{ github.run_id }}
+          path: |
+            site-quality-validation.log
+            production-artifact.log
+            generated-file-status.log
+            .seo/site-validation.json
+            _site/data/phase1-institution-coverage.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Confirm PR synchronization policy
+        if: github.event_name == 'pull_request'
+        run: |
+          bash scripts/stage-generated-output.sh
+          if git diff --cached --quiet; then
+            echo "Generated output is already synchronized on this PR head."
+          else
+            echo "Generated output differs from the PR head. The synchronization workflow must commit it before merge."
+            git diff --cached --stat
+          fi
+          git reset -q

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "university-programme-fee-source-route-completion",
+    "family": "universities",
+    "batch": 76,
+    "lastReviewed": "2026-08-15",
+    "recordCount": 4,
+    "scope": "Narrow university fee-source route overlay for AISHE university-level records whose curated profiles already had official institution identities but no canonical feeSource record.",
+    "publicationBoundaries": [
+      "Institution-owned sources only.",
+      "This overlay adds official fee-source navigation only.",
+      "No copied numeric fee value, intake, seat, cut-off, ranking position, salary, package, employer roster or placement metric is added by this pass."
+    ]
+  },
+  "universities": [
+    {
+      "id": "assam-science-and-technology-university",
+      "name": "Assam Science and Technology University",
+      "feeSource": "https://astu.ac.in/?page_id=39504"
+    },
+    {
+      "id": "ashoka-university",
+      "name": "Ashoka University",
+      "feeSource": "https://www.ashoka.edu.in/undergraduate-fee-structure/"
+    },
+    {
+      "id": "atal-medical-and-research-university",
+      "name": "Atal Medical and Research University",
+      "feeSource": "https://amruhp.ac.in/examination-fee-structure/"
+    },
+    {
+      "id": "atlas-skilltech-university",
+      "name": "ATLAS SkillTech University",
+      "feeSource": "https://atlasuniversity.edu.in/flipbook/fee-structure/"
+    }
+  ]
+}

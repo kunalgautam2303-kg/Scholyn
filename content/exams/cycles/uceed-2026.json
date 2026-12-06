@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "examId": "uceed",
+  "cycle": "UCEED 2026",
+  "status": "closed",
+  "currentPhase": "UCEED 2026 examination, result and the published BDes seat-allotment schedule are complete; the official brochure listed the final seat-allotment round for 3 July 2026 and scorecard download through 31 July 2026.",
+  "dates": {
+    "notification": {"value": "UCEED 2026 Information Brochure", "status": "announced", "sourceRef": "uceed-2026-brochure"},
+    "registrationOpen": {"value": "2025-10-01 13:00 IST", "status": "announced", "sourceRef": "uceed-2026-brochure"},
+    "registrationClose": {"value": "2025-10-31; late registration until 2025-11-07 17:00 IST", "status": "announced", "sourceRef": "uceed-2026-brochure"},
+    "correctionWindow": {"status": "not-applicable", "sourceRef": "uceed-2026-brochure"},
+    "admitCard": {"value": "2026-01-02 13:00 IST", "status": "announced", "sourceRef": "uceed-2026-brochure"},
+    "examDates": [{"value": "2026-01-18 09:00-12:00 IST", "status": "announced", "sourceRef": "uceed-2026-brochure"}],
+    "answerKey": {"value": "Draft answer key 2026-01-20; final answer key 2026-01-28", "status": "announced", "sourceRef": "uceed-2026-brochure"},
+    "result": {"value": "2026-03-06; scorecard available from 2026-03-10", "status": "announced", "sourceRef": "uceed-2026-brochure"},
+    "counselling": {"value": "BDes applications 2026-03-14 to 2026-04-10; seat-allotment rounds scheduled 2026-04-21, 2026-05-19, 2026-06-10, 2026-06-24 and 2026-07-03", "status": "announced", "sourceRef": "uceed-2026-brochure"}
+  },
+  "application": {
+    "officialApplyUrl": null,
+    "fees": [
+      {"category": "Indian nationals — female candidates (all categories)", "amount": "₹2,000"},
+      {"category": "Indian nationals — SC/ST/PwD", "amount": "₹2,000"},
+      {"category": "Indian nationals — all other candidates", "amount": "₹4,000"},
+      {"category": "Foreign nationals / OCI- PIO issued before 4 March 2021 — female or PwD", "amount": "₹2,000"},
+      {"category": "Foreign nationals / OCI- PIO issued before 4 March 2021 — all other", "amount": "₹4,000"},
+      {"category": "Foreign nationals — SAARC", "amount": "US$200"},
+      {"category": "Foreign nationals — non-SAARC", "amount": "US$250"},
+      {"category": "Late registration", "amount": "₹500 / US$50 additional"}
+    ],
+    "documents": ["Eligibility and identity information requested by the UCEED portal", "Category/PwD documentation where applicable", "Academic qualification information"],
+    "uploadSpecifications": ["Follow the UCEED 2026 registration portal and brochure for file-format and size requirements."],
+    "correctionPolicy": "The UCEED 2026 registration window is closed; changes were governed by the official registration instructions for that cycle.",
+    "helpline": []
+  },
+  "currentPatternOverrides": {},
+  "currentEligibilityOverrides": {},
+  "examDay": {
+    "reporting": "Use the reporting time and venue instructions printed on the UCEED 2026 admit card.",
+    "documentsToCarry": ["UCEED 2026 admit card", "Identity document required by the admit-card instructions"],
+    "prohibitedItems": [],
+    "dressCode": "Follow the UCEED 2026 admit-card instructions.",
+    "lateEntryRule": "Follow the UCEED 2026 admit-card reporting and entry rules.",
+    "scribeOrPwDArrangements": "Follow the PwD and compensatory-time provisions in the UCEED 2026 brochure."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "UCEED 2026 score/rank is used for BDes admission according to the participating institute rules and the joint admission process stated for the cycle.",
+    "tieBreaking": "Follow the UCEED 2026 brochure and result rules for ranking and tie-breaking.",
+    "scoreValidity": "UCEED 2026 scorecard and admission use apply to the 2026 admission cycle as stated by IIT Bombay.",
+    "answerKeyChallenge": "The UCEED 2026 brochure scheduled the draft answer key for 20 January and final answer key for 28 January 2026.",
+    "counsellingOrNextStep": "Eligible UCEED-qualified candidates used the joint BDes application and seat-allotment process. The brochure scheduled five seat-allotment rounds through 3 July 2026.",
+    "counsellingRounds": ["Round 1 — 21 April 2026", "Round 2 — 19 May 2026", "Round 3 — 10 June 2026", "Round 4 — 24 June 2026", "Round 5 — 3 July 2026"]
+  },
+  "sources": [
+    {"id": "uceed-2026-brochure", "name": "IIT Bombay — UCEED 2026 Information Brochure", "url": "https://www.uceed.iitb.ac.in/2026/assets/downloads/docs/UCEED2026_Information_Brochure.pdf", "sourceType": "official-exam-authority", "claimsSupported": ["Registration dates", "fees", "exam date", "answer keys", "result", "BDes application and seat-allotment schedule"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

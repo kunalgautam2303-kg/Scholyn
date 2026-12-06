@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/law/lsat-india.json",
+    "targetRole": "law exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "lsat-india",
+    "name": "LSAT India",
+    "fullName": "Law School Admission Test India",
+    "authority": {
+      "name": "Official authority for LSAT India",
+      "officialWebsite": "https://www.lsatindia.in/"
+    },
+    "category": "law",
+    "level": "Undergraduate / postgraduate",
+    "scope": "mixed",
+    "examType": [
+      "law",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.lsatindia.in/",
+    "overview": "Law School Admission Test India (LSAT India) is a Undergraduate / postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for LSAT India. It is used for 5-year integrated law programs; LL.B. programs where applicable; LL.M. programs where applicable. Recorded accepting institutions or services include National Law Universities; Law schools; Private universities. The selection path includes LSAT India application and eligibility verification through the official process. LSAT India assessment according to the official pattern. Candidates should use the official LSAT India notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Class 12 for integrated law programs or graduation for 3-year LL.B. programs, depending on the exam.",
+    "mode": "Aptitude-based law test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Legal Reasoning",
+      "English",
+      "Logical Reasoning",
+      "Current Affairs",
+      "Quantitative Aptitude"
+    ],
+    "examPattern": "Objective questions testing legal aptitude, reasoning, language and general awareness.",
+    "admissionOptions": [
+      "5-year integrated law programs",
+      "LL.B. programs where applicable",
+      "LL.M. programs where applicable",
+      "Law university counselling based on rank"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "National Law Universities",
+      "Law schools",
+      "Private universities",
+      "State law colleges"
+    ],
+    "relatedCareers": [
+      "Lawyer",
+      "Corporate Lawyer",
+      "Criminal Lawyer",
+      "Civil Lawyer",
+      "Cyber Lawyer",
+      "Intellectual Property Lawyer",
+      "Tax Lawyer",
+      "Environmental Lawyer",
+      "Labour Lawyer",
+      "Judge",
+      "Legal Advisor",
+      "Legal Consultant"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Class 12 for integrated law programs or graduation for 3-year LL.B. programs, depending on the exam.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current LSAT India notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for LSAT India, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for LSAT India are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the LSAT India route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official LSAT India notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Aptitude-based law test",
+      "stages": [
+        "LSAT India examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Legal Reasoning",
+          "note": "See the current official LSAT India pattern for question count, marks and section rules."
+        },
+        {
+          "name": "English",
+          "note": "See the current official LSAT India pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Logical Reasoning",
+          "note": "See the current official LSAT India pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Current Affairs",
+          "note": "See the current official LSAT India pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Quantitative Aptitude",
+          "note": "See the current official LSAT India pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Objective questions testing legal aptitude, reasoning, language and general awareness.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for LSAT India to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Legal Reasoning",
+        "topics": [
+          "Use the current official LSAT India syllabus for the exact topics under Legal Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-lsat-india"
+      },
+      {
+        "subject": "English",
+        "topics": [
+          "Use the current official LSAT India syllabus for the exact topics under English."
+        ],
+        "officialSyllabusSourceRef": "official-lsat-india"
+      },
+      {
+        "subject": "Logical Reasoning",
+        "topics": [
+          "Use the current official LSAT India syllabus for the exact topics under Logical Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-lsat-india"
+      },
+      {
+        "subject": "Current Affairs",
+        "topics": [
+          "Use the current official LSAT India syllabus for the exact topics under Current Affairs."
+        ],
+        "officialSyllabusSourceRef": "official-lsat-india"
+      },
+      {
+        "subject": "Quantitative Aptitude",
+        "topics": [
+          "Use the current official LSAT India syllabus for the exact topics under Quantitative Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-lsat-india"
+      }
+    ],
+    "selectionProcess": [
+      "LSAT India application and eligibility verification through the official process.",
+      "LSAT India assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "5-year integrated law programs",
+        "LL.B. programs where applicable",
+        "LL.M. programs where applicable",
+        "Law university counselling based on rank"
+      ],
+      "institutionsOrServices": [
+        "National Law Universities",
+        "Law schools",
+        "Private universities",
+        "State law colleges"
+      ],
+      "nextStepAfterResult": "After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in LSAT India depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed LSAT India mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated LSAT India pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official LSAT India website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AILET",
+      "CLAT",
+      "MH CET Law",
+      "SLAT",
+      "State Law Entrance Tests"
+    ],
+    "sources": [
+      {
+        "id": "official-lsat-india",
+        "label": "Official LSAT India page",
+        "name": "Official LSAT India page",
+        "url": "https://www.lsatindia.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for LSAT India; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "lsat-india-purpose",
+        "question": "What is LSAT India used for?",
+        "answer": "Law School Admission Test India (LSAT India) is a Undergraduate / postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for LSAT India. It is used for 5-year integrated law programs; LL.B. programs where applicable; LL.M. programs where applicable. Recorded accepting institutions or services include National Law Universities; Law schools; Private universities. The selection path includes LSAT India application and eligibility verification through the official process. LSAT India assessment according to the official pattern. Candidates should use the official LSAT India notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-authority",
+        "question": "Who conducts or governs LSAT India?",
+        "answer": "Official authority for LSAT India is the official authority recorded for LSAT India. Use https://www.lsatindia.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-eligibility",
+        "question": "Who is eligible for LSAT India?",
+        "answer": "Class 12 for integrated law programs or graduation for 3-year LL.B. programs, depending on the exam. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-subjects",
+        "question": "Which subjects are required for LSAT India?",
+        "answer": "No universal subject list is published in this stable profile because LSAT India subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-age-attempts",
+        "question": "Is there an age limit or attempt limit for LSAT India?",
+        "answer": "Check the current LSAT India notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for LSAT India, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-mode",
+        "question": "What is the mode of LSAT India?",
+        "answer": "Aptitude-based law test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-pattern",
+        "question": "What is the exam pattern of LSAT India?",
+        "answer": "Objective questions testing legal aptitude, reasoning, language and general awareness. The assessment or selection stages recorded here are LSAT India examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-syllabus",
+        "question": "What is the syllabus for LSAT India?",
+        "answer": "The stable syllabus framework currently records Legal Reasoning, English, Logical Reasoning, Current Affairs, Quantitative Aptitude. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-negative-marking",
+        "question": "Does LSAT India have negative marking?",
+        "answer": "Objective questions testing legal aptitude, reasoning, language and general awareness. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-selection",
+        "question": "What happens after the LSAT India exam or assessment?",
+        "answer": "LSAT India application and eligibility verification through the official process. LSAT India assessment according to the official pattern. Download admit card and follow exam-day instructions. After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-outcomes",
+        "question": "Which courses, posts or outcomes are available through LSAT India?",
+        "answer": "5-year integrated law programs; LL.B. programs where applicable; LL.M. programs where applicable; Law university counselling based on rank Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-accepted-by",
+        "question": "Which institutions or services accept LSAT India?",
+        "answer": "National Law Universities, Law schools, Private universities, State law colleges are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-preparation",
+        "question": "How should I prepare for LSAT India?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-after-result",
+        "question": "What should I do after the LSAT India result?",
+        "answer": "After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-alternatives",
+        "question": "What are alternatives or related exams to LSAT India?",
+        "answer": "Related exams in the same broad category include AILET, CLAT, MH CET Law, SLAT, State Law Entrance Tests.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-application-process",
+        "question": "How do I apply for LSAT India?",
+        "answer": "The recorded application route for LSAT India is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-application-documents",
+        "question": "Which documents are required for the LSAT India application?",
+        "answer": "The exact document and upload-specification list for LSAT India belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.lsatindia.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-application-correction",
+        "question": "Can I correct my LSAT India application after submitting it?",
+        "answer": "A correction facility for LSAT India, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.lsatindia.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-result-score-rank",
+        "question": "How are the LSAT India result, score or rank used?",
+        "answer": "After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-counselling",
+        "question": "Is counselling or another selection stage required after LSAT India?",
+        "answer": "After the LSAT India result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-exam-day",
+        "question": "What should I carry on the LSAT India exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for LSAT India are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.lsatindia.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-dates-fees",
+        "question": "Where should I check the latest LSAT India dates and fees?",
+        "answer": "Use https://www.lsatindia.in/ for the latest LSAT India notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-eligibility-check",
+        "question": "How can I confirm that I am eligible for LSAT India?",
+        "answer": "Class 12 for integrated law programs or graduation for 3-year LL.B. programs, depending on the exam. Check the current LSAT India notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for LSAT India, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-language-calculator",
+        "question": "Which languages and calculator rules apply to LSAT India?",
+        "answer": "Language availability is not treated as universal in the stable LSAT India profile. Follow the current official exam-day instructions for LSAT India to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      },
+      {
+        "id": "lsat-india-preparation-resources",
+        "question": "Which official preparation resources should I use for LSAT India?",
+        "answer": "For LSAT India, the stable profile recommends: Check the official LSAT India website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-lsat-india"
+        ]
+      }
+    ],
+    "metaDescription": "LSAT India: Law School Admission Test India (LSAT India) is a Undergraduate / postgraduate examination, admission, recruitment or professional-qualification...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

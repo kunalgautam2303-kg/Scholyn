@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "examId": "cds",
+  "cycle": "Combined Defence Services Examination (II) 2026",
+  "status": "registration-closed",
+  "currentPhase": "Registration is closed. UPSC lists Combined Defence Services Examination (II), 2026 for 13 September 2026; the current UPSC archive reflects an application deadline of 11 June 2026 at 6:00 PM.",
+  "dates": {
+    "notification": {"value": "2026-05-20", "status": "announced", "sourceRef": "upsc-cds2-2026-notice"},
+    "registrationOpen": {"value": "2026-05-20", "status": "announced", "sourceRef": "upsc-cds2-2026-notice"},
+    "registrationClose": {"value": "2026-06-11 18:00 IST", "status": "announced", "sourceRef": "upsc-cds2-2026-archive"},
+    "correctionWindow": {"status": "not-applicable", "sourceRef": "upsc-cds2-2026-notice"},
+    "admitCard": {"value": "UPSC states the e-Admit Card is issued on the last working day of the week preceding the examination", "status": "announced", "sourceRef": "upsc-cds2-2026-notice"},
+    "examDates": [{"value": "2026-09-13", "status": "announced", "sourceRef": "upsc-cds2-2026-archive"}],
+    "answerKey": {"status": "awaiting-notification", "sourceRef": "upsc-cds2-2026-notice"},
+    "result": {"value": "Written result is indicated as likely in October 2026 in the examination notice", "status": "tentative", "sourceRef": "upsc-cds2-2026-notice"},
+    "counselling": {"status": "not-applicable", "sourceRef": "upsc-cds2-2026-notice"}
+  },
+  "application": {
+    "officialApplyUrl": "https://upsconline.nic.in/",
+    "fees": [
+      {"category": "Non-exempt candidates", "amount": "₹200"},
+      {"category": "Female/SC/ST candidates", "amount": "Exempt"},
+      {"category": "OBC/EWS candidates", "amount": "₹200", "note": "The CDS II 2026 notice states that no fee exemption is available to OBC/EWS candidates."}
+    ],
+    "documents": ["URN/Common Application Form information", "Photograph and live photograph", "Signature", "Photo ID details", "Educational and other supporting documents requested in the application"],
+    "uploadSpecifications": ["UPSC requires live-photo capture and a clear uploaded photograph; signature instructions are provided in the UPSC online portal."],
+    "correctionPolicy": "The CDS II 2026 notice states that applications cannot be withdrawn and no correction, alteration or modification in application fields or preferences is allowed after submission.",
+    "helpline": ["011-24041001", "011-40303444", "upscsoap@nic.in"]
+  },
+  "currentPatternOverrides": {
+    "mode": "Offline OMR-based written examination followed by SSB for candidates who qualify",
+    "negativeMarking": "Negative marking applies to wrong answers in the objective papers."
+  },
+  "currentEligibilityOverrides": {
+    "education": "IMA and OTA require a recognised university degree or equivalent; Indian Naval Academy requires an Engineering degree or B.Sc. with Physics as core/elective plus Physics and Mathematics at 10+2; Air Force Academy requires a recognised degree with Physics and Mathematics at 10+2 or Bachelor of Engineering, subject to the detailed UPSC rules.",
+    "finalYearCandidates": "Final-year/semester degree candidates may apply subject to the proof-of-passing deadlines and SSB documentation rules stated in the CDS II 2026 notice."
+  },
+  "examDay": {
+    "reporting": "Entry closes 30 minutes before the commencement of each session; candidates should arrive earlier for identity verification and face authentication.",
+    "documentsToCarry": ["e-Admit Card", "The Photo ID recorded in the UPSC application"],
+    "prohibitedItems": ["Mobile phones", "Pagers", "Programmable/electronic devices", "Storage media", "Smart watches", "Cameras", "Bluetooth devices", "Bags and valuables where prohibited"],
+    "dressCode": "Follow the CDS II 2026 e-Admit Card and UPSC examination instructions.",
+    "lateEntryRule": "No entry is allowed after the venue closes 30 minutes before the commencement of a session.",
+    "scribeOrPwDArrangements": "Follow the disability and examination-assistance rules stated in the CDS II 2026 notice where applicable."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "UPSC's written examination is followed by the Services Selection Board intelligence/personality testing for candidates who qualify. Final merit is prepared subject to academy/service choice, vacancies, eligibility and medical standards.",
+    "tieBreaking": "Follow the CDS II 2026 examination rules and academy/service allocation provisions.",
+    "scoreValidity": "Applies to Combined Defence Services Examination (II), 2026 and its notified 2027 academy courses.",
+    "answerKeyChallenge": "UPSC provides a five-day representation window on questions and provisional answer keys beginning from the third day after the examination, as described in the 2026 notice.",
+    "counsellingOrNextStep": "Candidates qualifying the written examination proceed to SSB and must carry the original educational/date-of-birth documentation required by the service headquarters; medical fitness and final merit determine selection.",
+    "counsellingRounds": ["Written examination", "SSB intelligence/personality testing", "Medical examination and final academy/service merit"]
+  },
+  "sources": [
+    {"id": "upsc-cds2-2026-archive", "name": "UPSC Examination Notification Archive — CDS II 2026", "url": "https://www.upsc.gov.in/exams-related-info/exam-notification/archives", "sourceType": "official-exam-authority", "claimsSupported": ["Notification date", "current application deadline", "exam date"]},
+    {"id": "upsc-cds2-2026-notice", "name": "UPSC Combined Defence Services Examination (II), 2026 Notice", "url": "https://www.upsc.gov.in/sites/default/files/Notif-CDS-II-2026-Engl-200526.pdf", "sourceType": "official-exam-authority", "claimsSupported": ["Fees", "application documents", "eligibility", "correction policy", "exam-day rules", "SSB process"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

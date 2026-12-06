@@ -1,0 +1,1970 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "cc6650e331894b926f0346650a52923cb9f6bb85",
+  "checkedAt": "2026-10-26T04:50:51.186608+00:00",
+  "scope": "Claim-level inspection of the 31 supporting-source URLs left unverified at the cc6650e3 checkpoint, followed by the explicitly recorded parent remediation. Findings and access outcomes are dated evidence, not claims that all URLs are currently reachable.",
+  "method": "Exact original URLs requested over public unauthenticated HTTPS GET using Windows curl/Schannel with normal certificate validation and HTTPS-only redirects; actual successful bodies read. No TLS bypass, challenge-cookie execution, CAPTCHA solving or private accounts. Supplemental URLs were discovered in primary-source web results/site links and actual downloaded documents were inspected; originalURL results remain separate. Search snippets/parser caches were discovery leads only, never proof of live availability or claims.",
+  "results": [
+    {
+      "index": 1,
+      "originalURL": "https://geckkd.ac.in/cs-syllabus.php",
+      "sourceName": "Government Engineering College Kozhikode - CSD syllabus versions",
+      "checkedAt": "2026-10-26T04:40:40.765686+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://geckkd.ac.in/cs-syllabus.php",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-computer-science-and-design"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "01-response.bin",
+          "sha256": "a57db3dc56961f4ee6c697fc241e297387fa339e8a7c58d05f377a4f0870fbaf",
+          "relevantPassages": [
+            "abus Regulations Curriculum FACILITIES RESOURCES GALLERY --> Home Syllabus Facilities --> 2024 Scheme S3-S8 2024 Scheme 2019 Scheme S7-S8 2019 Scheme --> --> NEWS AND EVENTS --> --> --> --> --> NBA Visit will be on 8,9,10 Sept 2023 --> --> --> --> --> Our Newsl",
+            "o the University of Calicut and APJ Abdul Kalam Technological University. It is under the administrative control of the Director of Technical Education, Govt. of Kerala. The college is recognized by the All India Council for Technical Education (AICTE © Copyright reseved "
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 2,
+      "originalURL": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf",
+      "sourceName": "ICAR — Sixth Deans Committee, Volume I",
+      "checkedAt": "2026-10-26T04:40:40.767491+00:00",
+      "httpStatus": null,
+      "finalURL": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf",
+      "cause": "TLS_CERTIFICATE_EXPIRED",
+      "decisionAtInspection": "UNSUPPORTED_PUBLIC_SOURCE_ATTRIBUTION_REQUIRES_REMEDIATION",
+      "affectedCourseIDs": [
+        "b-sc-food-nutrition-and-dietetics"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "normal-TLS-handshake-error",
+          "error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_CERT_EXPIRED (0x80090328) - The received certificate has expired.",
+          "checkFile": "02-check.json",
+          "interpretation": "Windows Schannel SEC_E_CERT_EXPIRED; no HTTP document status exists. Not a 404/removal finding. No certificate bypass."
+        },
+        {
+          "kind": "actual-recorded-exact-title-evidence",
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "inspectionFile": "affected-canonical-records.json",
+          "sourceScopes": [
+            {
+              "id": "mangalore-exact-fnd-syllabus",
+              "name": "Mangalore University B.Sc. Food Nutrition and Dietetics syllabus, 2024-25",
+              "url": "https://www.mangaloreuniversity.ac.in/upload/2025/ACC/UG/science/BScFND-syllabus-I-IV.pdf",
+              "sourceType": "official-pdf",
+              "checkedAt": "2026-10-23",
+              "scope": "Read the 26-page university PDF's B.Sc. Food Nutrition and Dietetics title and programme outcomes, including physical/biological sciences, preservation, nutrition problems and communication. This is a university syllabus for semesters I-IV, not proof of an individual public teaching campus, full-award duration or a complete clinical internship.",
+              "claims": [
+                "qualification",
+                "universityCurriculum",
+                "careerPreparation",
+                "publicTeachingProviderNotEstablished"
+              ]
+            },
+            {
+              "id": "shree-devi-exact-fnd",
+              "name": "Shree Devi College of Hotel Management: B.Sc. Food Nutrition and Dietetics",
+              "url": "https://hm.sdc.ac.in/courses/b-sc-food-nutrition-and-dietetics/",
+              "sourceType": "official-page",
+              "checkedAt": "2026-10-23",
+              "scope": "Read three-year/six-semester exact-title B.Sc., PCB pre-university eligibility and Mangalore University affiliation. The page identifies Shree Devi Education Trust. Its affiliation to a public university is not treated as evidence of public-college ownership or as Mangalore University's own campus programme.",
+              "claims": [
+                "qualification",
+                "privateProviderExample",
+                "privateProviderEligibility",
+                "privateProviderDuration"
+              ]
+            },
+            {
+              "id": "mpuat-fnd-curriculum",
+              "name": "MPUAT College of Community and Applied Sciences: B.Sc. (Hons.) Food Nutrition and Dietetics syllabus 2018-19",
+              "url": "https://www.ccasmpuat.ac.in/images/editorFiles/Syllabus%202018%20Food%20Nutrition%20and%20Dietetics.pdf",
+              "sourceType": "official-pdf",
+              "checkedAt": "2026-10-23",
+              "scope": "Followed the college syllabus index to the actual 67-page PDF. Read honours cover, semesters I-VIII on pp.1-4 and first biochemistry practicals on p.5, including food tests/chromatography and protein/fat estimation. Scheme includes therapeutic/community nutrition, food analysis, counselling, project and final in-plant/RAWE. This is a four-year honours programme, not a verified non-honours substitute or a current 2026 clinical-practice entitlement.",
+              "claims": [
+                "relatedHonoursQualification",
+                "relatedHonoursCurriculum",
+                "relatedHonoursPracticals",
+                "relatedHonoursDuration"
+              ]
+            },
+            {
+              "id": "mpuat-fnd-admissions",
+              "name": "MPUAT CCAS admissions: FND honours entry",
+              "url": "https://www.ccasmpuat.ac.in/index.php?id=4&type=DP",
+              "sourceType": "official-page",
+              "checkedAt": "2026-10-23",
+              "scope": "Read the row explicitly labelled B.Sc. (FND) honours, describing 50% at 10+2 with Science Maths/Bio/Agriculture and a joint entrance route or as otherwise prescribed. Undated wording and postal-prospectus instructions are not promoted as a 2026 admission schedule or as eligibility for the exact non-honours record.",
+              "claims": [
+                "relatedHonoursEligibility",
+                "relatedHonoursEntrance",
+                "titleDifference"
+              ]
+            },
+            {
+              "id": "mpuat-college-programmes",
+              "name": "MPUAT CCAS: About the college and undergraduate structure",
+              "url": "https://www.ccasmpuat.ac.in/index.php?id=111&type=DP",
+              "sourceType": "official-page",
+              "checkedAt": "2026-10-23",
+              "scope": "Read the named Udaipur college, undergraduate programme description and 3+1 structure with hands-on specialisation/Student READY. Its shortened prose title is not used to remove the explicit honours designation on the actual syllabus and admissions table.",
+              "claims": [
+                "relatedPublicCampusProgramme",
+                "titleAmbiguity",
+                "relatedPracticalTraining"
+              ]
+            },
+            {
+              "id": "tnau-fnd-honours-2026",
+              "name": "TNAU Undergraduate Information Brochure 2026-27: Food, Nutrition and Dietetics entry",
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sourceType": "official-pdf",
+              "checkedAt": "2026-10-23",
+              "scope": "Independently read printed pp.2-3 and 6 for four-year B.Sc. (Hons.) Food, Nutrition and Dietetics at constituent CSC&RI Madurai, and p.16 Category IB subjects. The introductory abbreviated B.Sc. wording on p.1 does not override the formal honours course tables. No non-honours equivalence is claimed.",
+              "claims": [
+                "relatedPublicHonoursOffering",
+                "titleDifference",
+                "relatedHonoursEligibility"
+              ]
+            }
+          ],
+          "interpretation": "Exact non-honours title found in Mangalore syllabus and private-affiliate offering. MPUAT/TNAU sources are honours comparators; no exact public-teaching offering, current full duration or ICAR equivalence is established."
+        }
+      ],
+      "claimMapRecommendations": [
+        "Separate the TLS warning from the pre-existing ICAR-to-exact-award mapping problem. Parent should narrow the six listed fields/source labels without altering the framework status or inventing a public offering."
+      ],
+      "unsupportedFields": [
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "overview",
+          "currentValue": "B.Sc. Food Nutrition and Dietetics is a source-backed Indian course guide anchored to the Indian Council of Agricultural Research (ICAR) framework. The programme develops knowledge and applied capability in b.sc. food nutrition and dietetics; the exact curriculum, institution approval and admission route should be verified against current official sources for the intended college or university.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "eligibility",
+          "currentValue": "Eligibility follows the current ICAR or university admission framework for the selected agricultural or allied degree, including qualifying subjects and any competent-authority entrance requirements.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "duration",
+          "currentValue": "Programme duration and experiential learning components follow the current ICAR curriculum framework and awarding university regulations. Verify the exact accredited programme and current syllabus.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "regulation",
+          "currentValue": "Agricultural higher education should be checked against current ICAR curriculum or accreditation information and the exact awarding university programme.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "sources[0].claims",
+          "sourceURL": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf",
+          "currentValue": [
+            "programme framework and recognition",
+            "eligibility, curriculum or regulatory requirements"
+          ],
+          "unsupportedAspect": "Broad programme recognition/eligibility/curriculum labels imply direct support for this exact non-honours award; the reviewed evidence does not map ICAR to that claim.",
+          "recommendation": "Narrow or detach this related framework association. Keep the original URL and access failure in research history; publish only source scopes actually established for the exact award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "sources[1].claims",
+          "sourceURL": "https://www.icar.gov.in/index.php/en/guidelines-circulars-notifications-education-division",
+          "currentValue": [
+            "current official programme guidance",
+            "curriculum, nomenclature or education standards"
+          ],
+          "unsupportedAspect": "Broad programme recognition/eligibility/curriculum labels imply direct support for this exact non-honours award; the reviewed evidence does not map ICAR to that claim.",
+          "recommendation": "Narrow or detach this related framework association. Keep the original URL and access failure in research history; publish only source scopes actually established for the exact award."
+        }
+      ],
+      "finalDisposition": "Unsupported exact-award attribution removed; original URL retained only in research history. No framework promotion."
+    },
+    {
+      "index": 3,
+      "originalURL": "https://me.cet.ac.in/courses.php",
+      "sourceName": "CET Mechanical Engineering department: courses offered",
+      "checkedAt": "2026-10-26T04:40:40.767491+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://me.cet.ac.in/courses.php",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-industrial-engineering"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "03-response.bin",
+          "sha256": "ab6b40c7528013c7eef031c01e87dc27e10af4c65bef289e9de7c528162169c6",
+          "relevantPassages": [
+            "grams The Department of Mechanical Engineering offers PG and UG courses in Mechanical and Industrial Engineering. Department also offers full time (under QIP) and part time Doctoral Programmes. The courses offered in the department are affiliated to APJ Abdul Kalam Techno",
+            "mmes: B.Tech Mechanical Engineering (Intake 120) :- NBA Accredited upto 31.12.2028 B.Tech Industrial Engineering (Intake 60) :- NBA Accredited upto 31.12.2028 PG Programmes: Thermal Science (Intake 18) :- NBA accredited upto 30.06.2027 Machine Design (Intake 18) :- NBA ac",
+            " upto 30.06.2027 Manufacturing & Automation (Intake 18) :- NBA accredited upto 30.06.2027 Industrial Engineering (Intake 18) :- NBA accredited upto 30.06.2027 Propulsion Engineering (Intake 18) Financial Engineering (Intake 18) Renewable Energy (intake 18) Programme for W"
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 4,
+      "originalURL": "https://me.cet.ac.in/downloads.php",
+      "sourceName": "CET Mechanical department curriculum downloads",
+      "checkedAt": "2026-10-26T04:40:40.767491+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://me.cet.ac.in/downloads.php",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-industrial-engineering"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "04-response.bin",
+          "sha256": "401e03a3399643b5bf94fbec046c4ccd0a5254bccfb3d5a783399eca15af613b",
+          "relevantPassages": [
+            "l Engineering 8. KTU B.Tech 2019 Syllabus Mechanical Engineering (S1 to S8) 9. KTU B.Tech 2019 Scheme Curriculum Industrial Engineering 10. KTU B.Tech 2019 Scheme Syllabus Industrial Engineering (S1 to S8) Curriculum and Syllabus-B. Tech. 2024 Scheme 1. B.Tech ",
+            "1st Year Syllabus - KTU - GROUP C (ME & IE) 2. B.Tech KTU 2024 Scheme Syllabus Mechanical Engineering (S3 to S8) 3. B.Tech KTU 2024 Scheme Syllabus Industrial Engineering (S3 to S8) 4. B.Tech Academic Regulations KTU 2024 Scheme ",
+            "5. B. Tech. Curriculum 2024 Mechanical Engineering - APJAKTU 6. B. Tech. Curriculum 2024 Industrial Engineering - APJAKTU © Copyright 2018 Department of Mechanical Engineering College of Engineering Trivandrum -------------------------------------------------- Developed "
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 5,
+      "originalURL": "https://me.cet.ac.in/downloads/26-09-2025/B.Tech%20KTU%202024%20Scheme%20Syllabus%20Industrial%20%20Engineering%20%28S3%20to%20S8%29.pdf",
+      "sourceName": "KTU 2024 B.Tech. Industrial Engineering curriculum hosted by CET",
+      "checkedAt": "2026-10-26T04:40:40.767491+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://me.cet.ac.in/downloads/26-09-2025/B.Tech%20KTU%202024%20Scheme%20Syllabus%20Industrial%20%20Engineering%20%28S3%20to%20S8%29.pdf",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-industrial-engineering"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-PDF",
+          "path": "05-response.bin",
+          "sha256": "3402c6061f19be8a0f8a19d49862626a1a0ed0bf75db97f4298abcad612c1e9c",
+          "pages": 14,
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "inspectionFile": "fresh-pdf-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal.",
+        "Retain project OR internship wording and semester-VII 4-6-month option. This 14-page plan does not prove guaranteed placement or experiment-level lab content."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 6,
+      "originalURL": "https://ncism-neet-sr.cihts.ac.in/admin-panel-assets/images/INFORMATION_BROCHURE_NCISM_NEET_SR_2026-27.pdf",
+      "sourceName": "CIHTS/NCISM - NCISM NEET SR UG Information Brochure 2026-27",
+      "checkedAt": "2026-10-26T04:40:40.767491+00:00",
+      "httpStatus": null,
+      "finalURL": "https://ncism-neet-sr.cihts.ac.in/admin-panel-assets/images/INFORMATION_BROCHURE_NCISM_NEET_SR_2026-27.pdf",
+      "cause": "TLS_CERTIFICATE_EXPIRED",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "bachelor-of-sowa-rigpa-medicine-and-surgery-bsrms"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "normal-TLS-handshake-error",
+          "error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_CERT_EXPIRED (0x80090328) - The received certificate has expired.",
+          "checkFile": "06-check.json",
+          "interpretation": "Windows Schannel SEC_E_CERT_EXPIRED; no HTTP document status exists. Not a 404/removal finding. No certificate bypass."
+        },
+        {
+          "kind": "live-institution-hosted-brochure-copy",
+          "url": "https://bcollege.mentseekhang.org/wp-content/uploads/2026/05/6.-INFORMATION-BROCHURE-NCISM-NEET-SR-2026-27.pdf",
+          "path": "supplemental/sowa-institution-copy.bin",
+          "sha256": "a8beb833f1d6e5bf178b98e4357442ec597d782632545010e46eafd5b8a82f8a",
+          "pages": 15,
+          "inspectedPDFPages": [
+            1,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "inspectionFile": "supplemental-document-inspection.json",
+          "linkProvenance": "https://bcollege.mentseekhang.org/admission-notice-ncism-srug-neet-2026-date-and-guidelines-for-menpa-kachupa-bsrms-course/",
+          "linkProvenanceBody": "supplemental/sowa-mirror-link-provenance.bin",
+          "provenanceLimit": "Institution links the actual 2026-27 CIHTS/NCISM brochure; internal edition and substantive clauses agree with recorded source scope. This is corroboration, not a claim that the expired-TLS original is reachable or byte-identical."
+        },
+        {
+          "kind": "live-exam-authority-advertisement",
+          "url": "https://cihts.ac.in/wp-content/uploads/2026/05/Advertisement.pdf",
+          "path": "supplemental/sowa-official-advert.bin",
+          "sha256": "e14aefb1ba6551a2f86abf6c9e9aa74a6f551c22badf38fbad6834e82f7b8b6f",
+          "pages": 1
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain BSRMS programme review: independently read brochure supports separate Sowa-Rigpa examination, alternative recognised 10+2 routes, category conditions, age 17 by 31 December and score-card/college preferences. Keep NISR provider/curriculum/internship on their existing independent sources. Do not swap the institute to this mirror host."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 7,
+      "originalURL": "https://ncismindia.org/NCISM_IBSMS_SIDUG-UK.pdf",
+      "sourceName": "NCISM - First Professional BSMS Udal Koorugal, SIDUG-UK",
+      "checkedAt": "2026-10-26T04:40:42.234632+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://ncismindia.org/NCISM_IBSMS_SIDUG-UK.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "bachelor-of-siddha-medicine-and-surgery-bsms"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "07-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "live-institution-hosted-regulator-document-copy",
+          "url": "https://amcsrc.edu.in/wp-content/uploads/2024/08/NCISM_IBSMS_SIDUG-UK.pdf",
+          "path": "supplemental/bsms-institution-copy.bin",
+          "sha256": "78dbe04e56565cecafd9ede03d788294d392366f853f01c86e080ce9f9c99a2c",
+          "pages": 60,
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "inspectionFile": "supplemental-document-inspection.json",
+          "provenance": "Actual institution-hosted 60-page SIDUG-UK PDF, internally matching NCISM title/code, applicability and 540 total/250 practical hours. Exact original still 409; no byte identity with unavailable original is claimed."
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain BSMS source scopes and numbers: 540 subject hours include 250 practical hours, not total degree training. Do not claim original URL live. No pages 34-36 are needed to substantiate the earlier declared pages-1-12 scope."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 8,
+      "originalURL": "https://www.cet.ac.in/the-college/",
+      "sourceName": "CET: The College",
+      "checkedAt": "2026-10-26T04:40:42.613212+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://www.cet.ac.in/the-college/",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-industrial-engineering"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "08-response.bin",
+          "sha256": "3bb348fd145864ae47d5592510c36a9082bbc2d95fe7cdff53041598e92614d8",
+          "relevantPassages": [
+            "ering. In 1960, the college was shifted to its present 80-acre campus. It is owned by the Government of Kerala, administered by the Department of Technical Education, and affiliated to APJ Abdul Kalam Technological University (KTU). Over the years, the college has exper"
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 9,
+      "originalURL": "https://www.cet.ac.in/ug-programmes/",
+      "sourceName": "CET undergraduate programmes",
+      "checkedAt": "2026-10-26T04:40:42.720431+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://www.cet.ac.in/ug-programmes/",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-industrial-engineering"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "09-response.bin",
+          "sha256": "54a7f767fefc324ff3bf75def28d25046caafbe8f5b93f61eb24ce1869c5d64f",
+          "relevantPassages": [
+            "partment of Civil Engineering B.Tech in Civil Engineering with an intake of 120 per year, 8 Semesters Department of Electrical Engineering B.Tech in Electrical and Electronics Engineering with an intake of 120 per year, 8 Semesters B.Tech in Electrical and Comp",
+            "uter Engineering with an intake of 60 per year, 8 Semesters Department of Electronics and Communication Engineering B.Tech in Electronics & Communication Engineering with an intake of 120 per year, 8 Semesters B.Tech in",
+            " Applied Electronics & Instrumentation with an intake of 60 per year, 8 Semesters Department of Mechanical Engineering B.Tech in Mechanical Engineering with an intake of 120 per year, 8 Semesters B.Tech in Industrial Engineering with an inta",
+            "ke of 60 per year, 8 Semesters Department of Architecture & Planning B..Arch with an intake of 40 per year,10 Semesters Department of Computer Science and Engineering B.Tech in Computer Scie",
+            "nce and Engineering with an intake of 120 per year, 8 Semesters Office of the Programs for Working Professionals B.Tech in Civil Engineering (30 seats) B.Tech in Mechanical Engineering (30 seats) B.Tech in Electrical and El"
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 10,
+      "originalURL": "https://www.geckkd.ac.in/admission.php",
+      "sourceName": "GEC Kozhikode - Undated admission information",
+      "checkedAt": "2026-10-26T04:40:43.619483+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://www.geckkd.ac.in/admission.php",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-computer-science-and-design"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "10-response.bin",
+          "sha256": "e725c331dc7dcd6ae3182c51287d430c08699bb6905bac5ce96b7d03e12abd0f",
+          "relevantPassages": [
+            "lass will commence on 12/9/2023. # The first year classes of all UG programs except BTech Computer Science and Design commences on 7-09-2023. Classes for BTech Computer Science and Design commences on 11-09-2023 only. # B.Tech admission 2023 : Details # Admission Details :: Cl",
+            "ckwards classes with a total family annual income not exceeding the limit notified by the Government of Kerala from time to time, need only 45% marks in Mathematics and 45% marks in Physics, Chemistry, and Mathematics put together. Candidates belonging to scheduled cast",
+            " Entrance Examinations or State level/National level Entrance Examination approved by the Government of Kerala as equivalent. Criteria for selection and method of admission to merit/management seats for Engineering degree courses conducted by Government/Aided/Self-finan",
+            "y the Commissioner of Entrance Examinations or other competent authority appointed by the Government of Kerala, in consultation with the University and without contravening with the stipulation of the All India Council for Technical Education (AICTE). In all matters rel",
+            " Entrance Examinations or State level/National level Entrance Examination approved by the Government of Kerala as equivalent. Diploma holders with 60% marks (50% in case of SC/ST) are also eligible for admission to the 3rd semester (regular full-time batch) engineering ",
+            "lowing the guidelines issued by All India Council for Technical Education (AICTE) and the Government of Kerala and notified separately. Other important eligibility criteria are as listed out by the Director of Technical Education with the approval of the Government of K",
+            "the M. Tech. programme. 4. Announcements for M. Tech. Programmes will be made by the DTE, Government of Kerala. Selection of candidates for the M. Tech programme will be done centrally or monitored by the Directorate of Technical Education as per the guidelines given on",
+            " this by the Government of Kerala 5. The number of candidates to be admitted to each M. Tech stream will be as per the approval of the University which shall be based on decision on this given ",
+            "lso be eligible for admission to the M. Tech. programme. 8. The reservation policy of the Government of Kerala and the Government of India shall be followed in admission to the M. Tech. programme. 9. All admission will be governed by the procedure laid down for this by ",
+            "the Director of Technical Education, Kerala and the Government of Kerala. 10. Notwithstanding all that is stated above, the admission policy may be modified from time to time by the University, particularly to confirm to directions ",
+            "from the Government of Kerala and the Government of India. Quick Link About the College Board of Governers Central Library Central Library book Search (OPAC ) Anti-Ragging Industry Institut",
+            "o the University of Calicut and APJ Abdul Kalam Technological University. It is under the administrative control of the Director of Technical Education, Govt. of Kerala. The college is recognized by the All India Council for Technical Education (AICTE © Copyright reseved "
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal.",
+        "Keep undated/2023-era college admission page historical only. Do not substitute its older 50% conditions for the independently mapped KEAM 2026 prospectus."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 11,
+      "originalURL": "https://www.geckkd.ac.in/cs.php",
+      "sourceName": "Government Engineering College Kozhikode - Computer Science and Engineering department",
+      "checkedAt": "2026-10-26T04:40:44.186779+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://www.geckkd.ac.in/cs.php",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-computer-science-and-design"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "11-response.bin",
+          "sha256": "3911b06964f96b731e139b49628082f89ee0f9cc3b4cdc0fc6b27ab3f2653dd4",
+          "relevantPassages": [
+            " GEC Kozhikode was established in the year 2022 with a new generation BTech programme in \"Computer Science and Design\". The degree programme has a yearly intake of 66 (60 + 6 LET) students. The programme is a good blend of the fundamentals of computer science & engineering and",
+            "o the University of Calicut and APJ Abdul Kalam Technological University. It is under the administrative control of the Director of Technical Education, Govt. of Kerala. The college is recognized by the All India Council for Technical Education (AICTE © Copyright reseved "
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 12,
+      "originalURL": "https://www.geckkd.ac.in/ug-prgm.php",
+      "sourceName": "Government Engineering College Kozhikode - Undergraduate programmes",
+      "checkedAt": "2026-10-26T04:40:44.544208+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://www.geckkd.ac.in/ug-prgm.php",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-computer-science-and-design"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-HTML",
+          "path": "12-response.bin",
+          "sha256": "e5dadc658c66e03e0782993696e04c3c486b983d3e7007928c8e1fb3b289c36d",
+          "relevantPassages": [
+            "lass will commence on 12/9/2023. # The first year classes of all UG programs except BTech Computer Science and Design commences on 7-09-2023. Classes for BTech Computer Science and Design commences on 11-09-2023 only. # B.Tech admission 2023 : Details # Admission Details :: Cl",
+            " Chemical Engineering 60 * Electronics and Communication 60 * Mechanical Engineering 60 * Computer Science and Design 60 * Program Outcome Heading Content PO1 Engineering knowledge: Apply the knowledge of mathematics, science, engineering fundamentals, and an engineering speci",
+            "o the University of Calicut and APJ Abdul Kalam Technological University. It is under the administrative control of the Director of Technical Education, Govt. of Kerala. The college is recognized by the All India Council for Technical Education (AICTE © Copyright reseved "
+          ],
+          "inspectionFile": "fresh-html-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 13,
+      "originalURL": "https://www.geckkd.ac.in/upload/S3-S8_2024Scheme_computer%20Science%20and%20Design.pdf",
+      "sourceName": "GEC Kozhikode / KTU - Computer Science and Design semester III-VIII, 2024 scheme",
+      "checkedAt": "2026-10-26T04:40:45.966762+00:00",
+      "httpStatus": 200,
+      "finalURL": "https://www.geckkd.ac.in/upload/S3-S8_2024Scheme_computer%20Science%20and%20Design.pdf",
+      "cause": "RECOVERED_TRANSIENT_NETWORK_FAILURE",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING_RESOLVED",
+      "affectedCourseIDs": [
+        "btech-in-computer-science-and-design"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-exact-PDF",
+          "path": "13-response.bin",
+          "sha256": "1387548dbab08e9081788e2ccb9d5c95859172fb43ce6466a52526006c32a4b5",
+          "pages": 392,
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            41,
+            42,
+            43,
+            44,
+            45,
+            227,
+            228,
+            229,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            357,
+            358,
+            359,
+            372,
+            373,
+            374
+          ],
+          "inspectionFile": "fresh-pdf-inspection.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain existing programme status and bounded claim map. Current exact URL now serves actual relevant document/page; prior timeout is not evidence of removal.",
+        "Retain elective/option qualifiers for design-process, human-centred systems and AR/VR. Data-structures lab is three hours; projects do not guarantee external industry placements."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING_RESOLVED"
+    },
+    {
+      "index": 14,
+      "originalURL": "https://www.icar.gov.in/index.php/en/guidelines-circulars-notifications-education-division",
+      "sourceName": "ICAR — Education Division Guidelines and Notifications",
+      "checkedAt": "2026-10-26T04:40:45.987532+00:00",
+      "httpStatus": null,
+      "finalURL": "https://www.icar.gov.in/index.php/en/guidelines-circulars-notifications-education-division",
+      "cause": "TLS_CERTIFICATE_EXPIRED",
+      "decisionAtInspection": "UNSUPPORTED_PUBLIC_SOURCE_ATTRIBUTION_REQUIRES_REMEDIATION",
+      "affectedCourseIDs": [
+        "b-sc-food-nutrition-and-dietetics"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "normal-TLS-handshake-error",
+          "error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_CERT_EXPIRED (0x80090328) - The received certificate has expired.",
+          "checkFile": "14-check.json",
+          "interpretation": "Windows Schannel SEC_E_CERT_EXPIRED; no HTTP document status exists. Not a 404/removal finding. No certificate bypass."
+        },
+        {
+          "kind": "actual-recorded-exact-title-evidence",
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "inspectionFile": "affected-canonical-records.json",
+          "sourceScopes": [
+            {
+              "id": "mangalore-exact-fnd-syllabus",
+              "name": "Mangalore University B.Sc. Food Nutrition and Dietetics syllabus, 2024-25",
+              "url": "https://www.mangaloreuniversity.ac.in/upload/2025/ACC/UG/science/BScFND-syllabus-I-IV.pdf",
+              "sourceType": "official-pdf",
+              "checkedAt": "2026-10-23",
+              "scope": "Read the 26-page university PDF's B.Sc. Food Nutrition and Dietetics title and programme outcomes, including physical/biological sciences, preservation, nutrition problems and communication. This is a university syllabus for semesters I-IV, not proof of an individual public teaching campus, full-award duration or a complete clinical internship.",
+              "claims": [
+                "qualification",
+                "universityCurriculum",
+                "careerPreparation",
+                "publicTeachingProviderNotEstablished"
+              ]
+            },
+            {
+              "id": "shree-devi-exact-fnd",
+              "name": "Shree Devi College of Hotel Management: B.Sc. Food Nutrition and Dietetics",
+              "url": "https://hm.sdc.ac.in/courses/b-sc-food-nutrition-and-dietetics/",
+              "sourceType": "official-page",
+              "checkedAt": "2026-10-23",
+              "scope": "Read three-year/six-semester exact-title B.Sc., PCB pre-university eligibility and Mangalore University affiliation. The page identifies Shree Devi Education Trust. Its affiliation to a public university is not treated as evidence of public-college ownership or as Mangalore University's own campus programme.",
+              "claims": [
+                "qualification",
+                "privateProviderExample",
+                "privateProviderEligibility",
+                "privateProviderDuration"
+              ]
+            },
+            {
+              "id": "mpuat-fnd-curriculum",
+              "name": "MPUAT College of Community and Applied Sciences: B.Sc. (Hons.) Food Nutrition and Dietetics syllabus 2018-19",
+              "url": "https://www.ccasmpuat.ac.in/images/editorFiles/Syllabus%202018%20Food%20Nutrition%20and%20Dietetics.pdf",
+              "sourceType": "official-pdf",
+              "checkedAt": "2026-10-23",
+              "scope": "Followed the college syllabus index to the actual 67-page PDF. Read honours cover, semesters I-VIII on pp.1-4 and first biochemistry practicals on p.5, including food tests/chromatography and protein/fat estimation. Scheme includes therapeutic/community nutrition, food analysis, counselling, project and final in-plant/RAWE. This is a four-year honours programme, not a verified non-honours substitute or a current 2026 clinical-practice entitlement.",
+              "claims": [
+                "relatedHonoursQualification",
+                "relatedHonoursCurriculum",
+                "relatedHonoursPracticals",
+                "relatedHonoursDuration"
+              ]
+            },
+            {
+              "id": "mpuat-fnd-admissions",
+              "name": "MPUAT CCAS admissions: FND honours entry",
+              "url": "https://www.ccasmpuat.ac.in/index.php?id=4&type=DP",
+              "sourceType": "official-page",
+              "checkedAt": "2026-10-23",
+              "scope": "Read the row explicitly labelled B.Sc. (FND) honours, describing 50% at 10+2 with Science Maths/Bio/Agriculture and a joint entrance route or as otherwise prescribed. Undated wording and postal-prospectus instructions are not promoted as a 2026 admission schedule or as eligibility for the exact non-honours record.",
+              "claims": [
+                "relatedHonoursEligibility",
+                "relatedHonoursEntrance",
+                "titleDifference"
+              ]
+            },
+            {
+              "id": "mpuat-college-programmes",
+              "name": "MPUAT CCAS: About the college and undergraduate structure",
+              "url": "https://www.ccasmpuat.ac.in/index.php?id=111&type=DP",
+              "sourceType": "official-page",
+              "checkedAt": "2026-10-23",
+              "scope": "Read the named Udaipur college, undergraduate programme description and 3+1 structure with hands-on specialisation/Student READY. Its shortened prose title is not used to remove the explicit honours designation on the actual syllabus and admissions table.",
+              "claims": [
+                "relatedPublicCampusProgramme",
+                "titleAmbiguity",
+                "relatedPracticalTraining"
+              ]
+            },
+            {
+              "id": "tnau-fnd-honours-2026",
+              "name": "TNAU Undergraduate Information Brochure 2026-27: Food, Nutrition and Dietetics entry",
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sourceType": "official-pdf",
+              "checkedAt": "2026-10-23",
+              "scope": "Independently read printed pp.2-3 and 6 for four-year B.Sc. (Hons.) Food, Nutrition and Dietetics at constituent CSC&RI Madurai, and p.16 Category IB subjects. The introductory abbreviated B.Sc. wording on p.1 does not override the formal honours course tables. No non-honours equivalence is claimed.",
+              "claims": [
+                "relatedPublicHonoursOffering",
+                "titleDifference",
+                "relatedHonoursEligibility"
+              ]
+            }
+          ],
+          "interpretation": "Exact non-honours title found in Mangalore syllabus and private-affiliate offering. MPUAT/TNAU sources are honours comparators; no exact public-teaching offering, current full duration or ICAR equivalence is established."
+        }
+      ],
+      "claimMapRecommendations": [
+        "Separate the TLS warning from the pre-existing ICAR-to-exact-award mapping problem. Parent should narrow the six listed fields/source labels without altering the framework status or inventing a public offering."
+      ],
+      "unsupportedFields": [
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "overview",
+          "currentValue": "B.Sc. Food Nutrition and Dietetics is a source-backed Indian course guide anchored to the Indian Council of Agricultural Research (ICAR) framework. The programme develops knowledge and applied capability in b.sc. food nutrition and dietetics; the exact curriculum, institution approval and admission route should be verified against current official sources for the intended college or university.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "eligibility",
+          "currentValue": "Eligibility follows the current ICAR or university admission framework for the selected agricultural or allied degree, including qualifying subjects and any competent-authority entrance requirements.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "duration",
+          "currentValue": "Programme duration and experiential learning components follow the current ICAR curriculum framework and awarding university regulations. Verify the exact accredited programme and current syllabus.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "regulation",
+          "currentValue": "Agricultural higher education should be checked against current ICAR curriculum or accreditation information and the exact awarding university programme.",
+          "unsupportedAspect": "Attribution of the exact non-honours B.Sc. Food Nutrition and Dietetics record to an ICAR agricultural curriculum/admissions/accreditation framework is not established by its actual exact-title source scope. This is a source-to-claim mismatch, not a finding that the degree does not exist.",
+          "recommendation": "Remove the unsupported ICAR-specific attribution; preserve the exact non-honours title, research-in-progress status and documented public-provider/eligibility/duration gaps. Use only the already recorded Mangalore exact-title evidence within its semester-I-IV and provider limits. Do not replace with a four-year honours award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "sources[0].claims",
+          "sourceURL": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf",
+          "currentValue": [
+            "programme framework and recognition",
+            "eligibility, curriculum or regulatory requirements"
+          ],
+          "unsupportedAspect": "Broad programme recognition/eligibility/curriculum labels imply direct support for this exact non-honours award; the reviewed evidence does not map ICAR to that claim.",
+          "recommendation": "Narrow or detach this related framework association. Keep the original URL and access failure in research history; publish only source scopes actually established for the exact award."
+        },
+        {
+          "courseId": "b-sc-food-nutrition-and-dietetics",
+          "field": "sources[1].claims",
+          "sourceURL": "https://www.icar.gov.in/index.php/en/guidelines-circulars-notifications-education-division",
+          "currentValue": [
+            "current official programme guidance",
+            "curriculum, nomenclature or education standards"
+          ],
+          "unsupportedAspect": "Broad programme recognition/eligibility/curriculum labels imply direct support for this exact non-honours award; the reviewed evidence does not map ICAR to that claim.",
+          "recommendation": "Narrow or detach this related framework association. Keep the original URL and access failure in research history; publish only source scopes actually established for the exact award."
+        }
+      ],
+      "finalDisposition": "Unsupported exact-award attribution removed; original URL retained only in research history. No framework promotion."
+    },
+    {
+      "index": 15,
+      "originalURL": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+      "sourceName": "India Code - Mental Healthcare Act 2017",
+      "checkedAt": "2026-10-26T04:40:46.005347+00:00",
+      "httpStatus": null,
+      "finalURL": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+      "cause": "NETWORK_RESPONSE_TIMEOUT",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-homoeopathy-psychiatry"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "exact-URL-normal-TLS-retry",
+          "checkFile": "supplemental/mental-act-retry-check.json",
+          "outcome": "curl: (28) Operation timed out after 40011 milliseconds with 0 bytes received\n",
+          "interpretation": "Both native requests and web open failed to obtain response. Missing document and server-side 5xx not established."
+        },
+        {
+          "kind": "live-government-Act-copy",
+          "url": "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/ANC509Q000037.pdf",
+          "path": "supplemental/mental-act-government-copy.bin",
+          "sha256": "dd7cda9b6cce9fd44eb443c23fe5137c7feb6e24b77c86ef08b9667e4470921f",
+          "pages": 52,
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "inspectionFile": "mental-healthcare-definition-check.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain bounded statutory statement: section 2(1)(r)(iii) includes postgraduate Homoeopathy Psychiatry, while psychiatrist is separately defined. No conventional MD/DNB/clinical-psychologist equivalence or unrestricted prescribing follows. Original India Code access remains unverified."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 16,
+      "originalURL": "https://www.indiacode.nic.in/indiacode/handle/123456789/16824?view_type=browse",
+      "sourceName": "India Code — National Commission for Allied and Healthcare Professions Act, 2021",
+      "checkedAt": "2026-10-26T04:40:46.106608+00:00",
+      "httpStatus": null,
+      "finalURL": "https://www.indiacode.nic.in/indiacode/handle/123456789/16824?view_type=browse",
+      "cause": "NETWORK_RESPONSE_TIMEOUT",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "b-sc-cardiac-care-technology",
+        "b-sc-community-health",
+        "b-sc-emergency-and-trauma-care-technology",
+        "b-sc-health-information-management",
+        "b-sc-medical-laboratory-technology",
+        "b-sc-medical-radiology-and-imaging-technology",
+        "b-sc-neuroscience-technology",
+        "b-sc-nutrition-and-dietetics",
+        "b-sc-operation-theatre-and-anaesthesia-technology",
+        "b-sc-physician-assistant",
+        "b-sc-radiotherapy-technology",
+        "b-sc-renal-dialysis-technology",
+        "bachelor-of-occupational-therapy-bot",
+        "bachelor-of-optometry",
+        "bachelor-of-physiotherapy-bpt"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "exact-URL-normal-TLS-retry",
+          "checkFile": "supplemental/ncahp-act-retry-check.json",
+          "outcome": "curl: (28) Operation timed out after 40011 milliseconds with 0 bytes received\n",
+          "interpretation": "Both native requests and web open failed to obtain response. Missing document and server-side 5xx not established."
+        },
+        {
+          "kind": "live-government-framework-description",
+          "url": "https://ahpr.abdm.gov.in/about",
+          "path": "supplemental/ncahp-government-about.bin",
+          "sha256": "e7b9fda48435a50963beca04ea4e8571430237b8614b4c4cea95db560af3545d",
+          "scope": "Official NCAHP page identifies establishment under 2021 Act and education/services/register framework; actual page content inspected, not just HTTP200."
+        },
+        {
+          "kind": "existing-profession-specific-PDF-caches",
+          "inventoryFile": "cache-inventory.json",
+          "directory": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ncahp",
+          "scope": "National curriculum discovery/framework only; no new provider-specific degree equivalence or clinical permission established."
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain all 15 research-in-progress/framework statuses and their individual missingEvidence. Narrow legacy Act source claim labels to generic regulatory framework; the Act/landing page is not an exact programme curriculum, provider, eligibility or recognition decision. Preserve detailed national/provider conflicts already recorded."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 17,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/ncism_sem-3-6_AYPG-AT.pdf",
+      "sourceName": "NCISM AYPG-AT semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:46.374042+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/ncism_sem-3-6_AYPG-AT.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-agada-tantra-and-vidhi-vaidyaka"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "17-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-agada-tantra-and-vidhi-vaidyaka.pdf",
+          "sha256": "d3aaa133a3829abd6d2ef75b3b72dbba7073f131ac261dfd2332352dd1cbd1f6",
+          "bytes": 1497364,
+          "pages": 258,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/ncism_sem-3-6_AYPG-AT.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 210-211. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            210,
+            211
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 18,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Ayurveda%20Samhita%20and%20Siddhanta.pdf",
+      "sourceName": "NCISM AYPG-SS semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:46.485863+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Ayurveda%20Samhita%20and%20Siddhanta.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-samhita-and-siddhanta"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "18-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-samhita-and-siddhanta.pdf",
+          "sha256": "0439913b4dbed336e771bc699847d37db2814a7c062540d6e0a8d8de9779a3fe",
+          "bytes": 2907361,
+          "pages": 283,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Ayurveda%20Samhita%20and%20Siddhanta.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 239-240. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            239,
+            240
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 19,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Dravyaguna%20Vijnana.pdf",
+      "sourceName": "NCISM AYPG-DG semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:46.501192+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Dravyaguna%20Vijnana.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-dravyaguna-vijnana"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "19-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-dravyaguna-vijnana.pdf",
+          "sha256": "003ec05340d77d0b36af1bac586dbc3080f651a4b7df07cdb336eb8862044821",
+          "bytes": 1999331,
+          "pages": 368,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Dravyaguna%20Vijnana.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 318-319. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            318,
+            319
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 20,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KB.pdf",
+      "sourceName": "NCISM AYPG-KB semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:47.044941+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KB.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-kaumarabhritya"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "20-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-kaumarabhritya.pdf",
+          "sha256": "1571897ccc9f7ec8a8e0780e6ca1fb5b024c5fe2fd0d7451f0ac3ec211394112",
+          "bytes": 2956427,
+          "pages": 441,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KB.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 390-391. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            390,
+            391
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 21,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KC.pdf",
+      "sourceName": "NCISM AYPG-KC semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:47.104734+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KC.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-kayachikitsa"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "21-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-kayachikitsa.pdf",
+          "sha256": "b616ee568309e5498ae230ac88b94c31e2a589b1b09ff372dc580106013202ee",
+          "bytes": 6576822,
+          "pages": 821,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KC.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 767-768. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            767,
+            768
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 22,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KS.pdf",
+      "sourceName": "NCISM AYPG-KS semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:47.104734+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KS.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-kriya-sharira"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "22-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-kriya-sharira.pdf",
+          "sha256": "55dd83a84a465989694b8329174c0a34e97975edd3655cd41faffa33023a5fb2",
+          "bytes": 1947655,
+          "pages": 296,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KS.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 244-245. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            244,
+            245
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 23,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-PK.pdf",
+      "sourceName": "NCISM AYPG-PK semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:47.756873+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-PK.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-panchakarma"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "23-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-panchakarma.pdf",
+          "sha256": "2f3a6ecdff6e95e92b140e5b08a6c34467ae2c8c1b3b3e34936e4796f16c7e10",
+          "bytes": 4019238,
+          "pages": 442,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-PK.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 393-394. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            393,
+            394
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 24,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RB.pdf",
+      "sourceName": "NCISM AYPG-RB semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:47.758880+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RB.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-rasashastra-and-bhaishajya-kalpana"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "24-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-rasashastra-and-bhaishajya-kalpana.pdf",
+          "sha256": "e8272180d0de38e8e49a611376bac78fa50e7a206e7a5b19dd5939ebe8d03832",
+          "bytes": 1432861,
+          "pages": 309,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RB.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 243-244. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            243,
+            244
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 25,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RN.pdf",
+      "sourceName": "NCISM AYPG-RN semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:47.758880+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RN.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-roganidana-vikritivijnana"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "25-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-roganidana-vikritivijnana.pdf",
+          "sha256": "6d4a1fa30ba98ee5f79be23bf9eaa9eb523a8e717d27d6b516a43fcf4441725e",
+          "bytes": 1761235,
+          "pages": 404,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RN.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 345-346. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            345,
+            346
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 26,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RS.pdf",
+      "sourceName": "NCISM AYPG-RS semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:48.715499+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RS.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-rachana-sharira"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "26-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-rachana-sharira.pdf",
+          "sha256": "d0afedf5d157380d8f056e4ebb754f851d2360dff153e14cfb2f737ca99c3a11",
+          "bytes": 1276304,
+          "pages": 273,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RS.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 231-232. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            231,
+            232
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 27,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Shalya%20Tantra.pdf",
+      "sourceName": "NCISM AYPG-ST semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:48.715499+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Shalya%20Tantra.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "ms-ayurveda-shalya-tantra"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "27-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-ms-ayurveda-shalya-tantra.pdf",
+          "sha256": "8f6361bf9a2cc75943066e776c55857b05b3c8772ee29711889f702dc29bb6e1",
+          "bytes": 3381861,
+          "pages": 705,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Shalya%20Tantra.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 633-634. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            633,
+            634
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 28,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SRPT.pdf",
+      "sourceName": "NCISM AYPG-SRPT semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:48.715499+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SRPT.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "ms-ayurveda-stree-roga-prasuti-tantra"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "28-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-ms-ayurveda-stree-roga-prasuti-tantra.pdf",
+          "sha256": "735a08f24db5fa64f81e8018a5884a679ad789782700d4b1102d204020f5dc16",
+          "bytes": 1938212,
+          "pages": 537,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SRPT.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 490-491. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            490,
+            491
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 29,
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SW.pdf",
+      "sourceName": "NCISM AYPG-SW semesters III-VI curriculum, regulator-hosted document",
+      "checkedAt": "2026-10-26T04:40:49.299068+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SW.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-swasthavritta-and-yoga"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "29-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-authenticated-document-cache",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\ncism-md-ayurveda-swasthavritta-and-yoga.pdf",
+          "sha256": "cedca482f2b89be6675b0acc75f2e5ac1daf10383f10ec566d8e9d8a67275c0d",
+          "bytes": 1508218,
+          "pages": 342,
+          "sourceURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SW.pdf",
+          "earlierReviewDate": "2026-10-22",
+          "originalReadScope": "Read cover/applicability, paper organisation, learning outcomes and practical-training material: PDF pages 1-8, 263-264. The regulator-hosted PDF was downloaded through the visible NCISM curriculum index; it supplies curriculum evidence, not public-provider status.",
+          "inspectedPDFPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            263,
+            264
+          ],
+          "duplicateHashMatches": true,
+          "provenanceLimit": "SHA256 captured on 2026-10-26, not a contemporaneous acquisition hash or digital-signature validation. Expected title/code, cohort and content match the earlier exact-URL read scope; unprefixed duplicate is byte-identical.",
+          "inspectionFile": "authenticated-ayurveda-caches.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain programme-reviewed status and curriculum/practical-training mapping: existing PDF title, subject code, cohort and specific cited teaching/practical pages agree. Keep provider status/offering, admission and legal scope on their separate NIA/Gazette/AACCC sources; curriculum does not grant clinical privileges or prove efficacy."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 30,
+      "originalURL": "https://www.ncismindia.org/guidelines.php",
+      "sourceName": "NCISM — Guidelines and Regulations",
+      "checkedAt": "2026-10-26T04:40:49.299068+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/guidelines.php",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-ayurveda-biology",
+        "ms-ayurveda-shalakya-tantra-netra"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "30-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-official-Gazette-copy",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\regulation.pdf",
+          "sha256": "46f6bf9059996aae68dd67920f5ece3509098b9a151d9684e03cb197b65a45ff",
+          "pages": 187,
+          "officialURL": "https://egazette.gov.in/WriteReadData/2024/257729.pdf",
+          "inspectedPDFPages": [
+            99,
+            100,
+            101,
+            120
+          ],
+          "inspectionFile": "ayurveda-regulation-cache.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain both records as research-in-progress/framework. Gazette nomenclature/framework evidence is already separately mapped; guidelines index and regulations cannot supply a delivered specialty curriculum or new public offering. No invented replacement, status promotion or equivalence."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    },
+    {
+      "index": 31,
+      "originalURL": "https://www.ncismindia.org/NCISM(Minimum-Essential-Standards-Assessment-and-Rating-for-Postgraduate-Institutions-Minimum-Standards-for-Postgraduate-Education-in-Ayurveda)-Regulations-2024.pdf",
+      "sourceName": "NCISM — Postgraduate Education in Ayurveda Regulations 2024",
+      "checkedAt": "2026-10-26T04:40:49.304819+00:00",
+      "httpStatus": 409,
+      "finalURL": "https://www.ncismindia.org/NCISM(Minimum-Essential-Standards-Assessment-and-Rating-for-Postgraduate-Institutions-Minimum-Standards-for-Postgraduate-Education-in-Ayurveda)-Regulations-2024.pdf",
+      "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+      "decisionAtInspection": "NONCRITICAL_ACCESS_WARNING",
+      "affectedCourseIDs": [
+        "md-ayurveda-ayurveda-biology",
+        "ms-ayurveda-shalakya-tantra-netra"
+      ],
+      "evidenceAndProvenance": [
+        {
+          "kind": "live-access-control-response",
+          "path": "31-response.bin",
+          "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+          "body": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+          "interpretation": "Same 83-byte JavaScript cookie/reload challenge on all 16 URLs; WAF/bot-gate mechanism inferred from body. No missing-document conclusion, and challenge was not executed."
+        },
+        {
+          "kind": "retained-official-Gazette-copy",
+          "absolutePath": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\pdfs\\ayush\\regulation.pdf",
+          "sha256": "46f6bf9059996aae68dd67920f5ece3509098b9a151d9684e03cb197b65a45ff",
+          "pages": 187,
+          "officialURL": "https://egazette.gov.in/WriteReadData/2024/257729.pdf",
+          "inspectedPDFPages": [
+            99,
+            100,
+            101,
+            120
+          ],
+          "inspectionFile": "ayurveda-regulation-cache.json"
+        }
+      ],
+      "claimMapRecommendations": [
+        "Retain both records as research-in-progress/framework. Gazette nomenclature/framework evidence is already separately mapped; guidelines index and regulations cannot supply a delivered specialty curriculum or new public offering. No invented replacement, status promotion or equivalence."
+      ],
+      "unsupportedFields": [],
+      "finalDisposition": "NONCRITICAL_ACCESS_WARNING"
+    }
+  ],
+  "limitations": [
+    "Claim review is bounded to the failing-source mappings and inspected passages, not a new full programme or508-source audit.",
+    "Retained cache hashes were measured now; historical retrieval/source identity derives from original exact URL read scopes and matching internal document evidence, not an independently time-stamped original download or digital signature.",
+    "HTTP409 challenge mechanism is inferred from identical cookie/reload response bodies; vendor and origin-document existence are not asserted.",
+    "The two IndiaCode original URLs remain network-unverified after two native deadlines and web failures.",
+    "Framework gaps remain; access success or national framework evidence does not establish exact provider, award equivalence, accreditation or clinical authority."
+  ],
+  "historicalTanuvas": {
+    "url": "https://adm.tanuvas.ac.in/pga/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf?_=20251119142418",
+    "outcome": "Exact official 2025-26 prospectus returned 404; no authentic matching retrievable PDF recovered. Cached text is not authenticated PDF retrieval.",
+    "remediation": "Removed numerical historical entry thresholds, test format and selection formula from public fields and active citations. Retained research history and explicit cycle-specific uncertainty. Six independently read official pages/PDF support only scoped qualification, curriculum, duration, general entry and historical research facts."
+  },
+  "foodNutritionRemediation": "The exact non-honours framework now uses Mangalore exact-title syllabus and a clearly labelled private-provider example. No ICAR recognition/admissions/duration rule is attributed to the record. All public-provider and professional-scope gaps remain.",
+  "additionalFinalAvailabilityFinding": {
+    "schemaVersion": 1,
+    "checkedAt": "2026-10-26T04:59:18.786076+00:00",
+    "type": "ADDITIONAL_AVAILABILITY_WARNING",
+    "originalURL": "https://admissions.nid.edu/",
+    "freshOutcome": "NORMAL_TLS_CERTIFICATE_EXPIRED_BEFORE_HTTP_DOCUMENT_ACCESS",
+    "cause": "TLS_CERTIFICATE_EXPIRED",
+    "decision": "NONCRITICAL_ACCESS_WARNING",
+    "unsupportedFieldsIdentified": [],
+    "contentSupportBlocker": false,
+    "affectedPublishedCourseIDs": [
+      "master-of-design-m-des"
+    ],
+    "priorAuditOutcome": {
+      "url": "https://admissions.nid.edu/",
+      "courses": [
+        "master-of-design-m-des"
+      ],
+      "name": "NID Admissions 2026–27",
+      "status": 200,
+      "finalUrl": "https://admissions.nid.edu/NIDA2027/Default.aspx",
+      "classification": "reachable"
+    },
+    "freshIndependentNativeEvidence": {
+      "id": "exact-admissions-root",
+      "originalURL": "https://admissions.nid.edu/",
+      "checkedAt": "2026-10-26T04:58:04.268099+00:00",
+      "exitCode": 35,
+      "response": {
+        "certs": "",
+        "conn_id": 0,
+        "content_type": null,
+        "errormsg": "schannel: next InitializeSecurityContext failed: SEC_E_CERT_EXPIRED (0x80090328) - The received certificate has expired.",
+        "exitcode": 35,
+        "filename_effective": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\release-source-remediation-2026-10-26\\nid-extra-availability\\exact-admissions-root.bin",
+        "ftp_entry_path": null,
+        "http_code": 0,
+        "http_connect": 0,
+        "http_version": "0",
+        "local_ip": "",
+        "local_port": -1,
+        "method": "GET",
+        "num_certs": 0,
+        "num_connects": 1,
+        "num_headers": 0,
+        "num_redirects": 0,
+        "num_retries": 0,
+        "proxy_ssl_verify_result": 0,
+        "proxy_used": 0,
+        "redirect_url": null,
+        "referer": null,
+        "remote_ip": "",
+        "remote_port": -1,
+        "response_code": 0,
+        "scheme": "https",
+        "size_delivered": 0,
+        "size_download": 0,
+        "size_header": 0,
+        "size_request": 0,
+        "size_upload": 0,
+        "speed_download": 0,
+        "speed_upload": 0,
+        "ssl_verify_result": 0,
+        "time_appconnect": 0,
+        "time_connect": 0.241796,
+        "time_namelookup": 0.298008,
+        "time_posttransfer": 2.107552,
+        "time_pretransfer": 2.107551,
+        "time_queue": 0.000935,
+        "time_redirect": 0,
+        "time_starttransfer": 2.107552,
+        "time_total": 2.10756,
+        "tls_earlydata": 0,
+        "url": "https://admissions.nid.edu/",
+        "url.fragment": null,
+        "url.host": "admissions.nid.edu",
+        "url.options": null,
+        "url.password": null,
+        "url.path": "/",
+        "url.port": "443",
+        "url.query": null,
+        "url.scheme": "https",
+        "url.user": null,
+        "url.zoneid": null,
+        "url_effective": "https://admissions.nid.edu/",
+        "urle.fragment": null,
+        "urle.host": "admissions.nid.edu",
+        "urle.options": null,
+        "urle.password": null,
+        "urle.path": "/",
+        "urle.port": "443",
+        "urle.query": null,
+        "urle.scheme": "https",
+        "urle.user": null,
+        "urle.zoneid": null,
+        "urlnum": 0,
+        "xfer_id": 0,
+        "curl_version": "libcurl/8.21.0 Schannel zlib/1.3.2 WinIDN WinLDAP"
+      },
+      "error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_CERT_EXPIRED (0x80090328) - The received certificate has expired.\n",
+      "isPDF": false,
+      "sha256": null,
+      "bodyFile": null,
+      "headersFile": "exact-admissions-root-headers.txt",
+      "method": "Unauthenticated HTTPS GET, Windows curl Schannel default certificate verification, HTTPS-only redirects; no bypass"
+    },
+    "certificateInterpretation": "curl.exe Schannel rejected the connection with SEC_E_CERT_EXPIRED (0x80090328), independently confirming the parent Node CERT_HAS_EXPIRED. No HTTP404, document removal, application regression or unsupported-claim conclusion follows. Leaf/chain expiry date and exact expired certificate were not independently extracted; do not invent them.",
+    "liveIndependentOfficialClaimCorroboration": {
+      "url": "https://www.nid.edu/academics/programmes/master-of-design-mdes.html",
+      "checkedAt": "2026-10-26T04:58:32.520175+00:00",
+      "httpStatus": 200,
+      "sha256": "4bd843b023f92b15f54939563a6112e1d7f3dcaa89582c8c8b79ca66dfea0967",
+      "bodyFile": "nid-official-mdes.bin",
+      "inspectionFile": "nid-official-mdes-inspection.json",
+      "passagesActuallyRead": [
+        "s (ICIC) Center for Bamboo Initiatives Railway Design Center Smart Handloom Innovation Centre Home academics programmes Master Of Design (M.Des.) Programmes International Programmes Resources Knowledge Management Centre NID Press Centre for Teaching and Learning Academic Notifications Curriculum Objectives academics Programmes International Programmes Re",
+        "entre NID Press Centre for Teaching and Learning Academic Notifications Curriculum Objectives Home academics Programmes Master Of Design (M.Des.) This 2.5 year programme is offered in 19 discipline across all 3 campuses in the following areas of specialization: Faculty of Communication Design, Faculty of Industrial Design, Faculty of Interdisciplinary De",
+        "culty of Textile, Apparel, Lifestyle and Accessory Design. Read More Read Less Disciplines The two-and-a-half year long Master of Design (M.Des.) programme at NID is offered at its campuses in Ahmedabad, Bengaluru and Gandhinagar in the following areas of specialisation: Communication Design 4 Disciplines Film and Video Communication (M.Des.) 19 Seats Ah",
+        "nd industry. More --> How to Apply Admission to all programmes at NID is on the basis of the candidates' performance in two stages of the Design Aptitude Test (DAT). The objective of these exams is to assess the knowledge, skills and behavioural qualities of candidates. Please access admissions.nid.edu to apply online.\" Apply Now USEFUL LINK Career"
+      ],
+      "claimScope": "Live official NID M.Des programme page establishes the generic NID M.Des award/programme and DAT selection route, with an explicit link to admissions.nid.edu. Only these relevant claims are used; no new current-cycle marks, dates, eligibility, seats or guarantees inferred."
+    },
+    "currentPublishedClaimScope": {
+      "overview": "Master of Design (M.Des) is a source-backed Indian course guide anchored to the IIT Bombay CEED and National Institute of Design framework. The programme develops knowledge and applied capability in master of design; the exact curriculum, institution approval and admission route should be verified against current official sources for the intended college or university.",
+      "eligibility": "M.Des eligibility depends on the target public design institution and prior qualification. CEED publishes examination eligibility, while each participating institute and NID publish programme-specific admission requirements.",
+      "entranceExams": [
+        "CEED for participating public M.Des programmes and NID DAT for National Institute of Design M.Des programmes, where applicable."
+      ],
+      "regulation": "Verify the exact public design institution, programme, admission route and current degree rules from official institutional sources.",
+      "sourcesAtFailedURL": [
+        {
+          "name": "NID Admissions 2026–27",
+          "url": "https://admissions.nid.edu/",
+          "sourceType": "official-page",
+          "claims": [
+            "current official programme guidance",
+            "curriculum, nomenclature or education standards"
+          ]
+        }
+      ],
+      "reviewStatus": "research-in-progress",
+      "reviewSourcesAtFailedURL": [],
+      "claimEvidence": {
+        "qualification": [
+          "idc-mdes-2026-brochure-read",
+          "idc-interaction-course-page-read"
+        ],
+        "curriculum": [
+          "idc-mdes-2025-27-bulletin-read",
+          "idc-interaction-course-page-read"
+        ],
+        "eligibility": [
+          "idc-mdes-2026-brochure-read",
+          "iitb-mdes-academic-admission-attempt"
+        ],
+        "duration": [
+          "idc-mdes-2025-27-bulletin-read"
+        ],
+        "practicalTraining": [
+          "idc-mdes-2025-27-bulletin-read"
+        ],
+        "entranceExams": [
+          "idc-mdes-2026-brochure-read",
+          "ceed-2027-programme-boundary-read"
+        ],
+        "institutionOffering": [
+          "idc-interaction-course-page-read",
+          "iitb-public-status-mdes-read"
+        ],
+        "careerRoutes": [
+          "idc-mdes-2025-27-bulletin-read"
+        ]
+      },
+      "interpretation": "The incomplete M.Des review maps its inspected offering/curriculum/admission-cycle findings to IDC/IITBombay/CEED sources, not this NID portal. It remains research-in-progress. NID portal availability does not invalidate those separate sources, supply the missing next-cycle taught-Interaction-Design notice or resolve the existing bulletin credit discrepancy."
+    },
+    "recommendations": [
+      "Keep original NID URL and add a dated normal-TLS access warning. Do not mark reachable from search cache or main-site HTTP200.",
+      "No content fix or completed-review downgrade is required for the scoped generic NID/DAT claims; preserve all176 programme-review examples and43 framework statuses.",
+      "The current source label NID Admissions 2026-27 is cycle-specific while the previous resolved URL was NIDA2027; treat portal as dynamic and avoid claiming a current-cycle handbook read from this URL. Optional label cleanup belongs to parent disposition, not a build blocker.",
+      "The uceed-bdes source pack also contains this URL, but current published B.Des sources were replaced by programme-specific evidence; no additional affected published course is inferred from dormant template text.",
+      "No source edits, generators, tests or builds were run by this auditor."
+    ],
+    "fourNetworkExceptionsFromParentAudit": [
+      {
+        "originalURL": "https://www.indiacode.nic.in/indiacode/handle/123456789/16824?view_type=browse",
+        "affectedCourseIDs": [
+          "b-sc-cardiac-care-technology",
+          "b-sc-community-health",
+          "b-sc-emergency-and-trauma-care-technology",
+          "b-sc-health-information-management",
+          "b-sc-medical-laboratory-technology",
+          "b-sc-medical-radiology-and-imaging-technology",
+          "b-sc-neuroscience-technology",
+          "b-sc-nutrition-and-dietetics",
+          "b-sc-operation-theatre-and-anaesthesia-technology",
+          "b-sc-physician-assistant",
+          "b-sc-radiotherapy-technology",
+          "b-sc-renal-dialysis-technology",
+          "bachelor-of-occupational-therapy-bot",
+          "bachelor-of-optometry",
+          "bachelor-of-physiotherapy-bpt"
+        ],
+        "error": 23,
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The operation has timed out\"",
+          "checkedAt": "2026-10-26T04:55:39.943Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      {
+        "originalURL": "https://ncism-neet-sr.cihts.ac.in/admin-panel-assets/images/INFORMATION_BROCHURE_NCISM_NEET_SR_2026-27.pdf",
+        "affectedCourseIDs": [
+          "bachelor-of-sowa-rigpa-medicine-and-surgery-bsrms"
+        ],
+        "error": "CERT_HAS_EXPIRED",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure channel.\"",
+          "checkedAt": "2026-10-26T04:55:15.813Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      {
+        "originalURL": "https://admissions.nid.edu/",
+        "affectedCourseIDs": [
+          "master-of-design-m-des"
+        ],
+        "error": "CERT_HAS_EXPIRED",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure channel.\"",
+          "checkedAt": "2026-10-26T04:55:22.126Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      {
+        "originalURL": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+        "affectedCourseIDs": [
+          "md-homoeopathy-psychiatry"
+        ],
+        "error": 23,
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The operation has timed out\"",
+          "checkedAt": "2026-10-26T04:55:50.455Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      }
+    ],
+    "fourthExceptionDisposition": {
+      "originalURL": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+      "courseId": "md-homoeopathy-psychiatry",
+      "cause": "NETWORK_RESPONSE_TIMEOUT",
+      "decision": "NONCRITICAL_ACCESS_WARNING",
+      "evidenceAlreadyRetained": "../supplemental/mental-act-government-copy.bin",
+      "governmentCopyURL": "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/ANC509Q000037.pdf",
+      "scope": "Earlier actual government PDF read confirms section2(1)(r)(iii) and bounded psychiatric-profession distinction; no equivalence or unrestricted practice asserted."
+    },
+    "frozenHistoricalReport": {
+      "path": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\release-source-remediation-2026-10-26\\source-access-findings.json",
+      "sha256": "6a5caac74fcaebce3e1e50c5b05c02580c67f4cddc0402701df3df7b243bfe7b",
+      "modified": false
+    },
+    "writesLimitedTo": "C:\\Users\\Administrator\\.codex\\worktrees\\scholyn-course-completion\\CareerGuide\\tmp\\release-source-remediation-2026-10-26"
+  },
+  "finalActiveSourceAccess": {
+    "total": 507,
+    "reachable": 487,
+    "accessControl409": 16,
+    "expiredTLS": 2,
+    "networkTimeout": 2,
+    "confirmedMissing": 0,
+    "note": "Two ICAR citations were removed from the active exact-award source set; TANUVAS 2025-26 remains unavailable in research history. New NID TLS warning is corroborated by the live official M.Des programme page. These access warnings are distinct from unsupported claims."
+  },
+  "inspectionSummary": {
+    "exactURLsChecked": 31,
+    "recoveredWithContentInspected": 10,
+    "NCISM409AccessControl": 16,
+    "TLSCertificateExpired": 3,
+    "IndiaCodeTimeouts": 2,
+    "missingDocumentsProven": 0,
+    "freshHTTP5xxObserved": 0,
+    "programmeReviewsWithKnownUnsupportedClaimsInPriorityGroups": 0,
+    "unsupportedSourceAttributionCourseIDs": [
+      "b-sc-food-nutrition-and-dietetics"
+    ],
+    "unsupportedAttributionURLs": 2,
+    "reviewStatusChangesMade": 0,
+    "contentEditsMade": 0,
+    "preserveProgrammeReviewedRecords": 176,
+    "preserveFrameworkStatuses": 43,
+    "countExplanation": "176 includes 173 supplemental programme-reviewed records plus the three original NIFT programme examples; the 43 incomplete profiles remain unchanged. No completion or promotion inferred from access alone."
+  }
+}

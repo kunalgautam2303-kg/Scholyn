@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "scholarships",
+    "targetPath": "content/study-abroad/scholarships/scholarships.json",
+    "targetRole": "scholarship records",
+    "sourceAvailable": true,
+    "recordCount": 6
+  },
+  "records": [
+    {
+      "id": "daad-scholarship-database",
+      "name": "DAAD Scholarship Database",
+      "provider": "DAAD",
+      "countryIds": [
+        "germany"
+      ],
+      "level": [
+        "Master's",
+        "PhD",
+        "Research"
+      ],
+      "studentEligibility": "International students; criteria vary by program.",
+      "fundingType": "Varies by scholarship",
+      "officialSourceId": "daad-scholarships",
+      "sourceLimitedNotice": "Amount, deadline and eligible countries must be checked inside the DAAD scholarship database."
+    },
+    {
+      "id": "study-australia-scholarships",
+      "name": "Study Australia Scholarships",
+      "provider": "Australian Government and providers",
+      "countryIds": [
+        "australia"
+      ],
+      "level": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "studentEligibility": "International students where scholarship criteria match.",
+      "fundingType": "Varies by provider",
+      "officialSourceId": "study-australia",
+      "sourceLimitedNotice": "Scholarship amount and deadline must be verified on Study Australia or provider pages."
+    },
+    {
+      "id": "education-ireland-scholarships",
+      "name": "Education in Ireland Funding Routes",
+      "provider": "Education in Ireland and Irish institutions",
+      "countryIds": [
+        "ireland"
+      ],
+      "level": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "studentEligibility": "International students; program-specific.",
+      "fundingType": "Merit, government or university funding where available",
+      "officialSourceId": "education-ireland",
+      "sourceLimitedNotice": "Check official scholarship pages for exact eligibility and closing date."
+    },
+    {
+      "id": "campus-france-scholarships",
+      "name": "Campus France Scholarship Discovery",
+      "provider": "Campus France and French institutions",
+      "countryIds": [
+        "france"
+      ],
+      "level": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "studentEligibility": "International students; varies by award.",
+      "fundingType": "Varies",
+      "officialSourceId": "campus-france",
+      "sourceLimitedNotice": "Use Campus France and university pages for exact award details."
+    },
+    {
+      "id": "study-new-zealand-scholarships",
+      "name": "Study with New Zealand Scholarships",
+      "provider": "New Zealand education providers",
+      "countryIds": [
+        "new-zealand"
+      ],
+      "level": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "studentEligibility": "International students where provider criteria match.",
+      "fundingType": "Varies by provider",
+      "officialSourceId": "study-new-zealand",
+      "sourceLimitedNotice": "Verify award value and deadline with the provider."
+    },
+    {
+      "id": "educationusa-finance",
+      "name": "EducationUSA Finance Your Studies",
+      "provider": "EducationUSA",
+      "countryIds": [
+        "usa"
+      ],
+      "level": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "studentEligibility": "International students researching U.S. study funding.",
+      "fundingType": "Funding guidance and search route",
+      "officialSourceId": "educationusa-steps",
+      "sourceLimitedNotice": "Scholarship availability must be checked with each U.S. institution or funding provider."
+    }
+  ]
+}

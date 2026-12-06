@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/career-profile-v2.schema.json",
+  "title": "Scholyn Career Profile V2",
+  "description": "Publication contract for a complete, career-specific, source-backed Scholyn career profile. Shared generic prose is not permitted. The legacy-compatible skills array is retained for the current renderer; skillProfile carries the structured V2 skill model.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion", "id", "name", "domain", "identity", "summary", "fit", "schoolPathway",
+    "education", "work", "skills", "skillProfile", "progression", "employment", "future", "reality",
+    "comparisons", "faqs", "sources", "profileComplete", "reviewStatus", "lastVerifiedAt", "nextReviewAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "id": { "type": "string", "minLength": 2 },
+    "name": { "type": "string", "minLength": 2 },
+    "domain": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "name": { "type": "string", "minLength": 2 }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["careerFamily", "sectors", "careerType", "regulatedProfession", "alternativeTitles"],
+      "properties": {
+        "alternativeTitles": { "type": "array", "items": { "type": "string" } },
+        "careerFamily": { "type": "string", "minLength": 3 },
+        "sectors": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "careerType": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "regulatedProfession": { "type": "boolean" },
+        "regulator": {
+          "type": ["object", "null"],
+          "properties": {
+            "name": { "type": "string" },
+            "url": { "type": "string", "format": "uri" },
+            "registrationRequired": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["oneLine", "overview", "distinctFromSimilarCareers"],
+      "properties": {
+        "oneLine": { "type": "string", "minLength": 40 },
+        "overview": { "type": "string", "minLength": 160 },
+        "distinctFromSimilarCareers": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 30 } }
+      }
+    },
+    "fit": {
+      "type": "object",
+      "required": ["suitedFor", "mayNotSuitIf", "academicStrengths", "workStyle", "requirements"],
+      "properties": {
+        "suitedFor": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "mayNotSuitIf": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "interestThemes": { "type": "array", "items": { "type": "string" } },
+        "academicStrengths": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "workStyle": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "requirements": { "type": "object" }
+      }
+    },
+    "schoolPathway": {
+      "type": "object",
+      "required": ["afterClass10", "class11And12Subjects", "streamEligibility", "afterClass12Routes"],
+      "properties": {
+        "afterClass10": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "class11And12Subjects": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "streamEligibility": { "type": "object" },
+        "afterClass12Routes": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "education": {
+      "type": "object",
+      "required": ["minimumQualification", "recommendedRoutes", "entranceRoutes", "trainingAndLicensing"],
+      "properties": {
+        "minimumQualification": { "type": "string", "minLength": 20 },
+        "recommendedRoutes": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+        "entranceRoutes": { "type": "array", "items": { "type": "object" } },
+        "portfolioOrAudition": { "type": "string" },
+        "trainingAndLicensing": { "type": "string", "minLength": 20 },
+        "typicalEducationDuration": { "type": "string" }
+      }
+    },
+    "work": {
+      "type": "object",
+      "required": ["responsibilities", "commonProjects", "deliverables", "collaborators", "workEnvironment"],
+      "properties": {
+        "responsibilities": { "type": "array", "minItems": 5, "items": { "type": "string", "minLength": 20 } },
+        "typicalDay": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "commonProjects": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "deliverables": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "collaborators": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "reportsTo": { "type": "array", "items": { "type": "string" } },
+        "workEnvironment": { "type": "string", "minLength": 80 },
+        "fieldwork": { "type": "string" },
+        "travel": { "type": "string" },
+        "shiftWork": { "type": "string" },
+        "remoteWork": { "type": "string" }
+      }
+    },
+    "skills": { "type": "array", "minItems": 4, "items": { "type": "string" } },
+    "skillProfile": {
+      "type": "object",
+      "required": ["technical", "coreKnowledge", "softSkills", "digitalTools", "emergingSkills"],
+      "properties": {
+        "technical": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "coreKnowledge": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "softSkills": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "digitalTools": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "emergingSkills": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "progression": {
+      "type": "object",
+      "required": ["entryRoles", "midCareerRoles", "seniorRoles", "specialistTracks"],
+      "properties": {
+        "entryRoles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "midCareerRoles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "seniorRoles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "specialistTracks": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "employment": {
+      "type": "object",
+      "required": ["industries", "employerTypes", "governmentScope", "privateScope", "internationalScope"],
+      "properties": {
+        "industries": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "employerTypes": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "governmentScope": { "type": "string" },
+        "privateScope": { "type": "string" },
+        "internationalScope": { "type": "string" }
+      }
+    },
+    "salary": { "type": ["object", "null"] },
+    "future": {
+      "type": "object",
+      "required": ["demand", "growingSpecialisations", "decliningOrAutomatingTasks", "aiImpact", "skillsToBuildForAI"],
+      "properties": {
+        "demand": { "type": "string", "minLength": 80 },
+        "growingSpecialisations": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "decliningOrAutomatingTasks": { "type": "array", "items": { "type": "string" } },
+        "aiImpact": { "type": "string", "minLength": 80 },
+        "skillsToBuildForAI": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "reality": {
+      "type": "object",
+      "required": ["advantages", "challenges", "entryBarriers", "commonMisconceptions"],
+      "properties": {
+        "advantages": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "challenges": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "entryBarriers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "commonMisconceptions": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "comparisons": {
+      "type": "object",
+      "required": ["similarCareers", "comparisonNotes"],
+      "properties": {
+        "similarCareers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "comparisonNotes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 30 } }
+      }
+    },
+    "faqs": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "answer", "sourceRefs"],
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string", "minLength": 12 },
+          "answer": { "type": "string", "minLength": 50 },
+          "sourceRefs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "profileComplete": { "const": true },
+    "reviewStatus": { "enum": ["verified", "published", "official-source-enriched", "final"] },
+    "lastVerifiedAt": { "type": "string" },
+    "nextReviewAt": { "type": "string" }
+  }
+}

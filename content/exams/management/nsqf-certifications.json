@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/nsqf-certifications.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "nsqf-certifications",
+    "name": "NSQF Certifications",
+    "fullName": "National Skills Qualification Framework Aligned Certifications",
+    "authority": {
+      "name": "Official authority for NSQF Certifications",
+      "officialWebsite": "https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/"
+    },
+    "category": "vocational-skills",
+    "level": "Skill certificate levels",
+    "scope": "professional",
+    "examType": [
+      "vocational-skills",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/",
+    "overview": "National Skills Qualification Framework Aligned Certifications (NSQF Certifications) is a Skill certificate levels examination, admission or professional-selection route associated with Vocational & Skilled Careers. NSQF-aligned certifications organize skill qualifications by competency levels and learning outcomes across vocational sectors. The recorded outcomes include Short-term skilling certificates and Sector Skill Council job-role certifications. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Eligibility depends on the qualification level, job role and training provider. Some routes are open after school; others require prior training or work experience.",
+    "mode": "Training assessment, practical test or certification process",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Job role competencies",
+      "Practical skill tasks",
+      "Safety",
+      "Employability skills",
+      "Trade theory",
+      "Assessment standards"
+    ],
+    "examPattern": "Assessment may include theory, viva, practical demonstration, workplace assessment or digital testing depending on the qualification pack.",
+    "admissionOptions": [
+      "Short-term skilling certificates",
+      "Sector Skill Council job-role certifications",
+      "B.Voc or diploma pathways with NSQF alignment",
+      "Apprenticeship and employability-linked training"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Skill training providers",
+      "Sector Skill Councils",
+      "NSQF-aligned programs",
+      "Employers using skill qualification levels"
+    ],
+    "relatedCareers": [
+      "Electrician",
+      "Plumber",
+      "Automotive Technician",
+      "HVAC Technician",
+      "Welder",
+      "Solar Panel Technician",
+      "Beauty and Wellness Professional",
+      "Retail Associate",
+      "Logistics Assistant",
+      "Medical Assistant",
+      "Lab Assistant",
+      "Graphic Production Operator"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility depends on the qualification level, job role and training provider. Some routes are open after school; others require prior training or work experience.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current NSQF Certifications notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for NSQF Certifications, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for NSQF Certifications are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the NSQF Certifications route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official NSQF Certifications notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Training assessment, practical test or certification process",
+      "stages": [
+        "NSQF Certifications examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Job role competencies",
+          "note": "See the current official NSQF Certifications pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Practical skill tasks",
+          "note": "See the current official NSQF Certifications pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Safety",
+          "note": "See the current official NSQF Certifications pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Employability skills",
+          "note": "See the current official NSQF Certifications pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Trade theory",
+          "note": "See the current official NSQF Certifications pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Assessment standards",
+          "note": "See the current official NSQF Certifications pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Assessment may include theory, viva, practical demonstration, workplace assessment or digital testing depending on the qualification pack.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for NSQF Certifications to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Job role competencies",
+        "topics": [
+          "Use the current official NSQF Certifications syllabus for the exact topics under Job role competencies."
+        ],
+        "officialSyllabusSourceRef": "official-nsqf-certifications"
+      },
+      {
+        "subject": "Practical skill tasks",
+        "topics": [
+          "Use the current official NSQF Certifications syllabus for the exact topics under Practical skill tasks."
+        ],
+        "officialSyllabusSourceRef": "official-nsqf-certifications"
+      },
+      {
+        "subject": "Safety",
+        "topics": [
+          "Use the current official NSQF Certifications syllabus for the exact topics under Safety."
+        ],
+        "officialSyllabusSourceRef": "official-nsqf-certifications"
+      },
+      {
+        "subject": "Employability skills",
+        "topics": [
+          "Use the current official NSQF Certifications syllabus for the exact topics under Employability skills."
+        ],
+        "officialSyllabusSourceRef": "official-nsqf-certifications"
+      },
+      {
+        "subject": "Trade theory",
+        "topics": [
+          "Use the current official NSQF Certifications syllabus for the exact topics under Trade theory."
+        ],
+        "officialSyllabusSourceRef": "official-nsqf-certifications"
+      },
+      {
+        "subject": "Assessment standards",
+        "topics": [
+          "Use the current official NSQF Certifications syllabus for the exact topics under Assessment standards."
+        ],
+        "officialSyllabusSourceRef": "official-nsqf-certifications"
+      }
+    ],
+    "selectionProcess": [
+      "NSQF Certifications application and eligibility verification through the official process.",
+      "NSQF Certifications assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Short-term skilling certificates",
+        "Sector Skill Council job-role certifications",
+        "B.Voc or diploma pathways with NSQF alignment",
+        "Apprenticeship and employability-linked training"
+      ],
+      "institutionsOrServices": [
+        "Skill training providers",
+        "Sector Skill Councils",
+        "NSQF-aligned programs",
+        "Employers using skill qualification levels"
+      ],
+      "nextStepAfterResult": "After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in NSQF Certifications depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed NSQF Certifications mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated NSQF Certifications pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official NSQF Certifications website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "B.Voc Admissions",
+      "ITI Admissions",
+      "Polytechnic Entrance Tests",
+      "State Polytechnic Entrance"
+    ],
+    "sources": [
+      {
+        "id": "official-nsqf-certifications",
+        "label": "Official NSQF Certifications page",
+        "name": "Official NSQF Certifications page",
+        "url": "https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for NSQF Certifications; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "nsqf-certifications-purpose",
+        "question": "What is NSQF Certifications used for?",
+        "answer": "National Skills Qualification Framework Aligned Certifications (NSQF Certifications) is a Skill certificate levels examination, admission or professional-selection route associated with Vocational & Skilled Careers. NSQF-aligned certifications organize skill qualifications by competency levels and learning outcomes across vocational sectors. The recorded outcomes include Short-term skilling certificates and Sector Skill Council job-role certifications. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-authority",
+        "question": "Who conducts or governs NSQF Certifications?",
+        "answer": "Official authority for NSQF Certifications is the official authority recorded for NSQF Certifications. Use https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-eligibility",
+        "question": "Who is eligible for NSQF Certifications?",
+        "answer": "Eligibility depends on the qualification level, job role and training provider. Some routes are open after school; others require prior training or work experience. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-subjects",
+        "question": "Which subjects are required for NSQF Certifications?",
+        "answer": "No universal subject list is published in this stable profile because NSQF Certifications subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-age-attempts",
+        "question": "Is there an age limit or attempt limit for NSQF Certifications?",
+        "answer": "Check the current NSQF Certifications notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NSQF Certifications, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-mode",
+        "question": "What is the mode of NSQF Certifications?",
+        "answer": "Training assessment, practical test or certification process The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-pattern",
+        "question": "What is the exam pattern of NSQF Certifications?",
+        "answer": "Assessment may include theory, viva, practical demonstration, workplace assessment or digital testing depending on the qualification pack. The assessment or selection stages recorded here are NSQF Certifications examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-syllabus",
+        "question": "What is the syllabus for NSQF Certifications?",
+        "answer": "The stable syllabus framework currently records Job role competencies, Practical skill tasks, Safety, Employability skills, Trade theory. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-negative-marking",
+        "question": "Does NSQF Certifications have negative marking?",
+        "answer": "Assessment may include theory, viva, practical demonstration, workplace assessment or digital testing depending on the qualification pack. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-selection",
+        "question": "What happens after the NSQF Certifications exam or assessment?",
+        "answer": "NSQF Certifications application and eligibility verification through the official process. NSQF Certifications assessment according to the official pattern. Download admit card and follow exam-day instructions. After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-outcomes",
+        "question": "Which courses, posts or outcomes are available through NSQF Certifications?",
+        "answer": "Short-term skilling certificates; Sector Skill Council job-role certifications; B.Voc or diploma pathways with NSQF alignment; Apprenticeship and employability-linked training Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-accepted-by",
+        "question": "Which institutions or services accept NSQF Certifications?",
+        "answer": "Skill training providers, Sector Skill Councils, NSQF-aligned programs, Employers using skill qualification levels are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-preparation",
+        "question": "How should I prepare for NSQF Certifications?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-after-result",
+        "question": "What should I do after the NSQF Certifications result?",
+        "answer": "After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-alternatives",
+        "question": "What are alternatives or related exams to NSQF Certifications?",
+        "answer": "Related exams in the same broad category include B.Voc Admissions, ITI Admissions, Polytechnic Entrance Tests, State Polytechnic Entrance.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-application-process",
+        "question": "How do I apply for NSQF Certifications?",
+        "answer": "The recorded application route for NSQF Certifications is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-application-documents",
+        "question": "Which documents are required for the NSQF Certifications application?",
+        "answer": "The exact document and upload-specification list for NSQF Certifications belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-application-correction",
+        "question": "Can I correct my NSQF Certifications application after submitting it?",
+        "answer": "A correction facility for NSQF Certifications, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-result-score-rank",
+        "question": "How are the NSQF Certifications result, score or rank used?",
+        "answer": "After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-counselling",
+        "question": "Is counselling or another selection stage required after NSQF Certifications?",
+        "answer": "After the NSQF Certifications result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-exam-day",
+        "question": "What should I carry on the NSQF Certifications exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for NSQF Certifications are current-cycle rules. Follow the current admit card and official exam-day instructions at https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-dates-fees",
+        "question": "Where should I check the latest NSQF Certifications dates and fees?",
+        "answer": "Use https://ncvet.gov.in/national-skills-qualification-framework/nsqf-notification/ for the latest NSQF Certifications notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-eligibility-check",
+        "question": "How can I confirm that I am eligible for NSQF Certifications?",
+        "answer": "Eligibility depends on the qualification level, job role and training provider. Some routes are open after school; others require prior training or work experience. Check the current NSQF Certifications notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NSQF Certifications, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-language-calculator",
+        "question": "Which languages and calculator rules apply to NSQF Certifications?",
+        "answer": "Language availability is not treated as universal in the stable NSQF Certifications profile. Follow the current official exam-day instructions for NSQF Certifications to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      },
+      {
+        "id": "nsqf-certifications-preparation-resources",
+        "question": "Which official preparation resources should I use for NSQF Certifications?",
+        "answer": "For NSQF Certifications, the stable profile recommends: Check the official NSQF Certifications website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-nsqf-certifications"
+        ]
+      }
+    ],
+    "metaDescription": "NSQF Certifications: National Skills Qualification Framework Aligned Certifications (NSQF Certifications) is a Skill certificate levels examination,...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 11,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

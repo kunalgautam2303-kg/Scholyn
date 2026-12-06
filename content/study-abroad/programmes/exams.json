@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "exams",
+    "targetPath": "content/study-abroad/programmes/exams.json",
+    "targetRole": "study abroad exam records",
+    "sourceAvailable": true,
+    "recordCount": 11
+  },
+  "records": [
+    {
+      "id": "ielts",
+      "name": "IELTS",
+      "category": "English",
+      "relatedExamLibraryPath": "/careers/exams.html?search=IELTS",
+      "officialSourceIds": [
+        "ielts-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "toefl",
+      "name": "TOEFL iBT",
+      "category": "English",
+      "relatedExamLibraryPath": "/careers/exams.html?search=TOEFL",
+      "officialSourceIds": [
+        "toefl-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "pte",
+      "name": "PTE Academic",
+      "category": "English",
+      "relatedExamLibraryPath": "/careers/exams.html?search=PTE",
+      "officialSourceIds": [
+        "pte-academic-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo English Test",
+      "category": "English",
+      "relatedExamLibraryPath": "/careers/exams.html?search=Duolingo",
+      "officialSourceIds": [
+        "duolingo-english-test-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "sat",
+      "name": "SAT",
+      "category": "Undergraduate",
+      "relatedExamLibraryPath": "/careers/exams.html?search=SAT",
+      "officialSourceIds": [
+        "sat-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "act",
+      "name": "ACT",
+      "category": "Undergraduate",
+      "relatedExamLibraryPath": "/careers/exams.html?search=ACT",
+      "officialSourceIds": [
+        "act-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "gre",
+      "name": "GRE",
+      "category": "Graduate",
+      "relatedExamLibraryPath": "/careers/exams.html?search=GRE",
+      "officialSourceIds": [
+        "gre-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "gmat",
+      "name": "GMAT",
+      "category": "Graduate",
+      "relatedExamLibraryPath": "/careers/exams.html?search=GMAT",
+      "officialSourceIds": [
+        "gmat-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "mcat",
+      "name": "MCAT",
+      "category": "Specialist",
+      "relatedExamLibraryPath": "/careers/exams.html?search=MCAT",
+      "officialSourceIds": [
+        "mcat-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "ucat",
+      "name": "UCAT",
+      "category": "Specialist",
+      "relatedExamLibraryPath": "/careers/exams.html?search=UCAT",
+      "officialSourceIds": [
+        "ucat-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    },
+    {
+      "id": "lnat",
+      "name": "LNAT",
+      "category": "Specialist",
+      "relatedExamLibraryPath": "/careers/exams.html?search=LNAT",
+      "officialSourceIds": [
+        "lnat-official"
+      ],
+      "sourceLimitedNotice": "Check the official exam provider for registration, identification, fee, dates and score-sending rules, then check the target university for acceptance."
+    }
+  ]
+}

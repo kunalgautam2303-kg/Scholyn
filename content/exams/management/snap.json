@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/snap.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "snap",
+    "name": "SNAP",
+    "fullName": "Symbiosis National Aptitude Test",
+    "authority": {
+      "name": "Official authority for SNAP",
+      "officialWebsite": "https://www.snaptest.org/"
+    },
+    "category": "management",
+    "level": "Postgraduate",
+    "scope": "mixed",
+    "examType": [
+      "management",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.snaptest.org/",
+    "overview": "Symbiosis National Aptitude Test (SNAP) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for SNAP. It is used for MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs. Recorded accepting institutions or services include Business schools; IIMs; Private universities. The selection path includes SNAP application and eligibility verification through the official process. SNAP assessment according to the official pattern. Candidates should use the official SNAP notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Quantitative Aptitude",
+      "Verbal Ability",
+      "Logical Reasoning",
+      "Data Interpretation",
+      "Business Awareness"
+    ],
+    "examPattern": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections.",
+    "admissionOptions": [
+      "MBA / PGDM programs",
+      "BBA or integrated management programs where applicable",
+      "Business analytics or management-specialization programs",
+      "Institute selection through test score, interview and profile"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Business schools",
+      "IIMs",
+      "Private universities",
+      "Management institutes"
+    ],
+    "relatedCareers": [
+      "Business Manager",
+      "Marketing Manager",
+      "Human Resource Manager",
+      "Financial Manager",
+      "Operations Manager",
+      "Business Analyst",
+      "Management Consultant",
+      "Investment Banker",
+      "Entrepreneur",
+      "Product Manager",
+      "Project Manager",
+      "Retail Manager"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current SNAP notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for SNAP, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for SNAP are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the SNAP route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official SNAP notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "SNAP examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Quantitative Aptitude",
+          "note": "See the current official SNAP pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Verbal Ability",
+          "note": "See the current official SNAP pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Logical Reasoning",
+          "note": "See the current official SNAP pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Data Interpretation",
+          "note": "See the current official SNAP pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Business Awareness",
+          "note": "See the current official SNAP pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for SNAP to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Quantitative Aptitude",
+        "topics": [
+          "Use the current official SNAP syllabus for the exact topics under Quantitative Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-snap"
+      },
+      {
+        "subject": "Verbal Ability",
+        "topics": [
+          "Use the current official SNAP syllabus for the exact topics under Verbal Ability."
+        ],
+        "officialSyllabusSourceRef": "official-snap"
+      },
+      {
+        "subject": "Logical Reasoning",
+        "topics": [
+          "Use the current official SNAP syllabus for the exact topics under Logical Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-snap"
+      },
+      {
+        "subject": "Data Interpretation",
+        "topics": [
+          "Use the current official SNAP syllabus for the exact topics under Data Interpretation."
+        ],
+        "officialSyllabusSourceRef": "official-snap"
+      },
+      {
+        "subject": "Business Awareness",
+        "topics": [
+          "Use the current official SNAP syllabus for the exact topics under Business Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-snap"
+      }
+    ],
+    "selectionProcess": [
+      "SNAP application and eligibility verification through the official process.",
+      "SNAP assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MBA / PGDM programs",
+        "BBA or integrated management programs where applicable",
+        "Business analytics or management-specialization programs",
+        "Institute selection through test score, interview and profile"
+      ],
+      "institutionsOrServices": [
+        "Business schools",
+        "IIMs",
+        "Private universities",
+        "Management institutes"
+      ],
+      "nextStepAfterResult": "After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in SNAP depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed SNAP mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated SNAP pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official SNAP website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CAT",
+      "CMAT",
+      "GMAT",
+      "IPMAT",
+      "MAT",
+      "NMAT"
+    ],
+    "sources": [
+      {
+        "id": "official-snap",
+        "label": "Official SNAP page",
+        "name": "Official SNAP page",
+        "url": "https://www.snaptest.org/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for SNAP; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "snap-purpose",
+        "question": "What is SNAP used for?",
+        "answer": "Symbiosis National Aptitude Test (SNAP) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for SNAP. It is used for MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs. Recorded accepting institutions or services include Business schools; IIMs; Private universities. The selection path includes SNAP application and eligibility verification through the official process. SNAP assessment according to the official pattern. Candidates should use the official SNAP notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-authority",
+        "question": "Who conducts or governs SNAP?",
+        "answer": "Official authority for SNAP is the official authority recorded for SNAP. Use https://www.snaptest.org/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-eligibility",
+        "question": "Who is eligible for SNAP?",
+        "answer": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-subjects",
+        "question": "Which subjects are required for SNAP?",
+        "answer": "No universal subject list is published in this stable profile because SNAP subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-age-attempts",
+        "question": "Is there an age limit or attempt limit for SNAP?",
+        "answer": "Check the current SNAP notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for SNAP, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-mode",
+        "question": "What is the mode of SNAP?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-pattern",
+        "question": "What is the exam pattern of SNAP?",
+        "answer": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections. The assessment or selection stages recorded here are SNAP examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-syllabus",
+        "question": "What is the syllabus for SNAP?",
+        "answer": "The stable syllabus framework currently records Quantitative Aptitude, Verbal Ability, Logical Reasoning, Data Interpretation, Business Awareness. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-negative-marking",
+        "question": "Does SNAP have negative marking?",
+        "answer": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-selection",
+        "question": "What happens after the SNAP exam or assessment?",
+        "answer": "SNAP application and eligibility verification through the official process. SNAP assessment according to the official pattern. Download admit card and follow exam-day instructions. After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-outcomes",
+        "question": "Which courses, posts or outcomes are available through SNAP?",
+        "answer": "MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs; Institute selection through test score, interview and profile Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-accepted-by",
+        "question": "Which institutions or services accept SNAP?",
+        "answer": "Business schools, IIMs, Private universities, Management institutes are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-preparation",
+        "question": "How should I prepare for SNAP?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-after-result",
+        "question": "What should I do after the SNAP result?",
+        "answer": "After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-alternatives",
+        "question": "What are alternatives or related exams to SNAP?",
+        "answer": "Related exams in the same broad category include CAT, CMAT, GMAT, IPMAT, MAT.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-application-process",
+        "question": "How do I apply for SNAP?",
+        "answer": "The recorded application route for SNAP is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-application-documents",
+        "question": "Which documents are required for the SNAP application?",
+        "answer": "The exact document and upload-specification list for SNAP belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.snaptest.org/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-application-correction",
+        "question": "Can I correct my SNAP application after submitting it?",
+        "answer": "A correction facility for SNAP, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.snaptest.org/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-result-score-rank",
+        "question": "How are the SNAP result, score or rank used?",
+        "answer": "After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-counselling",
+        "question": "Is counselling or another selection stage required after SNAP?",
+        "answer": "After the SNAP result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-exam-day",
+        "question": "What should I carry on the SNAP exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for SNAP are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.snaptest.org/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-dates-fees",
+        "question": "Where should I check the latest SNAP dates and fees?",
+        "answer": "Use https://www.snaptest.org/ for the latest SNAP notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-eligibility-check",
+        "question": "How can I confirm that I am eligible for SNAP?",
+        "answer": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams. Check the current SNAP notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for SNAP, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-language-calculator",
+        "question": "Which languages and calculator rules apply to SNAP?",
+        "answer": "Language availability is not treated as universal in the stable SNAP profile. Follow the current official exam-day instructions for SNAP to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      },
+      {
+        "id": "snap-preparation-resources",
+        "question": "Which official preparation resources should I use for SNAP?",
+        "answer": "For SNAP, the stable profile recommends: Check the official SNAP website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-snap"
+        ]
+      }
+    ],
+    "metaDescription": "SNAP: Symbiosis National Aptitude Test (SNAP) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Official...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

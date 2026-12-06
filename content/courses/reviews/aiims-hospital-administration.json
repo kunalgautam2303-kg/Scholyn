@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "courseId": "md-hospital-administration",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-22",
+      "reviewedAt": "2026-10-22",
+      "nextReviewAt": "2027-01-22",
+      "exampleLabel": "AIIMS New Delhi Hospital Administration residency / January 2027 admission example",
+      "evidenceScope": "AIIMS New Delhi's own Hospital Administration education page establishes the exact MD, teaching areas, supervised hospital operations and three-year residency. The individual NMC specialty curriculum adds management competencies and assessed case-study/logbook work. January 2027 INI-CET Parts A/B and the tentative open-seat list were read separately for entry and the actual New Delhi offering. This is not universal national eligibility, a guarantee of a vacancy or equivalence with an MBA/MHA. An unrelated skin-disease sentence in the NMC document's affective-domain text is not used as hospital-administration curriculum evidence.",
+      "institution": {
+        "name": "All India Institute of Medical Sciences, New Delhi",
+        "programmeSourceId": "department",
+        "publicStatusEvidence": "AIIMS publishes its statutory Act, Rules and Regulations; the January 2027 official INI-CET Part A identifies AIIMS New Delhi among the participating Institutes of National Importance.",
+        "publicStatusSource": "https://www.aiims.edu/index.php/en/about-us/2019-02-06-05-53-15/aiims-act-rules-regulations",
+        "scope": "The directly taught AIIMS New Delhi MD Hospital Administration, corroborated by the current tentative open-seat list. Other AIIMS, sponsored categories and final seat availability require their own checks."
+      },
+      "missingEvidence": [],
+      "sourcesChecked": [
+        {
+          "id": "department",
+          "name": "AIIMS New Delhi - Hospital Administration education",
+          "url": "https://www.aiims.edu/index.php/en/hos_ad_edu",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-22",
+          "scope": "Education, three-year residency, academic curriculum, supervised control-room/hospital duties, research and admission sections read. The page explicitly names MD Hospital Administration and INI-CET; its senior alumni roles are not adopted as guaranteed graduate outcomes.",
+          "claims": ["qualification", "duration", "curriculum", "practicalTraining", "institutionOffering", "entranceExams", "careerRoutes"]
+        },
+        {
+          "id": "curriculum",
+          "name": "NMC - MD Hospital Administration competency curriculum",
+          "url": "https://nmc.org.in/storage/new/MD-Hosp-admn.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-22",
+          "scope": "39-page specialty PDF linked by NMC. Pages 1-5 read for management, resource, hospital-planning and clinical/non-clinical-service competencies; pages 30-31 for illustrative case-study settings, logbook and administrative attachments. The stray dermatology sentence on page 5 is not relied upon. The acronym MHA used in this PDF does not establish equivalence with any separately titled master's degree.",
+          "claims": ["qualification", "curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "admissions",
+          "name": "AIIMS Exams - INI-CET January 2027 prospectus and tentative seats",
+          "url": "https://aiimsexams.ac.in/prospectus/6aaab710c7a01ed08da4242d",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-22",
+          "scope": "Actual linked PDFs read: Part A pages 1, 3 and 5-7 explicitly include MD Hospital Administration, MBBS, compulsory internship, aggregate/category and sponsored/foreign conditions; AIIMS Part B pages 4-7 cover entry, three-year residency and assessment/research. Tentative open-seat PDF page 1 names Hospital Administration at AIIMS New Delhi. Stable index retained because download links are signed/expiring; tentative figures are not published as permanent intake.",
+          "claims": ["eligibility", "duration", "entranceExams", "institutionOffering", "research assessment", "current tentative programme"]
+        },
+        {
+          "id": "public-status",
+          "name": "AIIMS New Delhi - Act, Rules and Regulations",
+          "url": "https://www.aiims.edu/index.php/en/about-us/2019-02-06-05-53-15/aiims-act-rules-regulations",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-22",
+          "scope": "Official statutory-document index inspected. Used for the named public institute's statutory identity, not evidence of a particular course's curriculum or vacancies.",
+          "claims": ["public institution identity"]
+        },
+        {
+          "id": "school-route",
+          "name": "NTA - NEET UG 2026 Information Bulletin",
+          "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/20260208939209382.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-22",
+          "scope": "124-page bulletin; qualifying-examination codes on PDF pages 31-32 read for Physics, Chemistry, Biology/Biotechnology and English in the earlier medical-entry pathway. This is not the MD entrance examination.",
+          "claims": ["schoolPathway", "biologyRequirement", "earlier MBBS subject route"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["department", "curriculum"],
+        "curriculum": ["department", "curriculum"],
+        "eligibility": ["admissions"],
+        "duration": ["department", "admissions"],
+        "practicalTraining": ["department", "curriculum", "admissions"],
+        "entranceExams": ["department", "admissions"],
+        "institutionOffering": ["department", "admissions"],
+        "careerRoutes": ["department", "curriculum"],
+        "schoolPathway": ["school-route"]
+      },
+      "fields": {
+        "overview": "MD Hospital Administration develops a medically trained approach to organising hospital services: how patients, staff, supplies, information and facilities work together. The AIIMS New Delhi residency connects management study with supervised operational responsibility, quality improvement and research. It is a medical postgraduate award, not a direct school-entry business degree.",
+        "eligibility": "For the reviewed January 2027 AIIMS route, applicants need a recognised MBBS and twelve months of compulsory rotating internship completed by the specified session cutoff, plus the applicable aggregate/category, documentation and selection conditions in INI-CET Parts A and B. Indian graduates use the stated 55% aggregate requirement, or 50% for SC/ST; other categories and foreign-graduate cases have their own provisions. A BBA, MBA, nursing degree or general health-management diploma does not replace this MBBS requirement. Sponsored applicants also have separate employment and sponsorship conditions.",
+        "duration": "AIIMS New Delhi describes a three-year MD Hospital Administration residency. Hospital postings, administrative work, assessment and research belong within that programme; the three years do not guarantee a senior management appointment afterward.",
+        "subjects": [
+          "General management, organisational behaviour and human-resource decisions",
+          "Hospital finance, accounting, procurement and materials management",
+          "Planning hospital buildings, clinical areas and support services",
+          "Quality systems, patient safety, accreditation and service evaluation",
+          "Hospital information systems, disaster preparedness and healthcare laws",
+          "Health systems, economics, research methods and biostatistics"
+        ],
+        "practicalTraining": "AIIMS describes residents working as supervised duty officers in the hospital control room, coordinating services including after-office hours. Case studies can examine patient flow, stores, records, support services, complaints or resource use; the NMC list is illustrative rather than a promise of every attachment. Postings, presentations, a signed logbook and supervised research develop evidence-based administrative judgement. A training assignment does not give a resident unrestricted spending, staffing or clinical authority.",
+        "fitGuidance": "Consider whether you want to improve how care is organised as well as understand individual patients. Try analysing a harmless fictional queue, stock shortage or communication failure: what evidence is missing, whose work is affected and how would you check whether a change helped? Comfort with teamwork, uncertainty and accountable decisions matters.",
+        "reconsiderGuidance": "Do not choose the course on the assumption that management means predictable office hours or immediate executive status. Ask about control-room duties, conflict resolution, hospital postings and research. Compare a clinical specialty if sustained diagnosis and treatment is your main aim, or a separately verified management degree if you do not intend the MBBS route.",
+        "mathematicsRequirement": "School Mathematics is not the specific admission gate for this MD: MBBS and the current postgraduate conditions are. Quantitative confidence is nevertheless useful for service statistics, budgets, inventory, capacity and research. Distinguish learning these skills from assuming that a commerce or mathematics qualification substitutes for medical entry.",
+        "biologyRequirement": "Biology/Biotechnology, with Physics, Chemistry and English under the relevant current code, concerns the earlier MBBS pathway. This MD follows medical graduation and internship. School Biology or a general life-science degree alone does not permit direct admission to AIIMS Hospital Administration.",
+        "schoolPathway": {
+          "afterClass10": [
+            "Map the MBBS school-subject and entrance pathway with a counselor before planning this later medical postgraduate award.",
+            "Explore teamwork, data interpretation and service organisation using fictional or public aggregate information, never real patient records."
+          ],
+          "class11And12Subjects": [
+            "For the earlier MBBS route, verify Physics, Chemistry, Biology/Biotechnology and English against the active NEET-UG qualifying code; practise clear writing and basic quantitative reasoning."
+          ],
+          "afterClass12Routes": [
+            "Complete the recognised MBBS pathway, internship and applicable medical requirements, then pursue the exact MD through the relevant INI-CET session and institutional allocation process."
+          ]
+        },
+        "entranceExams": [
+          "INI-CET for the reviewed AIIMS New Delhi MD Hospital Administration route. NEET-UG is the earlier MBBS examination; another institute's NEET-PG route must not be substituted for this AIIMS example."
+        ],
+        "admissionProcess": [
+          "Read the active INI-CET Part A and AIIMS Part B, checking MBBS recognition, aggregate, internship deadline, category and any sponsorship requirements.",
+          "Complete the examination and applicable seat-choice/allocation process for MD Hospital Administration at AIIMS New Delhi; a tentative listing is not a guaranteed vacancy or allotment.",
+          "Before accepting, confirm reporting documents, residency duties, assessment, research supervision and the current institutional conditions."
+        ],
+        "collegesOffering": [
+          "All India Institute of Medical Sciences, New Delhi directly teaches the three-year MD Hospital Administration. Its own education page and January 2027 tentative INI-CET open-seat listing independently establish this exact public example."
+        ],
+        "skills": [
+          "Mapping patient and information flows without exposing confidential records",
+          "Using service data to identify bottlenecks and evaluate changes",
+          "Coordinating clinical, nursing, engineering and support teams",
+          "Reasoning about resource priorities, quality and patient safety",
+          "Writing accountable administrative reports and research findings"
+        ],
+        "specialisationGuidance": "Use supervised projects to compare quality and safety, hospital operations, planning, information systems or health-services research. These are study directions within the MD, not independently awarded specialist credentials. Verify the actual duties and professional requirements of any later role rather than equating a module with authority to run a service.",
+        "careerOptions": [
+          "Hospital administration, operations or quality-improvement posts where the employer accepts the qualification and the candidate meets experience and selection requirements",
+          "Health-services research, policy-support or academic work with the relevant project, research and appointment requirements"
+        ],
+        "higherStudies": [
+          "Investigate AIIMS's separately offered PhD work in Hospital Administration or related health-systems research; verify current eligibility, supervision and selection rather than assuming an automatic place.",
+          "Compare structured further study in health economics, informatics or quality research only after checking the exact programme's accepted qualifications and award status."
+        ],
+        "futureScope": "The training can support work on service reliability, responsible resource use, quality and care coordination. Progress depends on competence, experience, recruitment and the organisation's needs. Senior alumni job titles do not establish an immediate graduate entitlement to become a superintendent, chief executive or policy leader.",
+        "alternatives": [
+          "MD Community Medicine for a stronger population-health, prevention and community-service focus, with its own verified admission and curriculum",
+          "A separately researched MHA or MBA healthcare-management programme when comparing non-MD routes; titles, accepted prior degrees and professional scope are not automatically equivalent"
+        ],
+        "counselorPrompts": [
+          "Do I enjoy improving a care process as much as solving an individual clinical problem?",
+          "What control-room, hospital-posting and after-hours duties will I actually undertake?",
+          "How are resource decisions supervised, documented and assessed during residency?",
+          "Which service question could I investigate without compromising patient confidentiality?",
+          "Am I choosing the MD itself rather than assuming an immediate senior executive job?"
+        ],
+        "regulation": "The reviewed award is AIIMS New Delhi's medical MD Hospital Administration, with INI-CET and institute-specific conditions checked for January 2027. The NMC specialty curriculum informs described competencies but does not replace AIIMS's admission or assessment rules. The NMC PDF's MHA abbreviation is not proof of equivalence with every separately titled MHA/MBA; clinical, managerial and facility permissions remain role- and institution-specific.",
+        "faqs": [
+          {"question":"Can I enter this MD after Class 12 or BBA?","answer":"No. The reviewed AIIMS route requires recognised MBBS and the applicable internship, aggregate and postgraduate selection conditions; a business degree does not replace them."},
+          {"question":"Is this the same award as every MHA or healthcare MBA?","answer":"No equivalence is established. Check the exact qualification, prior-degree rules, curriculum and professional scope instead of treating a similar abbreviation as proof."},
+          {"question":"Which entrance examination applies to AIIMS New Delhi?","answer":"The checked departmental page and January 2027 prospectus specify INI-CET for MD Hospital Administration, not a generic management entrance or the earlier NEET-UG."},
+          {"question":"How long is the reviewed residency?","answer":"AIIMS describes three years combining academic study, hospital duties, postings, assessment and research. That duration does not include a guaranteed senior appointment."},
+          {"question":"What practical responsibility goes beyond classroom management?","answer":"The department describes supervised hospital control-room duty and coordination of services, including after-office hours, alongside postings and case-based work."},
+          {"question":"Does training include finance and supplies?","answer":"Yes. Finance, accounting and materials management connect resource decisions with hospital services; trainees still work within authorised institutional responsibilities."},
+          {"question":"Is it necessarily a fixed office-hours course?","answer":"No. AIIMS explicitly describes round-the-clock control-room duties. Ask the department about its actual rota, supervision and how responsibilities change during training."},
+          {"question":"Does studying hospital planning make me an architect?","answer":"No. Planning competencies concern the hospital's service needs and coordination with relevant professionals, not a separately awarded architecture qualification or unrestricted building-design authority."},
+          {"question":"Are all suggested case-study departments compulsory rotations?","answer":"Not on that evidence alone. NMC labels its case-study list illustrative; confirm the actual institute's posting plan, learning objectives and assessment."},
+          {"question":"How is research relevant to administration?","answer":"A service change needs evidence: residents learn methods and biostatistics, investigate a defined question and document findings with appropriate supervision and confidentiality."},
+          {"question":"Does the current tentative listing guarantee a seat?","answer":"No. It corroborates the named programme for the checked session; final availability, eligibility, examination performance, choices and allocation still determine admission."},
+          {"question":"Will I immediately become a hospital superintendent or CEO?","answer":"No. Those roles require their own experience, competence and recruitment conditions. Senior alumni examples are not a guaranteed first job for every MD graduate."}
+        ]
+      }
+    }
+  ]
+}

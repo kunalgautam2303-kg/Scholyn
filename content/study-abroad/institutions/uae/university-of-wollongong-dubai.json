@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/uae/university-of-wollongong-dubai.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "university-of-wollongong-dubai",
+    "officialName": "University of Wollongong Dubai",
+    "countryId": "uae",
+    "city": "Dubai",
+    "type": "International branch campus",
+    "officialWebsite": "https://www.uowdubai.ac.ae/",
+    "internationalAdmissionsUrl": "https://www.uowdubai.ac.ae/apply-now",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Business",
+      "Engineering",
+      "Computer Science",
+      "Data Science",
+      "Finance"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on University of Wollongong Dubai official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Bachelor of Computer Science: Artificial Intelligence and Big Data. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Bachelor of Computer Science: Artificial Intelligence and Big Data: Yearly fees AED 63,449 / USD 17,289, VAT 5% inclusive.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "uowd-computer-science-ai-big-data-2026"
+    ]
+  }
+}

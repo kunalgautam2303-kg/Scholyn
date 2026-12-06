@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/finance-banking.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/finance-banking.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "finance-banking",
+    "name": "Finance & Banking",
+    "icon": "🏦",
+    "description": "Banking, investment, wealth, financial planning and markets careers.",
+    "file": "finance-banking.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

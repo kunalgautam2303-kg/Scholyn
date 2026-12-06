@@ -1,0 +1,164 @@
+{
+  "status": "active",
+  "version": "2026-07-08",
+  "purpose": "Source map for building Scholyn's all-India college, university and institute registry. Use this as the ingestion order before publishing public pages.",
+  "publicationRule": "Do not publish an institution page only because it appears in this registry. Publish only after course, admission, fee, location, approval/accreditation and official links pass the content completeness gate.",
+  "primarySources": [
+    {
+      "sourceName": "AISHE",
+      "authority": "Ministry of Education, Government of India",
+      "coverage": "National higher-education institution registry and AISHE codes",
+      "useFor": ["institution identity", "state", "district", "institution category", "AISHE code", "operational registry base"],
+      "officialUrl": "https://aishe.gov.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "UGC",
+      "authority": "University Grants Commission",
+      "coverage": "Central, state, private, deemed-to-be and other recognised universities",
+      "useFor": ["university recognition", "university type", "official university status", "fake university exclusion"],
+      "officialUrl": "https://www.ugc.gov.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "AICTE",
+      "authority": "All India Council for Technical Education",
+      "coverage": "Technical, management, engineering, architecture/planning-linked and allied AICTE-approved institutions",
+      "useFor": ["approval status", "approved intake", "course approval", "closed/unapproved institute filtering"],
+      "officialUrl": "https://www.aicte-india.org/",
+      "dashboardUrl": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php",
+      "priority": 1
+    },
+    {
+      "sourceName": "NMC",
+      "authority": "National Medical Commission",
+      "coverage": "Medical colleges and recognised medical qualifications",
+      "useFor": ["medical college recognition", "MBBS and PG course recognition", "seat and course verification where published"],
+      "officialUrl": "https://www.nmc.org.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "BCI",
+      "authority": "Bar Council of India",
+      "coverage": "Approved law colleges and legal education institutions",
+      "useFor": ["law programme approval", "institution approval", "legal education recognition"],
+      "officialUrl": "https://www.barcouncilofindia.org/",
+      "priority": 1
+    },
+    {
+      "sourceName": "PCI",
+      "authority": "Pharmacy Council of India",
+      "coverage": "Approved pharmacy institutions and programmes",
+      "useFor": ["pharmacy approval", "course recognition", "intake where available"],
+      "officialUrl": "https://www.pci.nic.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "INC",
+      "authority": "Indian Nursing Council",
+      "coverage": "Nursing education institutions and approvals",
+      "useFor": ["nursing college approval", "programme recognition", "state nursing council cross-check"],
+      "officialUrl": "https://www.indiannursingcouncil.org/",
+      "priority": 1
+    },
+    {
+      "sourceName": "DCI",
+      "authority": "Dental Council of India",
+      "coverage": "Dental colleges and recognised dental programmes",
+      "useFor": ["BDS/MDS recognition", "dental institution approval"],
+      "officialUrl": "https://dciindia.gov.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "COA",
+      "authority": "Council of Architecture",
+      "coverage": "Architecture institutions and B.Arch/M.Arch approval context",
+      "useFor": ["architecture institution approval", "architecture course verification"],
+      "officialUrl": "https://www.coa.gov.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "NCTE",
+      "authority": "National Council for Teacher Education",
+      "coverage": "Teacher education institutions and programmes",
+      "useFor": ["B.Ed/M.Ed/D.El.Ed approval", "teacher education institution recognition"],
+      "officialUrl": "https://ncte.gov.in/",
+      "priority": 1
+    },
+    {
+      "sourceName": "ICAR Education",
+      "authority": "Indian Council of Agricultural Research",
+      "coverage": "Agricultural universities, colleges and agricultural education sources",
+      "useFor": ["agriculture education institution context", "course and admission source cross-check"],
+      "officialUrl": "https://icar.org.in/",
+      "priority": 2
+    },
+    {
+      "sourceName": "NAAC",
+      "authority": "National Assessment and Accreditation Council",
+      "coverage": "Accreditation status and grades where applicable",
+      "useFor": ["accreditation verification", "grade", "cycle and validity"],
+      "officialUrl": "https://www.naac.gov.in/",
+      "priority": 2
+    },
+    {
+      "sourceName": "NBA",
+      "authority": "National Board of Accreditation",
+      "coverage": "Programme-level accreditation where applicable",
+      "useFor": ["programme accreditation", "validity period"],
+      "officialUrl": "https://www.nbaind.org/",
+      "priority": 2
+    },
+    {
+      "sourceName": "NIRF",
+      "authority": "Ministry of Education, Government of India",
+      "coverage": "Ranking and public disclosure data where institution participates",
+      "useFor": ["ranking context", "placement/research/context where visible in NIRF data"],
+      "officialUrl": "https://www.nirfindia.org/",
+      "priority": 2
+    }
+  ],
+  "institutionGroupsToCover": [
+    "Central universities",
+    "State universities",
+    "Private universities",
+    "Deemed-to-be universities",
+    "Open universities",
+    "Institutes of National Importance",
+    "IITs",
+    "NITs",
+    "IIITs",
+    "IIMs",
+    "IISERs",
+    "AIIMS",
+    "NIDs",
+    "NIFTs",
+    "FDDIs",
+    "AICTE-approved engineering colleges",
+    "Polytechnic colleges",
+    "Management institutes",
+    "Medical colleges",
+    "Dental colleges",
+    "Nursing colleges",
+    "Pharmacy colleges",
+    "Law colleges",
+    "Architecture colleges",
+    "Agriculture universities and colleges",
+    "Teacher education colleges",
+    "Hotel management institutes",
+    "Design institutes",
+    "Fine arts and performing arts institutes",
+    "Affiliated government colleges",
+    "Affiliated aided colleges",
+    "Affiliated private colleges",
+    "Autonomous colleges"
+  ],
+  "recordStatuses": {
+    "registry-only": "Institution identity exists, not publishable.",
+    "source-limited": "Official identity source exists, but course/admission/fee data is incomplete.",
+    "needs-official-course-verification": "Course source missing or incomplete.",
+    "needs-official-fee-verification": "Fee source missing or incomplete.",
+    "needs-placement-source": "Placement claims not source-backed.",
+    "approved": "Page can be considered for sitemap if all gate checks pass."
+  }
+}

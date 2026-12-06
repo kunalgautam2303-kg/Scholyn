@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/life-science-environment.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/medicine/life-science-environment.json",
+    "targetRole": "medicine career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "life-science-environment",
+    "name": "Life Science & Environment",
+    "icon": "🧬",
+    "description": "Biology, ecology, environmental science and life science careers.",
+    "file": "life-science-environment.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

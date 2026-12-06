@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "college-library-deep-official-source-enrichment-pack-24",
+    "family": "architecturePriorityQueue",
+    "batch": 2050,
+    "lastReviewed": "2026-08-13",
+    "nextReviewAt": "2027-02-13",
+    "recordCount": 2,
+    "scope": "Deep official-source review for the next architecture college-library queue records using institution-owned programme, admission, fee, scholarship, placement, hostel, library, campus, accreditation and contact pages plus official admission-authority/regulator links where needed."
+  },
+  "universities": [
+    {
+      "id": "pp-savani-school-of-architecture",
+      "name": "P.P. Savani School of Architecture",
+      "aliases": [
+        "PPSU School of Architecture",
+        "P P Savani School of Architecture",
+        "PPSU School of Architecture and Planning"
+      ],
+      "type": "Architecture Institution",
+      "category": "COA Architecture Institution",
+      "city": "Surat",
+      "state": "Gujarat",
+      "country": "India",
+      "officialWebsite": "https://www.ppsu.ac.in/school-of-architecture-and-planning/",
+      "officialWebsiteLabel": "PPSU School of Architecture and Planning official page",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-and-current-fee-page",
+      "summary": "P P Savani University's School of Architecture and Planning publishes a B.Arch programme page with NATA/equivalent eligibility, 5-year duration, course structure, JACPC architecture admission route and academic-edge facilities. The official 2026-27 PPSU fee page lists current architecture and planning fee rows for B.Arch and M.Plan, hostel fees, scholarships and contact routes; the official placement page publishes Training and Placement Cell sections, placement-team contacts and a campus placement tracker marked as coming soon.",
+      "aisheCode": "C-60425",
+      "coaInstitutionCode": "GJ34",
+      "affiliatingUniversity": "P.P. Savani University",
+      "sourceUrl": "https://www.ppsu.ac.in/school-of-architecture-and-planning/",
+      "sourceLabel": "PPSU School of Architecture and Planning official page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Architecture (B.Arch.)",
+          "level": "Undergraduate",
+          "stream": "Architecture",
+          "duration": "5 years",
+          "approvedIntake": "Source conflict recorded: the school page lists 40 seats, while the current 2026-27 fee page lists 20 seats.",
+          "eligibility": "Qualified through recognized aptitude test in Architecture such as NATA or equivalent, plus 10+2 with Physics, Chemistry and Mathematics with required aggregate marks, or 10+3 diploma with Mathematics and required aggregate marks. No direct lateral admission is allowed.",
+          "entranceExams": [
+            "NATA",
+            "Equivalent recognized architecture aptitude test",
+            "JACPC architecture admission route"
+          ],
+          "sourceUrl": "https://www.ppsu.ac.in/school-of-architecture-and-planning/"
+        },
+        {
+          "name": "Master of Urban Planning (M.Plan)",
+          "level": "Postgraduate",
+          "stream": "Planning",
+          "duration": "2 years",
+          "approvedIntake": "20 seats",
+          "eligibility": "The reviewed current fee page publishes duration, intake and fee; a current eligibility row was not separately published in the reviewed source set.",
+          "sourceUrl": "https://www.ppsu.ac.in/pp-savani-university-fees-structure-2026-2027"
+        }
+      ],
+      "streams": [
+        "Architecture",
+        "Planning",
+        "Design",
+        "Urban Planning"
+      ],
+      "admissionsWebsite": "https://www.ppsu.ac.in/school-of-architecture-and-planning/",
+      "admissionsWebsiteLabel": "PPSU official architecture admissions page",
+      "admissionProcess": "PPSU states that admissions for the architecture course are administered by the Joint Admission Committee for Professional Courses, L.D. College of Engineering, Ahmedabad. The school page states B.Arch eligibility through NATA or equivalent and the required 10+2 PCM or 10+3 diploma-with-Mathematics routes.",
+      "entranceExams": [
+        "NATA",
+        "Equivalent recognized architecture aptitude test",
+        "JACPC architecture counselling"
+      ],
+      "feeSource": "https://www.ppsu.ac.in/pp-savani-university-fees-structure-2026-2027",
+      "admissionProfile": {
+        "selectionProcess": "B.Arch admission follows the architecture admission route administered by JACPC, L.D. College of Engineering, Ahmedabad, with NATA/equivalent aptitude-test eligibility and the qualifying-exam routes published by PPSU.",
+        "eligibility": [
+          "B.Arch: recognized architecture aptitude test such as NATA or equivalent.",
+          "B.Arch: 10+2 PCM with at least 50% aggregate in PCM and at least 50% aggregate in the 10+2 examination, or 10+3 diploma with Mathematics and at least 50% aggregate.",
+          "B.Arch: no direct lateral admission is allowed at another year or stage.",
+          "M.Plan: current reviewed fee page confirms active programme, duration and intake; current eligibility row was not found on reviewed official pages."
+        ],
+        "feeStructure": {
+          "title": "PPSU Architecture and Planning official fees 2026-27",
+          "note": "The official PPSU 2026-27 fee page is used for current fee values. The B.Arch school page lists intake 40, while the current fee page lists intake 20; both values are retained as a source conflict instead of being collapsed.",
+          "items": [
+            {
+              "program": "Bachelor of Architecture (B.Arch.)",
+              "amount": "INR 57,850",
+              "frequency": "Per semester",
+              "note": "Official 2026-27 fee page lists intake 20 and duration 5 years."
+            },
+            {
+              "program": "Master of Urban Planning (M.Plan)",
+              "amount": "INR 47,250",
+              "frequency": "Per semester",
+              "note": "Official 2026-27 fee page lists intake 20 and duration 2 years."
+            },
+            {
+              "program": "Hostel - Non-AC 4 sharing with common washroom",
+              "amount": "INR 95,000",
+              "frequency": "Academic year 2026-27",
+              "note": "Lowest listed PPSU hostel-fee row on the official 2026-27 fee page."
+            },
+            {
+              "program": "Hostel - AC 3 sharing",
+              "amount": "INR 1,50,000",
+              "frequency": "Academic year 2026-27",
+              "note": "Highest listed PPSU hostel-fee row on the official 2026-27 fee page."
+            },
+            {
+              "program": "Hostel security deposit",
+              "amount": "INR 10,000",
+              "frequency": "One time"
+            },
+            {
+              "program": "Medical insurance policy",
+              "amount": "INR 1,000",
+              "frequency": "As listed on official 2026-27 fee page"
+            }
+          ],
+          "sourceUrl": "https://www.ppsu.ac.in/pp-savani-university-fees-structure-2026-2027"
+        }
+      },
+      "scholarships": [
+        "Official PPSU scholarship page lists Post Metric Scholarship (PMS), Pragati Scholarship (PS), Food Bill Assistance (FBA), Bihar Post Matric Scholarship and Digital Gujarat Scholarships.",
+        "Official PPSU scholarship page lists the KP Group and P P Savani University Urjanoor Scholarship.",
+        "PPSU contact/navigation pages publish Financial Need Based Scholarship and Scholarship Form for Meritorious Students links."
+      ],
+      "facilities": [
+        "Architecture page describes an extensive workshop and studio environment called Concept to Reality (C2R).",
+        "C2R is described as providing access to traditional woodwork, metalwork, CNC machining, advanced computing and materials testing.",
+        "Official library page states a 10,000 sq-ft university library with reading capacity for 300 readers, automated KOHA services, Web-OPAC, bar-coded books and membership cards.",
+        "Official library collection table lists School of Architecture holdings and architecture journals.",
+        "Official hostel page describes spacious furnished rooms, attached bathroom/toilet, water purifier and cooler access, AC and non-AC rooms, 24-hour security and CCTV.",
+        "Official hostel page describes common areas, gymnasium, canteen and dining facilities."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "PPSU publishes hostel facilities with AC and non-AC room options, security and CCTV, common areas, gymnasium, canteen and dining, plus 2026-27 hostel-fee rows on the official fee page.",
+        "sourceUrl": "https://www.ppsu.ac.in/hostel-facilities-fees-admission-procedure-events-and-more"
+      },
+      "placement": {
+        "summary": "PPSU publishes an official Training and Placement Cell page with mission and vision, process and policies, placement news, placement team, placement records, TPC activities, industry-academy relations, leading recruiters and placement-glimpse sections. The same page lists the campus placement tracker as coming soon, so no architecture-specific placement rate, salary table or audited outcome metric is promoted in this pack.",
+        "sourceUrl": "https://www.ppsu.ac.in/placements/"
+      },
+      "contact": {
+        "address": "P P Savani University Campus, NH48, GETCO, Near Biltech, Dhamdod Village, Mangrol, Kosamba, Surat 394125, Gujarat",
+        "phone": "+91-7778879189; +91-9825701305; +91-9033214811",
+        "email": "admission@ppsu.ac.in; info@ppsu.ac.in; tpc@ppsu.ac.in",
+        "additionalAddress": "Surat Vesu Campus: PPSU NIC, Rivoli Heights, Opp. Florence Apartments, Besides Rajhans Cinema, Vesu, Surat 395007",
+        "sourceUrl": "https://www.ppsu.ac.in/contactUs"
+      },
+      "accreditation": [
+        "PPSU official about/home pages state that P P Savani University is NAAC A+ accredited.",
+        "Existing official COA directory identity for the school records COA institution code GJ34; current B.Arch admission is administered through the official JACPC architecture route."
+      ],
+      "socialLinks": [
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/ppsuni"
+        },
+        {
+          "platform": "Twitter",
+          "url": "https://twitter.com/ppsavaniuni"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/ppsavaniuniversity/"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/ppsavaniuniversityofficial"
+        }
+      ],
+      "officialLinks": [
+        {
+          "name": "PPSU official architecture programme and admission page",
+          "url": "https://www.ppsu.ac.in/school-of-architecture-and-planning/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "JACPC official architecture admission authority",
+          "url": "https://jacpcldce.ac.in/Archi.asp",
+          "sourceType": "official_authority"
+        },
+        {
+          "name": "PPSU official fee page 2026-27",
+          "url": "https://www.ppsu.ac.in/pp-savani-university-fees-structure-2026-2027",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "PPSU official scholarship and financial aid page 2026-27",
+          "url": "https://www.ppsu.ac.in/all-types-of-scholarships-for-academic-year-2025-2026",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "PPSU official Training and Placement Cell page",
+          "url": "https://www.ppsu.ac.in/placements/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "PPSU official hostel facilities and fee page",
+          "url": "https://www.ppsu.ac.in/hostel-facilities-fees-admission-procedure-events-and-more",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "PPSU official library facilities page",
+          "url": "https://www.ppsu.ac.in/library/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "PPSU official contact page",
+          "url": "https://www.ppsu.ac.in/contactUs",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "COA official UG approved institution directory 2026",
+          "url": "https://ecoa.in/academic/public/Approved-Institution-UG-2026",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "B.Arch intake conflict is recorded: the school page lists 40 seats, while the current 2026-27 PPSU fee page lists 20 seats.",
+        "No architecture-specific audited placement rate, salary table or graduate-outcome metric was found; the official placement page's campus placement tracker is marked coming soon.",
+        "No official ranking position for the school was promoted in this pack."
+      ],
+      "fieldNotes": {
+        "programs": "B.Arch details come from the school page; M.Plan duration/intake comes from the current official fee page.",
+        "admissions": "Architecture admission is explicitly routed through JACPC, L.D. College of Engineering, Ahmedabad.",
+        "fees": "Current architecture, planning and hostel fee values are copied only from the official PPSU 2026-27 fee page.",
+        "scholarships": "Scholarship names come from the official PPSU scholarship page and official contact/navigation scholarship-form links.",
+        "accreditation": "NAAC A+ is stated on PPSU official pages; COA identity is retained from the official COA directory boundary.",
+        "rankings": "No official ranking position is published for the school in this pack.",
+        "placements": "Placement publication is limited to the official Training and Placement Cell page; no architecture-specific metric is promoted.",
+        "facilities": "Facilities come from the school, library and hostel pages.",
+        "hostels": "Hostel availability and fees come from the official hostel and fee pages."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-13",
+      "lastReviewed": "2026-08-13",
+      "nextReviewAt": "2027-02-13",
+      "indexable": true
+    },
+    {
+      "id": "papni-school-of-architecture",
+      "name": "Papni School of Architecture",
+      "aliases": [
+        "PAPNI SCHOOL OF ARCHITECTURE",
+        "PISA Papni School of Architecture",
+        "PISA"
+      ],
+      "type": "Architecture Institution",
+      "category": "COA Architecture Institution",
+      "city": "Kancheepuram",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "officialWebsite": "https://papniarch.ac.in/",
+      "officialWebsiteLabel": "Papni School of Architecture official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-and-accreditation-page",
+      "summary": "Papni School of Architecture is a standalone architecture college near Sriperumbudur. The official site states affiliation to Anna University, Chennai, certification/approval by the Council of Architecture, TNEA code 1530, B.Arch as a 5-year/10-semester programme, NATA 2026/TNEA admission route, campus facilities, contact information and source-limited fee, scholarship and placement boundaries where no institution-specific official table or outcome report was found.",
+      "aisheCode": "C-69047",
+      "coaInstitutionCode": "TN95",
+      "coaDirectorySerial": 310,
+      "affiliatingUniversity": "Anna University, Chennai",
+      "sourceUrl": "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/",
+      "sourceLabel": "Papni official B.Arch programme details page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Architecture (B.Arch)",
+          "level": "Undergraduate",
+          "stream": "Architecture",
+          "duration": "5 years / 10 semesters",
+          "approvedIntake": "40 seats in the official CoA approval text for academic year 2021-2022; current COA directory identity is retained separately.",
+          "eligibility": "10+2 with Physics, Chemistry and Mathematics, or 10+3 diploma with Mathematics as compulsory subject, plus valid NATA score as per COA guidelines.",
+          "entranceExams": [
+            "NATA 2026",
+            "TNEA counselling with TNEA code 1530"
+          ],
+          "sourceUrl": "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/"
+        }
+      ],
+      "streams": [
+        "Architecture",
+        "Design",
+        "Built Environment"
+      ],
+      "admissionsWebsite": "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/",
+      "admissionsWebsiteLabel": "Papni official B.Arch admission and eligibility page",
+      "admissionProcess": "Papni's official B.Arch programme page says applicants must meet the 10+2 PCM or 10+3 diploma-with-Mathematics eligibility route, hold a valid NATA score as per COA guidelines, and apply through TNEA counselling using TNEA code 1530.",
+      "entranceExams": [
+        "NATA 2026",
+        "TNEA counselling",
+        "JEE Main Paper 2 where accepted by current architecture admission norms"
+      ],
+      "admissionProfile": {
+        "selectionProcess": "Applicants verify B.Arch eligibility, qualify NATA 2026 and apply through Tamil Nadu Engineering Admissions counselling using Papni's TNEA code 1530.",
+        "eligibility": [
+          "10+2 with Physics, Chemistry and Mathematics, or 10+3 diploma with Mathematics as compulsory subject.",
+          "Valid NATA score as per COA guidelines.",
+          "TNEA code 1530 is published by the official site for counselling."
+        ],
+        "feeStructure": {
+          "title": "Papni official fee-publication boundary",
+          "note": "Reviewed official Papni pages did not publish an institution-specific fee table. The generic B.Arch fee-range blog text on the official site is not used as Papni's college fee.",
+          "items": [
+            {
+              "program": "Bachelor of Architecture (B.Arch)",
+              "amount": "Will be added when Papni publishes an institution-specific official fee table",
+              "frequency": "Admission cycle",
+              "note": "No Papni-specific current fee amount was found on reviewed official pages."
+            }
+          ],
+          "sourceUrl": "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/"
+        }
+      },
+      "scholarships": [
+        "Reviewed official Papni pages discuss B.Arch scholarship opportunities in general but do not publish a Papni-specific scholarship, concession or financial-aid schedule. Papni-specific scholarship names and amounts will be added only when an official schedule is published."
+      ],
+      "facilities": [
+        "Official B.Arch programme page lists design studios, advanced CADD lab, construction yard, library with books, journals and digital resources, material museum, workshops, site visits and industry interactions.",
+        "Official campus page lists 24x7 security staff and CCTV surveillance.",
+        "Official campus page lists cafeteria, Wi-Fi-enabled campus, exposure to construction techniques with L&T lab near the college, first aid and nursing facility, and AC bus facility to Chennai and Kanchipuram."
+      ],
+      "hostel": {
+        "available": null,
+        "details": "No official hostel availability or hostel-fee table was found in the reviewed Papni source set. Transport/bus facility is published on the official campus page.",
+        "sourceUrl": "https://papniarch.ac.in/campus/"
+      },
+      "placement": {
+        "summary": "The official B.Arch programme page publishes career paths and says graduates are prepared for roles such as practicing architect, urban planner, interior designer, landscape architect, conservator, sustainable design consultant, project manager, real-estate developer, academic/research roles, architectural journalism and BIM/3D visualization. No official placement percentage, salary table, recruiter list or audited outcome report was found.",
+        "sourceUrl": "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/"
+      },
+      "contact": {
+        "address": "302/1 Keeranallur, opposite Parshwanath Jain Temple, Bangalore Highway, Sriperumbudur, Chennai 602108, Tamil Nadu",
+        "phone": "+91 9363621530; +91 9363631530",
+        "email": "papni.edu@gmail.com; admission@papniarch.ac.in",
+        "mapUrl": "https://goo.gl/maps/a7Cz1gzUNkDf5XcJ6",
+        "sourceUrl": "https://papniarch.ac.in/contact-us/"
+      },
+      "accreditation": [
+        "Official Papni pages state affiliation to Anna University, Chennai.",
+        "Official Papni pages state certification/approval by Council of Architecture, Delhi.",
+        "Official accreditation page states TNEA code 1530.",
+        "Official accreditation page records CoA approval/extension for the 5-year full-time B.Arch degree course with 40 intake for academic year 2021-2022."
+      ],
+      "officialLinks": [
+        {
+          "name": "Papni official website",
+          "url": "https://papniarch.ac.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Papni official B.Arch programme, curriculum, eligibility and admission page",
+          "url": "https://papniarch.ac.in/bachelor-of-architecture-b-arch-program-details/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Papni official accreditation and approval page",
+          "url": "https://papniarch.ac.in/accreditation/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Papni official campus facilities page",
+          "url": "https://papniarch.ac.in/campus/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Papni official contact page",
+          "url": "https://papniarch.ac.in/contact-us/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "COA official UG approved institution directory 2026",
+          "url": "https://ecoa.in/academic/public/Approved-Institution-UG-2026",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "No Papni-specific official fee table was found; generic B.Arch fee-range text on the official site is not published as the college's fee.",
+        "No Papni-specific scholarship schedule, hostel-fee table, placement percentage, salary table, recruiter list, ranking position or official social-media link was found in the reviewed source set.",
+        "The official accreditation page's detailed CoA intake text is for academic year 2021-2022; current COA directory identity is retained separately."
+      ],
+      "fieldNotes": {
+        "programs": "B.Arch duration, curriculum, eligibility and admission route come from the official B.Arch programme page.",
+        "admissions": "NATA 2026 and TNEA code 1530 are published on Papni official pages.",
+        "fees": "No Papni-specific official fee table was found; fee amount is intentionally not promoted.",
+        "scholarships": "Generic scholarship discussion is retained only as a source-limited boundary, not as a Papni scholarship table.",
+        "accreditation": "Affiliation, CoA approval and TNEA code are taken from official Papni pages.",
+        "rankings": "No official ranking position is published for Papni in this pack.",
+        "placements": "Career-path text is published; no placement metric or recruiter list was found.",
+        "facilities": "Facilities come from the B.Arch programme and campus pages.",
+        "hostels": "No hostel source was found; official bus/transport facility is published on the campus page."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-13",
+      "lastReviewed": "2026-08-13",
+      "nextReviewAt": "2027-02-13",
+      "indexable": true
+    }
+  ]
+}

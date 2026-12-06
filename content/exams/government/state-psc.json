@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/government/state-psc.json",
+    "targetRole": "government exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "state-psc",
+    "name": "State PSC",
+    "fullName": "State Public Service Commission Examinations",
+    "authority": {
+      "name": "Union Public Service Commission",
+      "officialWebsite": "https://upsc.gov.in/"
+    },
+    "category": "humanities-social-sciences",
+    "level": "Graduate recruitment",
+    "scope": "state",
+    "examType": [
+      "humanities-social-sciences",
+      "recruitment"
+    ],
+    "officialWebsite": "https://upsc.gov.in/",
+    "overview": "State Public Service Commission Examinations (State PSC) is a Graduate recruitment examination, admission or professional-selection route associated with Humanities & Social Sciences. State PSC examinations recruit officers and staff for state administrative, police, revenue, education and allied services. The recorded outcomes include State administrative services and State police and revenue services. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Usually graduation for state civil service exams, plus age, domicile/language/category rules as notified by the state commission.",
+    "mode": "Prelims, mains and interview or state-notified pattern",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "State-specific general studies",
+      "Indian polity",
+      "History",
+      "Geography",
+      "Economy",
+      "Current affairs",
+      "Reasoning",
+      "Optional subjects where applicable"
+    ],
+    "examPattern": "Most state PSC routes include prelims, mains and interview, but exact papers, language requirements and marking rules vary by state.",
+    "admissionOptions": [
+      "State administrative services",
+      "State police and revenue services",
+      "State education, cooperative, labour or allied services",
+      "Local governance and public administration careers"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "State Public Service Commissions",
+      "State government departments",
+      "State civil services"
+    ],
+    "relatedCareers": [
+      "Army Officer",
+      "Navy Officer",
+      "Air Force Officer",
+      "Police Officer",
+      "IAS Officer",
+      "IPS Officer",
+      "IFS Officer",
+      "Defence Scientist",
+      "Paramilitary Officer",
+      "Disaster Management Specialist",
+      "Intelligence Analyst",
+      "Fire Safety Officer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually graduation for state civil service exams, plus age, domicile/language/category rules as notified by the state commission.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current State PSC notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for State PSC, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for State PSC are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the State PSC route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official State PSC notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Prelims, mains and interview or state-notified pattern",
+      "stages": [
+        "State PSC examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "State-specific general studies",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Indian polity",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "History",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Geography",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Economy",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Current affairs",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Reasoning",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Optional subjects where applicable",
+          "note": "See the current official State PSC pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Most state PSC routes include prelims, mains and interview, but exact papers, language requirements and marking rules vary by state.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for State PSC to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "State-specific general studies",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under State-specific general studies."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "Indian polity",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under Indian polity."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "History",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under History."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "Geography",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under Geography."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "Economy",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under Economy."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "Current affairs",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under Current affairs."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "Reasoning",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      },
+      {
+        "subject": "Optional subjects where applicable",
+        "topics": [
+          "Use the current official State PSC syllabus for the exact topics under Optional subjects where applicable."
+        ],
+        "officialSyllabusSourceRef": "official-state-psc"
+      }
+    ],
+    "selectionProcess": [
+      "State PSC application and eligibility verification through the official process.",
+      "State PSC assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "State administrative services",
+        "State police and revenue services",
+        "State education, cooperative, labour or allied services",
+        "Local governance and public administration careers"
+      ],
+      "institutionsOrServices": [
+        "State Public Service Commissions",
+        "State government departments",
+        "State civil services"
+      ],
+      "nextStepAfterResult": "After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in State PSC depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed State PSC mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated State PSC pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official State PSC website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "Civil Services Exam",
+      "State Public Service Exams",
+      "UPSC CSE"
+    ],
+    "sources": [
+      {
+        "id": "official-state-psc",
+        "label": "Official State PSC page",
+        "name": "Official State PSC page",
+        "url": "https://upsc.gov.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for State PSC; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "state-psc-purpose",
+        "question": "What is State PSC used for?",
+        "answer": "State Public Service Commission Examinations (State PSC) is a Graduate recruitment examination, admission or professional-selection route associated with Humanities & Social Sciences. State PSC examinations recruit officers and staff for state administrative, police, revenue, education and allied services. The recorded outcomes include State administrative services and State police and revenue services. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-authority",
+        "question": "Who conducts or governs State PSC?",
+        "answer": "Union Public Service Commission is the official authority recorded for State PSC. Use https://upsc.gov.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-eligibility",
+        "question": "Who is eligible for State PSC?",
+        "answer": "Usually graduation for state civil service exams, plus age, domicile/language/category rules as notified by the state commission. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-subjects",
+        "question": "Which subjects are required for State PSC?",
+        "answer": "No universal subject list is published in this stable profile because State PSC subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-age-attempts",
+        "question": "Is there an age limit or attempt limit for State PSC?",
+        "answer": "Check the current State PSC notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for State PSC, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-mode",
+        "question": "What is the mode of State PSC?",
+        "answer": "Prelims, mains and interview or state-notified pattern The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-pattern",
+        "question": "What is the exam pattern of State PSC?",
+        "answer": "Most state PSC routes include prelims, mains and interview, but exact papers, language requirements and marking rules vary by state. The assessment or selection stages recorded here are State PSC examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-syllabus",
+        "question": "What is the syllabus for State PSC?",
+        "answer": "The stable syllabus framework currently records State-specific general studies, Indian polity, History, Geography, Economy. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-negative-marking",
+        "question": "Does State PSC have negative marking?",
+        "answer": "Most state PSC routes include prelims, mains and interview, but exact papers, language requirements and marking rules vary by state. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-selection",
+        "question": "What happens after the State PSC exam or assessment?",
+        "answer": "State PSC application and eligibility verification through the official process. State PSC assessment according to the official pattern. Download admit card and follow exam-day instructions. After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-outcomes",
+        "question": "Which courses, posts or outcomes are available through State PSC?",
+        "answer": "State administrative services; State police and revenue services; State education, cooperative, labour or allied services; Local governance and public administration careers Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-accepted-by",
+        "question": "Which institutions or services accept State PSC?",
+        "answer": "State Public Service Commissions, State government departments, State civil services are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-preparation",
+        "question": "How should I prepare for State PSC?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-after-result",
+        "question": "What should I do after the State PSC result?",
+        "answer": "After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-alternatives",
+        "question": "What are alternatives or related exams to State PSC?",
+        "answer": "Related exams in the same broad category include Civil Services Exam, State Public Service Exams, UPSC CSE.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-application-process",
+        "question": "How do I apply for State PSC?",
+        "answer": "The recorded application route for State PSC is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-application-documents",
+        "question": "Which documents are required for the State PSC application?",
+        "answer": "The exact document and upload-specification list for State PSC belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://upsc.gov.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-application-correction",
+        "question": "Can I correct my State PSC application after submitting it?",
+        "answer": "A correction facility for State PSC, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://upsc.gov.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-result-score-rank",
+        "question": "How are the State PSC result, score or rank used?",
+        "answer": "After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-counselling",
+        "question": "Is counselling or another selection stage required after State PSC?",
+        "answer": "After the State PSC result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-exam-day",
+        "question": "What should I carry on the State PSC exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for State PSC are current-cycle rules. Follow the current admit card and official exam-day instructions at https://upsc.gov.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-dates-fees",
+        "question": "Where should I check the latest State PSC dates and fees?",
+        "answer": "Use https://upsc.gov.in/ for the latest State PSC notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-eligibility-check",
+        "question": "How can I confirm that I am eligible for State PSC?",
+        "answer": "Usually graduation for state civil service exams, plus age, domicile/language/category rules as notified by the state commission. Check the current State PSC notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for State PSC, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-language-calculator",
+        "question": "Which languages and calculator rules apply to State PSC?",
+        "answer": "Language availability is not treated as universal in the stable State PSC profile. Follow the current official exam-day instructions for State PSC to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      },
+      {
+        "id": "state-psc-preparation-resources",
+        "question": "Which official preparation resources should I use for State PSC?",
+        "answer": "For State PSC, the stable profile recommends: Check the official State PSC website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-state-psc"
+        ]
+      }
+    ],
+    "metaDescription": "State PSC: State Public Service Commission Examinations (State PSC) is a Graduate recruitment examination, admission or professional-selection route...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 13,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

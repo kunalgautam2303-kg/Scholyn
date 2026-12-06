@@ -1,0 +1,894 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "courseId": "btech-in-production-engineering",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "NIT Tiruchirappalli public teaching example; published 2019-20 curriculum and 2026 JoSAA route",
+      "evidenceScope": "Individual B.Tech. Production Engineering example at NIT Tiruchirappalli, not universal national requirements. The department links the inspected 145-page curriculum for students admitted in 2019-20; its filename says 2020. This is the institute's own branch curriculum, not an AICTE model or a Production and Industrial Engineering award substituted for Production Engineering. Admission guidance is separately dated to the 2026 JoSAA NIT+ route. The older curriculum is not described as a new 2026 syllabus. Career suggestions are interpretation of assessed subjects, not placement findings. Protected identity, name and URL metadata are not replaced.",
+      "institution": {
+        "name": "National Institute of Technology Tiruchirappalli, Department of Production Engineering, Tamil Nadu",
+        "programmeSourceId": "nitt-production-programmes",
+        "publicStatusEvidence": "NITT's own institutional account identifies it as established by the Government of India, originally a joint Government of India and Government of Tamil Nadu venture, and an Institution of National Importance under the 2007 parliamentary Act. The Production department separately lists its own B.Tech. teaching programme.",
+        "publicStatusSource": "nitt-public-status"
+      },
+      "sourcesChecked": [
+        {
+          "id": "nitt-production-programmes",
+          "name": "NIT Tiruchirappalli Production Engineering: academic programmes",
+          "url": "https://www.nitt.edu/home//academics/departments/prod/programmes/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the B.Tech. Production Engineering listing and the 2019/2020 curriculum links; independently inspected their actual PDF. The same departmental page lists postgraduate Manufacturing Technology and Industrial Engineering and Management. The double slash is retained from the successfully read official URL.",
+          "claims": ["qualification", "institutionOffering", "curriculum", "careerRoutes"]
+        },
+        {
+          "id": "nitt-production-curriculum",
+          "name": "NITT B.Tech. Production Engineering curriculum for students admitted in 2019-20",
+          "url": "https://www.nitt.edu/home/academics/curriculum/B.Tech-PR-2020.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 145-page PDF through the web reader and an independent in-memory PDF parse (HTTP 200 application/pdf). PDF pp.1-4 contain the eight-semester structure, p.7 the two-month training/academic-attachment rule, p.25 quality/metrology content, p.46 metrology/CNC exercises and p.49 manufacturing-system simulation exercises. Project work/equivalent electives is an option in the ordinary scheme; honours has a different project condition. Course-code inconsistencies between the scheme and detailed lab pages are not silently resolved.",
+          "claims": ["qualification", "curriculum", "duration", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "nitt-public-status",
+          "name": "NIT Tiruchirappalli: institutional history and status",
+          "url": "https://www.nitt.edu/home/about/nitt/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the Government of India/Tamil Nadu establishment history and Institution of National Importance statement. This supports NITT's public status, not the status of an unrelated affiliated college.",
+          "claims": ["institutionOffering"]
+        },
+        {
+          "id": "nitt-admission-2026",
+          "name": "NITT B.Tech./B.Arch. admissions and 2026 JoSAA documents",
+          "url": "https://www.nitt.edu/home/admissions/btech/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the JEE Main B.E./B.Tech. route, the linked 2026 JoSAA business rules and 2026-27 reporting notices. The page also retains older explanatory text; its old institute counts are not presented as 2026 facts. Published reporting notices do not mean applications remain open in October.",
+          "claims": ["entranceExams", "eligibility", "institutionOffering"]
+        },
+        {
+          "id": "josaa-2026-nitplus",
+          "name": "JoSAA Business Rules 2026: NIT+ entry and Class XII requirements",
+          "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read section III criterion (iii) and Annexure 2(b), PDF pp.93-95: JEE Main 2026 Paper 1 rank; first Class XII appearance in 2024/2025/2026; five passed subjects; 75% aggregate, 65% for SC/ST/PwD, or category-wise top-20-percentile alternative; Physics, Mathematics, a permitted science/vocational subject, language and fifth subject. Same-board and improvement rules apply. This is NIT+ admission evidence, not a national curriculum.",
+          "claims": ["eligibility", "entranceExams"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["nitt-production-programmes", "nitt-production-curriculum"],
+        "curriculum": ["nitt-production-curriculum"],
+        "eligibility": ["nitt-admission-2026", "josaa-2026-nitplus"],
+        "duration": ["nitt-production-curriculum"],
+        "practicalTraining": ["nitt-production-curriculum"],
+        "entranceExams": ["nitt-admission-2026", "josaa-2026-nitplus"],
+        "institutionOffering": ["nitt-production-programmes", "nitt-public-status"],
+        "careerRoutes": ["nitt-production-curriculum", "nitt-production-programmes"]
+      },
+      "missingEvidence": [],
+      "fields": {
+        "overview": "Production Engineering studies how components are made, inspected and moved through a production system. NITT's example combines manufacturing processes with quality, tooling, automation and quantitative decisions about capacity and flow. It suits interest in both physical products and the systems used to manufacture them.",
+        "eligibility": "For NITT's reviewed 2026 JoSAA route, obtain a JEE Main Paper 1 rank and meet NIT+ Class XII conditions. Pass Physics, Mathematics, one of Chemistry/Biology/Biotechnology/Technical Vocational, a language and another subject; meet 75% aggregate, 65% for SC/ST/PwD, or the category-wise top-20-percentile alternative. First Class XII appearance must fall within 2024-2026; same-board, improvement and document rules also apply.",
+        "duration": "The inspected NITT full-degree plan runs through eight semesters, normally four academic years. Summer training is embedded within that plan.",
+        "subjects": [
+          "Casting, welding, forming and machining technology",
+          "Metallurgy and materials; fluids and thermal engineering",
+          "Metrology, quality, safety and computer numerical control",
+          "Machine-element design, tooling and automated inspection",
+          "Manufacturing-system simulation and industrial automation",
+          "Operations research, production-system analysis and CAD/rapid prototyping"
+        ],
+        "skills": [
+          "Choosing a manufacturing process against material and dimensional requirements",
+          "Interpreting inspection results and statistical quality data",
+          "Preparing manufacturing drawings and defensible cost estimates",
+          "Analysing queues, inventory and machine utilisation through simulation",
+          "Recording safe machining procedures and explaining process trade-offs"
+        ],
+        "fitGuidance": "Consider this course if you enjoy asking why a component is expensive, difficult to manufacture or frequently rejected. Patience with drawings, measurements, workshop routines and data is useful. Try comparing two ways to make the same object and explaining the trade-off between tolerance, waste and production volume.",
+        "reconsiderGuidance": "Reconsider if your main interest is styling products without studying manufacturing constraints, or if you want a degree with little workshop work. Production systems require repeated measurement, process discipline and quantitative analysis. Compare Mechanical Engineering if broader machine/thermal design matters more to you than manufacturing flow and quality.",
+        "mathematicsRequirement": "Mathematics is an admission subject in the reviewed route and a working tool throughout the degree. Probability and statistics support quality decisions; optimisation and simulation support production planning. Strengthen algebra, calculus, units and graph interpretation before treating software output as an engineering answer.",
+        "biologyRequirement": "Biology is not compulsory for this Production Engineering example. JoSAA permits it as one of the specified third subjects alongside compulsory Physics and Mathematics, but that does not remove the Chemistry content of JEE Main preparation. A manufacturing application in healthcare does not make this a clinical qualification.",
+        "practicalTraining": "The inspected lab pages specify dimensional and surface inspection, CNC turning/milling and manufacturing/queue/inventory simulation. The summer rule requires at least two months after third year and permits an approved academic attachment instead of industry training, assessed by report and seminar. In the ordinary scheme, final project work has an equivalent-elective option; do not promise an identical capstone route to every student.",
+        "specialisationGuidance": "Explore manufacturing processes, quality/metrology, production analytics or automation through available electives and substantial assessed work. Ask which electives actually run and which machines students operate. A listed rapid-prototyping subject does not establish a dedicated additive-manufacturing specialisation on the degree certificate.",
+        "regulation": "NITT is a public Institution of National Importance teaching its own B.Tech. Production Engineering. JoSAA governs the reviewed entry route, while the institute's batch-specific academic rules govern assessment and award. These are not universal national requirements, and another institution's related engineering title must be checked separately.",
+        "futureScope": "The curriculum can support entry-level manufacturing-process, quality, production-planning or technical operations work. These are possible directions requiring demonstrated skills and employer selection. Further study can deepen manufacturing or industrial engineering; neither the branch title nor a short software course guarantees a specialist or managerial job.",
+        "careerOptions": [
+          "Manufacturing/process engineering trainee supporting machining, forming or assembly",
+          "Quality or metrology trainee working with inspection records and process data",
+          "Production-planning or operations-analysis trainee assisting capacity and flow decisions"
+        ],
+        "higherStudies": [
+          "M.Tech. in Manufacturing Technology or a related manufacturing field, subject to programme eligibility and selection",
+          "M.Tech./research study in Industrial Engineering and Management or production systems, with the required quantitative preparation"
+        ],
+        "alternatives": [
+          "B.Tech. Mechanical Engineering for a broader machine and thermal-engineering base",
+          "B.Tech. Industrial Engineering for a stronger focus on work systems, optimisation and operations"
+        ],
+        "entranceExams": ["JEE Main Paper 1 for the reviewed NITT JoSAA/NIT+ first-year route"],
+        "admissionProcess": [
+          "Check the applicable year's JEE Main and JoSAA qualifying-year, subject, marks and category rules before registering.",
+          "Use the published counselling seat matrix to choose NITT Production Engineering, then complete allocation acceptance, verification and institute reporting. A qualifying rank alone does not secure this branch."
+        ],
+        "collegesOffering": ["National Institute of Technology Tiruchirappalli, Department of Production Engineering: verified public B.Tech. Production Engineering teaching example"],
+        "schoolPathway": {
+          "afterClass10": [
+            "Keep a Class XI-XII route with Physics and Mathematics; PCM is a useful preparation choice for JEE Main.",
+            "Build drawing, measurement and spreadsheet habits through a supervised school project comparing how everyday components are made."
+          ],
+          "class11And12Subjects": ["Physics and Mathematics are compulsory for the reviewed route; the permitted third subject, language and fifth subject must satisfy JoSAA's specified combination. Chemistry remains useful for JEE Main and materials study."],
+          "afterClass12Routes": ["Seek a JEE Main Paper 1 rank and participate in the relevant JoSAA process for NITT Production Engineering; separately check any subsequently announced CSAB process."]
+        },
+        "counselorPrompts": [
+          "Do I enjoy investigating a manufacturing defect as much as designing the component?",
+          "Which CNC and metrology exercises will I perform myself in the applicable batch?",
+          "How does NITT approve and assess the two-month academic or industrial attachment?",
+          "Which production electives ran recently, and what prerequisites do they require?",
+          "Would my interests be better served by manufacturing, industrial systems or broader mechanical design?"
+        ],
+        "faqs": [
+          {"question": "Is this the same award as Production and Industrial Engineering?", "answer": "The verified NITT award is B.Tech. Production Engineering. A combined Production and Industrial Engineering title is a separate programme to investigate; this review does not declare the titles equivalent."},
+          {"question": "Does Production Engineering include actual machining?", "answer": "Yes. NITT's inspected practical content includes CNC turning and milling alongside dimensional inspection. Ask the department about current student access, supervision and batch-specific lab arrangements."},
+          {"question": "Will I study quality control as well as manufacturing processes?", "answer": "The reviewed syllabus connects manufacturing with metrology, statistical quality tools and safety. This means learning to assess whether a process consistently makes acceptable components, not simply how to operate a machine."},
+          {"question": "Why does a production student need operations research?", "answer": "Capacity, inventory and allocation decisions involve competing constraints. The reviewed programme includes operations research and production-system analysis, so quantitative decision-making accompanies workshop and materials study."},
+          {"question": "What does the manufacturing simulation lab involve?", "answer": "Its published exercises include shop-floor, queue, batch-production, inventory and material-handling models. Learning to state assumptions and compare simulated results with reality matters more than merely obtaining a software plot."},
+          {"question": "Must the summer attachment be with a company?", "answer": "The inspected NITT rule permits an academic attachment instead of industrial training. It specifies at least two months after third year and evaluation through a report and seminar; approval and current batch rules must be checked."},
+          {"question": "Is a final production project compulsory in the inspected scheme?", "answer": "The ordinary eight-semester table allows project work or an equivalent number of electives. It separately makes a project compulsory for honours. Confirm which rule applies to your award and admission batch."},
+          {"question": "Can I choose this branch without Class XII Mathematics?", "answer": "Not through the reviewed NITT JoSAA route: Mathematics and Physics are compulsory passed subjects. The permitted third-subject choices do not replace Mathematics."},
+          {"question": "Will this degree automatically make me a production manager?", "answer": "No. A realistic initial target is supervised technical or analytical work in manufacturing, quality or planning. Responsibility for people, budgets and an entire production operation normally requires additional experience and employer selection."},
+          {"question": "How should I compare Production and Mechanical Engineering?", "answer": "Compare assessed subjects and labs. Production places sustained attention on making, inspecting and organising manufacture; Mechanical programmes may offer a broader machine and thermal-engineering spread. Institutional curricula determine the actual balance."},
+          {"question": "Does rapid prototyping mean the degree is an additive-manufacturing specialisation?", "answer": "No. CAD and rapid prototyping appear within the reviewed curriculum, but a subject or elective does not by itself establish a named specialisation. Check the transcript rules and depth of supervised project work."},
+          {"question": "Which further-study directions connect closely to this NITT example?", "answer": "Manufacturing Technology and Industrial Engineering and Management are relevant directions also listed by the department. Each postgraduate programme has its own qualifying-degree, entrance and selection conditions; progression is not automatic."}
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-industrial-engineering",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "College of Engineering Trivandrum public teaching example; KTU 2024 branch plan and KEAM 2026",
+      "evidenceScope": "Scoped B.Tech. Industrial Engineering example at College of Engineering Trivandrum (CET), not universal national requirements. CET's own undergraduate and Mechanical department pages identify the actual eight-semester teaching programme and its department hosts the inspected KTU 2024 Industrial Engineering curriculum. KTU affiliation alone is not used to establish a public teaching campus. The 14-page PDF is a branch-specific course/practical/project structure, not detailed experiment manuals despite its download label; no unprinted experiments are invented. KEAM 2026 admission conditions are distinct from the curriculum's 2024 scheme date.",
+      "institution": {
+        "name": "College of Engineering Trivandrum, Department of Mechanical Engineering, Kerala",
+        "programmeSourceId": "cet-industrial-offering",
+        "publicStatusEvidence": "CET's own The College page expressly states that it is owned by the Government of Kerala and administered by the Department of Technical Education. Its own UG list and Mechanical department course list separately establish B.Tech. Industrial Engineering teaching at CET.",
+        "publicStatusSource": "cet-public-status"
+      },
+      "sourcesChecked": [
+        {
+          "id": "cet-industrial-offering",
+          "name": "CET undergraduate programmes",
+          "url": "https://www.cet.ac.in/ug-programmes/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read B.Tech. Industrial Engineering under the Mechanical Engineering department and the explicit eight-semester duration. Intake figures are not carried forward as guaranteed available seats.",
+          "claims": ["qualification", "duration", "institutionOffering"]
+        },
+        {
+          "id": "cet-industrial-department",
+          "name": "CET Mechanical Engineering department: courses offered",
+          "url": "https://me.cet.ac.in/courses.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the department's separate B.Tech. Industrial Engineering listing. Used as confirmation of teaching ownership, not as independent verification of every accreditation or career claim.",
+          "claims": ["qualification", "institutionOffering"]
+        },
+        {
+          "id": "cet-public-status",
+          "name": "CET: The College",
+          "url": "https://www.cet.ac.in/the-college/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the explicit Government of Kerala ownership, DTE administration and KTU affiliation statement. Public ownership is established independently of affiliation.",
+          "claims": ["institutionOffering"]
+        },
+        {
+          "id": "cet-industrial-downloads",
+          "name": "CET Mechanical department curriculum downloads",
+          "url": "https://me.cet.ac.in/downloads.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the Industrial Engineering 2024 scheme download listing and followed it to the actual department-hosted PDF. The file contents, not its S3-to-S8 label, establish which semesters and subjects were inspected.",
+          "claims": ["curriculum", "institutionOffering"]
+        },
+        {
+          "id": "cet-industrial-2024-plan",
+          "name": "KTU 2024 B.Tech. Industrial Engineering curriculum hosted by CET",
+          "url": "https://me.cet.ac.in/downloads/26-09-2025/B.Tech%20KTU%202024%20Scheme%20Syllabus%20Industrial%20%20Engineering%20%28S3%20to%20S8%29.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 14-page, branch IE curriculum through the web reader and independent in-memory parse (HTTP 200 application/pdf): PDF pp.2-3 foundations, pp.4-7 core subjects and named labs, pp.8-10 project/internship options and p.13 project-credit summary. Semester VII permits a major project or 4-6-month internship; students may choose an internship in VII or VIII. Industrial visit/training alternatives and elective labels were read. The document does not supply experiment-level lab manuals.",
+          "claims": ["qualification", "curriculum", "duration", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "keam-2026-prospectus",
+          "name": "CEE Kerala KEAM 2026 prospectus",
+          "url": "https://cee.kerala.gov.in/keam2026/pdf/Prospectus.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read clause 6.2.2 on PDF pp.43-44, relaxation clause on pp.45-46, engineering entrance section, and engineering college/branch annexure including Industrial Engineering. Physics and Mathematics are compulsory; third-subject fallback is Chemistry, then Computer Science if Chemistry was not studied, then Biotechnology, then Biology. The base subject aggregate is 45%, with 40% for specified SC/ST/SEBC/PD candidates. Nativity/candidature and age conditions remain applicable.",
+          "claims": ["eligibility", "entranceExams", "institutionOffering"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["cet-industrial-offering", "cet-industrial-2024-plan"],
+        "curriculum": ["cet-industrial-2024-plan", "cet-industrial-downloads"],
+        "eligibility": ["keam-2026-prospectus"],
+        "duration": ["cet-industrial-offering", "cet-industrial-2024-plan"],
+        "practicalTraining": ["cet-industrial-2024-plan"],
+        "entranceExams": ["keam-2026-prospectus"],
+        "institutionOffering": ["cet-industrial-offering", "cet-industrial-department", "cet-public-status"],
+        "careerRoutes": ["cet-industrial-2024-plan"]
+      },
+      "missingEvidence": [],
+      "fields": {
+        "overview": "Industrial Engineering examines how people, machines, information and resources work together. CET's example retains a physical engineering base while moving into work-system design, quality, logistics, analytics, optimisation and ergonomics. It is a technical degree about improving systems, including the consequences for the people who use them.",
+        "eligibility": "For the reviewed KEAM 2026 engineering route, pass the recognised qualifying examination with Physics and Mathematics and the specified third subject, with at least 45% together; the prospectus provides 40% for its specified SC/ST/SEBC/PD categories. Chemistry is considered first; Computer Science, Biotechnology and Biology apply successively only when earlier subjects were not studied. Qualify for the engineering rank/allotment process and satisfy the relevant nativity, candidature, age and documentation rules.",
+        "duration": "CET explicitly lists eight semesters for B.Tech. Industrial Engineering, normally four academic years. A project or internship option occupies part of the programme rather than replacing the full degree.",
+        "subjects": [
+          "Materials/manufacturing, fluid mechanics and thermal engineering",
+          "Operations management and work-system design",
+          "Machine tools and digital manufacturing",
+          "Data analytics, quality engineering and optimisation techniques",
+          "Supply-chain/logistics management and system modelling/simulation",
+          "Applied ergonomics, financial engineering and product development"
+        ],
+        "skills": [
+          "Framing a work-system problem with measurable constraints",
+          "Comparing process, inventory and logistics decisions quantitatively",
+          "Analysing quality and operations data without confusing correlation with improvement",
+          "Considering worker capability and wellbeing when evaluating a process",
+          "Explaining a model's assumptions, limitations and practical recommendations"
+        ],
+        "fitGuidance": "This course may fit if you enjoy finding bottlenecks, explaining variation and balancing human needs with technical efficiency. Interest in statistics and computing helps, but the reviewed plan also requires mechanics, manufacturing and machine-tool study. Try analysing a school queue or inventory process before deciding whether you enjoy this style of problem.",
+        "reconsiderGuidance": "Reconsider if you expect a business degree with minimal engineering, or only want to develop software. CET's plan includes physical systems and workshop/lab work as well as analytics. Equally, someone chiefly interested in designing engines or electronic circuits should compare a branch with deeper required study in that domain.",
+        "mathematicsRequirement": "Physics and Mathematics are compulsory in the reviewed KEAM entry combination. Optimisation, data analytics and simulation then demand algebra, calculus, probability and careful numerical reasoning. Being comfortable interpreting uncertainty and explaining a model is more useful than memorising a single optimisation package.",
+        "biologyRequirement": "Biology is not a compulsory Industrial Engineering entry subject in the reviewed route. KEAM's stated fallback to Biology applies only after the earlier specified third subjects were not studied; it never replaces Mathematics. Applied ergonomics studies human interaction with work, without qualifying the graduate for clinical practice.",
+        "practicalTraining": "CET's published branch plan names machine-tools, work-system-design, quality/material-testing, analytics and simulation labs plus a socially relevant mini project. In semesters V/VI it provides industrial visit or training arrangements. Later it offers project/internship alternatives, including a 4-6-month semester-VII internship option; these are choices under the scheme, not a guaranteed company placement. Detailed experiment lists were not printed in the inspected 14-page plan.",
+        "specialisationGuidance": "Use actual elective availability and projects to compare quality/reliability, supply chains, work design and operations analytics. The plan lists choices such as industrial scheduling and enterprise resource planning; those labels do not mean every student studies every option or receives a separate specialist award.",
+        "regulation": "The verified provider is a Government of Kerala teaching college. Its Industrial Engineering branch uses the department-published KTU curriculum, while CEE Kerala sets the reviewed KEAM admission rules. This is not universal national eligibility or curriculum evidence. Accreditation dates and a future admission seat matrix should be checked for the relevant cohort.",
+        "futureScope": "Possible early directions include operations analysis, quality support, planning and supply-chain analysis, developed through technical projects and supervised experience. The breadth can be useful across different production or service systems, but it does not guarantee consulting, management or data-science recruitment. Further study should match the quantitative or human-systems direction you want to deepen.",
+        "careerOptions": [
+          "Operations or production-planning analyst trainee supporting scheduling and capacity decisions",
+          "Quality/process-improvement trainee analysing variation and documenting changes",
+          "Supply-chain/logistics analyst trainee assisting inventory, flow or delivery analysis"
+        ],
+        "higherStudies": [
+          "M.Tech./MS in Industrial Engineering, Operations Research or Systems Engineering, subject to the admitting programme's requirements",
+          "Postgraduate study in ergonomics, manufacturing systems or operations/supply-chain management where the qualifying degree and selection rules permit"
+        ],
+        "alternatives": [
+          "B.Tech. Production Engineering when manufacturing processes and inspection are the stronger interest",
+          "B.Tech. Mechanical Engineering when machine design and thermal systems deserve greater depth"
+        ],
+        "entranceExams": ["KEAM engineering entrance and the associated CEE rank/allotment process for the reviewed CET first-year route"],
+        "admissionProcess": [
+          "Check CEE's current prospectus for the applicable qualifying subjects, category relaxation, nativity and age conditions before applying for KEAM engineering.",
+          "Complete the engineering rank-list requirements and register CET Industrial Engineering in the allotment options; follow allocation, document verification and college reporting instructions."
+        ],
+        "collegesOffering": ["College of Engineering Trivandrum, Mechanical Engineering department: verified public B.Tech. Industrial Engineering teaching example"],
+        "schoolPathway": {
+          "afterClass10": [
+            "Choose a science route retaining Mathematics and Physics; PCM prepares for the reviewed engineering entrance content.",
+            "Practise collecting a small, ethical dataset about waiting times or stock use and explaining how measurement might improve a process."
+          ],
+          "class11And12Subjects": ["Physics and Mathematics are compulsory; apply KEAM's ordered third-subject rule rather than treating all listed subjects as freely interchangeable. Develop probability, graphs and basic programming."],
+          "afterClass12Routes": ["Take the relevant KEAM engineering route and satisfy CEE rank-list/allotment requirements for CET Industrial Engineering; diploma lateral entry is a separately regulated route."]
+        },
+        "counselorPrompts": [
+          "Do I prefer improving an entire work system or designing one machine in detail?",
+          "Which current work-system and ergonomics assignments involve real observations?",
+          "What laboratory activities sit behind the published analytics and quality lab titles?",
+          "How are the semester project and internship options approved and assessed?",
+          "Can I see recent student work that tests a simulation against an actual process?"
+        ],
+        "faqs": [
+          {"question": "Is CET Industrial Engineering a management course?", "answer": "It is an eight-semester B.Tech. with engineering foundations and physical-system subjects. Management and financial content sit alongside manufacturing, optimisation, analytics and technical practical work."},
+          {"question": "Why is Industrial Engineering taught in CET's Mechanical department?", "answer": "CET explicitly houses this B.Tech. in its Mechanical Engineering department. The curriculum combines mechanical/manufacturing foundations with work-system and operations subjects; department ownership does not change the award into Mechanical Engineering."},
+          {"question": "Will the course cover supply chains as well as factory work?", "answer": "The reviewed 2024 plan includes Supply Chain and Logistics Management alongside operations, quality and modelling. Its presence supports study of resource flow, but does not establish a guaranteed logistics job or internship."},
+          {"question": "What is the purpose of applied ergonomics in this degree?", "answer": "It brings human capability and interaction with work into system design. Consider it alongside productivity and quality, and ask CET for current assignments; the inspected curriculum names the course but does not print its detailed practical manual."},
+          {"question": "Which practical components were actually verified for CET Industrial Engineering?", "answer": "The published structure identifies machine-tools, work-system-design, quality/material-testing, data-analytics and modelling/simulation labs plus a mini project. Individual experiment lists were not available in that particular 14-page document."},
+          {"question": "Does every CET Industrial student receive a six-month internship?", "answer": "No such guarantee was established. The plan provides major-project and internship alternatives, including a 4-6-month semester-VII internship option and a choice of internship semester. Approval, availability and assessment need individual confirmation."},
+          {"question": "Can Biology replace Mathematics for this KEAM route?", "answer": "No. Physics and Mathematics remain compulsory. Biology appears only at the end of KEAM's ordered fallback for the third subject, after Chemistry, Computer Science and Biotechnology were not studied."},
+          {"question": "Are all the listed Industrial Engineering electives compulsory?", "answer": "No. Scheduling, reliability, Six Sigma and enterprise-resource-planning examples occur in elective lists. Check the required core, the permitted choices and which options are actually taught before comparing programmes."},
+          {"question": "How much programming should an Industrial Engineering applicant expect?", "answer": "The reviewed plan includes Python foundations, analytics and simulation work, so practical computing matters. The purpose is to analyse and improve engineering systems; a student seeking predominantly software-development study should compare IT or CSE curricula."},
+          {"question": "Does this degree lead directly to an operations-manager role?", "answer": "The course can prepare you for supervised analysis or technical planning work. Managing an operation also requires experience, judgement and employer selection; a B.Tech. title alone does not establish readiness for that responsibility."},
+          {"question": "How can I test my interest in Industrial Engineering while at school?", "answer": "Study a small process such as a library queue or materials issue system, with permission. Record variation, state a constraint and compare two improvements while considering the people affected. That tests interest in systems thinking without requiring industrial machinery."},
+          {"question": "What should I compare before choosing Industrial instead of Production Engineering?", "answer": "Compare compulsory manufacturing depth with work design, optimisation, logistics and human-system content. Also compare actual labs and project assessment: similar career labels can conceal quite different required study."}
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-instrumentation-engineering",
+      "status": "research-in-progress",
+      "attemptedAt": "2026-10-23",
+      "evidenceScope": "Actual public teaching example verified at Central Institute of Technology Kokrajhar (CITK): B.Tech. Instrumentation Engineering, not universal national evidence. The 2026 brochure names the branch and CITKEE/JEE Main routes; the 2024-25-admitted-batch Instrumentation semester-III syllabus was read, together with an older full eight-semester syllabus. Promotion is withheld because the 2026 first-year subject clause is a broad slash-separated list ending in Agriculture Engineering wording and does not specify the permissible Instrumentation combination. An older admissions page has different PCM thresholds. Neither a generic framework nor a related Instrumentation and Control award resolves that conflict. AEC was independently explored as another public provider, but its undated admissions page also contains legacy rules and a current programme-to-curriculum linkage was not established in this research.",
+      "institution": {
+        "name": "Central Institute of Technology Kokrajhar, Department of Instrumentation Engineering, Assam",
+        "programmeSourceId": "cit-instrumentation-department",
+        "publicStatusEvidence": "CITK's institutional page explicitly describes a centrally funded institute under the Government of India, and the current admission portal identifies a deemed-to-be university under the Ministry of Education. Its Instrumentation department and the 2026 branch table independently establish actual teaching, rather than affiliation alone.",
+        "publicStatusSource": "cit-public-status"
+      },
+      "sourcesChecked": [
+        {
+          "id": "cit-instrumentation-department",
+          "name": "CITK Department of Instrumentation Engineering",
+          "url": "https://cit.ac.in/ie-academic",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the department's degree-programme history, B.Tech. Instrumentation Engineering listing, laboratory information and discussion of calibration, installation, commissioning, maintenance and automation work. Sector lists are not treated as placement evidence.",
+          "claims": ["qualification", "institutionOffering", "careerRoutes"]
+        },
+        {
+          "id": "cit-public-status",
+          "name": "CITK institutional introduction",
+          "url": "https://cit.ac.in/institute-about",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the explicit centrally funded Government of India status and institutional history. Historical ministry terminology on this page is distinguished from the current portal's Ministry of Education description.",
+          "claims": ["institutionOffering"]
+        },
+        {
+          "id": "cit-2026-prospectus",
+          "name": "CITK admission prospectus 2026-27",
+          "url": "https://admission.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 22-page PDF: p.6 Instrumentation branch table, pp.9-10 first-year subjects/marks/age, pp.12-13 CITKEE/JEE Main routes and p.16 regional/category ranking. It prints 45%/40% in the stated subjects and a broad list ending 'as per permissible for Agriculture Engineering', without an explicit Instrumentation subject mapping. The 17-21 direct-entry age band is stated as of 1 August 2026 with the printed relaxation. This source supports the existence of rules, not a guessed branch-specific interpretation.",
+          "claims": ["qualification", "institutionOffering", "entranceExams", "unresolved-instrumentation-subject-combination"]
+        },
+        {
+          "id": "cit-current-syllabus-index",
+          "name": "CITK revised and older syllabus index",
+          "url": "https://cit.ac.in/pages-uploads-syllabus",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the revised-syllabus heading applicable from AY2024-25 and separate semester links, as well as the older Instrumentation download. The newer semester-III index leads to the actual multi-department PDF read below. Old and revised schemes are not combined as one current syllabus.",
+          "claims": ["curriculum"]
+        },
+        {
+          "id": "cit-instrumentation-sem3-2024",
+          "name": "CITK revised UG semester III: Instrumentation section, 2024-25 batch onwards",
+          "url": "https://cit.ac.in/syllabus/ug/3rd_UG.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 105-page PDF's Instrumentation section: PDF pp.74-75 exact B.Tech. branch and scheme; pp.84-87 measurement, calibration and error content; pp.88-90 Network Theory and Electronic Devices lab experiments, also independently parsed in memory. Examples include NI-Multisim network-theorem verification, RC/RL/RLC response, diode/transistor characteristics and amplifier response. Other departments' labs in the same PDF are not attributed to Instrumentation.",
+          "claims": ["qualification", "curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "cit-instrumentation-older-syllabus",
+          "name": "CITK older eight-semester B.Tech. Instrumentation Engineering syllabus",
+          "url": "https://cit.ac.in/uploads/1562816593.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the official 75-page older download: opening study plan states eight semesters; later pages include Process Control, including liquid-level/thermal modelling and controller tuning. This is historical curriculum evidence and is not represented as the complete revised 2024-25 scheme.",
+          "claims": ["qualification", "duration", "historical-curriculum"]
+        },
+        {
+          "id": "cit-legacy-admissions",
+          "name": "CITK legacy admissions information",
+          "url": "https://cit.ac.in/admissions",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the CITDEE section, including 45% overall and 50% PCM for GEN/OBC with its stated relaxation, alongside old affiliation and entrance naming. Those differ from the dated 2026 brochure and are not silently used as current Instrumentation entry rules.",
+          "claims": ["conflicting-legacy-eligibility"]
+        },
+        {
+          "id": "aec-alternative-offering",
+          "name": "Assam Engineering College teaching-programme list",
+          "url": "https://aec.ac.in/placement/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read AEC's B.Tech. list including Instrumentation Engineering and Government of Assam institutional identification. This establishes another possible public teaching example, but does not prove which detailed university curriculum it currently implements.",
+          "claims": ["alternative-public-teaching-example"]
+        },
+        {
+          "id": "aec-alternative-admission",
+          "name": "Assam Engineering College admissions information",
+          "url": "https://aec.ac.in/admission/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the undated PCM thresholds and three separate two-hour CEE paper description. These legacy statements are not adopted as the 2026 rules. The dated state DTE page confirms a CEE-2026 process but its displayed page did not expose the underlying eligibility document contents.",
+          "claims": ["alternative-example-requires-current-eligibility-verification"]
+        },
+        {
+          "id": "assam-dte-cee-2026",
+          "name": "Assam DTE government engineering B.Tech. admissions through CEE-2026",
+          "url": "https://dte.assam.gov.in/resource/admission-into-b-tech-courses-of-the-govt-engineering-colleges-of-assam-through-cee-2026",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the dated government B.Tech. CEE-2026 admission notice page and application-portal referral. A download title/size without the underlying PDF contents is not accepted as verification of qualification-subject thresholds.",
+          "claims": ["alternative-example-entrance-process"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["cit-instrumentation-department", "cit-2026-prospectus", "cit-instrumentation-sem3-2024"],
+        "curriculum": ["cit-instrumentation-sem3-2024"],
+        "duration": ["cit-instrumentation-older-syllabus"],
+        "practicalTraining": ["cit-instrumentation-sem3-2024"],
+        "entranceExams": ["cit-2026-prospectus"],
+        "institutionOffering": ["cit-instrumentation-department", "cit-public-status", "cit-2026-prospectus"],
+        "careerRoutes": ["cit-instrumentation-department", "cit-instrumentation-sem3-2024"]
+      },
+      "missingEvidence": [
+        "Obtain an explicit official CITK 2026 first-year subject combination applicable to Instrumentation Engineering, or a written correction/clarification of prospectus section 8. Its broad slash-separated list and Agriculture Engineering wording do not establish that any three subjects qualify; the old CITDEE page's different PCM marks cannot resolve the dated brochure.",
+        "For a full revised-cohort counselling profile, establish the later-semester Instrumentation requirements and training/project structure for the 2024-25-admitted scheme. The revised semester-III section was actually read; the older complete eight-semester PDF cannot be relabelled as the complete new scheme. AEC remains an alternative research lead rather than an assumed substitute with verified current admission and adopted curriculum."
+      ],
+      "verifiedFindings": {
+        "awardAndProvider": "CIT Kokrajhar is an actual centrally funded public teaching provider of B.Tech. Instrumentation Engineering. This is distinct from the diploma in Control and Instrumentation and from B.Tech. Instrumentation and Control Engineering at other universities.",
+        "curriculum": [
+          "The revised Instrumentation semester III includes network theory, electronic devices, electrical measurements/instruments and fundamentals of instrumentation.",
+          "Read content covers standards, sensor/signal-conditioning foundations, measurement uncertainty, static/dynamic response and calibration.",
+          "Read practicals include network-theorem simulation and verification, transient/resonant circuits, diode and transistor characteristics and amplifier frequency response."
+        ],
+        "admissionBoundary": "The 2026 prospectus verifies CITKEE-2026 and JEE Main-2026 direct-entry channels, regional/category allocation and age conditions. It does not clearly resolve the branch's permitted qualifying-subject combination; no completed eligibility claim is mapped.",
+        "careerInterpretation": "Calibration/testing trainee work, instrument installation/maintenance support and automation integration are plausible curriculum-related directions. Independent responsible plant or biomedical practice is not conferred by the degree, and the department's sector list is not evidence of job offers.",
+        "schoolGuidance": "Retaining Physics, Mathematics and Chemistry would preserve strong preparation for measurement/circuit study and entrance tests, but this preparation advice is not a substitute for written confirmation of CITK's actual 2026 branch eligibility.",
+        "counselorQuestions": [
+          "Which exact Class XII subject combination is accepted for Instrumentation under prospectus section 8?",
+          "Can admissions supply a dated clarification of the Agriculture Engineering wording?",
+          "Which revised later-semester document governs process control, training and the final project?",
+          "How much calibration work is performed on physical instruments rather than only simulated circuits?",
+          "What regional, category and age evidence is required for my selected CITK entrance channel?"
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-electrical-and-electronics-engineering",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "NITK Surathkal public department example; 2022 published curriculum and JoSAA 2026",
+      "evidenceScope": "Exact B.Tech. Electrical and Electronics Engineering teaching example at NIT Karnataka, Surathkal, not universal national requirements. The institute's own 2022 curriculum separately identifies the EEE award, required courses, practical credits and eight-semester plan. It is not a generic Electrical Engineering curriculum or a B.E. relabelled as B.Tech. The 2026 admission route was checked separately; no claim is made that the 2022 PDF is a freshly revised 2026 syllabus. Careers and further-study directions are curriculum-based counselling interpretation, not recruitment or equivalence findings.",
+      "institution": {
+        "name": "National Institute of Technology Karnataka, Surathkal, Department of Electrical and Electronics Engineering",
+        "programmeSourceId": "nitk-eee-curriculum-2022",
+        "publicStatusEvidence": "The NITSER Act hosted by NITK declares scheduled institutes Institutions of National Importance, provides statutory incorporation, and lists National Institute of Technology Karnataka, Surathkal in its First Schedule. The institute's own branch curriculum establishes teaching in its EEE department.",
+        "publicStatusSource": "nitk-nitser-act"
+      },
+      "sourcesChecked": [
+        {
+          "id": "nitk-eee-curriculum-2022",
+          "name": "NITK undergraduate curriculum 2022: Electrical and Electronics Engineering",
+          "url": "https://www.nitk.ac.in/document/attachments/4790/UG-CURRICULUM-2022.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 276-page PDF, independently fetched and parsed in memory with HTTP 200 application/pdf. EEE PDF pp.70-72 identify the exact B.Tech., core/elective distinction, practical training, two major projects and eight-semester plan. PDF p.135 covers measurement/calibration and analog circuits; pp.137/139 cover digital circuits and linear control with associated laboratory work. Elective machine-winding, safety, drives and protection topics are not represented as compulsory core courses.",
+          "claims": ["qualification", "curriculum", "duration", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "nitk-nitser-act",
+          "name": "NITSER Act 2007, amended text hosted by NITK",
+          "url": "https://www.nitk.ac.in/document/attachments/637/Comprehensive_NITSER_Act__2007-11.10.2018.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read sections 2 and 4 and First Schedule item 16, PDF p.16, identifying NIT Karnataka, Surathkal as a statutory Institution of National Importance. This supports institutional public status, not any individual course's curriculum or accreditation period.",
+          "claims": ["institutionOffering"]
+        },
+        {
+          "id": "nitk-btech-admissions",
+          "name": "NITK B.Tech. admissions, including 2026-27 reporting information",
+          "url": "https://www.nitk.ac.in/btech",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the JEE Main followed by JoSAA/CSAB admission statement and 2026-27 first-year instructions. Only the JoSAA NIT+ route is detailed here; separate international or other channels are not assigned these same conditions by assumption.",
+          "claims": ["entranceExams", "institutionOffering", "eligibility"]
+        },
+        {
+          "id": "josaa-2026-nitplus",
+          "name": "JoSAA Business Rules 2026, NIT+ entry and Annexure 2(b)",
+          "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Independently read section III criterion (iii) and PDF pp.93-95: JEE Main Paper 1 rank; first Class XII appearance 2024/2025/2026; five passed subjects with the stated combination; 75% aggregate, 65% for SC/ST/PwD, or category-wise top-20-percentile route; same-board/improvement restrictions. These are admission criteria, not EEE teaching content.",
+          "claims": ["eligibility", "entranceExams"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["nitk-eee-curriculum-2022"],
+        "curriculum": ["nitk-eee-curriculum-2022"],
+        "eligibility": ["nitk-btech-admissions", "josaa-2026-nitplus"],
+        "duration": ["nitk-eee-curriculum-2022"],
+        "practicalTraining": ["nitk-eee-curriculum-2022"],
+        "entranceExams": ["nitk-btech-admissions", "josaa-2026-nitplus"],
+        "institutionOffering": ["nitk-eee-curriculum-2022", "nitk-nitser-act", "nitk-btech-admissions"],
+        "careerRoutes": ["nitk-eee-curriculum-2022"]
+      },
+      "missingEvidence": [],
+      "fields": {
+        "overview": "Electrical and Electronics Engineering connects electric power and machines with electronic circuits, converters, measurement and feedback. NITK's exact EEE example gives substantial required study to transformers, motors, power networks and control, alongside analog and digital electronics. The balance is useful when comparing it with a predominantly electronics-focused degree.",
+        "eligibility": "For the reviewed NITK JoSAA 2026 route, a JEE Main Paper 1 rank and NIT+ Class XII eligibility are required. Pass Physics, Mathematics, one of Chemistry/Biology/Biotechnology/Technical Vocational, a language and another subject. Meet 75% aggregate, 65% for SC/ST/PwD, or the category-wise top-20-percentile alternative, with first Class XII appearance in 2024-2026 and the specified same-board/document rules.",
+        "duration": "NITK's published EEE plan spans eight semesters, normally four academic years, including practical training, a seminar and two stages of major project work.",
+        "subjects": [
+          "Electric-circuit analysis, electromagnetics and mathematics for electrical engineers",
+          "Induction motors, transformers, synchronous and DC machines",
+          "Electrical measurements and measuring instruments",
+          "Analog/digital electronics and signals/systems",
+          "Power transmission/distribution and power-system analysis",
+          "Power electronics and linear control systems"
+        ],
+        "skills": [
+          "Relating circuit and machine models to measured behaviour",
+          "Choosing measurement ranges and evaluating calibration/error",
+          "Analysing a power network or feedback system with stated assumptions",
+          "Testing electronic circuits and interpreting waveforms",
+          "Documenting supervised electrical experiments and design decisions"
+        ],
+        "fitGuidance": "Consider EEE if you are curious about how electrical energy is converted, delivered and controlled, and enjoy both physical experiments and mathematical models. You should be willing to investigate why a motor, converter or control loop differs from its ideal description. Safe working habits and careful records matter throughout practical study.",
+        "reconsiderGuidance": "Reconsider if you want only computer applications or only low-power digital product design and strongly dislike machines, fields and power networks. NITK's reviewed core requires those topics. Compare IT/CSE for a computing focus, or Electronics Engineering for a different circuit, device and embedded-system balance.",
+        "mathematicsRequirement": "Mathematics is compulsory for the reviewed admission route and remains central to circuits, fields, signals, control and power analysis. Build calculus, complex-number, differential-equation and linear-algebra skills. Repeatedly checking units and model assumptions is part of the work, even when a simulation package performs the arithmetic.",
+        "biologyRequirement": "Biology is not compulsory for this EEE example. It is one of JoSAA's permitted third subjects alongside required Physics and Mathematics, rather than a substitute for either. A later biomedical-electronics application would require further domain learning and does not turn this engineering degree into a clinical credential.",
+        "practicalTraining": "NITK assigns practical components to machines, measurement, electronic circuits, signals, power electronics and control. The read measurement content includes calibration, instrument ranges and oscilloscope use; circuit/control courses specify accompanying lab work. The plan separately lists practical training, a seminar and two major projects. No company internship, equipment availability or independent high-voltage authorisation is guaranteed by those curriculum entries.",
+        "specialisationGuidance": "Compare available electives and project supervision in drives/converters, power systems, control or embedded electronics. Protection, renewable-energy and embedded-system topics appear as options in the published list; establish what actually runs and which practical prerequisites apply. A broad EEE award should not be sold as every one of these specialisations at once.",
+        "regulation": "NITK teaches this exact B.Tech. as a public statutory Institution of National Importance. Institute academic regulations govern the award and the reviewed JoSAA rules govern entry. This is not universal national curriculum or eligibility. The degree alone does not establish permission for every licensed electrical activity or eligibility for every recruitment notice.",
+        "futureScope": "Curriculum-aligned starting points include electrical testing, machine/converter applications, power-system support and controls work under appropriate supervision. Sector interest in electrification is not proof of individual vacancies or selection. Projects, practical judgement and any employer-specific examination or licence conditions determine access to particular roles.",
+        "careerOptions": [
+          "Electrical testing or commissioning-support trainee working under authorised supervision",
+          "Machines/drives or power-electronics applications trainee",
+          "Power-system analysis or control/automation engineering trainee"
+        ],
+        "higherStudies": [
+          "M.Tech./MS in Power Systems, Electrical Machines/Drives or Power Electronics, subject to the specific entry requirements",
+          "Postgraduate control, embedded systems or electrical-engineering research where the admitting department accepts the qualification and preparation"
+        ],
+        "alternatives": [
+          "B.Tech. Electronics Engineering for a different emphasis on devices, circuits, VLSI and embedded systems",
+          "B.Tech. Electrical Engineering when its actual curriculum better matches the desired power/machines depth"
+        ],
+        "entranceExams": ["JEE Main Paper 1 for the reviewed NITK JoSAA first-year route"],
+        "admissionProcess": [
+          "Check the relevant JEE Main and JoSAA rules, including qualifying year, board subjects, aggregate/category conditions and documents.",
+          "Enter NITK Electrical and Electronics Engineering in counselling choices and complete allocation, verification and institute reporting if offered a seat; consult separate CSAB rules if using that later process."
+        ],
+        "collegesOffering": ["National Institute of Technology Karnataka, Surathkal, EEE department: verified public B.Tech. Electrical and Electronics Engineering teaching example"],
+        "schoolPathway": {
+          "afterClass10": [
+            "Retain Physics and Mathematics in higher secondary study; PCM gives useful preparation for JEE Main and engineering science.",
+            "Use only supervised, low-voltage school activities to practise circuit measurement and recording uncertainty; develop respect for electrical safety early."
+          ],
+          "class11And12Subjects": ["Physics and Mathematics are compulsory in the reviewed route; select a permitted third subject, language and fifth subject under JoSAA's rules. Strengthen electricity, calculus, vectors and complex numbers."],
+          "afterClass12Routes": ["Obtain the relevant JEE Main Paper 1 rank and seek the exact NITK EEE branch through JoSAA, subject to NIT+ academic eligibility and allocation."]
+        },
+        "counselorPrompts": [
+          "Do I enjoy electrical machines and power networks as well as electronic circuits?",
+          "How are safety competence and supervision assessed before electrical practical work?",
+          "Which converter, machine and control experiments does the applicable batch perform?",
+          "What is required to approve and assess NITK's listed practical training?",
+          "Which available elective and project combination matches my interest in drives, grids or control?"
+        ],
+        "faqs": [
+          {"question": "Is NITK's EEE award a B.Tech. or a B.E.?", "answer": "The inspected institute curriculum expressly names Bachelor of Technology in Electrical and Electronics Engineering. The review preserves that exact award rather than substituting a B.E. programme."},
+          {"question": "How much electrical-machines study is required in this EEE example?", "answer": "The required core includes induction motors and transformers as well as synchronous and DC machines. Someone interested only in digital electronics should account for this substantial machines component when comparing branches."},
+          {"question": "Does EEE include electronics beyond a first-year introduction?", "answer": "Yes. NITK's reviewed core includes analog circuits, digital circuits and power electronics with practical components, as well as signals and control. The degree combines these with power and machines rather than focusing solely on electronics."},
+          {"question": "What measurement skills appear in the published EEE content?", "answer": "The read course covers calibration/error, instrument ranges, multimeters, oscilloscopes and electrical quantities. These support careful measurement and interpretation, with actual practical activity governed by supervision and the applicable course plan."},
+          {"question": "Are renewable energy and protection compulsory for every EEE student here?", "answer": "Those areas appear in the published elective list. Their listing does not make each one compulsory or prove every option is available every term; distinguish the core from your permitted choices."},
+          {"question": "Can I enter the reviewed NITK EEE route without Physics?", "answer": "No. Physics and Mathematics are required passed Class XII subjects under the reviewed JoSAA NIT+ combination. Third-subject flexibility does not remove either requirement."},
+          {"question": "Does the practical-training entry guarantee a company internship?", "answer": "No company placement was established by the curriculum. The plan lists practical training and its credit; ask the department about approved activities, assessment and arrangements for your cohort."},
+          {"question": "Will EEE automatically qualify me for every electrical government vacancy?", "answer": "No. A recruitment notice may specify particular degree titles, examinations and other conditions. Read that notice for EEE acceptance instead of assuming that similar Electrical or Electronics titles are interchangeable."},
+          {"question": "Does an EEE degree itself authorise unsupervised high-voltage work?", "answer": "The reviewed evidence establishes an academic degree, not blanket occupational authorisation. Electrical tasks remain subject to the responsible organisation's competence, supervision and any applicable licensing requirements."},
+          {"question": "How is power electronics different from studying only electrical generation?", "answer": "It concerns electronic conversion and control of electrical energy, connecting device/circuit behaviour with power applications. In the reviewed EEE core it sits alongside machines, networks and control rather than replacing them."},
+          {"question": "What should a school student try before choosing EEE?", "answer": "Try a supervised low-voltage circuit experiment and explain why its measured result differs from a calculation. Interest in measurement, models and methodical fault-finding is a useful signal; hazardous mains experiments are unnecessary."},
+          {"question": "Which further-study choice follows an interest in motor control?", "answer": "Power Electronics, Electrical Drives or Control are directions to investigate, depending on the specific postgraduate curriculum. Entry depends on the admitting department's degree acceptance, preparation and selection process."}
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-electronics-engineering",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "VJTI Mumbai government institute example; exact Electronics award and 2026 Maharashtra-state PCM route",
+      "evidenceScope": "Individual B.Tech. Electronics Engineering example at VJTI Mumbai, not universal national requirements. VJTI separately offers Electronics and Telecommunication Engineering; that related degree is not substituted here. The actual Electronics second- and third-year NEP R5 PDFs for the 2023-24 admission batch were read. Admissions are scoped to the 2026 Maharashtra-state PCM/MHT-CET route, with the dated CAP brochure used for eligibility. The third-year PDF's six-to-eight-week internship is in its early-exit-course section, not proof of a compulsory internship for the full B.Tech. No salary, placement, fee or title-equivalence claim is inferred.",
+      "institution": {
+        "name": "Veermata Jijabai Technological Institute, Department of Electronics Engineering, Matunga, Mumbai",
+        "programmeSourceId": "vjti-electronics-department",
+        "publicStatusEvidence": "VJTI's About page calls it an Autonomous Institute of the Government of Maharashtra. The Electronics department and 2026-27 UG intake table separately identify the actual B.Tech. Electronics Engineering teaching programme. University of Mumbai affiliation alone is not used as evidence of public ownership.",
+        "publicStatusSource": "vjti-public-status"
+      },
+      "sourcesChecked": [
+        {
+          "id": "vjti-electronics-department",
+          "name": "VJTI Electronics Engineering department: programmes and syllabus links",
+          "url": "https://vjti.ac.in/electronics-engineering/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the separate Electronics Engineering and Electronics and Telecommunication Engineering awards and followed the Electronics NEP R5 second-/third-year links. An EC filename is not taken to override the exact Electronics Engineering award printed on the PDFs' covers.",
+          "claims": ["qualification", "institutionOffering", "curriculum"]
+        },
+        {
+          "id": "vjti-electronics-year2",
+          "name": "VJTI NEP R5 second-year B.Tech. Electronics Engineering scheme and syllabus",
+          "url": "https://vjti.ac.in/wp-content/uploads/2025/08/NEP-R5_SY-EC_Scheme_Syllabus.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 40-page PDF's exact award/batch heading, electronic-circuits analysis/design and digital-system content. PDF p.14 gives clipper/clamper, transistor biasing/amplifier and frequency-response practicals; p.20 gives logic implementation exercises. Multidisciplinary-minor material is not attributed as compulsory Electronics core.",
+          "claims": ["qualification", "curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "vjti-electronics-year3",
+          "name": "VJTI NEP R5 third-year B.Tech. Electronics Engineering scheme and syllabus",
+          "url": "https://vjti.ac.in/wp-content/uploads/2025/08/NEP-R5_TY-EC_Scheme_Syllabus.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 56-page PDF, including independent in-memory retrieval/parse (HTTP 200 application/pdf). Cover identifies Electronics Engineering and 2023-24 admission batch. PDF pp.8-10 distinguish core, electives, minors and early-exit courses; pp.13/18 cover VLSI and 8086/ARM7 microprocessor content. Core labs include VLSI, DSP, microprocessors, embedded systems and networks. The 6-8-week internship on p.10 is an exit-course option. A copied PSO heading elsewhere says Electronics and Telecommunication; course cover and core tables, not that heading, anchor this review.",
+          "claims": ["qualification", "curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "vjti-public-status",
+          "name": "VJTI About: institutional public status",
+          "url": "https://vjti.ac.in/about/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the explicit Autonomous Institute of the Government of Maharashtra description. Historical grants or university affiliation are not the sole basis for calling the provider public.",
+          "claims": ["institutionOffering"]
+        },
+        {
+          "id": "vjti-ug-admission-2026",
+          "name": "VJTI undergraduate admission 2026-27",
+          "url": "https://vjti.ac.in/undergraduate-admission/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 2026-27 first-year programme table with Electronics Engineering separately from Electronics and Telecommunication, CAP reporting references and official state-admission links. Published September orientation/spot notices are historical events, not an assertion of an open October intake.",
+          "claims": ["qualification", "institutionOffering", "entranceExams"]
+        },
+        {
+          "id": "vjti-admission-faq",
+          "name": "VJTI B.Tech. admission FAQs",
+          "url": "https://vjti.ac.in/wp-content/uploads/2024/05/FAQs.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the two-page official FAQ's MHT-CET/CAP route and absence of management-quota admission. The older FAQ is used to explain the college route, while dated 2026 state rules supply current academic criteria; older cut-off years in the FAQ are not reused.",
+          "claims": ["entranceExams"]
+        },
+        {
+          "id": "maharashtra-cap-2026",
+          "name": "Maharashtra 2026-27 technical admission brochure linked by the official first-year portal",
+          "url": "https://cappublicdocs2026.blob.core.windows.net/documents/PublicPages/Information_Brochure_UG_PG_2026_27_dt_2_7_2026_DHG_1_Display.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Followed fe2026.mahacet.org's Information Brochure link and read the 127-page PDF. Section 7, PDF pp.21-22, states the four-year engineering route, Maharashtra-state Physics/Mathematics-plus-permitted-third-subject combination, 45%/40% specified-category marks and non-zero PCM MHT-CET score. PCB-only options are restricted to named other disciplines and are not assigned to Electronics Engineering. Later All-India/international clauses are separate from this example's chosen route.",
+          "claims": ["eligibility", "duration", "entranceExams"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["vjti-electronics-department", "vjti-electronics-year2", "vjti-ug-admission-2026"],
+        "curriculum": ["vjti-electronics-year2", "vjti-electronics-year3"],
+        "eligibility": ["maharashtra-cap-2026"],
+        "duration": ["maharashtra-cap-2026"],
+        "practicalTraining": ["vjti-electronics-year2", "vjti-electronics-year3"],
+        "entranceExams": ["vjti-admission-faq", "vjti-ug-admission-2026", "maharashtra-cap-2026"],
+        "institutionOffering": ["vjti-electronics-department", "vjti-public-status", "vjti-ug-admission-2026"],
+        "careerRoutes": ["vjti-electronics-year2", "vjti-electronics-year3"]
+      },
+      "missingEvidence": [],
+      "fields": {
+        "overview": "Electronics Engineering studies circuits and systems that sense, process, communicate and control signals. VJTI's exact Electronics example moves from analog/digital circuit design into VLSI, signal processing, microprocessors and embedded systems. It includes substantial mathematics, software and laboratory debugging as well as device-level reasoning.",
+        "eligibility": "For the reviewed 2026 Maharashtra-state PCM route, be an Indian citizen and pass 10+2/equivalent with Physics and Mathematics plus one permitted third subject: Chemistry, Biotechnology, Biology, Technical Vocational, Computer Science, IT, Informatics Practices, Agriculture, Engineering Graphics, Business Studies, Electronics or Entrepreneurship. Obtain 45% together, or 40% for the brochure's specified Maharashtra reserved/EWS/PwD categories, and a non-zero score after appearing in all PCM MHT-CET subjects. Candidature and CAP verification rules apply; other admission categories require separate checking.",
+        "duration": "The reviewed first-year engineering route is a four-year full B.Tech., normally eight semesters. An intermediate exit award has separate conditions and is not the same completed qualification.",
+        "subjects": [
+          "Electronic-circuit analysis/design and analog communication",
+          "Digital-system design and integrated-circuit applications",
+          "Electromagnetic fields and control systems",
+          "Principles of VLSI and digital signal processing",
+          "Microprocessor systems, including 8086 and ARM7 material",
+          "Embedded systems, power electronics and computer communication networks"
+        ],
+        "skills": [
+          "Building and measuring analog/digital circuits against specifications",
+          "Tracing a fault using waveforms and expected device behaviour",
+          "Reasoning about CMOS logic, timing and power trade-offs",
+          "Programming and interfacing processor-based systems",
+          "Documenting repeatable electronic tests and explaining measured limitations"
+        ],
+        "fitGuidance": "Consider this course if you enjoy the interaction between hardware and code and can stay interested when a circuit fails on its first attempt. Curiosity about signals, devices and embedded behaviour is useful. A simple supervised low-voltage sensor project can reveal whether you enjoy measuring and explaining what a system does.",
+        "reconsiderGuidance": "Reconsider if you want only app development, or expect electronics study to consist mainly of assembling ready-made modules. The verified programme includes fields, mathematical signal work, device models and detailed circuit analysis. Compare IT/CSE for a software emphasis, or EEE if machines and power networks are the stronger interest.",
+        "mathematicsRequirement": "Mathematics is compulsory in the reviewed PCM admission route and supports fields, control, signal processing and circuit analysis. Develop calculus, complex numbers, differential equations and discrete reasoning. Software simulation is useful only when you can explain its assumptions and compare the result with measurements.",
+        "biologyRequirement": "Biology is not compulsory for the reviewed Electronics Engineering route. It can be a permitted third qualifying subject while Physics and Mathematics remain required, but a PCB-only entrance route for specified other disciplines is not permission for Electronics admission. Biomedical project interests require additional domain learning, not a clinical entitlement.",
+        "practicalTraining": "Read practicals include transistor bias/amplifier tests, frequency response and digital-logic implementation. The third-year core lists VLSI, DSP, microprocessor, embedded-system and network labs. These provide assessed circuit and system work; access and supervision should be checked for the cohort. The PDF's 6-8-week internship belongs to an optional early-exit-course list and is not used as evidence of a compulsory full-degree company internship.",
+        "specialisationGuidance": "Use available projects and electives to compare VLSI, embedded systems and signal/image processing. VJTI's third-year list distinguishes core VLSI principles from optional Digital VLSI Design and other electives. Confirm actual tools, supervision and prerequisites before treating an elective title as evidence of specialist fabrication or chip-design capability.",
+        "regulation": "VJTI is an autonomous Government of Maharashtra institute affiliated to the University of Mumbai, and explicitly teaches B.Tech. Electronics Engineering. Its academic scheme and Maharashtra CAP entry rules have different scopes. This is not universal national evidence; the separate Electronics and Telecommunication award and intermediate exits retain their own identities.",
+        "futureScope": "Plausible initial directions include electronics testing/validation, embedded firmware or applications work, and hardware-development support. VLSI or advanced signal-processing work usually demands stronger project evidence and sometimes further study. Neither semiconductor-sector headlines nor a compulsory VLSI subject establishes a particular job offer, salary or placement outcome.",
+        "careerOptions": [
+          "Electronics test/validation trainee documenting circuit and board behaviour",
+          "Embedded firmware or hardware-integration trainee",
+          "Electronics applications/support engineer trainee working with component or system specifications"
+        ],
+        "higherStudies": [
+          "M.Tech./MS in Microelectronics/VLSI or Embedded Systems, subject to the programme's qualifying-degree and selection conditions",
+          "Postgraduate study or research in Signal Processing, Electronics or Control with the required mathematics and project preparation"
+        ],
+        "alternatives": [
+          "B.Tech. Electronics and Telecommunication Engineering when its required communication curriculum better matches the goal",
+          "B.Tech. Electrical and Electronics Engineering for a stronger machines, converters and power-system combination"
+        ],
+        "entranceExams": ["PCM MHT-CET and Maharashtra CAP for the reviewed Maharashtra-state first-year route at VJTI"],
+        "admissionProcess": [
+          "Establish the relevant Maharashtra candidature type and current academic/PCM MHT-CET eligibility; obtain the required supporting documents.",
+          "Register for CAP, verify documents and enter VJTI Electronics Engineering as the exact programme choice. Complete the offered allocation and reporting steps; later institute spot rounds operate under their own published conditions."
+        ],
+        "collegesOffering": ["Veermata Jijabai Technological Institute, Matunga, Mumbai: verified public B.Tech. Electronics Engineering teaching example, separately listed from Electronics and Telecommunication"],
+        "schoolPathway": {
+          "afterClass10": [
+            "Keep Physics and Mathematics in higher secondary study and prepare for PCM MHT-CET if targeting the reviewed Maharashtra route.",
+            "Try supervised low-voltage circuits and basic programming, recording both the expected waveform and the measured result."
+          ],
+          "class11And12Subjects": ["Physics and Mathematics plus a permitted third subject are required for the chosen qualifying-exam route; entrance preparation still covers the full PCM test. Strengthen waves, electricity, calculus and logic."],
+          "afterClass12Routes": ["Complete PCM MHT-CET and the applicable CAP process for the exact VJTI Electronics Engineering choice; international and direct-second-year categories have separate rules."]
+        },
+        "counselorPrompts": [
+          "Do I enjoy measuring and debugging hardware as much as writing software?",
+          "Which assessed projects distinguish Electronics from VJTI's Telecommunication programme?",
+          "What VLSI tools and embedded boards are accessible to ordinary undergraduates?",
+          "Which internship requirements apply to the full B.Tech. rather than only an early exit?",
+          "How do my candidature category and subject combination affect the actual CAP options?"
+        ],
+        "faqs": [
+          {"question": "Is VJTI Electronics Engineering the same listed programme as Electronics and Telecommunication?", "answer": "No. VJTI lists them separately, and the inspected Electronics curriculum cover names B.Tech. Electronics Engineering. Compare the individual required subjects and programme choices rather than treating the titles as one award."},
+          {"question": "Why do the Electronics syllabus filenames contain EC?", "answer": "The linked filenames use EC, but their covers and Electronics core tables identify the award. A filename or a copied heading is weaker evidence than the actual programme title and contents read together."},
+          {"question": "Will I study analog circuits as well as digital systems?", "answer": "Yes. The inspected second-year material includes transistor amplifier and other analog-circuit work alongside digital-system design. The degree is not limited to programming microcontrollers or connecting digital modules."},
+          {"question": "What processor material was actually read in this Electronics example?", "answer": "The third-year Microprocessor Systems course includes 8086-family architecture/interfacing and ARM7 architecture and assembly material. Ask which current lab platforms accompany the applicable batch; historical architecture study is not a promise of a particular modern board."},
+          {"question": "Does studying VLSI guarantee work as a chip designer?", "answer": "No. Core VLSI principles provide foundations, while specialist work depends on deeper design/verification competence, assessed projects and employer selection. Inspect actual tool access and elective availability before making a career assumption."},
+          {"question": "Is VJTI's six-to-eight-week internship compulsory for this full B.Tech.?", "answer": "That internship entry appears in the third-year early-exit-course list. It cannot be presented as a verified compulsory internship for every full B.Tech. student; obtain the applicable full-degree rules from the department."},
+          {"question": "Can I use a PCB-only MHT-CET route for Electronics Engineering here?", "answer": "The reviewed route requires appearing in PCM MHT-CET and passing the specified Physics/Mathematics qualifying combination. The state brochure's PCB provisions name other major disciplines and do not establish an Electronics Engineering route."},
+          {"question": "Is Class XII Electronics mandatory to apply?", "answer": "No. In the reviewed route it is one of the permitted third subjects, while Physics and Mathematics are compulsory. You must still meet the relevant subject aggregate, candidature and PCM MHT-CET requirements."},
+          {"question": "What practical evidence should I seek before choosing an Electronics college?", "answer": "Ask for ordinary undergraduate access to circuit instruments, processor labs and assessed design work, with examples of student test reports. A laboratory name or photographed board alone says little about how much independent troubleshooting students perform."},
+          {"question": "How does Electronics compare with EEE for someone interested in embedded systems?", "answer": "Inspect the compulsory courses and projects. This Electronics example includes microprocessors and embedded systems, while an EEE programme may combine relevant electronics with substantial machines and power-network study. Choose the overall required balance, not just one shared elective."},
+          {"question": "Does VJTI offer a management-quota shortcut for this programme?", "answer": "The official admission FAQ states that VJTI has no management quota and describes MHT-CET/CAP admission. Any published spot/ACAP round must be followed under its own official conditions; it is not evidence of a management-quota route."},
+          {"question": "Which further study fits an interest in electronic signal processing?", "answer": "Signal Processing or related Electronics research is a direction to investigate after building strong mathematical and programming foundations. Check each postgraduate programme's eligibility and selection rules; the undergraduate branch name does not assure admission."}
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-information-technology",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "NITK Surathkal public IT department example; published 2022 programme and JoSAA 2026",
+      "evidenceScope": "Exact B.Tech. Information Technology example taught by NIT Karnataka, Surathkal's IT department, not universal national requirements. The institute's 2022 PDF contains a separate IT award, core, lab work and eight-semester plan; its CSE and Artificial Intelligence programmes are not substituted. The 2026 JEE Main/JoSAA admission route is checked separately from that curriculum date. The example supports substantive programme counselling without asserting that every Indian IT degree, employer or 2026 cohort has identical requirements. Career directions are reasoned from the curriculum and are not verified placements.",
+      "institution": {
+        "name": "National Institute of Technology Karnataka, Surathkal, Department of Information Technology",
+        "programmeSourceId": "nitk-it-curriculum-2022",
+        "publicStatusEvidence": "NITK is named in the First Schedule of the parliamentary NITSER Act, whose sections 2/4 establish national-importance and statutory status. The institute's own curriculum separately identifies the IT department's B.Tech. Information Technology teaching programme.",
+        "publicStatusSource": "nitk-nitser-act"
+      },
+      "sourcesChecked": [
+        {
+          "id": "nitk-it-curriculum-2022",
+          "name": "NITK undergraduate curriculum 2022: Information Technology",
+          "url": "https://www.nitk.ac.in/document/attachments/4790/UG-CURRICULUM-2022.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 276-page PDF with independent HTTP 200 application/pdf retrieval and in-memory parsing. PDF pp.76-77 identify the exact IT B.Tech., core/electives, networking/algorithms labs, practical training, two major projects and eight-semester structure. PDF pp.172-174 cover data structures, discrete mathematics, compiler/parser projects, databases and operating systems. The separate Artificial Intelligence degree and elective-only cloud/ML subjects are not described as the compulsory IT core.",
+          "claims": ["qualification", "curriculum", "duration", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "nitk-nitser-act",
+          "name": "NITSER Act, amended text hosted by NITK",
+          "url": "https://www.nitk.ac.in/document/attachments/637/Comprehensive_NITSER_Act__2007-11.10.2018.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the statutory national-importance/incorporation provisions and First Schedule item 16 naming NIT Karnataka, Surathkal. Used only for institutional public status, not to infer the content or accreditation of the IT degree.",
+          "claims": ["institutionOffering"]
+        },
+        {
+          "id": "nitk-btech-admissions",
+          "name": "NITK B.Tech. admission route and 2026-27 instructions",
+          "url": "https://www.nitk.ac.in/btech",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the institute's JEE Main followed by JoSAA/CSAB route and 2026-27 first-year admission references. This connects the actual public provider to the entrance rules; no open October application window is inferred.",
+          "claims": ["entranceExams", "eligibility", "institutionOffering"]
+        },
+        {
+          "id": "josaa-2026-nitplus",
+          "name": "JoSAA Business Rules 2026: NIT+ eligibility",
+          "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read section III criterion (iii) and Annexure 2(b), PDF pp.93-95, for JEE Main Paper 1, first XII appearance, five passed subjects, aggregate/top-20-percentile conditions and same-board restrictions. These conditions apply to the reviewed NIT+ route rather than every B.Tech. IT admission channel.",
+          "claims": ["eligibility", "entranceExams"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["nitk-it-curriculum-2022"],
+        "curriculum": ["nitk-it-curriculum-2022"],
+        "eligibility": ["nitk-btech-admissions", "josaa-2026-nitplus"],
+        "duration": ["nitk-it-curriculum-2022"],
+        "practicalTraining": ["nitk-it-curriculum-2022"],
+        "entranceExams": ["nitk-btech-admissions", "josaa-2026-nitplus"],
+        "institutionOffering": ["nitk-it-curriculum-2022", "nitk-nitser-act", "nitk-btech-admissions"],
+        "careerRoutes": ["nitk-it-curriculum-2022"]
+      },
+      "missingEvidence": [],
+      "fields": {
+        "overview": "B.Tech. Information Technology develops the foundations used to build and operate software and information systems. NITK's example combines algorithms and programming with databases, operating systems, networks, web systems, security and software engineering. It also includes mathematical and engineering foundations, so it is broader than learning a particular application stack.",
+        "eligibility": "For the reviewed NITK JoSAA 2026 route, obtain a JEE Main Paper 1 rank and meet NIT+ Class XII rules. Pass Physics, Mathematics, one of Chemistry/Biology/Biotechnology/Technical Vocational, a language and another subject. Meet 75% aggregate, 65% for SC/ST/PwD, or the category-wise top-20-percentile alternative, with first XII appearance in 2024-2026 and the specified board/improvement/document conditions. School Computer Science is not a named compulsory subject in this combination.",
+        "duration": "The inspected NITK B.Tech. Information Technology plan runs across eight semesters, normally four academic years, with practical training, a seminar and two major-project stages.",
+        "subjects": [
+          "C/object-oriented programming, digital-system design and computer organisation",
+          "Data structures, algorithms, discrete mathematics and probability/statistics",
+          "Computer communication/networks and operating systems",
+          "Automata/compiler design and database systems",
+          "Web technologies, software engineering and human-computer interaction",
+          "Parallel computing, data analytics and information assurance/security"
+        ],
+        "skills": [
+          "Implementing and testing algorithms while analysing their cost",
+          "Modelling data and reasoning about database operations",
+          "Debugging behaviour across application, operating-system and network layers",
+          "Developing software against a specification with repeatable verification",
+          "Explaining security, usability and performance trade-offs"
+        ],
+        "fitGuidance": "This course may fit if you enjoy making a system behave correctly and investigating why it fails, not only using digital products. Willingness to read specifications, practise programming, reason mathematically and revise designs matters. Try a small information-system project whose data, errors and user interaction you can explain clearly.",
+        "reconsiderGuidance": "Reconsider if you expect a mathematics-free degree, a short web-design course or automatic placement after learning one programming language. The reviewed IT core includes formal reasoning, systems and substantial assessed work. Compare a more focused design or non-engineering computing route only after checking that route's own award and entry conditions.",
+        "mathematicsRequirement": "Mathematics is compulsory for this NIT+ admission route. Discrete reasoning, algorithm analysis, probability/statistics and the engineering foundation make it a continuing requirement. Develop comfort with proofs, functions, graphs and numerical interpretation, even when your main interest is practical software development.",
+        "biologyRequirement": "Biology is not compulsory for this IT example. JoSAA permits it as one specified third subject alongside compulsory Physics and Mathematics, while the degree itself retains computing/mathematical foundations. A bioinformatics elective is an optional application area and does not require or confer a medical qualification.",
+        "practicalTraining": "The plan identifies networking and algorithms labs, programming-based components across core subjects, practical training and two major projects. Read content includes implementing data structures/graph algorithms and building simple compiler/parser projects. These support practical system-building, but neither a listed training credit nor a project title guarantees a company internship, a deployed product or a recruiter offer.",
+        "specialisationGuidance": "Build a strong required base before selecting optional cloud computing, machine learning, distributed systems or related subjects. Compare elective availability, prerequisite chains and project supervision. In the read curriculum, several fashionable specialisms are options; the separate B.Tech. Artificial Intelligence programme must not be confused with the IT award.",
+        "regulation": "NITK's public statutory status and its own IT curriculum establish this exact B.Tech. teaching example. JoSAA NIT+ rules govern the reviewed entry route, while institute rules govern credits and assessment. These are not universal national requirements, and an employer's acceptance of IT versus CSE must be checked in the relevant recruitment notice.",
+        "futureScope": "Possible starting points include software development/testing, information-system implementation and network/platform support. Security or advanced data roles demand additional depth and demonstrated work rather than a branch label alone. Further study can deepen systems or computing research, but eligibility and selection remain programme-specific and no job or salary outcome is guaranteed.",
+        "careerOptions": [
+          "Graduate software developer or test/quality engineer with demonstrated coding and verification skills",
+          "Information-system or database implementation/support trainee",
+          "Network/platform operations trainee developing systems and troubleshooting competence"
+        ],
+        "higherStudies": [
+          "M.Tech./MS in Information Technology or an accepting Computer Science/Systems programme, subject to degree and entrance requirements",
+          "Postgraduate security, distributed systems or data/computing research with the specified mathematics and project prerequisites"
+        ],
+        "alternatives": [
+          "B.Tech. Computer Science and Engineering after comparing its exact core and electives with the IT programme",
+          "B.Sc. Computer Science or BCA for a differently structured computing qualification, with its own eligibility and postgraduate pathways"
+        ],
+        "entranceExams": ["JEE Main Paper 1 for the reviewed NITK JoSAA/NIT+ first-year route"],
+        "admissionProcess": [
+          "Check the applicable JEE Main/JoSAA board subjects, qualifying year and marks/category rules before registering and preparing documents.",
+          "Use the counselling seat matrix to choose NITK Information Technology specifically, then complete allocation acceptance, verification and institute reporting. Check any CSAB route under its separately published process."
+        ],
+        "collegesOffering": ["National Institute of Technology Karnataka, Surathkal, Department of Information Technology: verified public B.Tech. Information Technology teaching example"],
+        "schoolPathway": {
+          "afterClass10": [
+            "Choose higher secondary study retaining Physics and Mathematics; PCM supports JEE Main preparation even though school Computer Science is optional for this route.",
+            "Practise a small program that stores and validates real data, then test incorrect inputs and explain the failures rather than only demonstrating a successful screen."
+          ],
+          "class11And12Subjects": ["Satisfy JoSAA's Physics/Mathematics, permitted third subject, language and fifth-subject combination. Develop algebra, probability and logical reasoning; Computer Science can help preparation without being a stated compulsory school subject."],
+          "afterClass12Routes": ["Seek the required JEE Main Paper 1 rank and NIT+ academic eligibility, then select the exact NITK Information Technology programme through JoSAA."]
+        },
+        "counselorPrompts": [
+          "Do I enjoy tracing a software failure and explaining the system behind it?",
+          "How do NITK's required IT courses differ from its separate CSE and AI programmes?",
+          "Which projects assess databases, networks and software verification together?",
+          "What activities qualify for the IT practical-training credit in my cohort?",
+          "Which current electives and supervision support my interest beyond basic application coding?"
+        ],
+        "faqs": [
+          {"question": "Is NITK Information Technology an exact B.Tech. programme?", "answer": "Yes. The institute curriculum names Bachelor of Technology in Information Technology in its IT department. This review does not substitute a B.Sc. IT, BCA or CSE programme for that award."},
+          {"question": "Must I have studied Computer Science in Class XII for this NITK route?", "answer": "School Computer Science is not compulsory in the reviewed JoSAA combination. Physics, Mathematics and the other specified subjects are required; prior programming can help preparation but is not a replacement for academic eligibility."},
+          {"question": "Is B.Tech. IT mainly a web-development course?", "answer": "No. Web technologies form one part of the read core, alongside algorithms, operating systems, databases, networks, compilers, security and software engineering. Expect deeper systems and mathematical study than a single application framework provides."},
+          {"question": "Why does the IT core include discrete mathematics?", "answer": "Logic, proofs, counting and graphs support algorithms and formal reasoning about software. The reviewed course includes these topics, so comfort with mathematical explanation matters even when a student's goal is practical development."},
+          {"question": "What coding-related practical work was actually read?", "answer": "The curriculum includes algorithms/programming labs and implementation work involving data structures and graph algorithms. Its compiler course also describes small parser/code-generation projects, giving a concrete example beyond general claims of practical exposure."},
+          {"question": "Will every IT student study cloud computing and machine learning?", "answer": "Those appear among programme-specific options in the inspected curriculum, rather than all being compulsory IT core. Availability, prerequisites and the student's choices determine which are taken."},
+          {"question": "Is IT interchangeable with NITK's Artificial Intelligence degree?", "answer": "The curriculum lists Artificial Intelligence as a separate B.Tech. award with its own requirements. Shared subjects or an IT elective in machine learning do not merge the awards or establish recruitment equivalence."},
+          {"question": "Does the IT practical-training credit prove that a company will host me?", "answer": "No. The plan verifies a practical-training component, not a guaranteed employer placement. Ask which activities are approved, who arranges them and how the department assesses the work for the applicable cohort."},
+          {"question": "Can I avoid Physics and Mathematics because my goal is software?", "answer": "Not in the reviewed NITK JoSAA entry route: both are compulsory passed Class XII subjects. The IT programme also includes engineering science and continuing mathematical study beyond admission."},
+          {"question": "Will IT graduates automatically qualify for every CSE-only vacancy?", "answer": "No. Employers and examination notices may name accepted branches explicitly. Read the actual notice for IT eligibility rather than inferring equivalence from overlapping courses or software career interests."},
+          {"question": "What project would help a school student judge interest in IT?", "answer": "Build a small catalogue, issue tracker or other information system and test invalid data, missing records and access decisions. Explain its behaviour and limitations. The exercise tests interest in reliable systems without requiring an advanced framework."},
+          {"question": "How should I compare IT with a BCA or B.Sc. computing route?", "answer": "Compare required mathematics/engineering science, duration, practical assessment and the exact postgraduate eligibility you may need. They are different qualifications with institution-specific pathways; a shared interest in programming does not make their awards interchangeable."}
+        ]
+      }
+    }
+  ]
+}

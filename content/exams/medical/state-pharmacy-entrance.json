@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/medical/state-pharmacy-entrance.json",
+    "targetRole": "medical exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "state-pharmacy-entrance",
+    "name": "State Pharmacy Entrance",
+    "fullName": "State Pharmacy Entrance and Counselling Routes",
+    "authority": {
+      "name": "Official authority for State Pharmacy Entrance",
+      "officialWebsite": "https://www.pci.nic.in/"
+    },
+    "category": "medicine",
+    "level": "Undergraduate / postgraduate pharmacy depending on state",
+    "scope": "state",
+    "examType": [
+      "medicine",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://www.pci.nic.in/",
+    "overview": "State pharmacy entrance routes are used for B.Pharm, D.Pharm, Pharm.D, M.Pharm and allied pharmacy admissions in state institutions and participating private colleges.",
+    "eligibility": "Eligibility varies by course. B.Pharm and Pharm.D routes commonly require Class 12 with science subjects, while M.Pharm requires a pharmacy degree and may use GPAT or state criteria.",
+    "mode": "State entrance, merit list or counselling depending on authority",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Biology or Mathematics",
+      "Pharmacy basics for PG routes",
+      "State counselling rules"
+    ],
+    "examPattern": "Some states use entrance tests and others use merit/counselling. Students should check the current state pharmacy admission authority and target college.",
+    "admissionOptions": [
+      "B.Pharm",
+      "D.Pharm",
+      "Pharm.D",
+      "M.Pharm where state counselling applies",
+      "State pharmacy college admissions"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "State pharmacy colleges",
+      "Private pharmacy institutes",
+      "State counselling authorities",
+      "Participating universities"
+    ],
+    "relatedCareers": [],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility varies by course. B.Pharm and Pharm.D routes commonly require Class 12 with science subjects, while M.Pharm requires a pharmacy degree and may use GPAT or state criteria.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current State Pharmacy Entrance notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for State Pharmacy Entrance, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for State Pharmacy Entrance are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the State Pharmacy Entrance route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official State Pharmacy Entrance notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "State entrance, merit list or counselling depending on authority",
+      "stages": [
+        "State Pharmacy Entrance examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official State Pharmacy Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official State Pharmacy Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Biology or Mathematics",
+          "note": "See the current official State Pharmacy Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Pharmacy basics for PG routes",
+          "note": "See the current official State Pharmacy Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "State counselling rules",
+          "note": "See the current official State Pharmacy Entrance pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Some states use entrance tests and others use merit/counselling. Students should check the current state pharmacy admission authority and target college.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for State Pharmacy Entrance to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official State Pharmacy Entrance syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-state-pharmacy-entrance"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official State Pharmacy Entrance syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-state-pharmacy-entrance"
+      },
+      {
+        "subject": "Biology or Mathematics",
+        "topics": [
+          "Use the current official State Pharmacy Entrance syllabus for the exact topics under Biology or Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-state-pharmacy-entrance"
+      },
+      {
+        "subject": "Pharmacy basics for PG routes",
+        "topics": [
+          "Use the current official State Pharmacy Entrance syllabus for the exact topics under Pharmacy basics for PG routes."
+        ],
+        "officialSyllabusSourceRef": "official-state-pharmacy-entrance"
+      },
+      {
+        "subject": "State counselling rules",
+        "topics": [
+          "Use the current official State Pharmacy Entrance syllabus for the exact topics under State counselling rules."
+        ],
+        "officialSyllabusSourceRef": "official-state-pharmacy-entrance"
+      }
+    ],
+    "selectionProcess": [
+      "State Pharmacy Entrance application and eligibility verification through the official process.",
+      "State Pharmacy Entrance assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "B.Pharm",
+        "D.Pharm",
+        "Pharm.D",
+        "M.Pharm where state counselling applies",
+        "State pharmacy college admissions"
+      ],
+      "institutionsOrServices": [
+        "State pharmacy colleges",
+        "Private pharmacy institutes",
+        "State counselling authorities",
+        "Participating universities"
+      ],
+      "nextStepAfterResult": "After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in State Pharmacy Entrance depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed State Pharmacy Entrance mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated State Pharmacy Entrance pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official State Pharmacy Entrance website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AIAPGET",
+      "AIIMS B.Sc Nursing",
+      "AIIMS Exams",
+      "AIIMS M.Sc Nursing",
+      "DNB PDCET",
+      "FMGE"
+    ],
+    "sources": [
+      {
+        "id": "official-state-pharmacy-entrance",
+        "label": "Official State Pharmacy Entrance page",
+        "name": "Official State Pharmacy Entrance page",
+        "url": "https://www.pci.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for State Pharmacy Entrance; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "state-pharmacy-entrance-purpose",
+        "question": "What is State Pharmacy Entrance used for?",
+        "answer": "State pharmacy entrance routes are used for B.Pharm, D.Pharm, Pharm.D, M.Pharm and allied pharmacy admissions in state institutions and participating private colleges.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-authority",
+        "question": "Who conducts or governs State Pharmacy Entrance?",
+        "answer": "Official authority for State Pharmacy Entrance is the official authority recorded for State Pharmacy Entrance. Use https://www.pci.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-eligibility",
+        "question": "Who is eligible for State Pharmacy Entrance?",
+        "answer": "Eligibility varies by course. B.Pharm and Pharm.D routes commonly require Class 12 with science subjects, while M.Pharm requires a pharmacy degree and may use GPAT or state criteria. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-subjects",
+        "question": "Which subjects are required for State Pharmacy Entrance?",
+        "answer": "No universal subject list is published in this stable profile because State Pharmacy Entrance subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-age-attempts",
+        "question": "Is there an age limit or attempt limit for State Pharmacy Entrance?",
+        "answer": "Check the current State Pharmacy Entrance notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for State Pharmacy Entrance, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-mode",
+        "question": "What is the mode of State Pharmacy Entrance?",
+        "answer": "State entrance, merit list or counselling depending on authority The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-pattern",
+        "question": "What is the exam pattern of State Pharmacy Entrance?",
+        "answer": "Some states use entrance tests and others use merit/counselling. Students should check the current state pharmacy admission authority and target college. The assessment or selection stages recorded here are State Pharmacy Entrance examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-syllabus",
+        "question": "What is the syllabus for State Pharmacy Entrance?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Biology or Mathematics, Pharmacy basics for PG routes, State counselling rules. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-negative-marking",
+        "question": "Does State Pharmacy Entrance have negative marking?",
+        "answer": "Some states use entrance tests and others use merit/counselling. Students should check the current state pharmacy admission authority and target college. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-selection",
+        "question": "What happens after the State Pharmacy Entrance exam or assessment?",
+        "answer": "State Pharmacy Entrance application and eligibility verification through the official process. State Pharmacy Entrance assessment according to the official pattern. Download admit card and follow exam-day instructions. After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-outcomes",
+        "question": "Which courses, posts or outcomes are available through State Pharmacy Entrance?",
+        "answer": "B.Pharm; D.Pharm; Pharm.D; M.Pharm where state counselling applies Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-accepted-by",
+        "question": "Which institutions or services accept State Pharmacy Entrance?",
+        "answer": "State pharmacy colleges, Private pharmacy institutes, State counselling authorities, Participating universities are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-preparation",
+        "question": "How should I prepare for State Pharmacy Entrance?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-after-result",
+        "question": "What should I do after the State Pharmacy Entrance result?",
+        "answer": "After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-alternatives",
+        "question": "What are alternatives or related exams to State Pharmacy Entrance?",
+        "answer": "Related exams in the same broad category include AIAPGET, AIIMS B.Sc Nursing, AIIMS Exams, AIIMS M.Sc Nursing, DNB PDCET.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-application-process",
+        "question": "How do I apply for State Pharmacy Entrance?",
+        "answer": "The recorded application route for State Pharmacy Entrance is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-application-documents",
+        "question": "Which documents are required for the State Pharmacy Entrance application?",
+        "answer": "The exact document and upload-specification list for State Pharmacy Entrance belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.pci.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-application-correction",
+        "question": "Can I correct my State Pharmacy Entrance application after submitting it?",
+        "answer": "A correction facility for State Pharmacy Entrance, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.pci.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-result-score-rank",
+        "question": "How are the State Pharmacy Entrance result, score or rank used?",
+        "answer": "After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-counselling",
+        "question": "Is counselling or another selection stage required after State Pharmacy Entrance?",
+        "answer": "After the State Pharmacy Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-exam-day",
+        "question": "What should I carry on the State Pharmacy Entrance exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for State Pharmacy Entrance are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.pci.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-dates-fees",
+        "question": "Where should I check the latest State Pharmacy Entrance dates and fees?",
+        "answer": "Use https://www.pci.nic.in/ for the latest State Pharmacy Entrance notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-eligibility-check",
+        "question": "How can I confirm that I am eligible for State Pharmacy Entrance?",
+        "answer": "Eligibility varies by course. B.Pharm and Pharm.D routes commonly require Class 12 with science subjects, while M.Pharm requires a pharmacy degree and may use GPAT or state criteria. Check the current State Pharmacy Entrance notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for State Pharmacy Entrance, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-language-calculator",
+        "question": "Which languages and calculator rules apply to State Pharmacy Entrance?",
+        "answer": "Language availability is not treated as universal in the stable State Pharmacy Entrance profile. Follow the current official exam-day instructions for State Pharmacy Entrance to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      },
+      {
+        "id": "state-pharmacy-entrance-preparation-resources",
+        "question": "Which official preparation resources should I use for State Pharmacy Entrance?",
+        "answer": "For State Pharmacy Entrance, the stable profile recommends: Check the official State Pharmacy Entrance website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-state-pharmacy-entrance"
+        ]
+      }
+    ],
+    "metaDescription": "State Pharmacy Entrance: State pharmacy entrance routes are used for B.Pharm, D.Pharm, Pharm.D, M.Pharm and allied pharmacy admissions in state institutions...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

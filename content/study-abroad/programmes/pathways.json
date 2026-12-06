@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "programPathways",
+    "targetPath": "content/study-abroad/programmes/pathways.json",
+    "targetRole": "programme pathway records",
+    "sourceAvailable": true,
+    "recordCount": 6
+  },
+  "records": [
+    {
+      "id": "computer-science",
+      "title": "Computer Science Abroad",
+      "levels": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "countryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "germany",
+        "netherlands",
+        "singapore"
+      ],
+      "commonRequirements": [
+        "Mathematics background",
+        "English test where required",
+        "Portfolio or coding profile for some applied programs"
+      ],
+      "examIds": [
+        "ielts",
+        "toefl",
+        "pte",
+        "duolingo",
+        "sat",
+        "gre"
+      ],
+      "careerLinks": [
+        "/careers/index.html?domain=engineering",
+        "/careers/index.html?domain=ai-data-science"
+      ]
+    },
+    {
+      "id": "business-management",
+      "title": "Business and Management Abroad",
+      "levels": [
+        "Bachelor's",
+        "Master's",
+        "MBA"
+      ],
+      "countryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "ireland",
+        "france",
+        "singapore",
+        "uae"
+      ],
+      "commonRequirements": [
+        "Academic transcripts",
+        "English test where required",
+        "GMAT or GRE for some MBA programs",
+        "Work experience for many MBA pathways"
+      ],
+      "examIds": [
+        "ielts",
+        "toefl",
+        "pte",
+        "gmat",
+        "gre"
+      ],
+      "careerLinks": [
+        "/careers/index.html?domain=management"
+      ]
+    },
+    {
+      "id": "finance-economics",
+      "title": "Finance and Economics Abroad",
+      "levels": [
+        "Bachelor's",
+        "Master's"
+      ],
+      "countryIds": [
+        "united-kingdom",
+        "ireland",
+        "usa",
+        "canada",
+        "singapore",
+        "netherlands"
+      ],
+      "commonRequirements": [
+        "Mathematics or quantitative background for many programs",
+        "English test where required",
+        "GMAT or GRE for selected postgraduate courses"
+      ],
+      "examIds": [
+        "ielts",
+        "toefl",
+        "pte",
+        "gmat",
+        "gre"
+      ],
+      "careerLinks": [
+        "/careers/index.html?domain=finance",
+        "/careers/index.html?domain=economics"
+      ]
+    },
+    {
+      "id": "design-fashion",
+      "title": "Design and Fashion Abroad",
+      "levels": [
+        "Foundation",
+        "Bachelor's",
+        "Master's"
+      ],
+      "countryIds": [
+        "united-kingdom",
+        "france",
+        "italy",
+        "netherlands",
+        "australia",
+        "uae"
+      ],
+      "commonRequirements": [
+        "Portfolio",
+        "Statement of purpose",
+        "Interview for selected studios",
+        "English or local language proof"
+      ],
+      "examIds": [
+        "ielts",
+        "toefl",
+        "pte",
+        "duolingo"
+      ],
+      "careerLinks": [
+        "/careers/index.html?domain=design"
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering Abroad",
+      "levels": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "countryIds": [
+        "usa",
+        "canada",
+        "australia",
+        "germany",
+        "netherlands",
+        "italy",
+        "singapore"
+      ],
+      "commonRequirements": [
+        "Physics and Mathematics background",
+        "English test where required",
+        "GRE for some graduate programs",
+        "German or other language proof where required"
+      ],
+      "examIds": [
+        "ielts",
+        "toefl",
+        "pte",
+        "sat",
+        "gre"
+      ],
+      "careerLinks": [
+        "/careers/index.html?domain=engineering"
+      ]
+    },
+    {
+      "id": "health-life-sciences",
+      "title": "Health and Life Sciences Abroad",
+      "levels": [
+        "Bachelor's",
+        "Master's",
+        "PhD"
+      ],
+      "countryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "ireland",
+        "new-zealand"
+      ],
+      "commonRequirements": [
+        "Science prerequisites",
+        "English test where required",
+        "Licensing or professional accreditation checks",
+        "Entrance tests for medicine in some countries"
+      ],
+      "examIds": [
+        "ielts",
+        "toefl",
+        "pte",
+        "mcat",
+        "ucat"
+      ],
+      "careerLinks": [
+        "/careers/index.html?domain=medicine",
+        "/careers/index.html?domain=allied-medicine"
+      ]
+    }
+  ]
+}

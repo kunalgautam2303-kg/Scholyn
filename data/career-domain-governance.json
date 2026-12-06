@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "policy": "Every non-canonical career detail dataset must be explicitly classified. Legacy aliases are not independent published domains; planned domains remain withheld until their source inventory, specificity checks and editorial review are integrated into the canonical Career Library.",
+  "legacyAliases": [
+    {
+      "dataset": "agriculture-environment",
+      "canonicalDomains": [
+        "food-agriculture",
+        "life-science-environment"
+      ]
+    },
+    {
+      "dataset": "ai-data-science",
+      "canonicalDomains": [
+        "data-science-artificial-intelligence"
+      ]
+    },
+    {
+      "dataset": "computer-applications-it",
+      "canonicalDomains": [
+        "computer-application-it"
+      ]
+    },
+    {
+      "dataset": "cybersecurity-ethical-hacking",
+      "canonicalDomains": [
+        "ethical-hacking"
+      ]
+    },
+    {
+      "dataset": "defence-public-services",
+      "canonicalDomains": [
+        "defense",
+        "civil-services"
+      ]
+    },
+    {
+      "dataset": "education",
+      "canonicalDomains": [
+        "education-training"
+      ]
+    },
+    {
+      "dataset": "engineering-premium",
+      "canonicalDomains": [
+        "engineering"
+      ]
+    },
+    {
+      "dataset": "finance",
+      "canonicalDomains": [
+        "finance-banking"
+      ]
+    },
+    {
+      "dataset": "hospitality-tourism",
+      "canonicalDomains": [
+        "hotel-management",
+        "culinary-arts"
+      ]
+    },
+    {
+      "dataset": "humanities-social-sciences",
+      "canonicalDomains": [
+        "economics",
+        "geography",
+        "international-relations",
+        "language"
+      ]
+    }
+  ],
+  "plannedDomains": [],
+  "promotedDomains": [
+    {
+      "dataset": "media",
+      "name": "Media",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    },
+    {
+      "dataset": "medicine",
+      "name": "Medicine",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    },
+    {
+      "dataset": "performing-arts",
+      "name": "Performing Arts",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    },
+    {
+      "dataset": "psychology",
+      "name": "Psychology",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    },
+    {
+      "dataset": "pure-sciences-research",
+      "name": "Pure Sciences & Research",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    },
+    {
+      "dataset": "sports",
+      "name": "Sports",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    },
+    {
+      "dataset": "vocational-skills",
+      "name": "Vocational Skills",
+      "publicationStatus": "active-source-backed-v2",
+      "promotedAt": "2026-09-29"
+    }
+  ]
+}

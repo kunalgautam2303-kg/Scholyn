@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/nimcet-for-mca.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "nimcet-for-mca",
+    "name": "NIMCET for MCA",
+    "fullName": "NIT MCA Common Entrance Test",
+    "authority": {
+      "name": "Official authority for NIMCET for MCA",
+      "officialWebsite": "https://nimcet.admissions.nic.in/"
+    },
+    "category": "computer-applications-it",
+    "level": "Postgraduate MCA",
+    "scope": "mixed",
+    "examType": [
+      "computer-applications-it",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://nimcet.admissions.nic.in/",
+    "overview": "NIT MCA Common Entrance Test (NIMCET for MCA) is a Postgraduate MCA examination, admission or professional-selection route associated with Computer Applications & IT. NIMCET is the national-level entrance test for admission to MCA programs at participating NITs and some IIITs. The recorded outcomes include MCA programs at participating NITs and MCA programs at participating IIITs where notified. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Candidates usually need a bachelor's degree with mathematics/statistics or a related requirement as notified, plus qualifying marks and category rules.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year",
+    "syllabus": [
+      "Mathematics",
+      "Analytical ability and logical reasoning",
+      "Computer awareness",
+      "General English"
+    ],
+    "examPattern": "NIMCET is a computer-based test. Admission is based on rank, choices and counselling rules for participating institutes.",
+    "admissionOptions": [
+      "MCA programs at participating NITs",
+      "MCA programs at participating IIITs where notified",
+      "Software development, database, cloud, networking and IT career pathways",
+      "Postgraduate computer applications education"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Participating NITs",
+      "Participating IIITs",
+      "MCA admission counselling"
+    ],
+    "relatedCareers": [
+      "BCA Developer",
+      "Web Developer",
+      "Mobile App Developer",
+      "Cloud Computing Specialist",
+      "Network Administrator",
+      "Database Administrator",
+      "Systems Analyst",
+      "IT Support Specialist",
+      "DevOps Engineer",
+      "QA Tester",
+      "UI Developer",
+      "ERP Consultant"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates usually need a bachelor's degree with mathematics/statistics or a related requirement as notified, plus qualifying marks and category rules.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current NIMCET for MCA notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for NIMCET for MCA, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for NIMCET for MCA are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the NIMCET for MCA route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official NIMCET for MCA notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "NIMCET for MCA examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Mathematics",
+          "note": "See the current official NIMCET for MCA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Analytical ability and logical reasoning",
+          "note": "See the current official NIMCET for MCA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Computer awareness",
+          "note": "See the current official NIMCET for MCA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General English",
+          "note": "See the current official NIMCET for MCA pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "NIMCET is a computer-based test. Admission is based on rank, choices and counselling rules for participating institutes.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for NIMCET for MCA to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official NIMCET for MCA syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-nimcet-for-mca"
+      },
+      {
+        "subject": "Analytical ability and logical reasoning",
+        "topics": [
+          "Use the current official NIMCET for MCA syllabus for the exact topics under Analytical ability and logical reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-nimcet-for-mca"
+      },
+      {
+        "subject": "Computer awareness",
+        "topics": [
+          "Use the current official NIMCET for MCA syllabus for the exact topics under Computer awareness."
+        ],
+        "officialSyllabusSourceRef": "official-nimcet-for-mca"
+      },
+      {
+        "subject": "General English",
+        "topics": [
+          "Use the current official NIMCET for MCA syllabus for the exact topics under General English."
+        ],
+        "officialSyllabusSourceRef": "official-nimcet-for-mca"
+      }
+    ],
+    "selectionProcess": [
+      "NIMCET for MCA application and eligibility verification through the official process.",
+      "NIMCET for MCA assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MCA programs at participating NITs",
+        "MCA programs at participating IIITs where notified",
+        "Software development, database, cloud, networking and IT career pathways",
+        "Postgraduate computer applications education"
+      ],
+      "institutionsOrServices": [
+        "Participating NITs",
+        "Participating IIITs",
+        "MCA admission counselling"
+      ],
+      "nextStepAfterResult": "After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in NIMCET for MCA depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed NIMCET for MCA mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated NIMCET for MCA pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official NIMCET for MCA website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [],
+    "sources": [
+      {
+        "id": "official-nimcet-for-mca",
+        "label": "Official NIMCET for MCA page",
+        "name": "Official NIMCET for MCA page",
+        "url": "https://nimcet.admissions.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for NIMCET for MCA; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "nimcet-for-mca-purpose",
+        "question": "What is NIMCET for MCA used for?",
+        "answer": "NIT MCA Common Entrance Test (NIMCET for MCA) is a Postgraduate MCA examination, admission or professional-selection route associated with Computer Applications & IT. NIMCET is the national-level entrance test for admission to MCA programs at participating NITs and some IIITs. The recorded outcomes include MCA programs at participating NITs and MCA programs at participating IIITs where notified. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-authority",
+        "question": "Who conducts or governs NIMCET for MCA?",
+        "answer": "Official authority for NIMCET for MCA is the official authority recorded for NIMCET for MCA. Use https://nimcet.admissions.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-eligibility",
+        "question": "Who is eligible for NIMCET for MCA?",
+        "answer": "Candidates usually need a bachelor's degree with mathematics/statistics or a related requirement as notified, plus qualifying marks and category rules. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-subjects",
+        "question": "Which subjects are required for NIMCET for MCA?",
+        "answer": "No universal subject list is published in this stable profile because NIMCET for MCA subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-age-attempts",
+        "question": "Is there an age limit or attempt limit for NIMCET for MCA?",
+        "answer": "Check the current NIMCET for MCA notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NIMCET for MCA, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-mode",
+        "question": "What is the mode of NIMCET for MCA?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-pattern",
+        "question": "What is the exam pattern of NIMCET for MCA?",
+        "answer": "NIMCET is a computer-based test. Admission is based on rank, choices and counselling rules for participating institutes. The assessment or selection stages recorded here are NIMCET for MCA examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-syllabus",
+        "question": "What is the syllabus for NIMCET for MCA?",
+        "answer": "The stable syllabus framework currently records Mathematics, Analytical ability and logical reasoning, Computer awareness, General English. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-negative-marking",
+        "question": "Does NIMCET for MCA have negative marking?",
+        "answer": "NIMCET is a computer-based test. Admission is based on rank, choices and counselling rules for participating institutes. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-selection",
+        "question": "What happens after the NIMCET for MCA exam or assessment?",
+        "answer": "NIMCET for MCA application and eligibility verification through the official process. NIMCET for MCA assessment according to the official pattern. Download admit card and follow exam-day instructions. After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-outcomes",
+        "question": "Which courses, posts or outcomes are available through NIMCET for MCA?",
+        "answer": "MCA programs at participating NITs; MCA programs at participating IIITs where notified; Software development, database, cloud, networking and IT career pathways; Postgraduate computer applications education Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-accepted-by",
+        "question": "Which institutions or services accept NIMCET for MCA?",
+        "answer": "Participating NITs, Participating IIITs, MCA admission counselling are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-preparation",
+        "question": "How should I prepare for NIMCET for MCA?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-after-result",
+        "question": "What should I do after the NIMCET for MCA result?",
+        "answer": "After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-alternatives",
+        "question": "What are alternatives or related exams to NIMCET for MCA?",
+        "answer": "Scholyn does not list a generic alternative because the correct substitute depends on the exact course, institution or post targeted through NIMCET for MCA.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-application-process",
+        "question": "How do I apply for NIMCET for MCA?",
+        "answer": "The recorded application route for NIMCET for MCA is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-application-documents",
+        "question": "Which documents are required for the NIMCET for MCA application?",
+        "answer": "The exact document and upload-specification list for NIMCET for MCA belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://nimcet.admissions.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-application-correction",
+        "question": "Can I correct my NIMCET for MCA application after submitting it?",
+        "answer": "A correction facility for NIMCET for MCA, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://nimcet.admissions.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-result-score-rank",
+        "question": "How are the NIMCET for MCA result, score or rank used?",
+        "answer": "After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-counselling",
+        "question": "Is counselling or another selection stage required after NIMCET for MCA?",
+        "answer": "After the NIMCET for MCA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-exam-day",
+        "question": "What should I carry on the NIMCET for MCA exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for NIMCET for MCA are current-cycle rules. Follow the current admit card and official exam-day instructions at https://nimcet.admissions.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-dates-fees",
+        "question": "Where should I check the latest NIMCET for MCA dates and fees?",
+        "answer": "Use https://nimcet.admissions.nic.in/ for the latest NIMCET for MCA notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-eligibility-check",
+        "question": "How can I confirm that I am eligible for NIMCET for MCA?",
+        "answer": "Candidates usually need a bachelor's degree with mathematics/statistics or a related requirement as notified, plus qualifying marks and category rules. Check the current NIMCET for MCA notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NIMCET for MCA, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-language-calculator",
+        "question": "Which languages and calculator rules apply to NIMCET for MCA?",
+        "answer": "Language availability is not treated as universal in the stable NIMCET for MCA profile. Follow the current official exam-day instructions for NIMCET for MCA to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      },
+      {
+        "id": "nimcet-for-mca-preparation-resources",
+        "question": "Which official preparation resources should I use for NIMCET for MCA?",
+        "answer": "For NIMCET for MCA, the stable profile recommends: Check the official NIMCET for MCA website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-nimcet-for-mca"
+        ]
+      }
+    ],
+    "metaDescription": "NIMCET for MCA: NIT MCA Common Entrance Test (NIMCET for MCA) is a Postgraduate MCA examination, admission or professional-selection route associated with...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 9,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

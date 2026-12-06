@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "documentChecklist",
+    "targetPath": "content/study-abroad/programmes/document-checklist.json",
+    "targetRole": "document checklist records",
+    "sourceAvailable": true,
+    "recordCount": 14
+  },
+  "records": [
+    "Passport",
+    "Class 10 marksheet",
+    "Class 12 marksheet or predicted scores",
+    "Undergraduate transcript",
+    "Degree certificate",
+    "CV or resume",
+    "Statement of purpose or personal statement",
+    "Letters of recommendation",
+    "English-test result",
+    "GRE, GMAT, SAT or specialist-test result where required",
+    "Portfolio where required",
+    "Financial documents",
+    "Sponsor documents",
+    "University-specific forms"
+  ]
+}

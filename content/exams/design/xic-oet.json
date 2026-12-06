@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/design/xic-oet.json",
+    "targetRole": "design exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "xic-oet",
+    "name": "XIC OET",
+    "fullName": "Xavier Institute of Communications Online Entrance Test",
+    "authority": {
+      "name": "Official authority for XIC OET",
+      "officialWebsite": "https://www.xaviercomm.org/"
+    },
+    "category": "media",
+    "level": "Postgraduate / diploma",
+    "scope": "mixed",
+    "examType": [
+      "media",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.xaviercomm.org/",
+    "overview": "Xavier Institute of Communications Online Entrance Test (XIC OET) is a Postgraduate / diploma examination, admission, recruitment or professional-qualification route governed by Official authority for XIC OET. It is used for Journalism and mass communication programs; Film/TV/radio/media diploma programs; Advertising, PR or digital media pathways. Recorded accepting institutions or services include Media institutes; Film schools; Communication schools. The selection path includes XIC OET application and eligibility verification through the official process. XIC OET assessment according to the official pattern. Candidates should use the official XIC OET notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Usually Class 12 for undergraduate programs and graduation for postgraduate media programs.",
+    "mode": "Online entrance test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Media Awareness",
+      "Writing",
+      "Language",
+      "General Knowledge",
+      "Creativity"
+    ],
+    "examPattern": "Aptitude test, writing task, interview, portfolio or institute-specific assessment.",
+    "admissionOptions": [
+      "Journalism and mass communication programs",
+      "Film/TV/radio/media diploma programs",
+      "Advertising, PR or digital media pathways",
+      "Institute interview or portfolio selection where applicable"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Media institutes",
+      "Film schools",
+      "Communication schools",
+      "Participating universities"
+    ],
+    "relatedCareers": [
+      "Journalist",
+      "Digital Content Creator",
+      "Mass Communication Specialist",
+      "Public Relations Officer",
+      "Advertising Executive",
+      "Film Director",
+      "Video Editor",
+      "Radio Jockey",
+      "News Anchor",
+      "Social Media Manager",
+      "Copywriter",
+      "Media Planner"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually Class 12 for undergraduate programs and graduation for postgraduate media programs.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current XIC OET notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for XIC OET, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for XIC OET are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the XIC OET route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official XIC OET notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Online entrance test",
+      "stages": [
+        "XIC OET examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Media Awareness",
+          "note": "See the current official XIC OET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Writing",
+          "note": "See the current official XIC OET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Language",
+          "note": "See the current official XIC OET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Knowledge",
+          "note": "See the current official XIC OET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Creativity",
+          "note": "See the current official XIC OET pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Aptitude test, writing task, interview, portfolio or institute-specific assessment.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for XIC OET to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Media Awareness",
+        "topics": [
+          "Use the current official XIC OET syllabus for the exact topics under Media Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-xic-oet"
+      },
+      {
+        "subject": "Writing",
+        "topics": [
+          "Use the current official XIC OET syllabus for the exact topics under Writing."
+        ],
+        "officialSyllabusSourceRef": "official-xic-oet"
+      },
+      {
+        "subject": "Language",
+        "topics": [
+          "Use the current official XIC OET syllabus for the exact topics under Language."
+        ],
+        "officialSyllabusSourceRef": "official-xic-oet"
+      },
+      {
+        "subject": "General Knowledge",
+        "topics": [
+          "Use the current official XIC OET syllabus for the exact topics under General Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-xic-oet"
+      },
+      {
+        "subject": "Creativity",
+        "topics": [
+          "Use the current official XIC OET syllabus for the exact topics under Creativity."
+        ],
+        "officialSyllabusSourceRef": "official-xic-oet"
+      }
+    ],
+    "selectionProcess": [
+      "XIC OET application and eligibility verification through the official process.",
+      "XIC OET assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Journalism and mass communication programs",
+        "Film/TV/radio/media diploma programs",
+        "Advertising, PR or digital media pathways",
+        "Institute interview or portfolio selection where applicable"
+      ],
+      "institutionsOrServices": [
+        "Media institutes",
+        "Film schools",
+        "Communication schools",
+        "Participating universities"
+      ],
+      "nextStepAfterResult": "After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in XIC OET depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed XIC OET mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated XIC OET pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official XIC OET website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "FTII",
+      "IIMC Entrance",
+      "SRFTI"
+    ],
+    "sources": [
+      {
+        "id": "official-xic-oet",
+        "label": "Official XIC OET page",
+        "name": "Official XIC OET page",
+        "url": "https://www.xaviercomm.org/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for XIC OET; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "xic-oet-purpose",
+        "question": "What is XIC OET used for?",
+        "answer": "Xavier Institute of Communications Online Entrance Test (XIC OET) is a Postgraduate / diploma examination, admission, recruitment or professional-qualification route governed by Official authority for XIC OET. It is used for Journalism and mass communication programs; Film/TV/radio/media diploma programs; Advertising, PR or digital media pathways. Recorded accepting institutions or services include Media institutes; Film schools; Communication schools. The selection path includes XIC OET application and eligibility verification through the official process. XIC OET assessment according to the official pattern. Candidates should use the official XIC OET notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-authority",
+        "question": "Who conducts or governs XIC OET?",
+        "answer": "Official authority for XIC OET is the official authority recorded for XIC OET. Use https://www.xaviercomm.org/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-eligibility",
+        "question": "Who is eligible for XIC OET?",
+        "answer": "Usually Class 12 for undergraduate programs and graduation for postgraduate media programs. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-subjects",
+        "question": "Which subjects are required for XIC OET?",
+        "answer": "No universal subject list is published in this stable profile because XIC OET subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-age-attempts",
+        "question": "Is there an age limit or attempt limit for XIC OET?",
+        "answer": "Check the current XIC OET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for XIC OET, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-mode",
+        "question": "What is the mode of XIC OET?",
+        "answer": "Online entrance test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-pattern",
+        "question": "What is the exam pattern of XIC OET?",
+        "answer": "Aptitude test, writing task, interview, portfolio or institute-specific assessment. The assessment or selection stages recorded here are XIC OET examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-syllabus",
+        "question": "What is the syllabus for XIC OET?",
+        "answer": "The stable syllabus framework currently records Media Awareness, Writing, Language, General Knowledge, Creativity. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-negative-marking",
+        "question": "Does XIC OET have negative marking?",
+        "answer": "Aptitude test, writing task, interview, portfolio or institute-specific assessment. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-selection",
+        "question": "What happens after the XIC OET exam or assessment?",
+        "answer": "XIC OET application and eligibility verification through the official process. XIC OET assessment according to the official pattern. Download admit card and follow exam-day instructions. After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-outcomes",
+        "question": "Which courses, posts or outcomes are available through XIC OET?",
+        "answer": "Journalism and mass communication programs; Film/TV/radio/media diploma programs; Advertising, PR or digital media pathways; Institute interview or portfolio selection where applicable Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-accepted-by",
+        "question": "Which institutions or services accept XIC OET?",
+        "answer": "Media institutes, Film schools, Communication schools, Participating universities are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-preparation",
+        "question": "How should I prepare for XIC OET?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-after-result",
+        "question": "What should I do after the XIC OET result?",
+        "answer": "After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-alternatives",
+        "question": "What are alternatives or related exams to XIC OET?",
+        "answer": "Related exams in the same broad category include FTII, IIMC Entrance, SRFTI.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-application-process",
+        "question": "How do I apply for XIC OET?",
+        "answer": "The recorded application route for XIC OET is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-application-documents",
+        "question": "Which documents are required for the XIC OET application?",
+        "answer": "The exact document and upload-specification list for XIC OET belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.xaviercomm.org/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-application-correction",
+        "question": "Can I correct my XIC OET application after submitting it?",
+        "answer": "A correction facility for XIC OET, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.xaviercomm.org/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-result-score-rank",
+        "question": "How are the XIC OET result, score or rank used?",
+        "answer": "After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-counselling",
+        "question": "Is counselling or another selection stage required after XIC OET?",
+        "answer": "After the XIC OET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-exam-day",
+        "question": "What should I carry on the XIC OET exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for XIC OET are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.xaviercomm.org/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-dates-fees",
+        "question": "Where should I check the latest XIC OET dates and fees?",
+        "answer": "Use https://www.xaviercomm.org/ for the latest XIC OET notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-eligibility-check",
+        "question": "How can I confirm that I am eligible for XIC OET?",
+        "answer": "Usually Class 12 for undergraduate programs and graduation for postgraduate media programs. Check the current XIC OET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for XIC OET, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-language-calculator",
+        "question": "Which languages and calculator rules apply to XIC OET?",
+        "answer": "Language availability is not treated as universal in the stable XIC OET profile. Follow the current official exam-day instructions for XIC OET to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      },
+      {
+        "id": "xic-oet-preparation-resources",
+        "question": "Which official preparation resources should I use for XIC OET?",
+        "answer": "For XIC OET, the stable profile recommends: Check the official XIC OET website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-xic-oet"
+        ]
+      }
+    ],
+    "metaDescription": "XIC OET: Xavier Institute of Communications Online Entrance Test (XIC OET) is a Postgraduate / diploma examination, admission, recruitment or...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

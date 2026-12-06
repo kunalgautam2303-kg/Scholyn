@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/medical/neet-pg.json",
+    "targetRole": "medical exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "neet-pg",
+    "name": "NEET PG",
+    "fullName": "National Eligibility cum Entrance Test Postgraduate",
+    "authority": {
+      "name": "Official authority for NEET PG",
+      "officialWebsite": "https://natboard.edu.in/"
+    },
+    "category": "medicine",
+    "level": "Postgraduate",
+    "scope": "national",
+    "examType": [
+      "medicine",
+      "recruitment"
+    ],
+    "officialWebsite": "https://natboard.edu.in/",
+    "overview": "National Eligibility cum Entrance Test Postgraduate (NEET PG) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for NEET PG. It is used for MBBS / BDS where applicable; Nursing or allied health programs where applicable; MD / MS / MDS for postgraduate exams. Recorded accepting institutions or services include Medical colleges; Dental colleges; Allied healthcare institutes. The selection path includes NEET PG application and eligibility verification through the official process. NEET PG assessment according to the official pattern. Candidates should use the official NEET PG notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Usually Class 12 with Physics, Chemistry and Biology for undergraduate healthcare courses. PG exams require a relevant medical degree.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Biology",
+      "Chemistry",
+      "Physics",
+      "Clinical Knowledge",
+      "Aptitude"
+    ],
+    "examPattern": "Objective questions based on science, medical knowledge or institute-specific requirements.",
+    "admissionOptions": [
+      "MBBS / BDS where applicable",
+      "Nursing or allied health programs where applicable",
+      "MD / MS / MDS for postgraduate exams",
+      "Counselling or recruitment routes notified by the official body"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Medical colleges",
+      "Dental colleges",
+      "Allied healthcare institutes",
+      "Participating universities"
+    ],
+    "relatedCareers": [
+      "Doctor (MBBS)",
+      "Dentist",
+      "Physiotherapist",
+      "Nurse",
+      "Pharmacist",
+      "Occupational Therapist",
+      "Nutritionist",
+      "Public Health Specialist",
+      "Radiographer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually Class 12 with Physics, Chemistry and Biology for undergraduate healthcare courses. PG exams require a relevant medical degree.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current NEET PG notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for NEET PG, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for NEET PG are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the NEET PG route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official NEET PG notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "NEET PG examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Biology",
+          "note": "See the current official NEET PG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official NEET PG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Physics",
+          "note": "See the current official NEET PG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Clinical Knowledge",
+          "note": "See the current official NEET PG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Aptitude",
+          "note": "See the current official NEET PG pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Objective questions based on science, medical knowledge or institute-specific requirements.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for NEET PG to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Biology",
+        "topics": [
+          "Use the current official NEET PG syllabus for the exact topics under Biology."
+        ],
+        "officialSyllabusSourceRef": "official-neet-pg"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official NEET PG syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-neet-pg"
+      },
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official NEET PG syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-neet-pg"
+      },
+      {
+        "subject": "Clinical Knowledge",
+        "topics": [
+          "Use the current official NEET PG syllabus for the exact topics under Clinical Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-neet-pg"
+      },
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official NEET PG syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-neet-pg"
+      }
+    ],
+    "selectionProcess": [
+      "NEET PG application and eligibility verification through the official process.",
+      "NEET PG assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MBBS / BDS where applicable",
+        "Nursing or allied health programs where applicable",
+        "MD / MS / MDS for postgraduate exams",
+        "Counselling or recruitment routes notified by the official body"
+      ],
+      "institutionsOrServices": [
+        "Medical colleges",
+        "Dental colleges",
+        "Allied healthcare institutes",
+        "Participating universities"
+      ],
+      "nextStepAfterResult": "After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in NEET PG depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed NEET PG mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated NEET PG pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official NEET PG website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AIAPGET",
+      "AIIMS B.Sc Nursing",
+      "AIIMS Exams",
+      "AIIMS M.Sc Nursing",
+      "DNB PDCET",
+      "FMGE"
+    ],
+    "sources": [
+      {
+        "id": "official-neet-pg",
+        "label": "Official NEET PG page",
+        "name": "Official NEET PG page",
+        "url": "https://natboard.edu.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for NEET PG; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "neet-pg-purpose",
+        "question": "What is NEET PG used for?",
+        "answer": "National Eligibility cum Entrance Test Postgraduate (NEET PG) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for NEET PG. It is used for MBBS / BDS where applicable; Nursing or allied health programs where applicable; MD / MS / MDS for postgraduate exams. Recorded accepting institutions or services include Medical colleges; Dental colleges; Allied healthcare institutes. The selection path includes NEET PG application and eligibility verification through the official process. NEET PG assessment according to the official pattern. Candidates should use the official NEET PG notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-authority",
+        "question": "Who conducts or governs NEET PG?",
+        "answer": "Official authority for NEET PG is the official authority recorded for NEET PG. Use https://natboard.edu.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-eligibility",
+        "question": "Who is eligible for NEET PG?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Biology for undergraduate healthcare courses. PG exams require a relevant medical degree. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-subjects",
+        "question": "Which subjects are required for NEET PG?",
+        "answer": "No universal subject list is published in this stable profile because NEET PG subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-age-attempts",
+        "question": "Is there an age limit or attempt limit for NEET PG?",
+        "answer": "Check the current NEET PG notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NEET PG, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-mode",
+        "question": "What is the mode of NEET PG?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-pattern",
+        "question": "What is the exam pattern of NEET PG?",
+        "answer": "Objective questions based on science, medical knowledge or institute-specific requirements. The assessment or selection stages recorded here are NEET PG examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-syllabus",
+        "question": "What is the syllabus for NEET PG?",
+        "answer": "The stable syllabus framework currently records Biology, Chemistry, Physics, Clinical Knowledge, Aptitude. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-negative-marking",
+        "question": "Does NEET PG have negative marking?",
+        "answer": "Objective questions based on science, medical knowledge or institute-specific requirements. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-selection",
+        "question": "What happens after the NEET PG exam or assessment?",
+        "answer": "NEET PG application and eligibility verification through the official process. NEET PG assessment according to the official pattern. Download admit card and follow exam-day instructions. After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-outcomes",
+        "question": "Which courses, posts or outcomes are available through NEET PG?",
+        "answer": "MBBS / BDS where applicable; Nursing or allied health programs where applicable; MD / MS / MDS for postgraduate exams; Counselling or recruitment routes notified by the official body Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-accepted-by",
+        "question": "Which institutions or services accept NEET PG?",
+        "answer": "Medical colleges, Dental colleges, Allied healthcare institutes, Participating universities are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-preparation",
+        "question": "How should I prepare for NEET PG?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-after-result",
+        "question": "What should I do after the NEET PG result?",
+        "answer": "After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-alternatives",
+        "question": "What are alternatives or related exams to NEET PG?",
+        "answer": "Related exams in the same broad category include AIAPGET, AIIMS B.Sc Nursing, AIIMS Exams, AIIMS M.Sc Nursing, DNB PDCET.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-application-process",
+        "question": "How do I apply for NEET PG?",
+        "answer": "The recorded application route for NEET PG is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-application-documents",
+        "question": "Which documents are required for the NEET PG application?",
+        "answer": "The exact document and upload-specification list for NEET PG belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://natboard.edu.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-application-correction",
+        "question": "Can I correct my NEET PG application after submitting it?",
+        "answer": "A correction facility for NEET PG, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://natboard.edu.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-result-score-rank",
+        "question": "How are the NEET PG result, score or rank used?",
+        "answer": "After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-counselling",
+        "question": "Is counselling or another selection stage required after NEET PG?",
+        "answer": "After the NEET PG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-exam-day",
+        "question": "What should I carry on the NEET PG exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for NEET PG are current-cycle rules. Follow the current admit card and official exam-day instructions at https://natboard.edu.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-dates-fees",
+        "question": "Where should I check the latest NEET PG dates and fees?",
+        "answer": "Use https://natboard.edu.in/ for the latest NEET PG notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-eligibility-check",
+        "question": "How can I confirm that I am eligible for NEET PG?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Biology for undergraduate healthcare courses. PG exams require a relevant medical degree. Check the current NEET PG notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NEET PG, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-language-calculator",
+        "question": "Which languages and calculator rules apply to NEET PG?",
+        "answer": "Language availability is not treated as universal in the stable NEET PG profile. Follow the current official exam-day instructions for NEET PG to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      },
+      {
+        "id": "neet-pg-preparation-resources",
+        "question": "Which official preparation resources should I use for NEET PG?",
+        "answer": "For NEET PG, the stable profile recommends: Check the official NEET PG website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-neet-pg"
+        ]
+      }
+    ],
+    "metaDescription": "NEET PG: National Eligibility cum Entrance Test Postgraduate (NEET PG) is a Postgraduate examination, admission, recruitment or professional-qualification...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

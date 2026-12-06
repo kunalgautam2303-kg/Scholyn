@@ -1,0 +1,1371 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "college-library-deep-official-source-enrichment-pack-15",
+    "family": "governmentMedicalColleges",
+    "batch": 2014,
+    "lastReviewed": "2026-08-01",
+    "nextReviewAt": "2027-02-01",
+    "recordCount": 10,
+    "scope": "Deep official-source review for the next highest-priority medical-college queue records, filling college-library fields from institution-owned pages, government portals, institution-hosted PDFs, state admission authorities and NMC official sources.",
+    "publicationBoundaries": [
+      "Institution-owned pages, government portals, official admission prospectuses, institution-hosted PDFs and NMC official regulator sources are treated as official sources.",
+      "Fee amounts are published only where a reviewed official page, prospectus, fee table, student list or regulator document carried the amount.",
+      "Where reviewed official pages did not publish fees, scholarships or placement outcomes, Scholyn publishes visible source-limited notes instead of estimating.",
+      "No third-party college portals, estimated fees, cut-offs, rankings, salary packages, recruiter lists or placement percentages are used."
+    ]
+  },
+  "universities": [
+    {
+      "id": "government-medical-college-chittorgarh",
+      "name": "Government Medical College, Chittorgarh",
+      "aliases": [
+        "GMC Chittorgarh",
+        "Government Medical College Chittorgarh"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Chittorgarh",
+      "state": "Rajasthan",
+      "country": "India",
+      "officialWebsite": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/home/dptHome",
+      "officialWebsiteLabel": "Government Medical College Chittorgarh official Rajasthan Medical Education portal",
+      "officialWebsiteVerificationStatus": "verified-government-api-and-nmc",
+      "summary": "Government Medical College, Chittorgarh is verified through the Rajasthan Medical Education portal, Rajasthan government department API and NMC public pro-forma. Current MBBS seat capacity is tied to the NMC 2026-27 UG seat matrix; fee amounts remain source-limited because the reviewed Rajasthan fee route did not expose an amount table.",
+      "aisheCode": "C-69483",
+      "affiliatingUniversity": "Rajasthan University of Health Sciences, Jaipur",
+      "sourceUrl": "https://medicalportal.rajasthan.gov.in/webapi/PublicPortal/DepartmentWebsite/GetDepartmentDetailByDptCode?dptCode=501&isOtherDept=false",
+      "sourceLabel": "Rajasthan government department API for Medical College, Chittorgarh",
+      "sourceCategory": "government_portal",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "100 seats",
+          "eligibility": "Admission is through NEET UG and Rajasthan/state counselling according to the official medical-college admission framework; the NMC 2026-27 UG seat matrix lists Government Medical College, Chittorgarh with 100 MBBS seats.",
+          "entranceExams": [
+            "NEET UG",
+            "Rajasthan medical counselling"
+          ],
+          "sourceUrl": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+        }
+      ],
+      "admissionsWebsite": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/home/dptHome",
+      "admissionsWebsiteLabel": "GMC Chittorgarh official Rajasthan Medical Education portal",
+      "admissionProcess": "The official Rajasthan Medical Education record verifies the college and its student-zone/admission menu; applicants should follow NEET UG and Rajasthan medical counselling instructions for MBBS allotment and document reporting. No separate current admission notice with a detailed Chittorgarh procedure was exposed on the reviewed public API/page.",
+      "entranceExams": [
+        "NEET UG",
+        "Rajasthan medical counselling"
+      ],
+      "feeSource": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/sm/jankalyan-category-and-entry-type/65671/501/70/442",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG merit followed by Rajasthan/state counselling and college document verification.",
+        "eligibility": [
+          "NEET UG qualification and eligibility under the current counselling authority rules.",
+          "NMC official seat matrix lists the college as a government MBBS institution for AY 2026-27."
+        ],
+        "feeStructure": {
+          "title": "GMC Chittorgarh official fee boundary",
+          "items": [
+            {
+              "program": "MBBS fees",
+              "amount": "Will be added when the official Rajasthan fee route publishes a current amount table.",
+              "frequency": "Source-limited",
+              "note": "The Rajasthan government menu exposes a Fees Structure page for the college, but the reviewed public page/API did not return fee amounts."
+            }
+          ],
+          "sourceUrl": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/sm/jankalyan-category-and-entry-type/65671/501/70/442"
+        }
+      },
+      "scholarships": [
+        "Will be added when the official Rajasthan Medical College, Chittorgarh pages publish a current scholarship or freeship source."
+      ],
+      "facilities": [
+        "NMC public pro-forma says 75 percent student accommodation is available.",
+        "NMC public pro-forma lists skill lab, biomedical waste management, art facility, hospital infection control committee, UG-MSR equipment, emergency/casualty services, blood bank components, CCTV and 100 Mbps dedicated internet lease line availability.",
+        "Rajasthan government menu publishes student-zone, academic courses, attached hospitals, department and MCI/NMC sections for the college."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Chittorgarh publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/home/dptHome"
+      },
+      "contact": {
+        "address": "Government Medical College Chittorgarh, Chittorgarh, Rajasthan 312001",
+        "phone": "01472299116",
+        "mobile": "9829086988",
+        "email": "gmcchittorgarh@gmail.com",
+        "sourceUrl": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcchittorg"
+      },
+      "accreditation": [
+        "NMC public pro-forma lists Government Medical College Chittorgarh as a government medical college with establishment LOP date 2022-08-18.",
+        "NMC 2026-27 UG seat matrix lists the college with 100 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Chittorgarh official website",
+          "url": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/home/dptHome",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Chittorgarh admission and student-zone source",
+          "url": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/home/dptHome",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Chittorgarh official fee route",
+          "url": "https://medicaleducation.rajasthan.gov.in/mcchittorgarh/#/sm/jankalyan-category-and-entry-type/65671/501/70/442",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Chittorgarh NMC pro-forma",
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcchittorg",
+          "sourceType": "official_authority"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The Rajasthan government menu exposes a Fees Structure route, but the reviewed public route/API did not return fee amounts.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-dindigul",
+      "name": "Government Medical College, Dindigul",
+      "aliases": [
+        "GMC Dindigul",
+        "Government Medical College Dindigul"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Dindigul",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "officialWebsite": "https://www.gmcdindigul.tn.gov.in/",
+      "officialWebsiteLabel": "Government Medical College Dindigul official Tamil Nadu government website",
+      "officialWebsiteVerificationStatus": "verified-government-domain",
+      "summary": "Government Medical College, Dindigul publishes official Tamil Nadu government pages for MBBS admission batches, 150-seat intake, NMC approvals, departments, fee navigation and contact details.",
+      "aisheCode": "C-66809",
+      "affiliatingUniversity": "Tamil Nadu Dr. M.G.R. Medical University, Chennai",
+      "sourceUrl": "https://www.gmcdindigul.tn.gov.in/",
+      "sourceLabel": "Government Medical College Dindigul official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "150 seats",
+          "eligibility": "The official admission page says admission is as per NMC regulations and the college admits 150 students per year.",
+          "entranceExams": [
+            "NEET UG",
+            "Tamil Nadu medical counselling"
+          ],
+          "sourceUrl": "https://www.gmcdindigul.tn.gov.in/?page_id=1386"
+        }
+      ],
+      "admissionsWebsite": "https://www.gmcdindigul.tn.gov.in/?page_id=1418",
+      "admissionsWebsiteLabel": "GMC Dindigul current admission page",
+      "admissionProcess": "The official current-admission page publishes MBBS Admission 2024-25 links for prospectus, agreement bond and candidate instructions. The admissions page lists MBBS student batches from 2021-22 through 2024-25 and states that 150 students are admitted per year as per NMC regulation.",
+      "entranceExams": [
+        "NEET UG",
+        "Tamil Nadu medical counselling"
+      ],
+      "feeSource": "https://www.gmcdindigul.tn.gov.in/?page_id=1629",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG based admission through the applicable Tamil Nadu/state authority process and college reporting.",
+        "eligibility": [
+          "Admission is governed by NMC regulation according to the official college admission page.",
+          "Candidates should follow the official current-admission prospectus and instruction links published by the college."
+        ],
+        "feeStructure": {
+          "title": "GMC Dindigul official fee boundary",
+          "items": [
+            {
+              "program": "MBBS fees",
+              "amount": "Will be added when the college or Tamil Nadu Dr. M.G.R. Medical University publishes a current Dindigul fee amount table on the reviewed official source.",
+              "frequency": "Source-limited",
+              "note": "The official college fee page points users to the Tamil Nadu Dr. M.G.R. Medical University fee page and does not itself publish college fee amounts."
+            }
+          ],
+          "sourceUrl": "https://www.gmcdindigul.tn.gov.in/?page_id=1629"
+        }
+      },
+      "scholarships": [
+        "Will be added when the official GMC Dindigul pages publish a current scholarship or freeship source."
+      ],
+      "facilities": [
+        "Official footer says the site gives information on facilities, courses and faculties available at Government Medical College, Dindigul.",
+        "Official menu publishes institution history, college proforma, clinical services, NMC approval, departments, faculty, research publications, CRMI stipend, examination results, student center and academic calendar.",
+        "Official contact page lists the campus at No. 1, Nallampatti Road, Adiyanoothu Village, Dindigul."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Dindigul publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://www.gmcdindigul.tn.gov.in/?page_id=1386"
+      },
+      "contact": {
+        "address": "Government Medical College, No. 1, Nallampatti Road, Adiyanoothu Village, Dindigul-624003, Tamil Nadu, India",
+        "phone": "0451-2911805",
+        "email": "dean.mchdindigul@gmail.com",
+        "sourceUrl": "https://www.gmcdindigul.tn.gov.in/?page_id=29"
+      },
+      "accreditation": [
+        "Official NMC approval page lists Letter of Permission 2021-2022, first renewal 2022-2023 and second renewal.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Dindigul with 150 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Dindigul official website",
+          "url": "https://www.gmcdindigul.tn.gov.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dindigul current MBBS admission",
+          "url": "https://www.gmcdindigul.tn.gov.in/?page_id=1418",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dindigul admission page",
+          "url": "https://www.gmcdindigul.tn.gov.in/?page_id=1386",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dindigul fee page",
+          "url": "https://www.gmcdindigul.tn.gov.in/?page_id=1629",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dindigul NMC approval",
+          "url": "https://www.gmcdindigul.tn.gov.in/?page_id=1399",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The official college fee page provides fee navigation but did not publish Dindigul-specific fee amounts during review.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-dungarpur",
+      "name": "Government Medical College, Dungarpur",
+      "aliases": [
+        "GMC Dungarpur",
+        "Government Medical College Dungarpur"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Dungarpur",
+      "state": "Rajasthan",
+      "country": "India",
+      "officialWebsite": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/home/dptHome",
+      "officialWebsiteLabel": "Government Medical College Dungarpur official Rajasthan Medical Education portal",
+      "officialWebsiteVerificationStatus": "verified-government-api-and-nmc",
+      "summary": "Government Medical College, Dungarpur is verified through the Rajasthan Medical Education portal, Rajasthan government department API and NMC public pro-forma. NMC lists the college as a government MBBS institution with 150 seats for AY 2026-27.",
+      "aisheCode": "C-60920",
+      "affiliatingUniversity": "Rajasthan University of Health Sciences, Jaipur",
+      "sourceUrl": "https://medicalportal.rajasthan.gov.in/webapi/PublicPortal/DepartmentWebsite/GetDepartmentDetailByDptCode?dptCode=492&isOtherDept=false",
+      "sourceLabel": "Rajasthan government department API for Medical College, Dungarpur",
+      "sourceCategory": "government_portal",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "150 seats",
+          "eligibility": "Admission is through NEET UG and Rajasthan/state counselling according to the official medical-college admission framework; NMC lists the college with 150 MBBS seats for AY 2026-27.",
+          "entranceExams": [
+            "NEET UG",
+            "Rajasthan medical counselling"
+          ],
+          "sourceUrl": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+        }
+      ],
+      "admissionsWebsite": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/home/dptHome",
+      "admissionsWebsiteLabel": "GMC Dungarpur official Rajasthan Medical Education portal",
+      "admissionProcess": "The official Rajasthan Medical Education record verifies the college and its student-zone/admission menu; applicants should follow NEET UG and Rajasthan medical counselling instructions for MBBS allotment and college reporting. No separate current admission notice with a detailed Dungarpur procedure was exposed on the reviewed public API/page.",
+      "entranceExams": [
+        "NEET UG",
+        "Rajasthan medical counselling"
+      ],
+      "feeSource": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/sm/jankalyan-category-and-entry-type/66023/492/70/442",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG merit followed by Rajasthan/state counselling and college document verification.",
+        "eligibility": [
+          "NEET UG qualification and eligibility under the current counselling authority rules.",
+          "NMC official seat matrix lists the college as a government MBBS institution for AY 2026-27."
+        ],
+        "feeStructure": {
+          "title": "GMC Dungarpur official fee boundary",
+          "items": [
+            {
+              "program": "MBBS fees",
+              "amount": "Will be added when the official Rajasthan fee route publishes a current amount table.",
+              "frequency": "Source-limited",
+              "note": "The Rajasthan government menu exposes a Fees Structure page for the college, but the reviewed public page/API did not return fee amounts."
+            }
+          ],
+          "sourceUrl": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/sm/jankalyan-category-and-entry-type/66023/492/70/442"
+        }
+      },
+      "scholarships": [
+        "Will be added when the official Rajasthan Medical College, Dungarpur pages publish a current scholarship or freeship source."
+      ],
+      "facilities": [
+        "NMC public pro-forma says 75 percent student accommodation is available.",
+        "NMC public pro-forma lists biomedical waste management, art facility, hospital infection control committee, UG-MSR equipment, emergency/casualty services, CCTV, NVR/camera-feed storage and 100 Mbps dedicated internet lease line availability.",
+        "Rajasthan government menu publishes student-zone, academic courses, attached hospitals, department and MCI/NMC sections for the college."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Dungarpur publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/home/dptHome"
+      },
+      "contact": {
+        "address": "Government Medical College, Village Thana, Dungarpur, Rajasthan 314001",
+        "phone": "02964233714",
+        "mobile": "6238781730",
+        "email": "principal.mc.dungrpr@rajasthan.gov.in",
+        "sourceUrl": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcdun"
+      },
+      "accreditation": [
+        "NMC public pro-forma lists Government Medical College, Dungarpur as a government medical college with establishment LOP date 2018-05-25 and increase-of-seat LOP date 2019-06-21.",
+        "NMC 2026-27 UG seat matrix lists the college with 150 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Dungarpur official website",
+          "url": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/home/dptHome",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dungarpur admission and student-zone source",
+          "url": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/home/dptHome",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dungarpur official fee route",
+          "url": "https://medicaleducation.rajasthan.gov.in/mcdungarpur/#/sm/jankalyan-category-and-entry-type/66023/492/70/442",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Dungarpur NMC pro-forma",
+          "url": "https://msmer.nmc.org.in/public/performaAdminCollegeDetails/gmcdun",
+          "sourceType": "official_authority"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The Rajasthan government menu exposes a Fees Structure route, but the reviewed public route/API did not return fee amounts.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-eluru",
+      "name": "Government Medical College, Eluru",
+      "aliases": [
+        "GMC Eluru",
+        "Government Medical College Eluru"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Eluru",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "officialWebsite": "https://gmceluru-ap-gov.com/",
+      "officialWebsiteLabel": "Government Medical College Eluru official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Eluru publishes official admission, fee, affiliation, LOP, faculty, student-list and contact sources on its institution domain. NMC lists the government MBBS intake as 150 seats for AY 2026-27.",
+      "aisheCode": "C-71959",
+      "affiliatingUniversity": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+      "sourceUrl": "https://gmceluru-ap-gov.com/admissions/",
+      "sourceLabel": "GMC Eluru official admissions page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "150 seats",
+          "eligibility": "The official admissions page says candidates must pass 10+2/PUC/equivalent with Biology, Chemistry, Physics and English and be NEET UG qualified.",
+          "entranceExams": [
+            "NEET UG",
+            "DGHS / MCC counselling",
+            "Andhra Pradesh medical counselling"
+          ],
+          "sourceUrl": "https://gmceluru-ap-gov.com/admissions/"
+        }
+      ],
+      "admissionsWebsite": "https://gmceluru-ap-gov.com/admissions/",
+      "admissionsWebsiteLabel": "GMC Eluru official admissions page",
+      "admissionProcess": "The official admissions page says UG MBBS admission is conducted by DGHS, Ministry of Health and Family Welfare, and directs candidates to DGHS and college updates. It states eligibility as 10+2/PUC/equivalent with Biology, Chemistry, Physics and English, plus NEET UG qualification. The page links 2023-24 and 2024-25 NMC student lists, PG application/check-list PDFs, admission checklist, fee structure, affiliation and LOP.",
+      "entranceExams": [
+        "NEET UG",
+        "DGHS / MCC counselling",
+        "Andhra Pradesh medical counselling"
+      ],
+      "feeSource": "https://gmceluru-ap-gov.com/wp-content/uploads/2025/08/GMC-ELURU-FEE-STRUCTURE.pdf",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG qualification followed by DGHS/MCC or state counselling, document verification and reporting to GMC Eluru.",
+        "eligibility": [
+          "10+2/PUC/equivalent with Biology, Chemistry, Physics and English.",
+          "NEET UG qualification as stated on the official admissions page."
+        ],
+        "feeStructure": {
+          "title": "GMC Eluru official fee structure",
+          "items": [
+            {
+              "program": "MBBS All India Quota college tuition fee",
+              "amount": "INR 25,600",
+              "frequency": "As listed in official fee PDF",
+              "note": "Official fee PDF also lists hostel fee INR 16,000."
+            },
+            {
+              "program": "MBBS Category A college tuition fee",
+              "amount": "INR 15,000",
+              "frequency": "As listed in official fee PDF",
+              "note": "Official fee PDF also lists hostel fee INR 16,000."
+            },
+            {
+              "program": "MBBS Category B fee",
+              "amount": "INR 12,00,000",
+              "frequency": "As listed in official fee PDF",
+              "note": "Official fee PDF also lists hostel fee INR 16,000."
+            },
+            {
+              "program": "MBBS Category C fee",
+              "amount": "INR 20,00,000",
+              "frequency": "As listed in official fee PDF",
+              "note": "Official fee PDF also lists hostel fee INR 16,000."
+            },
+            {
+              "program": "Hostel fee",
+              "amount": "INR 16,000",
+              "frequency": "As listed in official fee PDF",
+              "note": "Separate men and women hostel bank-account details are printed in the official PDF."
+            }
+          ],
+          "sourceUrl": "https://gmceluru-ap-gov.com/wp-content/uploads/2025/08/GMC-ELURU-FEE-STRUCTURE.pdf"
+        }
+      },
+      "scholarships": [
+        "Will be added when GMC Eluru publishes a current official scholarship or freeship source."
+      ],
+      "facilities": [
+        "Official site identifies GMC Eluru as a Government of Andhra Pradesh undertaking.",
+        "Official admissions menu links committee PDFs, organisation structure, affiliation, LOP, student lists, admission checklist, fee structure, academics, departments and faculty.",
+        "Official fee PDF publishes hostel fee and separate men/women hostel payment accounts."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Eluru publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://gmceluru-ap-gov.com/admissions/"
+      },
+      "contact": {
+        "address": "Government Medical College Eluru, Eluru-534001, Andhra Pradesh",
+        "phone": "+91 0881224500",
+        "email": "principalgmceluru@gmail.com",
+        "sourceUrl": "https://gmceluru-ap-gov.com/contact-us/"
+      },
+      "accreditation": [
+        "Official admissions menu links Dr. YSR UHS provisional affiliation and GMC Eluru LOP PDF.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Eluru with 150 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Eluru official website",
+          "url": "https://gmceluru-ap-gov.com/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Eluru admissions",
+          "url": "https://gmceluru-ap-gov.com/admissions/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Eluru fee structure",
+          "url": "https://gmceluru-ap-gov.com/wp-content/uploads/2025/08/GMC-ELURU-FEE-STRUCTURE.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Eluru contact",
+          "url": "https://gmceluru-ap-gov.com/contact-us/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "Some GMC Eluru linked PDFs returned HTML error content during local download, so only text successfully extracted from official pages/PDFs is published.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-ernakulam",
+      "name": "Government Medical College, Ernakulam",
+      "aliases": [
+        "GMC Ernakulam",
+        "Government Medical College Kalamassery",
+        "Government Medical College and Hospital Ernakulam"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Kalamassery",
+      "state": "Kerala",
+      "country": "India",
+      "officialWebsite": "https://www.cmccochin.org/",
+      "officialWebsiteLabel": "Government Medical College Ernakulam official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Ernakulam publishes official academics, MBBS admission 2025, PG admission 2025, department, student and contact pages. NMC lists the government MBBS intake as 110 seats for AY 2026-27.",
+      "aisheCode": "C-49794",
+      "affiliatingUniversity": "Kerala University of Health Sciences",
+      "sourceUrl": "https://www.cmccochin.org/academics/",
+      "sourceLabel": "GMC Ernakulam official academics page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "4.5 years plus 1 year internship",
+          "approvedIntake": "110 seats",
+          "eligibility": "Official academics page says a student is eligible after clearing the 12th class/intermediate examination.",
+          "entranceExams": [
+            "NEET UG",
+            "Kerala CEE counselling",
+            "MCC counselling where applicable"
+          ],
+          "sourceUrl": "https://www.cmccochin.org/academics/"
+        },
+        {
+          "name": "Postgraduate medical programmes",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "As prescribed by KUHS/NMC for the allotted specialty",
+          "approvedIntake": "Specialty-wise intake will be added when the reviewed official page publishes it.",
+          "entranceExams": [
+            "NEET PG",
+            "Kerala CEE / MCC counselling"
+          ],
+          "sourceUrl": "https://cmccochin.org/pg-admission-2025/"
+        }
+      ],
+      "admissionsWebsite": "https://cmccochin.org/mbbs-admission-2021/",
+      "admissionsWebsiteLabel": "GMC Ernakulam official MBBS Admission 2025 page",
+      "admissionProcess": "The official MBBS Admission 2025 page lists original documents required at reporting, including NEET admit card, CEE/MCC allotment memo, NEET UG score sheet, qualifying exam certificates, KUHS eligibility where needed, migration certificate, caste certificate, fitness and vaccination certificates, bond, Aadhaar, fee receipt and uploaded originals. The official PG Admission 2025 page lists PG reporting from 10 AM to 2 PM and required documents for general and service candidates.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG",
+        "Kerala CEE counselling",
+        "MCC counselling"
+      ],
+      "feeSource": "https://cmccochin.org/mbbs-admission-2021/",
+      "admissionProfile": {
+        "selectionProcess": "NEET-based allotment through CEE/MCC followed by college reporting with original documents.",
+        "eligibility": [
+          "12th class/intermediate for MBBS, according to the official academics page.",
+          "PG candidates must follow the official PG admission page and counselling/prospectus requirements."
+        ],
+        "feeStructure": {
+          "title": "GMC Ernakulam official MBBS and PG fee details",
+          "items": [
+            {
+              "program": "MBBS admission fee total",
+              "amount": "INR 31,815",
+              "frequency": "At admission as listed",
+              "note": "Includes tuition INR 23,150, caution deposit INR 2,320, miscellaneous INR 1,740, van fees INR 1,740, university fees INR 2,665, ID card INR 100 and verification fee INR 100."
+            },
+            {
+              "program": "PG admission fee total",
+              "amount": "INR 85,135",
+              "frequency": "At admission as listed",
+              "note": "Official PG page lists tuition INR 57,890, caution deposit INR 11,580, miscellaneous INR 11,580, university fees INR 3,885, ID card INR 100 and verification fee INR 100."
+            }
+          ],
+          "sourceUrl": "https://cmccochin.org/mbbs-admission-2021/"
+        }
+      },
+      "scholarships": [
+        "Will be added when GMC Ernakulam publishes a current official scholarship or freeship source."
+      ],
+      "facilities": [
+        "Official departments page lists pre-clinical, para-clinical, clinical speciality and super-speciality departments.",
+        "Official student page publishes PG student lists, UG student lists and house-surgeon lists.",
+        "Official contact page lists Government Medical College and Hospital, HMT Colony P.O., Kalamassery."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Ernakulam publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://cmccochin.org/students/"
+      },
+      "contact": {
+        "address": "Government Medical College and Hospital, HMT Colony P.O., Kalamassery-683503, Cochin, Kerala",
+        "phone": "+91484 2754000, 2411460 to 63",
+        "email": "principal@cmccochin.org; principalgmcekm@gmail.com",
+        "sourceUrl": "https://cmccochin.org/contact-us/"
+      },
+      "accreditation": [
+        "Official header states the college is affiliated to Kerala University of Health Sciences.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Ernakulam with 110 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Ernakulam official website",
+          "url": "https://www.cmccochin.org/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Ernakulam MBBS admission",
+          "url": "https://cmccochin.org/mbbs-admission-2021/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Ernakulam fee details",
+          "url": "https://cmccochin.org/mbbs-admission-2021/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Ernakulam PG admission",
+          "url": "https://cmccochin.org/pg-admission-2025/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Ernakulam academics",
+          "url": "https://www.cmccochin.org/academics/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "Specialty-wise PG intake was not found on the reviewed official pages.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-handwara",
+      "name": "Government Medical College, Handwara",
+      "aliases": [
+        "GMC Handwara",
+        "Government Medical College Handwara"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Handwara",
+      "state": "Jammu and Kashmir",
+      "country": "India",
+      "officialWebsite": "https://www.gmchandwara.co.in/",
+      "officialWebsiteLabel": "Government Medical College Handwara official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Handwara publishes official MBBS notices, fee-structure and student-list PDFs, library information and contact details. NMC lists the government MBBS intake as 100 seats for AY 2026-27.",
+      "aisheCode": "C-71481",
+      "affiliatingUniversity": "University of Kashmir, Srinagar",
+      "sourceUrl": "https://www.gmchandwara.co.in/",
+      "sourceLabel": "GMC Handwara official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "100 seats",
+          "eligibility": "Admission is through NEET UG and the applicable Jammu and Kashmir/All India counselling process; NMC lists the college with 100 MBBS seats for AY 2026-27.",
+          "entranceExams": [
+            "NEET UG",
+            "Jammu and Kashmir medical counselling",
+            "MCC counselling where applicable"
+          ],
+          "sourceUrl": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+        }
+      ],
+      "admissionsWebsite": "https://www.gmchandwara.co.in/",
+      "admissionsWebsiteLabel": "GMC Handwara official admission notices and student lists",
+      "admissionProcess": "The official home page links MBBS 2025-26 admission notice, MBBS 2025-26 student list, hostel-accommodation notice and fee-structure PDF. Admission should be followed through NEET UG and the applicable counselling authority, with college reporting according to current notices.",
+      "entranceExams": [
+        "NEET UG",
+        "Jammu and Kashmir medical counselling",
+        "MCC counselling where applicable"
+      ],
+      "feeSource": "https://www.gmchandwara.co.in/pdf/LIST%20OF%20STUDENTS%20MBBS%202025-26,%20GMC%20HANDWARA.pdf",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG based allotment through the applicable counselling authority, followed by college reporting.",
+        "eligibility": [
+          "NEET UG qualification and counselling eligibility.",
+          "The official 2025-26 student list records NEET as the entrance exam and lists fees charged for admitted MBBS students."
+        ],
+        "feeStructure": {
+          "title": "GMC Handwara official MBBS fee boundary",
+          "items": [
+            {
+              "program": "MBBS fees charged",
+              "amount": "INR 34,215",
+              "frequency": "Published in 2025-26 admitted-student list",
+              "note": "The official student list PDF carries a Fees Charged column showing 34215 for MBBS 2025-26 admitted students."
+            }
+          ],
+          "sourceUrl": "https://www.gmchandwara.co.in/pdf/LIST%20OF%20STUDENTS%20MBBS%202025-26,%20GMC%20HANDWARA.pdf"
+        }
+      },
+      "scholarships": [
+        "Will be added when GMC Handwara publishes a current official scholarship or freeship source."
+      ],
+      "facilities": [
+        "Official home page links hostel-facility availability and hostel accommodation application notices.",
+        "Official library page is published under the college domain.",
+        "Official home page publishes departmental and student/admission notices for MBBS."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Handwara publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://www.gmchandwara.co.in/"
+      },
+      "contact": {
+        "address": "Government Medical College Handwara, Handwara, Jammu and Kashmir",
+        "phone": "501 (Toll Free), 0195529519",
+        "email": "principalgmchandwara@gmail.com",
+        "sourceUrl": "https://www.gmchandwara.co.in/"
+      },
+      "accreditation": [
+        "NMC 2026-27 UG seat matrix lists Government Medical College Handwara with 100 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Handwara official website",
+          "url": "https://www.gmchandwara.co.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Handwara MBBS admission notices",
+          "url": "https://www.gmchandwara.co.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Handwara fee and student list",
+          "url": "https://www.gmchandwara.co.in/pdf/LIST%20OF%20STUDENTS%20MBBS%202025-26,%20GMC%20HANDWARA.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Handwara fee structure PDF",
+          "url": "https://www.gmchandwara.co.in/pdf/Fee%20structure%20MBBS%20GMCH.compressed.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Handwara library",
+          "url": "https://www.gmchandwara.co.in/Library.php",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The official fee-structure PDF text extraction was not reliable because of encoded/scanned formatting; the admitted-student list provided a readable fee column.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-haridwar",
+      "name": "Government Medical College, Haridwar",
+      "aliases": [
+        "GMC Haridwar",
+        "Haridwar Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Haridwar",
+      "state": "Uttarakhand",
+      "country": "India",
+      "officialWebsite": "https://gmcharidwar.com/",
+      "officialWebsiteLabel": "Government Medical College Haridwar official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Haridwar publishes official MBBS admission notices, NMC LOP notice, MBBS fee structure, departments and contact details. NMC lists the government MBBS intake as 100 seats for AY 2026-27.",
+      "aisheCode": "C-74908",
+      "affiliatingUniversity": "Hemwati Nandan Bahuguna Medical Education University",
+      "sourceUrl": "https://gmcharidwar.com/",
+      "sourceLabel": "GMC Haridwar official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "100 seats",
+          "eligibility": "Admission is through NEET UG and the applicable counselling process; the official site publishes SOP for NEET UG 2025 admission and NMC lists the college with 100 MBBS seats for AY 2026-27.",
+          "entranceExams": [
+            "NEET UG",
+            "MCC counselling",
+            "Uttarakhand medical counselling"
+          ],
+          "sourceUrl": "https://gmcharidwar.com/mbbs-courses-details"
+        }
+      ],
+      "admissionsWebsite": "https://gmcharidwar.com/",
+      "admissionsWebsiteLabel": "GMC Haridwar official admission notices",
+      "admissionProcess": "The official home page says MBBS academic session 2025-26 will commence on 22 September 2025 in accordance with MCC guidelines and links an SOP for NEET UG 2025 admission. The MBBS course-fee page tells candidates to check the college website and notice board for counselling, admission schedule and other information.",
+      "entranceExams": [
+        "NEET UG",
+        "MCC counselling",
+        "Uttarakhand medical counselling"
+      ],
+      "feeSource": "https://gmcharidwar.com/mbbs-courses-details",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG based counselling followed by college reporting, document verification and fee payment.",
+        "eligibility": [
+          "NEET UG qualification under the current counselling authority rules.",
+          "Candidates should follow the SOP for NEET UG 2025 admission and college notice board updates."
+        ],
+        "feeStructure": {
+          "title": "GMC Haridwar official MBBS course fee structure",
+          "items": [
+            {
+              "program": "MBBS total fee",
+              "amount": "INR 1,71,500",
+              "frequency": "At admission / annual components as listed",
+              "note": "Includes tuition INR 1,45,000, hostel fee INR 6,000 subject to availability, sports fee INR 5,000, development fee INR 5,000, security deposit INR 10,000 and admission fee INR 500."
+            },
+            {
+              "program": "Hostel mess fee",
+              "amount": "INR 43,000",
+              "frequency": "Yearly",
+              "note": "Mandatory for hostellers according to the official MBBS fee page."
+            },
+            {
+              "program": "Prospectus and admission form",
+              "amount": "INR 1,000",
+              "frequency": "At admission venue",
+              "note": "Published in the official MBBS course-fee note."
+            }
+          ],
+          "sourceUrl": "https://gmcharidwar.com/mbbs-courses-details"
+        }
+      },
+      "scholarships": [
+        "Will be added when GMC Haridwar publishes a current official scholarship or freeship source."
+      ],
+      "facilities": [
+        "Official home page says the college is one of four new medical colleges under the Centrally Sponsored Scheme and is established on 75 acres.",
+        "Official site publishes NMC LOP for academic year 2024-25 and SOP for NEET UG 2025 admission.",
+        "Official menu lists departments including Anatomy, Physiology, Biochemistry, Pathology, Pharmacology, Microbiology, Community Medicine, Ophthalmology, General Medicine, General Surgery, OBG, Orthopaedics, Paediatrics, Dermatology, Dentistry, Blood Bank and Anaesthesia."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Haridwar publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://gmcharidwar.com/"
+      },
+      "contact": {
+        "address": "Haridwar Medical College, Uttarakhand",
+        "phone": "+91-1334-232-340",
+        "email": "gmcharidwar@gmail.com",
+        "sourceUrl": "https://gmcharidwar.com/"
+      },
+      "accreditation": [
+        "Official home page links the Letter of Permission issued by NMC for GMC Haridwar for academic year 2024-25.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Haridwar with 100 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Haridwar official website",
+          "url": "https://gmcharidwar.com/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Haridwar admission notices",
+          "url": "https://gmcharidwar.com/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Haridwar MBBS course fee",
+          "url": "https://gmcharidwar.com/mbbs-courses-details",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Haridwar contact",
+          "url": "https://gmcharidwar.com/contact-us",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The contact page lists an inconsistent placeholder-style phone, so the top-bar phone from the official site is used as the primary contact.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-idukki",
+      "name": "Government Medical College, Idukki",
+      "aliases": [
+        "GMC Idukki",
+        "Government Medical College Idukki"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Idukki",
+      "state": "Kerala",
+      "country": "India",
+      "officialWebsite": "http://www.gmci.in/",
+      "officialWebsiteLabel": "Government Medical College Idukki official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Idukki publishes official MBBS 2025-26 admission instructions, fee details, certificate documents, bond format, principal/contact details and academic/facility pages. Kerala Health Department materials add official context on intake, hostels, library and campus development.",
+      "aisheCode": "C-55343",
+      "affiliatingUniversity": "Kerala University of Health Sciences",
+      "sourceUrl": "http://www.gmci.in/",
+      "sourceLabel": "GMC Idukki official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "100 seats",
+          "eligibility": "Admission is through NEET UG and Kerala/MCC counselling; Kerala Health Department material says NMC approved 100 MBBS admissions in 2022 and NMC lists 100 seats for AY 2026-27.",
+          "entranceExams": [
+            "NEET UG",
+            "Kerala CEE counselling",
+            "MCC counselling"
+          ],
+          "sourceUrl": "https://health.kerala.gov.in/assets/backend/uploads/publicrelation/1774592253_69c620fddc70b.pdf"
+        }
+      ],
+      "admissionsWebsite": "http://www.gmci.in/",
+      "admissionsWebsiteLabel": "GMC Idukki MBBS Admission 2025-26 official links",
+      "admissionProcess": "The official website publishes MBBS Admission 2025-26 instructions, fee details, certificate documents, biodata, KUHS registration, anti-ragging, anti-dowry and bond documents. The admission instruction PDF says candidates should report to the Principal Office with original documents, report by 10 AM and before noon on admission days, and email scanned copies to the published UG admission address.",
+      "entranceExams": [
+        "NEET UG",
+        "Kerala CEE counselling",
+        "MCC counselling"
+      ],
+      "feeSource": "http://www.gmci.in/download/2025-adm/2.%20Fee%20Details%20new.pdf",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG based CEE/MCC allotment followed by college reporting, original-document verification and fee payment at the college office.",
+        "eligibility": [
+          "NEET UG qualification and CEE/MCC allotment eligibility.",
+          "Candidates must submit the official documents listed in the GMC Idukki MBBS 2025-26 admission instruction and certificate PDFs."
+        ],
+        "feeStructure": {
+          "title": "GMC Idukki MBBS Admission 2025-26 fee details",
+          "items": [
+            {
+              "program": "MBBS All India Quota total fees",
+              "amount": "INR 32,115",
+              "frequency": "At reporting / annual components as listed",
+              "note": "Official PDF lists tuition INR 23,150, miscellaneous INR 1,740, van fees INR 1,740, caution deposit INR 2,320, admission fee INR 500 and university registration fee INR 2,665."
+            },
+            {
+              "program": "MBBS AIQ SC/ST/OEC/registered fisherman total",
+              "amount": "INR 5,485",
+              "frequency": "At reporting",
+              "note": "Published in official fee details PDF."
+            },
+            {
+              "program": "MBBS state quota total payable at college",
+              "amount": "INR 8,965",
+              "frequency": "At reporting",
+              "note": "Official PDF says CEE-marked amounts are paid to CEE as instructed in allotment memo."
+            },
+            {
+              "program": "MBBS state quota SC/ST/OEC/registered fisherman total",
+              "amount": "INR 5,485",
+              "frequency": "At reporting",
+              "note": "Published in official fee details PDF."
+            }
+          ],
+          "sourceUrl": "http://www.gmci.in/download/2025-adm/2.%20Fee%20Details%20new.pdf"
+        }
+      },
+      "scholarships": [
+        "Official fee-details PDF says fee concession and refund are availed through E-Grants Scholarship, and eligible Kerala SC/ST/OEC, SERBC/FC and related categories should apply and submit documents to the Academic Section."
+      ],
+      "facilities": [
+        "Kerala Health Department booklet says GMC Idukki started in 2014 by upgrading the District Hospital and that NMC approved 100 MBBS admissions in 2022.",
+        "Kerala Health Department booklet describes boys hostel completion, girls hostel progress, interns hostels, teaching-staff quarters, smart lecture halls and digital library expansion.",
+        "Official website publishes library, research, departments, staff and admission sections."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Idukki publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "http://www.gmci.in/"
+      },
+      "contact": {
+        "address": "Government Medical College Idukki, Idukki Colony, Kerala 685602",
+        "phone": "0486-2233075 - 76",
+        "email": "gmciprincipal@gmail.com",
+        "sourceUrl": "http://www.gmci.in/"
+      },
+      "accreditation": [
+        "Official site states affiliation to Kerala University of Health Sciences.",
+        "Kerala Health Department booklet says NMC approval for 100 MBBS admissions was received in 2022.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Idukki with 100 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Idukki official website",
+          "url": "http://www.gmci.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Idukki MBBS admission instructions",
+          "url": "http://www.gmci.in/download/2025-adm/1.%20Instruction%20to%20candidates%20for%20MBBS%20admission%20process%20at%20GMC%20Idukki.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Idukki fee details",
+          "url": "http://www.gmci.in/download/2025-adm/2.%20Fee%20Details%20new.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "Kerala Health Department GMC Idukki booklet",
+          "url": "https://health.kerala.gov.in/assets/backend/uploads/publicrelation/1774592253_69c620fddc70b.pdf",
+          "sourceType": "official_authority"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "HTTPS for gmci.in timed out during local review; the official site content was reachable over HTTP.",
+        "No official placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-jalgaon",
+      "name": "Government Medical College, Jalgaon",
+      "aliases": [
+        "GMC Jalgaon",
+        "Government Medical College and Hospital Jalgaon"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Jalgaon",
+      "state": "Maharashtra",
+      "country": "India",
+      "officialWebsite": "https://www.gmcjalgaon.org/",
+      "officialWebsiteLabel": "Government Medical College Jalgaon official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Jalgaon publishes official MBBS Admission Brochure 2025-26, Maharashtra CET/MCC admission brochures, mission/vision, departments/facility context and contact details. NMC lists the government MBBS intake as 150 seats for AY 2026-27.",
+      "aisheCode": "C-62661",
+      "affiliatingUniversity": "Maharashtra University of Health Sciences, Nashik",
+      "sourceUrl": "https://www.gmcjalgaon.org/",
+      "sourceLabel": "Government Medical College Jalgaon official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "150 seats",
+          "eligibility": "Admission is through NEET UG and MCC/State CET Cell counselling; NMC lists the college with 150 MBBS seats for AY 2026-27.",
+          "entranceExams": [
+            "NEET UG",
+            "MCC counselling",
+            "Maharashtra State CET Cell counselling"
+          ],
+          "sourceUrl": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf"
+        },
+        {
+          "name": "MD/MS postgraduate programmes",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "As prescribed by NMC/MUHS for the allotted specialty",
+          "approvedIntake": "Specialty-wise intake will be added when reviewed official pages publish it.",
+          "sourceUrl": "https://www.gmcjalgaon.org/"
+        }
+      ],
+      "admissionsWebsite": "https://www.gmcjalgaon.org/ug-admission.php",
+      "admissionsWebsiteLabel": "GMC Jalgaon UG admission brochure page",
+      "admissionProcess": "The official MBBS Admission Brochure 2025-26 says MBBS admission requires all original certificates, scanned copies, demand drafts, service bond and document scrutiny by the admission section before college roll number allotment. It directs students to MCC/State notifications for 2025-26, MUHS eligibility/enrollment and scholarship instructions through the student section.",
+      "entranceExams": [
+        "NEET UG",
+        "MCC counselling",
+        "Maharashtra State CET Cell counselling"
+      ],
+      "feeSource": "https://www.gmcjalgaon.org/assets/pdf/admission-broucher/MBBS-admission-brouchure-2025-26-college.pdf",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG based MCC/State CET Cell allotment followed by college document verification, demand-draft payment and MUHS eligibility/enrollment.",
+        "eligibility": [
+          "NEET UG qualification and counselling eligibility under MCC/State CET Cell rules.",
+          "Original documents and two attested photocopy sets are required at admission according to the official college brochure."
+        ],
+        "feeStructure": {
+          "title": "GMC Jalgaon MBBS Admission Brochure 2025-26 fee details",
+          "items": [
+            {
+              "program": "MBBS open category annual tuition fee",
+              "amount": "INR 1,52,100",
+              "frequency": "Annual",
+              "note": "Official college brochure lists this fee for open category and AIQ/GOI students."
+            },
+            {
+              "program": "MBBS reserve category tuition fee",
+              "amount": "Nil tuition; other listed fees apply",
+              "frequency": "Annual / admission components",
+              "note": "Official brochure lists reserve-category tuition as nil and directs reserve-category students to pay INR 12,100 by demand draft."
+            },
+            {
+              "program": "MBBS additional college fees",
+              "amount": "INR 12,100",
+              "frequency": "At admission as listed",
+              "note": "Official brochure lists library, gymkhana, development, MUHS development fund, caution, laboratory and library-deposit components in the fee table."
+            },
+            {
+              "program": "Admission fee",
+              "amount": "INR 1,500",
+              "frequency": "At admission by cash",
+              "note": "Published in the official college brochure."
+            }
+          ],
+          "sourceUrl": "https://www.gmcjalgaon.org/assets/pdf/admission-broucher/MBBS-admission-brouchure-2025-26-college.pdf"
+        }
+      },
+      "scholarships": [
+        "Official college brochure tells students to contact the student section for scholarship instructions.",
+        "Official Maharashtra NEET UG brochure describes government freeship and scholarship rules for eligible backward-class and other categories."
+      ],
+      "facilities": [
+        "Official home page says the institution offers MBBS and MD/MS programmes under NMC norms.",
+        "Official home page describes modern classrooms, laboratories and library resources.",
+        "Official contact page lists Government Medical College, Civil Hospital Campus, Jalgaon."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Jalgaon publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://www.gmcjalgaon.org/"
+      },
+      "contact": {
+        "address": "Govt. Medical College, Civil Hospital Campus, Jalgaon-425001, Maharashtra",
+        "phone": "(0257) 2222917",
+        "email": "deangmcjalgaon@gmail.com",
+        "sourceUrl": "https://www.gmcjalgaon.org/assets/pdf/admission-broucher/MBBS-admission-brouchure-2025-26-college.pdf"
+      },
+      "accreditation": [
+        "Official site says Government Medical College Jalgaon is recognized by NMC and affiliated to MUHS Nashik.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Jalgaon with 150 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Jalgaon official website",
+          "url": "https://www.gmcjalgaon.org/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Jalgaon UG admission brochure page",
+          "url": "https://www.gmcjalgaon.org/ug-admission.php",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Jalgaon MBBS admission and fee brochure",
+          "url": "https://www.gmcjalgaon.org/assets/pdf/admission-broucher/MBBS-admission-brouchure-2025-26-college.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Jalgaon contact",
+          "url": "https://www.gmcjalgaon.org/contact.html",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The UG admission page uses JavaScript flipbook buttons; the PDF paths were extracted from the official page markup.",
+        "The contact page email is obfuscated in HTML, so the email printed in the official MBBS admission brochure is used.",
+        "No official placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    },
+    {
+      "id": "government-medical-college-jayashankar-bhupalpally",
+      "name": "Government Medical College, Jayashankar Bhupalpally",
+      "aliases": [
+        "GMC Jayashankar Bhupalpally",
+        "GMC Bhupalpally"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Bhupalpally",
+      "state": "Telangana",
+      "country": "India",
+      "officialWebsite": "https://www.gmcbhpl.com/",
+      "officialWebsiteLabel": "Government Medical College Jayashankar Bhupalpally official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Government Medical College, Jayashankar Bhupalpally publishes official about, department, admission and MBBS admission-guideline sources. NMC lists the government MBBS intake as 100 seats for AY 2026-27.",
+      "aisheCode": "C-70835",
+      "affiliatingUniversity": "Kaloji Narayana Rao University of Health Sciences, Warangal",
+      "sourceUrl": "https://www.gmcbhpl.com/gmc_bhpl.html",
+      "sourceLabel": "GMC Jayashankar Bhupalpally official about page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including compulsory rotatory internship",
+          "approvedIntake": "100 seats",
+          "eligibility": "Official about page says the proposed MBBS intake is 100 students per year; NMC lists the college with 100 MBBS seats for AY 2026-27.",
+          "entranceExams": [
+            "NEET UG",
+            "KNRUHS counselling",
+            "MCC counselling where applicable"
+          ],
+          "sourceUrl": "https://www.gmcbhpl.com/gmc_bhpl.html"
+        }
+      ],
+      "admissionsWebsite": "https://www.gmcbhpl.com/admissions.html",
+      "admissionsWebsiteLabel": "GMC Jayashankar Bhupalpally official admissions page",
+      "admissionProcess": "The official admissions page links the GMC Jayashankar Bhupalpally MBBS Admission Guidelines 2023-24 PDF. The guideline says candidates physically report at the allotted institute with NEET UG admit/rank card, allotment order and required documents, and identifies the UG Admission Committee and nodal officer.",
+      "entranceExams": [
+        "NEET UG",
+        "KNRUHS counselling",
+        "MCC counselling where applicable"
+      ],
+      "feeSource": "https://www.gmcbhpl.com/assets/images/pdf/GMC-BHPL%20_MBBS-ADMISSION-GUIDELINES-2023-24.pdf",
+      "admissionProfile": {
+        "selectionProcess": "NEET UG based allotment followed by physical reporting at the allotted institute, document verification and fee payment.",
+        "eligibility": [
+          "NEET UG qualification and counselling allotment.",
+          "Documents listed in the official MBBS admission guideline must be produced during reporting."
+        ],
+        "feeStructure": {
+          "title": "GMC Jayashankar Bhupalpally MBBS Admission Guidelines 2023-24 fee details",
+          "items": [
+            {
+              "program": "MBBS college fee for OC/BC",
+              "amount": "INR 29,000",
+              "frequency": "As listed in official guideline",
+              "note": "Includes tuition, CDS, e-library, central stores, library fee, caution deposit, academic development fund and non-government fund."
+            },
+            {
+              "program": "MBBS college fee for SC/ST",
+              "amount": "INR 27,000",
+              "frequency": "As listed in official guideline",
+              "note": "Official table lists a lower academic development fund for SC/ST."
+            },
+            {
+              "program": "Hostel fee structure",
+              "amount": "INR 23,000",
+              "frequency": "As listed in official guideline",
+              "note": "Includes non-refundable amount, caution deposit, rent and hostel admission application fee."
+            },
+            {
+              "program": "University fee for AIQ students",
+              "amount": "INR 12,000",
+              "frequency": "As listed in official guideline",
+              "note": "Demand draft in favour of the Registrar, KNR University of Health Sciences, Warangal."
+            }
+          ],
+          "sourceUrl": "https://www.gmcbhpl.com/assets/images/pdf/GMC-BHPL%20_MBBS-ADMISSION-GUIDELINES-2023-24.pdf"
+        }
+      },
+      "scholarships": [
+        "Will be added when GMC Jayashankar Bhupalpally publishes a current official scholarship or freeship source."
+      ],
+      "facilities": [
+        "Official about page says the college was established in 2023 and has modern amenities conducive to student learning.",
+        "Official departments page lists anatomy, physiology, biochemistry and clinical departments started from academic year 2023, plus skills/lab information.",
+        "Official admission guideline publishes hostel fee structure for MBBS students."
+      ],
+      "placement": {
+        "summary": "Will be added when GMC Jayashankar Bhupalpally publishes an official internship, graduate-outcome or placement source. Scholyn does not estimate medical placement outcomes.",
+        "sourceUrl": "https://www.gmcbhpl.com/admissions.html"
+      },
+      "contact": {
+        "address": "Government Medical College, Jayashankar Bhupalpally, Telangana",
+        "phone": "+91 9491683124",
+        "email": "gmc.jayashankarbhupalpally@gmail.co",
+        "sourceUrl": "https://www.gmcbhpl.com/gmc_bhpl.html"
+      },
+      "accreditation": [
+        "Official about page says the college is affiliated to Kaloji Narayana Rao University of Health Sciences, Warangal, Telangana.",
+        "NMC 2026-27 UG seat matrix lists Government Medical College, Jayashankar Bhupalpally with 100 MBBS seats."
+      ],
+      "officialLinks": [
+        {
+          "name": "GMC Jayashankar Bhupalpally official website",
+          "url": "https://www.gmcbhpl.com/",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Jayashankar Bhupalpally admissions",
+          "url": "https://www.gmcbhpl.com/admissions.html",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Jayashankar Bhupalpally MBBS admission fee guideline",
+          "url": "https://www.gmcbhpl.com/assets/images/pdf/GMC-BHPL%20_MBBS-ADMISSION-GUIDELINES-2023-24.pdf",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "GMC Jayashankar Bhupalpally about",
+          "url": "https://www.gmcbhpl.com/gmc_bhpl.html",
+          "sourceType": "institution_official"
+        },
+        {
+          "name": "NMC UG seat matrix 2026-27",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/07/PublicNotice_Merged_seatmatrix_Secretary_covering.pdf",
+          "sourceType": "official_authority"
+        }
+      ],
+      "sourceLimitations": [
+        "The official page prints the email as gmc.jayashankarbhupalpally@gmail.co; Scholyn preserves the official text and does not infer a corrected address.",
+        "No official scholarship details or placement/graduate-outcome metrics were found."
+      ],
+      "lastVerifiedAt": "2026-08-01",
+      "nextReviewAt": "2027-02-01",
+      "reviewStatus": "official-source-enriched"
+    }
+  ]
+}

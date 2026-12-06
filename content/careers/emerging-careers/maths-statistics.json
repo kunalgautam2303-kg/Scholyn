@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/maths-statistics.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/emerging-careers/maths-statistics.json",
+    "targetRole": "emerging-careers career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "maths-statistics",
+    "name": "Maths & Statistics",
+    "icon": "∑",
+    "description": "Mathematics, statistics, analytics, research and quantitative careers.",
+    "file": "maths-statistics.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

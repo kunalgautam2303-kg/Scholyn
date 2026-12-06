@@ -1,0 +1,61 @@
+name: Synchronize generated output on pull requests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: generated-output-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  synchronize:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Detect generated synchronization commit
+        id: guard
+        run: |
+          if git log -1 --pretty=%B | grep -Fq "[skip generated sync]"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Latest commit is already the generated-output synchronization commit."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run canonical generation and validation
+        if: steps.guard.outputs.skip != 'true'
+        run: npm run build
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Commit synchronized output to pull request branch
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/stage-generated-output.sh
+          if git diff --cached --quiet; then
+            echo "Generated outputs are already synchronized."
+            exit 0
+          fi
+          git commit -m "Synchronize canonical generated output [skip generated sync]"
+          git push origin "HEAD:${{ github.head_ref }}"

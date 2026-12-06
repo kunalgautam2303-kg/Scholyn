@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/actuarial-sciences.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/actuarial-sciences.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "actuarial-sciences",
+    "name": "Actuarial Sciences",
+    "icon": "📊",
+    "description": "Risk, insurance, statistics and actuarial careers.",
+    "file": "actuarial-sciences.json"
+  },
+  "records": [
+    {
+      "id": "actuary",
+      "name": "Actuary",
+      "overview": "Actuaries use mathematics, statistics and financial theory to assess risk in insurance, finance, pensions and investment decisions.",
+      "eligibility": "Class 12 with strong mathematics; ACET or actuarial professional pathway recommended.",
+      "futureScope": "High demand in insurance, risk consulting, analytics and financial services.",
+      "skills": [
+        "Statistics",
+        "Probability",
+        "Risk modelling",
+        "Finance",
+        "Excel",
+        "Data analysis"
+      ],
+      "entranceExams": [
+        "ACET"
+      ],
+      "educationPath": "Class 11-12 with Mathematics -> Graduation in Maths/Statistics/Economics/Commerce -> Actuarial exams"
+    },
+    {
+      "id": "risk-analyst",
+      "name": "Risk Analyst",
+      "overview": "Risk analysts identify, measure and monitor financial, operational and market risks for organisations.",
+      "eligibility": "Graduation in finance, economics, statistics, commerce or related field.",
+      "futureScope": "Strong scope in banking, consulting, insurance and fintech.",
+      "skills": [
+        "Risk analysis",
+        "Data interpretation",
+        "Finance",
+        "Modelling",
+        "Reporting"
+      ]
+    },
+    {
+      "id": "insurance-underwriter",
+      "name": "Insurance Underwriter",
+      "overview": "Insurance underwriters evaluate applications and decide insurance coverage, pricing and policy terms.",
+      "eligibility": "Graduation in commerce, finance, statistics, economics or insurance studies.",
+      "futureScope": "Stable scope in insurance companies, reinsurance and risk advisory.",
+      "skills": [
+        "Risk evaluation",
+        "Documentation",
+        "Financial judgement",
+        "Communication"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Actuarial Sciences",
+    "careers": [
+      {
+        "id": "actuary",
+        "name": "Actuary",
+        "overview": "Actuaries use mathematics, statistics and financial theory to assess risk in insurance, finance, pensions and investment decisions.",
+        "eligibility": "Class 12 with strong mathematics; ACET or actuarial professional pathway recommended.",
+        "futureScope": "High demand in insurance, risk consulting, analytics and financial services.",
+        "skills": [
+          "Statistics",
+          "Probability",
+          "Risk modelling",
+          "Finance",
+          "Excel",
+          "Data analysis"
+        ],
+        "entranceExams": [
+          "ACET"
+        ],
+        "educationPath": "Class 11-12 with Mathematics -> Graduation in Maths/Statistics/Economics/Commerce -> Actuarial exams"
+      },
+      {
+        "id": "risk-analyst",
+        "name": "Risk Analyst",
+        "overview": "Risk analysts identify, measure and monitor financial, operational and market risks for organisations.",
+        "eligibility": "Graduation in finance, economics, statistics, commerce or related field.",
+        "futureScope": "Strong scope in banking, consulting, insurance and fintech.",
+        "skills": [
+          "Risk analysis",
+          "Data interpretation",
+          "Finance",
+          "Modelling",
+          "Reporting"
+        ]
+      },
+      {
+        "id": "insurance-underwriter",
+        "name": "Insurance Underwriter",
+        "overview": "Insurance underwriters evaluate applications and decide insurance coverage, pricing and policy terms.",
+        "eligibility": "Graduation in commerce, finance, statistics, economics or insurance studies.",
+        "futureScope": "Stable scope in insurance companies, reinsurance and risk advisory.",
+        "skills": [
+          "Risk evaluation",
+          "Documentation",
+          "Financial judgement",
+          "Communication"
+        ]
+      }
+    ]
+  }
+}

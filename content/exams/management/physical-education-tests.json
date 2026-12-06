@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/physical-education-tests.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "physical-education-tests",
+    "name": "Physical Education Tests",
+    "fullName": "Physical Education Entrance Tests",
+    "authority": {
+      "name": "Official authority for Physical Education Tests",
+      "officialWebsite": "https://www.lnipe.edu.in/"
+    },
+    "category": "sports",
+    "level": "Undergraduate / certification / trials depending on the pathway",
+    "scope": "national",
+    "examType": [
+      "sports",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://www.lnipe.edu.in/",
+    "overview": "Physical Education Entrance Tests (Physical Education Tests) is a Undergraduate / certification / trials depending on the pathway examination, admission or professional-selection route associated with Sports. Physical Education Tests Sports entrance, trial or physical test pathway used for sports science, physical education, coaching and athlete development careers. The recorded outcomes include Physical education programs and Sports science or coaching programs. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Eligibility may include Class 12, fitness standards, sports achievements or practical trials depending on the program.",
+    "mode": "Physical, written and practical assessment",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Physical Fitness",
+      "Sports Knowledge",
+      "Practical Skill",
+      "Aptitude",
+      "Interview"
+    ],
+    "examPattern": "Physical tests, trials, practical assessment, written tests or interviews depending on the institution.",
+    "admissionOptions": [
+      "Physical education programs",
+      "Sports science or coaching programs",
+      "Sports quota/trials where applicable",
+      "Academy or university selection pathways"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Sports institutes",
+      "Physical education colleges",
+      "Sports academies",
+      "Universities"
+    ],
+    "relatedCareers": [
+      "Professional Athlete",
+      "Sports Coach",
+      "Fitness Trainer",
+      "Sports Physiotherapist",
+      "Sports Nutritionist",
+      "Sports Psychologist",
+      "Physical Education Teacher",
+      "Sports Manager",
+      "Sports Analyst",
+      "Referee",
+      "Yoga Instructor",
+      "Strength and Conditioning Coach"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility may include Class 12, fitness standards, sports achievements or practical trials depending on the program.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current Physical Education Tests notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for Physical Education Tests, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for Physical Education Tests are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the Physical Education Tests route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official Physical Education Tests notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Physical, written and practical assessment",
+      "stages": [
+        "Physical Education Tests examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physical Fitness",
+          "note": "See the current official Physical Education Tests pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Sports Knowledge",
+          "note": "See the current official Physical Education Tests pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Practical Skill",
+          "note": "See the current official Physical Education Tests pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Aptitude",
+          "note": "See the current official Physical Education Tests pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Interview",
+          "note": "See the current official Physical Education Tests pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Physical tests, trials, practical assessment, written tests or interviews depending on the institution.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for Physical Education Tests to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physical Fitness",
+        "topics": [
+          "Use the current official Physical Education Tests syllabus for the exact topics under Physical Fitness."
+        ],
+        "officialSyllabusSourceRef": "official-physical-education-tests"
+      },
+      {
+        "subject": "Sports Knowledge",
+        "topics": [
+          "Use the current official Physical Education Tests syllabus for the exact topics under Sports Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-physical-education-tests"
+      },
+      {
+        "subject": "Practical Skill",
+        "topics": [
+          "Use the current official Physical Education Tests syllabus for the exact topics under Practical Skill."
+        ],
+        "officialSyllabusSourceRef": "official-physical-education-tests"
+      },
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official Physical Education Tests syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-physical-education-tests"
+      },
+      {
+        "subject": "Interview",
+        "topics": [
+          "Use the current official Physical Education Tests syllabus for the exact topics under Interview."
+        ],
+        "officialSyllabusSourceRef": "official-physical-education-tests"
+      }
+    ],
+    "selectionProcess": [
+      "Physical Education Tests application and eligibility verification through the official process.",
+      "Physical Education Tests assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Physical education programs",
+        "Sports science or coaching programs",
+        "Sports quota/trials where applicable",
+        "Academy or university selection pathways"
+      ],
+      "institutionsOrServices": [
+        "Sports institutes",
+        "Physical education colleges",
+        "Sports academies",
+        "Universities"
+      ],
+      "nextStepAfterResult": "After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in Physical Education Tests depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed Physical Education Tests mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated Physical Education Tests pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official Physical Education Tests website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "Sports Trials"
+    ],
+    "sources": [
+      {
+        "id": "official-physical-education-tests",
+        "label": "Official Physical Education Tests page",
+        "name": "Official Physical Education Tests page",
+        "url": "https://www.lnipe.edu.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for Physical Education Tests; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "physical-education-tests-purpose",
+        "question": "What is Physical Education Tests used for?",
+        "answer": "Physical Education Entrance Tests (Physical Education Tests) is a Undergraduate / certification / trials depending on the pathway examination, admission or professional-selection route associated with Sports. Physical Education Tests Sports entrance, trial or physical test pathway used for sports science, physical education, coaching and athlete development careers. The recorded outcomes include Physical education programs and Sports science or coaching programs. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-authority",
+        "question": "Who conducts or governs Physical Education Tests?",
+        "answer": "Official authority for Physical Education Tests is the official authority recorded for Physical Education Tests. Use https://www.lnipe.edu.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-eligibility",
+        "question": "Who is eligible for Physical Education Tests?",
+        "answer": "Eligibility may include Class 12, fitness standards, sports achievements or practical trials depending on the program. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-subjects",
+        "question": "Which subjects are required for Physical Education Tests?",
+        "answer": "No universal subject list is published in this stable profile because Physical Education Tests subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-age-attempts",
+        "question": "Is there an age limit or attempt limit for Physical Education Tests?",
+        "answer": "Check the current Physical Education Tests notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Physical Education Tests, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-mode",
+        "question": "What is the mode of Physical Education Tests?",
+        "answer": "Physical, written and practical assessment The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-pattern",
+        "question": "What is the exam pattern of Physical Education Tests?",
+        "answer": "Physical tests, trials, practical assessment, written tests or interviews depending on the institution. The assessment or selection stages recorded here are Physical Education Tests examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-syllabus",
+        "question": "What is the syllabus for Physical Education Tests?",
+        "answer": "The stable syllabus framework currently records Physical Fitness, Sports Knowledge, Practical Skill, Aptitude, Interview. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-negative-marking",
+        "question": "Does Physical Education Tests have negative marking?",
+        "answer": "Physical tests, trials, practical assessment, written tests or interviews depending on the institution. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-selection",
+        "question": "What happens after the Physical Education Tests exam or assessment?",
+        "answer": "Physical Education Tests application and eligibility verification through the official process. Physical Education Tests assessment according to the official pattern. Download admit card and follow exam-day instructions. After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-outcomes",
+        "question": "Which courses, posts or outcomes are available through Physical Education Tests?",
+        "answer": "Physical education programs; Sports science or coaching programs; Sports quota/trials where applicable; Academy or university selection pathways Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-accepted-by",
+        "question": "Which institutions or services accept Physical Education Tests?",
+        "answer": "Sports institutes, Physical education colleges, Sports academies, Universities are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-preparation",
+        "question": "How should I prepare for Physical Education Tests?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-after-result",
+        "question": "What should I do after the Physical Education Tests result?",
+        "answer": "After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-alternatives",
+        "question": "What are alternatives or related exams to Physical Education Tests?",
+        "answer": "Related exams in the same broad category include Sports Trials.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-application-process",
+        "question": "How do I apply for Physical Education Tests?",
+        "answer": "The recorded application route for Physical Education Tests is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-application-documents",
+        "question": "Which documents are required for the Physical Education Tests application?",
+        "answer": "The exact document and upload-specification list for Physical Education Tests belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.lnipe.edu.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-application-correction",
+        "question": "Can I correct my Physical Education Tests application after submitting it?",
+        "answer": "A correction facility for Physical Education Tests, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.lnipe.edu.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-result-score-rank",
+        "question": "How are the Physical Education Tests result, score or rank used?",
+        "answer": "After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-counselling",
+        "question": "Is counselling or another selection stage required after Physical Education Tests?",
+        "answer": "After the Physical Education Tests result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-exam-day",
+        "question": "What should I carry on the Physical Education Tests exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for Physical Education Tests are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.lnipe.edu.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-dates-fees",
+        "question": "Where should I check the latest Physical Education Tests dates and fees?",
+        "answer": "Use https://www.lnipe.edu.in/ for the latest Physical Education Tests notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-eligibility-check",
+        "question": "How can I confirm that I am eligible for Physical Education Tests?",
+        "answer": "Eligibility may include Class 12, fitness standards, sports achievements or practical trials depending on the program. Check the current Physical Education Tests notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Physical Education Tests, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-language-calculator",
+        "question": "Which languages and calculator rules apply to Physical Education Tests?",
+        "answer": "Language availability is not treated as universal in the stable Physical Education Tests profile. Follow the current official exam-day instructions for Physical Education Tests to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      },
+      {
+        "id": "physical-education-tests-preparation-resources",
+        "question": "Which official preparation resources should I use for Physical Education Tests?",
+        "answer": "For Physical Education Tests, the stable profile recommends: Check the official Physical Education Tests website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-physical-education-tests"
+        ]
+      }
+    ],
+    "metaDescription": "Physical Education Tests: Physical Education Entrance Tests (Physical Education Tests) is a Undergraduate / certification / trials depending on the pathway...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

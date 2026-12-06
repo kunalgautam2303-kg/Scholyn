@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/iti-admissions.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "iti-admissions",
+    "name": "ITI Admissions",
+    "fullName": "Industrial Training Institute Admissions",
+    "authority": {
+      "name": "Official authority for ITI Admissions",
+      "officialWebsite": "https://dgt.gov.in/"
+    },
+    "category": "vocational-skills",
+    "level": "Certificate / trade training",
+    "scope": "mixed",
+    "examType": [
+      "vocational-skills",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://dgt.gov.in/",
+    "overview": "ITI admissions lead to trade-based technical training under the vocational training ecosystem. Processes are usually run by state skill/technical education departments.",
+    "eligibility": "Many trades are available after Class 8, Class 10 or Class 12 depending on trade and state rules. Age, reservation and domicile rules vary.",
+    "mode": "State counselling, merit or entrance depending on state",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Trade theory",
+      "Workshop calculation",
+      "Engineering drawing",
+      "Practical trade skill",
+      "Employability skills",
+      "Safety"
+    ],
+    "examPattern": "Admission may be merit-based or counselling-based. Training includes practical assessment and trade tests as per the trade and training authority.",
+    "admissionOptions": [
+      "Electrician, fitter, welder, machinist and mechanical trades",
+      "Computer operator, electronics and IT trades",
+      "Automotive, refrigeration, plumbing and construction trades",
+      "Apprenticeship and industry entry pathways"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Government ITIs",
+      "Private ITIs",
+      "State skill departments",
+      "DGT-aligned training ecosystem"
+    ],
+    "relatedCareers": [
+      "Electrician",
+      "Plumber",
+      "Automotive Technician",
+      "HVAC Technician",
+      "Welder",
+      "Solar Panel Technician",
+      "Beauty and Wellness Professional",
+      "Retail Associate",
+      "Logistics Assistant",
+      "Medical Assistant",
+      "Lab Assistant",
+      "Graphic Production Operator"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Many trades are available after Class 8, Class 10 or Class 12 depending on trade and state rules. Age, reservation and domicile rules vary.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current ITI Admissions notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for ITI Admissions, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for ITI Admissions are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the ITI Admissions route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official ITI Admissions notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "State counselling, merit or entrance depending on state",
+      "stages": [
+        "ITI Admissions examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Trade theory",
+          "note": "See the current official ITI Admissions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Workshop calculation",
+          "note": "See the current official ITI Admissions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Engineering drawing",
+          "note": "See the current official ITI Admissions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Practical trade skill",
+          "note": "See the current official ITI Admissions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Employability skills",
+          "note": "See the current official ITI Admissions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Safety",
+          "note": "See the current official ITI Admissions pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Admission may be merit-based or counselling-based. Training includes practical assessment and trade tests as per the trade and training authority.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for ITI Admissions to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Trade theory",
+        "topics": [
+          "Use the current official ITI Admissions syllabus for the exact topics under Trade theory."
+        ],
+        "officialSyllabusSourceRef": "official-iti-admissions"
+      },
+      {
+        "subject": "Workshop calculation",
+        "topics": [
+          "Use the current official ITI Admissions syllabus for the exact topics under Workshop calculation."
+        ],
+        "officialSyllabusSourceRef": "official-iti-admissions"
+      },
+      {
+        "subject": "Engineering drawing",
+        "topics": [
+          "Use the current official ITI Admissions syllabus for the exact topics under Engineering drawing."
+        ],
+        "officialSyllabusSourceRef": "official-iti-admissions"
+      },
+      {
+        "subject": "Practical trade skill",
+        "topics": [
+          "Use the current official ITI Admissions syllabus for the exact topics under Practical trade skill."
+        ],
+        "officialSyllabusSourceRef": "official-iti-admissions"
+      },
+      {
+        "subject": "Employability skills",
+        "topics": [
+          "Use the current official ITI Admissions syllabus for the exact topics under Employability skills."
+        ],
+        "officialSyllabusSourceRef": "official-iti-admissions"
+      },
+      {
+        "subject": "Safety",
+        "topics": [
+          "Use the current official ITI Admissions syllabus for the exact topics under Safety."
+        ],
+        "officialSyllabusSourceRef": "official-iti-admissions"
+      }
+    ],
+    "selectionProcess": [
+      "ITI Admissions application and eligibility verification through the official process.",
+      "ITI Admissions assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Electrician, fitter, welder, machinist and mechanical trades",
+        "Computer operator, electronics and IT trades",
+        "Automotive, refrigeration, plumbing and construction trades",
+        "Apprenticeship and industry entry pathways"
+      ],
+      "institutionsOrServices": [
+        "Government ITIs",
+        "Private ITIs",
+        "State skill departments",
+        "DGT-aligned training ecosystem"
+      ],
+      "nextStepAfterResult": "After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in ITI Admissions depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed ITI Admissions mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated ITI Admissions pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official ITI Admissions website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "B.Voc Admissions",
+      "NSQF Certifications",
+      "Polytechnic Entrance Tests",
+      "State Polytechnic Entrance"
+    ],
+    "sources": [
+      {
+        "id": "official-iti-admissions",
+        "label": "Official ITI Admissions page",
+        "name": "Official ITI Admissions page",
+        "url": "https://dgt.gov.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for ITI Admissions; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "iti-admissions-purpose",
+        "question": "What is ITI Admissions used for?",
+        "answer": "ITI admissions lead to trade-based technical training under the vocational training ecosystem. Processes are usually run by state skill/technical education departments.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-authority",
+        "question": "Who conducts or governs ITI Admissions?",
+        "answer": "Official authority for ITI Admissions is the official authority recorded for ITI Admissions. Use https://dgt.gov.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-eligibility",
+        "question": "Who is eligible for ITI Admissions?",
+        "answer": "Many trades are available after Class 8, Class 10 or Class 12 depending on trade and state rules. Age, reservation and domicile rules vary. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-subjects",
+        "question": "Which subjects are required for ITI Admissions?",
+        "answer": "No universal subject list is published in this stable profile because ITI Admissions subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-age-attempts",
+        "question": "Is there an age limit or attempt limit for ITI Admissions?",
+        "answer": "Check the current ITI Admissions notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for ITI Admissions, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-mode",
+        "question": "What is the mode of ITI Admissions?",
+        "answer": "State counselling, merit or entrance depending on state The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-pattern",
+        "question": "What is the exam pattern of ITI Admissions?",
+        "answer": "Admission may be merit-based or counselling-based. Training includes practical assessment and trade tests as per the trade and training authority. The assessment or selection stages recorded here are ITI Admissions examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-syllabus",
+        "question": "What is the syllabus for ITI Admissions?",
+        "answer": "The stable syllabus framework currently records Trade theory, Workshop calculation, Engineering drawing, Practical trade skill, Employability skills. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-negative-marking",
+        "question": "Does ITI Admissions have negative marking?",
+        "answer": "Admission may be merit-based or counselling-based. Training includes practical assessment and trade tests as per the trade and training authority. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-selection",
+        "question": "What happens after the ITI Admissions exam or assessment?",
+        "answer": "ITI Admissions application and eligibility verification through the official process. ITI Admissions assessment according to the official pattern. Download admit card and follow exam-day instructions. After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-outcomes",
+        "question": "Which courses, posts or outcomes are available through ITI Admissions?",
+        "answer": "Electrician, fitter, welder, machinist and mechanical trades; Computer operator, electronics and IT trades; Automotive, refrigeration, plumbing and construction trades; Apprenticeship and industry entry pathways Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-accepted-by",
+        "question": "Which institutions or services accept ITI Admissions?",
+        "answer": "Government ITIs, Private ITIs, State skill departments, DGT-aligned training ecosystem are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-preparation",
+        "question": "How should I prepare for ITI Admissions?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-after-result",
+        "question": "What should I do after the ITI Admissions result?",
+        "answer": "After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-alternatives",
+        "question": "What are alternatives or related exams to ITI Admissions?",
+        "answer": "Related exams in the same broad category include B.Voc Admissions, NSQF Certifications, Polytechnic Entrance Tests, State Polytechnic Entrance.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-application-process",
+        "question": "How do I apply for ITI Admissions?",
+        "answer": "The recorded application route for ITI Admissions is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-application-documents",
+        "question": "Which documents are required for the ITI Admissions application?",
+        "answer": "The exact document and upload-specification list for ITI Admissions belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://dgt.gov.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-application-correction",
+        "question": "Can I correct my ITI Admissions application after submitting it?",
+        "answer": "A correction facility for ITI Admissions, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://dgt.gov.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-result-score-rank",
+        "question": "How are the ITI Admissions result, score or rank used?",
+        "answer": "After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-counselling",
+        "question": "Is counselling or another selection stage required after ITI Admissions?",
+        "answer": "After the ITI Admissions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-exam-day",
+        "question": "What should I carry on the ITI Admissions exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for ITI Admissions are current-cycle rules. Follow the current admit card and official exam-day instructions at https://dgt.gov.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-dates-fees",
+        "question": "Where should I check the latest ITI Admissions dates and fees?",
+        "answer": "Use https://dgt.gov.in/ for the latest ITI Admissions notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-eligibility-check",
+        "question": "How can I confirm that I am eligible for ITI Admissions?",
+        "answer": "Many trades are available after Class 8, Class 10 or Class 12 depending on trade and state rules. Age, reservation and domicile rules vary. Check the current ITI Admissions notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for ITI Admissions, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-language-calculator",
+        "question": "Which languages and calculator rules apply to ITI Admissions?",
+        "answer": "Language availability is not treated as universal in the stable ITI Admissions profile. Follow the current official exam-day instructions for ITI Admissions to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      },
+      {
+        "id": "iti-admissions-preparation-resources",
+        "question": "Which official preparation resources should I use for ITI Admissions?",
+        "answer": "For ITI Admissions, the stable profile recommends: Check the official ITI Admissions website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-iti-admissions"
+        ]
+      }
+    ],
+    "metaDescription": "ITI Admissions: ITI admissions lead to trade-based technical training under the vocational training ecosystem. Processes are usually run by state...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 11,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

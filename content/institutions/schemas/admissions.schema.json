@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/institutions/admissions.schema.json",
+  "title": "Scholyn Institution Admissions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "institutionId", "admissions"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "institutionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "admissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "evidenceIds"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "eligibility": {
+            "type": "string"
+          },
+          "exam": {
+            "type": "string"
+          },
+          "applicationUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

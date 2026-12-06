@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "sourcePolicy",
+    "targetPath": "content/study-abroad/evidence/source-policy.json",
+    "targetRole": "source policy",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "value": {
+    "tiers": [
+      {
+        "tier": 1,
+        "name": "Government immigration websites",
+        "useFor": "Visas, work rights, dependants, immigration fees, processing routes and post-study permission."
+      },
+      {
+        "tier": 2,
+        "name": "Official national education agencies",
+        "useFor": "Country guidance, education system, course search, scholarship discovery and student-life guidance."
+      },
+      {
+        "tier": 3,
+        "name": "Official university websites",
+        "useFor": "Programs, admissions, fees, deadlines, scholarships, accommodation and international-student services."
+      },
+      {
+        "tier": 4,
+        "name": "Recognised comparative datasets",
+        "useFor": "Rankings or external comparison only when methodology and source are visible."
+      }
+    ],
+    "publicationRules": [
+      "Do not publish acceptance rates unless the university officially discloses them.",
+      "Do not publish visa fees, work-hour rules or post-study-route duration without a current government source.",
+      "Do not allow third-party counselling blogs to override government, national agency or university sources.",
+      "When an official source does not publish a field, show a source-limited boundary instead of inventing data."
+    ],
+    "volatileFields": [
+      "visa fees",
+      "financial maintenance requirements",
+      "work while studying",
+      "post-study work routes",
+      "application deadlines",
+      "tuition fees",
+      "scholarship amount and deadline"
+    ]
+  }
+}

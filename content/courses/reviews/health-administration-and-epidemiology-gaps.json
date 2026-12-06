@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "courseId": "md-health-administration",
+      "status": "research-in-progress",
+      "attemptedAt": "2026-10-22",
+      "evidenceScope": "Read NMC's individual Health Administration curriculum objectives, competencies and supervised field-training description, plus the exact qualification list in PGMER-2023. Investigated NIHFW's directly taught programme: its actual title is MD Community Health Administration, not the retained title. Related content or a common abbreviation is not sufficient evidence of qualification equivalence. This is a specific provider/nomenclature gap, not a finding that the qualification is unavailable nationally.",
+      "sourcesChecked": [
+        {
+          "id": "health-curriculum",
+          "name": "NMC - MD Health Administration competency curriculum",
+          "url": "https://nmc.org.in/storage/new/MD-HealthAdm.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-22",
+          "scope": "29-page PDF, linked from NMC's specialty curriculum index. Pages 1-3 read for the exact MD Health Administration title, management/social-science/epidemiology objectives and supervised state/district/primary-health-centre and hospital study. These describe an individual curriculum, not a current campus offering or annual admission rule.",
+          "claims": ["individual qualification curriculum located", "field-training description", "scope boundary"]
+        },
+        {
+          "id": "qualification-list",
+          "name": "NMC - Post-Graduate Medical Education Regulations 2023",
+          "url": "https://nmc.org.in/storage/cms/rules-regulation-nmc/V2DvjM4NiDLYroNAyPmg0KK95sLUTMnWbjTdcDO2.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-22",
+          "scope": "52-page Gazette PDF, English Annexure 1 on page 42 explicitly lists MD Health Administration separately from MD Hospital Administration. Section 2.1 supplies the broad duration framework. Neither provision names an active public teaching programme.",
+          "claims": ["regulatory qualification label", "distinct hospital-administration label", "framework limitation"]
+        },
+        {
+          "id": "nihfw-programme",
+          "name": "NIHFW - MD Community Health Administration programme",
+          "url": "https://nihfw.ac.in/cms/mdcommunity-health-adminstration.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-22",
+          "scope": "Direct programme section read: MD Community Health Administration, three years, University of Delhi affiliation, NEET-PG/MCC admission and thesis/practical examination. That observed title has not been silently substituted for MD Health Administration.",
+          "claims": ["related public programme investigated", "qualification-title discrepancy"]
+        }
+      ],
+      "missingEvidence": [
+        "Verify a currently offered public teaching programme whose exact award is MD Health Administration, or obtain an authoritative qualification-specific document establishing the relationship to the differently titled NIHFW MD Community Health Administration.",
+        "Read that exact provider's active admission rules, curriculum implementation, practical assessment and duration before publishing campus-specific eligibility, entrance or progression advice.",
+        "Complete bespoke counselor guidance, realistic role prerequisites and twelve FAQs only after the exact-qualification/provider boundary is resolved."
+      ]
+    },
+    {
+      "courseId": "md-public-health-epidemiology",
+      "status": "research-in-progress",
+      "attemptedAt": "2026-10-22",
+      "evidenceScope": "Read the precise, unusual qualification wording in PGMER-2023 and investigated actual public epidemiology teaching routes at ICMR-NIE and NCDC. Those programme pages identify MPH or MAE awards, not independently verified proof of this retained MD title. A recruitment prerequisite mentioning MD Public Health also does not establish an MD teaching programme. No national non-availability conclusion is made.",
+      "sourcesChecked": [
+        {
+          "id": "qualification-list",
+          "name": "NMC - Post-Graduate Medical Education Regulations 2023",
+          "url": "https://nmc.org.in/storage/cms/rules-regulation-nmc/V2DvjM4NiDLYroNAyPmg0KK95sLUTMnWbjTdcDO2.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-22",
+          "scope": "English Annexure 1, page 42, entry 18 is literally M.D. [Master of Public Health (Epidemiology)]. Its wording needs qualification-specific interpretation; the list alone supplies no campus curriculum, entrance allocation or professional equivalence with a separately advertised MPH.",
+          "claims": ["exact regulatory wording", "qualification-interpretation gap"]
+        },
+        {
+          "id": "nie-mph",
+          "name": "ICMR National Institute of Epidemiology - India FETP MPH",
+          "url": "https://nie.gov.in/pages/india-fetp-mph",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-22",
+          "scope": "Programme history and eligibility sections read. The current page describes MPH Epidemiology and Health Systems, developed from earlier MAE and MPH-HSDR routes; it gives MBBS and public-health-experience conditions for that MPH. Those are not published here as admission requirements for an MD.",
+          "claims": ["related public teaching programme investigated", "MPH rather than verified MD offering"]
+        },
+        {
+          "id": "ncdc-training",
+          "name": "National Centre for Disease Control - Teaching and Training",
+          "url": "https://ncdc.mohfw.gov.in/includes/Academics/teaching-training.php?tab=tab2",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-22",
+          "scope": "India EIS and Master in Applied Epidemiology sections read. This public training page describes MAE/field-epidemiology provision, not an exact MD Public Health Epidemiology curriculum. Existing qualification requirements and related postgraduate awards are not treated as evidence that NCDC teaches the retained MD.",
+          "claims": ["related field-epidemiology programme investigated", "MAE/MD distinction"]
+        }
+      ],
+      "missingEvidence": [
+        "Obtain authoritative clarification of the exact MD/Master of Public Health Epidemiology qualification wording and a current named public institution teaching that exact award.",
+        "Locate the exact programme's detailed curriculum, supervised practical/fieldwork requirements, admission examination or selection route and current eligibility; do not import these from NIE's MPH or NCDC's MAE.",
+        "Verify progression and professional requirements before completing bespoke school guidance, careers, counselor questions and FAQs for this retained record."
+      ]
+    }
+  ]
+}

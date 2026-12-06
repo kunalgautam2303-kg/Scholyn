@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "courseId": "b-tech-agricultural-engineering",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "TNAU Agricultural Engineering College and Research Institute, Coimbatore example",
+      "evidenceScope": "Individual B.Tech. (Agricultural Engineering) teaching example at TNAU's constituent AEC&RI, Coimbatore, with the 2026-27 academic-stream general-counselling route. This is not universal national admission, curriculum, accreditation or recruitment guidance. Coimbatore is explicitly listed as self-supporting in the prospectus. Departmental teaching tables are published without a cohort revision date; they establish named course examples, not a claim that a complete new 2026 syllabus was inspected. The B.E. historical predecessor is not used as the present award.",
+      "institution": {
+        "name": "Agricultural Engineering College and Research Institute, Coimbatore, Tamil Nadu Agricultural University",
+        "programmeSourceId": "tnau-aecri-college",
+        "publicStatusEvidence": "The college identifies itself as a constituent college of TNAU. The university's 2026-27 brochure Tables 1-2 names the Coimbatore teaching campus separately from affiliated private colleges and lists its B.Tech. Agricultural Engineering. TNAU's Seed Centre identifies TNAU as Tamil Nadu's state agricultural university. Self-supporting describes the admission mode here, not private-college ownership.",
+        "publicStatusSource": "tnau-state-university",
+        "scope": "Public university constituent teaching college; the Coimbatore self-supporting course is distinct from the Kumulur offering."
+      },
+      "missingEvidence": [],
+      "researchNotes": [
+        "The soil-and-water and physical-sciences tables explicitly identify Agricultural Engineering rows. Courses assigned only to Agricultural Information Technology, Food Technology or Energy and Environmental Engineering were excluded.",
+        "The farm-machinery table is departmental and covers several UG programmes. Its named workshop, machine and tractor subjects are contextual examples, not an invented semester-by-semester Agricultural Engineering allocation.",
+        "No duration for an industrial internship is claimed from the Agricultural Information Technology Students READY rows on the shared computing page."
+      ],
+      "sourcesChecked": [
+        {
+          "id": "tnau-aecri-college",
+          "name": "TNAU AEC&RI Coimbatore: constituent college and degrees",
+          "url": "https://tnau.ac.in/site/aecri-cbe/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read About AEC&RI: constituent-college status, four-year B.Tech. Agricultural Engineering, teaching departments and named master's/doctoral fields. Establishes an actual campus offering rather than affiliation alone.",
+          "claims": ["qualification", "duration", "institutionOffering", "higherStudies"]
+        },
+        {
+          "id": "tnau-ug-2026",
+          "name": "TNAU Undergraduate Information Brochure 2026-27, 13 May 2026",
+          "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Retrieved in memory: HTTP 200 application/pdf, 1,865,875 bytes, 95 parsed pages. Read printed pp.1-3 and 6 for award history, duration and named constituent provider; pp.14-19 for academic eligibility, Category IIA subject table, ranking, minimum marks, age and nativity; p.25 selection passage. Coimbatore is self-supporting; Kumulur's separate ICAR allocation is not transferred to it.",
+          "claims": ["qualification", "duration", "eligibility", "entranceExams", "institutionOffering", "admissionProcess"]
+        },
+        {
+          "id": "tnau-aecri-water-courses",
+          "name": "AEC&RI Coimbatore: Soil and Water Conservation Engineering UG courses",
+          "url": "https://tnau.ac.in/site/aecri-cbe/department-of-swce-ug-courses/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the separately labelled B.Tech. Agricultural Engineering rows: surveying/levelling, mechanics/drawing, soil mechanics, hydraulics, watershed hydrology, irrigation, wells/pumps, conservation structures, drainage and micro-irrigation, with theory/practical credits. Neighbouring degree sections are not Agricultural Engineering evidence.",
+          "claims": ["curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "tnau-aecri-machinery",
+          "name": "AEC&RI Coimbatore: Farm Machinery and Power Engineering UG teaching",
+          "url": "https://tnau.ac.in/site/aecri-cbe/department-of-fmpe-ug/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the department's workshop technology, machine design, CAD, engines, tractor systems, machinery operation/maintenance and human-engineering/safety course list. CAD and tractor operation/maintenance have 0+2 practical credits. This multi-programme table is not represented as a complete dated degree scheme.",
+          "claims": ["curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "tnau-aecri-physical-sciences",
+          "name": "AEC&RI Coimbatore: Physical Sciences and Information Technology UG courses",
+          "url": "https://tnau.ac.in/site/aecri-cbe/department-of-it-ug-courses/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read Agricultural Engineering-specific web-design/programming rows and Engineering Mathematics I, II and III allocations. The long AIT computing curriculum and its internship rows belong to another degree and were excluded.",
+          "claims": ["curriculum", "mathematicsRequirement", "practicalTraining"]
+        },
+        {
+          "id": "tnau-machinery-mandate",
+          "name": "AEC&RI Coimbatore: Farm Machinery and Power Engineering mandate",
+          "url": "https://tnau.ac.in/site/aecri-cbe/department-of-fmpe-about-department/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read actual Agricultural Engineering teaching connection and work on machinery design, tillage/traction, prototypes, testing, maintenance and support to manufacturers/farmers. Career descriptions are cautious interpretations of this work, not placement outcomes.",
+          "claims": ["curriculum", "institutionOffering", "careerRoutes"]
+        },
+        {
+          "id": "tnau-state-university",
+          "name": "TNAU Seed Centre: university identity",
+          "url": "https://tnauseed.in/index.php?action=about-us",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the university-operated Seed Centre page's About us statement identifying TNAU as the state agricultural university of Tamil Nadu. Used only for university status, not engineering curriculum or programme accreditation.",
+          "claims": ["publicStatus"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["tnau-aecri-college", "tnau-ug-2026"],
+        "curriculum": ["tnau-aecri-water-courses", "tnau-aecri-machinery", "tnau-aecri-physical-sciences"],
+        "eligibility": ["tnau-ug-2026"],
+        "duration": ["tnau-aecri-college", "tnau-ug-2026"],
+        "practicalTraining": ["tnau-aecri-water-courses", "tnau-aecri-machinery"],
+        "entranceExams": ["tnau-ug-2026"],
+        "institutionOffering": ["tnau-aecri-college", "tnau-ug-2026", "tnau-state-university"],
+        "careerRoutes": ["tnau-machinery-mandate", "tnau-aecri-water-courses", "tnau-aecri-college"]
+      },
+      "fields": {
+        "overview": "Agricultural Engineering applies mechanics, water engineering, drawing and quantitative design to farm operations and resource use. The Coimbatore example connects surveying, pumps, irrigation and conservation with workshop and machinery teaching. It suits students interested in how agricultural equipment and water systems perform under field conditions.",
+        "eligibility": "TNAU's 2026-27 academic Category IIA requires Mathematics, Physics and Chemistry with Biology or a permitted fourth elective: Computer Science/IT/Informatics Practices, Biotechnology, Microbiology, Biochemistry, Home Science, Agriculture, Horticulture or Environmental Science. Pass all qualifying subjects. Four-subject minimum aggregates are OC 55%, BC/BCM 50%, MBC/DNC 45%, and a pass for SC/SCA/ST. General counselling has Tamil Nadu nativity/schooling conditions; age, attempts and category documentation also apply.",
+        "duration": "Four academic years comprising eight semesters in the checked TNAU undergraduate route. Published departmental examples do not establish the newest cohort's complete training calendar.",
+        "subjects": [
+          "Surveying and levelling, engineering drawing and engineering mechanics",
+          "Strength of materials, soil mechanics and fluid/open-channel hydraulics",
+          "Watershed hydrology, planning and soil/water conservation structures",
+          "Irrigation engineering, groundwater, wells, pumps and drainage",
+          "Sprinkler/micro-irrigation and irrigation-system management",
+          "Departmental machinery teaching: workshop practice, engines, design and tractor systems",
+          "Engineering Mathematics I-III and Agricultural Engineering-specific computing courses"
+        ],
+        "skills": [
+          "Measuring field levels and preparing usable engineering drawings",
+          "Relating hydraulic calculations to pumps and irrigation layouts",
+          "Comparing soil-conservation and drainage design options",
+          "Recording machinery operating conditions, maintenance and safety checks",
+          "Explaining technical choices and practical limitations to farm users"
+        ],
+        "fitGuidance": "Consider this degree if you enjoy calculations and physical systems and want to see them used on farms. An interest in irrigation layouts, machinery measurements or field surveying is more informative than simply enjoying agricultural scenery. Be prepared for both outdoor work and disciplined drawing, computing and laboratory records.",
+        "reconsiderGuidance": "Think carefully if you want primarily crop biology, clinical animal work or a software-only curriculum. This route includes substantial engineering mathematics and mechanics. Before committing, arrange a campus visit and discuss how you respond to equipment noise, field conditions, measurement errors and practical safety requirements.",
+        "mathematicsRequirement": "Mathematics is an admission subject in the reviewed Category IIA combination, and the college assigns Engineering Mathematics I, II and III to Agricultural Engineering. School algebra, trigonometry, units and graphs support later surveying, hydraulics and machine calculations; biology interest does not replace this preparation.",
+        "biologyRequirement": "Biology is accepted as the fourth subject but is not compulsory in every TNAU Category IIA combination: the brochure lists specific alternatives alongside Mathematics, Physics and Chemistry. Understanding crops and farm environments remains useful when evaluating machinery or water systems. Do not extend this engineering subject rule to B.F.Sc. or veterinary admission.",
+        "practicalTraining": "The Agricultural Engineering water table pairs surveying/levelling, hydraulics, pumps, drainage and micro-irrigation with practical credits. The machinery department separately lists workshop practice, practical CAD and tractor/machinery operation and maintenance. Ask which of these modules and facilities apply to the incoming cohort; no internship length is borrowed from the neighbouring AIT degree.",
+        "specialisationGuidance": "Use early work in water systems and machinery to identify a preference for irrigation/conservation or farm power/design. TNAU names relevant master's and doctoral fields at this college. A departmental subject or research theme is not automatically a separately awarded undergraduate specialisation; verify electives and project supervision for the cohort.",
+        "regulation": "This example establishes a B.Tech. offered by a constituent college of a state agricultural university. Its admission rules and published teaching lists are institution-specific. Check the applicable university approvals and programme recognition for the intended cohort and any recruiter's accepted degree wording; neither public ownership nor a course title guarantees eligibility for every engineering post.",
+        "futureScope": "The verified teaching and departmental mandate support preparation for machinery testing/support, irrigation implementation, maintenance and field technical work. Progress depends on practical competence and the employer's requirements. Postgraduate study can deepen design or water-resource expertise; government appointments and research careers require their own selection and, where specified, further qualifications.",
+        "careerOptions": [
+          "Farm-equipment testing, production, service or technical-support trainee, subject to employer selection",
+          "Irrigation, pumping or soil-and-water-conservation project technical work, with role-specific requirements",
+          "Agricultural machinery or water-system enterprise work after gaining operational experience and assessing business obligations"
+        ],
+        "higherStudies": [
+          "M.Tech. in Farm Machinery and Power Engineering where this bachelor's degree and entrance results are accepted",
+          "M.Tech. in Soil and Water Conservation Engineering or related processing/renewable-energy fields, subject to the particular programme's eligibility"
+        ],
+        "alternatives": [
+          "B.Sc. (Hons.) Agriculture for students more interested in crop and production science; it is a different award",
+          "Mechanical or Civil Engineering for a broader machinery or infrastructure route, with separate admissions and curriculum"
+        ],
+        "entranceExams": [
+          "The reviewed TNAU 2026-27 general-counselling route ranks qualifying-examination marks with normalization; it does not prescribe JEE Main or a separate TNAU entrance test. Separate quota routes must be checked independently."
+        ],
+        "admissionProcess": [
+          "Check Category IIA subjects, category aggregate, age/attempt and nativity/schooling rules in the 2026-27 brochure before applying.",
+          "Submit the university application and programme/college preferences, follow rank-based counselling, complete certificate verification and report to the allotted campus under its notice.",
+          "Confirm that the chosen option is Coimbatore's self-supporting Agricultural Engineering course rather than assuming Kumulur's quota or financial conditions apply."
+        ],
+        "collegesOffering": [
+          "Agricultural Engineering College and Research Institute, Coimbatore, TNAU: verified constituent public teaching example; 2026-27 offering is self-supporting."
+        ],
+        "schoolPathway": {
+          "afterClass10": [
+            "Choose a Class XI-XII route retaining Mathematics, Physics and Chemistry if targeting this Agricultural Engineering example.",
+            "Use a safe supervised surveying, irrigation-measurement or equipment-observation activity to test interest; do not operate farm machinery without trained supervision."
+          ],
+          "class11And12Subjects": [
+            "Mathematics, Physics and Chemistry plus Biology or one of the fourth electives specifically listed in TNAU Category IIA; check the board and admission-year rules."
+          ],
+          "afterClass12Routes": [
+            "Apply through the applicable TNAU merit/counselling route after confirming subject, aggregate and nativity eligibility; compare Coimbatore and Kumulur as separate campus choices."
+          ]
+        },
+        "counselorPrompts": [
+          "Does my actual fourth subject appear in the 2026 TNAU Category IIA list?",
+          "Which nativity or Tamil Nadu schooling provision covers my application?",
+          "How does the self-supporting Coimbatore option affect my full study budget?",
+          "Which surveying, pump and machinery practicals will my cohort personally perform?",
+          "Can I compare an irrigation project and a machinery-testing project before choosing electives?",
+          "Which postgraduate programmes or job notices expressly accept this degree title?"
+        ],
+        "faqs": [
+          {"question":"Is the verified award B.Tech. Agricultural Engineering?","answer":"Yes. The college and 2026-27 TNAU brochure name B.Tech. Agricultural Engineering; the university's historical B.E. predecessor is not substituted for it."},
+          {"question":"Which public campus is used in this review?","answer":"AEC&RI Coimbatore is a constituent teaching college of TNAU. The prospectus lists it separately from the university's affiliated private colleges."},
+          {"question":"How long is the Coimbatore degree?","answer":"The university describes a four-year, eight-semester undergraduate programme. A particular industrial-training duration is not established by the checked degree-specific tables."},
+          {"question":"Can I target this course without Class XII Mathematics?","answer":"The reviewed TNAU academic Category IIA requires Mathematics with Physics and Chemistry. A biology-only combination does not meet that specified route."},
+          {"question":"Is Biology compulsory alongside Mathematics?","answer":"TNAU allows Biology or one of its specified fourth electives in Category IIA. Check the exact list rather than assuming every additional subject is accepted."},
+          {"question":"Is JEE Main the admission test for this example?","answer":"The checked TNAU general route uses qualifying marks and counselling. Do not transfer a JEE requirement from a different engineering institution."},
+          {"question":"What water-engineering subjects are actually listed?","answer":"The Agricultural Engineering section includes surveying, hydraulics, watershed hydrology, irrigation, wells and pumps, drainage and micro-irrigation with practical credits."},
+          {"question":"Does the machinery teaching include practical work?","answer":"The department lists workshop practice, practical CAD and tractor/machinery operation and maintenance. Confirm the degree allocation and current equipment access with the college."},
+          {"question":"Are Coimbatore and Kumulur the same admission option?","answer":"They are separate teaching campuses. The 2026-27 table identifies Coimbatore Agricultural Engineering as self-supporting and lists Kumulur separately."},
+          {"question":"Is this mainly a crop-science degree?","answer":"Its verified subjects emphasise engineering calculations, drawings, water systems and machinery. Compare B.Sc. Agriculture if crop and production biology is your central interest."},
+          {"question":"Which master's directions connect to this training?","answer":"The college names farm machinery/power and soil/water conservation among postgraduate fields. Admission still depends on each master's eligibility and selection rules."},
+          {"question":"Does graduation guarantee a government engineering post?","answer":"No appointment is established by these sources. Read the recruitment notice for accepted degree wording, examinations, experience and other conditions."}
+        ]
+      }
+    },
+    {
+      "courseId": "bachelor-of-fisheries-science-b-f-sc",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "TNJFU Dr. M.G.R. Fisheries College and Research Institute, Ponneri example",
+      "evidenceScope": "Exact B.F.Sc. at TNJFU's public constituent Ponneri teaching college, using its 2024-25 batch handbook for curriculum/practicals and the university's 2026-27 admission information for the academic state route. This is not universal national guidance for all fisheries colleges, entrance channels or professional roles. No B.F.Sc. Nautical Science or B.Tech. Fisheries Engineering curriculum is substituted. Final-year components are verified, but their semester order is deliberately not generalized because the handbook's introduction and detailed table disagree.",
+      "institution": {
+        "name": "Dr. M.G.R. Fisheries College and Research Institute, Ponneri, Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+        "programmeSourceId": "ponneri-handbook",
+        "publicStatusEvidence": "The college handbook's profile records the Government of Tamil Nadu's establishment of TNFU under the 2012 Act and the government orders establishing the Ponneri teaching institution and permitting its B.F.Sc. The 2026 university course list separately names the Ponneri offering. A private affiliated college on the same portal is not used as a public-campus example.",
+        "publicStatusSource": "ponneri-handbook",
+        "scope": "University constituent fisheries teaching college at Ponneri, not every institution affiliated to TNJFU."
+      },
+      "missingEvidence": [],
+      "researchNotes": [
+        "The 2024-25 handbook introduction places experiential learning in semester VII and attachment in VIII, while the detailed semester table on printed p.69 reverses those placements. This review reports the verified final-year components without asserting a fixed order; students should obtain the incoming cohort's timetable.",
+        "The 2026 admission-information page contains old 2025 rank-list dates and a generic four-round description, whereas the live portal advertises later in-person rounds. Those schedule/count statements are not adopted.",
+        "The 94-page 2026 prospectus was retrieved successfully but is image-only. PDF page 3 was rendered with Poppler and read for the exact programme list. The HTML admission information, not unsuccessful text extraction from that prospectus, supports subject and selection claims. No category minimum-mark number is invented."
+      ],
+      "sourcesChecked": [
+        {
+          "id": "ponneri-handbook",
+          "name": "TNJFU Ponneri Academic Calendar and Students Handbook, 2024-25 batch",
+          "url": "https://tnjfu.ac.in/fcripon/downloads/academic%20-calender-2024-2025.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read printed pp.5-6 public-college history, four-year B.F.Sc., curriculum and career sectors; pp.65-69 department/semester course tables and Student READY components; pp.71-80 actual first-year practicals including carrying capacity, farm waste, fish identification, gut contents, length-weight analysis and field visits. The inconsistent introductory/table final-year semester order is recorded rather than silently resolved.",
+          "claims": ["qualification", "duration", "curriculum", "practicalTraining", "institutionOffering", "publicStatus", "careerRoutes"]
+        },
+        {
+          "id": "tnjfu-admission-2026",
+          "name": "TNJFU Admission Information 2026-27",
+          "url": "https://admission.tnjfu.ac.in/admission-info",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read B.F.Sc. HSC subject combination, four years, TN-board vocational reservation, aggregate-merit selection, application verification/reporting, age and separate ICAR reservation. Old 2025 date remnants and a fixed number/mode of counselling rounds were excluded. This summary does not supply a category-specific qualifying-mark table.",
+          "claims": ["eligibility", "duration", "entranceExams", "admissionProcess"]
+        },
+        {
+          "id": "tnjfu-courses-2026",
+          "name": "TNJFU admissions: B.F.Sc. course and campus entry",
+          "url": "https://admission.tnjfu.ac.in/courses",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read exact Bachelor of Fisheries Science title, four-year duration, required Biology/Botany-Zoology combinations, Ponneri provider code and fisheries-sector examples. Seat counts and broad teaching/research job labels are not promises of admission or immediate employment.",
+          "claims": ["qualification", "duration", "eligibility", "institutionOffering", "careerRoutes"]
+        },
+        {
+          "id": "tnjfu-live-admissions",
+          "name": "TNJFU 2026-27 live admission portal",
+          "url": "https://admission.tnjfu.ac.in/apply/select-category",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read 2026-27 identification and the fifth-round in-person/spot notice dated 9 October 2026; used to avoid repeating the summary page's stale dates or treating an expired notice as an open application invitation.",
+          "claims": ["admissionProcess", "scopeOfDates"]
+        },
+        {
+          "id": "tnjfu-other-state",
+          "name": "TNJFU Other State Candidates portal 2026-27",
+          "url": "https://admission.tnjfu.ac.in/apply/os/login",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read restriction of this other-state channel to specified B.Tech./BBA courses and B.F.Sc. private-college management quota. It does not establish an unrestricted other-state state-quota seat at public Ponneri.",
+          "claims": ["eligibility", "quotaScope"]
+        },
+        {
+          "id": "tnjfu-prospectus-programme-list",
+          "name": "TNJFU undergraduate prospectus linked by 2026-27 portal: programme list",
+          "url": "https://admission.tnjfu.ac.in/Documents/TN/Notification/PROSPECTUS.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "HTTP 200 application/pdf, 38,810,301 bytes, 94 pages; sampled pages have no extractable text. Rendered PDF page 3 in memory with Poppler and read B.F.Sc. Bachelor of Fisheries Science separately from B.Tech. Fisheries Engineering and the B.Voc. courses. This source is not mapped to unread admission tables.",
+          "claims": ["qualification"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["ponneri-handbook", "tnjfu-courses-2026", "tnjfu-prospectus-programme-list"],
+        "curriculum": ["ponneri-handbook"],
+        "eligibility": ["tnjfu-admission-2026", "tnjfu-courses-2026", "tnjfu-other-state"],
+        "duration": ["ponneri-handbook", "tnjfu-admission-2026"],
+        "practicalTraining": ["ponneri-handbook"],
+        "entranceExams": ["tnjfu-admission-2026"],
+        "institutionOffering": ["ponneri-handbook", "tnjfu-courses-2026"],
+        "careerRoutes": ["ponneri-handbook", "tnjfu-courses-2026"]
+      },
+      "fields": {
+        "overview": "B.F.Sc. studies aquatic production, fisheries resources, animal health, water environments and seafood handling as an interconnected system. Ponneri's programme includes freshwater/coastal aquaculture, hatcheries, fish nutrition, disease, processing, fishing technology, economics and extension. It involves organisms, laboratories and field records alongside production management.",
+        "eligibility": "The TNJFU 2026-27 academic summary requires HSC Physics and Chemistry with Biology and Mathematics, Biology and an elective, or Botany and Zoology. Its vocational reservation is specifically for the Tamil Nadu board. Check the full prospectus for the accepted elective, category minimum marks and nativity documents before applying. The summary gives age limits as of 1 July: 21 generally, 26 for differently abled candidates, and no upper limit for SC/SCA/ST. Other-state portal eligibility must not be assumed to cover public Ponneri state-quota seats.",
+        "duration": "Four years, normally eight semesters. The checked Ponneri handbook combines taught courses with final-year Student READY attachment, experience, project and seminar components.",
+        "subjects": [
+          "Freshwater, reservoir and coastal aquaculture; finfish and shellfish hatchery management",
+          "Fish nutrition and feed technology, genetics and breeding",
+          "Fish/shellfish pathology, immunology, microbial/parasitic disease and aquaculture therapeutics",
+          "Soil/water chemistry, limnology, aquatic ecology and coastal pollution",
+          "Fish freezing, canning, packaging, microbiology, value addition and quality assurance",
+          "Fishing gear/craft, aquaculture engineering and navigation/seamanship subjects",
+          "Statistical methods, population/stock assessment, fisheries economics, extension and enterprise management"
+        ],
+        "skills": [
+          "Identifying fish and shellfish and maintaining defensible sampling records",
+          "Estimating pond carrying capacity and interpreting growth and water-condition observations",
+          "Connecting feed, production and aquatic-health records",
+          "Applying basic statistics to length-weight and fisheries production data",
+          "Communicating production or handling findings to farms, processors and fishing communities"
+        ],
+        "fitGuidance": "This route fits an interest in aquatic biology that extends to production, food quality and livelihoods. Try to observe both a hatchery/farm and a processing or landing-centre setting: they involve different kinds of work. Accuracy in sampling, animal handling, water measurements and record keeping matters as much as enthusiasm for marine life.",
+        "reconsiderGuidance": "Reconsider if your interest is limited to recreational aquariums or a seagoing officer career. B.F.Sc. includes inland production, processing, economics, disease and quantitative work. Discuss field travel, wet work, biological specimens and safe working near water before enrolling, and check a separate nautical qualification if navigation employment is your goal.",
+        "mathematicsRequirement": "The reviewed TNJFU academic combinations include routes without Mathematics, but the degree is not calculation-free. The handbook teaches statistics, probability, hypothesis testing, regression, length-weight relationships and production economics. Keep school arithmetic, percentages, graphs and elementary statistics strong even when Mathematics is not your admission elective.",
+        "biologyRequirement": "Biology, or the specified Botany-and-Zoology combination, is central to the checked academic route. The course then uses anatomy, taxonomy, physiology, nutrition and disease concepts for aquatic animals. A Physics-Chemistry-Mathematics-Computer Science combination without the required biological subject is not established as eligible for this B.F.Sc. example.",
+        "practicalTraining": "The first-year syllabus specifies farm carrying-capacity/growth work, waste-accumulation observations, identification and landing-centre visits, internal-organ/gut-content study and fisheries statistics exercises. Final-year Student READY lists eight-week in-plant attachment, eight-week rural fisheries experience and four-week study tour, plus a separate experiential/project/seminar block. Confirm their order and allocation for the incoming cohort because the handbook contains conflicting semester labels.",
+        "specialisationGuidance": "Use field and lab performance to compare aquaculture/hatcheries, aquatic animal health, resource assessment and fish processing. The undergraduate programme covers these together; it does not automatically award a specialist master's qualification. Review M.F.Sc. entry requirements, supervision and research facilities before selecting a postgraduate direction.",
+        "regulation": "This is a public fisheries university degree supported by the actual college's teaching handbook. Its ICAR-common-syllabus reference does not by itself prove a current accreditation decision for every college. Check campus recognition and the current admission channel. Navigation/seamanship coursework does not establish merchant-navy certification or veterinary registration.",
+        "futureScope": "The college identifies aquaculture, hatcheries, feed and processing as relevant sectors. Entry roles may involve production records, technical assistance, sample work or quality support. Research/teaching and government fisheries appointments have separate qualification and recruitment requirements; enterprise routes require practical experience, capital planning and applicable permissions.",
+        "careerOptions": [
+          "Aquaculture or hatchery production/technical trainee, depending on practical competence and employer requirements",
+          "Fish-feed, seafood processing or quality-support work with the required role-specific training",
+          "Fisheries field/extension or government recruitment routes when the advertised eligibility accepts B.F.Sc."
+        ],
+        "higherStudies": [
+          "M.F.Sc. in areas such as Aquaculture, Aquatic Animal Health or Fisheries Resource Management, subject to programme-specific admission",
+          "M.F.Sc. in fish processing or related fisheries disciplines, followed by doctoral/research routes where the required prior qualifications are met"
+        ],
+        "alternatives": [
+          "B.Tech. Fisheries Engineering for students primarily interested in engineering systems; it is a separate award",
+          "B.Sc. Zoology or Marine Biology for a different biological-science emphasis, with institution-specific curriculum and career routes"
+        ],
+        "entranceExams": [
+          "The reviewed TNJFU state academic route publishes aggregate-mark merit selection and counselling, rather than a separate fisheries entrance test. Its ICAR quota is a separate channel whose current examination and counselling rules must be checked independently."
+        ],
+        "admissionProcess": [
+          "Confirm biological subjects, accepted elective, marks, age and state/quota eligibility against the applicable TNJFU prospectus.",
+          "Complete the university application and document verification, follow the merit list and actual counselling notice, then report to the allotted college.",
+          "Applicants from other states should verify an appropriate public-college quota; the other-state portal's private management B.F.Sc. option is not a public Ponneri seat."
+        ],
+        "collegesOffering": [
+          "Dr. M.G.R. Fisheries College and Research Institute, Ponneri, TNJFU: verified constituent public B.F.Sc. teaching example."
+        ],
+        "schoolPathway": {
+          "afterClass10": [
+            "Retain Physics, Chemistry and Biology, or the accepted separate Botany/Zoology route, when planning Class XI-XII subjects for this B.F.Sc. example.",
+            "Arrange a supervised hatchery, fish-farm or landing-centre visit and ask about safe water work, sampling and daily production records."
+          ],
+          "class11And12Subjects": [
+            "Physics and Chemistry with Biology plus Mathematics/an accepted elective, or Physics, Chemistry, Botany and Zoology; verify the board and current programme rules."
+          ],
+          "afterClass12Routes": [
+            "Use the eligible TNJFU state merit route or investigate the separate ICAR channel, checking that the chosen quota can allot the intended public college."
+          ]
+        },
+        "counselorPrompts": [
+          "Is my exact Biology/elective combination accepted for B.F.Sc. in the current prospectus?",
+          "Which quota permits me to seek a public Ponneri seat given my schooling and nativity?",
+          "What is the current final-year schedule given the handbook's conflicting semester labels?",
+          "Which farm, hatchery, water-analysis and processing tasks will I perform under supervision?",
+          "How are swimming, first aid and field safety supported for students with different needs?",
+          "Which M.F.Sc. course or recruitment notice matches the fisheries work I want to pursue?"
+        ],
+        "faqs": [
+          {"question":"What does the verified B.F.Sc. award cover?","answer":"It is Bachelor of Fisheries Science, covering aquatic production, health, resources, processing and fisheries management at the reviewed Ponneri college."},
+          {"question":"Is Ponneri a public teaching college?","answer":"Its own handbook records its establishment under government orders within the state fisheries university and permission to teach B.F.Sc.; this is not an affiliation-only inference."},
+          {"question":"How long does this B.F.Sc. take?","answer":"The university and college describe four years, with taught study and final-year Student READY components across the eight-semester route."},
+          {"question":"Can a student without Biology take the checked academic route?","answer":"The listed combinations require Biology or Botany and Zoology. Mathematics and Computer Science do not replace the biological requirement for B.F.Sc."},
+          {"question":"Is Class XII Mathematics compulsory at TNJFU?","answer":"The summary includes Biology-plus-elective and Botany/Zoology combinations without Mathematics. Verify the exact accepted elective and board conditions in the prospectus."},
+          {"question":"Will I still need quantitative skills?","answer":"Yes. Fisheries statistics includes probability, hypothesis tests, regression and length-weight analysis, while production and economics also require calculations."},
+          {"question":"What practical tasks appear in the actual college syllabus?","answer":"Examples include carrying-capacity and growth work, farm-waste observations, identification, gut-content study, landing-centre visits and fisheries data exercises."},
+          {"question":"What does final-year Student READY include?","answer":"The handbook lists in-plant and rural fisheries attachments, a study tour and an experiential/project/seminar block. Obtain the current schedule because its semester labels conflict."},
+          {"question":"Does the state route require a separate fisheries entrance test?","answer":"The checked TNJFU state admission summary describes aggregate-mark ranking and counselling. Separate ICAR-quota examination rules need independent checking."},
+          {"question":"Can every other-state applicant select public Ponneri in this portal?","answer":"No such unrestricted route is established. The other-state portal specifically lists a private management-quota B.F.Sc. option; check eligibility for the intended public-college quota."},
+          {"question":"Does navigation coursework make this a nautical officer qualification?","answer":"That professional entitlement is not established. B.F.Sc. here is distinct from a specialised nautical-science award and any required maritime certification."},
+          {"question":"What are realistic next steps after B.F.Sc.?","answer":"Consider aquaculture, hatchery, feed or processing technical work, or an eligible M.F.Sc. route. Research, teaching and government jobs require their own selection and qualifications."}
+        ]
+      }
+    },
+    {
+      "courseId": "bachelor-of-veterinary-science-and-animal-husbandry-bvsc-and-ah",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "TANUVAS Veterinary College and Research Institute, Namakkal example",
+      "evidenceScope": "Exact B.V.Sc. & A.H. taught at the public constituent VCRI Namakkal, supported by its programme self-study and teaching departments, TANUVAS 2026-27 state admissions and VCI 2026-27 all-India counselling. This is not universal national admission guidance: the reviewed state mark-merit route and VCI NEET route have different eligibility rules. VCI MSVE-2016 supplies the adopted national education framework; individual college teaching evidence is also provided. The stale five-year/six-month-internship academic page is not used for current duration.",
+      "institution": {
+        "name": "Veterinary College and Research Institute, Namakkal, Tamil Nadu Veterinary and Animal Sciences University",
+        "programmeSourceId": "namakkal-bvsc-ssr",
+        "publicStatusEvidence": "The college introduction identifies Namakkal as a constituent unit of TANUVAS since 1989. TANUVAS identifies establishment by Tamil Nadu State Government Act 42 of 1989. The 2026-27 prospectus names Namakkal among its own constituent veterinary teaching campuses, separately from technology affiliates.",
+        "publicStatusSource": "tanuvas-public-genesis",
+        "scope": "Actual constituent veterinary college with a teaching hospital, farm and programme-level evidence."
+      },
+      "missingEvidence": [],
+      "researchNotes": [
+        "The checked 2026-27 prospectus and VCI bulletin agree on 5.5 years including one-year internship. The older academics_bvsc.php statement of five years/six-month internship was not adopted.",
+        "TANUVAS state selection is based on qualifying marks. NEET (UG) 2026 is explicitly required by the separate VCI 15% all-India bulletin; the two routes are not conflated.",
+        "The college's self-study contains older cohort/facility information. It establishes actual programme implementation and hands-on units, not a new accreditation award, current faculty count or guaranteed individual case exposure."
+      ],
+      "sourcesChecked": [
+        {
+          "id": "tanuvas-ug-2026",
+          "name": "TANUVAS Undergraduate Prospectus 2026-27, 22 May 2026",
+          "url": "https://adm.tanuvas.ac.in/menudoc/New%20Doc/TANUVAS%20UG%20Prospectus%2022.05.2026.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read in memory after web-reader size failure: HTTP 200 application/pdf, 20,242,494 bytes, 84 pages. Printed pp.1-4 campus/award listing, pp.5-8 state nativity, age, academic/vocational eligibility and subject/category table; pp.15-16 marks normalization, merit and counselling; p.29 adopted MSVE-2016 and 4.5-year coursework plus one-year internship. No fees or current seat count copied.",
+          "claims": ["qualification", "institutionOffering", "eligibility", "entranceExams", "duration", "practicalTraining"]
+        },
+        {
+          "id": "namakkal-bvsc-ssr",
+          "name": "VCRI Namakkal self-study report: B.V.Sc. & A.H. programme",
+          "url": "https://tanuvas.ac.in/pdf/ssr/4_nkl.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the B.V.Sc. & A.H. programme section, printed p.7, not another degree's section. It identifies the constituent college, clinical complex, livestock farm for UG teaching, milking/feed/dairy units, poultry complex and other hands-on facilities. Historical resource/graduate descriptions are not treated as 2026 capacity or placement guarantees.",
+          "claims": ["qualification", "institutionOffering", "curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "namakkal-pathology-teaching",
+          "name": "VCRI Namakkal Veterinary Pathology education and facilities",
+          "url": "https://www.tanuvas.ac.in/nkl_patho.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read explicit B.V.Sc. & A.H. Veterinary Pathology teaching under MSVE-2016, postmortem/diagnostic work, histopathology infrastructure and UG practical manuals/lesion-slide collections. This is individual college teaching evidence, not simply a national syllabus link.",
+          "claims": ["curriculum", "practicalTraining", "institutionOffering"]
+        },
+        {
+          "id": "namakkal-teaching-hospital",
+          "name": "VCRI Namakkal Veterinary Clinical Complex",
+          "url": "https://tanuvas.ac.in/nkl_vcc.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read UG/PG hands-on teaching mandate, medicine/surgery/radiology/gynaecology units, clinical laboratory tests and internship programmes for constituent colleges. The March 2024 campus move is described. Service statistics and hospital prices are not used as student exposure, fees or earnings claims.",
+          "claims": ["curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "vci-msve-2016",
+          "name": "VCI MSVE B.V.Sc. & A.H. Regulations 2016",
+          "url": "https://www.vci.dahd.gov.in/sites/default/files/IVPR/MSVE-Gazette-2016.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read English professional-year course distribution at printed pp.103-104 and internship/provisional-registration passages at pp.95-96. Establishes adopted framework and supervised twelve-month internship; not used alone to assert Namakkal's actual facilities or teaching delivery.",
+          "claims": ["curriculum", "duration", "practicalTraining", "regulation"]
+        },
+        {
+          "id": "vci-counselling-2026",
+          "name": "VCI Information Bulletin 2026-27: 15% all-India B.V.Sc. & A.H. quota",
+          "url": "https://cdnbbsr.s3waas.gov.in/s341e7637e7b6a9f27a98b84d3a185c7c0/uploads/2026/08/202608141506722261.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Followed the official VCI counselling portal's bulletin link and read printed pp.1-3: exact award, 5.5-year duration, qualified NEET (UG) 2026 merit list, minimum age, Physics/Chemistry/Biology-or-Biotechnology/English and the all-India marks rules. These are VCI-quota provisions, not TANUVAS state eligibility.",
+          "claims": ["qualification", "duration", "eligibility", "entranceExams", "regulation"]
+        },
+        {
+          "id": "tanuvas-public-genesis",
+          "name": "TANUVAS About the University: State Government Act",
+          "url": "https://www.tanuvas.ac.in/about.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read establishment on 20 September 1989 through Tamil Nadu State Government Act 42 of 1989 and named constituent units. Used for public-university status, not a campus-recognition certificate.",
+          "claims": ["publicStatus", "institutionOffering"]
+        },
+        {
+          "id": "namakkal-constituent",
+          "name": "VCRI Namakkal: Genesis and Growth",
+          "url": "https://www.tanuvas.ac.in/nkl_intro.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read constituent-unit status since 1989 and college education/research/outreach mandate. Faculty headcounts and promotional outcomes are not reproduced.",
+          "claims": ["publicStatus", "institutionOffering", "careerRoutes"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["tanuvas-ug-2026", "namakkal-bvsc-ssr"],
+        "curriculum": ["namakkal-pathology-teaching", "namakkal-bvsc-ssr", "vci-msve-2016"],
+        "eligibility": ["tanuvas-ug-2026", "vci-counselling-2026"],
+        "duration": ["tanuvas-ug-2026", "vci-counselling-2026"],
+        "practicalTraining": ["namakkal-bvsc-ssr", "namakkal-teaching-hospital", "namakkal-pathology-teaching", "vci-msve-2016"],
+        "entranceExams": ["tanuvas-ug-2026", "vci-counselling-2026"],
+        "institutionOffering": ["namakkal-bvsc-ssr", "tanuvas-ug-2026", "namakkal-constituent", "tanuvas-public-genesis"],
+        "careerRoutes": ["namakkal-constituent", "namakkal-teaching-hospital", "namakkal-bvsc-ssr"]
+      },
+      "fields": {
+        "overview": "B.V.Sc. & A.H. combines veterinary medicine with livestock production, disease prevention, food/public health and animal husbandry. At Namakkal, verified teaching includes pathology, clinical hospital work and livestock/poultry farm experience. Students train across species and production settings before a compulsory supervised internship.",
+        "eligibility": "For TANUVAS 2026-27 state academic admission, study Physics, Chemistry and Biology or Botany plus Zoology and satisfy state nativity/schooling rules. Biology and combined Physics/Chemistry minima are 60% for OC/BC/BCM, 55% for MBC/DNC and pass for SC/SCA/ST; the specified aggregate minima are 70/65/60/pass respectively. Be at least 17 by 31 December 2026 and check upper-age, attempt and board rules. The separate VCI all-India route requires qualified NEET 2026 and Physics, Chemistry, Biology/Biotechnology and English under its own bulletin.",
+        "duration": "Five and a half years: four and a half years of coursework followed by a compulsory one-year internship. This supersedes the older university page's five-year/six-month-internship description for this example.",
+        "subjects": [
+          "Veterinary anatomy, physiology, biochemistry and livestock production management",
+          "Veterinary microbiology and pathology; animal genetics, breeding and nutrition",
+          "Pharmacology/toxicology, parasitology, veterinary public health and epidemiology",
+          "Livestock products technology and veterinary/animal-husbandry extension",
+          "Veterinary medicine, surgery/radiology, gynaecology and obstetrics",
+          "Veterinary clinical practices and livestock farm practices in the adopted professional-year structure"
+        ],
+        "skills": [
+          "Handling animals and recording histories and clinical observations under supervision",
+          "Connecting pathology, laboratory findings and clinical reasoning",
+          "Maintaining farm, nutrition and preventive-health records",
+          "Communicating with owners and farmers about care and production decisions",
+          "Following welfare, infection-control, documentation and professional responsibilities"
+        ],
+        "fitGuidance": "Choose this route for sustained interest in animal health that includes livestock, poultry and public-health responsibilities as well as companion animals. Observe a teaching clinic and farm if possible. You need patience with owners, disciplined science study and willingness to learn supervised procedures, including work with sick animals and biological material.",
+        "reconsiderGuidance": "Think carefully if you want only casual contact with pets or want to avoid clinical procedures, dissection/postmortem material, farm conditions or demanding duty schedules. Veterinary education requires repeated assessment and a long practical pathway. Discuss the work and reasonable accommodations with the college before deciding whether the clinical and production responsibilities fit you.",
+        "mathematicsRequirement": "Mathematics is not named as a compulsory subject in the reviewed TANUVAS BVSc academic combination. Quantitative confidence still matters for units, weights, treatment calculations under supervision, nutrition and interpreting laboratory results. Keeping arithmetic, ratios and data-handling skills strong is useful even with a PCB school route.",
+        "biologyRequirement": "Biology or the specified Botany-and-Zoology combination is required for the reviewed TANUVAS academic route. The VCI all-India bulletin separately permits its stated Biology/Biotechnology combination with other required subjects. These rules cannot be interchanged: check the intended quota, regular/additional-subject and board provisions before selecting school subjects.",
+        "practicalTraining": "Namakkal's programme report describes UG livestock-farm teaching and hands-on dairy, feed and poultry units. Its pathology department explicitly teaches BVSc under MSVE-2016 with practical manuals, tissue/lesion and microscopy resources. The teaching hospital provides clinical training through medicine, surgery, reproductive care and laboratory units. The separate twelve-month internship follows coursework and provisional registration under the adopted rules.",
+        "specialisationGuidance": "The bachelor's course is broad veterinary preparation, not an undergraduate specialist licence in pet medicine or poultry. Use clinical and farm placements to identify interests in medicine, surgery, reproduction, pathology, public health or production. M.V.Sc. admission and later specialist/research roles have additional eligibility and selection requirements.",
+        "regulation": "TANUVAS explicitly adopts VCI MSVE-2016 for the BVSc programme. The regulations describe provisional registration before the supervised internship; professional practice then depends on the applicable recognition and veterinary-registration requirements. Verify current college/qualification recognition and the relevant council process instead of assuming that admission, coursework completion or the degree title alone completes registration.",
+        "futureScope": "The training can support clinical veterinary practice after the required registration, livestock/poultry health services, preventive-health and extension work. Government veterinary posts require recruitment; research and academic progression commonly require further qualifications. The sources establish education and training, not a salary, guaranteed public appointment or immediate advanced specialist standing.",
+        "careerOptions": [
+          "Veterinary clinical work after completing the recognised qualification, internship and required registration",
+          "Livestock or poultry health/production and veterinary extension roles subject to employer and registration requirements",
+          "Government veterinary-service recruitment or further research training when the advertised qualifications are met"
+        ],
+        "higherStudies": [
+          "M.V.Sc. in a chosen veterinary clinical, diagnostic, public-health or production discipline after meeting its marks and entrance rules",
+          "Relevant veterinary postgraduate diploma or subsequent Ph.D. route with the required preceding qualifications; neither is automatic on BVSc completion"
+        ],
+        "alternatives": [
+          "B.F.Sc. for aquatic production, resource and health study; it does not replace veterinary registration",
+          "B.Sc. Agriculture or an animal-science/zoology route for different production or biological interests, without assuming equivalence to BVSc"
+        ],
+        "entranceExams": [
+          "TANUVAS 2026-27 state quota: qualifying-examination merit with normalization and counselling under the university prospectus.",
+          "VCI 15% all-India quota 2026-27: qualified NEET (UG) 2026 merit followed by separate VCI online counselling and its own eligibility rules."
+        ],
+        "admissionProcess": [
+          "Identify the TANUVAS state or VCI all-India route and check that route's subjects, age, marks, citizenship/nativity and documentation rules.",
+          "For state admission, submit the TANUVAS application and follow its normalized merit/counselling process; for VCI, qualify NEET and register/fill choices through VCI separately.",
+          "Complete original-document verification and reporting to the allotted college, and retain the cohort's curriculum, internship and registration instructions."
+        ],
+        "collegesOffering": [
+          "Veterinary College and Research Institute, Namakkal, TANUVAS: verified public constituent B.V.Sc. & A.H. teaching example."
+        ],
+        "schoolPathway": {
+          "afterClass10": [
+            "Plan Physics, Chemistry and Biology, retaining English, if veterinary education and the VCI route are possible goals.",
+            "Arrange a supervised clinic/farm observation and discuss handling, welfare, infection control and the realities of treating sick animals."
+          ],
+          "class11And12Subjects": [
+            "For the reviewed TANUVAS academic route use Physics, Chemistry and Biology or the accepted Botany/Zoology combination; retain English and check separate VCI conditions for all-India entry."
+          ],
+          "afterClass12Routes": [
+            "Apply through an eligible TANUVAS state merit route or qualified NEET plus VCI counselling, treating their applications and rules as separate."
+          ]
+        },
+        "counselorPrompts": [
+          "Am I applying through TANUVAS state merit or the separate NEET-based VCI quota?",
+          "How do my board, subject status, category marks and nativity meet that route's rules?",
+          "How will Namakkal supervise my animal handling, clinical procedures and farm work?",
+          "What support and accommodations are available for the required clinical and field duties?",
+          "Which provisional-registration and internship steps must my cohort complete?",
+          "Does my preferred veterinary career require an M.V.Sc. or another selection after registration?"
+        ],
+        "faqs": [
+          {"question":"What is the exact professional degree reviewed here?","answer":"It is Bachelor of Veterinary Science and Animal Husbandry, B.V.Sc. & A.H., at TANUVAS's constituent Veterinary College and Research Institute, Namakkal."},
+          {"question":"Is the course five years or five and a half years?","answer":"The 2026-27 prospectus and VCI bulletin specify five and a half years, including a one-year internship. The older five-year web description is not used."},
+          {"question":"Does every TANUVAS BVSc applicant enter through NEET?","answer":"The checked state route uses qualifying marks and normalization. The separate VCI 15% all-India route requires qualified NEET (UG) 2026 merit."},
+          {"question":"Which school subjects support the reviewed state route?","answer":"The academic route specifies Physics, Chemistry and Biology or Botany plus Zoology. Category marks, board rules, age and nativity must also be satisfied."},
+          {"question":"Can I transfer the VCI Biotechnology option to state admission?","answer":"Do not assume so. The VCI bulletin and TANUVAS prospectus have different subject wording and quota rules; verify the exact route in writing."},
+          {"question":"Is Class XII Mathematics compulsory for this BVSc example?","answer":"It is not a compulsory subject in the checked TANUVAS academic combination, although calculations, units, ratios and data interpretation remain important in training."},
+          {"question":"Does training cover more than companion animals?","answer":"Yes. The programme includes livestock production, nutrition, public health and farm practices, and Namakkal documents livestock and poultry teaching facilities."},
+          {"question":"What college-specific pathology evidence was checked?","answer":"Namakkal's department explicitly teaches BVSc pathology under MSVE-2016 and describes practical manuals, microscopy, lesion materials and postmortem/diagnostic work."},
+          {"question":"What clinical exposure does Namakkal describe?","answer":"Its teaching hospital provides UG/PG training across medicine, surgery/radiology, reproductive care and clinical laboratory units. Individual case exposure is not guaranteed by a service statistic."},
+          {"question":"When does the compulsory internship occur?","answer":"It follows completion of coursework. The adopted regulations describe provisional veterinary registration before a supervised twelve-calendar-month internship."},
+          {"question":"Does admission itself authorise veterinary practice?","answer":"No. Complete the recognised qualification and internship and satisfy the applicable veterinary-registration process before undertaking professional practice."},
+          {"question":"Can I specialise in poultry or clinical medicine later?","answer":"M.V.Sc. programmes provide further study in production, clinical and diagnostic disciplines. Their accepted degree, marks, entrance and counselling conditions apply separately."}
+        ]
+      }
+    },
+    {
+      "courseId": "mvsc-poultry-science",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-26",
+      "reviewedAt": "2026-10-26",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "TANUVAS VCRI Namakkal M.V.Sc. Poultry Science example; cycle-specific admission rules unverified",
+      "evidenceScope": "Exact M.V.Sc. (Poultry Science) taught by the Poultry Science department of public constituent VCRI Namakkal. This is not universal national guidance. Official department, degree-catalogue, college and general admissions pages were read on 26 October 2026; the undated admissions page establishes the qualifying veterinary degree and a general entrance/counselling route, not a verified 2025-26 or 2026-27 rule set. The exact 2025-26 PG prospectus remains unavailable as a retrievable PDF: standard HTTPS GET returned 404, and search-reader text could not be matched to an accessible PDF. Historical undergraduate-pattern marks, examination format and selection formula are therefore not published as verified rules. Current-cycle thresholds, examination details, dates and seats still need the cycle's official notice. This access gap does not establish programme closure. The departmental M.V.Sc. course list and the 2019-20-era programme self-study support poultry-specific teaching and research; historical facilities are not guaranteed current project access. M.Tech. Poultry Technology, PG diplomas and the bachelor's poultry-technology degree remain separate qualifications. The 2026-27 PG rules were not verified.",
+      "institution": {
+        "name": "Department of Poultry Science, Veterinary College and Research Institute, Namakkal, TANUVAS",
+        "programmeSourceId": "namakkal-poultry-department",
+        "publicStatusEvidence": "The Namakkal college introduction identifies it as a constituent unit of TANUVAS, whose own genesis page identifies Tamil Nadu State Government Act 42 of 1989. The department explicitly describes its M.V.Sc. teaching, and the programme-level self-study has a separate M.V.Sc. Poultry Science section. The general university PG list is not the sole offering evidence.",
+        "publicStatusSource": "tanuvas-state-act",
+        "scope": "Named public veterinary teaching department; general admissions information is supported, while cycle-specific rules remain unverified."
+      },
+      "missingEvidence": [],
+      "researchNotes": [
+        "On 26 October 2026, normal HTTPS GET outside the restricted network sandbox returned 404 for the recorded 2025-26 prospectus URL, its bare form and the search-indexed query variant ending ?_=+20260207115518. Other indexed uppercase-PGA and April-query variants also failed through the web reader. No accessible exact official replacement or authentic matching PDF was recovered; TLS validation was preserved.",
+        "The web reader exposed a 46-page cached text extraction at the February-query variant, including the historical eligibility and examination sections, but PDF-page rendering returned Cache miss and direct GET returned 404. This is a research lead, not successful retrieval or authentication of a matching PDF. The original citation and attempted URLs are retained only in researchHistory, outside sourcesChecked and every claimEvidence mapping.",
+        "The undated ce_pgad.php page was independently read under Admission Process, Counselling procedure, MVSc Degree Programmes and Veterinary & Animal Sciences doctoral eligibility. Its generic eligibility paragraph refers to a master's degree and is ambiguous for M.V.Sc. undergraduate marks. Neither that paragraph nor M.Tech./diploma provisions are used to invent M.V.Sc. marks, relaxations, test format, degree/entrance weighting or current-cycle rules.",
+        "Published admission claims now use only the general page's recognised veterinary-degree requirement, common PG entrance/ICAR channels and rank-based counselling with available discipline/campus choice. Numerical historical thresholds, question count/duration and a qualifying-degree-plus-entrance selection formula have been removed from all public fields and FAQs. Current-cycle details require a dated official notice.",
+        "The 2019-20-era programme self-study is used for historical programme delivery, research support and poultry-specific facilities, not current staff/seat capacity or a current accreditation result. Generic repeated clinical-training prose in that report is not turned into poultry-specialist practical content.",
+        "The school pathway is long-term guidance through a recognised veterinary bachelor's, not direct M.V.Sc. eligibility after Class XII or a claim about a particular undergraduate cycle's school subjects. Skills and career directions are cautious inferences from the named poultry courses and research facilities, not placement or professional-licence evidence."
+      ],
+      "researchHistory": [
+        {
+          "id": "tanuvas-pg-prospectus-2025",
+          "name": "TANUVAS Postgraduate Prospectus 2025-26: unavailable historical research citation",
+          "url": "https://adm.tanuvas.ac.in/pga/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf?_=20251119142418",
+          "sourceType": "official-pdf",
+          "recordedInspectionAt": "2026-10-23",
+          "recheckedAt": "2026-10-26",
+          "disposition": "Research history only; excluded from active supporting sources and claim mappings.",
+          "previousResearch": "The earlier record reported a 46-page prospectus and inspection of printed pp.1-2, 5-6, 8-10 and 12. That reported inspection is preserved as history, not fresh verification of the document or its rules.",
+          "accessAttempts": [
+            {
+              "url": "https://adm.tanuvas.ac.in/pga/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf?_=20251119142418",
+              "result": "Standard HTTPS GET: HTTP 404."
+            },
+            {
+              "url": "https://adm.tanuvas.ac.in/pga/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf",
+              "result": "Standard HTTPS GET: HTTP 404."
+            },
+            {
+              "url": "https://adm.tanuvas.ac.in/pga/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf?_=+20260207115518",
+              "result": "Web reader returned cached text labelled 46 pages; PDF screenshots failed with Cache miss; standard HTTPS GET: HTTP 404. No matching PDF recovered."
+            },
+            {
+              "url": "https://adm.tanuvas.ac.in/PGA/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf?_=20260103154123",
+              "result": "Web reader fetch: HTTP 404."
+            },
+            {
+              "url": "https://adm.tanuvas.ac.in/pga/Instrcutions/TANUVAS%20PG%20Prospectus%20-%202025-26.pdf?_=+20260416143104",
+              "result": "Web reader fetch: HTTP 404."
+            }
+          ],
+          "unresolved": "Authentic exact 2025-26 PDF retrieval remains blocked. The numerical undergraduate-pattern rules, examination format and selection formula are not supported by the surviving general page. No 2026-27 PG prospectus, application window or Namakkal seat matrix was verified, and no closure is inferred."
+        }
+      ],
+      "sourcesChecked": [
+        {
+          "id": "namakkal-poultry-department",
+          "name": "VCRI Namakkal Department of Poultry Science: M.V.Sc. courses",
+          "url": "https://tanuvas.ac.in/vcri_nkl_poultry.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-26",
+          "scope": "Independently read department history/objectives, the M.V.Sc. Courses Offered subsection (PSC 602-609 and LPM 608, each with practical credits) and Infrastructure. These establish poultry feeding, layer/broiler production, breeder/flock health/hatchery work, other poultry species, products, economics and physiology, plus listed housing, hatchery and egg/feed-analysis resources. The laboratory is labelled UG; individual PG project access is not inferred. UG, Ph.D., diploma and faculty-training lists are not M.V.Sc. requirements. Standard HTTPS GET: 200.",
+          "claims": ["qualification", "curriculum", "practicalTraining", "institutionOffering", "careerRoutes"]
+        },
+        {
+          "id": "namakkal-poultry-ssr",
+          "name": "VCRI Namakkal self-study: M.V.Sc. Poultry Science, printed pp.95-101",
+          "url": "https://tanuvas.ac.in/pdf/ssr/4_nkl.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-26",
+          "scope": "Independently read the M.V.Sc. Poultry Science section, printed pp.95-96: poultry PG research and eggshell/internal-egg, hatchery and feed/mycotoxin equipment; p.98: poultry sheds, hatcheries and feed-analysis resources; p.99: core/minor planning, advisory supervision and research log books. This is 2019-20-era delivery/facility evidence, not a current capacity or accreditation claim. Generic clinical-training prose on p.98 is not used as specialist poultry practical evidence. Standard HTTPS GET: 200, application/pdf, 4726521 bytes.",
+          "claims": ["qualification", "institutionOffering", "practicalTraining", "researchTraining", "careerRoutes"]
+        },
+        {
+          "id": "tanuvas-pg-duration",
+          "name": "TANUVAS Controller of Examinations: PG degree catalogue",
+          "url": "https://www.tanuvas.ac.in/ce_pg.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-26",
+          "scope": "Independently read the M.V.Sc. Degree Programmes (2 year) heading with Poultry Science in row 6, the separate M.Tech. Poultry Technology row and the Ph.D. Poultry Science row. The final note explicitly leaves discipline/campus seats to the respective academic-year prospectus. Supports qualification, listed duration and doctoral-study option, not current seats or admission dates. Standard HTTPS GET: 200.",
+          "claims": ["qualification", "duration", "higherStudies"]
+        },
+        {
+          "id": "tanuvas-pg-admission-page",
+          "name": "TANUVAS postgraduate admissions and progression information",
+          "url": "https://www.tanuvas.ac.in/ce_pgad.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-26",
+          "scope": "Independently read the undated Admission Process section (common PG entrance for the Tamil Nadu channel, separate ICAR channel and vacancy-based other-state consideration), Counselling procedure (rank, total marks/reservation and discipline/campus availability), MVSc Degree Programmes (TANUVAS BVSc/BVSc & AH or recognised equivalent from VCI-recognised colleges) and Veterinary & Animal Sciences doctoral eligibility (veterinary bachelor's plus concerned-field master's). The generic marks paragraph refers to a master's degree; it is not evidence of M.V.Sc. undergraduate thresholds or relaxations. The page does not establish examination format, a qualifying-degree/entrance weighting formula or a dated 2025-26/2026-27 rule set. Standard HTTPS GET: 200.",
+          "claims": ["eligibility", "entranceExams", "admissionProcess", "higherStudies"]
+        },
+        {
+          "id": "tanuvas-state-act",
+          "name": "TANUVAS university genesis under State Government Act",
+          "url": "https://www.tanuvas.ac.in/about.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-26",
+          "scope": "Independently read Genesis and Growth: establishment through Tamil Nadu State Government Act 42 of 1989. Used for public university ownership, not individual course content or current admissions. Standard HTTPS GET: 200.",
+          "claims": ["publicStatus"]
+        },
+        {
+          "id": "namakkal-public-college",
+          "name": "VCRI Namakkal constituent-college introduction",
+          "url": "https://www.tanuvas.ac.in/nkl_intro.php",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-26",
+          "scope": "Independently read Genesis and Growth: Namakkal became a constituent unit of TANUVAS in 1989; read the education, research and outreach mandate. Connects the named poultry department to the public teaching college, without treating listed faculty figures as current programme capacity. Standard HTTPS GET: 200.",
+          "claims": ["publicStatus", "institutionOffering"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["namakkal-poultry-department", "namakkal-poultry-ssr", "tanuvas-pg-duration"],
+        "curriculum": ["namakkal-poultry-department"],
+        "eligibility": ["tanuvas-pg-admission-page"],
+        "duration": ["tanuvas-pg-duration"],
+        "practicalTraining": ["namakkal-poultry-department", "namakkal-poultry-ssr"],
+        "entranceExams": ["tanuvas-pg-admission-page"],
+        "admissionProcess": ["tanuvas-pg-admission-page"],
+        "institutionOffering": ["namakkal-poultry-department", "namakkal-poultry-ssr", "namakkal-public-college"],
+        "publicStatus": ["tanuvas-state-act", "namakkal-public-college"],
+        "careerRoutes": ["namakkal-poultry-department", "namakkal-poultry-ssr"],
+        "higherStudies": ["tanuvas-pg-duration", "tanuvas-pg-admission-page"],
+        "schoolPathway": ["tanuvas-pg-admission-page"]
+      },
+      "fields": {
+        "overview": "M.V.Sc. Poultry Science is advanced veterinary study of poultry nutrition, production, breeding-stock/hatchery systems, flock health, products and enterprise decisions. Namakkal's department combines poultry courses carrying practical credits with supervised postgraduate research. It builds on veterinary training rather than serving as a first degree in poultry farming.",
+        "eligibility": "TANUVAS's undated PG admissions page, read on 26 October 2026, states that M.V.Sc. applicants must hold TANUVAS BVSc/BVSc & AH or a qualification recognised as equivalent, and must have completed the degree at a VCI-recognised college. This is a postgraduate route following veterinary study. Before applying, obtain the intended cycle's official requirements for marks, category, nativity/quota and documents, and check that your degree meets the university's equivalence rules.",
+        "duration": "TANUVAS lists M.V.Sc. Poultry Science within its two-year master's programmes. Research planning and the approved academic requirements affect completion; no automatic early exit is established.",
+        "subjects": [
+          "PSC 602 Poultry nutrition and feeding",
+          "PSC 603 Commercial layer production and PSC 604 Commercial broiler production",
+          "PSC 605 Breeder stock, flock health and hatchery management",
+          "PSC 606 Management of poultry other than chicken",
+          "PSC 607 Poultry products technology and marketing",
+          "PSC 608 Poultry economics, projects and marketing",
+          "PSC 609 Physiology of poultry production and LPM 608 Poultry farm/hatchery management"
+        ],
+        "skills": [
+          "Interpreting poultry feeding, flock performance and hatchery records",
+          "Comparing layer, broiler and breeder-management decisions",
+          "Evaluating egg/feed-quality observations against a research question",
+          "Planning supervised poultry studies and maintaining research log books",
+          "Explaining biosecurity, production and economic findings to farm or industry teams"
+        ],
+        "fitGuidance": "Consider this master's after veterinary training if you want sustained work on flock systems, production data and research rather than only individual-patient care. A strong project interest might connect feeding with egg quality, hatchability or production efficiency. Discuss the actual research question and farm/laboratory access with potential supervisors.",
+        "reconsiderGuidance": "Reconsider if you seek a short poultry-business course, direct admission after school or entry from an unrelated life-science bachelor's. This M.V.Sc. example requires veterinary qualifications and includes scientific and quantitative research work. Assess your willingness to follow farm biosecurity, maintain repeated observations and work within production and welfare constraints.",
+        "mathematicsRequirement": "School Mathematics is not the immediate M.V.Sc. qualifying credential; the relevant gate is the recognised veterinary bachelor's and its marks/selection rules. Quantitative work still includes feed and production comparisons, flock records, economics and research interpretation. Strengthen statistics and spreadsheet accuracy during BVSc rather than treating poultry specialisation as calculation-free.",
+        "biologyRequirement": "The M.V.Sc. entry section on TANUVAS's general PG admissions page requires BVSc/BVSc & AH or a recognised equivalent from a VCI-recognised college. It does not establish a general biology, Zoology or agriculture bachelor's as a substitute. The poultry course list builds on veterinary study through nutrition, physiology, production and flock health. School students must first check the entry requirements of a recognised veterinary undergraduate route.",
+        "practicalTraining": "Namakkal's published M.V.Sc. list assigns practical credits to poultry feeding, production, hatchery, product and economics courses. Its 2019-20-era programme self-study records poultry housing, hatcheries, egg/eggshell-quality and feed/mycotoxin resources, advisory planning and research log books. The department page also lists housing and hatchery infrastructure, but labels its analysis laboratory UG. Confirm present PG project access, birds, assays and permissions rather than assuming every listed resource is available to a new student.",
+        "specialisationGuidance": "Within Poultry Science, compare nutrition, layer/broiler production, breeder/hatchery work, alternative poultry species and products/economics before choosing a research project. Topic availability depends on supervisors, facilities and approvals. Do not confuse M.V.Sc. Poultry Science with TANUVAS's separately listed M.Tech. Poultry Technology or a commercial-production diploma.",
+        "regulation": "TANUVAS's M.V.Sc. entry section requires the specified veterinary degree or recognised equivalent from a VCI-recognised college. The university's programme pages establish an academic master's, not a new national specialist licence or guaranteed professional designation. Check any registration, qualification recognition and recruitment requirements for the intended veterinary or research role; programme admission alone does not establish those permissions.",
+        "futureScope": "Poultry production, hatchery systems, feed/product quality, technical advisory work and supervised research are plausible directions aligned with the checked teaching. The master's does not guarantee a management position, independent consultancy business or academic appointment. A relevant Ph.D., recruitment examination, experience or other prescribed credential may be needed for the next step.",
+        "careerOptions": [
+          "Poultry-production, breeder or hatchery technical/veterinary work, subject to experience, employer selection and required registration",
+          "Feed, egg/product-quality or poultry-industry technical-support and research project roles matching the acquired laboratory skills",
+          "Research/academic progression after meeting the further degree and recruitment requirements of the particular post"
+        ],
+        "higherStudies": [
+          "Ph.D. in Poultry Science where a recognised veterinary bachelor's and relevant master's meet the university's admission rules",
+          "Related advanced veterinary/animal-science research or targeted professional training where the exact M.V.Sc. is accepted and the topic is supported"
+        ],
+        "alternatives": [
+          "M.V.Sc. Animal Nutrition or Livestock Production Management for a broader feed or livestock-production focus, with separate discipline admission",
+          "M.Tech. Poultry Technology for its distinct technology curriculum and accepted prior degree; no automatic equivalence to M.V.Sc. is asserted",
+          "A verified commercial-poultry diploma/short training for a narrower skills goal, without treating it as a veterinary master's"
+        ],
+        "entranceExams": [
+          "TANUVAS's undated general PG admissions page describes a common PG entrance route for the Tamil Nadu channel and counselling by rank, with reservation and available discipline/campus choice. It does not establish question count, duration, subject distribution or a qualifying-degree/entrance weighting formula.",
+          "The same page describes a separate ICAR channel and vacancy-based consideration of other-state applicants. Confirm the intended cycle's quota eligibility, examination, registration, dates and counselling rules from its own official notice; no 2026-27 PG rule set was verified."
+        ],
+        "admissionProcess": [
+          "Identify the intended admission cycle and channel. Check the general page's veterinary-degree/VCI-college requirement, then obtain the cycle's official marks, category, nativity/quota, document and application rules before submitting an application.",
+          "The general TANUVAS page describes a common PG entrance and counselling by rank with reservation; follow the intended cycle's official examination, merit and counselling notices. A qualifying-degree/entrance weighting formula is not verified here.",
+          "The general counselling section allows M.V.Sc. discipline/campus choice from those available then. Verify Poultry Science seats at Namakkal for the intended cycle and discuss supervision; the course catalogue leaves campus/discipline seats to each year's prospectus."
+        ],
+        "collegesOffering": [
+          "Department of Poultry Science, Veterinary College and Research Institute, Namakkal, TANUVAS: verified public constituent M.V.Sc. Poultry Science teaching and research example."
+        ],
+        "schoolPathway": {
+          "afterClass10": [
+            "Plan a recognised veterinary undergraduate route first. Check that route's official school-subject and admission requirements; TANUVAS's M.V.Sc. entry requirement is a veterinary degree, not a school poultry qualification.",
+            "Observe a supervised poultry/veterinary setting and ask about flock records, hatchery hygiene and animal welfare before choosing this long-term specialisation."
+          ],
+          "class11And12Subjects": [
+            "Choose the subjects required by the intended BVSc admission route; this master's does not admit directly on Class XII Biology or a school poultry subject."
+          ],
+          "afterClass12Routes": [
+            "Complete TANUVAS BVSc/BVSc & AH or a recognised equivalent from a VCI-recognised college, develop poultry and research interests, then verify the intended M.V.Sc. cycle's entry and selection requirements."
+          ]
+        },
+        "counselorPrompts": [
+          "Is my veterinary degree accepted, and where can I verify the intended cycle's marks and category rules?",
+          "Which admission cycle and quota can allot Poultry Science at Namakkal?",
+          "Where is the official syllabus and examination pattern for the admission cycle I plan to enter?",
+          "Which supervisor can support my feeding, egg-quality or hatchery research question?",
+          "What flock, laboratory access, welfare approvals and biosecurity training will my project need?",
+          "Does my intended industry or academic role require experience, a Ph.D. or further recruitment tests?"
+        ],
+        "faqs": [
+          {"question":"Is this M.V.Sc. the same as M.Tech. Poultry Technology?","answer":"TANUVAS lists M.V.Sc. Poultry Science and M.Tech. Poultry Technology as separate awards. This review concerns the veterinary master's; verify each programme's own entry rules."},
+          {"question":"Can I enter this master's directly after Class XII?","answer":"The general TANUVAS M.V.Sc. entry section requires BVSc/BVSc & AH or a recognised equivalent from a VCI-recognised college. It establishes no direct Class XII route."},
+          {"question":"Can a general biology bachelor's replace BVSc here?","answer":"The general M.V.Sc. entry section specifies a veterinary degree or recognised equivalent from a VCI-recognised college. It does not establish substitution by a general biology bachelor's."},
+          {"question":"How long is the TANUVAS M.V.Sc. route?","answer":"The university catalogue lists two years for its M.V.Sc. programmes, including Poultry Science. Completion depends on the approved academic and research requirements."},
+          {"question":"Are the 2025-26 and current PG admission rules verified?","answer":"The exact 2025-26 prospectus still returns 404, and no authentic matching PDF was recovered. The official general pages were read on 26 October 2026, but they do not establish a dated 2026-27 PG rule set or application window."},
+          {"question":"Which undergraduate marks and category rules apply?","answer":"Those numerical M.V.Sc. rules remain unverified here. The general page's marks paragraph refers to a master's degree, so obtain the intended cycle's official undergraduate-pattern thresholds and category provisions from TANUVAS."},
+          {"question":"What entrance-test details are actually supported?","answer":"The general admissions page establishes a common PG entrance route. Question count, duration, subject distribution and the degree/entrance selection formula require the intended cycle's official notice and are not verified here."},
+          {"question":"What poultry courses are specifically verified?","answer":"The department lists nutrition, commercial layers/broilers, breeder/flock health/hatcheries, other poultry species, products, economics and production physiology with practical credits."},
+          {"question":"Does the department teach poultry species beyond chicken?","answer":"Its M.V.Sc. list includes management of poultry other than chicken, and the department describes alternative-species facilities. Actual project allocation requires confirmation."},
+          {"question":"What poultry laboratory resources support practical study?","answer":"The 2019-20-era programme self-study records egg/eggshell-quality and feed/mycotoxin-analysis resources, poultry housing and hatcheries. The department also lists infrastructure; confirm current PG project access."},
+          {"question":"Does qualifying the entrance guarantee Namakkal and my topic?","answer":"The general counselling page permits discipline and campus choice from those available at counselling. It does not guarantee Namakkal seats; confirm the cycle's seat matrix and discuss project supervision separately."},
+          {"question":"Can this lead towards a Poultry Science Ph.D.?","answer":"TANUVAS lists Poultry Science doctoral study and relevant-master's eligibility. Admission, research supervision and later academic recruitment remain separate selections."}
+        ]
+      }
+    },
+    {
+      "courseId": "b-sc-food-nutrition-and-dietetics",
+      "status": "research-in-progress",
+      "attemptedAt": "2026-10-23",
+      "researchHistory": [
+        {
+          "url": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf",
+          "recheckedAt": "2026-10-26",
+          "disposition": "Normal TLS validation reports an expired certificate. The related agricultural framework was not established as evidence for this exact non-honours award and is excluded from its public supporting sources and claims."
+        },
+        {
+          "url": "https://www.icar.gov.in/index.php/en/guidelines-circulars-notifications-education-division",
+          "recheckedAt": "2026-10-26",
+          "disposition": "Normal TLS validation reports an expired certificate. General agricultural guidance does not establish this exact non-honours award's eligibility, duration or accreditation; retained as research history only."
+        }
+      ],
+      "evidenceScope": "Exact-title B.Sc. Food Nutrition and Dietetics research, not universal national guidance. The official Mangalore University syllabus establishes the named undergraduate curriculum, and an individual affiliated private college explicitly describes its three-year teaching route. The public-campus curriculum actually inspected at MPUAT is B.Sc. (Hons.) Food Nutrition and Dietetics; the public TNAU admission list also names an honours award. These are recorded as distinct titles, not silently substituted for the assigned non-honours record. A public awarding university or syllabus does not establish that the university campus itself teaches this exact qualification.",
+      "sourcesChecked": [
+        {
+          "id": "mangalore-exact-fnd-syllabus",
+          "name": "Mangalore University B.Sc. Food Nutrition and Dietetics syllabus, 2024-25",
+          "url": "https://www.mangaloreuniversity.ac.in/upload/2025/ACC/UG/science/BScFND-syllabus-I-IV.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the 26-page university PDF's B.Sc. Food Nutrition and Dietetics title and programme outcomes, including physical/biological sciences, preservation, nutrition problems and communication. This is a university syllabus for semesters I-IV, not proof of an individual public teaching campus, full-award duration or a complete clinical internship.",
+          "claims": ["qualification", "universityCurriculum", "careerPreparation", "publicTeachingProviderNotEstablished"]
+        },
+        {
+          "id": "shree-devi-exact-fnd",
+          "name": "Shree Devi College of Hotel Management: B.Sc. Food Nutrition and Dietetics",
+          "url": "https://hm.sdc.ac.in/courses/b-sc-food-nutrition-and-dietetics/",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read three-year/six-semester exact-title B.Sc., PCB pre-university eligibility and Mangalore University affiliation. The page identifies Shree Devi Education Trust. Its affiliation to a public university is not treated as evidence of public-college ownership or as Mangalore University's own campus programme.",
+          "claims": ["qualification", "privateProviderExample", "privateProviderEligibility", "privateProviderDuration"]
+        },
+        {
+          "id": "mpuat-fnd-curriculum",
+          "name": "MPUAT College of Community and Applied Sciences: B.Sc. (Hons.) Food Nutrition and Dietetics syllabus 2018-19",
+          "url": "https://www.ccasmpuat.ac.in/images/editorFiles/Syllabus%202018%20Food%20Nutrition%20and%20Dietetics.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Followed the college syllabus index to the actual 67-page PDF. Read honours cover, semesters I-VIII on pp.1-4 and first biochemistry practicals on p.5, including food tests/chromatography and protein/fat estimation. Scheme includes therapeutic/community nutrition, food analysis, counselling, project and final in-plant/RAWE. This is a four-year honours programme, not a verified non-honours substitute or a current 2026 clinical-practice entitlement.",
+          "claims": ["relatedHonoursQualification", "relatedHonoursCurriculum", "relatedHonoursPracticals", "relatedHonoursDuration"]
+        },
+        {
+          "id": "mpuat-fnd-admissions",
+          "name": "MPUAT CCAS admissions: FND honours entry",
+          "url": "https://www.ccasmpuat.ac.in/index.php?id=4&type=DP",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the row explicitly labelled B.Sc. (FND) honours, describing 50% at 10+2 with Science Maths/Bio/Agriculture and a joint entrance route or as otherwise prescribed. Undated wording and postal-prospectus instructions are not promoted as a 2026 admission schedule or as eligibility for the exact non-honours record.",
+          "claims": ["relatedHonoursEligibility", "relatedHonoursEntrance", "titleDifference"]
+        },
+        {
+          "id": "mpuat-college-programmes",
+          "name": "MPUAT CCAS: About the college and undergraduate structure",
+          "url": "https://www.ccasmpuat.ac.in/index.php?id=111&type=DP",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-23",
+          "scope": "Read the named Udaipur college, undergraduate programme description and 3+1 structure with hands-on specialisation/Student READY. Its shortened prose title is not used to remove the explicit honours designation on the actual syllabus and admissions table.",
+          "claims": ["relatedPublicCampusProgramme", "titleAmbiguity", "relatedPracticalTraining"]
+        },
+        {
+          "id": "tnau-fnd-honours-2026",
+          "name": "TNAU Undergraduate Information Brochure 2026-27: Food, Nutrition and Dietetics entry",
+          "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Independently read printed pp.2-3 and 6 for four-year B.Sc. (Hons.) Food, Nutrition and Dietetics at constituent CSC&RI Madurai, and p.16 Category IB subjects. The introductory abbreviated B.Sc. wording on p.1 does not override the formal honours course tables. No non-honours equivalence is claimed.",
+          "claims": ["relatedPublicHonoursOffering", "titleDifference", "relatedHonoursEligibility"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["mangalore-exact-fnd-syllabus", "shree-devi-exact-fnd"],
+        "curriculum": ["mangalore-exact-fnd-syllabus"],
+        "relatedHonoursCurriculum": ["mpuat-fnd-curriculum"],
+        "privateProviderEligibility": ["shree-devi-exact-fnd"],
+        "privateProviderDuration": ["shree-devi-exact-fnd"],
+        "titleDifference": ["mpuat-fnd-curriculum", "mpuat-fnd-admissions", "tnau-fnd-honours-2026"]
+      },
+      "missingEvidence": [
+        "An individually verified public teaching institution offering the exact non-honours B.Sc. Food Nutrition and Dietetics award remains unestablished. Mangalore University's official syllabus and its private affiliate prove an exact-title course, but not an on-campus public teaching provider.",
+        "For that exact public offering, obtain its own full curriculum/practicals and applicable admission document covering accepted school subjects, qualifying marks, entrance/merit route and full-award duration. The private provider's PCB/three-year rules and MPUAT/TNAU honours rules cannot be combined into a fictional public programme.",
+        "Any claimed clinical dietitian registration, mandatory clinical placement or professional practice entitlement needs separate current authoritative evidence for the exact qualification and cohort. The checked academic titles and curriculum outcomes do not establish those entitlements."
+      ],
+      "verifiedFindings": {
+        "exactTitleEvidence": "Mangalore University publishes a B.Sc. Food Nutrition and Dietetics syllabus, and Shree Devi College explicitly describes teaching a three-year/six-semester course with PCB entry. That college is not promoted as a public provider merely because Mangalore University awards the degree.",
+        "relatedPublicProgramme": "The MPUAT syllabus actually read is explicitly B.Sc. (Hons.) Food Nutrition and Dietetics with eight semesters. TNAU's 2026 formal course table also specifies honours at CSC&RI Madurai. Neither source is relabelled to complete this non-honours record.",
+        "curriculumDistinction": "MPUAT's inspected honours scheme contains biochemistry, cookery, processing, food microbiology, human/therapeutic/community nutrition, food analysis, nutritional assessment, counselling and in-plant/RAWE work. These are findings about that named honours curriculum, not a pasted curriculum for the assigned course.",
+        "guidanceWhileResearchContinues": "Ask the intended college to provide the exact award wording, ownership/constituent status, complete cohort syllabus and supervised placement arrangements. Compare nutrition science, food-service and clinical goals separately and check the qualification accepted by the intended postgraduate course or employer.",
+        "counselorQuestions": [
+          "Will the degree certificate say B.Sc. Food Nutrition and Dietetics or B.Sc. (Hons.), and which official document confirms it?",
+          "Is the teaching institution publicly owned, or is it a private affiliate of a public university?",
+          "Which official cohort syllabus specifies food-analysis, counselling and supervised clinical or community work?",
+          "What school subjects and selection route apply to this exact campus and award?",
+          "What current authority confirms any professional registration or clinical role being advertised?"
+        ]
+      }
+    }
+  ]
+}

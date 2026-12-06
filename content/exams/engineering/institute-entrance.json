@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/institute-entrance.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "institute-entrance",
+    "name": "Institute Entrance",
+    "fullName": "Institute-specific Entrance or Admission Process",
+    "authority": {
+      "name": "Official authority for Institute Entrance",
+      "officialWebsite": "https://cbsecareerguidance.in/"
+    },
+    "category": "general",
+    "level": "Course-dependent",
+    "scope": "mixed",
+    "examType": [
+      "general",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://cbsecareerguidance.in/",
+    "overview": "Institute Entrance is a generic route for colleges or universities that run their own admission test, interview, portfolio review, counselling or merit-list process.",
+    "eligibility": "Eligibility depends on the course and institution. Students must confirm subjects, marks, age, portfolio, interview and document rules from the official admission page.",
+    "mode": "Varies by institution",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Course-specific aptitude",
+      "Subject knowledge",
+      "General awareness",
+      "Interview or portfolio where applicable",
+      "Official admission instructions"
+    ],
+    "examPattern": "The pattern may be an aptitude test, subject test, interview, counselling process, studio test, portfolio review or merit list depending on the institution.",
+    "admissionOptions": [
+      "University-specific undergraduate admissions",
+      "Institute-specific postgraduate admissions",
+      "Design, management, law, media or technical institute selection routes",
+      "Merit list, counselling, interview or portfolio-based admissions"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Individual colleges",
+      "Private universities",
+      "Autonomous institutes",
+      "Course-specific admission cells"
+    ],
+    "relatedCareers": [],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility depends on the course and institution. Students must confirm subjects, marks, age, portfolio, interview and document rules from the official admission page.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current Institute Entrance notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for Institute Entrance, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for Institute Entrance are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the Institute Entrance route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official Institute Entrance notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Varies by institution",
+      "stages": [
+        "Institute Entrance examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Course-specific aptitude",
+          "note": "See the current official Institute Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Subject knowledge",
+          "note": "See the current official Institute Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General awareness",
+          "note": "See the current official Institute Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Interview or portfolio where applicable",
+          "note": "See the current official Institute Entrance pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Official admission instructions",
+          "note": "See the current official Institute Entrance pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The pattern may be an aptitude test, subject test, interview, counselling process, studio test, portfolio review or merit list depending on the institution.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for Institute Entrance to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Course-specific aptitude",
+        "topics": [
+          "Use the current official Institute Entrance syllabus for the exact topics under Course-specific aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-institute-entrance"
+      },
+      {
+        "subject": "Subject knowledge",
+        "topics": [
+          "Use the current official Institute Entrance syllabus for the exact topics under Subject knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-institute-entrance"
+      },
+      {
+        "subject": "General awareness",
+        "topics": [
+          "Use the current official Institute Entrance syllabus for the exact topics under General awareness."
+        ],
+        "officialSyllabusSourceRef": "official-institute-entrance"
+      },
+      {
+        "subject": "Interview or portfolio where applicable",
+        "topics": [
+          "Use the current official Institute Entrance syllabus for the exact topics under Interview or portfolio where applicable."
+        ],
+        "officialSyllabusSourceRef": "official-institute-entrance"
+      },
+      {
+        "subject": "Official admission instructions",
+        "topics": [
+          "Use the current official Institute Entrance syllabus for the exact topics under Official admission instructions."
+        ],
+        "officialSyllabusSourceRef": "official-institute-entrance"
+      }
+    ],
+    "selectionProcess": [
+      "Institute Entrance application and eligibility verification through the official process.",
+      "Institute Entrance assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "University-specific undergraduate admissions",
+        "Institute-specific postgraduate admissions",
+        "Design, management, law, media or technical institute selection routes",
+        "Merit list, counselling, interview or portfolio-based admissions"
+      ],
+      "institutionsOrServices": [
+        "Individual colleges",
+        "Private universities",
+        "Autonomous institutes",
+        "Course-specific admission cells"
+      ],
+      "nextStepAfterResult": "After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in Institute Entrance depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed Institute Entrance mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated Institute Entrance pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official Institute Entrance website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CUET",
+      "CUET PG",
+      "CUSAT CAT",
+      "Institute Specific",
+      "Institute Specific Admissions",
+      "Manipal MET"
+    ],
+    "sources": [
+      {
+        "id": "official-institute-entrance",
+        "label": "Official Institute Entrance page",
+        "name": "Official Institute Entrance page",
+        "url": "https://cbsecareerguidance.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for Institute Entrance; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "institute-entrance-purpose",
+        "question": "What is Institute Entrance used for?",
+        "answer": "Institute Entrance is a generic route for colleges or universities that run their own admission test, interview, portfolio review, counselling or merit-list process.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-authority",
+        "question": "Who conducts or governs Institute Entrance?",
+        "answer": "Official authority for Institute Entrance is the official authority recorded for Institute Entrance. Use https://cbsecareerguidance.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-eligibility",
+        "question": "Who is eligible for Institute Entrance?",
+        "answer": "Eligibility depends on the course and institution. Students must confirm subjects, marks, age, portfolio, interview and document rules from the official admission page. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-subjects",
+        "question": "Which subjects are required for Institute Entrance?",
+        "answer": "No universal subject list is published in this stable profile because Institute Entrance subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-age-attempts",
+        "question": "Is there an age limit or attempt limit for Institute Entrance?",
+        "answer": "Check the current Institute Entrance notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Institute Entrance, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-mode",
+        "question": "What is the mode of Institute Entrance?",
+        "answer": "Varies by institution The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-pattern",
+        "question": "What is the exam pattern of Institute Entrance?",
+        "answer": "The pattern may be an aptitude test, subject test, interview, counselling process, studio test, portfolio review or merit list depending on the institution. The assessment or selection stages recorded here are Institute Entrance examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-syllabus",
+        "question": "What is the syllabus for Institute Entrance?",
+        "answer": "The stable syllabus framework currently records Course-specific aptitude, Subject knowledge, General awareness, Interview or portfolio where applicable, Official admission instructions. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-negative-marking",
+        "question": "Does Institute Entrance have negative marking?",
+        "answer": "The pattern may be an aptitude test, subject test, interview, counselling process, studio test, portfolio review or merit list depending on the institution. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-selection",
+        "question": "What happens after the Institute Entrance exam or assessment?",
+        "answer": "Institute Entrance application and eligibility verification through the official process. Institute Entrance assessment according to the official pattern. Download admit card and follow exam-day instructions. After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-outcomes",
+        "question": "Which courses, posts or outcomes are available through Institute Entrance?",
+        "answer": "University-specific undergraduate admissions; Institute-specific postgraduate admissions; Design, management, law, media or technical institute selection routes; Merit list, counselling, interview or portfolio-based admissions Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-accepted-by",
+        "question": "Which institutions or services accept Institute Entrance?",
+        "answer": "Individual colleges, Private universities, Autonomous institutes, Course-specific admission cells are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-preparation",
+        "question": "How should I prepare for Institute Entrance?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-after-result",
+        "question": "What should I do after the Institute Entrance result?",
+        "answer": "After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-alternatives",
+        "question": "What are alternatives or related exams to Institute Entrance?",
+        "answer": "Related exams in the same broad category include CUET, CUET PG, CUSAT CAT, Institute Specific, Institute Specific Admissions.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-application-process",
+        "question": "How do I apply for Institute Entrance?",
+        "answer": "The recorded application route for Institute Entrance is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-application-documents",
+        "question": "Which documents are required for the Institute Entrance application?",
+        "answer": "The exact document and upload-specification list for Institute Entrance belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://cbsecareerguidance.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-application-correction",
+        "question": "Can I correct my Institute Entrance application after submitting it?",
+        "answer": "A correction facility for Institute Entrance, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://cbsecareerguidance.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-result-score-rank",
+        "question": "How are the Institute Entrance result, score or rank used?",
+        "answer": "After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-counselling",
+        "question": "Is counselling or another selection stage required after Institute Entrance?",
+        "answer": "After the Institute Entrance result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-exam-day",
+        "question": "What should I carry on the Institute Entrance exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for Institute Entrance are current-cycle rules. Follow the current admit card and official exam-day instructions at https://cbsecareerguidance.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-dates-fees",
+        "question": "Where should I check the latest Institute Entrance dates and fees?",
+        "answer": "Use https://cbsecareerguidance.in/ for the latest Institute Entrance notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-eligibility-check",
+        "question": "How can I confirm that I am eligible for Institute Entrance?",
+        "answer": "Eligibility depends on the course and institution. Students must confirm subjects, marks, age, portfolio, interview and document rules from the official admission page. Check the current Institute Entrance notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Institute Entrance, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-language-calculator",
+        "question": "Which languages and calculator rules apply to Institute Entrance?",
+        "answer": "Language availability is not treated as universal in the stable Institute Entrance profile. Follow the current official exam-day instructions for Institute Entrance to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      },
+      {
+        "id": "institute-entrance-preparation-resources",
+        "question": "Which official preparation resources should I use for Institute Entrance?",
+        "answer": "For Institute Entrance, the stable profile recommends: Check the official Institute Entrance website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-institute-entrance"
+        ]
+      }
+    ],
+    "metaDescription": "Institute Entrance: Institute Entrance is a generic route for colleges or universities that run their own admission test, interview, portfolio review,...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

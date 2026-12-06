@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/ethical-hacking.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/emerging-careers/ethical-hacking.json",
+    "targetRole": "emerging-careers career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "ethical-hacking",
+    "name": "Ethical Hacking",
+    "icon": "🔐",
+    "description": "Cybersecurity, penetration testing, digital forensics and security careers.",
+    "file": "ethical-hacking.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

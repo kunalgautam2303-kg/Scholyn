@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/institutions/evidence.schema.json",
+  "title": "Scholyn Institution Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "institutionId", "evidence"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "institutionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "url", "sourceType", "accessedAt"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": ["institution", "regulator", "government", "university", "admission-portal", "fee-document"]
+          },
+          "accessedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "claimDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/medical/neet-ug.json",
+    "targetRole": "medical exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "neet-ug",
+    "name": "NEET UG",
+    "fullName": "National Eligibility cum Entrance Test Undergraduate",
+    "authority": {
+      "name": "Official authority for NEET UG",
+      "officialWebsite": "https://neet.nta.nic.in/"
+    },
+    "category": "medicine",
+    "level": "Undergraduate",
+    "scope": "national",
+    "examType": [
+      "medicine",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://neet.nta.nic.in/",
+    "overview": "NEET UG is the common national entrance examination for undergraduate medical education, including MBBS, BDS and other notified medical courses in participating institutions. AIIMS MBBS admission is also through NEET UG; there is no separate AIIMS MBBS entrance exam.",
+    "eligibility": "Students must have passed or be appearing in Class 12 with Physics, Chemistry, Biology/Biotechnology and English, and must satisfy the age and qualifying-mark criteria in the latest official notification.",
+    "mode": "Offline pen-and-paper objective test",
+    "frequency": "Usually once a year",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Botany",
+      "Zoology",
+      "NCERT Class 11 topics",
+      "NCERT Class 12 topics"
+    ],
+    "examPattern": "NEET UG is an offline MCQ-based examination covering Physics, Chemistry, Botany and Zoology. Negative marking applies according to the official scheme in the latest information bulletin.",
+    "admissionOptions": [
+      "MBBS admission in AIIMS, government medical colleges, central universities and participating private/deemed universities",
+      "BDS admission in dental colleges",
+      "AYUSH courses such as BAMS, BHMS, BUMS and BSMS where included in counselling rules",
+      "Veterinary or allied medical programs where the relevant authority accepts NEET UG",
+      "Seat allotment through MCC, state counselling or institution counselling based on NEET rank and category"
+    ],
+    "applicationProcess": [
+      "Register for NEET UG on the official NTA portal.",
+      "Complete the application form with category, academic and document details.",
+      "Download admit card when released.",
+      "Appear for the examination and obtain a qualifying score or rank.",
+      "Participate in MCC, state or institution counselling for seat allotment."
+    ],
+    "preparationTips": [
+      "Complete NCERT Biology thoroughly with multiple revisions.",
+      "Practice Physics numerical problems daily.",
+      "Revise Chemistry through NCERT theory plus question practice.",
+      "Solve previous years' NEET papers and full-length mock tests.",
+      "Analyze mistakes after each test and revise short notes frequently."
+    ],
+    "acceptedBy": [
+      "AIIMS campuses",
+      "Government medical colleges",
+      "Dental colleges",
+      "Central universities",
+      "Participating private and deemed universities"
+    ],
+    "relatedCareers": [
+      "Doctor (MBBS)",
+      "Dentist",
+      "Physiotherapist",
+      "Nurse",
+      "Pharmacist",
+      "Occupational Therapist",
+      "Nutritionist",
+      "Public Health Specialist",
+      "Radiographer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Students must have passed or be appearing in Class 12 with Physics, Chemistry, Biology/Biotechnology and English, and must satisfy the age and qualifying-mark criteria in the latest official notification.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current NEET UG notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for NEET UG, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for NEET UG are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the NEET UG route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official NEET UG notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Offline pen-and-paper objective test",
+      "stages": [
+        "NEET UG examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official NEET UG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official NEET UG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Botany",
+          "note": "See the current official NEET UG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Zoology",
+          "note": "See the current official NEET UG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "NCERT Class 11 topics",
+          "note": "See the current official NEET UG pattern for question count, marks and section rules."
+        },
+        {
+          "name": "NCERT Class 12 topics",
+          "note": "See the current official NEET UG pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "NEET UG is an offline MCQ-based examination covering Physics, Chemistry, Botany and Zoology. Negative marking applies according to the official scheme in the latest information bulletin.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for NEET UG to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official NEET UG syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-neet-ug"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official NEET UG syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-neet-ug"
+      },
+      {
+        "subject": "Botany",
+        "topics": [
+          "Use the current official NEET UG syllabus for the exact topics under Botany."
+        ],
+        "officialSyllabusSourceRef": "official-neet-ug"
+      },
+      {
+        "subject": "Zoology",
+        "topics": [
+          "Use the current official NEET UG syllabus for the exact topics under Zoology."
+        ],
+        "officialSyllabusSourceRef": "official-neet-ug"
+      },
+      {
+        "subject": "NCERT Class 11 topics",
+        "topics": [
+          "Use the current official NEET UG syllabus for the exact topics under NCERT Class 11 topics."
+        ],
+        "officialSyllabusSourceRef": "official-neet-ug"
+      },
+      {
+        "subject": "NCERT Class 12 topics",
+        "topics": [
+          "Use the current official NEET UG syllabus for the exact topics under NCERT Class 12 topics."
+        ],
+        "officialSyllabusSourceRef": "official-neet-ug"
+      }
+    ],
+    "selectionProcess": [
+      "NEET UG application and eligibility verification through the official process.",
+      "NEET UG assessment according to the official pattern.",
+      "Participate in MCC, state or institution counselling for seat allotment.",
+      "After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MBBS admission in AIIMS, government medical colleges, central universities and participating private/deemed universities",
+        "BDS admission in dental colleges",
+        "AYUSH courses such as BAMS, BHMS, BUMS and BSMS where included in counselling rules",
+        "Veterinary or allied medical programs where the relevant authority accepts NEET UG",
+        "Seat allotment through MCC, state counselling or institution counselling based on NEET rank and category"
+      ],
+      "institutionsOrServices": [
+        "AIIMS campuses",
+        "Government medical colleges",
+        "Dental colleges",
+        "Central universities",
+        "Participating private and deemed universities"
+      ],
+      "nextStepAfterResult": "After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in NEET UG depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Complete NCERT Biology thoroughly with multiple revisions.",
+        "Practice Physics numerical problems daily.",
+        "Revise Chemistry through NCERT theory plus question practice.",
+        "Solve previous years' NEET papers and full-length mock tests.",
+        "Analyze mistakes after each test and revise short notes frequently."
+      ],
+      "mockTestStrategy": [
+        "Use timed NEET UG mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated NEET UG pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official NEET UG website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AIAPGET",
+      "AIIMS B.Sc Nursing",
+      "AIIMS Exams",
+      "AIIMS M.Sc Nursing",
+      "DNB PDCET",
+      "FMGE"
+    ],
+    "sources": [
+      {
+        "id": "official-neet-ug",
+        "label": "Official NEET UG page",
+        "name": "Official NEET UG page",
+        "url": "https://neet.nta.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for NEET UG; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "neet-ug-purpose",
+        "question": "What is NEET UG used for?",
+        "answer": "NEET UG is the common national entrance examination for undergraduate medical education, including MBBS, BDS and other notified medical courses in participating institutions. AIIMS MBBS admission is also through NEET UG; there is no separate AIIMS MBBS entrance exam.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-authority",
+        "question": "Who conducts or governs NEET UG?",
+        "answer": "Official authority for NEET UG is the official authority recorded for NEET UG. Use https://neet.nta.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-eligibility",
+        "question": "Who is eligible for NEET UG?",
+        "answer": "Students must have passed or be appearing in Class 12 with Physics, Chemistry, Biology/Biotechnology and English, and must satisfy the age and qualifying-mark criteria in the latest official notification. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-subjects",
+        "question": "Which subjects are required for NEET UG?",
+        "answer": "No universal subject list is published in this stable profile because NEET UG subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-age-attempts",
+        "question": "Is there an age limit or attempt limit for NEET UG?",
+        "answer": "Check the current NEET UG notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NEET UG, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-mode",
+        "question": "What is the mode of NEET UG?",
+        "answer": "Offline pen-and-paper objective test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-pattern",
+        "question": "What is the exam pattern of NEET UG?",
+        "answer": "NEET UG is an offline MCQ-based examination covering Physics, Chemistry, Botany and Zoology. Negative marking applies according to the official scheme in the latest information bulletin. The assessment or selection stages recorded here are NEET UG examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-syllabus",
+        "question": "What is the syllabus for NEET UG?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Botany, Zoology, NCERT Class 11 topics. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-negative-marking",
+        "question": "Does NEET UG have negative marking?",
+        "answer": "NEET UG is an offline MCQ-based examination covering Physics, Chemistry, Botany and Zoology. Negative marking applies according to the official scheme in the latest information bulletin. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-selection",
+        "question": "What happens after the NEET UG exam or assessment?",
+        "answer": "NEET UG application and eligibility verification through the official process. NEET UG assessment according to the official pattern. Participate in MCC, state or institution counselling for seat allotment. After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-outcomes",
+        "question": "Which courses, posts or outcomes are available through NEET UG?",
+        "answer": "MBBS admission in AIIMS, government medical colleges, central universities and participating private/deemed universities; BDS admission in dental colleges; AYUSH courses such as BAMS, BHMS, BUMS and BSMS where included in counselling rules; Veterinary or allied medical programs where the relevant authority accepts NEET UG Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-accepted-by",
+        "question": "Which institutions or services accept NEET UG?",
+        "answer": "AIIMS campuses, Government medical colleges, Dental colleges, Central universities, Participating private and deemed universities are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-preparation",
+        "question": "How should I prepare for NEET UG?",
+        "answer": "Complete NCERT Biology thoroughly with multiple revisions. Practice Physics numerical problems daily. Revise Chemistry through NCERT theory plus question practice. Solve previous years' NEET papers and full-length mock tests. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-after-result",
+        "question": "What should I do after the NEET UG result?",
+        "answer": "After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-alternatives",
+        "question": "What are alternatives or related exams to NEET UG?",
+        "answer": "Related exams in the same broad category include AIAPGET, AIIMS B.Sc Nursing, AIIMS Exams, AIIMS M.Sc Nursing, DNB PDCET.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-application-process",
+        "question": "How do I apply for NEET UG?",
+        "answer": "The recorded application route for NEET UG is: Register for NEET UG on the official NTA portal; Complete the application form with category, academic and document details; Download admit card when released; Appear for the examination and obtain a qualifying score or rank; Participate in MCC, state or institution counselling for seat allotment.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-application-documents",
+        "question": "Which documents are required for the NEET UG application?",
+        "answer": "The exact document and upload-specification list for NEET UG belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://neet.nta.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-application-correction",
+        "question": "Can I correct my NEET UG application after submitting it?",
+        "answer": "A correction facility for NEET UG, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://neet.nta.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-result-score-rank",
+        "question": "How are the NEET UG result, score or rank used?",
+        "answer": "After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-counselling",
+        "question": "Is counselling or another selection stage required after NEET UG?",
+        "answer": "After the NEET UG result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-exam-day",
+        "question": "What should I carry on the NEET UG exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for NEET UG are current-cycle rules. Follow the current admit card and official exam-day instructions at https://neet.nta.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-dates-fees",
+        "question": "Where should I check the latest NEET UG dates and fees?",
+        "answer": "Use https://neet.nta.nic.in/ for the latest NEET UG notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-eligibility-check",
+        "question": "How can I confirm that I am eligible for NEET UG?",
+        "answer": "Students must have passed or be appearing in Class 12 with Physics, Chemistry, Biology/Biotechnology and English, and must satisfy the age and qualifying-mark criteria in the latest official notification. Check the current NEET UG notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NEET UG, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-language-calculator",
+        "question": "Which languages and calculator rules apply to NEET UG?",
+        "answer": "Language availability is not treated as universal in the stable NEET UG profile. Follow the current official exam-day instructions for NEET UG to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      },
+      {
+        "id": "neet-ug-preparation-resources",
+        "question": "Which official preparation resources should I use for NEET UG?",
+        "answer": "For NEET UG, the stable profile recommends: Check the official NEET UG website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-neet-ug"
+        ]
+      }
+    ],
+    "metaDescription": "NEET UG: NEET UG is the common national entrance examination for undergraduate medical education, including MBBS, BDS and other notified medical courses in...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": "NEET (UG) 2026",
+      "currentCycleStatus": "result-declared",
+      "placeholderCount": 11,
+      "faqCount": 25,
+      "status": "source-limited-cycle-verified"
+    }
+  }
+}

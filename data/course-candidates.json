@@ -1,0 +1,437 @@
+{
+  "meta": {
+    "status": "internal-review-candidates",
+    "schemaVersion": 1,
+    "generatedAt": "2026-08-13T00:00:00.000Z",
+    "generatedBy": "scripts/build-course-candidate-registry.mjs",
+    "source": "data/generated/institutions/universities.json",
+    "sourceInstitutionCount": 15683,
+    "candidateCount": 4385,
+    "publicationPolicy": "Course candidates never create public pages. A course must be moved into data/courses.json only after eligibility, duration, curriculum, admissions, fees, outcomes, FAQs and current primary sources are complete.",
+    "extractionPolicy": "Candidates are derived only from explicit programme/course fields in curated institution records. Generic streams, institution types and unsupported labels are rejected.",
+    "storage": "sharded-json",
+    "shardCount": 5,
+    "shardSize": 1000,
+    "approvedPublicCourseCount": 229,
+    "promotedCandidateCount": 76,
+    "promotionRule": "Exact normalized course name/alias matches are removed from the internal candidate queue after an approved public profile exists."
+  },
+  "storage": "sharded-json",
+  "candidateCount": 4385,
+  "shardCount": 5,
+  "shardSize": 1000,
+  "shards": [
+    {
+      "file": "data/course-candidates/candidates-001.json",
+      "count": 1000,
+      "firstId": "bachelor-of-medicine-bachelor-of-surgery-mbbs",
+      "lastId": "bachelor-of-medical-radiology-and-imaging-technology"
+    },
+    {
+      "file": "data/course-candidates/candidates-002.json",
+      "count": 1000,
+      "firstId": "bachelor-of-medicine",
+      "lastId": "diploma-in-sikh-theology"
+    },
+    {
+      "file": "data/course-candidates/candidates-003.json",
+      "count": 1000,
+      "firstId": "diploma-in-small-and-family-business-management",
+      "lastId": "mcom-e-commerce"
+    },
+    {
+      "file": "data/course-candidates/candidates-004.json",
+      "count": 1000,
+      "firstId": "mcom-gold-medalist",
+      "lastId": "research-and-doctor-of-philosophy"
+    },
+    {
+      "file": "data/course-candidates/candidates-005.json",
+      "count": 385,
+      "firstId": "three-year-bachelor-of-laws",
+      "lastId": "postgraduate-m-a-msc-mcom-m-p-e-s-and-ll-m"
+    }
+  ],
+  "promotions": [
+    {
+      "candidateId": "bachelor-of-business-administration-bba",
+      "candidateName": "Bachelor of Business Administration (BBA)",
+      "courseId": "bachelor-of-business-administration-bba"
+    },
+    {
+      "candidateId": "bachelor-of-commerce-honours",
+      "candidateName": "Bachelor of Commerce (honours)",
+      "courseId": "bachelor-of-commerce-honours"
+    },
+    {
+      "candidateId": "bachelor-of-design-b-des",
+      "candidateName": "Bachelor of Design (b.des)",
+      "courseId": "bachelor-of-design-b-des"
+    },
+    {
+      "candidateId": "bachelor-of-fisheries-science-b-f-sc",
+      "candidateName": "Bachelor of Fisheries Science (b.f.sc.)",
+      "courseId": "bachelor-of-fisheries-science-b-f-sc"
+    },
+    {
+      "candidateId": "bachelor-of-management-studies-bms",
+      "candidateName": "Bachelor of Management Studies (bms)",
+      "courseId": "bachelor-of-management-studies-bms"
+    },
+    {
+      "candidateId": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+      "candidateName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "courseId": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs"
+    },
+    {
+      "candidateId": "bachelor-of-optometry",
+      "candidateName": "Bachelor of Optometry",
+      "courseId": "bachelor-of-optometry"
+    },
+    {
+      "candidateId": "bachelor-of-physical-education-b-p-ed",
+      "candidateName": "Bachelor of Physical Education (b.p.ed.)",
+      "courseId": "bachelor-of-physical-education-b-p-ed"
+    },
+    {
+      "candidateId": "bachelor-of-physiotherapy-bpt",
+      "candidateName": "Bachelor of Physiotherapy (bpt)",
+      "courseId": "bachelor-of-physiotherapy-bpt"
+    },
+    {
+      "candidateId": "bachelor-of-architecture",
+      "candidateName": "Bachelor of Architecture",
+      "courseId": "barch"
+    },
+    {
+      "candidateId": "bachelor-of-architecture-barch",
+      "candidateName": "Bachelor of Architecture (BArch)",
+      "courseId": "barch"
+    },
+    {
+      "candidateId": "barch",
+      "candidateName": "BArch",
+      "courseId": "barch"
+    },
+    {
+      "candidateId": "bachelor-of-computer-applications",
+      "candidateName": "BACHELOR OF Computer Applications",
+      "courseId": "bca"
+    },
+    {
+      "candidateId": "bachelor-of-computer-applications-bca",
+      "candidateName": "Bachelor of Computer Applications (BCA)",
+      "courseId": "bca"
+    },
+    {
+      "candidateId": "bca",
+      "candidateName": "BCA",
+      "courseId": "bca"
+    },
+    {
+      "candidateId": "bachelor-of-dental-surgery",
+      "candidateName": "Bachelor of Dental Surgery",
+      "courseId": "bds"
+    },
+    {
+      "candidateId": "bachelor-of-dental-surgery-bds",
+      "candidateName": "Bachelor of Dental Surgery (BDS)",
+      "courseId": "bds"
+    },
+    {
+      "candidateId": "bds",
+      "candidateName": "BDS",
+      "courseId": "bds"
+    },
+    {
+      "candidateId": "bachelor-of-education",
+      "candidateName": "Bachelor of Education",
+      "courseId": "bed"
+    },
+    {
+      "candidateId": "bachelor-of-education-b-ed",
+      "candidateName": "Bachelor of Education (b.ed.)",
+      "courseId": "bed"
+    },
+    {
+      "candidateId": "bachelor-of-pharmacy",
+      "candidateName": "Bachelor of Pharmacy",
+      "courseId": "bpharm"
+    },
+    {
+      "candidateId": "bachelor-of-pharmacy-b-pharm",
+      "candidateName": "Bachelor of Pharmacy (B. Pharm)",
+      "courseId": "bpharm"
+    },
+    {
+      "candidateId": "bsc-computer-science",
+      "candidateName": "BSc (computer Science)",
+      "courseId": "bsc-computer-science"
+    },
+    {
+      "candidateId": "bachelor-of-science-in-nursing",
+      "candidateName": "Bachelor of Science in Nursing",
+      "courseId": "bsc-nursing"
+    },
+    {
+      "candidateId": "bsc-nursing",
+      "candidateName": "BSc. Nursing",
+      "courseId": "bsc-nursing"
+    },
+    {
+      "candidateId": "btech-in-aeronautical-engineering",
+      "candidateName": "BTech in Aeronautical Engineering",
+      "courseId": "btech-in-aeronautical-engineering"
+    },
+    {
+      "candidateId": "btech-in-artificial-intelligence-and-data-science",
+      "candidateName": "BTech in Artificial Intelligence and Data Science",
+      "courseId": "btech-in-artificial-intelligence-and-data-science"
+    },
+    {
+      "candidateId": "btech-in-civil-engineering",
+      "candidateName": "BTech in Civil Engineering",
+      "courseId": "btech-in-civil-engineering"
+    },
+    {
+      "candidateId": "btech-in-computer-engineering",
+      "candidateName": "BTech in Computer Engineering",
+      "courseId": "btech-in-computer-engineering"
+    },
+    {
+      "candidateId": "btech-in-computer-science-and-business-systems",
+      "candidateName": "BTech in Computer Science and Business Systems",
+      "courseId": "btech-in-computer-science-and-business-systems"
+    },
+    {
+      "candidateId": "btech-in-computer-science-and-engineering",
+      "candidateName": "BTech in Computer Science and Engineering",
+      "courseId": "btech-in-computer-science-and-engineering"
+    },
+    {
+      "candidateId": "btech-in-electrical-and-electronics-engineering",
+      "candidateName": "BTech in Electrical and Electronics Engineering",
+      "courseId": "btech-in-electrical-and-electronics-engineering"
+    },
+    {
+      "candidateId": "btech-in-electrical-engineering",
+      "candidateName": "BTech in Electrical Engineering",
+      "courseId": "btech-in-electrical-engineering"
+    },
+    {
+      "candidateId": "btech-in-electronics-and-communication-engineering",
+      "candidateName": "BTech in Electronics & Communication Engineering",
+      "courseId": "btech-in-electronics-and-communication-engineering"
+    },
+    {
+      "candidateId": "btech-in-electronics-and-computer-engineering",
+      "candidateName": "BTech in Electronics and Computer Engineering",
+      "courseId": "btech-in-electronics-and-computer-engineering"
+    },
+    {
+      "candidateId": "btech-in-electronics-engineering",
+      "candidateName": "BTech in Electronics Engineering",
+      "courseId": "btech-in-electronics-engineering"
+    },
+    {
+      "candidateId": "btech-in-food-technology",
+      "candidateName": "BTech in Food Technology",
+      "courseId": "btech-in-food-technology"
+    },
+    {
+      "candidateId": "btech-in-information-technology",
+      "candidateName": "BTech in Information Technology",
+      "courseId": "btech-in-information-technology"
+    },
+    {
+      "candidateId": "btech-in-mechanical-engineering",
+      "candidateName": "BTech in Mechanical Engineering",
+      "courseId": "btech-in-mechanical-engineering"
+    },
+    {
+      "candidateId": "btech-in-robotics-and-automation",
+      "candidateName": "BTech in Robotics & Automation",
+      "courseId": "btech-in-robotics-and-automation"
+    },
+    {
+      "candidateId": "diploma-in-food-production",
+      "candidateName": "Diploma in Food Production",
+      "courseId": "diploma-in-food-production"
+    },
+    {
+      "candidateId": "ba-llb",
+      "candidateName": "BA LLB",
+      "courseId": "integrated-law-5-year"
+    },
+    {
+      "candidateId": "bba-llb",
+      "candidateName": "BBA LLB",
+      "courseId": "integrated-law-5-year"
+    },
+    {
+      "candidateId": "bcom-llb",
+      "candidateName": "BCom LLB",
+      "courseId": "integrated-law-5-year"
+    },
+    {
+      "candidateId": "llb-3-year",
+      "candidateName": "LLB (3 Year)",
+      "courseId": "llb-3-year"
+    },
+    {
+      "candidateId": "master-of-commerce-m-com",
+      "candidateName": "Master of Commerce (m.com_.)",
+      "courseId": "master-of-commerce-m-com"
+    },
+    {
+      "candidateId": "master-of-education-m-ed",
+      "candidateName": "Master of Education (m.ed.)",
+      "courseId": "master-of-education-m-ed"
+    },
+    {
+      "candidateId": "master-of-physical-education-m-p-ed",
+      "candidateName": "Master of Physical Education (m.p.ed.)",
+      "courseId": "master-of-physical-education-m-p-ed"
+    },
+    {
+      "candidateId": "md-anaesthesiology",
+      "candidateName": "MD(Anaesthesiology)",
+      "courseId": "md-anaesthesiology"
+    },
+    {
+      "candidateId": "md-anatomy",
+      "candidateName": "MD (anatomy)",
+      "courseId": "md-anatomy"
+    },
+    {
+      "candidateId": "md-biochemistry",
+      "candidateName": "MD (biochemistry)",
+      "courseId": "md-biochemistry"
+    },
+    {
+      "candidateId": "md-community-medicine",
+      "candidateName": "MD (community Medicine)",
+      "courseId": "md-community-medicine"
+    },
+    {
+      "candidateId": "md-dermatology-venereology-and-leprosy",
+      "candidateName": "MD (dermatology, Venereology and Leprosy)",
+      "courseId": "md-dermatology-venereology-and-leprosy"
+    },
+    {
+      "candidateId": "md-emergency-medicine",
+      "candidateName": "MD (emergency Medicine)",
+      "courseId": "md-emergency-medicine"
+    },
+    {
+      "candidateId": "md-general-medicine",
+      "candidateName": "MD (general Medicine)",
+      "courseId": "md-general-medicine"
+    },
+    {
+      "candidateId": "md-hospital-administration",
+      "candidateName": "MD (hospital Administration)",
+      "courseId": "md-hospital-administration"
+    },
+    {
+      "candidateId": "md-immuno-haematology-and-blood-transfusion",
+      "candidateName": "MD (immuno Haematology and Blood Transfusion)",
+      "courseId": "md-immuno-haematology-and-blood-transfusion"
+    },
+    {
+      "candidateId": "md-microbiology",
+      "candidateName": "MD (microbiology)",
+      "courseId": "md-microbiology"
+    },
+    {
+      "candidateId": "md-paediatrics",
+      "candidateName": "MD (paediatrics)",
+      "courseId": "md-paediatrics"
+    },
+    {
+      "candidateId": "md-pathology",
+      "candidateName": "MD (pathology)",
+      "courseId": "md-pathology"
+    },
+    {
+      "candidateId": "md-pharmacology",
+      "candidateName": "MD (pharmacology)",
+      "courseId": "md-pharmacology"
+    },
+    {
+      "candidateId": "md-physiology",
+      "candidateName": "MD (physiology)",
+      "courseId": "md-physiology"
+    },
+    {
+      "candidateId": "md-radiation-oncology",
+      "candidateName": "MD (radiation Oncology)",
+      "courseId": "md-radiation-oncology"
+    },
+    {
+      "candidateId": "md-radio-diagnosis",
+      "candidateName": "MD (radio Diagnosis)",
+      "courseId": "md-radio-diagnosis"
+    },
+    {
+      "candidateId": "md-respiratory-medicine",
+      "candidateName": "MD (respiratory Medicine)",
+      "courseId": "md-respiratory-medicine"
+    },
+    {
+      "candidateId": "mds-oral-and-maxillofacial-surgery",
+      "candidateName": "MDS (oral and Maxillofacial Surgery)",
+      "courseId": "mds-oral-and-maxillofacial-surgery"
+    },
+    {
+      "candidateId": "mds-oral-medicine-and-radiology",
+      "candidateName": "MDS (oral Medicine & Radiology)",
+      "courseId": "mds-oral-medicine-and-radiology"
+    },
+    {
+      "candidateId": "mds-orthodontics-and-dentofacial-orthopedics",
+      "candidateName": "MDS (orthodontics & Dentofacial Orthopedics)",
+      "courseId": "mds-orthodontics-and-dentofacial-orthopedics"
+    },
+    {
+      "candidateId": "mds-pediatric-and-preventive-dentistry",
+      "candidateName": "MDS (pediatric & Preventive Dentistry)",
+      "courseId": "mds-pediatric-and-preventive-dentistry"
+    },
+    {
+      "candidateId": "mds-periodontology",
+      "candidateName": "MDS (periodontology)",
+      "courseId": "mds-periodontology"
+    },
+    {
+      "candidateId": "mds-prosthodontics-and-crown-and-bridge",
+      "candidateName": "MDS (prosthodontics and Crown & Bridge)",
+      "courseId": "mds-prosthodontics-and-crown-and-bridge"
+    },
+    {
+      "candidateId": "mds-public-health-dentistry",
+      "candidateName": "MDS (public Health Dentistry)",
+      "courseId": "mds-public-health-dentistry"
+    },
+    {
+      "candidateId": "ms-general-surgery",
+      "candidateName": "MS (general Surgery)",
+      "courseId": "ms-general-surgery"
+    },
+    {
+      "candidateId": "ms-obstetrics-and-gynaecology",
+      "candidateName": "MS (obstetrics and Gynaecology)",
+      "courseId": "ms-obstetrics-and-gynaecology"
+    },
+    {
+      "candidateId": "ms-ophthalmology",
+      "candidateName": "MS (ophthalmology)",
+      "courseId": "ms-ophthalmology"
+    },
+    {
+      "candidateId": "ms-orthopaedics",
+      "candidateName": "MS (orthopaedics)",
+      "courseId": "ms-orthopaedics"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/entrepreneurship.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/entrepreneurship.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "entrepreneurship",
+    "name": "Entrepreneurship",
+    "icon": "🚀",
+    "description": "Startup, venture building, innovation and business creation careers.",
+    "file": "entrepreneurship.json"
+  },
+  "records": [
+    {
+      "id": "startup-founder",
+      "name": "Startup Founder",
+      "overview": "Startup founders identify problems, build products or services, raise resources and create scalable ventures.",
+      "eligibility": "No fixed degree; business, technology, design or domain expertise with entrepreneurial skills helps.",
+      "futureScope": "High potential but high risk; scope across technology, education, health, consumer, services and social enterprise.",
+      "skills": [
+        "Problem solving",
+        "Sales",
+        "Leadership",
+        "Finance",
+        "Product thinking"
+      ]
+    },
+    {
+      "id": "social-entrepreneur",
+      "name": "Social Entrepreneur",
+      "overview": "Social entrepreneurs build sustainable ventures that solve social, education, environment or development problems.",
+      "eligibility": "Any stream with strong problem understanding, field exposure and enterprise skills.",
+      "futureScope": "Growing scope in impact ventures, NGOs, foundations and social innovation ecosystems.",
+      "skills": [
+        "Impact design",
+        "Community work",
+        "Fundraising",
+        "Operations"
+      ]
+    },
+    {
+      "id": "family-business-manager",
+      "name": "Family Business Manager",
+      "overview": "Family business managers modernise, expand and professionally manage existing family-owned businesses.",
+      "eligibility": "Management, commerce, entrepreneurship or relevant domain education helpful.",
+      "futureScope": "Strong scope in SMEs, retail, manufacturing, distribution and service businesses.",
+      "skills": [
+        "Business strategy",
+        "Finance",
+        "People management",
+        "Digital adoption"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Entrepreneurship",
+    "careers": [
+      {
+        "id": "startup-founder",
+        "name": "Startup Founder",
+        "overview": "Startup founders identify problems, build products or services, raise resources and create scalable ventures.",
+        "eligibility": "No fixed degree; business, technology, design or domain expertise with entrepreneurial skills helps.",
+        "futureScope": "High potential but high risk; scope across technology, education, health, consumer, services and social enterprise.",
+        "skills": [
+          "Problem solving",
+          "Sales",
+          "Leadership",
+          "Finance",
+          "Product thinking"
+        ]
+      },
+      {
+        "id": "social-entrepreneur",
+        "name": "Social Entrepreneur",
+        "overview": "Social entrepreneurs build sustainable ventures that solve social, education, environment or development problems.",
+        "eligibility": "Any stream with strong problem understanding, field exposure and enterprise skills.",
+        "futureScope": "Growing scope in impact ventures, NGOs, foundations and social innovation ecosystems.",
+        "skills": [
+          "Impact design",
+          "Community work",
+          "Fundraising",
+          "Operations"
+        ]
+      },
+      {
+        "id": "family-business-manager",
+        "name": "Family Business Manager",
+        "overview": "Family business managers modernise, expand and professionally manage existing family-owned businesses.",
+        "eligibility": "Management, commerce, entrepreneurship or relevant domain education helpful.",
+        "futureScope": "Strong scope in SMEs, retail, manufacturing, distribution and service businesses.",
+        "skills": [
+          "Business strategy",
+          "Finance",
+          "People management",
+          "Digital adoption"
+        ]
+      }
+    ]
+  }
+}

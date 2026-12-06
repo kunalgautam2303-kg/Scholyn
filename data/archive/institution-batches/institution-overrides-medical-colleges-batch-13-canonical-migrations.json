@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "status": "canonical-migration",
+    "category": "nmc-medical-college-canonical-migrations",
+    "lastReviewed": "2026-07-10",
+    "recordCount": 4,
+    "note": "Retires duplicate ABVMU discovery slugs created after the same institutions were already public in medical pack 8. The existing pack-8 IDs remain canonical; these duplicate IDs remain non-public migration markers."
+  },
+  "universities": [
+    {
+      "id": "autonomous-state-medical-college-fatehpur",
+      "name": "Amar Shaheed Jodha Singh Ataiya Thakur Dariyao Singh Medical College, Fatehpur",
+      "indexable": false,
+      "reviewStatus": "superseded",
+      "supersededBy": ["amar-shaheed-jodha-singh-ataiya-thakur-dariyao-singh-medical-college-fatehpur"],
+      "migrationReason": "Duplicate public identity consolidated under the earlier canonical pack-8 slug."
+    },
+    {
+      "id": "autonomous-state-medical-college-ghazipur",
+      "name": "Maharshi Vishwamitra Autonomous State Medical College, Ghazipur",
+      "indexable": false,
+      "reviewStatus": "superseded",
+      "supersededBy": ["maharshi-vishwamitra-autonomous-state-medical-college-ghazipur"],
+      "migrationReason": "Duplicate public identity consolidated under the earlier canonical pack-8 slug."
+    },
+    {
+      "id": "autonomous-state-medical-college-ayodhya",
+      "name": "Rajarshi Dashrath Autonomous State Medical College, Ayodhya",
+      "indexable": false,
+      "reviewStatus": "superseded",
+      "supersededBy": ["rajarshi-dashrath-autonomous-state-medical-college-ayodhya"],
+      "migrationReason": "Duplicate public identity consolidated under the earlier canonical pack-8 slug."
+    },
+    {
+      "id": "autonomous-state-medical-college-jaunpur",
+      "name": "Uma Nath Singh Autonomous State Medical College, Jaunpur",
+      "indexable": false,
+      "reviewStatus": "superseded",
+      "supersededBy": ["uma-nath-singh-autonomous-state-medical-college-jaunpur"],
+      "migrationReason": "Duplicate public identity consolidated under the earlier canonical pack-8 slug."
+    }
+  ]
+}

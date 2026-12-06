@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/viteee.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "viteee",
+    "name": "VITEEE",
+    "fullName": "VIT Engineering Entrance Examination",
+    "authority": {
+      "name": "Official authority for VITEEE",
+      "officialWebsite": "https://viteee.vit.ac.in/"
+    },
+    "category": "engineering",
+    "level": "Undergraduate",
+    "scope": "mixed",
+    "examType": [
+      "engineering",
+      "recruitment"
+    ],
+    "officialWebsite": "https://viteee.vit.ac.in/",
+    "overview": "VIT Engineering Entrance Examination (VITEEE) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by Official authority for VITEEE. It is used for B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable. Recorded accepting institutions or services include Engineering colleges; Technology institutes; Private universities. The selection path includes VITEEE application and eligibility verification through the official process. VITEEE assessment according to the official pattern. Candidates should use the official VITEEE notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Aptitude",
+      "Problem Solving"
+    ],
+    "examPattern": "Objective questions, aptitude-based sections or institute-specific format depending on the exam.",
+    "admissionOptions": [
+      "B.Tech / B.E. programs",
+      "Integrated engineering programs",
+      "Architecture or planning pathways where applicable",
+      "Engineering institute counselling based on rank"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Engineering colleges",
+      "Technology institutes",
+      "Private universities",
+      "Participating state and national institutions"
+    ],
+    "relatedCareers": [
+      "Computer Science Engineer",
+      "Information Technology Engineer",
+      "Artificial Intelligence Engineer",
+      "Data Science Engineer",
+      "Machine Learning Engineer",
+      "Software Engineer",
+      "Mechanical Engineer",
+      "Civil Engineer",
+      "Electrical Engineer",
+      "Electronics Engineer",
+      "Electronics & Communication Engineer",
+      "Robotics Engineer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current VITEEE notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for VITEEE, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for VITEEE are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the VITEEE route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official VITEEE notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "VITEEE examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official VITEEE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official VITEEE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Mathematics",
+          "note": "See the current official VITEEE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Aptitude",
+          "note": "See the current official VITEEE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Problem Solving",
+          "note": "See the current official VITEEE pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Objective questions, aptitude-based sections or institute-specific format depending on the exam.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for VITEEE to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official VITEEE syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-viteee"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official VITEEE syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-viteee"
+      },
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official VITEEE syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-viteee"
+      },
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official VITEEE syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-viteee"
+      },
+      {
+        "subject": "Problem Solving",
+        "topics": [
+          "Use the current official VITEEE syllabus for the exact topics under Problem Solving."
+        ],
+        "officialSyllabusSourceRef": "official-viteee"
+      }
+    ],
+    "selectionProcess": [
+      "VITEEE application and eligibility verification through the official process.",
+      "VITEEE assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "B.Tech / B.E. programs",
+        "Integrated engineering programs",
+        "Architecture or planning pathways where applicable",
+        "Engineering institute counselling based on rank"
+      ],
+      "institutionsOrServices": [
+        "Engineering colleges",
+        "Technology institutes",
+        "Private universities",
+        "Participating state and national institutions"
+      ],
+      "nextStepAfterResult": "After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in VITEEE depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed VITEEE mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated VITEEE pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official VITEEE website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AP EAPCET",
+      "BITSAT",
+      "COMEDK UGET",
+      "GATE for PG",
+      "GUJCET",
+      "ICAR AIEEA"
+    ],
+    "sources": [
+      {
+        "id": "official-viteee",
+        "label": "Official VITEEE page",
+        "name": "Official VITEEE page",
+        "url": "https://viteee.vit.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for VITEEE; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "viteee-purpose",
+        "question": "What is VITEEE used for?",
+        "answer": "VIT Engineering Entrance Examination (VITEEE) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by Official authority for VITEEE. It is used for B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable. Recorded accepting institutions or services include Engineering colleges; Technology institutes; Private universities. The selection path includes VITEEE application and eligibility verification through the official process. VITEEE assessment according to the official pattern. Candidates should use the official VITEEE notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-authority",
+        "question": "Who conducts or governs VITEEE?",
+        "answer": "Official authority for VITEEE is the official authority recorded for VITEEE. Use https://viteee.vit.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-eligibility",
+        "question": "Who is eligible for VITEEE?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-subjects",
+        "question": "Which subjects are required for VITEEE?",
+        "answer": "No universal subject list is published in this stable profile because VITEEE subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-age-attempts",
+        "question": "Is there an age limit or attempt limit for VITEEE?",
+        "answer": "Check the current VITEEE notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for VITEEE, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-mode",
+        "question": "What is the mode of VITEEE?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-pattern",
+        "question": "What is the exam pattern of VITEEE?",
+        "answer": "Objective questions, aptitude-based sections or institute-specific format depending on the exam. The assessment or selection stages recorded here are VITEEE examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-syllabus",
+        "question": "What is the syllabus for VITEEE?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Mathematics, Aptitude, Problem Solving. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-negative-marking",
+        "question": "Does VITEEE have negative marking?",
+        "answer": "Objective questions, aptitude-based sections or institute-specific format depending on the exam. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-selection",
+        "question": "What happens after the VITEEE exam or assessment?",
+        "answer": "VITEEE application and eligibility verification through the official process. VITEEE assessment according to the official pattern. Download admit card and follow exam-day instructions. After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-outcomes",
+        "question": "Which courses, posts or outcomes are available through VITEEE?",
+        "answer": "B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable; Engineering institute counselling based on rank Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-accepted-by",
+        "question": "Which institutions or services accept VITEEE?",
+        "answer": "Engineering colleges, Technology institutes, Private universities, Participating state and national institutions are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-preparation",
+        "question": "How should I prepare for VITEEE?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-after-result",
+        "question": "What should I do after the VITEEE result?",
+        "answer": "After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-alternatives",
+        "question": "What are alternatives or related exams to VITEEE?",
+        "answer": "Related exams in the same broad category include AP EAPCET, BITSAT, COMEDK UGET, GATE for PG, GUJCET.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-application-process",
+        "question": "How do I apply for VITEEE?",
+        "answer": "The recorded application route for VITEEE is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-application-documents",
+        "question": "Which documents are required for the VITEEE application?",
+        "answer": "The exact document and upload-specification list for VITEEE belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://viteee.vit.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-application-correction",
+        "question": "Can I correct my VITEEE application after submitting it?",
+        "answer": "A correction facility for VITEEE, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://viteee.vit.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-result-score-rank",
+        "question": "How are the VITEEE result, score or rank used?",
+        "answer": "After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-counselling",
+        "question": "Is counselling or another selection stage required after VITEEE?",
+        "answer": "After the VITEEE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-exam-day",
+        "question": "What should I carry on the VITEEE exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for VITEEE are current-cycle rules. Follow the current admit card and official exam-day instructions at https://viteee.vit.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-dates-fees",
+        "question": "Where should I check the latest VITEEE dates and fees?",
+        "answer": "Use https://viteee.vit.ac.in/ for the latest VITEEE notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-eligibility-check",
+        "question": "How can I confirm that I am eligible for VITEEE?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution. Check the current VITEEE notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for VITEEE, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-language-calculator",
+        "question": "Which languages and calculator rules apply to VITEEE?",
+        "answer": "Language availability is not treated as universal in the stable VITEEE profile. Follow the current official exam-day instructions for VITEEE to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      },
+      {
+        "id": "viteee-preparation-resources",
+        "question": "Which official preparation resources should I use for VITEEE?",
+        "answer": "For VITEEE, the stable profile recommends: Check the official VITEEE website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-viteee"
+        ]
+      }
+    ],
+    "metaDescription": "VITEEE: VIT Engineering Entrance Examination (VITEEE) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

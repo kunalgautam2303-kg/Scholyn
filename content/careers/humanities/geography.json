@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/geography.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/geography.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "geography",
+    "name": "Geography",
+    "icon": "🌍",
+    "description": "Geospatial science, environment, planning, GIS and earth systems careers.",
+    "file": "geography.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

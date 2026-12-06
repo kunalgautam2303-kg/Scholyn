@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "examId": "uceed",
+  "cycle": "UCEED 2027",
+  "status": "announced",
+  "currentPhase": "IIT Bombay has announced the UCEED 2027 examination date: Sunday, 17 January 2027 in the forenoon. Detailed UCEED 2027 information and registration rules are scheduled to be released by 1 October 2026.",
+  "dates": {
+    "notification": {"value": "Detailed UCEED 2027 information to be released by 2026-10-01", "status": "announced", "sourceRef": "uceed-2027-announcement"},
+    "registrationOpen": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"},
+    "registrationClose": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"},
+    "correctionWindow": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"},
+    "admitCard": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"},
+    "examDates": [{"value": "2027-01-17 (Sunday, forenoon)", "status": "announced", "sourceRef": "uceed-2027-announcement"}],
+    "answerKey": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"},
+    "result": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"},
+    "counselling": {"status": "awaiting-notification", "sourceRef": "uceed-2027-announcement"}
+  },
+  "application": {
+    "officialApplyUrl": "https://www.uceed.iitb.ac.in/",
+    "fees": [],
+    "documents": [],
+    "uploadSpecifications": [],
+    "correctionPolicy": "Registration dates, fee categories, required uploads and correction rules for UCEED 2027 will be part of the detailed official information scheduled for release by 1 October 2026.",
+    "helpline": []
+  },
+  "currentPatternOverrides": {
+    "mode": "UCEED 2027 examination date is confirmed; the detailed 2027 pattern will be published with the official information by 1 October 2026."
+  },
+  "currentEligibilityOverrides": {},
+  "examDay": {
+    "reporting": "Reporting and centre instructions will be issued with the UCEED 2027 admit card and detailed examination information.",
+    "documentsToCarry": [],
+    "prohibitedItems": [],
+    "dressCode": "Follow the UCEED 2027 exam-day instructions when published.",
+    "lateEntryRule": "Follow the UCEED 2027 admit-card instructions when published.",
+    "scribeOrPwDArrangements": "Accessibility and compensatory-time provisions will follow the detailed UCEED 2027 official rules when released."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "UCEED 2027 score/rank will be used for the B.Des admission routes and participating institutes specified in the UCEED 2027 admission information.",
+    "scoreValidity": "The exact validity and admission-use rules will follow the UCEED 2027 information brochure.",
+    "answerKeyChallenge": "The official UCEED 2027 answer-key process will be published in the detailed examination schedule.",
+    "counsellingOrNextStep": "After UCEED 2027 results, eligible candidates will follow the B.Des application and seat-allotment process specified for the 2027 admission cycle.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "uceed-2027-announcement", "name": "IIT Bombay — UCEED 2027 examination-date announcement", "url": "https://www.uceed.iitb.ac.in/2026/announcements.html", "sourceType": "official-exam-authority", "claimsSupported": ["UCEED 2027 examination date", "forenoon timing", "deadline for release of detailed 2027 information"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

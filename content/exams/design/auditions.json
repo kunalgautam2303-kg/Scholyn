@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/design/auditions.json",
+    "targetRole": "design exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "auditions",
+    "name": "Auditions",
+    "fullName": "Performing Arts Audition and Practical Admission Route",
+    "authority": {
+      "name": "Official authority for Auditions",
+      "officialWebsite": "https://nsd.gov.in/delhi/"
+    },
+    "category": "performing-arts",
+    "level": "Undergraduate / diploma / postgraduate depending on institute",
+    "scope": "mixed",
+    "examType": [
+      "performing-arts",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://nsd.gov.in/delhi/",
+    "overview": "Performing Arts Audition and Practical Admission Route (Auditions) is a Undergraduate / diploma / postgraduate depending on institute examination, admission or professional-selection route associated with Performing Arts. Auditions are used by performing arts schools and departments to assess acting, theatre, dance, music, voice, movement and stage potential. The recorded outcomes include Acting, theatre and dramatic arts programs and Dance and choreography programs. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Eligibility depends on the institute and program. Students may need Class 12, graduation, prior training, a portfolio, repertoire, performance video or language requirements.",
+    "mode": "Audition, practical test, workshop, portfolio or interview",
+    "frequency": "Varies by institute and admission cycle",
+    "syllabus": [
+      "Prepared performance",
+      "Improvisation",
+      "Voice and speech",
+      "Movement or dance",
+      "Music or rhythm",
+      "Interview and portfolio discussion"
+    ],
+    "examPattern": "The process may include a recorded submission, live audition, written awareness test, workshop, group performance, interview and medical/fitness checks for movement-heavy programs.",
+    "admissionOptions": [
+      "Acting, theatre and dramatic arts programs",
+      "Dance and choreography programs",
+      "Music performance and vocal programs",
+      "Stagecraft, direction, production and arts-management programs",
+      "Film, television and performing arts diploma pathways"
+    ],
+    "applicationProcess": [
+      "Shortlist institutes and read the latest audition notice.",
+      "Prepare required monologues, songs, dance pieces, portfolio or video links.",
+      "Submit application, documents and media files before the deadline.",
+      "Attend audition/workshop/interview rounds as scheduled.",
+      "Confirm admission, fees and training requirements only through the official institute."
+    ],
+    "preparationTips": [
+      "Prepare two contrasting pieces to show range and control.",
+      "Practice voice, breath, movement and stage presence every day.",
+      "Record practice videos and review expression, timing and clarity.",
+      "Read plays, watch performances and build cultural awareness.",
+      "Keep portfolio, certificates and performance links organized."
+    ],
+    "acceptedBy": [
+      "Drama schools",
+      "Performing arts universities",
+      "Music and dance institutes",
+      "Film and theatre departments"
+    ],
+    "relatedCareers": [
+      "Actor",
+      "Theatre Artist",
+      "Dancer",
+      "Choreographer",
+      "Musician",
+      "Singer",
+      "Music Producer",
+      "Sound Designer",
+      "Theatre Director",
+      "Performing Arts Teacher",
+      "Voice Artist",
+      "Stage Manager"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility depends on the institute and program. Students may need Class 12, graduation, prior training, a portfolio, repertoire, performance video or language requirements.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current Auditions notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for Auditions, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for Auditions are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the Auditions route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official Auditions notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Audition, practical test, workshop, portfolio or interview",
+      "stages": [
+        "Auditions examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Prepared performance",
+          "note": "See the current official Auditions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Improvisation",
+          "note": "See the current official Auditions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Voice and speech",
+          "note": "See the current official Auditions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Movement or dance",
+          "note": "See the current official Auditions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Music or rhythm",
+          "note": "See the current official Auditions pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Interview and portfolio discussion",
+          "note": "See the current official Auditions pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The process may include a recorded submission, live audition, written awareness test, workshop, group performance, interview and medical/fitness checks for movement-heavy programs.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for Auditions to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Prepared performance",
+        "topics": [
+          "Use the current official Auditions syllabus for the exact topics under Prepared performance."
+        ],
+        "officialSyllabusSourceRef": "official-auditions"
+      },
+      {
+        "subject": "Improvisation",
+        "topics": [
+          "Use the current official Auditions syllabus for the exact topics under Improvisation."
+        ],
+        "officialSyllabusSourceRef": "official-auditions"
+      },
+      {
+        "subject": "Voice and speech",
+        "topics": [
+          "Use the current official Auditions syllabus for the exact topics under Voice and speech."
+        ],
+        "officialSyllabusSourceRef": "official-auditions"
+      },
+      {
+        "subject": "Movement or dance",
+        "topics": [
+          "Use the current official Auditions syllabus for the exact topics under Movement or dance."
+        ],
+        "officialSyllabusSourceRef": "official-auditions"
+      },
+      {
+        "subject": "Music or rhythm",
+        "topics": [
+          "Use the current official Auditions syllabus for the exact topics under Music or rhythm."
+        ],
+        "officialSyllabusSourceRef": "official-auditions"
+      },
+      {
+        "subject": "Interview and portfolio discussion",
+        "topics": [
+          "Use the current official Auditions syllabus for the exact topics under Interview and portfolio discussion."
+        ],
+        "officialSyllabusSourceRef": "official-auditions"
+      }
+    ],
+    "selectionProcess": [
+      "Auditions application and eligibility verification through the official process.",
+      "Auditions assessment according to the official pattern.",
+      "Confirm admission, fees and training requirements only through the official institute.",
+      "After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Acting, theatre and dramatic arts programs",
+        "Dance and choreography programs",
+        "Music performance and vocal programs",
+        "Stagecraft, direction, production and arts-management programs",
+        "Film, television and performing arts diploma pathways"
+      ],
+      "institutionsOrServices": [
+        "Drama schools",
+        "Performing arts universities",
+        "Music and dance institutes",
+        "Film and theatre departments"
+      ],
+      "nextStepAfterResult": "After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in Auditions depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Prepare two contrasting pieces to show range and control.",
+        "Practice voice, breath, movement and stage presence every day.",
+        "Record practice videos and review expression, timing and clarity.",
+        "Read plays, watch performances and build cultural awareness.",
+        "Keep portfolio, certificates and performance links organized."
+      ],
+      "mockTestStrategy": [
+        "Use timed Auditions mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated Auditions pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official Auditions website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [],
+    "sources": [
+      {
+        "id": "official-auditions",
+        "label": "Official Auditions page",
+        "name": "Official Auditions page",
+        "url": "https://nsd.gov.in/delhi/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for Auditions; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "auditions-purpose",
+        "question": "What is Auditions used for?",
+        "answer": "Performing Arts Audition and Practical Admission Route (Auditions) is a Undergraduate / diploma / postgraduate depending on institute examination, admission or professional-selection route associated with Performing Arts. Auditions are used by performing arts schools and departments to assess acting, theatre, dance, music, voice, movement and stage potential. The recorded outcomes include Acting, theatre and dramatic arts programs and Dance and choreography programs. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-authority",
+        "question": "Who conducts or governs Auditions?",
+        "answer": "Official authority for Auditions is the official authority recorded for Auditions. Use https://nsd.gov.in/delhi/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-eligibility",
+        "question": "Who is eligible for Auditions?",
+        "answer": "Eligibility depends on the institute and program. Students may need Class 12, graduation, prior training, a portfolio, repertoire, performance video or language requirements. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-subjects",
+        "question": "Which subjects are required for Auditions?",
+        "answer": "No universal subject list is published in this stable profile because Auditions subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-age-attempts",
+        "question": "Is there an age limit or attempt limit for Auditions?",
+        "answer": "Check the current Auditions notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Auditions, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-mode",
+        "question": "What is the mode of Auditions?",
+        "answer": "Audition, practical test, workshop, portfolio or interview The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-pattern",
+        "question": "What is the exam pattern of Auditions?",
+        "answer": "The process may include a recorded submission, live audition, written awareness test, workshop, group performance, interview and medical/fitness checks for movement-heavy programs. The assessment or selection stages recorded here are Auditions examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-syllabus",
+        "question": "What is the syllabus for Auditions?",
+        "answer": "The stable syllabus framework currently records Prepared performance, Improvisation, Voice and speech, Movement or dance, Music or rhythm. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-negative-marking",
+        "question": "Does Auditions have negative marking?",
+        "answer": "The process may include a recorded submission, live audition, written awareness test, workshop, group performance, interview and medical/fitness checks for movement-heavy programs. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-selection",
+        "question": "What happens after the Auditions exam or assessment?",
+        "answer": "Auditions application and eligibility verification through the official process. Auditions assessment according to the official pattern. Confirm admission, fees and training requirements only through the official institute. After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-outcomes",
+        "question": "Which courses, posts or outcomes are available through Auditions?",
+        "answer": "Acting, theatre and dramatic arts programs; Dance and choreography programs; Music performance and vocal programs; Stagecraft, direction, production and arts-management programs Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-accepted-by",
+        "question": "Which institutions or services accept Auditions?",
+        "answer": "Drama schools, Performing arts universities, Music and dance institutes, Film and theatre departments are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-preparation",
+        "question": "How should I prepare for Auditions?",
+        "answer": "Prepare two contrasting pieces to show range and control. Practice voice, breath, movement and stage presence every day. Record practice videos and review expression, timing and clarity. Read plays, watch performances and build cultural awareness. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-after-result",
+        "question": "What should I do after the Auditions result?",
+        "answer": "After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-alternatives",
+        "question": "What are alternatives or related exams to Auditions?",
+        "answer": "Scholyn does not list a generic alternative because the correct substitute depends on the exact course, institution or post targeted through Auditions.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-application-process",
+        "question": "How do I apply for Auditions?",
+        "answer": "The recorded application route for Auditions is: Shortlist institutes and read the latest audition notice; Prepare required monologues, songs, dance pieces, portfolio or video links; Submit application, documents and media files before the deadline; Attend audition/workshop/interview rounds as scheduled; Confirm admission, fees and training requirements only through the official institute.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-application-documents",
+        "question": "Which documents are required for the Auditions application?",
+        "answer": "The exact document and upload-specification list for Auditions belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://nsd.gov.in/delhi/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-application-correction",
+        "question": "Can I correct my Auditions application after submitting it?",
+        "answer": "A correction facility for Auditions, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://nsd.gov.in/delhi/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-result-score-rank",
+        "question": "How are the Auditions result, score or rank used?",
+        "answer": "After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-counselling",
+        "question": "Is counselling or another selection stage required after Auditions?",
+        "answer": "After the Auditions result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-exam-day",
+        "question": "What should I carry on the Auditions exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for Auditions are current-cycle rules. Follow the current admit card and official exam-day instructions at https://nsd.gov.in/delhi/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-dates-fees",
+        "question": "Where should I check the latest Auditions dates and fees?",
+        "answer": "Use https://nsd.gov.in/delhi/ for the latest Auditions notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-eligibility-check",
+        "question": "How can I confirm that I am eligible for Auditions?",
+        "answer": "Eligibility depends on the institute and program. Students may need Class 12, graduation, prior training, a portfolio, repertoire, performance video or language requirements. Check the current Auditions notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Auditions, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-language-calculator",
+        "question": "Which languages and calculator rules apply to Auditions?",
+        "answer": "Language availability is not treated as universal in the stable Auditions profile. Follow the current official exam-day instructions for Auditions to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      },
+      {
+        "id": "auditions-preparation-resources",
+        "question": "Which official preparation resources should I use for Auditions?",
+        "answer": "For Auditions, the stable profile recommends: Check the official Auditions website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-auditions"
+        ]
+      }
+    ],
+    "metaDescription": "Auditions: Performing Arts Audition and Practical Admission Route (Auditions) is a Undergraduate / diploma / postgraduate depending on institute...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 11,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

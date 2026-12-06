@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/ctet.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "ctet",
+    "name": "CTET",
+    "fullName": "Central Teacher Eligibility Test",
+    "authority": {
+      "name": "Central Board of Secondary Education — CTET",
+      "officialWebsite": "https://ctet.nic.in/"
+    },
+    "category": "education",
+    "level": "Teacher eligibility",
+    "scope": "national",
+    "examType": [
+      "education",
+      "recruitment"
+    ],
+    "officialWebsite": "https://ctet.nic.in/",
+    "overview": "Central Teacher Eligibility Test (CTET) is a Teacher eligibility examination, admission, recruitment or professional-qualification route governed by Central Board of Secondary Education — CTET. It is used for Teacher eligibility route; B.Ed / teacher training pathways where applicable; Research eligibility or JRF where applicable. Recorded accepting institutions or services include Schools; Teacher education colleges; Universities. The selection path includes CTET application and eligibility verification through the official process. CTET assessment according to the official pattern. Candidates should use the official CTET notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Eligibility depends on teaching level and program. Graduation, teacher training or postgraduate study may be required.",
+    "mode": "Objective test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Teaching Aptitude",
+      "Child Development",
+      "Subject Knowledge",
+      "Pedagogy",
+      "Reasoning"
+    ],
+    "examPattern": "Objective or subject-based assessment depending on the teaching level and conducting body.",
+    "admissionOptions": [
+      "Teacher eligibility route",
+      "B.Ed / teacher training pathways where applicable",
+      "Research eligibility or JRF where applicable",
+      "School teaching recruitment eligibility"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Schools",
+      "Teacher education colleges",
+      "Universities",
+      "Research institutions"
+    ],
+    "relatedCareers": [
+      "School Teacher",
+      "College Professor",
+      "Special Educator",
+      "Education Counsellor",
+      "Curriculum Developer",
+      "Instructional Designer",
+      "Education Administrator",
+      "Early Childhood Educator",
+      "Educational Psychologist",
+      "EdTech Specialist",
+      "Corporate Trainer",
+      "Language Trainer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility depends on teaching level and program. Graduation, teacher training or postgraduate study may be required.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current CTET notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for CTET, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for CTET are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the CTET route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official CTET notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Objective test",
+      "stages": [
+        "CTET examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Teaching Aptitude",
+          "note": "See the current official CTET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Child Development",
+          "note": "See the current official CTET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Subject Knowledge",
+          "note": "See the current official CTET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Pedagogy",
+          "note": "See the current official CTET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Reasoning",
+          "note": "See the current official CTET pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Objective or subject-based assessment depending on the teaching level and conducting body.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for CTET to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Teaching Aptitude",
+        "topics": [
+          "Use the current official CTET syllabus for the exact topics under Teaching Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-ctet"
+      },
+      {
+        "subject": "Child Development",
+        "topics": [
+          "Use the current official CTET syllabus for the exact topics under Child Development."
+        ],
+        "officialSyllabusSourceRef": "official-ctet"
+      },
+      {
+        "subject": "Subject Knowledge",
+        "topics": [
+          "Use the current official CTET syllabus for the exact topics under Subject Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-ctet"
+      },
+      {
+        "subject": "Pedagogy",
+        "topics": [
+          "Use the current official CTET syllabus for the exact topics under Pedagogy."
+        ],
+        "officialSyllabusSourceRef": "official-ctet"
+      },
+      {
+        "subject": "Reasoning",
+        "topics": [
+          "Use the current official CTET syllabus for the exact topics under Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-ctet"
+      }
+    ],
+    "selectionProcess": [
+      "CTET application and eligibility verification through the official process.",
+      "CTET assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Teacher eligibility route",
+        "B.Ed / teacher training pathways where applicable",
+        "Research eligibility or JRF where applicable",
+        "School teaching recruitment eligibility"
+      ],
+      "institutionsOrServices": [
+        "Schools",
+        "Teacher education colleges",
+        "Universities",
+        "Research institutions"
+      ],
+      "nextStepAfterResult": "After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in CTET depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed CTET mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated CTET pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official CTET website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "NET/JRF",
+      "TET"
+    ],
+    "sources": [
+      {
+        "id": "official-ctet",
+        "label": "Official CTET page",
+        "name": "Official CTET page",
+        "url": "https://ctet.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for CTET; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "ctet-purpose",
+        "question": "What is CTET used for?",
+        "answer": "Central Teacher Eligibility Test (CTET) is a Teacher eligibility examination, admission, recruitment or professional-qualification route governed by Central Board of Secondary Education — CTET. It is used for Teacher eligibility route; B.Ed / teacher training pathways where applicable; Research eligibility or JRF where applicable. Recorded accepting institutions or services include Schools; Teacher education colleges; Universities. The selection path includes CTET application and eligibility verification through the official process. CTET assessment according to the official pattern. Candidates should use the official CTET notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-authority",
+        "question": "Who conducts or governs CTET?",
+        "answer": "Central Board of Secondary Education — CTET is the official authority recorded for CTET. Use https://ctet.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-eligibility",
+        "question": "Who is eligible for CTET?",
+        "answer": "Eligibility depends on teaching level and program. Graduation, teacher training or postgraduate study may be required. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-subjects",
+        "question": "Which subjects are required for CTET?",
+        "answer": "No universal subject list is published in this stable profile because CTET subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-age-attempts",
+        "question": "Is there an age limit or attempt limit for CTET?",
+        "answer": "Check the current CTET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CTET, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-mode",
+        "question": "What is the mode of CTET?",
+        "answer": "Objective test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-pattern",
+        "question": "What is the exam pattern of CTET?",
+        "answer": "Objective or subject-based assessment depending on the teaching level and conducting body. The assessment or selection stages recorded here are CTET examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-syllabus",
+        "question": "What is the syllabus for CTET?",
+        "answer": "The stable syllabus framework currently records Teaching Aptitude, Child Development, Subject Knowledge, Pedagogy, Reasoning. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-negative-marking",
+        "question": "Does CTET have negative marking?",
+        "answer": "Objective or subject-based assessment depending on the teaching level and conducting body. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-selection",
+        "question": "What happens after the CTET exam or assessment?",
+        "answer": "CTET application and eligibility verification through the official process. CTET assessment according to the official pattern. Download admit card and follow exam-day instructions. After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-outcomes",
+        "question": "Which courses, posts or outcomes are available through CTET?",
+        "answer": "Teacher eligibility route; B.Ed / teacher training pathways where applicable; Research eligibility or JRF where applicable; School teaching recruitment eligibility Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-accepted-by",
+        "question": "Which institutions or services accept CTET?",
+        "answer": "Schools, Teacher education colleges, Universities, Research institutions are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-preparation",
+        "question": "How should I prepare for CTET?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-after-result",
+        "question": "What should I do after the CTET result?",
+        "answer": "After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-alternatives",
+        "question": "What are alternatives or related exams to CTET?",
+        "answer": "Related exams in the same broad category include NET/JRF, TET.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-application-process",
+        "question": "How do I apply for CTET?",
+        "answer": "The recorded application route for CTET is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-application-documents",
+        "question": "Which documents are required for the CTET application?",
+        "answer": "The exact document and upload-specification list for CTET belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://ctet.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-application-correction",
+        "question": "Can I correct my CTET application after submitting it?",
+        "answer": "A correction facility for CTET, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://ctet.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-result-score-rank",
+        "question": "How are the CTET result, score or rank used?",
+        "answer": "After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-counselling",
+        "question": "Is counselling or another selection stage required after CTET?",
+        "answer": "After the CTET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-exam-day",
+        "question": "What should I carry on the CTET exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for CTET are current-cycle rules. Follow the current admit card and official exam-day instructions at https://ctet.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-dates-fees",
+        "question": "Where should I check the latest CTET dates and fees?",
+        "answer": "Use https://ctet.nic.in/ for the latest CTET notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-eligibility-check",
+        "question": "How can I confirm that I am eligible for CTET?",
+        "answer": "Eligibility depends on teaching level and program. Graduation, teacher training or postgraduate study may be required. Check the current CTET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CTET, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-language-calculator",
+        "question": "Which languages and calculator rules apply to CTET?",
+        "answer": "Language availability is not treated as universal in the stable CTET profile. Follow the current official exam-day instructions for CTET to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      },
+      {
+        "id": "ctet-preparation-resources",
+        "question": "Which official preparation resources should I use for CTET?",
+        "answer": "For CTET, the stable profile recommends: Check the official CTET website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-ctet"
+        ]
+      }
+    ],
+    "metaDescription": "CTET: Central Teacher Eligibility Test (CTET) is a Teacher eligibility examination, admission, recruitment or professional-qualification route governed by...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

@@ -1,0 +1,833 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isSelfServiceRole(role) {
+      return role in ['student', 'school', 'counselor'];
+    }
+
+    function storedRole(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role;
+    }
+
+    function ownsRecord() {
+      return signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    function createsOwnedRecord() {
+      return signedIn() && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    function shortString(value, maxSize) {
+      return value is string && value.size() <= maxSize;
+    }
+
+    function optionalString(data, key, maxSize) {
+      return !(key in data) || shortString(data[key], maxSize);
+    }
+
+    function validCoreProfile(data) {
+      return data.keys().hasOnly([
+        'uid', 'role', 'email', 'displayName', 'name', 'fullName', 'fullname',
+        'mobile', 'mobileVerified', 'mobileVerifiedAt', 'emailVerified',
+        'schoolName', 'associatedSchoolName', 'principalName', 'careerCounselorName',
+        'designation', 'website', 'address', 'city', 'state', 'board',
+        'numberOfStudents', 'studentCount', 'schoolCode', 'schoolUid',
+        'schoolLinkStatus', 'schoolVerifiedAt', 'approvalStatus', 'status',
+        'accountStatus', 'subscriptionStatus', 'staffInviteCode',
+        'classLevel', 'studentClass', 'stream', 'subjects', 'savedCareers',
+        'onboardingStatus', 'paymentStatus', 'isOnboarded', 'bio', 'overview',
+        'contactPerson', 'expectedStudents', 'feeStructure', 'counselorType',
+        'organizationType', 'organization', 'experience', 'specializations',
+        'expertise', 'languages', 'sessionFee', 'createdAt', 'updatedAt',
+        'deletionRequestedAt'
+      ])
+      && shortString(data.uid, 160)
+      && isSelfServiceRole(data.role)
+      && shortString(data.email, 320)
+      && shortString(data.displayName, 180)
+      && optionalString(data, 'name', 180)
+      && optionalString(data, 'fullName', 180)
+      && optionalString(data, 'fullname', 180)
+      && optionalString(data, 'mobile', 24)
+      && optionalString(data, 'schoolName', 240)
+      && optionalString(data, 'associatedSchoolName', 240)
+      && optionalString(data, 'principalName', 180)
+      && optionalString(data, 'careerCounselorName', 180)
+      && optionalString(data, 'designation', 160)
+      && optionalString(data, 'website', 500)
+      && optionalString(data, 'address', 600)
+      && optionalString(data, 'city', 120)
+      && optionalString(data, 'state', 120)
+      && optionalString(data, 'board', 120)
+      && optionalString(data, 'schoolCode', 32)
+      && optionalString(data, 'schoolUid', 160)
+      && optionalString(data, 'schoolLinkStatus', 80)
+      && optionalString(data, 'approvalStatus', 80)
+      && optionalString(data, 'status', 80)
+      && optionalString(data, 'accountStatus', 80)
+      && optionalString(data, 'subscriptionStatus', 80)
+      && optionalString(data, 'staffInviteCode', 96)
+      && optionalString(data, 'classLevel', 80)
+      && optionalString(data, 'studentClass', 80)
+      && optionalString(data, 'stream', 120)
+      && optionalString(data, 'subjects', 600)
+      && optionalString(data, 'onboardingStatus', 80)
+      && optionalString(data, 'paymentStatus', 80)
+      && optionalString(data, 'bio', 2000)
+      && optionalString(data, 'overview', 2000);
+    }
+
+    function validRoleState(data) {
+      return (
+        data.role == 'student'
+        && data.accountStatus in ['pending_mobile_verification', 'active', 'deletion_requested']
+      ) || (
+        data.role == 'school'
+        && data.accountStatus in ['pending_approval', 'active', 'suspended', 'deletion_requested']
+      ) || (
+        data.role == 'counselor'
+        && data.accountStatus in ['pending_school_verification', 'active', 'suspended', 'deletion_requested']
+      );
+    }
+
+    function schoolSubscriptionUsable(code) {
+      return exists(/databases/$(database)/documents/schoolCodes/$(code))
+        && get(/databases/$(database)/documents/schoolCodes/$(code)).data.active == true
+        && get(/databases/$(database)/documents/schoolCodes/$(code)).data.approvalStatus == 'approved'
+        && get(/databases/$(database)/documents/schoolCodes/$(code)).data.subscriptionStatus in ['active', 'trial']
+        && get(/databases/$(database)/documents/schoolCodes/$(code)).data.subscriptionEndsAt is timestamp
+        && get(/databases/$(database)/documents/schoolCodes/$(code)).data.subscriptionEndsAt > request.time;
+    }
+
+    function approvedMembership(userId) {
+      return exists(/databases/$(database)/documents/schoolMemberships/$(userId))
+        && get(/databases/$(database)/documents/schoolMemberships/$(userId)).data.status == 'approved';
+    }
+
+    function accountCanUsePrivateData(userId) {
+      let user = get(/databases/$(database)/documents/users/$(userId)).data;
+      return user.accountStatus == 'active'
+        && (user.role != 'student' || user.mobileVerified == true)
+        && (
+          (
+            user.role == 'school'
+            && schoolSubscriptionUsable(user.schoolCode)
+          )
+          || (
+            user.role in ['student', 'counselor']
+            && approvedMembership(userId)
+            && schoolSubscriptionUsable(get(/databases/$(database)/documents/schoolMemberships/$(userId)).data.schoolCode)
+          )
+        );
+    }
+
+    function sameSchoolStaff(schoolUid) {
+      let user = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return signedIn()
+        && user.accountStatus == 'active'
+        && (
+          (
+            user.role == 'school'
+            && request.auth.uid == schoolUid
+            && schoolSubscriptionUsable(user.schoolCode)
+          )
+          || (
+            user.role == 'counselor'
+            && approvedMembership(request.auth.uid)
+            && get(/databases/$(database)/documents/schoolMemberships/$(request.auth.uid)).data.schoolUid == schoolUid
+            && schoolSubscriptionUsable(get(/databases/$(database)/documents/schoolMemberships/$(request.auth.uid)).data.schoolCode)
+          )
+        );
+    }
+
+    function sameSchoolCounselor(schoolUid) {
+      let user = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return signedIn()
+        && user.role == 'counselor'
+        && user.accountStatus == 'active'
+        && approvedMembership(request.auth.uid)
+        && get(/databases/$(database)/documents/schoolMemberships/$(request.auth.uid)).data.schoolUid == schoolUid
+        && schoolSubscriptionUsable(get(/databases/$(database)/documents/schoolMemberships/$(request.auth.uid)).data.schoolCode);
+    }
+
+    function studentApprovedForSchool(studentId, schoolUid) {
+      return exists(/databases/$(database)/documents/schoolMemberships/$(studentId))
+        && get(/databases/$(database)/documents/schoolMemberships/$(studentId)).data.memberRole == 'student'
+        && get(/databases/$(database)/documents/schoolMemberships/$(studentId)).data.schoolUid == schoolUid
+        && get(/databases/$(database)/documents/schoolMemberships/$(studentId)).data.status == 'approved';
+    }
+
+    function assignedCounselor(data) {
+      let user = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return signedIn()
+        && user.role == 'counselor'
+        && user.accountStatus == 'active'
+        && approvedMembership(request.auth.uid)
+        && data.counselorId == request.auth.uid;
+    }
+
+    function validCounselingCase(data, studentId) {
+      return data.keys().hasOnly([
+        'schoolUid', 'studentUid', 'studentName', 'counselorUid', 'lastCounselorUid',
+        'status', 'priority', 'tags', 'summary', 'nextFollowUpAt', 'sessions', 'tasks',
+        'recommendations', 'privateNotes', 'localUpdatedAt', 'createdAt', 'updatedAt'
+      ])
+      && data.studentUid == studentId
+      && shortString(data.schoolUid, 160)
+      && shortString(data.studentUid, 160)
+      && shortString(data.studentName, 180)
+      && shortString(data.counselorUid, 160)
+      && shortString(data.lastCounselorUid, 160)
+      && data.status in ['Active', 'On hold', 'Completed']
+      && data.priority in ['Normal', 'High', 'Urgent']
+      && data.tags is list
+      && shortString(data.summary, 4000)
+      && shortString(data.nextFollowUpAt, 20)
+      && data.sessions is list
+      && data.tasks is list
+      && data.recommendations is list
+      && data.privateNotes is list
+      && shortString(data.localUpdatedAt, 80);
+    }
+
+    function validSchoolCodeRecord(data, code) {
+      return data.keys().hasOnly([
+        'code', 'schoolUid', 'schoolName', 'normalizedSchoolName', 'active',
+        'approvalStatus', 'subscriptionStatus', 'subscriptionStartsAt',
+        'subscriptionEndsAt', 'studentSeatLimit', 'counselorSeatLimit',
+        'studentSeatsUsed', 'counselorSeatsUsed', 'lastSeatMutationMemberUid',
+        'lastSeatMutationAt', 'createdAt', 'updatedAt'
+      ])
+      && data.code == code
+      && shortString(data.code, 32)
+      && shortString(data.schoolUid, 160)
+      && shortString(data.schoolName, 240)
+      && shortString(data.normalizedSchoolName, 240)
+      && data.active is bool
+      && data.approvalStatus in ['pending_approval', 'approved', 'suspended']
+      && data.subscriptionStatus in ['inactive', 'trial', 'active', 'past_due', 'expired', 'suspended']
+      && (!('subscriptionStartsAt' in data) || data.subscriptionStartsAt is timestamp)
+      && (!('subscriptionEndsAt' in data) || data.subscriptionEndsAt is timestamp)
+      && data.studentSeatLimit is int
+      && data.counselorSeatLimit is int
+      && data.studentSeatsUsed is int
+      && data.counselorSeatsUsed is int
+      && data.studentSeatLimit >= 0
+      && data.counselorSeatLimit >= 0
+      && data.studentSeatsUsed >= 0
+      && data.counselorSeatsUsed >= 0
+      && data.studentSeatsUsed <= data.studentSeatLimit
+      && data.counselorSeatsUsed <= data.counselorSeatLimit
+      && optionalString(data, 'lastSeatMutationMemberUid', 160);
+    }
+
+    function validMembershipShape(data, memberId) {
+      return data.keys().hasOnly([
+        'memberUid', 'memberRole', 'memberName', 'memberEmail', 'classLevel',
+        'schoolUid', 'schoolCode', 'schoolName', 'status', 'requestedAt',
+        'approvedAt', 'approvedBy', 'rejectedAt', 'rejectedBy',
+        'revokedAt', 'revokedBy', 'createdAt', 'updatedAt'
+      ])
+      && data.memberUid == memberId
+      && data.memberRole in ['student', 'counselor']
+      && shortString(data.memberUid, 160)
+      && shortString(data.memberName, 180)
+      && shortString(data.memberEmail, 320)
+      && optionalString(data, 'classLevel', 80)
+      && shortString(data.schoolUid, 160)
+      && shortString(data.schoolCode, 32)
+      && shortString(data.schoolName, 240)
+      && data.status in ['pending_approval', 'approved', 'rejected', 'revoked']
+      && optionalString(data, 'approvedBy', 160)
+      && optionalString(data, 'rejectedBy', 160)
+      && optionalString(data, 'revokedBy', 160);
+    }
+
+    function validPendingMembership(data, memberId) {
+      return signedIn()
+        && request.auth.uid == memberId
+        && validMembershipShape(data, memberId)
+        && data.status == 'pending_approval'
+        && storedRole(memberId) == data.memberRole
+        && get(/databases/$(database)/documents/users/$(memberId)).data.schoolCode == data.schoolCode
+        && get(/databases/$(database)/documents/users/$(memberId)).data.schoolUid == data.schoolUid
+        && get(/databases/$(database)/documents/users/$(memberId)).data.associatedSchoolName == data.schoolName
+        && schoolSubscriptionUsable(data.schoolCode)
+        && get(/databases/$(database)/documents/schoolCodes/$(data.schoolCode)).data.schoolUid == data.schoolUid
+        && get(/databases/$(database)/documents/schoolCodes/$(data.schoolCode)).data.schoolName == data.schoolName;
+    }
+
+    function validCounselorInvitation(data, invitationId) {
+      return data.keys().hasOnly([
+        'invitationId', 'schoolUid', 'schoolCode', 'schoolName', 'name', 'email',
+        'role', 'status', 'createdBy', 'createdAt', 'updatedAt',
+        'acceptedByUid', 'acceptedAt', 'revokedAt', 'revokedBy'
+      ])
+      && data.invitationId == invitationId
+      && data.role == 'counselor'
+      && data.status in ['invited', 'accepted', 'revoked']
+      && shortString(data.schoolUid, 160)
+      && shortString(data.schoolCode, 32)
+      && shortString(data.schoolName, 240)
+      && shortString(data.name, 180)
+      && shortString(data.email, 320)
+      && shortString(data.createdBy, 160)
+      && optionalString(data, 'acceptedByUid', 160)
+      && optionalString(data, 'revokedBy', 160);
+    }
+
+    function validCounselorProfileInvite(data) {
+      return shortString(data.staffInviteCode, 96)
+        && exists(/databases/$(database)/documents/staffInvitations/$(data.staffInviteCode))
+        && get(/databases/$(database)/documents/staffInvitations/$(data.staffInviteCode)).data.status in ['invited', 'accepted']
+        && get(/databases/$(database)/documents/staffInvitations/$(data.staffInviteCode)).data.email == request.auth.token.email
+        && get(/databases/$(database)/documents/staffInvitations/$(data.staffInviteCode)).data.schoolUid == data.schoolUid
+        && get(/databases/$(database)/documents/staffInvitations/$(data.staffInviteCode)).data.schoolCode == data.schoolCode
+        && get(/databases/$(database)/documents/staffInvitations/$(data.staffInviteCode)).data.schoolName == data.associatedSchoolName
+        && schoolSubscriptionUsable(data.schoolCode);
+    }
+
+    function validInitialProfile(data, userId) {
+      return owns(userId)
+        && data.uid == request.auth.uid
+        && validCoreProfile(data)
+        && validRoleState(data)
+        && (
+          (
+            data.role == 'student'
+            && data.mobileVerified == false
+            && data.accountStatus == 'pending_mobile_verification'
+            && data.schoolLinkStatus == 'pending_school_approval'
+            && schoolSubscriptionUsable(data.schoolCode)
+            && get(/databases/$(database)/documents/schoolCodes/$(data.schoolCode)).data.schoolUid == data.schoolUid
+            && get(/databases/$(database)/documents/schoolCodes/$(data.schoolCode)).data.schoolName == data.associatedSchoolName
+          )
+          || (
+            data.role == 'school'
+            && data.accountStatus == 'pending_approval'
+            && data.approvalStatus == 'pending_approval'
+            && data.subscriptionStatus == 'inactive'
+          )
+          || (
+            data.role == 'counselor'
+            && data.accountStatus == 'active'
+            && data.schoolLinkStatus == 'pending_school_approval'
+            && validCounselorProfileInvite(data)
+          )
+        );
+    }
+
+    function safeStudentSelfUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'displayName', 'name', 'fullName', 'fullname', 'classLevel', 'studentClass',
+        'stream', 'subjects', 'savedCareers', 'onboardingStatus', 'bio',
+        'isOnboarded', 'updatedAt'
+      ]);
+    }
+
+    function safeSchoolSelfUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'displayName', 'principalName', 'careerCounselorName', 'mobile', 'website',
+        'address', 'city', 'state', 'board', 'numberOfStudents', 'studentCount',
+        'contactPerson', 'expectedStudents', 'bio', 'overview', 'updatedAt'
+      ]);
+    }
+
+    function validSchoolCodeAttachment() {
+      return resource.data.role == 'school'
+        && resource.data.schoolCode == ''
+        && shortString(request.resource.data.schoolCode, 32)
+        && exists(/databases/$(database)/documents/schoolCodes/$(request.resource.data.schoolCode))
+        && get(/databases/$(database)/documents/schoolCodes/$(request.resource.data.schoolCode)).data.schoolUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'schoolCode', 'updatedAt'
+        ]);
+    }
+
+    function safeCounselorSelfUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'displayName', 'name', 'fullName', 'fullname', 'designation', 'mobile',
+        'bio', 'overview', 'experience', 'specializations', 'expertise',
+        'languages', 'sessionFee', 'updatedAt'
+      ]);
+    }
+
+    function validStudentPhoneActivation() {
+      return resource.data.role == 'student'
+        && resource.data.mobileVerified != true
+        && request.resource.data.mobileVerified == true
+        && request.resource.data.accountStatus == 'active'
+        && request.resource.data.status == 'active'
+        && request.auth.token.phone_number is string
+        && request.resource.data.mobile == request.auth.token.phone_number
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'mobile', 'mobileVerified', 'mobileVerifiedAt', 'accountStatus',
+          'status', 'updatedAt'
+        ]);
+    }
+
+    function validDeletionRequestTransition() {
+      return request.resource.data.accountStatus == 'deletion_requested'
+        && request.resource.data.status == 'deletion_requested'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'accountStatus', 'status', 'deletionRequestedAt', 'updatedAt'
+        ]);
+    }
+
+    function validSelfProfileUpdate() {
+      return request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email
+        && validCoreProfile(request.resource.data)
+        && validRoleState(request.resource.data)
+        && (
+          (resource.data.role == 'student' && (safeStudentSelfUpdate() || validStudentPhoneActivation() || validDeletionRequestTransition()))
+          || (resource.data.role == 'school' && (safeSchoolSelfUpdate() || validSchoolCodeAttachment() || validDeletionRequestTransition()))
+          || (resource.data.role == 'counselor' && (safeCounselorSelfUpdate() || validDeletionRequestTransition()))
+        );
+    }
+
+    function membershipCoreUnchanged() {
+      return request.resource.data.memberUid == resource.data.memberUid
+        && request.resource.data.memberRole == resource.data.memberRole
+        && request.resource.data.schoolUid == resource.data.schoolUid
+        && request.resource.data.schoolCode == resource.data.schoolCode
+        && request.resource.data.schoolName == resource.data.schoolName
+        && request.resource.data.memberEmail == resource.data.memberEmail;
+    }
+
+    function validSchoolMembershipReview(memberId) {
+      let schoolBefore = get(/databases/$(database)/documents/schoolCodes/$(resource.data.schoolCode)).data;
+      let schoolAfter = getAfter(/databases/$(database)/documents/schoolCodes/$(resource.data.schoolCode)).data;
+      let actor = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return signedIn()
+        && actor.role == 'school'
+        && actor.accountStatus == 'active'
+        && request.auth.uid == resource.data.schoolUid
+        && membershipCoreUnchanged()
+        && validMembershipShape(request.resource.data, memberId)
+        && (
+          (
+            resource.data.status in ['pending_approval', 'verified']
+            && request.resource.data.status == 'rejected'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'rejectedAt', 'rejectedBy', 'updatedAt'
+            ])
+          )
+          || (
+            resource.data.status in ['pending_approval', 'verified', 'rejected', 'revoked']
+            && request.resource.data.status == 'approved'
+            && schoolSubscriptionUsable(resource.data.schoolCode)
+            && (
+              resource.data.memberRole != 'student'
+              || get(/databases/$(database)/documents/users/$(memberId)).data.mobileVerified == true
+            )
+            && (
+              (
+                resource.data.memberRole == 'student'
+                && schoolBefore.studentSeatsUsed < schoolBefore.studentSeatLimit
+                && schoolAfter.studentSeatsUsed == schoolBefore.studentSeatsUsed + 1
+                && schoolAfter.counselorSeatsUsed == schoolBefore.counselorSeatsUsed
+              )
+              || (
+                resource.data.memberRole == 'counselor'
+                && schoolBefore.counselorSeatsUsed < schoolBefore.counselorSeatLimit
+                && schoolAfter.counselorSeatsUsed == schoolBefore.counselorSeatsUsed + 1
+                && schoolAfter.studentSeatsUsed == schoolBefore.studentSeatsUsed
+              )
+            )
+            && schoolAfter.lastSeatMutationMemberUid == memberId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'approvedAt', 'approvedBy', 'updatedAt'
+            ])
+          )
+          || (
+            resource.data.status == 'approved'
+            && request.resource.data.status == 'revoked'
+            && (
+              (
+                resource.data.memberRole == 'student'
+                && schoolBefore.studentSeatsUsed > 0
+                && schoolAfter.studentSeatsUsed == schoolBefore.studentSeatsUsed - 1
+                && schoolAfter.counselorSeatsUsed == schoolBefore.counselorSeatsUsed
+              )
+              || (
+                resource.data.memberRole == 'counselor'
+                && schoolBefore.counselorSeatsUsed > 0
+                && schoolAfter.counselorSeatsUsed == schoolBefore.counselorSeatsUsed - 1
+                && schoolAfter.studentSeatsUsed == schoolBefore.studentSeatsUsed
+              )
+            )
+            && schoolAfter.lastSeatMutationMemberUid == memberId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'revokedAt', 'revokedBy', 'updatedAt'
+            ])
+          )
+        );
+    }
+
+    function validSchoolSeatCounterMutation(code) {
+      let memberId = request.resource.data.lastSeatMutationMemberUid;
+      let memberBefore = get(/databases/$(database)/documents/schoolMemberships/$(memberId)).data;
+      let memberAfter = getAfter(/databases/$(database)/documents/schoolMemberships/$(memberId)).data;
+      return signedIn()
+        && request.auth.uid == resource.data.schoolUid
+        && storedRole(request.auth.uid) == 'school'
+        && request.resource.data.schoolUid == resource.data.schoolUid
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.active == resource.data.active
+        && request.resource.data.approvalStatus == resource.data.approvalStatus
+        && request.resource.data.subscriptionStatus == resource.data.subscriptionStatus
+        && request.resource.data.studentSeatLimit == resource.data.studentSeatLimit
+        && request.resource.data.counselorSeatLimit == resource.data.counselorSeatLimit
+        && validSchoolCodeRecord(request.resource.data, code)
+        && memberBefore.schoolUid == request.auth.uid
+        && memberAfter.schoolUid == request.auth.uid
+        && memberBefore.memberUid == memberId
+        && memberAfter.memberUid == memberId
+        && (
+          (
+            memberBefore.memberRole == 'student'
+            && (
+              (
+                memberBefore.status in ['pending_approval', 'verified', 'rejected', 'revoked']
+                && memberAfter.status == 'approved'
+                && request.resource.data.studentSeatsUsed == resource.data.studentSeatsUsed + 1
+              )
+              || (
+                memberBefore.status == 'approved'
+                && memberAfter.status == 'revoked'
+                && request.resource.data.studentSeatsUsed == resource.data.studentSeatsUsed - 1
+              )
+            )
+            && request.resource.data.counselorSeatsUsed == resource.data.counselorSeatsUsed
+          )
+          || (
+            memberBefore.memberRole == 'counselor'
+            && (
+              (
+                memberBefore.status in ['pending_approval', 'verified', 'rejected', 'revoked']
+                && memberAfter.status == 'approved'
+                && request.resource.data.counselorSeatsUsed == resource.data.counselorSeatsUsed + 1
+              )
+              || (
+                memberBefore.status == 'approved'
+                && memberAfter.status == 'revoked'
+                && request.resource.data.counselorSeatsUsed == resource.data.counselorSeatsUsed - 1
+              )
+            )
+            && request.resource.data.studentSeatsUsed == resource.data.studentSeatsUsed
+          )
+        )
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'studentSeatsUsed', 'counselorSeatsUsed', 'lastSeatMutationMemberUid',
+          'lastSeatMutationAt', 'updatedAt'
+        ]);
+    }
+
+    function validDataQualityReport(data) {
+      return data.keys().hasOnly([
+        'ownerUid', 'ownerEmail', 'reportType', 'reasonCode', 'entityType',
+        'entityId', 'entityName', 'entityUrl', 'studyAreaId', 'programmeName',
+        'suggestedInstitutionName', 'suggestedProgrammeName', 'description',
+        'status', 'priority', 'localCreatedAt', 'createdAt', 'updatedAt'
+      ])
+      && data.ownerUid == request.auth.uid
+      && data.reportType in ['incorrect_information', 'missing_institution', 'missing_course']
+      && data.status == 'new'
+      && data.priority == 'normal'
+      && shortString(data.entityType, 80)
+      && shortString(data.entityId, 700)
+      && shortString(data.entityUrl, 1000)
+      && optionalString(data, 'ownerEmail', 320)
+      && optionalString(data, 'reasonCode', 80)
+      && optionalString(data, 'entityName', 240)
+      && optionalString(data, 'studyAreaId', 120)
+      && optionalString(data, 'programmeName', 400)
+      && optionalString(data, 'suggestedInstitutionName', 240)
+      && optionalString(data, 'suggestedProgrammeName', 400)
+      && optionalString(data, 'description', 3000)
+      && optionalString(data, 'localCreatedAt', 80);
+    }
+
+    function validProfileView(data) {
+      return data.keys().hasOnly([
+        'ownerUid', 'entityId', 'entityName', 'entityUrl', 'incomplete',
+        'localViewedAt', 'viewedAt'
+      ])
+      && data.ownerUid == request.auth.uid
+      && shortString(data.entityId, 700)
+      && shortString(data.entityUrl, 1000)
+      && data.incomplete is bool
+      && optionalString(data, 'entityName', 240)
+      && optionalString(data, 'localViewedAt', 80);
+    }
+
+    match /users/{userId} {
+      allow create: if validInitialProfile(request.resource.data, userId);
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && validSelfProfileUpdate());
+      allow delete: if isAdmin();
+    }
+
+    match /adminProfiles/{userId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /studentProfiles/{userId} {
+      allow create: if owns(userId)
+        && storedRole(userId) == 'student'
+        && request.resource.data.uid == userId
+        && request.resource.data.schoolCode == get(/databases/$(database)/documents/users/$(userId)).data.schoolCode
+        && request.resource.data.schoolUid == get(/databases/$(database)/documents/users/$(userId)).data.schoolUid
+        && validCoreProfile(request.resource.data);
+      allow read: if owns(userId)
+        || isAdmin()
+        || (
+          approvedMembership(userId)
+          && sameSchoolStaff(get(/databases/$(database)/documents/schoolMemberships/$(userId)).data.schoolUid)
+        );
+      allow update: if isAdmin() || (owns(userId) && storedRole(userId) == 'student' && validSelfProfileUpdate());
+      allow delete: if isAdmin();
+    }
+
+    match /schoolProfiles/{userId} {
+      allow create: if owns(userId)
+        && storedRole(userId) == 'school'
+        && validCoreProfile(request.resource.data)
+        && request.resource.data.uid == userId;
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && storedRole(userId) == 'school' && validSelfProfileUpdate());
+      allow delete: if isAdmin();
+    }
+
+    match /counselorProfiles/{userId} {
+      allow create: if owns(userId)
+        && storedRole(userId) == 'counselor'
+        && validCoreProfile(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.staffInviteCode == get(/databases/$(database)/documents/users/$(userId)).data.staffInviteCode;
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId) && storedRole(userId) == 'counselor' && validSelfProfileUpdate());
+      allow delete: if isAdmin();
+    }
+
+    match /schoolCodes/{code} {
+      allow create: if signedIn()
+        && request.resource.data.schoolUid == request.auth.uid
+        && storedRole(request.auth.uid) == 'school'
+        && validSchoolCodeRecord(request.resource.data, code)
+        && request.resource.data.active == false
+        && request.resource.data.approvalStatus == 'pending_approval'
+        && request.resource.data.subscriptionStatus == 'inactive'
+        && request.resource.data.studentSeatLimit == 0
+        && request.resource.data.counselorSeatLimit == 0
+        && request.resource.data.studentSeatsUsed == 0
+        && request.resource.data.counselorSeatsUsed == 0;
+      allow get: if isAdmin()
+        || (signedIn() && resource.data.schoolUid == request.auth.uid)
+        || schoolSubscriptionUsable(code);
+      allow list: if isAdmin();
+      allow update: if (isAdmin() && validSchoolCodeRecord(request.resource.data, code))
+        || (!isAdmin() && validSchoolSeatCounterMutation(code));
+      allow delete: if isAdmin();
+    }
+
+    match /schoolMemberships/{memberId} {
+      allow create: if validPendingMembership(request.resource.data, memberId);
+      allow read: if isAdmin()
+        || owns(memberId)
+        || (
+          signedIn()
+          && storedRole(request.auth.uid) == 'school'
+          && resource.data.schoolUid == request.auth.uid
+        )
+        || sameSchoolStaff(resource.data.schoolUid);
+      allow update: if isAdmin() || validSchoolMembershipReview(memberId);
+      allow delete: if isAdmin() || (
+        owns(memberId)
+        && resource.data.status in ['pending_approval', 'rejected']
+      );
+    }
+
+    match /staffInvitations/{invitationId} {
+      allow create: if signedIn()
+        && storedRole(request.auth.uid) == 'school'
+        && request.resource.data.schoolUid == request.auth.uid
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'invited'
+        && validCounselorInvitation(request.resource.data, invitationId)
+        && schoolSubscriptionUsable(request.resource.data.schoolCode)
+        && get(/databases/$(database)/documents/schoolCodes/$(request.resource.data.schoolCode)).data.schoolUid == request.auth.uid;
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.schoolUid == request.auth.uid && storedRole(request.auth.uid) == 'school')
+        || (
+          signedIn()
+          && request.auth.token.email is string
+          && resource.data.email == request.auth.token.email
+        );
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.schoolUid == request.auth.uid
+          && storedRole(request.auth.uid) == 'school'
+          && request.resource.data.invitationId == resource.data.invitationId
+          && request.resource.data.schoolUid == resource.data.schoolUid
+          && request.resource.data.schoolCode == resource.data.schoolCode
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.status == 'revoked'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'revokedAt', 'revokedBy', 'updatedAt'
+          ])
+        )
+        || (
+          signedIn()
+          && request.auth.token.email is string
+          && request.auth.token.email == resource.data.email
+          && resource.data.status == 'invited'
+          && request.resource.data.status == 'accepted'
+          && request.resource.data.acceptedByUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'acceptedByUid', 'acceptedAt', 'updatedAt'
+          ])
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /accountDeletionRequests/{userId} {
+      allow create: if owns(userId)
+        && request.resource.data.keys().hasOnly(['ownerUid', 'status', 'requestedAt', 'reason'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'requested'
+        && optionalString(request.resource.data, 'reason', 1000);
+      allow read: if owns(userId) || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /universityProfiles/{userId} {
+      allow read, write: if false;
+    }
+
+    match /loginRecords/{recordId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'actionType', 'uid', 'role', 'name', 'email', 'mobile', 'schoolName',
+          'schoolCode', 'classLevel', 'stream', 'provider', 'page', 'attribution',
+          'userAgent', 'localCreatedAt', 'ownerUid', 'createdAt'
+        ]);
+      allow read: if isAdmin() || ownsRecord();
+      allow update, delete: if false;
+    }
+
+    match /dashboardStores/{userId} {
+      allow create: if owns(userId) && createsOwnedRecord() && accountCanUsePrivateData(userId);
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (
+        owns(userId)
+        && accountCanUsePrivateData(userId)
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /counselorRequests/{requestId} {
+      allow create: if createsOwnedRecord() && accountCanUsePrivateData(request.auth.uid);
+      allow read: if isAdmin() || ownsRecord() || assignedCounselor(resource.data);
+      allow update: if isAdmin() || (
+        ownsRecord()
+        && accountCanUsePrivateData(request.auth.uid)
+        && request.resource.data.ownerUid == request.auth.uid
+      ) || (
+        assignedCounselor(resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.counselorId == resource.data.counselorId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'preferredSlot', 'counselorUpdatedAt', 'counselorUpdatedAtLocal'
+        ])
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /careerSessions/{sessionId} {
+      allow create: if createsOwnedRecord() && accountCanUsePrivateData(request.auth.uid);
+      allow read: if isAdmin() || ownsRecord() || assignedCounselor(resource.data);
+      allow update: if isAdmin() || (
+        ownsRecord()
+        && accountCanUsePrivateData(request.auth.uid)
+        && request.resource.data.ownerUid == request.auth.uid
+      ) || (
+        assignedCounselor(resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.counselorId == resource.data.counselorId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'preferredSlot', 'counselorUpdatedAt', 'counselorUpdatedAtLocal'
+        ])
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /counselingCases/{studentId} {
+      allow create: if isAdmin() || (
+        sameSchoolCounselor(request.resource.data.schoolUid)
+        && request.resource.data.studentUid == studentId
+        && exists(/databases/$(database)/documents/studentProfiles/$(studentId))
+        && studentApprovedForSchool(studentId, request.resource.data.schoolUid)
+        && validCounselingCase(request.resource.data, studentId)
+      );
+      allow read: if isAdmin() || sameSchoolCounselor(resource.data.schoolUid);
+      allow update: if isAdmin() || (
+        sameSchoolCounselor(resource.data.schoolUid)
+        && request.resource.data.schoolUid == resource.data.schoolUid
+        && request.resource.data.studentUid == resource.data.studentUid
+        && validCounselingCase(request.resource.data, studentId)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /onboardingRequests/{requestId} {
+      allow create: if createsOwnedRecord();
+      allow read: if isAdmin() || ownsRecord();
+      allow update: if isAdmin() || (
+        ownsRecord()
+        && request.resource.data.ownerUid == request.auth.uid
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /dataQualityReports/{reportId} {
+      allow create: if signedIn() && createsOwnedRecord() && validDataQualityReport(request.resource.data);
+      allow read: if isAdmin() || ownsRecord();
+      allow update, delete: if isAdmin();
+    }
+
+    match /institutionProfileViews/{viewId} {
+      allow create: if signedIn() && createsOwnedRecord() && validProfileView(request.resource.data);
+      allow read: if isAdmin() || ownsRecord();
+      allow update, delete: if false;
+    }
+
+    match /dataQualityHistory/{historyId} {
+      allow create, read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

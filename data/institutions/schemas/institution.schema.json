@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/institution.schema.json",
+  "title": "Scholyn canonical institution",
+  "type": "object",
+  "required": ["id", "name", "location", "publicationStatus"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aisheCode": {
+      "type": "string",
+      "pattern": "^[A-Z]-[0-9]+$"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "country": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "officialWebsite": {
+      "type": "string",
+      "format": "uri"
+    },
+    "logoAsset": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "publicationStatus": {
+      "enum": ["verified", "curated", "internal_only"]
+    }
+  },
+  "additionalProperties": true
+}

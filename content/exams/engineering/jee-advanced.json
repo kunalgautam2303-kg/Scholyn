@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/jee-advanced.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "jee-advanced",
+    "name": "JEE Advanced",
+    "fullName": "Joint Entrance Examination Advanced",
+    "authority": {
+      "name": "Joint Admission Board / current organising IIT",
+      "officialWebsite": "https://jeeadv.ac.in/"
+    },
+    "category": "engineering",
+    "level": "Undergraduate",
+    "scope": "national",
+    "examType": [
+      "engineering",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://jeeadv.ac.in/",
+    "overview": "JEE Advanced is the entrance examination for undergraduate admission to the Indian Institutes of Technology. Only eligible candidates who qualify JEE Main within the required rank criteria can appear for it.",
+    "eligibility": "Candidates must qualify JEE Main and meet the latest JEE Advanced eligibility rules, including performance category, age, number of attempts and Class 12 appearance requirements.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Advanced problem solving",
+      "Multi-concept application"
+    ],
+    "examPattern": "The exam is computer-based and usually includes two compulsory papers. Question formats can include single correct, multiple correct, numerical and comprehension-style problems, with marking schemes announced in the exam instructions.",
+    "admissionOptions": [
+      "IIT B.Tech programs across engineering branches such as Computer Science, Electrical, Mechanical, Civil, Chemical, Aerospace, Metallurgy and related disciplines",
+      "Integrated M.Tech or dual-degree programs at IITs where offered",
+      "B.S. or integrated science programs at IITs where offered",
+      "Architecture admission at IITs through architecture-specific process where applicable",
+      "Seat allotment through JoSAA based on rank, category, choices and seat availability"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Move beyond formula use and practice multi-step conceptual problems.",
+      "Analyze every mock test for topic-level weaknesses.",
+      "Revise inorganic and organic chemistry regularly to avoid memory gaps.",
+      "Practice mixed-topic papers to improve decision-making during the exam.",
+      "Read marking instructions carefully because negative marking can vary by section."
+    ],
+    "acceptedBy": [
+      "Indian Institutes of Technology",
+      "Selected institutes using JEE Advanced scores"
+    ],
+    "relatedCareers": [
+      "Computer Science Engineer",
+      "Information Technology Engineer",
+      "Artificial Intelligence Engineer",
+      "Data Science Engineer",
+      "Machine Learning Engineer",
+      "Software Engineer",
+      "Mechanical Engineer",
+      "Civil Engineer",
+      "Electrical Engineer",
+      "Electronics Engineer",
+      "Electronics & Communication Engineer",
+      "Robotics Engineer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates must qualify JEE Main and meet the latest JEE Advanced eligibility rules, including performance category, age, number of attempts and Class 12 appearance requirements.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current JEE Advanced notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for JEE Advanced, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for JEE Advanced are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the JEE Advanced route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official JEE Advanced notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "JEE Advanced examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official JEE Advanced pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official JEE Advanced pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Mathematics",
+          "note": "See the current official JEE Advanced pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Advanced problem solving",
+          "note": "See the current official JEE Advanced pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Multi-concept application",
+          "note": "See the current official JEE Advanced pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The exam is computer-based and usually includes two compulsory papers. Question formats can include single correct, multiple correct, numerical and comprehension-style problems, with marking schemes announced in the exam instructions.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for JEE Advanced to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official JEE Advanced syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-jee-advanced"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official JEE Advanced syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-jee-advanced"
+      },
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official JEE Advanced syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-jee-advanced"
+      },
+      {
+        "subject": "Advanced problem solving",
+        "topics": [
+          "Use the current official JEE Advanced syllabus for the exact topics under Advanced problem solving."
+        ],
+        "officialSyllabusSourceRef": "official-jee-advanced"
+      },
+      {
+        "subject": "Multi-concept application",
+        "topics": [
+          "Use the current official JEE Advanced syllabus for the exact topics under Multi-concept application."
+        ],
+        "officialSyllabusSourceRef": "official-jee-advanced"
+      }
+    ],
+    "selectionProcess": [
+      "JEE Advanced application and eligibility verification through the official process.",
+      "JEE Advanced assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "IIT B.Tech programs across engineering branches such as Computer Science, Electrical, Mechanical, Civil, Chemical, Aerospace, Metallurgy and related disciplines",
+        "Integrated M.Tech or dual-degree programs at IITs where offered",
+        "B.S. or integrated science programs at IITs where offered",
+        "Architecture admission at IITs through architecture-specific process where applicable",
+        "Seat allotment through JoSAA based on rank, category, choices and seat availability"
+      ],
+      "institutionsOrServices": [
+        "Indian Institutes of Technology",
+        "Selected institutes using JEE Advanced scores"
+      ],
+      "nextStepAfterResult": "After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in JEE Advanced depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Move beyond formula use and practice multi-step conceptual problems.",
+        "Analyze every mock test for topic-level weaknesses.",
+        "Revise inorganic and organic chemistry regularly to avoid memory gaps.",
+        "Practice mixed-topic papers to improve decision-making during the exam.",
+        "Read marking instructions carefully because negative marking can vary by section."
+      ],
+      "mockTestStrategy": [
+        "Use timed JEE Advanced mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated JEE Advanced pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official JEE Advanced website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AP EAPCET",
+      "BITSAT",
+      "COMEDK UGET",
+      "GATE for PG",
+      "GUJCET",
+      "ICAR AIEEA"
+    ],
+    "sources": [
+      {
+        "id": "official-jee-advanced",
+        "label": "Official JEE Advanced page",
+        "name": "Official JEE Advanced page",
+        "url": "https://jeeadv.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for JEE Advanced; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "jee-advanced-purpose",
+        "question": "What is JEE Advanced used for?",
+        "answer": "JEE Advanced is the entrance examination for undergraduate admission to the Indian Institutes of Technology. Only eligible candidates who qualify JEE Main within the required rank criteria can appear for it.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-authority",
+        "question": "Who conducts or governs JEE Advanced?",
+        "answer": "Joint Admission Board / current organising IIT is the official authority recorded for JEE Advanced. Use https://jeeadv.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-eligibility",
+        "question": "Who is eligible for JEE Advanced?",
+        "answer": "Candidates must qualify JEE Main and meet the latest JEE Advanced eligibility rules, including performance category, age, number of attempts and Class 12 appearance requirements. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-subjects",
+        "question": "Which subjects are required for JEE Advanced?",
+        "answer": "No universal subject list is published in this stable profile because JEE Advanced subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-age-attempts",
+        "question": "Is there an age limit or attempt limit for JEE Advanced?",
+        "answer": "Check the current JEE Advanced notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for JEE Advanced, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-mode",
+        "question": "What is the mode of JEE Advanced?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-pattern",
+        "question": "What is the exam pattern of JEE Advanced?",
+        "answer": "The exam is computer-based and usually includes two compulsory papers. Question formats can include single correct, multiple correct, numerical and comprehension-style problems, with marking schemes announced in the exam instructions. The assessment or selection stages recorded here are JEE Advanced examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-syllabus",
+        "question": "What is the syllabus for JEE Advanced?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Mathematics, Advanced problem solving, Multi-concept application. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-negative-marking",
+        "question": "Does JEE Advanced have negative marking?",
+        "answer": "The exam is computer-based and usually includes two compulsory papers. Question formats can include single correct, multiple correct, numerical and comprehension-style problems, with marking schemes announced in the exam instructions. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-selection",
+        "question": "What happens after the JEE Advanced exam or assessment?",
+        "answer": "JEE Advanced application and eligibility verification through the official process. JEE Advanced assessment according to the official pattern. Download admit card and follow exam-day instructions. After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-outcomes",
+        "question": "Which courses, posts or outcomes are available through JEE Advanced?",
+        "answer": "IIT B.Tech programs across engineering branches such as Computer Science, Electrical, Mechanical, Civil, Chemical, Aerospace, Metallurgy and related disciplines; Integrated M.Tech or dual-degree programs at IITs where offered; B.S. or integrated science programs at IITs where offered; Architecture admission at IITs through architecture-specific process where applicable Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-accepted-by",
+        "question": "Which institutions or services accept JEE Advanced?",
+        "answer": "Indian Institutes of Technology, Selected institutes using JEE Advanced scores are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-preparation",
+        "question": "How should I prepare for JEE Advanced?",
+        "answer": "Move beyond formula use and practice multi-step conceptual problems. Analyze every mock test for topic-level weaknesses. Revise inorganic and organic chemistry regularly to avoid memory gaps. Practice mixed-topic papers to improve decision-making during the exam. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-after-result",
+        "question": "What should I do after the JEE Advanced result?",
+        "answer": "After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-alternatives",
+        "question": "What are alternatives or related exams to JEE Advanced?",
+        "answer": "Related exams in the same broad category include AP EAPCET, BITSAT, COMEDK UGET, GATE for PG, GUJCET.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-application-process",
+        "question": "How do I apply for JEE Advanced?",
+        "answer": "The recorded application route for JEE Advanced is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-application-documents",
+        "question": "Which documents are required for the JEE Advanced application?",
+        "answer": "The exact document and upload-specification list for JEE Advanced belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://jeeadv.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-application-correction",
+        "question": "Can I correct my JEE Advanced application after submitting it?",
+        "answer": "A correction facility for JEE Advanced, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://jeeadv.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-result-score-rank",
+        "question": "How are the JEE Advanced result, score or rank used?",
+        "answer": "After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-counselling",
+        "question": "Is counselling or another selection stage required after JEE Advanced?",
+        "answer": "After the JEE Advanced result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-exam-day",
+        "question": "What should I carry on the JEE Advanced exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for JEE Advanced are current-cycle rules. Follow the current admit card and official exam-day instructions at https://jeeadv.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-dates-fees",
+        "question": "Where should I check the latest JEE Advanced dates and fees?",
+        "answer": "Use https://jeeadv.ac.in/ for the latest JEE Advanced notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-eligibility-check",
+        "question": "How can I confirm that I am eligible for JEE Advanced?",
+        "answer": "Candidates must qualify JEE Main and meet the latest JEE Advanced eligibility rules, including performance category, age, number of attempts and Class 12 appearance requirements. Check the current JEE Advanced notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for JEE Advanced, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-language-calculator",
+        "question": "Which languages and calculator rules apply to JEE Advanced?",
+        "answer": "Language availability is not treated as universal in the stable JEE Advanced profile. Follow the current official exam-day instructions for JEE Advanced to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      },
+      {
+        "id": "jee-advanced-preparation-resources",
+        "question": "Which official preparation resources should I use for JEE Advanced?",
+        "answer": "For JEE Advanced, the stable profile recommends: Check the official JEE Advanced website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-jee-advanced"
+        ]
+      }
+    ],
+    "metaDescription": "JEE Advanced: JEE Advanced is the entrance examination for undergraduate admission to the Indian Institutes of Technology. Only eligible candidates who...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

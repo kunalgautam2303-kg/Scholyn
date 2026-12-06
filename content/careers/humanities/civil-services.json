@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/civil-services.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/civil-services.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "civil-services",
+    "name": "Civil Services",
+    "icon": "🏛️",
+    "description": "UPSC, state services, governance, policy and public administration careers.",
+    "file": "civil-services.json"
+  },
+  "records": [
+    {
+      "id": "ias-officer",
+      "name": "IAS Officer",
+      "overview": "IAS officers work in administration, policy implementation, governance and public service across districts, states and central ministries.",
+      "eligibility": "Graduation in any discipline followed by UPSC Civil Services Examination.",
+      "futureScope": "High-impact public leadership role with governance and policy responsibility.",
+      "skills": [
+        "Governance",
+        "Decision making",
+        "Public policy",
+        "Leadership"
+      ]
+    },
+    {
+      "id": "ips-officer",
+      "name": "IPS Officer",
+      "overview": "IPS officers lead policing, law and order, investigation, security and public safety functions.",
+      "eligibility": "Graduation in any discipline followed by UPSC Civil Services Examination and physical standards.",
+      "futureScope": "Scope in state police, central armed police, intelligence and security leadership.",
+      "skills": [
+        "Leadership",
+        "Courage",
+        "Law enforcement",
+        "Crisis management"
+      ]
+    },
+    {
+      "id": "ifs-officer",
+      "name": "Foreign Service Officer",
+      "overview": "Foreign service officers represent India in diplomacy, international relations, consular services and global negotiations.",
+      "eligibility": "Graduation in any discipline followed by UPSC Civil Services Examination.",
+      "futureScope": "Scope in embassies, missions, diplomacy, multilateral organisations and foreign policy.",
+      "skills": [
+        "Diplomacy",
+        "Communication",
+        "International affairs",
+        "Analysis"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Civil Services",
+    "careers": [
+      {
+        "id": "ias-officer",
+        "name": "IAS Officer",
+        "overview": "IAS officers work in administration, policy implementation, governance and public service across districts, states and central ministries.",
+        "eligibility": "Graduation in any discipline followed by UPSC Civil Services Examination.",
+        "futureScope": "High-impact public leadership role with governance and policy responsibility.",
+        "skills": [
+          "Governance",
+          "Decision making",
+          "Public policy",
+          "Leadership"
+        ]
+      },
+      {
+        "id": "ips-officer",
+        "name": "IPS Officer",
+        "overview": "IPS officers lead policing, law and order, investigation, security and public safety functions.",
+        "eligibility": "Graduation in any discipline followed by UPSC Civil Services Examination and physical standards.",
+        "futureScope": "Scope in state police, central armed police, intelligence and security leadership.",
+        "skills": [
+          "Leadership",
+          "Courage",
+          "Law enforcement",
+          "Crisis management"
+        ]
+      },
+      {
+        "id": "ifs-officer",
+        "name": "Foreign Service Officer",
+        "overview": "Foreign service officers represent India in diplomacy, international relations, consular services and global negotiations.",
+        "eligibility": "Graduation in any discipline followed by UPSC Civil Services Examination.",
+        "futureScope": "Scope in embassies, missions, diplomacy, multilateral organisations and foreign policy.",
+        "skills": [
+          "Diplomacy",
+          "Communication",
+          "International affairs",
+          "Analysis"
+        ]
+      }
+    ]
+  }
+}

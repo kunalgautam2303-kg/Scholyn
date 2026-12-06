@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/food-agriculture.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/food-agriculture.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "food-agriculture",
+    "name": "Food & Agriculture",
+    "icon": "🌾",
+    "description": "Agriculture, food technology, agribusiness and sustainability careers.",
+    "file": "food-agriculture.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

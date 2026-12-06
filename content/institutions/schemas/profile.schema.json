@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/institutions/profile.schema.json",
+  "title": "Scholyn Institution Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "institutionId", "name", "slug", "state", "evidenceIds"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "institutionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "type": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "city": {
+      "type": "string"
+    },
+    "officialWebsite": {
+      "type": "string",
+      "format": "uri"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "lastVerifiedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

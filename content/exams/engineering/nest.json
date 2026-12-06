@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/nest.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "nest",
+    "name": "NEST",
+    "fullName": "National Entrance Screening Test",
+    "authority": {
+      "name": "Official authority for NEST",
+      "officialWebsite": "https://www.nestexam.in/"
+    },
+    "category": "pure-sciences-research",
+    "level": "Undergraduate / integrated MSc",
+    "scope": "mixed",
+    "examType": [
+      "pure-sciences-research",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://www.nestexam.in/",
+    "overview": "National Entrance Screening Test (NEST) is a Undergraduate / integrated MSc examination, admission or professional-selection route associated with Pure Sciences & Research. NEST is used for admission to integrated science programs at NISER Bhubaneswar and UM-DAE CEBS Mumbai. The recorded outcomes include Integrated MSc programs at NISER Bhubaneswar and Integrated MSc programs at UM-DAE CEBS Mumbai. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Candidates need Class 12 science eligibility and must meet age, marks, category and subject rules in the latest NEST brochure.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year",
+    "syllabus": [
+      "Biology",
+      "Chemistry",
+      "Mathematics",
+      "Physics"
+    ],
+    "examPattern": "The test covers core science subjects and uses the marking/section rules notified for the current year. Admission follows rank, seat availability and counselling rules.",
+    "admissionOptions": [
+      "Integrated MSc programs at NISER Bhubaneswar",
+      "Integrated MSc programs at UM-DAE CEBS Mumbai",
+      "Research-oriented physics, chemistry, biology and mathematics pathways",
+      "Science research careers leading toward postgraduate and doctoral study"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "NISER Bhubaneswar",
+      "UM-DAE CEBS Mumbai",
+      "Participating science research programs"
+    ],
+    "relatedCareers": [
+      "Physicist",
+      "Chemist",
+      "Mathematician",
+      "Statistician",
+      "Biologist",
+      "Microbiologist",
+      "Biochemist",
+      "Zoologist",
+      "Botanist",
+      "Geologist",
+      "Astronomer",
+      "Environmental Researcher"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates need Class 12 science eligibility and must meet age, marks, category and subject rules in the latest NEST brochure.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current NEST notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for NEST, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for NEST are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the NEST route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official NEST notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "NEST examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Biology",
+          "note": "See the current official NEST pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official NEST pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Mathematics",
+          "note": "See the current official NEST pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Physics",
+          "note": "See the current official NEST pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The test covers core science subjects and uses the marking/section rules notified for the current year. Admission follows rank, seat availability and counselling rules.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for NEST to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Biology",
+        "topics": [
+          "Use the current official NEST syllabus for the exact topics under Biology."
+        ],
+        "officialSyllabusSourceRef": "official-nest"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official NEST syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-nest"
+      },
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official NEST syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-nest"
+      },
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official NEST syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-nest"
+      }
+    ],
+    "selectionProcess": [
+      "NEST application and eligibility verification through the official process.",
+      "NEST assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Integrated MSc programs at NISER Bhubaneswar",
+        "Integrated MSc programs at UM-DAE CEBS Mumbai",
+        "Research-oriented physics, chemistry, biology and mathematics pathways",
+        "Science research careers leading toward postgraduate and doctoral study"
+      ],
+      "institutionsOrServices": [
+        "NISER Bhubaneswar",
+        "UM-DAE CEBS Mumbai",
+        "Participating science research programs"
+      ],
+      "nextStepAfterResult": "After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in NEST depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed NEST mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated NEST pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official NEST website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "BET",
+      "CMI Entrance",
+      "CSIR UGC NET",
+      "GAT-B",
+      "IISER Aptitude Test",
+      "IIT JAM"
+    ],
+    "sources": [
+      {
+        "id": "official-nest",
+        "label": "Official NEST page",
+        "name": "Official NEST page",
+        "url": "https://www.nestexam.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for NEST; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "nest-purpose",
+        "question": "What is NEST used for?",
+        "answer": "National Entrance Screening Test (NEST) is a Undergraduate / integrated MSc examination, admission or professional-selection route associated with Pure Sciences & Research. NEST is used for admission to integrated science programs at NISER Bhubaneswar and UM-DAE CEBS Mumbai. The recorded outcomes include Integrated MSc programs at NISER Bhubaneswar and Integrated MSc programs at UM-DAE CEBS Mumbai. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-authority",
+        "question": "Who conducts or governs NEST?",
+        "answer": "Official authority for NEST is the official authority recorded for NEST. Use https://www.nestexam.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-eligibility",
+        "question": "Who is eligible for NEST?",
+        "answer": "Candidates need Class 12 science eligibility and must meet age, marks, category and subject rules in the latest NEST brochure. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-subjects",
+        "question": "Which subjects are required for NEST?",
+        "answer": "No universal subject list is published in this stable profile because NEST subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-age-attempts",
+        "question": "Is there an age limit or attempt limit for NEST?",
+        "answer": "Check the current NEST notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NEST, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-mode",
+        "question": "What is the mode of NEST?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-pattern",
+        "question": "What is the exam pattern of NEST?",
+        "answer": "The test covers core science subjects and uses the marking/section rules notified for the current year. Admission follows rank, seat availability and counselling rules. The assessment or selection stages recorded here are NEST examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-syllabus",
+        "question": "What is the syllabus for NEST?",
+        "answer": "The stable syllabus framework currently records Biology, Chemistry, Mathematics, Physics. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-negative-marking",
+        "question": "Does NEST have negative marking?",
+        "answer": "The test covers core science subjects and uses the marking/section rules notified for the current year. Admission follows rank, seat availability and counselling rules. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-selection",
+        "question": "What happens after the NEST exam or assessment?",
+        "answer": "NEST application and eligibility verification through the official process. NEST assessment according to the official pattern. Download admit card and follow exam-day instructions. After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-outcomes",
+        "question": "Which courses, posts or outcomes are available through NEST?",
+        "answer": "Integrated MSc programs at NISER Bhubaneswar; Integrated MSc programs at UM-DAE CEBS Mumbai; Research-oriented physics, chemistry, biology and mathematics pathways; Science research careers leading toward postgraduate and doctoral study Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-accepted-by",
+        "question": "Which institutions or services accept NEST?",
+        "answer": "NISER Bhubaneswar, UM-DAE CEBS Mumbai, Participating science research programs are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-preparation",
+        "question": "How should I prepare for NEST?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-after-result",
+        "question": "What should I do after the NEST result?",
+        "answer": "After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-alternatives",
+        "question": "What are alternatives or related exams to NEST?",
+        "answer": "Related exams in the same broad category include BET, CMI Entrance, CSIR UGC NET, GAT-B, IISER Aptitude Test.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-application-process",
+        "question": "How do I apply for NEST?",
+        "answer": "The recorded application route for NEST is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-application-documents",
+        "question": "Which documents are required for the NEST application?",
+        "answer": "The exact document and upload-specification list for NEST belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.nestexam.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-application-correction",
+        "question": "Can I correct my NEST application after submitting it?",
+        "answer": "A correction facility for NEST, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.nestexam.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-result-score-rank",
+        "question": "How are the NEST result, score or rank used?",
+        "answer": "After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-counselling",
+        "question": "Is counselling or another selection stage required after NEST?",
+        "answer": "After the NEST result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-exam-day",
+        "question": "What should I carry on the NEST exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for NEST are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.nestexam.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-dates-fees",
+        "question": "Where should I check the latest NEST dates and fees?",
+        "answer": "Use https://www.nestexam.in/ for the latest NEST notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-eligibility-check",
+        "question": "How can I confirm that I am eligible for NEST?",
+        "answer": "Candidates need Class 12 science eligibility and must meet age, marks, category and subject rules in the latest NEST brochure. Check the current NEST notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for NEST, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-language-calculator",
+        "question": "Which languages and calculator rules apply to NEST?",
+        "answer": "Language availability is not treated as universal in the stable NEST profile. Follow the current official exam-day instructions for NEST to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      },
+      {
+        "id": "nest-preparation-resources",
+        "question": "Which official preparation resources should I use for NEST?",
+        "answer": "For NEST, the stable profile recommends: Check the official NEST website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-nest"
+        ]
+      }
+    ],
+    "metaDescription": "NEST: National Entrance Screening Test (NEST) is a Undergraduate / integrated MSc examination, admission or professional-selection route associated with...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 9,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

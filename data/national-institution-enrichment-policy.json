@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "status": "approved",
+  "scope": "Evidence-safe national enrichment for every AISHE institution identity",
+  "requiredIdentityCount": 71841,
+  "baselineDefinition": "Every AISHE code has a permanent identity profile plus a machine-readable ledger row containing registry metadata completeness, source traceability, website review state, evidence tier, review state, deterministic review shard and next action.",
+  "executionPlan": {
+    "mode": "category-completion-gated",
+    "currentCategory": "standalone",
+    "categoryOrder": [
+      "universities",
+      "colleges",
+      "standalone"
+    ],
+    "categoryCounts": {
+      "universities": 1420,
+      "colleges": 53615,
+      "standalone": 16806
+    },
+    "batchSize": 50,
+    "categoryBatchCounts": {
+      "universities": 29,
+      "colleges": 1073,
+      "standalone": 337
+    },
+    "orderingWithinCategory": [
+      "normalized institution name",
+      "state or union territory",
+      "AISHE code"
+    ],
+    "completionGate": "Complete and validate every university identity before starting college enrichment; complete and validate every college identity before starting standalone-institution enrichment."
+  },
+  "requiredDimensions": [
+    "AISHE code and institution name",
+    "institution category",
+    "state and district where listed",
+    "institution type and management where listed",
+    "establishment year and area classification where listed",
+    "affiliating university identity where listed",
+    "AISHE-listed website safety classification",
+    "curated canonical match where exact",
+    "source shard and registry snapshot date",
+    "evidence tier, review state and next action"
+  ],
+  "missingValuePolicy": "Optional values absent from the AISHE snapshot remain explicitly unavailable. Missing values are never estimated, inferred or copied from aggregators.",
+  "deepEnrichmentPolicy": {
+    "fields": [
+      "programmes",
+      "admissions",
+      "fees",
+      "scholarships and financial assistance",
+      "recognition and accreditation",
+      "facilities",
+      "contacts"
+    ],
+    "sources": "Current institution-owned pages or current official authority sources only.",
+    "automaticPublication": false,
+    "cycleSpecificClaimsRequireDates": true,
+    "unsupportedIntakeSeatsCutoffsRankingsPlacementsSalariesOutcomes": "never publish"
+  },
+  "completionCriteria": {
+    "oneLedgerRowPerAisheCode": true,
+    "onePermanentProfilePerAisheCode": true,
+    "oneWebsiteReviewStatePerAisheCode": true,
+    "oneSourceTracePerAisheCode": true,
+    "oneNextActionPerAisheCode": true,
+    "deterministicReviewShards": true,
+    "categoryCompletionOrderEnforced": true,
+    "duplicateAisheCodes": 0,
+    "uiDesignChanges": 0
+  },
+  "designBoundary": "Data enrichment follows the approved category order. Public pages may simplify warning-heavy presentation without weakening source validation, verification dates or unsupported-claim controls."
+}

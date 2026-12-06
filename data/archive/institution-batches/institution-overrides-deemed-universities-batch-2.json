@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "national-official-page-enrichment-pack-28",
+    "lastReviewed": "2026-07-31",
+    "nextReviewAt": "2027-01-31",
+    "targetRecordCount": 50,
+    "recordCount": 1,
+    "scope": "deemedUniversities companion overrides for pack 28, written so canonical migration keeps the dated official-source-enriched review status.",
+    "publicationBoundaries": [
+      "Institution-owned and official authority sources only.",
+      "No copied numeric fee value, intake, seat, cut-off, ranking, salary, package, employer roster or placement outcome is added by this pack.",
+      "Cycle-specific admission pages are retained as source navigation rather than durable deadlines or thresholds."
+    ]
+  },
+  "universities": [
+    {
+      "id": "blde-deemed-to-be-university",
+      "name": "BLDE Deemed-to-be University",
+      "aliases": [
+        "BLDE Vijayapura"
+      ],
+      "type": "Deemed-to-be University",
+      "category": "Private Deemed-to-be University",
+      "city": "Vijayapura",
+      "state": "Karnataka",
+      "country": "India",
+      "officialWebsite": "https://bldedu.ac.in/",
+      "streams": [
+        "Health Sciences",
+        "Allied Health",
+        "Research"
+      ],
+      "indexable": true,
+      "aisheCode": "U-0214",
+      "officialWebsiteLabel": "Official website",
+      "officialWebsiteVerificationStatus": "verified",
+      "sourceUrl": "https://bldedu.ac.in/courses-offered/",
+      "sourceLabel": "Official programmes and admissions source",
+      "sourceCategory": "Official Institution Website",
+      "admissionsWebsite": "https://bldedu.ac.in/admissions/",
+      "admissionsWebsiteLabel": "Official admissions source",
+      "feeSource": "https://bldedu.ac.in/admissions/",
+      "programs": [
+        "MBBS",
+        "Postgraduate medical programmes",
+        "Allied Health Sciences programmes",
+        "Science and technology programmes where currently published",
+        "School of Law programmes where currently published",
+        "Ph.D. programmes"
+      ],
+      "admissionProcess": "BLDE Deemed-to-be University publishes current programme, admission and fee-source navigation through official pages or notices. Applicants must verify the active programme page, eligibility, documents, fees and deadlines before applying.",
+      "entranceExams": [
+        "NEET UG for MBBS where applicable",
+        "NEET PG/MCC route where applicable",
+        "BLDE application route for allied, science, law and Ph.D. routes where stated"
+      ],
+      "scholarships": [
+        "No durable institution-wide scholarship entitlement is published in this record unless a current institution-owned scholarship source is listed."
+      ],
+      "accreditation": [
+        "BLDE Deemed-to-be University is retained as a university-level AISHE identity with official website evidence.",
+        "Programme-specific statutory approval, intake, affiliation and recognition claims remain current-cycle items and must be verified from the institution or official authority before publication."
+      ],
+      "facilities": [
+        "Medical-college academic facilities",
+        "Hospital-based clinical learning",
+        "Allied health and science facilities",
+        "Campus tour and student services"
+      ],
+      "contact": {
+        "sourceUrl": "https://bldedu.ac.in/"
+      },
+      "officialLinks": [
+        {
+          "label": "Official website",
+          "url": "https://bldedu.ac.in/",
+          "sourceType": "institution_official"
+        },
+        {
+          "label": "Programme source",
+          "url": "https://bldedu.ac.in/courses-offered/",
+          "sourceType": "institution_official"
+        },
+        {
+          "label": "Admissions",
+          "url": "https://bldedu.ac.in/admissions/",
+          "sourceType": "institution_official"
+        },
+        {
+          "label": "Online application",
+          "url": "https://bldedu.ac.in/online-application-portal/",
+          "sourceType": "institution_official"
+        },
+        {
+          "label": "Allied courses",
+          "url": "https://bldedu.ac.in/allied-courses/",
+          "sourceType": "institution_official"
+        }
+      ],
+      "lastVerifiedAt": "2026-07-31",
+      "nextReviewAt": "2027-01-31",
+      "reviewStatus": "official-source-enriched"
+    }
+  ]
+}

@@ -1,0 +1,1156 @@
+{
+  "status": "operations-summary-only",
+  "generatedAt": "2026-08-13T00:00:00.000Z",
+  "generatedBy": "scripts/build-course-candidate-registry.mjs",
+  "sourceInstitutionCount": 15683,
+  "counts": {
+    "candidates": 4385,
+    "rejectedLabels": 2931,
+    "priorityP0": 72,
+    "priorityP1": 120,
+    "priorityP2": 404,
+    "priorityP3": 3789,
+    "namedCourseCandidates": 3858,
+    "degreeFamilyCandidates": 507,
+    "combinedDegreeFamilyCandidates": 20,
+    "approvedPublicCourses": 229,
+    "promotedCandidateAliases": 76
+  },
+  "publicationBoundary": {
+    "publicCatalogue": "data/courses.json",
+    "candidateCatalogue": "data/course-candidates.json",
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0,
+    "rule": "Candidate entity pages and sitemap entries remain disabled. A sanitized discovery index may expose course name, broad category and evidence counts only; detailed public course profiles still require the full publication gate.",
+    "approvedPublicCourses": 229,
+    "promotedCandidateAliases": 76,
+    "publicDiscoveryIndex": "data/generated/courses/discovery-index.json",
+    "publicDiscoveryEntries": 4385
+  },
+  "topPriority": [
+    {
+      "id": "bachelor-of-medicine-bachelor-of-surgery-mbbs",
+      "name": "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+      "specificity": "named-course",
+      "institutionCount": 56,
+      "evidenceCount": 56,
+      "verifiedWebsiteCount": 56,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "doctor-of-philosophy",
+      "name": "Doctor of Philosophy",
+      "specificity": "named-course",
+      "institutionCount": 21,
+      "evidenceCount": 22,
+      "verifiedWebsiteCount": 21,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "doctor-of-philosophy-phd",
+      "name": "Doctor of Philosophy (PhD.)",
+      "specificity": "named-course",
+      "institutionCount": 40,
+      "evidenceCount": 40,
+      "verifiedWebsiteCount": 40,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "master-of-business-administration",
+      "name": "Master of Business Administration",
+      "specificity": "named-course",
+      "institutionCount": 33,
+      "evidenceCount": 33,
+      "verifiedWebsiteCount": 33,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "master-of-business-administration-mba",
+      "name": "Master of Business Administration (MBA)",
+      "specificity": "named-course",
+      "institutionCount": 22,
+      "evidenceCount": 22,
+      "verifiedWebsiteCount": 22,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "master-of-computer",
+      "name": "Master of Computer",
+      "specificity": "named-course",
+      "institutionCount": 27,
+      "evidenceCount": 27,
+      "verifiedWebsiteCount": 27,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "programme-details-will-be-added-soon",
+      "name": "Programme details will be added soon",
+      "specificity": "named-course",
+      "institutionCount": 650,
+      "evidenceCount": 650,
+      "verifiedWebsiteCount": 628,
+      "priorityTier": "P0",
+      "priorityScore": 130
+    },
+    {
+      "id": "master-of-commerce-mcom",
+      "name": "Master of Commerce (MCom)",
+      "specificity": "named-course",
+      "institutionCount": 19,
+      "evidenceCount": 19,
+      "verifiedWebsiteCount": 19,
+      "priorityTier": "P0",
+      "priorityScore": 129
+    },
+    {
+      "id": "master-of-library-and-information-science",
+      "name": "MASTER OF Library and Information Science",
+      "specificity": "named-course",
+      "institutionCount": 18,
+      "evidenceCount": 19,
+      "verifiedWebsiteCount": 18,
+      "priorityTier": "P0",
+      "priorityScore": 129
+    },
+    {
+      "id": "master-of-science",
+      "name": "Master of Science",
+      "specificity": "named-course",
+      "institutionCount": 19,
+      "evidenceCount": 19,
+      "verifiedWebsiteCount": 19,
+      "priorityTier": "P0",
+      "priorityScore": 129
+    },
+    {
+      "id": "master-of-technology-mtech",
+      "name": "Master of Technology (MTech.)",
+      "specificity": "named-course",
+      "institutionCount": 18,
+      "evidenceCount": 18,
+      "verifiedWebsiteCount": 18,
+      "priorityTier": "P0",
+      "priorityScore": 129
+    },
+    {
+      "id": "bachelor-of-computer",
+      "name": "Bachelor of Computer",
+      "specificity": "named-course",
+      "institutionCount": 16,
+      "evidenceCount": 16,
+      "verifiedWebsiteCount": 16,
+      "priorityTier": "P0",
+      "priorityScore": 128
+    },
+    {
+      "id": "master-of-commerce",
+      "name": "Master of Commerce",
+      "specificity": "named-course",
+      "institutionCount": 17,
+      "evidenceCount": 17,
+      "verifiedWebsiteCount": 17,
+      "priorityTier": "P0",
+      "priorityScore": 128
+    },
+    {
+      "id": "master-of-computer-applications",
+      "name": "Master of Computer Applications",
+      "specificity": "named-course",
+      "institutionCount": 16,
+      "evidenceCount": 16,
+      "verifiedWebsiteCount": 16,
+      "priorityTier": "P0",
+      "priorityScore": 128
+    },
+    {
+      "id": "master-of-science-msc",
+      "name": "Master of Science (MSc.)",
+      "specificity": "named-course",
+      "institutionCount": 17,
+      "evidenceCount": 17,
+      "verifiedWebsiteCount": 17,
+      "priorityTier": "P0",
+      "priorityScore": 128
+    },
+    {
+      "id": "master-of-social-work",
+      "name": "Master of Social Work",
+      "specificity": "named-course",
+      "institutionCount": 16,
+      "evidenceCount": 16,
+      "verifiedWebsiteCount": 16,
+      "priorityTier": "P0",
+      "priorityScore": 128
+    },
+    {
+      "id": "bachelor-of-commerce-bcom",
+      "name": "Bachelor of Commerce (BCom)",
+      "specificity": "named-course",
+      "institutionCount": 15,
+      "evidenceCount": 15,
+      "verifiedWebsiteCount": 15,
+      "priorityTier": "P0",
+      "priorityScore": 127
+    },
+    {
+      "id": "bachelor-of-technology-btech",
+      "name": "Bachelor of Technology (BTech)",
+      "specificity": "named-course",
+      "institutionCount": 15,
+      "evidenceCount": 15,
+      "verifiedWebsiteCount": 15,
+      "priorityTier": "P0",
+      "priorityScore": 127
+    },
+    {
+      "id": "bachelor-of-science",
+      "name": "BACHELOR OF Science",
+      "specificity": "named-course",
+      "institutionCount": 12,
+      "evidenceCount": 12,
+      "verifiedWebsiteCount": 12,
+      "priorityTier": "P0",
+      "priorityScore": 126
+    },
+    {
+      "id": "bachelor-of-science-bsc",
+      "name": "Bachelor of Science (BSc.)",
+      "specificity": "named-course",
+      "institutionCount": 12,
+      "evidenceCount": 12,
+      "verifiedWebsiteCount": 12,
+      "priorityTier": "P0",
+      "priorityScore": 126
+    },
+    {
+      "id": "master-of-computer-applications-mca",
+      "name": "Master of Computer Applications (MCA)",
+      "specificity": "named-course",
+      "institutionCount": 13,
+      "evidenceCount": 13,
+      "verifiedWebsiteCount": 13,
+      "priorityTier": "P0",
+      "priorityScore": 126
+    },
+    {
+      "id": "master-of-social-work-msw",
+      "name": "Master of Social Work(msw)",
+      "specificity": "named-course",
+      "institutionCount": 12,
+      "evidenceCount": 12,
+      "verifiedWebsiteCount": 12,
+      "priorityTier": "P0",
+      "priorityScore": 126
+    },
+    {
+      "id": "master-of-technology",
+      "name": "Master of Technology",
+      "specificity": "named-course",
+      "institutionCount": 12,
+      "evidenceCount": 12,
+      "verifiedWebsiteCount": 12,
+      "priorityTier": "P0",
+      "priorityScore": 126
+    },
+    {
+      "id": "b-e",
+      "name": "B.E",
+      "specificity": "degree-family",
+      "institutionCount": 42,
+      "evidenceCount": 42,
+      "verifiedWebsiteCount": 42,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "bachelor-of-business-administration",
+      "name": "Bachelor of Business Administration",
+      "specificity": "named-course",
+      "institutionCount": 11,
+      "evidenceCount": 11,
+      "verifiedWebsiteCount": 11,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "bba",
+      "name": "BBA",
+      "specificity": "degree-family",
+      "institutionCount": 120,
+      "evidenceCount": 122,
+      "verifiedWebsiteCount": 120,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "bcom",
+      "name": "BCom",
+      "specificity": "degree-family",
+      "institutionCount": 125,
+      "evidenceCount": 138,
+      "verifiedWebsiteCount": 125,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "bsc",
+      "name": "BSc",
+      "specificity": "degree-family",
+      "institutionCount": 272,
+      "evidenceCount": 334,
+      "verifiedWebsiteCount": 272,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "btech",
+      "name": "BTech",
+      "specificity": "degree-family",
+      "institutionCount": 170,
+      "evidenceCount": 204,
+      "verifiedWebsiteCount": 170,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "diploma-in-yoga",
+      "name": "Diploma in Yoga",
+      "specificity": "named-course",
+      "institutionCount": 11,
+      "evidenceCount": 11,
+      "verifiedWebsiteCount": 11,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "llb",
+      "name": "LLB",
+      "specificity": "degree-family",
+      "institutionCount": 48,
+      "evidenceCount": 50,
+      "verifiedWebsiteCount": 48,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "llm",
+      "name": "LLM",
+      "specificity": "degree-family",
+      "institutionCount": 67,
+      "evidenceCount": 69,
+      "verifiedWebsiteCount": 67,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "m-e",
+      "name": "M.E",
+      "specificity": "degree-family",
+      "institutionCount": 24,
+      "evidenceCount": 24,
+      "verifiedWebsiteCount": 24,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "master-of-education",
+      "name": "Master of Education",
+      "specificity": "named-course",
+      "institutionCount": 11,
+      "evidenceCount": 11,
+      "verifiedWebsiteCount": 11,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "mba",
+      "name": "MBA",
+      "specificity": "degree-family",
+      "institutionCount": 230,
+      "evidenceCount": 230,
+      "verifiedWebsiteCount": 230,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "mbbs",
+      "name": "MBBS",
+      "specificity": "degree-family",
+      "institutionCount": 52,
+      "evidenceCount": 54,
+      "verifiedWebsiteCount": 52,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "mca",
+      "name": "MCA",
+      "specificity": "degree-family",
+      "institutionCount": 122,
+      "evidenceCount": 126,
+      "verifiedWebsiteCount": 122,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "mcom",
+      "name": "MCom",
+      "specificity": "degree-family",
+      "institutionCount": 109,
+      "evidenceCount": 125,
+      "verifiedWebsiteCount": 109,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "mds",
+      "name": "MDS",
+      "specificity": "degree-family",
+      "institutionCount": 23,
+      "evidenceCount": 23,
+      "verifiedWebsiteCount": 23,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "msc",
+      "name": "MSc",
+      "specificity": "degree-family",
+      "institutionCount": 321,
+      "evidenceCount": 420,
+      "verifiedWebsiteCount": 321,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "mtech",
+      "name": "MTech",
+      "specificity": "degree-family",
+      "institutionCount": 162,
+      "evidenceCount": 199,
+      "verifiedWebsiteCount": 162,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "phd",
+      "name": "PhD",
+      "specificity": "degree-family",
+      "institutionCount": 449,
+      "evidenceCount": 460,
+      "verifiedWebsiteCount": 449,
+      "priorityTier": "P0",
+      "priorityScore": 120
+    },
+    {
+      "id": "bfa",
+      "name": "BFA",
+      "specificity": "degree-family",
+      "institutionCount": 19,
+      "evidenceCount": 19,
+      "verifiedWebsiteCount": 19,
+      "priorityTier": "P0",
+      "priorityScore": 119
+    },
+    {
+      "id": "bpt",
+      "name": "BPT",
+      "specificity": "degree-family",
+      "institutionCount": 19,
+      "evidenceCount": 19,
+      "verifiedWebsiteCount": 19,
+      "priorityTier": "P0",
+      "priorityScore": 119
+    }
+  ],
+  "rejectedPreview": [
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Ed (distance Education)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Ed (distance Mode)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "M.A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Voc",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Ed.",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Ed. Special Education (visual Impairment)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Ed. Special Education (intellectual Disabilities)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "M.Voc",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "M.Ed.",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "M.Ed. Special Education (visual Impairment)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "B.Ed, M.Ed Spl.ed (id) (3 Year Integrated)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "Certificate (india)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "M. Sc (cs)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0435",
+      "institutionName": "Alagappa University, Alagappa Nagar, Karaikudi",
+      "rawLabel": "M. Sc (cf)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0567",
+      "institutionName": "Aliah University, Kolkata",
+      "rawLabel": "B.A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0567",
+      "institutionName": "Aliah University, Kolkata",
+      "rawLabel": "M.A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0567",
+      "institutionName": "Aliah University, Kolkata",
+      "rawLabel": "LL.M",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0567",
+      "institutionName": "Aliah University, Kolkata",
+      "rawLabel": "B.Ed. Programme",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0567",
+      "institutionName": "Aliah University, Kolkata",
+      "rawLabel": "Certificate (noc)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0567",
+      "institutionName": "Aliah University, Kolkata",
+      "rawLabel": "B.Ed Programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aligarh-muslim-university",
+      "institutionName": "Aligarh Muslim University",
+      "rawLabel": "Undergraduate Programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
+    {
+      "institutionId": "aligarh-muslim-university",
+      "institutionName": "Aligarh Muslim University",
+      "rawLabel": "Postgraduate Programmes",
+      "reason": "generic-stream-or-programme-family"
+    },
+    {
+      "institutionId": "aiims-bhubaneswar",
+      "institutionName": "All India Institute of Medical Sciences Bhubaneswar",
+      "rawLabel": "BED (motorized Bed)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-jodhpur",
+      "institutionName": "All India Institute of Medical Sciences Jodhpur",
+      "rawLabel": "Allied Health Science undergraduate programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-jodhpur",
+      "institutionName": "All India Institute of Medical Sciences Jodhpur",
+      "rawLabel": "Medical Technology postgraduate and doctoral programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "rawLabel": "Postdoctoral Certificate Courses",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "rawLabel": "Certificate courses",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-nagpur",
+      "institutionName": "All India Institute of Medical Sciences Nagpur",
+      "rawLabel": "Postdoctoral Certificate Courses",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-nagpur",
+      "institutionName": "All India Institute of Medical Sciences Nagpur",
+      "rawLabel": "Nursing programmes",
+      "reason": "generic-programme-family"
+    },
+    {
+      "institutionId": "aiims-raipur",
+      "institutionName": "All India Institute of Medical Sciences Raipur",
+      "rawLabel": "Postdoctoral Certificate Courses",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-raipur",
+      "institutionName": "All India Institute of Medical Sciences Raipur",
+      "rawLabel": "M. Sc ( Mental Health Nursing )",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-raipur",
+      "institutionName": "All India Institute of Medical Sciences Raipur",
+      "rawLabel": "M. A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-rajkot",
+      "institutionName": "All India Institute of Medical Sciences Rajkot",
+      "rawLabel": "Postgraduate medical academic routes where published through current institute notices",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-rajkot",
+      "institutionName": "All India Institute of Medical Sciences Rajkot",
+      "rawLabel": "Post-doctoral certificate and short academic courses where published through current institute notices",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-rishikesh",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "rawLabel": "Undergraduate medical programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-rishikesh",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "rawLabel": "Postgraduate medical programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-rishikesh",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "rawLabel": "Super-specialty programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aiims-rishikesh",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "rawLabel": "Nursing programmes",
+      "reason": "generic-programme-family"
+    },
+    {
+      "institutionId": "aiims-rishikesh",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "rawLabel": "Allied health and related academic programmes",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0123",
+      "institutionName": "Anand Agricultural University, Anand",
+      "rawLabel": "B. A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0123",
+      "institutionName": "Anand Agricultural University, Anand",
+      "rawLabel": "M. Sc (agriculture)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0123",
+      "institutionName": "Anand Agricultural University, Anand",
+      "rawLabel": "M. Sc (horticulture)",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0123",
+      "institutionName": "Anand Agricultural University, Anand",
+      "rawLabel": "Ph. D",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0123",
+      "institutionName": "Anand Agricultural University, Anand",
+      "rawLabel": "B. Tech",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-0123",
+      "institutionName": "Anand Agricultural University, Anand",
+      "rawLabel": "M. Tech",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-1282",
+      "institutionName": "ANDHRA KESARI UNIVERSITY",
+      "rawLabel": "B.A , LL.B",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-1282",
+      "institutionName": "ANDHRA KESARI UNIVERSITY",
+      "rawLabel": "M.A",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-1282",
+      "institutionName": "ANDHRA KESARI UNIVERSITY",
+      "rawLabel": "B.Voc",
+      "reason": "no-recognised-course-or-degree-marker"
+    },
+    {
+      "institutionId": "aishe-u-1282",
+      "institutionName": "ANDHRA KESARI UNIVERSITY",
+      "rawLabel": "B.A",
+      "reason": "no-recognised-course-or-degree-marker"
+    }
+  ],
+  "promotedToPublic": [
+    {
+      "candidateId": "bachelor-of-business-administration-bba",
+      "candidateName": "Bachelor of Business Administration (BBA)",
+      "courseId": "bachelor-of-business-administration-bba"
+    },
+    {
+      "candidateId": "bachelor-of-commerce-honours",
+      "candidateName": "Bachelor of Commerce (honours)",
+      "courseId": "bachelor-of-commerce-honours"
+    },
+    {
+      "candidateId": "bachelor-of-design-b-des",
+      "candidateName": "Bachelor of Design (b.des)",
+      "courseId": "bachelor-of-design-b-des"
+    },
+    {
+      "candidateId": "bachelor-of-fisheries-science-b-f-sc",
+      "candidateName": "Bachelor of Fisheries Science (b.f.sc.)",
+      "courseId": "bachelor-of-fisheries-science-b-f-sc"
+    },
+    {
+      "candidateId": "bachelor-of-management-studies-bms",
+      "candidateName": "Bachelor of Management Studies (bms)",
+      "courseId": "bachelor-of-management-studies-bms"
+    },
+    {
+      "candidateId": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs",
+      "candidateName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "courseId": "bachelor-of-medicine-and-bachelor-of-surgery-mbbs"
+    },
+    {
+      "candidateId": "bachelor-of-optometry",
+      "candidateName": "Bachelor of Optometry",
+      "courseId": "bachelor-of-optometry"
+    },
+    {
+      "candidateId": "bachelor-of-physical-education-b-p-ed",
+      "candidateName": "Bachelor of Physical Education (b.p.ed.)",
+      "courseId": "bachelor-of-physical-education-b-p-ed"
+    },
+    {
+      "candidateId": "bachelor-of-physiotherapy-bpt",
+      "candidateName": "Bachelor of Physiotherapy (bpt)",
+      "courseId": "bachelor-of-physiotherapy-bpt"
+    },
+    {
+      "candidateId": "bachelor-of-architecture",
+      "candidateName": "Bachelor of Architecture",
+      "courseId": "barch"
+    },
+    {
+      "candidateId": "bachelor-of-architecture-barch",
+      "candidateName": "Bachelor of Architecture (BArch)",
+      "courseId": "barch"
+    },
+    {
+      "candidateId": "barch",
+      "candidateName": "BArch",
+      "courseId": "barch"
+    },
+    {
+      "candidateId": "bachelor-of-computer-applications",
+      "candidateName": "BACHELOR OF Computer Applications",
+      "courseId": "bca"
+    },
+    {
+      "candidateId": "bachelor-of-computer-applications-bca",
+      "candidateName": "Bachelor of Computer Applications (BCA)",
+      "courseId": "bca"
+    },
+    {
+      "candidateId": "bca",
+      "candidateName": "BCA",
+      "courseId": "bca"
+    },
+    {
+      "candidateId": "bachelor-of-dental-surgery",
+      "candidateName": "Bachelor of Dental Surgery",
+      "courseId": "bds"
+    },
+    {
+      "candidateId": "bachelor-of-dental-surgery-bds",
+      "candidateName": "Bachelor of Dental Surgery (BDS)",
+      "courseId": "bds"
+    },
+    {
+      "candidateId": "bds",
+      "candidateName": "BDS",
+      "courseId": "bds"
+    },
+    {
+      "candidateId": "bachelor-of-education",
+      "candidateName": "Bachelor of Education",
+      "courseId": "bed"
+    },
+    {
+      "candidateId": "bachelor-of-education-b-ed",
+      "candidateName": "Bachelor of Education (b.ed.)",
+      "courseId": "bed"
+    },
+    {
+      "candidateId": "bachelor-of-pharmacy",
+      "candidateName": "Bachelor of Pharmacy",
+      "courseId": "bpharm"
+    },
+    {
+      "candidateId": "bachelor-of-pharmacy-b-pharm",
+      "candidateName": "Bachelor of Pharmacy (B. Pharm)",
+      "courseId": "bpharm"
+    },
+    {
+      "candidateId": "bsc-computer-science",
+      "candidateName": "BSc (computer Science)",
+      "courseId": "bsc-computer-science"
+    },
+    {
+      "candidateId": "bachelor-of-science-in-nursing",
+      "candidateName": "Bachelor of Science in Nursing",
+      "courseId": "bsc-nursing"
+    },
+    {
+      "candidateId": "bsc-nursing",
+      "candidateName": "BSc. Nursing",
+      "courseId": "bsc-nursing"
+    },
+    {
+      "candidateId": "btech-in-aeronautical-engineering",
+      "candidateName": "BTech in Aeronautical Engineering",
+      "courseId": "btech-in-aeronautical-engineering"
+    },
+    {
+      "candidateId": "btech-in-artificial-intelligence-and-data-science",
+      "candidateName": "BTech in Artificial Intelligence and Data Science",
+      "courseId": "btech-in-artificial-intelligence-and-data-science"
+    },
+    {
+      "candidateId": "btech-in-civil-engineering",
+      "candidateName": "BTech in Civil Engineering",
+      "courseId": "btech-in-civil-engineering"
+    },
+    {
+      "candidateId": "btech-in-computer-engineering",
+      "candidateName": "BTech in Computer Engineering",
+      "courseId": "btech-in-computer-engineering"
+    },
+    {
+      "candidateId": "btech-in-computer-science-and-business-systems",
+      "candidateName": "BTech in Computer Science and Business Systems",
+      "courseId": "btech-in-computer-science-and-business-systems"
+    },
+    {
+      "candidateId": "btech-in-computer-science-and-engineering",
+      "candidateName": "BTech in Computer Science and Engineering",
+      "courseId": "btech-in-computer-science-and-engineering"
+    },
+    {
+      "candidateId": "btech-in-electrical-and-electronics-engineering",
+      "candidateName": "BTech in Electrical and Electronics Engineering",
+      "courseId": "btech-in-electrical-and-electronics-engineering"
+    },
+    {
+      "candidateId": "btech-in-electrical-engineering",
+      "candidateName": "BTech in Electrical Engineering",
+      "courseId": "btech-in-electrical-engineering"
+    },
+    {
+      "candidateId": "btech-in-electronics-and-communication-engineering",
+      "candidateName": "BTech in Electronics & Communication Engineering",
+      "courseId": "btech-in-electronics-and-communication-engineering"
+    },
+    {
+      "candidateId": "btech-in-electronics-and-computer-engineering",
+      "candidateName": "BTech in Electronics and Computer Engineering",
+      "courseId": "btech-in-electronics-and-computer-engineering"
+    },
+    {
+      "candidateId": "btech-in-electronics-engineering",
+      "candidateName": "BTech in Electronics Engineering",
+      "courseId": "btech-in-electronics-engineering"
+    },
+    {
+      "candidateId": "btech-in-food-technology",
+      "candidateName": "BTech in Food Technology",
+      "courseId": "btech-in-food-technology"
+    },
+    {
+      "candidateId": "btech-in-information-technology",
+      "candidateName": "BTech in Information Technology",
+      "courseId": "btech-in-information-technology"
+    },
+    {
+      "candidateId": "btech-in-mechanical-engineering",
+      "candidateName": "BTech in Mechanical Engineering",
+      "courseId": "btech-in-mechanical-engineering"
+    },
+    {
+      "candidateId": "btech-in-robotics-and-automation",
+      "candidateName": "BTech in Robotics & Automation",
+      "courseId": "btech-in-robotics-and-automation"
+    },
+    {
+      "candidateId": "diploma-in-food-production",
+      "candidateName": "Diploma in Food Production",
+      "courseId": "diploma-in-food-production"
+    },
+    {
+      "candidateId": "ba-llb",
+      "candidateName": "BA LLB",
+      "courseId": "integrated-law-5-year"
+    },
+    {
+      "candidateId": "bba-llb",
+      "candidateName": "BBA LLB",
+      "courseId": "integrated-law-5-year"
+    },
+    {
+      "candidateId": "bcom-llb",
+      "candidateName": "BCom LLB",
+      "courseId": "integrated-law-5-year"
+    },
+    {
+      "candidateId": "llb-3-year",
+      "candidateName": "LLB (3 Year)",
+      "courseId": "llb-3-year"
+    },
+    {
+      "candidateId": "master-of-commerce-m-com",
+      "candidateName": "Master of Commerce (m.com_.)",
+      "courseId": "master-of-commerce-m-com"
+    },
+    {
+      "candidateId": "master-of-education-m-ed",
+      "candidateName": "Master of Education (m.ed.)",
+      "courseId": "master-of-education-m-ed"
+    },
+    {
+      "candidateId": "master-of-physical-education-m-p-ed",
+      "candidateName": "Master of Physical Education (m.p.ed.)",
+      "courseId": "master-of-physical-education-m-p-ed"
+    },
+    {
+      "candidateId": "md-anaesthesiology",
+      "candidateName": "MD(Anaesthesiology)",
+      "courseId": "md-anaesthesiology"
+    },
+    {
+      "candidateId": "md-anatomy",
+      "candidateName": "MD (anatomy)",
+      "courseId": "md-anatomy"
+    },
+    {
+      "candidateId": "md-biochemistry",
+      "candidateName": "MD (biochemistry)",
+      "courseId": "md-biochemistry"
+    },
+    {
+      "candidateId": "md-community-medicine",
+      "candidateName": "MD (community Medicine)",
+      "courseId": "md-community-medicine"
+    },
+    {
+      "candidateId": "md-dermatology-venereology-and-leprosy",
+      "candidateName": "MD (dermatology, Venereology and Leprosy)",
+      "courseId": "md-dermatology-venereology-and-leprosy"
+    },
+    {
+      "candidateId": "md-emergency-medicine",
+      "candidateName": "MD (emergency Medicine)",
+      "courseId": "md-emergency-medicine"
+    },
+    {
+      "candidateId": "md-general-medicine",
+      "candidateName": "MD (general Medicine)",
+      "courseId": "md-general-medicine"
+    },
+    {
+      "candidateId": "md-hospital-administration",
+      "candidateName": "MD (hospital Administration)",
+      "courseId": "md-hospital-administration"
+    },
+    {
+      "candidateId": "md-immuno-haematology-and-blood-transfusion",
+      "candidateName": "MD (immuno Haematology and Blood Transfusion)",
+      "courseId": "md-immuno-haematology-and-blood-transfusion"
+    },
+    {
+      "candidateId": "md-microbiology",
+      "candidateName": "MD (microbiology)",
+      "courseId": "md-microbiology"
+    },
+    {
+      "candidateId": "md-paediatrics",
+      "candidateName": "MD (paediatrics)",
+      "courseId": "md-paediatrics"
+    },
+    {
+      "candidateId": "md-pathology",
+      "candidateName": "MD (pathology)",
+      "courseId": "md-pathology"
+    },
+    {
+      "candidateId": "md-pharmacology",
+      "candidateName": "MD (pharmacology)",
+      "courseId": "md-pharmacology"
+    },
+    {
+      "candidateId": "md-physiology",
+      "candidateName": "MD (physiology)",
+      "courseId": "md-physiology"
+    },
+    {
+      "candidateId": "md-radiation-oncology",
+      "candidateName": "MD (radiation Oncology)",
+      "courseId": "md-radiation-oncology"
+    },
+    {
+      "candidateId": "md-radio-diagnosis",
+      "candidateName": "MD (radio Diagnosis)",
+      "courseId": "md-radio-diagnosis"
+    },
+    {
+      "candidateId": "md-respiratory-medicine",
+      "candidateName": "MD (respiratory Medicine)",
+      "courseId": "md-respiratory-medicine"
+    },
+    {
+      "candidateId": "mds-oral-and-maxillofacial-surgery",
+      "candidateName": "MDS (oral and Maxillofacial Surgery)",
+      "courseId": "mds-oral-and-maxillofacial-surgery"
+    },
+    {
+      "candidateId": "mds-oral-medicine-and-radiology",
+      "candidateName": "MDS (oral Medicine & Radiology)",
+      "courseId": "mds-oral-medicine-and-radiology"
+    },
+    {
+      "candidateId": "mds-orthodontics-and-dentofacial-orthopedics",
+      "candidateName": "MDS (orthodontics & Dentofacial Orthopedics)",
+      "courseId": "mds-orthodontics-and-dentofacial-orthopedics"
+    },
+    {
+      "candidateId": "mds-pediatric-and-preventive-dentistry",
+      "candidateName": "MDS (pediatric & Preventive Dentistry)",
+      "courseId": "mds-pediatric-and-preventive-dentistry"
+    },
+    {
+      "candidateId": "mds-periodontology",
+      "candidateName": "MDS (periodontology)",
+      "courseId": "mds-periodontology"
+    },
+    {
+      "candidateId": "mds-prosthodontics-and-crown-and-bridge",
+      "candidateName": "MDS (prosthodontics and Crown & Bridge)",
+      "courseId": "mds-prosthodontics-and-crown-and-bridge"
+    },
+    {
+      "candidateId": "mds-public-health-dentistry",
+      "candidateName": "MDS (public Health Dentistry)",
+      "courseId": "mds-public-health-dentistry"
+    },
+    {
+      "candidateId": "ms-general-surgery",
+      "candidateName": "MS (general Surgery)",
+      "courseId": "ms-general-surgery"
+    },
+    {
+      "candidateId": "ms-obstetrics-and-gynaecology",
+      "candidateName": "MS (obstetrics and Gynaecology)",
+      "courseId": "ms-obstetrics-and-gynaecology"
+    },
+    {
+      "candidateId": "ms-ophthalmology",
+      "candidateName": "MS (ophthalmology)",
+      "courseId": "ms-ophthalmology"
+    },
+    {
+      "candidateId": "ms-orthopaedics",
+      "candidateName": "MS (orthopaedics)",
+      "courseId": "ms-orthopaedics"
+    }
+  ]
+}

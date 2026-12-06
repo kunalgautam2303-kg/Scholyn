@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholyn.in/schemas/legacy-id-map.schema.json",
+  "title": "Scholyn immutable legacy identity mapping",
+  "type": "object",
+  "required": ["schemaVersion", "migrationId", "immutable", "mappings"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "migrationId": { "type": "string" },
+    "immutable": { "const": true },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["legacyId", "canonicalInstitutionId", "sourceFiles"],
+        "properties": {
+          "legacyId": { "type": "string" },
+          "canonicalInstitutionId": { "type": "string" },
+          "sourceFiles": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

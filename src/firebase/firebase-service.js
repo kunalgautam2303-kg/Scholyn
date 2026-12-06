@@ -1,0 +1,745 @@
+/* ==========================================================
+   Scholyn Firebase Service
+   Phase 1: authoritative account state, school membership,
+   verified student activation, and deletion requests.
+========================================================== */
+
+const FIREBASE_SDK_VERSION = "12.15.0";
+const LOCAL_AUTH_USERS_KEY = "scholynAuthUsers.v1";
+const LOCAL_SESSION_KEY = "scholynPrototypeSession";
+const LOCAL_DASHBOARD_STORE_KEY = "scholynDashboardStore.v1";
+const LOCAL_COUNSELOR_MESSAGE_KEY = "scholynCounselorMessages.v1";
+const LOCAL_COUNSELOR_BOOKING_KEY = "scholynCounselorBookings.v1";
+
+const firebaseConfig = window.SCHOLYN_FIREBASE_CONFIG || {};
+const firebaseCollections = {
+    users: "users",
+    adminProfiles: "adminProfiles",
+    studentProfiles: "studentProfiles",
+    schoolProfiles: "schoolProfiles",
+    counselorProfiles: "counselorProfiles",
+    universityProfiles: "universityProfiles",
+    schoolCodes: "schoolCodes",
+    schoolMemberships: "schoolMemberships",
+    accountDeletionRequests: "accountDeletionRequests",
+    dashboardStores: "dashboardStores",
+    counselorRequests: "counselorRequests",
+    careerSessions: "careerSessions",
+    ...(window.SCHOLYN_FIREBASE_COLLECTIONS || {})
+};
+
+const localDevelopment = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+purgeLegacyLocalPasswords();
+window.ScholynFirebase = localDevelopment ? createLocalFirebaseService() : null;
+
+if (hasUsableFirebaseConfig(firebaseConfig)) initializeFirebaseService();
+else announceFirebaseReady(false, localDevelopment ? "local-test" : "unavailable");
+
+async function initializeFirebaseService() {
+    try {
+        const [appModule, authModule, firestoreModule] = await Promise.all([
+            import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
+            import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-auth.js`),
+            import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-firestore.js`)
+        ]);
+
+        const app = appModule.getApps()[0] || appModule.initializeApp(firebaseConfig);
+        const auth = authModule.getAuth(app);
+        const db = firestoreModule.getFirestore(app);
+        window.ScholynFirebase = createCloudFirebaseService({ auth, db, authModule, firestoreModule });
+
+        authModule.onAuthStateChanged(auth, async user => {
+            if (!user) return;
+            try {
+                const profile = await window.ScholynFirebase.getUserProfile(user.uid);
+                if (profile) saveLocalSession(buildSessionFromProfile(user, profile, "firebase"));
+            }
+            catch (error) {
+                console.warn("Could not refresh Firebase profile", error);
+            }
+        });
+
+        announceFirebaseReady(true, "firebase");
+    }
+    catch (error) {
+        console.warn("Firebase could not be initialized.", error);
+        window.ScholynFirebase = localDevelopment ? createLocalFirebaseService() : null;
+        announceFirebaseReady(false, localDevelopment ? "local-test" : "unavailable");
+    }
+}
+
+function createCloudFirebaseService(context) {
+    const { auth, db, authModule, firestoreModule } = context;
+    const {
+        addDoc,
+        collection,
+        doc,
+        getDoc,
+        runTransaction,
+        serverTimestamp,
+        setDoc
+    } = firestoreModule;
+
+    const service = {
+        mode: "firebase",
+        isEnabled: () => true,
+
+        async registerUser({ role, email, password, profile }) {
+            assertSelfServiceRole(role);
+            if (!email || !password) throw new Error("Email and password are required.");
+
+            const credential = await createOrRecoverEmailCredential({ auth, authModule, email, password });
+            const user = credential.user;
+            const existingProfile = await getUserProfileSafely(service, user.uid, user.email || email);
+            if (existingProfile?.role && existingProfile.role !== role) {
+                throw new Error(`This email is already registered as ${existingProfile.role}. Please login with that account.`);
+            }
+
+            const displayName = profile.displayName || profile.fullname || profile.schoolName || email;
+            await authModule.updateProfile(user, { displayName }).catch(() => {});
+
+            let authoritative = {
+                ...(existingProfile || {}),
+                ...profile,
+                uid: user.uid,
+                email: user.email || email,
+                role,
+                displayName,
+                subscriptionStatus: profile.subscriptionStatus || existingProfile?.subscriptionStatus || getDefaultSubscriptionStatus(role)
+            };
+
+            if (role === "student") {
+                authoritative.mobileVerified = existingProfile?.mobileVerified === true;
+                authoritative.accountStatus = authoritative.mobileVerified ? "active" : "pending_mobile_verification";
+                authoritative.status = authoritative.accountStatus;
+            }
+            else if (role === "counselor") {
+                const school = await resolveApprovedSchool(authoritative.schoolCode, authoritative.associatedSchoolName, { db, firestoreModule });
+                authoritative = applyVerifiedSchool(authoritative, school);
+                authoritative.accountStatus = "active";
+                authoritative.status = "active";
+                authoritative.schoolLinkStatus = "verified";
+            }
+            else if (role === "school") {
+                authoritative.approvalStatus = existingProfile?.approvalStatus || "pending_approval";
+                authoritative.accountStatus = existingProfile?.accountStatus || "pending_approval";
+                authoritative.schoolCode = existingProfile?.schoolCode || "";
+            }
+
+            let payload = sanitizeForFirestore({
+                ...authoritative,
+                createdAt: existingProfile?.createdAt || serverTimestamp(),
+                updatedAt: serverTimestamp()
+            });
+
+            await saveUserProfileDocuments({ db, firestoreModule, payload, role, userId: user.uid });
+
+            if (role === "school" && !payload.schoolCode) {
+                const schoolCode = await reserveUniqueSchoolCode({ db, firestoreModule, userId: user.uid, schoolName: payload.schoolName });
+                payload = sanitizeForFirestore({ ...payload, schoolCode, updatedAt: serverTimestamp() });
+                await saveUserProfileDocuments({ db, firestoreModule, payload, role, userId: user.uid });
+            }
+
+            if ((role === "student" || role === "counselor") && payload.schoolCode && payload.schoolUid) {
+                await saveVerifiedMembership({ db, firestoreModule, userId: user.uid, role, profile: payload });
+            }
+
+            const session = buildSessionFromProfile(user, withoutFirestoreSentinels(payload), "firebase");
+            saveLocalSession(session);
+            upsertLocalUser(session);
+            return session;
+        },
+
+        async completeProfile({ role, profile }) {
+            assertSelfServiceRole(role);
+            const user = auth.currentUser || await waitForAuthUser(authModule, auth);
+            if (!user) throw new Error("Please login before completing your profile.");
+
+            const existing = await getUserProfileSafely(service, user.uid, user.email || "") || {};
+            assertSelfServiceRole(role, existing.role);
+            const email = user.email || existing.email || profile.email || "";
+            const displayName = profile.displayName || existing.displayName || profile.fullname || profile.schoolName || email || "Scholyn User";
+            await authModule.updateProfile(user, { displayName }).catch(() => {});
+
+            let payload = sanitizeForFirestore({
+                ...existing,
+                ...profile,
+                uid: user.uid,
+                email,
+                role,
+                displayName,
+                schoolCode: existing.schoolCode || profile.schoolCode || "",
+                schoolUid: existing.schoolUid || "",
+                associatedSchoolName: existing.associatedSchoolName || profile.associatedSchoolName || profile.schoolName || "",
+                schoolLinkStatus: existing.schoolLinkStatus || profile.schoolLinkStatus || "not_linked",
+                accountStatus: existing.accountStatus || defaultAccountStatus(role),
+                mobileVerified: existing.mobileVerified === true,
+                subscriptionStatus: existing.subscriptionStatus || profile.subscriptionStatus || getDefaultSubscriptionStatus(role),
+                updatedAt: serverTimestamp()
+            });
+
+            await saveUserProfileDocuments({ db, firestoreModule, payload, role, userId: user.uid });
+            const session = buildSessionFromProfile(user, withoutFirestoreSentinels(payload), "firebase");
+            saveLocalSession(session);
+            upsertLocalUser(session);
+            return session;
+        },
+
+        async signIn({ email, password }) {
+            if (!email || !email.includes("@")) throw new Error("Enter the email address registered with Scholyn.");
+            const credential = await authModule.signInWithEmailAndPassword(auth, email, password);
+            const profile = await getUserProfileSafely(service, credential.user.uid, credential.user.email || email) || {};
+            const session = buildSessionFromProfile(credential.user, profile, "firebase");
+            saveLocalSession(session);
+            if (session.role) upsertLocalUser(session);
+            return session;
+        },
+
+        async signInWithGoogle() {
+            const provider = new authModule.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+            const credential = await authModule.signInWithPopup(auth, provider);
+            const profile = await getUserProfileSafely(service, credential.user.uid, credential.user.email || "") || {};
+            const session = buildSessionFromProfile(credential.user, profile, "firebase");
+            saveLocalSession(session);
+            if (session.role) upsertLocalUser(session);
+            return session;
+        },
+
+        async getCurrentSession() {
+            const user = auth.currentUser || await waitForAuthUser(authModule, auth);
+            if (!user) {
+                localStorage.removeItem(LOCAL_SESSION_KEY);
+                return null;
+            }
+            const profile = await getUserProfileSafely(service, user.uid, user.email || "") || {};
+            const session = buildSessionFromProfile(user, profile, "firebase");
+            saveLocalSession(session);
+            if (session.role) upsertLocalUser(session);
+            return session;
+        },
+
+        async signOut() {
+            await authModule.signOut(auth);
+            localStorage.removeItem(LOCAL_SESSION_KEY);
+        },
+
+        async sendPasswordReset(identifier) {
+            if (!identifier || !identifier.includes("@")) throw new Error("Enter the email address registered with Firebase.");
+            await authModule.sendPasswordResetEmail(auth, identifier);
+            return true;
+        },
+
+        async getUserProfile(uid) {
+            if (!uid) return null;
+            const snapshot = await getDoc(doc(db, firebaseCollections.users, uid));
+            return snapshot.exists() ? normalizeFirestoreData(snapshot.data()) : null;
+        },
+
+        async linkSchool({ schoolCode, schoolName = "" }) {
+            const session = await service.getCurrentSession();
+            if (!session?.uid || !["student", "counselor"].includes(session.role)) {
+                throw new Error("Only student and counselor accounts can link to a school.");
+            }
+            const school = await resolveApprovedSchool(schoolCode, schoolName, { db, firestoreModule });
+            const current = await service.getUserProfile(session.uid) || session.profile || {};
+            const role = session.role;
+            const accountStatus = role === "student"
+                ? (current.mobileVerified === true ? "active" : "pending_mobile_verification")
+                : "active";
+            const payload = sanitizeForFirestore({
+                ...current,
+                ...applyVerifiedSchool(current, school),
+                uid: session.uid,
+                role,
+                email: session.email || current.email || "",
+                displayName: session.displayName || current.displayName || current.name || "Scholyn User",
+                schoolLinkStatus: "verified",
+                status: accountStatus,
+                accountStatus,
+                schoolVerifiedAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            });
+            await saveUserProfileDocuments({ db, firestoreModule, payload, role, userId: session.uid });
+            await saveVerifiedMembership({ db, firestoreModule, userId: session.uid, role, profile: payload });
+            const updated = { ...session, profile: withoutFirestoreSentinels(payload) };
+            saveLocalSession(updated);
+            upsertLocalUser(updated);
+            return updated;
+        },
+
+        async requestAccountDeletion(reason = "") {
+            const session = await service.getCurrentSession();
+            if (!session?.uid || !session.role) throw new Error("Please login before requesting account deletion.");
+            const requestPayload = sanitizeForFirestore({
+                ownerUid: session.uid,
+                status: "requested",
+                reason: String(reason || "").slice(0, 1000),
+                requestedAt: serverTimestamp()
+            });
+            await setDoc(doc(db, firebaseCollections.accountDeletionRequests, session.uid), requestPayload, { merge: false });
+            const current = await service.getUserProfile(session.uid) || session.profile || {};
+            const profilePayload = sanitizeForFirestore({
+                ...current,
+                uid: session.uid,
+                role: session.role,
+                email: session.email || current.email || "",
+                displayName: session.displayName || current.displayName || "Scholyn User",
+                accountStatus: "deletion_requested",
+                deletionRequestedAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            });
+            await saveUserProfileDocuments({ db, firestoreModule, payload: profilePayload, role: session.role, userId: session.uid });
+            return true;
+        },
+
+        async saveCareer(career) {
+            const session = await requireActiveSession(service);
+            const profile = await service.getUserProfile(session.uid) || {};
+            const savedCareers = mergeSavedCareer(profile.savedCareers, career);
+            const payload = sanitizeForFirestore({ savedCareers, updatedAt: serverTimestamp() });
+            await setDoc(doc(db, firebaseCollections.users, session.uid), payload, { merge: true });
+            if (session.role === "student") await setDoc(doc(db, firebaseCollections.studentProfiles, session.uid), payload, { merge: true });
+            const updated = { ...session, profile: { ...(session.profile || {}), savedCareers } };
+            saveLocalSession(updated);
+            return savedCareers;
+        },
+
+        async removeCareer(careerId) {
+            const session = await requireActiveSession(service);
+            const profile = await service.getUserProfile(session.uid) || {};
+            const savedCareers = normalizeSavedCareers(profile.savedCareers).filter(item => item.id !== careerId);
+            const payload = sanitizeForFirestore({ savedCareers, updatedAt: serverTimestamp() });
+            await setDoc(doc(db, firebaseCollections.users, session.uid), payload, { merge: true });
+            if (session.role === "student") await setDoc(doc(db, firebaseCollections.studentProfiles, session.uid), payload, { merge: true });
+            const updated = { ...session, profile: { ...(session.profile || {}), savedCareers } };
+            saveLocalSession(updated);
+            return savedCareers;
+        },
+
+        async saveDashboardStore(store) {
+            const session = await requireActiveSession(service);
+            await setDoc(doc(db, firebaseCollections.dashboardStores, session.uid), {
+                ...sanitizeForFirestore(store),
+                ownerUid: session.uid,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+        },
+
+        async getDashboardStore() {
+            const session = await service.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login to load dashboard data.");
+            const snapshot = await getDoc(doc(db, firebaseCollections.dashboardStores, session.uid));
+            if (!snapshot.exists()) return null;
+            const data = normalizeFirestoreData(snapshot.data());
+            delete data.updatedAt;
+            return data;
+        },
+
+        async saveCounselorRequest(payload) {
+            const session = await requireActiveSession(service);
+            const request = sanitizeForFirestore({
+                ...payload,
+                ownerUid: session.uid,
+                createdAt: serverTimestamp(),
+                localCreatedAt: payload.createdAt || new Date().toISOString()
+            });
+            await addDoc(collection(db, firebaseCollections.counselorRequests), request);
+            if (["appointment", "guidance"].includes(payload.actionType)) {
+                await addDoc(collection(db, firebaseCollections.careerSessions), {
+                    ...request,
+                    sessionType: payload.actionType,
+                    status: "Requested"
+                });
+            }
+        },
+
+        async saveRecord(collectionName, payload) {
+            const session = await service.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before saving account data.");
+            await addDoc(collection(db, collectionName), sanitizeForFirestore({
+                ...payload,
+                ownerUid: session.uid,
+                createdAt: serverTimestamp()
+            }));
+        }
+    };
+
+    return service;
+}
+
+function createLocalFirebaseService() {
+    const service = {
+        mode: "local",
+        isEnabled: () => false,
+
+        async registerUser({ role, email, profile }) {
+            assertSelfServiceRole(role);
+            const users = readLocalList(LOCAL_AUTH_USERS_KEY);
+            if (users.some(user => String(user.email || "").toLowerCase() === String(email || "").toLowerCase())) {
+                throw new Error("This email is already registered. Please login instead.");
+            }
+            const uid = createLocalId("user");
+            let nextProfile = { ...profile };
+            if (role === "school") nextProfile = { ...nextProfile, schoolCode: createStrongSchoolCode(), accountStatus: "pending_approval", approvalStatus: "pending_approval" };
+            if (role === "counselor") nextProfile = { ...nextProfile, schoolLinkStatus: "verified", accountStatus: "active", status: "active" };
+            if (role === "student") nextProfile = { ...nextProfile, mobileVerified: false, accountStatus: "pending_mobile_verification", status: "pending_mobile_verification" };
+            const user = {
+                uid,
+                role,
+                email,
+                displayName: nextProfile.displayName || nextProfile.schoolName || email,
+                profile: nextProfile,
+                subscriptionStatus: getDefaultSubscriptionStatus(role),
+                provider: "local",
+                needsProfile: false,
+                updatedAt: new Date().toISOString()
+            };
+            users.unshift(user);
+            localStorage.setItem(LOCAL_AUTH_USERS_KEY, JSON.stringify(users));
+            saveLocalSession(user);
+            return user;
+        },
+
+        async completeProfile({ role, profile }) {
+            assertSelfServiceRole(role);
+            const session = await service.getCurrentSession();
+            assertSelfServiceRole(role, session?.role);
+            const user = { ...session, profile: { ...(session?.profile || {}), ...profile }, updatedAt: new Date().toISOString() };
+            saveLocalSession(user);
+            upsertLocalUser(user);
+            return user;
+        },
+
+        async signIn({ email }) {
+            const user = readLocalList(LOCAL_AUTH_USERS_KEY).find(item => String(item.email || "").toLowerCase() === String(email || "").toLowerCase());
+            if (!user) throw new Error("No account found for this email. Please create a new account first.");
+            saveLocalSession(user);
+            return user;
+        },
+        async signInWithGoogle() { throw new Error("Google sign-in needs a valid Firebase web app config."); },
+        async getCurrentSession() { try { return JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null"); } catch { return null; } },
+        async signOut() { localStorage.removeItem(LOCAL_SESSION_KEY); },
+        async sendPasswordReset() { return true; },
+        async getUserProfile(uid) { return normalizeLocalProfile(readLocalList(LOCAL_AUTH_USERS_KEY).find(user => user.uid === uid) || {}); },
+        async linkSchool({ schoolCode, schoolName }) {
+            const session = await service.getCurrentSession();
+            if (!session?.uid || !["student", "counselor"].includes(session.role)) throw new Error("Only student and counselor accounts can link to a school.");
+            const profile = {
+                ...(session.profile || {}),
+                schoolCode: String(schoolCode || "").trim().toUpperCase(),
+                associatedSchoolName: String(schoolName || session.profile?.associatedSchoolName || "").trim(),
+                schoolLinkStatus: "verified",
+                accountStatus: session.role === "student" && session.profile?.mobileVerified !== true ? "pending_mobile_verification" : "active"
+            };
+            const updated = { ...session, profile };
+            saveLocalSession(updated);
+            upsertLocalUser(updated);
+            return updated;
+        },
+        async requestAccountDeletion(reason = "") {
+            const session = await service.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before requesting account deletion.");
+            localStorage.setItem(`scholynDeletionRequest.${session.uid}`, JSON.stringify({ ownerUid: session.uid, status: "requested", reason, requestedAt: new Date().toISOString() }));
+            const updated = { ...session, profile: { ...(session.profile || {}), accountStatus: "deletion_requested" } };
+            saveLocalSession(updated);
+            upsertLocalUser(updated);
+            return true;
+        },
+        async saveCareer(career) {
+            const session = await requireActiveSession(service);
+            const savedCareers = mergeSavedCareer(session.profile?.savedCareers, career);
+            const updated = { ...session, profile: { ...(session.profile || {}), savedCareers } };
+            saveLocalSession(updated); upsertLocalUser(updated); return savedCareers;
+        },
+        async removeCareer(careerId) {
+            const session = await requireActiveSession(service);
+            const savedCareers = normalizeSavedCareers(session.profile?.savedCareers).filter(item => item.id !== careerId);
+            const updated = { ...session, profile: { ...(session.profile || {}), savedCareers } };
+            saveLocalSession(updated); upsertLocalUser(updated); return savedCareers;
+        },
+        async saveDashboardStore(store) {
+            const session = await requireActiveSession(service);
+            localStorage.setItem(`${LOCAL_DASHBOARD_STORE_KEY}.${session.uid}`, JSON.stringify({ ...store, ownerUid: session.uid }));
+        },
+        async getDashboardStore() {
+            const session = await service.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login to load dashboard data.");
+            try { return JSON.parse(localStorage.getItem(`${LOCAL_DASHBOARD_STORE_KEY}.${session.uid}`) || "null"); } catch { return null; }
+        },
+        async saveCounselorRequest(payload) {
+            const session = await requireActiveSession(service);
+            const key = payload.actionType === "message" ? LOCAL_COUNSELOR_MESSAGE_KEY : LOCAL_COUNSELOR_BOOKING_KEY;
+            const items = readLocalList(key); items.unshift({ ...payload, ownerUid: session.uid }); localStorage.setItem(key, JSON.stringify(items));
+        },
+        async saveRecord(collectionName, payload) {
+            const session = await service.getCurrentSession();
+            if (!session?.uid) throw new Error("Please login before saving account data.");
+            const key = `scholynCollection.${collectionName}.v1`; const items = readLocalList(key);
+            items.unshift({ ...payload, ownerUid: session.uid, id: payload.id || createLocalId(collectionName) }); localStorage.setItem(key, JSON.stringify(items));
+        }
+    };
+    return service;
+}
+
+async function resolveApprovedSchool(code, suppliedName, { db, firestoreModule }) {
+    const schoolCode = String(code || "").trim().toUpperCase();
+    if (!/^SCH-[A-Z0-9]{8}$/.test(schoolCode)) throw new Error("Enter a valid approved Scholyn School Code.");
+    const snapshot = await firestoreModule.getDoc(firestoreModule.doc(db, firebaseCollections.schoolCodes, schoolCode));
+    if (!snapshot.exists()) throw new Error("This School Code was not found.");
+    const school = normalizeFirestoreData(snapshot.data());
+    if (school.active !== true || school.approvalStatus !== "approved") throw new Error("This school is not approved for counselor or student linking yet.");
+    const supplied = normalizeSchoolName(suppliedName);
+    if (supplied && supplied !== school.normalizedSchoolName) throw new Error(`The School Code belongs to ${school.schoolName}. Use the verified school name shown by Scholyn.`);
+    return school;
+}
+
+function applyVerifiedSchool(profile, school) {
+    return {
+        ...profile,
+        schoolCode: school.code,
+        schoolUid: school.schoolUid,
+        associatedSchoolName: school.schoolName,
+        schoolLinkStatus: "verified"
+    };
+}
+
+async function reserveUniqueSchoolCode({ db, firestoreModule, userId, schoolName }) {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+        const code = createStrongSchoolCode();
+        const ref = firestoreModule.doc(db, firebaseCollections.schoolCodes, code);
+        try {
+            await firestoreModule.runTransaction(db, async transaction => {
+                const existing = await transaction.get(ref);
+                if (existing.exists()) throw new Error("school-code-collision");
+                transaction.set(ref, {
+                    code,
+                    schoolUid: userId,
+                    schoolName: String(schoolName || "School").slice(0, 240),
+                    normalizedSchoolName: normalizeSchoolName(schoolName),
+                    active: false,
+                    approvalStatus: "pending_approval",
+                    createdAt: firestoreModule.serverTimestamp(),
+                    updatedAt: firestoreModule.serverTimestamp()
+                });
+            });
+            return code;
+        }
+        catch (error) {
+            if (!String(error?.message || "").includes("school-code-collision")) throw error;
+        }
+    }
+    throw new Error("Scholyn could not reserve a unique School Code. Please try again.");
+}
+
+async function saveVerifiedMembership({ db, firestoreModule, userId, role, profile }) {
+    await firestoreModule.setDoc(firestoreModule.doc(db, firebaseCollections.schoolMemberships, userId), {
+        memberUid: userId,
+        memberRole: role,
+        schoolUid: profile.schoolUid,
+        schoolCode: profile.schoolCode,
+        schoolName: profile.associatedSchoolName,
+        status: "verified",
+        createdAt: firestoreModule.serverTimestamp(),
+        updatedAt: firestoreModule.serverTimestamp()
+    }, { merge: true });
+}
+
+async function saveUserProfileDocuments({ db, firestoreModule, payload, role, userId }) {
+    await firestoreModule.setDoc(firestoreModule.doc(db, firebaseCollections.users, userId), payload, { merge: true });
+    await firestoreModule.setDoc(firestoreModule.doc(db, getRoleCollection(role), userId), payload, { merge: true });
+}
+
+async function getUserProfileSafely(service, uid, email = "") {
+    try {
+        const profile = await service.getUserProfile(uid);
+        if (profile?.role) return profile;
+    }
+    catch (error) {
+        console.warn("Could not load cloud profile. Using local profile fallback when available.", error);
+    }
+    const fallback = getLocalUserByUidOrEmail(uid, email);
+    return fallback ? normalizeLocalProfile(fallback) : null;
+}
+
+async function createOrRecoverEmailCredential({ auth, authModule, email, password }) {
+    try { return await authModule.createUserWithEmailAndPassword(auth, email, password); }
+    catch (error) {
+        const combined = `${error?.code || ""} ${error?.message || ""}`.toLowerCase();
+        if (!combined.includes("email-already-in-use")) throw error;
+        try { return await authModule.signInWithEmailAndPassword(auth, email, password); }
+        catch { throw new Error("This email already has a Scholyn account. Please login first, or use forgot password."); }
+    }
+}
+
+async function requireActiveSession(service) {
+    const session = await service.getCurrentSession();
+    if (!session?.uid) throw new Error("Please login before using this feature.");
+    const profile = session.profile || {};
+    if (profile.accountStatus !== "active") throw new Error("Complete account verification before using this feature.");
+    if (session.role === "student" && profile.mobileVerified !== true) throw new Error("Verify your mobile by OTP before using this feature.");
+    if (session.role === "counselor" && profile.schoolLinkStatus !== "verified") throw new Error("Your school membership must be verified before using this feature.");
+    return session;
+}
+
+function buildSessionFromProfile(user, profile, provider) {
+    const role = normalizeRole(profile?.role || "");
+    return {
+        uid: user.uid,
+        role,
+        email: user.email || profile?.email || "",
+        displayName: profile?.displayName || user.displayName || user.email || "Scholyn User",
+        profile: profile || {},
+        provider,
+        needsProfile: !role
+    };
+}
+
+function getLocalUserByUidOrEmail(uid, email = "") {
+    const normalizedEmail = String(email || "").toLowerCase();
+    return readLocalList(LOCAL_AUTH_USERS_KEY).find(user =>
+        (uid && user.uid === uid) || (normalizedEmail && String(user.email || "").toLowerCase() === normalizedEmail)
+    ) || null;
+}
+
+function normalizeLocalProfile(user) {
+    const profile = user?.profile || {};
+    return {
+        ...profile,
+        uid: user?.uid || profile.uid || "",
+        email: user?.email || profile.email || "",
+        role: user?.role || profile.role || "",
+        displayName: user?.displayName || profile.displayName || profile.fullname || profile.schoolName || user?.email || "Scholyn User",
+        subscriptionStatus: user?.subscriptionStatus || profile.subscriptionStatus || getDefaultSubscriptionStatus(user?.role || profile.role || "")
+    };
+}
+
+function waitForAuthUser(authModule, auth) {
+    if (auth.currentUser) return Promise.resolve(auth.currentUser);
+    return new Promise(resolve => {
+        const unsubscribe = authModule.onAuthStateChanged(auth, user => { unsubscribe(); resolve(user || null); });
+    });
+}
+
+function getDefaultSubscriptionStatus(role) {
+    if (role === "student") return "free";
+    if (role === "school") return "pending-approval";
+    if (role === "counselor") return "school-linked";
+    return "pending-profile";
+}
+
+function defaultAccountStatus(role) {
+    if (role === "student") return "pending_mobile_verification";
+    if (role === "school") return "pending_approval";
+    if (role === "counselor") return "pending_school_verification";
+    return "pending_approval";
+}
+
+function normalizeSavedCareers(items) {
+    if (!Array.isArray(items)) return [];
+    return items.map(item => {
+        if (!item) return null;
+        if (typeof item === "string") return { id: slugifyForId(item), name: item, domainId: "", domainName: "", url: "" };
+        return { id: item.id || slugifyForId(item.name), name: item.name || item.title || "Saved Career", domainId: item.domainId || "", domainName: item.domainName || "", url: item.url || "", savedAt: item.savedAt || new Date().toISOString() };
+    }).filter(Boolean);
+}
+
+function mergeSavedCareer(items, career) {
+    const savedCareers = normalizeSavedCareers(items).filter(item => item.id !== career.id);
+    savedCareers.unshift({ id: career.id || slugifyForId(career.name), name: career.name || "Saved Career", domainId: career.domainId || "", domainName: career.domainName || "", url: career.url || "", savedAt: career.savedAt || new Date().toISOString() });
+    return savedCareers.slice(0, 100);
+}
+
+function upsertLocalUser(session) {
+    const { password, passwordHash, salt, ...safeSession } = session || {};
+    const users = readLocalList(LOCAL_AUTH_USERS_KEY);
+    const index = users.findIndex(user => user.uid === safeSession.uid || (user.email && safeSession.email && user.email.toLowerCase() === safeSession.email.toLowerCase()));
+    if (index >= 0) users[index] = { ...users[index], ...safeSession };
+    else users.unshift(safeSession);
+    localStorage.setItem(LOCAL_AUTH_USERS_KEY, JSON.stringify(users));
+}
+
+function hasUsableFirebaseConfig(config) {
+    const required = ["apiKey", "authDomain", "projectId", "appId"];
+    return required.every(key => { const value = String(config[key] || "").trim(); return value && !value.includes("YOUR_") && !value.includes("PASTE_"); });
+}
+
+function getRoleCollection(role) {
+    const map = { student: firebaseCollections.studentProfiles, school: firebaseCollections.schoolProfiles, counselor: firebaseCollections.counselorProfiles };
+    return map[role] || firebaseCollections.users;
+}
+
+function saveLocalSession(session) {
+    const { password, passwordHash, salt, ...safeSession } = session || {};
+    localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ ...withoutFirestoreSentinels(safeSession), savedAt: new Date().toISOString() }));
+}
+
+function assertSelfServiceRole(role, existingRole = "") {
+    const normalized = normalizeRole(role);
+    const current = normalizeRole(existingRole);
+    if (!["student", "school", "counselor"].includes(normalized)) throw new Error("This account role requires administrator provisioning.");
+    if (current && current !== normalized) throw new Error("Account roles cannot be changed from the browser.");
+}
+
+function createStrongSchoolCode() {
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const values = new Uint32Array(8);
+    if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(values);
+    else for (let index = 0; index < values.length; index += 1) values[index] = Math.floor(Math.random() * 0xffffffff);
+    return `SCH-${Array.from(values, value => alphabet[value % alphabet.length]).join("")}`;
+}
+
+function normalizeSchoolName(value) {
+    return String(value || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
+}
+
+function normalizeRole(role) {
+    const value = String(role || "").toLowerCase();
+    return value === "schoolcounselor" || value === "school-counselor" ? "counselor" : value;
+}
+
+function purgeLegacyLocalPasswords() {
+    try {
+        const users = JSON.parse(localStorage.getItem(LOCAL_AUTH_USERS_KEY) || "[]");
+        if (Array.isArray(users)) {
+            const cleaned = users.map(({ password, passwordHash, salt, ...user }) => user);
+            localStorage.setItem(LOCAL_AUTH_USERS_KEY, JSON.stringify(cleaned));
+        }
+        const session = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
+        if (session) {
+            const { password, passwordHash, salt, ...safeSession } = session;
+            localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(safeSession));
+        }
+    }
+    catch (error) { console.warn("Could not clean legacy local test credentials.", error); }
+}
+
+function readLocalList(key) {
+    try { const parsed = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(parsed) ? parsed : []; }
+    catch { return []; }
+}
+
+function sanitizeForFirestore(value) {
+    if (Array.isArray(value)) return value.map(sanitizeForFirestore);
+    if (!value || typeof value !== "object") return value === undefined ? "" : value;
+    if (value._methodName || value.isEqual) return value;
+    return Object.fromEntries(Object.entries(value).filter(([, item]) => item !== undefined).map(([key, item]) => [key, sanitizeForFirestore(item)]));
+}
+
+function normalizeFirestoreData(value) {
+    if (Array.isArray(value)) return value.map(normalizeFirestoreData);
+    if (!value || typeof value !== "object") return value;
+    if (typeof value.toDate === "function") return value.toDate().toISOString();
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, normalizeFirestoreData(item)]));
+}
+
+function withoutFirestoreSentinels(value) {
+    if (Array.isArray(value)) return value.map(withoutFirestoreSentinels);
+    if (!value || typeof value !== "object") return value;
+    if (value._methodName || value.isEqual) return new Date().toISOString();
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutFirestoreSentinels(item)]));
+}
+
+function createLocalId(prefix) { return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`; }
+function slugifyForId(value) { return String(value || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || createLocalId("item"); }
+function announceFirebaseReady(enabled, mode) { window.dispatchEvent(new CustomEvent("scholyn-firebase-ready", { detail: { enabled, mode } })); }

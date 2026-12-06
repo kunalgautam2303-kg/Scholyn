@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/architecture.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/design/architecture.json",
+    "targetRole": "design career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 15
+  },
+  "domain": {
+    "id": "architecture",
+    "name": "Architecture",
+    "icon": "🏛️",
+    "description": "Architecture, planning, built environment and spatial design careers.",
+    "file": "architecture.json"
+  },
+  "records": [
+    {
+      "id": "architect",
+      "name": "Architect"
+    },
+    {
+      "id": "interior-architect",
+      "name": "Interior Architect"
+    },
+    {
+      "id": "urban-planner",
+      "name": "Urban Planner"
+    },
+    {
+      "id": "landscape-architect",
+      "name": "Landscape Architect"
+    },
+    {
+      "id": "sustainable-design-consultant",
+      "name": "Sustainable Design Consultant"
+    },
+    {
+      "id": "conservation-architect",
+      "name": "Conservation Architect"
+    },
+    {
+      "id": "urban-designer",
+      "name": "Urban Designer"
+    },
+    {
+      "id": "regional-planner",
+      "name": "Regional Planner"
+    },
+    {
+      "id": "transportation-planner",
+      "name": "Transportation Planner"
+    },
+    {
+      "id": "housing-planner",
+      "name": "Housing Planner"
+    },
+    {
+      "id": "industrial-planner",
+      "name": "Industrial Planner"
+    },
+    {
+      "id": "architectural-technologist",
+      "name": "Architectural Technologist"
+    },
+    {
+      "id": "building-information-modeling-specialist",
+      "name": "Building Information Modeling (BIM) Specialist"
+    },
+    {
+      "id": "construction-planner",
+      "name": "Construction Planner"
+    },
+    {
+      "id": "smart-city-planner",
+      "name": "Smart City Planner"
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Architecture & Planning",
+    "careers": [
+      {
+        "id": "architect",
+        "name": "Architect"
+      },
+      {
+        "id": "interior-architect",
+        "name": "Interior Architect"
+      },
+      {
+        "id": "urban-planner",
+        "name": "Urban Planner"
+      },
+      {
+        "id": "landscape-architect",
+        "name": "Landscape Architect"
+      },
+      {
+        "id": "sustainable-design-consultant",
+        "name": "Sustainable Design Consultant"
+      },
+      {
+        "id": "conservation-architect",
+        "name": "Conservation Architect"
+      },
+      {
+        "id": "urban-designer",
+        "name": "Urban Designer"
+      },
+      {
+        "id": "regional-planner",
+        "name": "Regional Planner"
+      },
+      {
+        "id": "transportation-planner",
+        "name": "Transportation Planner"
+      },
+      {
+        "id": "housing-planner",
+        "name": "Housing Planner"
+      },
+      {
+        "id": "industrial-planner",
+        "name": "Industrial Planner"
+      },
+      {
+        "id": "architectural-technologist",
+        "name": "Architectural Technologist"
+      },
+      {
+        "id": "building-information-modeling-specialist",
+        "name": "Building Information Modeling (BIM) Specialist"
+      },
+      {
+        "id": "construction-planner",
+        "name": "Construction Planner"
+      },
+      {
+        "id": "smart-city-planner",
+        "name": "Smart City Planner"
+      }
+    ]
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "courseFeePlanningRecords",
+    "targetPath": "content/study-abroad/fees/course-fee-planning.json",
+    "targetRole": "course-fee planning records",
+    "sourceAvailable": true,
+    "recordCount": 10
+  },
+  "records": [
+    {
+      "id": "computer-science-software",
+      "title": "Computer Science, Software Engineering and Cybersecurity",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "Graduate certificate"
+      ],
+      "countryIds": [
+        "usa",
+        "canada",
+        "united-kingdom",
+        "australia",
+        "germany",
+        "ireland",
+        "netherlands",
+        "singapore"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "data-science-ai",
+      "title": "Data Science, Artificial Intelligence and Analytics",
+      "levels": [
+        "Master",
+        "Graduate diploma",
+        "PhD"
+      ],
+      "countryIds": [
+        "usa",
+        "canada",
+        "united-kingdom",
+        "australia",
+        "germany",
+        "france",
+        "netherlands",
+        "ireland"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "engineering-technology",
+      "title": "Engineering and Technology",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "PhD"
+      ],
+      "countryIds": [
+        "usa",
+        "canada",
+        "united-kingdom",
+        "australia",
+        "germany",
+        "new-zealand",
+        "italy",
+        "uae"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "business-management-mba",
+      "title": "Business, Management and MBA",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "MBA"
+      ],
+      "countryIds": [
+        "usa",
+        "canada",
+        "united-kingdom",
+        "australia",
+        "france",
+        "singapore",
+        "uae",
+        "ireland"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "finance-economics-accounting",
+      "title": "Finance, Economics and Accounting",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "MBA"
+      ],
+      "countryIds": [
+        "united-kingdom",
+        "usa",
+        "canada",
+        "australia",
+        "france",
+        "singapore",
+        "netherlands",
+        "ireland"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "health-medicine-public-health",
+      "title": "Health Sciences, Medicine and Public Health",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "Professional degree"
+      ],
+      "countryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "new-zealand",
+        "ireland",
+        "italy"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "design-architecture-creative",
+      "title": "Design, Fashion, Architecture and Creative Arts",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "Portfolio pathway"
+      ],
+      "countryIds": [
+        "united-kingdom",
+        "usa",
+        "italy",
+        "france",
+        "australia",
+        "canada",
+        "singapore",
+        "uae"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "law-policy-international-relations",
+      "title": "Law, Public Policy and International Relations",
+      "levels": [
+        "Bachelor",
+        "Master",
+        "Professional pathway"
+      ],
+      "countryIds": [
+        "united-kingdom",
+        "usa",
+        "canada",
+        "australia",
+        "netherlands",
+        "ireland",
+        "france"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "hospitality-tourism-sports",
+      "title": "Hospitality, Tourism and Sports Management",
+      "levels": [
+        "Diploma",
+        "Bachelor",
+        "Master"
+      ],
+      "countryIds": [
+        "australia",
+        "new-zealand",
+        "canada",
+        "singapore",
+        "uae",
+        "france",
+        "italy"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    },
+    {
+      "id": "research-phd-doctoral",
+      "title": "Research, PhD and Doctoral Pathways",
+      "levels": [
+        "PhD",
+        "Doctorate",
+        "Research master"
+      ],
+      "countryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "germany",
+        "france",
+        "netherlands",
+        "ireland"
+      ],
+      "programmeEvidenceNeeded": [
+        "Official programme page with title, level, campus and duration.",
+        "Entry requirements page that mentions Indian qualifications or international applicants.",
+        "Application deadline or intake page for the target admission cycle."
+      ],
+      "feeEvidenceNeeded": [
+        "Official tuition or fee schedule for the chosen programme.",
+        "Mandatory fee, deposit and refund rules where published.",
+        "Scholarship or tuition-discount page if the student assumes funding."
+      ],
+      "examChecks": [
+        "English test accepted by the university and visa route.",
+        "Academic or professional test required by the programme.",
+        "Portfolio, interview, work-experience or prerequisite subject rule where listed."
+      ],
+      "sourceLimitedNotice": "Do not publish exact fees, eligibility, duration or scholarship amounts for this pathway unless the official programme or fee page supports them."
+    }
+  ]
+}

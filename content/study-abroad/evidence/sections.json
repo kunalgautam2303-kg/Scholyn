@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "sections",
+    "targetPath": "content/study-abroad/evidence/sections.json",
+    "targetRole": "route section metadata",
+    "sourceAvailable": true,
+    "recordCount": 15
+  },
+  "records": [
+    {
+      "id": "countries",
+      "title": "Explore Countries",
+      "purpose": "Where should I study?",
+      "path": "/study-abroad/countries/"
+    },
+    {
+      "id": "universities",
+      "title": "Universities Abroad",
+      "purpose": "Where can I study?",
+      "path": "/study-abroad/universities/"
+    },
+    {
+      "id": "cities",
+      "title": "Student Cities",
+      "purpose": "What is life there like?",
+      "path": "/study-abroad/cities/"
+    },
+    {
+      "id": "courses",
+      "title": "Courses Abroad",
+      "purpose": "What should I study?",
+      "path": "/study-abroad/courses/"
+    },
+    {
+      "id": "scholarships",
+      "title": "Scholarships",
+      "purpose": "How can I fund it?",
+      "path": "/study-abroad/scholarships/"
+    },
+    {
+      "id": "exams",
+      "title": "Study Abroad Exams",
+      "purpose": "Which test do I need?",
+      "path": "/study-abroad/exams/"
+    },
+    {
+      "id": "eligibility",
+      "title": "Eligibility Checker",
+      "purpose": "Am I eligible?",
+      "path": "/study-abroad/eligibility-checker/"
+    },
+    {
+      "id": "visa",
+      "title": "Student Visas",
+      "purpose": "How do I get the visa?",
+      "path": "/study-abroad/visas/"
+    },
+    {
+      "id": "application",
+      "title": "Application Process",
+      "purpose": "How do I apply?",
+      "path": "/study-abroad/application-process/"
+    },
+    {
+      "id": "cost",
+      "title": "Cost Calculator",
+      "purpose": "How much money will I need?",
+      "path": "/study-abroad/cost-calculator/"
+    },
+    {
+      "id": "comparison",
+      "title": "Country Comparison",
+      "purpose": "Which destination fits me?",
+      "path": "/study-abroad/country-comparison/"
+    },
+    {
+      "id": "planner",
+      "title": "Application Planner",
+      "purpose": "What should I do and when?",
+      "path": "/study-abroad/application-planner/"
+    },
+    {
+      "id": "documents",
+      "title": "Document Checklist",
+      "purpose": "Which documents are needed?",
+      "path": "/study-abroad/guides/documents/"
+    },
+    {
+      "id": "resources",
+      "title": "SOP, LOR and CV Resources",
+      "purpose": "How should I prepare applications?",
+      "path": "/study-abroad/application-resources/"
+    },
+    {
+      "id": "fees",
+      "title": "Fees and Budget",
+      "purpose": "Which official fee proof do I need?",
+      "path": "/study-abroad/fees/"
+    }
+  ]
+}

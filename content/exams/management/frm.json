@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/frm.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "frm",
+    "name": "FRM",
+    "fullName": "Financial Risk Manager Certification",
+    "authority": {
+      "name": "Global Association of Risk Professionals",
+      "officialWebsite": "https://www.garp.org/frm"
+    },
+    "category": "finance",
+    "level": "Professional certification",
+    "scope": "international",
+    "examType": [
+      "finance",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.garp.org/frm",
+    "overview": "Financial Risk Manager Certification (FRM) is a Professional certification examination, admission, recruitment or professional-qualification route governed by Global Association of Risk Professionals. It is used for Professional certification route; Accounting, finance or banking careers; Intermediate/professional levels after foundation where applicable. Recorded accepting institutions or services include Professional bodies; Banks; Financial institutions. The selection path includes FRM application and eligibility verification through the official process. FRM assessment according to the official pattern. Candidates should use the official FRM notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Class 12, graduation or professional-course eligibility depending on the exam or certification.",
+    "mode": "Professional examination",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Accounting",
+      "Business Law",
+      "Economics",
+      "Finance",
+      "Quantitative Aptitude"
+    ],
+    "examPattern": "Professional papers, objective tests or certification modules depending on the body conducting the exam.",
+    "admissionOptions": [
+      "Professional certification route",
+      "Accounting, finance or banking careers",
+      "Intermediate/professional levels after foundation where applicable",
+      "Recruitment or licensing pathways where applicable"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Professional bodies",
+      "Banks",
+      "Financial institutions",
+      "Accounting firms",
+      "Corporate finance teams"
+    ],
+    "relatedCareers": [
+      "Chartered Accountant (CA)",
+      "Investment Banker",
+      "Financial Analyst",
+      "Financial Planner",
+      "Equity Research Analyst",
+      "Risk Manager",
+      "Actuary",
+      "FinTech Specialist",
+      "Wealth Manager",
+      "Tax Consultant",
+      "Auditor",
+      "Banking Professional"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Class 12, graduation or professional-course eligibility depending on the exam or certification.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current FRM notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for FRM, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for FRM are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the FRM route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official FRM notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Professional examination",
+      "stages": [
+        "FRM examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Accounting",
+          "note": "See the current official FRM pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Business Law",
+          "note": "See the current official FRM pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Economics",
+          "note": "See the current official FRM pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Finance",
+          "note": "See the current official FRM pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Quantitative Aptitude",
+          "note": "See the current official FRM pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Professional papers, objective tests or certification modules depending on the body conducting the exam.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for FRM to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Accounting",
+        "topics": [
+          "Use the current official FRM syllabus for the exact topics under Accounting."
+        ],
+        "officialSyllabusSourceRef": "official-frm"
+      },
+      {
+        "subject": "Business Law",
+        "topics": [
+          "Use the current official FRM syllabus for the exact topics under Business Law."
+        ],
+        "officialSyllabusSourceRef": "official-frm"
+      },
+      {
+        "subject": "Economics",
+        "topics": [
+          "Use the current official FRM syllabus for the exact topics under Economics."
+        ],
+        "officialSyllabusSourceRef": "official-frm"
+      },
+      {
+        "subject": "Finance",
+        "topics": [
+          "Use the current official FRM syllabus for the exact topics under Finance."
+        ],
+        "officialSyllabusSourceRef": "official-frm"
+      },
+      {
+        "subject": "Quantitative Aptitude",
+        "topics": [
+          "Use the current official FRM syllabus for the exact topics under Quantitative Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-frm"
+      }
+    ],
+    "selectionProcess": [
+      "FRM application and eligibility verification through the official process.",
+      "FRM assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Professional certification route",
+        "Accounting, finance or banking careers",
+        "Intermediate/professional levels after foundation where applicable",
+        "Recruitment or licensing pathways where applicable"
+      ],
+      "institutionsOrServices": [
+        "Professional bodies",
+        "Banks",
+        "Financial institutions",
+        "Accounting firms",
+        "Corporate finance teams"
+      ],
+      "nextStepAfterResult": "After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in FRM depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed FRM mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated FRM pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official FRM website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "Bank Exams",
+      "CA Final",
+      "CA Foundation",
+      "CA Intermediate",
+      "CFA",
+      "CMA Final"
+    ],
+    "sources": [
+      {
+        "id": "official-frm",
+        "label": "Official FRM page",
+        "name": "Official FRM page",
+        "url": "https://www.garp.org/frm",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for FRM; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "frm-purpose",
+        "question": "What is FRM used for?",
+        "answer": "Financial Risk Manager Certification (FRM) is a Professional certification examination, admission, recruitment or professional-qualification route governed by Global Association of Risk Professionals. It is used for Professional certification route; Accounting, finance or banking careers; Intermediate/professional levels after foundation where applicable. Recorded accepting institutions or services include Professional bodies; Banks; Financial institutions. The selection path includes FRM application and eligibility verification through the official process. FRM assessment according to the official pattern. Candidates should use the official FRM notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-authority",
+        "question": "Who conducts or governs FRM?",
+        "answer": "Global Association of Risk Professionals is the official authority recorded for FRM. Use https://www.garp.org/frm for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-eligibility",
+        "question": "Who is eligible for FRM?",
+        "answer": "Class 12, graduation or professional-course eligibility depending on the exam or certification. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-subjects",
+        "question": "Which subjects are required for FRM?",
+        "answer": "No universal subject list is published in this stable profile because FRM subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-age-attempts",
+        "question": "Is there an age limit or attempt limit for FRM?",
+        "answer": "Check the current FRM notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for FRM, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-mode",
+        "question": "What is the mode of FRM?",
+        "answer": "Professional examination The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-pattern",
+        "question": "What is the exam pattern of FRM?",
+        "answer": "Professional papers, objective tests or certification modules depending on the body conducting the exam. The assessment or selection stages recorded here are FRM examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-syllabus",
+        "question": "What is the syllabus for FRM?",
+        "answer": "The stable syllabus framework currently records Accounting, Business Law, Economics, Finance, Quantitative Aptitude. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-negative-marking",
+        "question": "Does FRM have negative marking?",
+        "answer": "Professional papers, objective tests or certification modules depending on the body conducting the exam. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-selection",
+        "question": "What happens after the FRM exam or assessment?",
+        "answer": "FRM application and eligibility verification through the official process. FRM assessment according to the official pattern. Download admit card and follow exam-day instructions. After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-outcomes",
+        "question": "Which courses, posts or outcomes are available through FRM?",
+        "answer": "Professional certification route; Accounting, finance or banking careers; Intermediate/professional levels after foundation where applicable; Recruitment or licensing pathways where applicable Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-accepted-by",
+        "question": "Which institutions or services accept FRM?",
+        "answer": "Professional bodies, Banks, Financial institutions, Accounting firms, Corporate finance teams are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-preparation",
+        "question": "How should I prepare for FRM?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-after-result",
+        "question": "What should I do after the FRM result?",
+        "answer": "After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-alternatives",
+        "question": "What are alternatives or related exams to FRM?",
+        "answer": "Related exams in the same broad category include Bank Exams, CA Final, CA Foundation, CA Intermediate, CFA.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-application-process",
+        "question": "How do I apply for FRM?",
+        "answer": "The recorded application route for FRM is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-application-documents",
+        "question": "Which documents are required for the FRM application?",
+        "answer": "The exact document and upload-specification list for FRM belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.garp.org/frm; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-application-correction",
+        "question": "Can I correct my FRM application after submitting it?",
+        "answer": "A correction facility for FRM, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.garp.org/frm should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-result-score-rank",
+        "question": "How are the FRM result, score or rank used?",
+        "answer": "After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-counselling",
+        "question": "Is counselling or another selection stage required after FRM?",
+        "answer": "After the FRM result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-exam-day",
+        "question": "What should I carry on the FRM exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for FRM are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.garp.org/frm; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-dates-fees",
+        "question": "Where should I check the latest FRM dates and fees?",
+        "answer": "Use https://www.garp.org/frm for the latest FRM notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-eligibility-check",
+        "question": "How can I confirm that I am eligible for FRM?",
+        "answer": "Class 12, graduation or professional-course eligibility depending on the exam or certification. Check the current FRM notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for FRM, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-language-calculator",
+        "question": "Which languages and calculator rules apply to FRM?",
+        "answer": "Language availability is not treated as universal in the stable FRM profile. Follow the current official exam-day instructions for FRM to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      },
+      {
+        "id": "frm-preparation-resources",
+        "question": "Which official preparation resources should I use for FRM?",
+        "answer": "For FRM, the stable profile recommends: Check the official FRM website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-frm"
+        ]
+      }
+    ],
+    "metaDescription": "FRM: Financial Risk Manager Certification (FRM) is a Professional certification examination, admission, recruitment or professional-qualification route...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+name: Phase 1 Career and Exam Content
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'content/exams/**'
+      - 'schemas/**'
+      - 'scripts/build-phase1-career-v2.mjs'
+      - 'scripts/build-phase1-exam-v2.mjs'
+      - 'scripts/validate-career-specificity.mjs'
+      - 'scripts/validate-exam-foundation.mjs'
+      - 'tools/data/finalize-phase1-profiles.mjs'
+      - 'package.json'
+      - '.github/workflows/content-phase1-validation.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/**'
+      - 'content/exams/**'
+      - 'schemas/**'
+      - 'scripts/build-phase1-career-v2.mjs'
+      - 'scripts/build-phase1-exam-v2.mjs'
+      - 'scripts/validate-career-specificity.mjs'
+      - 'scripts/validate-exam-foundation.mjs'
+      - 'tools/data/finalize-phase1-profiles.mjs'
+      - 'package.json'
+      - '.github/workflows/content-phase1-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase1-content-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build Career and Exam V2 content
+        run: npm run content:phase1:build
+
+      - name: Enforce complete Career and Exam V2 publication
+        run: npm run content:phase1:strict
+
+      - name: Enforce career specificity and no-template rules
+        run: npm run content:career-specificity

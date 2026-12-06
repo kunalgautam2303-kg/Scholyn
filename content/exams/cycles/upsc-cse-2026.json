@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "examId": "upsc-cse",
+  "cycle": "Civil Services Examination 2026",
+  "status": "registration-closed",
+  "currentPhase": "Civil Services (Main) Examination 2026 is in progress. Papers are scheduled on 21, 22, 23, 29 and 30 August 2026.",
+  "dates": {
+    "notification": {"value": "2026-02-04", "status": "announced", "sourceRef": "upsc-cse-2026-notice"},
+    "registrationOpen": {"value": "2026-02-04", "status": "announced", "sourceRef": "upsc-cse-2026-notice"},
+    "registrationClose": {"value": "2026-02-27 18:00 IST", "status": "announced", "sourceRef": "upsc-cse-2026-prelim-page"},
+    "correctionWindow": {"status": "not-applicable", "sourceRef": "upsc-cse-2026-notice"},
+    "admitCard": {"value": "Preliminary e-Admit Card uploaded 2026-05-15; Main e-Admit Card uploaded 2026-08-14", "status": "announced", "sourceRef": "upsc-cse-2026-main-page"},
+    "examDates": [
+      {"value": "Civil Services (Preliminary) Examination: 2026-05-24", "status": "announced", "sourceRef": "upsc-cse-2026-prelim-page"},
+      {"value": "Civil Services (Main) Examination: 2026-08-21, 2026-08-22, 2026-08-23, 2026-08-29 and 2026-08-30", "status": "announced", "sourceRef": "upsc-cse-2026-main-timetable"}
+    ],
+    "answerKey": {"status": "awaiting-notification", "sourceRef": "upsc-cse-2026-notice"},
+    "result": {"value": "Preliminary written result uploaded 2026-06-15; Main/final result pending", "status": "announced", "sourceRef": "upsc-cse-2026-prelim-page"},
+    "counselling": {"status": "not-applicable", "sourceRef": "upsc-cse-2026-notice"}
+  },
+  "application": {
+    "officialApplyUrl": "https://upsconline.nic.in/",
+    "fees": [
+      {"category": "Civil Services Preliminary — non-exempt candidates", "amount": "₹100"},
+      {"category": "Civil Services Main — candidates admitted to Main, non-exempt", "amount": "₹200"},
+      {"category": "Women/SC/ST/PwBD", "amount": "Exempt", "note": "Fee exemption applies as stated in the 2026 UPSC notice."}
+    ],
+    "documents": ["Universal Registration Number profile information", "Common Application Form information and supporting documents", "Photograph and live photograph", "Signature", "Photo ID details", "Category/EWS/PwBD and educational documents where claimed"],
+    "uploadSpecifications": ["UPSC's 2026 notice requires a clear uploaded photograph and live photograph; signature instructions are provided in the online application portal."],
+    "correctionPolicy": "The 2026 examination notice states that no correction, alteration or modification in application fields is allowed after submission.",
+    "helpline": ["011-24041001", "upscsoap@nic.in"]
+  },
+  "currentPatternOverrides": {
+    "stages": ["Civil Services Preliminary Examination", "Civil Services Main written examination", "Interview/Personality Test"],
+    "negativeMarking": "Penalty applies for wrong answers in objective-type Preliminary papers."
+  },
+  "currentEligibilityOverrides": {},
+  "examDay": {
+    "reporting": "Candidates should reach the venue at least 30 minutes before the commencement of each session.",
+    "documentsToCarry": ["e-Admit Card", "The Photo ID used/referenced in the UPSC application as instructed"],
+    "prohibitedItems": ["Mobile phones", "Pagers", "Programmable/electronic devices", "Storage media", "Smart watches", "Cameras", "Bluetooth devices", "Books and bags where prohibited by centre instructions"],
+    "dressCode": "Follow the e-Admit Card and UPSC examination instructions.",
+    "lateEntryRule": "No late entry is allowed after the notified entry cut-off; the 2026 notice instructs candidates to arrive at least 30 minutes early.",
+    "scribeOrPwDArrangements": "Scribe and compensatory-time provisions follow the UPSC 2026 rules and the candidate's approved eligibility."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "The Preliminary Examination screens candidates for Main; Main written marks and the Interview/Personality Test determine the final merit used for service allocation under the Civil Services Examination rules.",
+    "normalisation": "Use the UPSC examination rules and published results for the applicable stage.",
+    "tieBreaking": "Follow the Civil Services Examination 2026 rules for final merit and tie situations.",
+    "scoreValidity": "Applies to the Civil Services Examination 2026 recruitment cycle.",
+    "answerKeyChallenge": "UPSC provides a Question Paper Representation window for objective papers as described in the 2026 notice; final answer-key publication follows UPSC policy.",
+    "counsellingOrNextStep": "Candidates qualifying the Main written examination proceed to the Interview/Personality Test and subsequent final result, medical/eligibility verification and service/cadre allocation under Government rules.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "upsc-cse-2026-notice", "name": "UPSC Civil Services Examination 2026 Notice", "url": "https://www.upsc.gov.in/sites/default/files/Notif-CSP-2026-Engl-060226Rev.pdf", "sourceType": "official-exam-authority", "claimsSupported": ["Application procedure", "fees", "documents", "correction policy", "exam-day rules", "selection stages"]},
+    {"id": "upsc-cse-2026-prelim-page", "name": "UPSC Civil Services Preliminary Examination 2026", "url": "https://www.upsc.gov.in/examinations/Civil%20Services%20%28Preliminary%29%20Examination%2C%202026", "sourceType": "official-exam-authority", "claimsSupported": ["Notification date", "application deadline", "Preliminary exam date", "admit card and Preliminary result"]},
+    {"id": "upsc-cse-2026-main-page", "name": "UPSC Civil Services Main Examination 2026", "url": "https://www.upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202026", "sourceType": "official-exam-authority", "claimsSupported": ["Main examination notices and e-Admit Card"]},
+    {"id": "upsc-cse-2026-main-timetable", "name": "UPSC Civil Services Main Examination 2026 Time Table", "url": "https://www.upsc.gov.in/sites/default/files/TT-CSM-2026-Engl-100726.pdf", "sourceType": "official-exam-authority", "claimsSupported": ["Main examination paper dates and sessions"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

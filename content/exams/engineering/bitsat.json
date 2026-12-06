@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/bitsat.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "bitsat",
+    "name": "BITSAT",
+    "fullName": "BITS Admission Test",
+    "authority": {
+      "name": "BITS Pilani",
+      "officialWebsite": "https://www.bitsadmission.com/"
+    },
+    "category": "engineering",
+    "level": "Undergraduate",
+    "scope": "institution",
+    "examType": [
+      "engineering",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.bitsadmission.com/",
+    "overview": "BITS Admission Test (BITSAT) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by BITS Pilani. It is used for B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable. Recorded accepting institutions or services include Engineering colleges; Technology institutes; Private universities. The selection path includes BITSAT application and eligibility verification through the official process. BITSAT assessment according to the official pattern. Candidates should use the official BITSAT notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Aptitude",
+      "Problem Solving"
+    ],
+    "examPattern": "Objective questions, aptitude-based sections or institute-specific format depending on the exam.",
+    "admissionOptions": [
+      "B.Tech / B.E. programs",
+      "Integrated engineering programs",
+      "Architecture or planning pathways where applicable",
+      "Engineering institute counselling based on rank"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Engineering colleges",
+      "Technology institutes",
+      "Private universities",
+      "Participating state and national institutions"
+    ],
+    "relatedCareers": [
+      "Computer Science Engineer",
+      "Information Technology Engineer",
+      "Artificial Intelligence Engineer",
+      "Data Science Engineer",
+      "Machine Learning Engineer",
+      "Software Engineer",
+      "Mechanical Engineer",
+      "Civil Engineer",
+      "Electrical Engineer",
+      "Electronics Engineer",
+      "Electronics & Communication Engineer",
+      "Robotics Engineer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current BITSAT notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for BITSAT, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for BITSAT are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the BITSAT route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official BITSAT notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "BITSAT examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official BITSAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official BITSAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Mathematics",
+          "note": "See the current official BITSAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Aptitude",
+          "note": "See the current official BITSAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Problem Solving",
+          "note": "See the current official BITSAT pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Objective questions, aptitude-based sections or institute-specific format depending on the exam.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for BITSAT to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official BITSAT syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-bitsat"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official BITSAT syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-bitsat"
+      },
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official BITSAT syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-bitsat"
+      },
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official BITSAT syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-bitsat"
+      },
+      {
+        "subject": "Problem Solving",
+        "topics": [
+          "Use the current official BITSAT syllabus for the exact topics under Problem Solving."
+        ],
+        "officialSyllabusSourceRef": "official-bitsat"
+      }
+    ],
+    "selectionProcess": [
+      "BITSAT application and eligibility verification through the official process.",
+      "BITSAT assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "B.Tech / B.E. programs",
+        "Integrated engineering programs",
+        "Architecture or planning pathways where applicable",
+        "Engineering institute counselling based on rank"
+      ],
+      "institutionsOrServices": [
+        "Engineering colleges",
+        "Technology institutes",
+        "Private universities",
+        "Participating state and national institutions"
+      ],
+      "nextStepAfterResult": "After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in BITSAT depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed BITSAT mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated BITSAT pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official BITSAT website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AP EAPCET",
+      "COMEDK UGET",
+      "GATE for PG",
+      "GUJCET",
+      "ICAR AIEEA",
+      "JEE Advanced"
+    ],
+    "sources": [
+      {
+        "id": "official-bitsat",
+        "label": "Official BITSAT page",
+        "name": "Official BITSAT page",
+        "url": "https://www.bitsadmission.com/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for BITSAT; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "bitsat-purpose",
+        "question": "What is BITSAT used for?",
+        "answer": "BITS Admission Test (BITSAT) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by BITS Pilani. It is used for B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable. Recorded accepting institutions or services include Engineering colleges; Technology institutes; Private universities. The selection path includes BITSAT application and eligibility verification through the official process. BITSAT assessment according to the official pattern. Candidates should use the official BITSAT notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-authority",
+        "question": "Who conducts or governs BITSAT?",
+        "answer": "BITS Pilani is the official authority recorded for BITSAT. Use https://www.bitsadmission.com/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-eligibility",
+        "question": "Who is eligible for BITSAT?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-subjects",
+        "question": "Which subjects are required for BITSAT?",
+        "answer": "No universal subject list is published in this stable profile because BITSAT subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-age-attempts",
+        "question": "Is there an age limit or attempt limit for BITSAT?",
+        "answer": "Check the current BITSAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for BITSAT, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-mode",
+        "question": "What is the mode of BITSAT?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-pattern",
+        "question": "What is the exam pattern of BITSAT?",
+        "answer": "Objective questions, aptitude-based sections or institute-specific format depending on the exam. The assessment or selection stages recorded here are BITSAT examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-syllabus",
+        "question": "What is the syllabus for BITSAT?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Mathematics, Aptitude, Problem Solving. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-negative-marking",
+        "question": "Does BITSAT have negative marking?",
+        "answer": "Objective questions, aptitude-based sections or institute-specific format depending on the exam. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-selection",
+        "question": "What happens after the BITSAT exam or assessment?",
+        "answer": "BITSAT application and eligibility verification through the official process. BITSAT assessment according to the official pattern. Download admit card and follow exam-day instructions. After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-outcomes",
+        "question": "Which courses, posts or outcomes are available through BITSAT?",
+        "answer": "B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable; Engineering institute counselling based on rank Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-accepted-by",
+        "question": "Which institutions or services accept BITSAT?",
+        "answer": "Engineering colleges, Technology institutes, Private universities, Participating state and national institutions are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-preparation",
+        "question": "How should I prepare for BITSAT?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-after-result",
+        "question": "What should I do after the BITSAT result?",
+        "answer": "After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-alternatives",
+        "question": "What are alternatives or related exams to BITSAT?",
+        "answer": "Related exams in the same broad category include AP EAPCET, COMEDK UGET, GATE for PG, GUJCET, ICAR AIEEA.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-application-process",
+        "question": "How do I apply for BITSAT?",
+        "answer": "The recorded application route for BITSAT is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-application-documents",
+        "question": "Which documents are required for the BITSAT application?",
+        "answer": "The exact document and upload-specification list for BITSAT belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.bitsadmission.com/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-application-correction",
+        "question": "Can I correct my BITSAT application after submitting it?",
+        "answer": "A correction facility for BITSAT, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.bitsadmission.com/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-result-score-rank",
+        "question": "How are the BITSAT result, score or rank used?",
+        "answer": "After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-counselling",
+        "question": "Is counselling or another selection stage required after BITSAT?",
+        "answer": "After the BITSAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-exam-day",
+        "question": "What should I carry on the BITSAT exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for BITSAT are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.bitsadmission.com/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-dates-fees",
+        "question": "Where should I check the latest BITSAT dates and fees?",
+        "answer": "Use https://www.bitsadmission.com/ for the latest BITSAT notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-eligibility-check",
+        "question": "How can I confirm that I am eligible for BITSAT?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution. Check the current BITSAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for BITSAT, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-language-calculator",
+        "question": "Which languages and calculator rules apply to BITSAT?",
+        "answer": "Language availability is not treated as universal in the stable BITSAT profile. Follow the current official exam-day instructions for BITSAT to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      },
+      {
+        "id": "bitsat-preparation-resources",
+        "question": "Which official preparation resources should I use for BITSAT?",
+        "answer": "For BITSAT, the stable profile recommends: Check the official BITSAT website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-bitsat"
+        ]
+      }
+    ],
+    "metaDescription": "BITSAT: BITS Admission Test (BITSAT) is a Undergraduate examination, admission, recruitment or professional-qualification route governed by BITS Pilani. It...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

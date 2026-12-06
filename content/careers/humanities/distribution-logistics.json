@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/distribution-logistics.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/distribution-logistics.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "distribution-logistics",
+    "name": "Distribution & Logistics",
+    "icon": "🚚",
+    "description": "Supply chain, logistics, warehousing, distribution and operations careers.",
+    "file": "distribution-logistics.json"
+  },
+  "records": [
+    {
+      "id": "supply-chain-manager",
+      "name": "Supply Chain Manager",
+      "overview": "Supply chain managers plan sourcing, production movement, inventory and delivery systems for organisations.",
+      "eligibility": "Graduation in management, logistics, engineering or commerce with supply-chain training.",
+      "futureScope": "Strong scope in ecommerce, manufacturing, retail, FMCG, shipping and logistics tech.",
+      "skills": [
+        "Operations",
+        "Inventory",
+        "Vendor management",
+        "Analytics"
+      ]
+    },
+    {
+      "id": "logistics-coordinator",
+      "name": "Logistics Coordinator",
+      "overview": "Logistics coordinators manage transportation, dispatch, warehousing and delivery schedules.",
+      "eligibility": "Graduation or diploma in logistics, business, operations or related field.",
+      "futureScope": "Stable demand across ecommerce, retail, manufacturing and distribution networks.",
+      "skills": [
+        "Coordination",
+        "Documentation",
+        "Transport planning",
+        "Problem solving"
+      ]
+    },
+    {
+      "id": "warehouse-manager",
+      "name": "Warehouse Manager",
+      "overview": "Warehouse managers oversee storage, inventory control, dispatch, safety and warehouse teams.",
+      "eligibility": "Operations, logistics, commerce or management background preferred.",
+      "futureScope": "Growing scope due to ecommerce, quick commerce and modern supply chains.",
+      "skills": [
+        "Inventory control",
+        "Team management",
+        "ERP",
+        "Safety compliance"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Distribution & Logistics",
+    "careers": [
+      {
+        "id": "supply-chain-manager",
+        "name": "Supply Chain Manager",
+        "overview": "Supply chain managers plan sourcing, production movement, inventory and delivery systems for organisations.",
+        "eligibility": "Graduation in management, logistics, engineering or commerce with supply-chain training.",
+        "futureScope": "Strong scope in ecommerce, manufacturing, retail, FMCG, shipping and logistics tech.",
+        "skills": [
+          "Operations",
+          "Inventory",
+          "Vendor management",
+          "Analytics"
+        ]
+      },
+      {
+        "id": "logistics-coordinator",
+        "name": "Logistics Coordinator",
+        "overview": "Logistics coordinators manage transportation, dispatch, warehousing and delivery schedules.",
+        "eligibility": "Graduation or diploma in logistics, business, operations or related field.",
+        "futureScope": "Stable demand across ecommerce, retail, manufacturing and distribution networks.",
+        "skills": [
+          "Coordination",
+          "Documentation",
+          "Transport planning",
+          "Problem solving"
+        ]
+      },
+      {
+        "id": "warehouse-manager",
+        "name": "Warehouse Manager",
+        "overview": "Warehouse managers oversee storage, inventory control, dispatch, safety and warehouse teams.",
+        "eligibility": "Operations, logistics, commerce or management background preferred.",
+        "futureScope": "Growing scope due to ecommerce, quick commerce and modern supply chains.",
+        "skills": [
+          "Inventory control",
+          "Team management",
+          "ERP",
+          "Safety compliance"
+        ]
+      }
+    ]
+  }
+}

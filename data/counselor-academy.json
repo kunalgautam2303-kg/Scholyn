@@ -1,0 +1,421 @@
+{
+  "academy": {
+    "title": "Career Counselor Academy",
+    "subtitle": "Advanced learning library for school counselors and career guidance professionals",
+    "description": "A structured professional library covering career coaching foundations, education boards, STEM and non-STEM pathways, emerging careers, study abroad, profile building, counselling skills, psychometrics, career theories, reports, parent conversations and counselor tools.",
+    "positioning": "Built for Scholyn school counselors, hired counselors and career guidance teams. Content is written as original Scholyn learning material using official/public references and uploaded training material as source guidance.",
+    "lastUpdated": "2026-07-03"
+  },
+  "modules": [
+    {
+      "id": "foundation-career-coaching",
+      "number": "I",
+      "title": "Introduction & Overview into the World of Career Coaching",
+      "summary": "Foundational concepts, ethics, STEM/non-STEM awareness and education-board navigation for career counselors.",
+      "level": "Foundation",
+      "duration": "6-8 hours",
+      "topics": [
+        {
+          "id": "career-coaching-introduction",
+          "title": "Introduction to Career Coaching",
+          "type": "Article",
+          "level": "Beginner",
+          "readingTime": "15 min",
+          "summary": "Understand the role of a career coach, the difference between guidance and counseling, and the counselor's responsibility in helping students make informed decisions.",
+          "keyPoints": [
+            "Career coaching helps students connect interests, abilities, values, subjects and future opportunities.",
+            "A counselor must avoid forcing a career choice and should instead help students evaluate pathways objectively.",
+            "Good guidance combines student understanding, career information, parent context and admission realities.",
+            "Schools need a structured counseling record so follow-ups and roadmaps remain consistent."
+          ],
+          "counselorUse": "Use this as the opening module for training new school counselors or orienting school leadership about Scholyn's guidance model.",
+          "references": []
+        },
+        {
+          "id": "code-of-conduct",
+          "title": "Code of Conduct for Career Counselors",
+          "type": "Checklist",
+          "level": "Foundation",
+          "readingTime": "12 min",
+          "summary": "Professional conduct expectations for school-based guidance, including confidentiality, informed consent, unbiased guidance, transparent documentation and ethical use of assessments.",
+          "keyPoints": [
+            "Maintain confidentiality of student records and share information only with authorized school stakeholders.",
+            "Avoid misleading guarantees about admission, placement, scholarship or career success.",
+            "Use psychometric results as decision-support tools, not as final career decisions.",
+            "Document sessions, parent meetings, follow-ups and action plans clearly.",
+            "Disclose conflicts of interest when recommending institutions, programs or paid services."
+          ],
+          "counselorUse": "Use as an internal policy checklist before counselors start using the dashboard.",
+          "references": []
+        },
+        {
+          "id": "stem-non-stem-overview",
+          "title": "STEM and Non-STEM Pathways",
+          "type": "Guide",
+          "level": "Foundation",
+          "readingTime": "20 min",
+          "summary": "A practical explanation of STEM, non-STEM and interdisciplinary pathways for student guidance conversations.",
+          "keyPoints": [
+            "STEM includes science, technology, engineering and mathematics pathways such as engineering, medicine, pure sciences, data science, biotechnology and architecture-linked areas.",
+            "Non-STEM includes commerce, humanities, law, design, management, media, psychology, liberal education, hospitality and many creative or social-science fields.",
+            "Many modern careers are interdisciplinary and do not fit into one stream only.",
+            "Subject eligibility must be checked before students choose streams in Grades 10 and 11."
+          ],
+          "counselorUse": "Use when students or parents believe Science is the only high-value option.",
+          "references": [
+            { "label": "JEE Main", "url": "https://jeemain.nta.nic.in/" },
+            { "label": "NEET", "url": "https://neet.nta.nic.in/" },
+            { "label": "CUET UG", "url": "https://exams.nta.ac.in/CUET-UG/" },
+            { "label": "NATA", "url": "https://www.nata.in/" }
+          ]
+        },
+        {
+          "id": "education-boards-stream-subjects",
+          "title": "Navigating Education Boards and Stream/Subject Selection",
+          "type": "Framework",
+          "level": "Foundation",
+          "readingTime": "30 min",
+          "summary": "Board comparison and subject-selection framework covering CBSE, CISCE, IB, Cambridge and stream-choice decisions.",
+          "keyPoints": [
+            "Subject selection affects college eligibility, entrance exam readiness, future flexibility and career opportunities.",
+            "CBSE is a national board with strong alignment to Indian entrance exams.",
+            "CISCE offers broad and analytical learning with strong Indian recognition.",
+            "Cambridge IGCSE and A Levels are subject-focused and globally recognised.",
+            "IBDP is interdisciplinary, research-oriented and globally recognised.",
+            "Counselors should map student goals to board structure, subject combinations and entrance exam requirements."
+          ],
+          "counselorUse": "Use this before Grade 9, Grade 10 and Grade 11 subject selection meetings.",
+          "references": [
+            { "label": "CBSE", "url": "https://www.cbse.gov.in/" },
+            { "label": "CISCE", "url": "https://cisceboard.org/" },
+            { "label": "IB", "url": "https://www.ibo.org/" },
+            { "label": "Cambridge International India", "url": "https://www.cambridgeinternational.org/cambridge-international-in-india/" },
+            { "label": "Mindler: Indian board differences", "url": "https://www.mindler.com/blog/indian-board-differences-cbse-cicse-ib-cambridge" },
+            { "label": "Mindler: stream selection", "url": "https://www.mindler.com/blog/?s=stream+selection" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-emerging-fields",
+      "number": "II",
+      "title": "New and Emerging Fields in Career Coaching",
+      "summary": "Study abroad, profile building, liberal education, 21st-century skills and new-age STEM careers.",
+      "level": "Intermediate",
+      "duration": "8-10 hours",
+      "topics": [
+        {
+          "id": "overseas-education-overview",
+          "title": "Overview of Overseas Education",
+          "type": "Guide",
+          "level": "Intermediate",
+          "readingTime": "35 min",
+          "summary": "Country-wise study abroad orientation covering application platforms, rankings, scholarships, profile building and planning timelines.",
+          "keyPoints": [
+            "USA applications often use platforms such as Common App and Coalition Application.",
+            "UK undergraduate applications are commonly submitted through UCAS.",
+            "Rankings such as QS, Times Higher Education and US News can support research but should not be the only decision factor.",
+            "Scholarships require early discovery, eligibility matching, documentation and deadlines.",
+            "Counselors should help students prepare academics, profile, essays, recommendations and financial planning."
+          ],
+          "counselorUse": "Use for students exploring global education from Grades 9 to 12.",
+          "references": [
+            { "label": "Common App", "url": "https://www.commonapp.org/" },
+            { "label": "Coalition Application", "url": "https://www.coalitionforcollegeaccess.org/" },
+            { "label": "UCAS", "url": "https://www.ucas.com/" },
+            { "label": "QS Rankings", "url": "https://www.topuniversities.com/world-university-rankings" },
+            { "label": "Times Higher Education Rankings", "url": "https://www.timeshighereducation.com/world-university-rankings/latest/world-ranking" },
+            { "label": "US News Global Universities", "url": "https://www.usnews.com/education/best-global-universities/rankings" },
+            { "label": "Mindler Study Abroad Blog", "url": "https://www.mindler.com/blog/category/study-abroad/" }
+          ]
+        },
+        {
+          "id": "profile-building",
+          "title": "Profile Building Beyond Academics",
+          "type": "Roadmap",
+          "level": "Intermediate",
+          "readingTime": "28 min",
+          "summary": "A grade-wise profile-building roadmap covering exploration, foundation and specialization stages.",
+          "keyPoints": [
+            "Grades alone are not enough for competitive admissions; projects, leadership and impact help differentiate students.",
+            "Grades 6-8 should focus on exploration through clubs, hobbies, reading, communication, creativity and competitions.",
+            "Grades 9-10 should build foundation through Olympiads, skill-building, volunteering and small projects.",
+            "Grades 11-12 should focus on depth, leadership, research, internships, competitions and alignment with college goals.",
+            "A complete profile includes academics, projects, leadership, communication, social impact, creative work and evidence of initiative."
+          ],
+          "counselorUse": "Use this as a student action roadmap after stream or career direction is identified.",
+          "references": [
+            { "label": "Mindler: ways to boost CV in school", "url": "https://www.mindler.com/blog/ways-to-boost-cv-in-school/" }
+          ]
+        },
+        {
+          "id": "liberal-education",
+          "title": "Liberal Education and Interdisciplinary Pathways",
+          "type": "Guide",
+          "level": "Intermediate",
+          "readingTime": "30 min",
+          "summary": "Introduction to liberal education in India, its structure, skills focus and major institutions.",
+          "keyPoints": [
+            "Liberal education allows students to combine humanities, social sciences, sciences, communication, economics, policy, data, design and other fields.",
+            "It works well for students who are multidisciplinary, exploratory or interested in problem-solving across fields.",
+            "Counselors should explain major-minor structures, foundation courses, writing, research and career outcomes.",
+            "Institution fit, curriculum flexibility and placement outcomes should be verified before recommending colleges."
+          ],
+          "counselorUse": "Use for students confused between humanities, social sciences, economics, psychology, policy, design, communication and research-linked fields.",
+          "references": [
+            { "label": "FLAME University", "url": "https://www.flame.edu.in/" },
+            { "label": "Ashoka University", "url": "https://www.ashoka.edu.in/" },
+            { "label": "Krea University", "url": "https://krea.edu.in/" },
+            { "label": "Azim Premji University", "url": "https://azimpremjiuniversity.edu.in/" },
+            { "label": "Symbiosis School of Liberal Arts", "url": "https://www.ssla.edu.in/" },
+            { "label": "Thapar School of Liberal Arts and Sciences", "url": "https://tslas.thapar.edu/" },
+            { "label": "Mindler Liberal Education Blog", "url": "https://www.mindler.com/blog/category/liberal-education/" }
+          ]
+        },
+        {
+          "id": "twenty-first-century-skills",
+          "title": "21st Century Skills for Career Readiness",
+          "type": "Toolkit",
+          "level": "Intermediate",
+          "readingTime": "25 min",
+          "summary": "Skills students need for a globally active, digitally transforming, collaborative and fast-changing world.",
+          "keyPoints": [
+            "21st-century skills help students adapt to careers that may not fully exist yet.",
+            "Core skills include critical thinking, creativity, communication, collaboration, problem solving, technology literacy and adaptability.",
+            "Counselors should connect skill-building with projects, competitions, internships and classroom choices.",
+            "Skill evidence matters more when students apply to competitive universities or emerging career fields."
+          ],
+          "counselorUse": "Use this as a counselling framework for profile building and future-readiness workshops.",
+          "references": [
+            { "label": "CBSE 21st Century Skills Handbook", "url": "https://cbseacademic.nic.in/" }
+          ]
+        },
+        {
+          "id": "new-age-stem-careers",
+          "title": "Careers of Tomorrow: New Age Careers for STEM",
+          "type": "Career Map",
+          "level": "Intermediate",
+          "readingTime": "30 min",
+          "summary": "Emerging STEM career trends such as AI literacy, biotechnology, robotics, environmental STEM and ethical data science.",
+          "keyPoints": [
+            "AI, robotics, biotechnology, climate technology and data science are reshaping future career opportunities.",
+            "AI literacy is becoming a foundational workplace skill beyond traditional coding.",
+            "Biotechnology is expanding into public health, gene editing and personalized medicine.",
+            "Robotics and automation are merging with human interaction, design, manufacturing and service sectors.",
+            "Environmental STEM supports careers in climate technology, sustainability, renewable energy and green engineering."
+          ],
+          "counselorUse": "Use when students want future-oriented science, technology and interdisciplinary career options.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "psychological-intervention",
+      "number": "III",
+      "title": "Psychological Intervention in Career Coaching",
+      "summary": "Counselling skills, career theories, psychometric testing and professional competencies.",
+      "level": "Advanced",
+      "duration": "10-12 hours",
+      "topics": [
+        {
+          "id": "counselling-skills",
+          "title": "Counselling Skills for Career Conversations",
+          "type": "Practice Guide",
+          "level": "Advanced",
+          "readingTime": "35 min",
+          "summary": "Practical counseling skills needed for school-based career guidance sessions.",
+          "keyPoints": [
+            "Effective career conversations depend on rapport, listening, empathy, questioning and unbiased reflection.",
+            "Counselors should help students clarify confusion without imposing personal preferences.",
+            "Parent sessions require balancing aspiration, feasibility and student well-being.",
+            "Every session should close with an action plan, timeline and next follow-up."
+          ],
+          "counselorUse": "Use for training counselors to conduct structured student and parent meetings.",
+          "references": []
+        },
+        {
+          "id": "career-development-theories",
+          "title": "Theories of Career Counseling",
+          "type": "Theory Guide",
+          "level": "Advanced",
+          "readingTime": "45 min",
+          "summary": "A practical introduction to major career-development theories and how counselors can apply them.",
+          "keyPoints": [
+            "Trait and Factor Theory focuses on matching personal traits with occupational requirements.",
+            "Holland's theory uses vocational personality themes often known through RIASEC categories.",
+            "Super's developmental theory views career as a life-span and life-space process.",
+            "Krumboltz's learning theory highlights learning experiences, chance events and planned happenstance.",
+            "Theory helps counselors move beyond opinion-based advice and use structured reasoning."
+          ],
+          "counselorUse": "Use when designing student assessments, roadmap logic and counselor training modules.",
+          "references": [
+            { "label": "Career theory: Holland", "url": "https://www.careers.govt.nz/resources/career-practice/career-theory-models/hollands-theory/" },
+            { "label": "Career theory: Parsons", "url": "https://www.careers.govt.nz/articles/spotlight-on-parsons-trait-and-factor-theory" },
+            { "label": "Career theory: Super PDF", "url": "https://www.careers.govt.nz/assets/pages/docs/career-theory-model-super.pdf" },
+            { "label": "Career theory: Krumboltz", "url": "https://www.careers.govt.nz/resources/career-practice/career-theorv-models/krumboltzs-theory/" },
+            { "label": "Open Psychometrics RIASEC", "url": "https://openpsychometrics.org/tests/RIASEC/" }
+          ]
+        },
+        {
+          "id": "psychometric-testing",
+          "title": "Psychometric Testing: History, Types, Reliability and Validity",
+          "type": "Technical Guide",
+          "level": "Advanced",
+          "readingTime": "50 min",
+          "summary": "A counselor-focused guide to psychometric tests, test classification, reliability, validity and ethical interpretation.",
+          "keyPoints": [
+            "A test is a measurement device used to quantify or understand behaviour.",
+            "Psychological tests measure characteristics related to human behaviour.",
+            "Tests may be classified by administration, scoring, time limit and content.",
+            "Reliability deals with consistency, while validity deals with whether the test measures what it claims to measure.",
+            "Career counselors should never reduce a student to a single test score. Results should be interpreted with interview, context and student goals."
+          ],
+          "counselorUse": "Use before interpreting any assessment or explaining psychometric reports to parents.",
+          "references": [
+            { "label": "Assessment Psychology", "url": "http://www.assessmentpsychology.com/psychometrics.htm" },
+            { "label": "Cambridge Psychometrics Centre History", "url": "https://www.psychometrics.cam.ac.uk/about-us/our-history/first-psychometric-laboratory" },
+            { "label": "Types of Psychological Tests", "url": "https://leverageedu.com/blog/types-of-psychological-tests/" },
+            { "label": "Britannica: Reliability and Validity", "url": "https://www.britannica.com/science/personality-assessment/Reliability-and-validity-of-assessment-methods" },
+            { "label": "Scribbr: Reliability vs Validity", "url": "https://www.scribbr.com/methodology/reliability-vs-validity/" },
+            { "label": "Mindler Psychometric Test Blog", "url": "https://www.mindler.com/blog/psychometric-test/" }
+          ]
+        },
+        {
+          "id": "ncda-global-competencies",
+          "title": "NCDA Global Competencies for Career Development Professionals",
+          "type": "Professional Standard",
+          "level": "Advanced",
+          "readingTime": "20 min",
+          "summary": "An overview of global competency expectations for career development professionals and how they apply to school counseling.",
+          "keyPoints": [
+            "Career professionals need ethical practice, helping skills, career information knowledge, assessment understanding and program management ability.",
+            "School counselors should maintain records, use current information and handle diversity responsibly.",
+            "A competency framework helps Scholyn standardize counselor quality across partner schools."
+          ],
+          "counselorUse": "Use as a professional benchmark for counselor training and performance review.",
+          "references": [
+            { "label": "NCDA", "url": "https://www.ncda.org/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hands-on-training",
+      "number": "IV",
+      "title": "Hands-on Training into Career Coaching",
+      "summary": "Reports, handbooks, parental expectation, case records and counseling documentation.",
+      "level": "Practice",
+      "duration": "6-8 hours",
+      "topics": [
+        {
+          "id": "sample-reports",
+          "title": "Sample Career and Stream Reports",
+          "type": "Template Library",
+          "level": "Practice",
+          "readingTime": "25 min",
+          "summary": "How to read, explain and store sample reports for stream discovery, career direction and student profiles.",
+          "keyPoints": [
+            "Reports should show student profile, orientation style, interests, personality, strengths and suggested pathways.",
+            "Counselors should explain reports in simple language and connect results to subject and career decisions.",
+            "Reports must be stored in the student profile for follow-up, parent meetings and roadmap updates."
+          ],
+          "counselorUse": "Use for training counselors on report explanation and parent communication.",
+          "references": []
+        },
+        {
+          "id": "career-handbook",
+          "title": "Career Handbook for Counselors",
+          "type": "Reference Library",
+          "level": "Practice",
+          "readingTime": "25 min",
+          "summary": "A structured counselor handbook covering career domains, entrance exams, eligibility and student-facing explanations.",
+          "keyPoints": [
+            "A counselor handbook must connect domains, courses, colleges, exams, eligibility and future scope.",
+            "Counselors should keep official links and deadlines updated.",
+            "Handbook content should be searchable by domain, stream, exam and class level."
+          ],
+          "counselorUse": "Use as the internal knowledge base for quick counseling preparation.",
+          "references": []
+        },
+        {
+          "id": "parental-expectations",
+          "title": "Dealing with Parental Expectations",
+          "type": "Conversation Guide",
+          "level": "Practice",
+          "readingTime": "30 min",
+          "summary": "Framework for handling parent pressure, unrealistic goals, stream conflict and family decision-making.",
+          "keyPoints": [
+            "Parents often focus on safety, prestige, financial return and social validation.",
+            "Students may focus on interest, identity, lifestyle, peer influence or confusion.",
+            "The counselor's role is to create an evidence-based conversation using assessment, academic data and realistic pathways.",
+            "Never dismiss parental concern; translate it into structured options and timelines."
+          ],
+          "counselorUse": "Use during parent meetings after psychometric or stream guidance sessions.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "opportunities-resources",
+      "number": "V",
+      "title": "Opportunities, Entrance Exams and Counselor Resource Bank",
+      "summary": "Official links for rankings, entrance exams, domain-wise admission routes and counselor reference material.",
+      "level": "Reference",
+      "duration": "Ongoing",
+      "topics": [
+        {
+          "id": "rankings-official-links",
+          "title": "Rankings and Official Admission References",
+          "type": "Link Bank",
+          "level": "Reference",
+          "readingTime": "15 min",
+          "summary": "Official rankings and admission information links for Indian and global higher education research.",
+          "keyPoints": [
+            "Rankings should support research, not replace student-fit analysis.",
+            "Counselors should compare methodology, subject ranking, location, program strength and affordability.",
+            "Official admission portals should always be checked before advising deadlines or eligibility."
+          ],
+          "counselorUse": "Use while shortlisting universities, colleges and entrance routes.",
+          "references": [
+            { "label": "NIRF Rankings 2025", "url": "https://www.nirfindia.org/Rankings/2025/Ranking.html" },
+            { "label": "India Today Best Colleges", "url": "https://bestcolleges.indiatoday.in/full-rankings" },
+            { "label": "US News India", "url": "https://www.usnews.com/education/best-global-universities/india" },
+            { "label": "NTA Entrance Exams", "url": "https://exams.nta.ac.in/" },
+            { "label": "List of IITs", "url": "https://www.education.gov.in/technical-education-2" },
+            { "label": "List of IIMs", "url": "https://www.education.gov.in/technical-education-3" }
+          ]
+        },
+        {
+          "id": "domain-wise-entrance-exams",
+          "title": "Domain-wise Entrance Exam Bank",
+          "type": "Link Bank",
+          "level": "Reference",
+          "readingTime": "35 min",
+          "summary": "Official links for entrance exams across engineering, medicine, law, management, hotel management, media, design, architecture and actuarial science.",
+          "keyPoints": [
+            "Engineering routes include JEE Main, JEE Advanced, state exams and institute-level exams such as BITSAT, VITEEE, SRMJEE and MET.",
+            "Medicine relies heavily on NEET UG and related counseling processes.",
+            "Law routes include CLAT, AILET, LNAT and university/institute-level tests.",
+            "Design routes include NID, NIFT, UCEED, SMEAT, UID, AIEED, Pearl and ISDI routes.",
+            "Management and media programs may use NPAT, SET, CUET, institute tests, interviews and case-based evaluations."
+          ],
+          "counselorUse": "Use as the fast reference bank inside counseling sessions.",
+          "references": [
+            { "label": "JEE Main", "url": "https://jeemain.nta.nic.in/" },
+            { "label": "NEET", "url": "https://neet.nta.nic.in/" },
+            { "label": "NATA", "url": "https://www.nata.in/" },
+            { "label": "CUET UG", "url": "https://cuet.nta.nic.in/" },
+            { "label": "CUET PG", "url": "https://exams.nta.ac.in/CUET-PG/" },
+            { "label": "CLAT", "url": "https://consortiumofnlus.ac.in/" },
+            { "label": "AILET", "url": "https://nationallawuniversitydelhi.in/" },
+            { "label": "LNAT", "url": "https://lnat.ac.uk/what-is-lnat/what-is-the-lnat/" },
+            { "label": "NID", "url": "https://www.nid.edu/home" },
+            { "label": "NIFT", "url": "https://www.nift.ac.in/" },
+            { "label": "UCEED", "url": "https://www.uceed.iitb.ac.in/2025/eligibility-admission.html" },
+            { "label": "ACET", "url": "https://www.actuariesindia.org/acet-exam-structure" }
+          ]
+        }
+      ]
+    }
+  ]
+}

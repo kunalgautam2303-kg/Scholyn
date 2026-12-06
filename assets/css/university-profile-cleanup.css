@@ -1,0 +1,11 @@
+/* University detail pages should prioritize useful institution information.
+   Source validation remains enforced in data and rendering logic, but the
+   public-facing warning card is not shown as a separate hero panel. */
+
+body.university-page .uni-detail-hero .uni-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.university-page .uni-detail-hero .uni-detail-card {
+    display: none !important;
+}

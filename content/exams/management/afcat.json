@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/afcat.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "afcat",
+    "name": "AFCAT",
+    "fullName": "Air Force Common Admission Test",
+    "authority": {
+      "name": "Indian Air Force — AFCAT",
+      "officialWebsite": "https://afcat.cdac.in/"
+    },
+    "category": "defence-public-services",
+    "level": "Graduate officer entry",
+    "scope": "national",
+    "examType": [
+      "defence-public-services",
+      "recruitment"
+    ],
+    "officialWebsite": "https://afcat.cdac.in/",
+    "overview": "AFCAT is the Indian Air Force officer-entry examination for flying branch and ground duty branches, except entries handled through NDA, CDS and other special routes.",
+    "eligibility": "Eligibility depends on branch. Candidates usually need graduation or engineering qualifications, age limits, nationality requirements and medical fitness as specified in the AFCAT notification.",
+    "mode": "Computer-based test followed by AFSB and medical assessment",
+    "frequency": "Usually twice a year as notified by the Indian Air Force",
+    "syllabus": [
+      "English",
+      "General Awareness",
+      "Numerical Ability",
+      "Reasoning and Military Aptitude",
+      "Engineering Knowledge Test where applicable"
+    ],
+    "examPattern": "AFCAT is conducted as an online objective test. Shortlisted candidates go through Air Force Selection Board stages, document verification and medical examination before final merit.",
+    "admissionOptions": [
+      "Flying Branch officer entry where notified",
+      "Ground Duty Technical branches for eligible engineering graduates",
+      "Ground Duty Non-Technical branches such as administration, logistics, accounts and education where notified",
+      "Indian Air Force training academy entry based on written score, AFSB performance, medical fitness and merit"
+    ],
+    "applicationProcess": [
+      "Open the AFCAT official portal and read the current advertisement.",
+      "Confirm branch-wise age, education and medical eligibility.",
+      "Register, fill the form and upload required documents.",
+      "Download admit card and appear for the online test.",
+      "Attend AFSB, medical examination and final merit/allotment if shortlisted."
+    ],
+    "preparationTips": [
+      "Practice speed-based English, reasoning and numerical ability daily.",
+      "Revise defence awareness, current affairs and basic science.",
+      "For technical entries, revise core engineering fundamentals.",
+      "Prepare for AFSB through communication, group tasks and officer-like qualities.",
+      "Maintain physical fitness and keep documents ready early."
+    ],
+    "acceptedBy": [
+      "Indian Air Force",
+      "Air Force Academy",
+      "Flying Branch entries",
+      "Ground Duty Technical and Non-Technical branches"
+    ],
+    "relatedCareers": [
+      "Army Officer",
+      "Navy Officer",
+      "Air Force Officer",
+      "Police Officer",
+      "IAS Officer",
+      "IPS Officer",
+      "IFS Officer",
+      "Defence Scientist",
+      "Paramilitary Officer",
+      "Disaster Management Specialist",
+      "Intelligence Analyst",
+      "Fire Safety Officer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility depends on branch. Candidates usually need graduation or engineering qualifications, age limits, nationality requirements and medical fitness as specified in the AFCAT notification.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current AFCAT notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for AFCAT, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for AFCAT are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the AFCAT route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official AFCAT notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test followed by AFSB and medical assessment",
+      "stages": [
+        "AFCAT examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "English",
+          "note": "See the current official AFCAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Awareness",
+          "note": "See the current official AFCAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Numerical Ability",
+          "note": "See the current official AFCAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Reasoning and Military Aptitude",
+          "note": "See the current official AFCAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Engineering Knowledge Test where applicable",
+          "note": "See the current official AFCAT pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "AFCAT is conducted as an online objective test. Shortlisted candidates go through Air Force Selection Board stages, document verification and medical examination before final merit.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for AFCAT to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "English",
+        "topics": [
+          "Use the current official AFCAT syllabus for the exact topics under English."
+        ],
+        "officialSyllabusSourceRef": "official-afcat"
+      },
+      {
+        "subject": "General Awareness",
+        "topics": [
+          "Use the current official AFCAT syllabus for the exact topics under General Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-afcat"
+      },
+      {
+        "subject": "Numerical Ability",
+        "topics": [
+          "Use the current official AFCAT syllabus for the exact topics under Numerical Ability."
+        ],
+        "officialSyllabusSourceRef": "official-afcat"
+      },
+      {
+        "subject": "Reasoning and Military Aptitude",
+        "topics": [
+          "Use the current official AFCAT syllabus for the exact topics under Reasoning and Military Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-afcat"
+      },
+      {
+        "subject": "Engineering Knowledge Test where applicable",
+        "topics": [
+          "Use the current official AFCAT syllabus for the exact topics under Engineering Knowledge Test where applicable."
+        ],
+        "officialSyllabusSourceRef": "official-afcat"
+      }
+    ],
+    "selectionProcess": [
+      "AFCAT application and eligibility verification through the official process.",
+      "AFCAT assessment according to the official pattern.",
+      "Attend AFSB, medical examination and final merit/allotment if shortlisted.",
+      "After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Flying Branch officer entry where notified",
+        "Ground Duty Technical branches for eligible engineering graduates",
+        "Ground Duty Non-Technical branches such as administration, logistics, accounts and education where notified",
+        "Indian Air Force training academy entry based on written score, AFSB performance, medical fitness and merit"
+      ],
+      "institutionsOrServices": [
+        "Indian Air Force",
+        "Air Force Academy",
+        "Flying Branch entries",
+        "Ground Duty Technical and Non-Technical branches"
+      ],
+      "nextStepAfterResult": "After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in AFCAT depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Practice speed-based English, reasoning and numerical ability daily.",
+        "Revise defence awareness, current affairs and basic science.",
+        "For technical entries, revise core engineering fundamentals.",
+        "Prepare for AFSB through communication, group tasks and officer-like qualities.",
+        "Maintain physical fitness and keep documents ready early."
+      ],
+      "mockTestStrategy": [
+        "Use timed AFCAT mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated AFCAT pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official AFCAT website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "Agniveervayu",
+      "Army Agniveer CEE",
+      "CDS",
+      "Coast Guard CGEPT",
+      "Navy Agniveer MR",
+      "Navy Agniveer SSR"
+    ],
+    "sources": [
+      {
+        "id": "official-afcat",
+        "label": "Official AFCAT page",
+        "name": "Official AFCAT page",
+        "url": "https://afcat.cdac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for AFCAT; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "afcat-purpose",
+        "question": "What is AFCAT used for?",
+        "answer": "AFCAT is the Indian Air Force officer-entry examination for flying branch and ground duty branches, except entries handled through NDA, CDS and other special routes.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-authority",
+        "question": "Who conducts or governs AFCAT?",
+        "answer": "Indian Air Force — AFCAT is the official authority recorded for AFCAT. Use https://afcat.cdac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-eligibility",
+        "question": "Who is eligible for AFCAT?",
+        "answer": "Eligibility depends on branch. Candidates usually need graduation or engineering qualifications, age limits, nationality requirements and medical fitness as specified in the AFCAT notification. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-subjects",
+        "question": "Which subjects are required for AFCAT?",
+        "answer": "No universal subject list is published in this stable profile because AFCAT subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-age-attempts",
+        "question": "Is there an age limit or attempt limit for AFCAT?",
+        "answer": "Check the current AFCAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for AFCAT, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-mode",
+        "question": "What is the mode of AFCAT?",
+        "answer": "Computer-based test followed by AFSB and medical assessment The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-pattern",
+        "question": "What is the exam pattern of AFCAT?",
+        "answer": "AFCAT is conducted as an online objective test. Shortlisted candidates go through Air Force Selection Board stages, document verification and medical examination before final merit. The assessment or selection stages recorded here are AFCAT examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-syllabus",
+        "question": "What is the syllabus for AFCAT?",
+        "answer": "The stable syllabus framework currently records English, General Awareness, Numerical Ability, Reasoning and Military Aptitude, Engineering Knowledge Test where applicable. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-negative-marking",
+        "question": "Does AFCAT have negative marking?",
+        "answer": "AFCAT is conducted as an online objective test. Shortlisted candidates go through Air Force Selection Board stages, document verification and medical examination before final merit. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-selection",
+        "question": "What happens after the AFCAT exam or assessment?",
+        "answer": "AFCAT application and eligibility verification through the official process. AFCAT assessment according to the official pattern. Attend AFSB, medical examination and final merit/allotment if shortlisted. After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-outcomes",
+        "question": "Which courses, posts or outcomes are available through AFCAT?",
+        "answer": "Flying Branch officer entry where notified; Ground Duty Technical branches for eligible engineering graduates; Ground Duty Non-Technical branches such as administration, logistics, accounts and education where notified; Indian Air Force training academy entry based on written score, AFSB performance, medical fitness and merit Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-accepted-by",
+        "question": "Which institutions or services accept AFCAT?",
+        "answer": "Indian Air Force, Air Force Academy, Flying Branch entries, Ground Duty Technical and Non-Technical branches are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-preparation",
+        "question": "How should I prepare for AFCAT?",
+        "answer": "Practice speed-based English, reasoning and numerical ability daily. Revise defence awareness, current affairs and basic science. For technical entries, revise core engineering fundamentals. Prepare for AFSB through communication, group tasks and officer-like qualities. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-after-result",
+        "question": "What should I do after the AFCAT result?",
+        "answer": "After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-alternatives",
+        "question": "What are alternatives or related exams to AFCAT?",
+        "answer": "Related exams in the same broad category include Agniveervayu, Army Agniveer CEE, CDS, Coast Guard CGEPT, Navy Agniveer MR.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-application-process",
+        "question": "How do I apply for AFCAT?",
+        "answer": "The recorded application route for AFCAT is: Open the AFCAT official portal and read the current advertisement; Confirm branch-wise age, education and medical eligibility; Register, fill the form and upload required documents; Download admit card and appear for the online test; Attend AFSB, medical examination and final merit/allotment if shortlisted.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-application-documents",
+        "question": "Which documents are required for the AFCAT application?",
+        "answer": "The exact document and upload-specification list for AFCAT belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://afcat.cdac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-application-correction",
+        "question": "Can I correct my AFCAT application after submitting it?",
+        "answer": "A correction facility for AFCAT, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://afcat.cdac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-result-score-rank",
+        "question": "How are the AFCAT result, score or rank used?",
+        "answer": "After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-counselling",
+        "question": "Is counselling or another selection stage required after AFCAT?",
+        "answer": "After the AFCAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-exam-day",
+        "question": "What should I carry on the AFCAT exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for AFCAT are current-cycle rules. Follow the current admit card and official exam-day instructions at https://afcat.cdac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-dates-fees",
+        "question": "Where should I check the latest AFCAT dates and fees?",
+        "answer": "Use https://afcat.cdac.in/ for the latest AFCAT notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-eligibility-check",
+        "question": "How can I confirm that I am eligible for AFCAT?",
+        "answer": "Eligibility depends on branch. Candidates usually need graduation or engineering qualifications, age limits, nationality requirements and medical fitness as specified in the AFCAT notification. Check the current AFCAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for AFCAT, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-language-calculator",
+        "question": "Which languages and calculator rules apply to AFCAT?",
+        "answer": "Language availability is not treated as universal in the stable AFCAT profile. Follow the current official exam-day instructions for AFCAT to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      },
+      {
+        "id": "afcat-preparation-resources",
+        "question": "Which official preparation resources should I use for AFCAT?",
+        "answer": "For AFCAT, the stable profile recommends: Check the official AFCAT website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-afcat"
+        ]
+      }
+    ],
+    "metaDescription": "AFCAT: AFCAT is the Indian Air Force officer-entry examination for flying branch and ground duty branches, except entries handled through NDA, CDS and other...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

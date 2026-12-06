@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "sources",
+    "targetPath": "content/study-abroad/evidence/sources.json",
+    "targetRole": "official source catalogue",
+    "sourceAvailable": true,
+    "recordCount": 68
+  },
+  "records": [
+    {
+      "id": "educationusa",
+      "title": "EducationUSA",
+      "url": "https://educationusa.state.gov/",
+      "tier": 2,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "educationusa-steps",
+      "title": "EducationUSA Your 5 Steps to U.S. Study",
+      "url": "https://educationusa.state.gov/your-5-steps-us-study",
+      "tier": 2,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "educationusa-finance-studies",
+      "title": "EducationUSA Finance Your Studies",
+      "url": "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies",
+      "tier": 2,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "educationusa-undergraduate-application",
+      "title": "EducationUSA Undergraduate Application Guidance",
+      "url": "https://educationusa.state.gov/your-5-steps-us-study/complete-your-application/undergraduate",
+      "tier": 2,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "usa-student-visa",
+      "title": "U.S. Department of State Student Visa",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "usa-study-in-the-states",
+      "title": "DHS Study in the States Students",
+      "url": "https://studyinthestates.dhs.gov/students",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "usa-sevp-school-search",
+      "title": "DHS Study in the States School Search",
+      "url": "https://studyinthestates.dhs.gov/school-search",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "uscis-students-employment",
+      "title": "USCIS Students and Employment",
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "uscis-opt",
+      "title": "USCIS Optional Practical Training for F-1 Students",
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "uscis-stem-opt",
+      "title": "USCIS STEM OPT Extension",
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "study-uk",
+      "title": "Study UK",
+      "url": "https://study-uk.britishcouncil.org/",
+      "tier": 2,
+      "countryIds": [
+        "united-kingdom"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "uk-student-visa",
+      "title": "GOV.UK Student Visa",
+      "url": "https://www.gov.uk/student-visa",
+      "tier": 1,
+      "countryIds": [
+        "united-kingdom"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "educanada",
+      "title": "EduCanada",
+      "url": "https://www.educanada.ca/educanada/index.aspx?lang=eng",
+      "tier": 2,
+      "countryIds": [
+        "canada"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "canada-study-permit",
+      "title": "Government of Canada Study in Canada",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html",
+      "tier": 1,
+      "countryIds": [
+        "canada"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "study-australia",
+      "title": "Study Australia",
+      "url": "https://www.studyaustralia.gov.au/",
+      "tier": 2,
+      "countryIds": [
+        "australia"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "australia-student-visa",
+      "title": "Australian Student Visa Subclass 500",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+      "tier": 1,
+      "countryIds": [
+        "australia"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "daad",
+      "title": "DAAD",
+      "url": "https://www.daad.de/en/",
+      "tier": 2,
+      "countryIds": [
+        "germany"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "daad-programmes",
+      "title": "DAAD International Programmes",
+      "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+      "tier": 2,
+      "countryIds": [
+        "germany"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "daad-scholarships",
+      "title": "DAAD Scholarships and Funding",
+      "url": "https://www.daad.de/en/studying-in-germany/scholarships/",
+      "tier": 2,
+      "countryIds": [
+        "germany"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "education-ireland",
+      "title": "Education in Ireland",
+      "url": "https://www.educationinireland.com/en/",
+      "tier": 2,
+      "countryIds": [
+        "ireland"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "ireland-study-visa",
+      "title": "Irish Immigration Service Long Stay Study Visa",
+      "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+      "tier": 1,
+      "countryIds": [
+        "ireland"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "campus-france",
+      "title": "Campus France",
+      "url": "https://www.campusfrance.org/en",
+      "tier": 2,
+      "countryIds": [
+        "france"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "france-visas-student",
+      "title": "France-Visas Student",
+      "url": "https://france-visas.gouv.fr/en/etudiant",
+      "tier": 1,
+      "countryIds": [
+        "france"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "study-new-zealand",
+      "title": "Study with New Zealand",
+      "url": "https://www.studywithnewzealand.govt.nz/en",
+      "tier": 2,
+      "countryIds": [
+        "new-zealand"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "new-zealand-study-visa",
+      "title": "Immigration New Zealand Study Visas",
+      "url": "https://www.immigration.govt.nz/study/study-visas/",
+      "tier": 1,
+      "countryIds": [
+        "new-zealand"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "studyinnl",
+      "title": "Study in NL",
+      "url": "https://www.studyinnl.org/",
+      "tier": 2,
+      "countryIds": [
+        "netherlands"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "netherlands-ind-study",
+      "title": "IND Income Requirements for Study",
+      "url": "https://ind.nl/en/income-requirements-study",
+      "tier": 1,
+      "countryIds": [
+        "netherlands"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "singapore-student-pass",
+      "title": "Singapore ICA Student's Pass",
+      "url": "https://www.ica.gov.sg/reside/STP/apply",
+      "tier": 1,
+      "countryIds": [
+        "singapore"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "universitaly",
+      "title": "Universitaly",
+      "url": "https://www.universitaly.it/first-steps",
+      "tier": 2,
+      "countryIds": [
+        "italy"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "study-in-italy-visa",
+      "title": "Study in Italy Visa",
+      "url": "https://studyinitaly.esteri.it/Static/Visto",
+      "tier": 1,
+      "countryIds": [
+        "italy"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "uae-student-visa",
+      "title": "UAE Residence Visa for Studying",
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-studying-in-the-uae",
+      "tier": 1,
+      "countryIds": [
+        "uae"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-14"
+    },
+    {
+      "id": "daad-visa",
+      "title": "DAAD Visas",
+      "url": "https://www.daad.de/en/studying-in-germany/living-in-germany/visa/",
+      "tier": 2,
+      "countryIds": [
+        "germany"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "new-zealand-student-fund-requirements",
+      "title": "Immigration New Zealand Student Fund Requirements",
+      "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/",
+      "tier": 1,
+      "countryIds": [
+        "new-zealand"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "new-zealand-fees-processing-times",
+      "title": "Immigration New Zealand Fees, Decision Times and Where to Apply",
+      "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/fees-processing-times-and-refunds/fees-decision-times-and-where-to-apply/",
+      "tier": 1,
+      "countryIds": [
+        "new-zealand"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "netherlands-study-residence-permit",
+      "title": "IND Student Residence Permit for Higher Education",
+      "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+      "tier": 1,
+      "countryIds": [
+        "netherlands"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "netherlands-income-requirements-study",
+      "title": "IND Income Requirements for Study",
+      "url": "https://ind.nl/en/income-requirements-study",
+      "tier": 1,
+      "countryIds": [
+        "netherlands"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "singapore-ihl-students-pass",
+      "title": "ICA Student Pass for Institutes of Higher Learning",
+      "url": "https://www.ica.gov.sg/reside/STP/apply/ihl",
+      "tier": 1,
+      "countryIds": [
+        "singapore"
+      ],
+      "sourceType": "government-immigration",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "italy-stay-information",
+      "title": "Study in Italy Information for Your Stay",
+      "url": "https://studyinitaly.esteri.it/Static/InformazioniSoggiorno",
+      "tier": 2,
+      "countryIds": [
+        "italy"
+      ],
+      "sourceType": "official-national-education-agency",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "uae-higher-education",
+      "title": "UAE Higher Education",
+      "url": "https://u.ae/en/information-and-services/education/higher-education",
+      "tier": 1,
+      "countryIds": [
+        "uae"
+      ],
+      "sourceType": "government-education",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "ielts-official",
+      "title": "IELTS Official",
+      "url": "https://ielts.org/",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "toefl-official",
+      "title": "ETS TOEFL",
+      "url": "https://www.ets.org/toefl.html",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "pte-academic-official",
+      "title": "Pearson PTE Academic",
+      "url": "https://www.pearsonpte.com/pte-academic/",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "duolingo-english-test-official",
+      "title": "Duolingo English Test",
+      "url": "https://englishtest.duolingo.com/",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "sat-official",
+      "title": "College Board SAT",
+      "url": "https://satsuite.collegeboard.org/sat",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "act-official",
+      "title": "ACT Test",
+      "url": "https://www.act.org/",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "gre-official",
+      "title": "ETS GRE",
+      "url": "https://www.ets.org/gre.html",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "gmat-official",
+      "title": "GMAT Exam",
+      "url": "https://www.mba.com/exams/gmat-exam",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "mcat-official",
+      "title": "AAMC MCAT",
+      "url": "https://students-residents.aamc.org/register-mcat-exam/register-mcat-exam",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "ucat-official",
+      "title": "UCAT Consortium",
+      "url": "https://www.ucat.ac.uk/",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "lnat-official",
+      "title": "LNAT Consortium",
+      "url": "https://lnat.ac.uk/",
+      "tier": 2,
+      "countryIds": [],
+      "sourceType": "official-exam-provider",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "asu-computer-science-ms",
+      "title": "Arizona State University Computer Science, MS",
+      "url": "https://degrees.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "universityId": "arizona-state-university",
+      "sourceType": "official-university-programme",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "asu-international-cost-aid",
+      "title": "Arizona State University International Tuition Cost and Financial Aid",
+      "url": "https://admission.asu.edu/cost-aid/international",
+      "tier": 1,
+      "countryIds": [
+        "usa"
+      ],
+      "universityId": "arizona-state-university",
+      "sourceType": "official-university-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "manchester-msc-advanced-computer-science",
+      "title": "University of Manchester MSc Advanced Computer Science",
+      "url": "https://www.manchester.ac.uk/study/masters/courses/list/21573/msc-advanced-computer-science/",
+      "tier": 1,
+      "countryIds": [
+        "united-kingdom"
+      ],
+      "universityId": "university-of-manchester",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "waterloo-mdsai",
+      "title": "University of Waterloo Master of Data Science and Artificial Intelligence",
+      "url": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/math/data-science-and-artificial-intelligence-master-data-science",
+      "tier": 1,
+      "countryIds": [
+        "canada"
+      ],
+      "universityId": "university-of-waterloo",
+      "sourceType": "official-university-programme",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "waterloo-mdsai-tuition",
+      "title": "University of Waterloo MDSAI Tuition",
+      "url": "https://uwaterloo.ca/data-science/graduate-programs/master-data-science-and-artificial-intelligence/tuition",
+      "tier": 1,
+      "countryIds": [
+        "canada"
+      ],
+      "universityId": "university-of-waterloo",
+      "sourceType": "official-university-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "melbourne-master-business-analytics",
+      "title": "University of Melbourne Master of Business Analytics",
+      "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-business-analytics/",
+      "tier": 1,
+      "countryIds": [
+        "australia"
+      ],
+      "universityId": "university-of-melbourne",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "tum-data-engineering-analytics",
+      "title": "Technical University of Munich Data Engineering and Analytics MSc",
+      "url": "https://www.tum.de/en/studies/degree-programs/detail/data-engineering-and-analytics-master-of-science-msc",
+      "tier": 1,
+      "countryIds": [
+        "germany"
+      ],
+      "universityId": "technical-university-of-munich",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "ucd-computer-science-conversion",
+      "title": "University College Dublin MSc Computer Science Conversion",
+      "url": "https://www.ucd.ie/courses/msc-computer-science-conversion",
+      "tier": 1,
+      "countryIds": [
+        "ireland"
+      ],
+      "universityId": "university-college-dublin",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "hec-master-management-fees",
+      "title": "HEC Paris Master in Management Fees and Financing",
+      "url": "https://www.hec.edu/en/master-s-programs/master-management/fees-and-financing",
+      "tier": 1,
+      "countryIds": [
+        "france"
+      ],
+      "universityId": "hec-paris",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "auckland-master-data-science",
+      "title": "University of Auckland Master of Data Science",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-data-science-mdats.html",
+      "tier": 1,
+      "countryIds": [
+        "new-zealand"
+      ],
+      "universityId": "university-of-auckland",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "tu-delft-msc-computer-science",
+      "title": "TU Delft MSc Computer Science",
+      "url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cs/msc-computer-science",
+      "tier": 1,
+      "countryIds": [
+        "netherlands"
+      ],
+      "universityId": "tu-delft",
+      "sourceType": "official-university-programme",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "tu-delft-tuition-fee-finances",
+      "title": "TU Delft Tuition Fee and Finances",
+      "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances",
+      "tier": 1,
+      "countryIds": [
+        "netherlands"
+      ],
+      "universityId": "tu-delft",
+      "sourceType": "official-university-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "nus-mcomp-specialisations-fees",
+      "title": "NUS Master of Computing with Specialisations Fees and Scholarships",
+      "url": "https://www.comp.nus.edu.sg/programmes/pg/misc/scholarships/",
+      "tier": 1,
+      "countryIds": [
+        "singapore"
+      ],
+      "universityId": "national-university-of-singapore",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "nus-mcomp-application",
+      "title": "NUS Master of Computing Application Information",
+      "url": "https://www.comp.nus.edu.sg/programmes/pg/mcs/application/",
+      "tier": 1,
+      "countryIds": [
+        "singapore"
+      ],
+      "universityId": "national-university-of-singapore",
+      "sourceType": "official-university-admissions",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "polimi-computer-science-engineering",
+      "title": "Politecnico di Milano Computer Science and Engineering MSc",
+      "url": "https://www.polimi.it/en/education/laurea-magistrale-programmes/programme-detail/computer-science-and-engineering",
+      "tier": 1,
+      "countryIds": [
+        "italy"
+      ],
+      "universityId": "politecnico-di-milano",
+      "sourceType": "official-university-programme",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "polimi-laurea-magistrale-tuition",
+      "title": "Politecnico di Milano Laurea and Laurea Magistrale Tuition Fees",
+      "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes",
+      "tier": 1,
+      "countryIds": [
+        "italy"
+      ],
+      "universityId": "politecnico-di-milano",
+      "sourceType": "official-university-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "uowd-bachelor-computer-science-ai-big-data",
+      "title": "University of Wollongong in Dubai Bachelor of Computer Science AI and Big Data",
+      "url": "https://www.uowdubai.ac.ae/degrees/bachelors/computer-science/bachelor-computer-science-artificial-intelligence-big-data",
+      "tier": 1,
+      "countryIds": [
+        "uae"
+      ],
+      "universityId": "university-of-wollongong-dubai",
+      "sourceType": "official-university-programme-fee",
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "id": "uowd-bachelors-degree-fees",
+      "title": "University of Wollongong in Dubai Bachelor Degree Fees",
+      "url": "https://www.uowdubai.ac.ae/join-uowd/fees/bachelors-degree",
+      "tier": 1,
+      "countryIds": [
+        "uae"
+      ],
+      "universityId": "university-of-wollongong-dubai",
+      "sourceType": "official-university-fee",
+      "lastVerified": "2026-08-16"
+    }
+  ]
+}

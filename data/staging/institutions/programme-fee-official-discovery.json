@@ -1,0 +1,2654 @@
+{
+  "schemaVersion": 1,
+  "status": "official-programme-fee-source-discovery",
+  "generatedAt": "2026-08-13T05:33:27.995Z",
+  "generatedBy": "scripts/discover-programme-fee-official-sources.mjs",
+  "input": {
+    "queue": "data/staging/institutions/aishe-enrichment-queue.json",
+    "master": "data/generated/institutions/universities.json",
+    "limit": 40,
+    "concurrency": 8,
+    "categoryFilter": "COA Architecture",
+    "maxPagesPerRecord": 12,
+    "fetchTimeoutMs": 8000
+  },
+  "sourcePolicy": {
+    "officialHostsOnly": true,
+    "blockedAggregatorsExcluded": true,
+    "discoveryOnly": true,
+    "noClaimsPromotedByThisScript": true
+  },
+  "summary": {
+    "recordsScanned": 40,
+    "fetched": 32,
+    "programmePageFound": 31,
+    "feePageFound": 16,
+    "feeAmountDetected": 7,
+    "bothProgrammeAndFeePageFound": 16,
+    "byCategory": {
+      "COA Architecture Institution": 40
+    },
+    "fetchStatus": {
+      "fetched": 32,
+      "TypeError": 6,
+      "http-404": 1,
+      "TimeoutError": 1
+    }
+  },
+  "rows": [
+    {
+      "order": 0,
+      "id": "park-institute-of-architecture",
+      "name": "Park Institute of Architecture",
+      "aisheCode": "C-50604",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://pia.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "TypeError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 1,
+      "id": "poojya-dr-shivakumar-swamiji-school-of-architecture",
+      "name": "Poojya Dr. Shivakumar Swamiji School of Architecture",
+      "aisheCode": "C-69794",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.pdsssa.com/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "TypeError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 2,
+      "id": "prime-college-of-architecture-and-planning",
+      "name": "Prime College of Architecture and Planning",
+      "aisheCode": "C-25001",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://primearchitecture.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "TypeError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 3,
+      "id": "prime-nest-college-of-architecture-and-planning",
+      "name": "Prime Nest College of Architecture and Planning",
+      "aisheCode": "C-58525",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.primenest.org/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "TimeoutError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 4,
+      "id": "psg-institute-of-architecture-and-planning",
+      "name": "PSG Institute of Architecture and Planning",
+      "aisheCode": "C-70837",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.psgiap.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 12,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.psgiap.ac.in/courses",
+          "title": "PSG HOME-IAP",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "PSG HOME-IAP You need to enable JavaScript to run this app."
+        },
+        {
+          "url": "https://www.psgiap.ac.in/course",
+          "title": "PSG HOME-IAP",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "PSG HOME-IAP You need to enable JavaScript to run this app."
+        },
+        {
+          "url": "https://www.psgiap.ac.in/programmes",
+          "title": "PSG HOME-IAP",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "PSG HOME-IAP You need to enable JavaScript to run this app."
+        },
+        {
+          "url": "https://www.psgiap.ac.in/programs",
+          "title": "PSG HOME-IAP",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "PSG HOME-IAP You need to enable JavaScript to run this app."
+        },
+        {
+          "url": "https://www.psgiap.ac.in/academics",
+          "title": "PSG HOME-IAP",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "PSG HOME-IAP You need to enable JavaScript to run this app."
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 5,
+      "id": "rajalakshmi-school-of-architecture",
+      "name": "Rajalakshmi School of Architecture",
+      "aisheCode": "C-62591",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.rajalakshmi.org/architecture",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 3,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.rajalakshmi.org/admissions",
+          "title": "Admissions | Rajalakshmi Engineering College",
+          "programmeScore": 32,
+          "feeScore": 9,
+          "amountMatches": [],
+          "excerpt": "Admissions | Rajalakshmi Engineering College About Academics Admissions Placements More About Academics Academics Regulation Academic Schedule COE Time Table About COE No departments available Admissions Placements Research Life at Rajalakshmi Facilities Alumni Apply Now No options available Fee Link No options available ↗ Off Campus Apply Now No options ava"
+        },
+        {
+          "url": "https://www.rajalakshmi.org/academics",
+          "title": "Academics | Rajalakshmi Engineering College",
+          "programmeScore": 21,
+          "feeScore": 9,
+          "amountMatches": [],
+          "excerpt": "Academics | Rajalakshmi Engineering College About Academics Admissions Placements More About Academics Academics Regulation Academic Schedule COE Time Table About COE No departments available Admissions Placements Research Life at Rajalakshmi Facilities Alumni Apply Now No options available Fee Link No options available ↗ Off Campus Apply Now No options avai"
+        },
+        {
+          "url": "https://www.rajalakshmi.org/",
+          "title": "Rajalakshmi Engineering College - Top Science &amp; Technology Institution in India",
+          "programmeScore": 20,
+          "feeScore": 9,
+          "amountMatches": [],
+          "excerpt": "Rajalakshmi Engineering College - Top Science &amp; Technology Institution in India About Academics Admissions Placements More About Academics Academics Regulation Academic Schedule COE Time Table About COE No departments available Admissions Placements Research Life at Rajalakshmi Facilities Alumni Apply Now No options available Fee Link No options availabl"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.rajalakshmi.org/admissions",
+          "title": "Admissions | Rajalakshmi Engineering College",
+          "programmeScore": 32,
+          "feeScore": 9,
+          "amountMatches": [],
+          "excerpt": "Admissions | Rajalakshmi Engineering College About Academics Admissions Placements More About Academics Academics Regulation Academic Schedule COE Time Table About COE No departments available Admissions Placements Research Life at Rajalakshmi Facilities Alumni Apply Now No options available Fee Link No options available ↗ Off Campus Apply Now No options ava"
+        },
+        {
+          "url": "https://www.rajalakshmi.org/academics",
+          "title": "Academics | Rajalakshmi Engineering College",
+          "programmeScore": 21,
+          "feeScore": 9,
+          "amountMatches": [],
+          "excerpt": "Academics | Rajalakshmi Engineering College About Academics Admissions Placements More About Academics Academics Regulation Academic Schedule COE Time Table About COE No departments available Admissions Placements Research Life at Rajalakshmi Facilities Alumni Apply Now No options available Fee Link No options available ↗ Off Campus Apply Now No options avai"
+        },
+        {
+          "url": "https://www.rajalakshmi.org/",
+          "title": "Rajalakshmi Engineering College - Top Science &amp; Technology Institution in India",
+          "programmeScore": 20,
+          "feeScore": 9,
+          "amountMatches": [],
+          "excerpt": "Rajalakshmi Engineering College - Top Science &amp; Technology Institution in India About Academics Admissions Placements More About Academics Academics Regulation Academic Schedule COE Time Table About COE No departments available Admissions Placements Research Life at Rajalakshmi Facilities Alumni Apply Now No options available Fee Link No options availabl"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 6,
+      "id": "raman-bhakta-school-of-architecture",
+      "name": "Raman Bhakta School of Architecture",
+      "aisheCode": "C-52145",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Gujarat",
+      "officialWebsite": "http://utu.ac.in/RBSA/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 3,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.utu.ac.in/",
+          "title": "UTU | Uka Tarsadia University, Bardoli",
+          "programmeScore": 15,
+          "feeScore": 15,
+          "amountMatches": [],
+          "excerpt": " of Biotechnology Chhotubhai Gopalbhai Patel Institute of Technology Diwaliba Polytechnic Diwaliba College of Optometry Department of Mathematics Department of Physics Tarsadia Institute of Chemical Science Department of English Bhulabhai Vanmalibhai Patel Institute of Commerce Bhulabhai Vanmalibhai Patel Institute of Computer Science Matiya Patidar Ayurvedi"
+        },
+        {
+          "url": "https://www.utu.ac.in/RBSA/",
+          "title": "Raman Bhakta School of Architecture",
+          "programmeScore": 9,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Design, Planning and Architecture (FDPA), under the aegis of Uka Tarsadia University. RBSA offers a five-year full-time program leading to the degree of Bachelor of Architecture (B.Arch.) recognized by the Council of Architecture (COA), India and a three-year diploma program leading to the degree of Diploma in Architectural Assistantship (D.A.A.).. The Schoo"
+        },
+        {
+          "url": "https://www.utu.ac.in/RBSA/",
+          "title": "Raman Bhakta School of Architecture",
+          "programmeScore": 9,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Design, Planning and Architecture (FDPA), under the aegis of Uka Tarsadia University. RBSA offers a five-year full-time program leading to the degree of Bachelor of Architecture (B.Arch.) recognized by the Council of Architecture (COA), India and a three-year diploma program leading to the degree of Diploma in Architectural Assistantship (D.A.A.).. The Schoo"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.utu.ac.in/",
+          "title": "UTU | Uka Tarsadia University, Bardoli",
+          "programmeScore": 15,
+          "feeScore": 15,
+          "amountMatches": [],
+          "excerpt": " of Biotechnology Chhotubhai Gopalbhai Patel Institute of Technology Diwaliba Polytechnic Diwaliba College of Optometry Department of Mathematics Department of Physics Tarsadia Institute of Chemical Science Department of English Bhulabhai Vanmalibhai Patel Institute of Commerce Bhulabhai Vanmalibhai Patel Institute of Computer Science Matiya Patidar Ayurvedi"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 7,
+      "id": "ramesh-phirodia-college-of-architecture",
+      "name": "Ramesh Phirodia College of Architecture",
+      "aisheCode": "C-58822",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.rpetarchitecture.com/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 5,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://rpetarchitecture.com/academics/",
+          "title": "Academics &#8211; RPCOA",
+          "programmeScore": 23,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "Academics &#8211; RPCOA Back Home About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Acad"
+        },
+        {
+          "url": "https://rpetarchitecture.com/academics/",
+          "title": "Academics &#8211; RPCOA",
+          "programmeScore": 23,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "Academics &#8211; RPCOA Back Home About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Acad"
+        },
+        {
+          "url": "https://rpetarchitecture.com/",
+          "title": "RPCOA &#8211; Architecture College",
+          "programmeScore": 23,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "ome About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Academic Activities Extra Curricul"
+        },
+        {
+          "url": "https://rpetarchitecture.com/",
+          "title": "RPCOA &#8211; Architecture College",
+          "programmeScore": 23,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "ome About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Academic Activities Extra Curricul"
+        },
+        {
+          "url": "https://rpetarchitecture.com/admission/",
+          "title": "Admission &#8211; RPCOA",
+          "programmeScore": 13,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "ome About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Academic Activities Extra Curricul"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://rpetarchitecture.com/",
+          "title": "RPCOA &#8211; Architecture College",
+          "programmeScore": 23,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "ome About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Academic Activities Extra Curricul"
+        },
+        {
+          "url": "https://rpetarchitecture.com/",
+          "title": "RPCOA &#8211; Architecture College",
+          "programmeScore": 23,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "ome About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Academic Activities Extra Curricul"
+        },
+        {
+          "url": "https://rpetarchitecture.com/academics/",
+          "title": "Academics &#8211; RPCOA",
+          "programmeScore": 23,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "Academics &#8211; RPCOA Back Home About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Acad"
+        },
+        {
+          "url": "https://rpetarchitecture.com/academics/",
+          "title": "Academics &#8211; RPCOA",
+          "programmeScore": 23,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "Academics &#8211; RPCOA Back Home About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Acad"
+        },
+        {
+          "url": "https://rpetarchitecture.com/admission/",
+          "title": "Admission &#8211; RPCOA",
+          "programmeScore": 13,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "ome About About College Trustee’s Principal’s Message Committees Vision , Mission &#038; Objectives News &#038; Updates Academics B.Arch Academic Calender Training &#038; Placement Student Activites Faculty Admission Admission Process Fees and Scholarship Apply Now Facilities Infrastructure Library FRA-Fee Structure Gallery Academic Activities Extra Curricul"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 8,
+      "id": "rathinam-school-of-architecture",
+      "name": "Rathinam School of Architecture",
+      "aisheCode": "C-59038",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.rathinamcollege.edu.in/architecture/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "http-404",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 9,
+      "id": "rathinam-school-of-architecture-and-design-at-tips-global",
+      "name": "Rathinam School of Architecture and Design at TIPS Global",
+      "aisheCode": "C-63155",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.tipssoa.org/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 12,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.tipssoa.org/courses",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.tipssoa.org/course",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.tipssoa.org/programmes",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.tipssoa.org/programs",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.tipssoa.org/academics",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 10,
+      "id": "rvs-padmavathy-school-of-architecture",
+      "name": "RVS Padmavathy School of Architecture",
+      "aisheCode": "C-48251",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://rvschennai.edu.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 3,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://rvschennai.edu.in/",
+          "title": "RVS Padmavathy (TASA) | Best Architecture College in Chennai",
+          "programmeScore": 18,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "RVS Padmavathy (TASA) | Best Architecture College in Chennai Home About Us Academics Academic Works B.Arch Admission 2026 M.ARCH Admissions 2026 Awards &#038; Ranks Live Project Vertical Studio SWS Finishing School Our Consultancy Universal Studio #justRVSthings Travel Themed Studio Life @ RVS Collaboration RVS Events Contact Us AFFILIATED TO ANNA UNIVERSITY"
+        },
+        {
+          "url": "https://rvschennai.edu.in/academics/",
+          "title": "B.Arch &amp; M.Arch Programs | RVS Padmavathy School of Architecture",
+          "programmeScore": 16,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "B.Arch &amp; M.Arch Programs | RVS Padmavathy School of Architecture Home About Us Academics Academic Works B.Arch Admission 2026 M.ARCH Admissions 2026 Awards &#038; Ranks Live Project Vertical Studio SWS Finishing School Our Consultancy Universal Studio #justRVSthings Travel Themed Studio Life @ RVS Collaboration RVS Events Contact Us AFFILIATED TO ANNA UN"
+        },
+        {
+          "url": "https://rvschennai.edu.in/academics/",
+          "title": "B.Arch &amp; M.Arch Programs | RVS Padmavathy School of Architecture",
+          "programmeScore": 16,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "B.Arch &amp; M.Arch Programs | RVS Padmavathy School of Architecture Home About Us Academics Academic Works B.Arch Admission 2026 M.ARCH Admissions 2026 Awards &#038; Ranks Live Project Vertical Studio SWS Finishing School Our Consultancy Universal Studio #justRVSthings Travel Themed Studio Life @ RVS Collaboration RVS Events Contact Us AFFILIATED TO ANNA UN"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 11,
+      "id": "san-academy-of-architecture",
+      "name": "San Academy of Architecture",
+      "aisheCode": "C-63060",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.sanarch.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 12,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.sanarch.in/courses",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.sanarch.in/course",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.sanarch.in/programmes",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.sanarch.in/programs",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.sanarch.in/academics",
+          "title": "",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": ""
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 12,
+      "id": "sasi-creative-school-of-architecture",
+      "name": "Sasi Creative School of Architecture",
+      "aisheCode": "C-48260",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.scsa.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 4,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://scsa.ac.in/",
+          "title": "CSA | Best Architecture Colleges in Coimbatore, Tamil Nadu | b.arch colleges in coimbatore under Anna University",
+          "programmeScore": 27,
+          "feeScore": 0,
+          "amountMatches": [
+            "24,000",
+            "100,000"
+          ],
+          "excerpt": "e Team CSA TRUSTEE’S MESSAGE Placement Infrastructure Gallery International Study Trip EDUCATIONAL TOUR FIELD TRIPS FAQ Program B.Des &#8211; Data Visualization and Data Science B.Des &#038; Generative AI and Machine Learning B.Des – Communication and Industrial Design B.Des &#8211; Interior Design B.Arch PLACEMENT CELL Student Exchange &#038; Mobility Blog "
+        },
+        {
+          "url": "https://scsa.ac.in/",
+          "title": "CSA | Best Architecture Colleges in Coimbatore, Tamil Nadu | b.arch colleges in coimbatore under Anna University",
+          "programmeScore": 27,
+          "feeScore": 0,
+          "amountMatches": [
+            "24,000",
+            "100,000"
+          ],
+          "excerpt": "e Team CSA TRUSTEE’S MESSAGE Placement Infrastructure Gallery International Study Trip EDUCATIONAL TOUR FIELD TRIPS FAQ Program B.Des &#8211; Data Visualization and Data Science B.Des &#038; Generative AI and Machine Learning B.Des – Communication and Industrial Design B.Des &#8211; Interior Design B.Arch PLACEMENT CELL Student Exchange &#038; Mobility Blog "
+        },
+        {
+          "url": "https://scsa.ac.in/admission/",
+          "title": "Admission &#8211; CSA | Best Architecture Colleges in Coimbatore, Tamil Nadu | b.arch colleges in coimbatore under Anna University",
+          "programmeScore": 23,
+          "feeScore": 26,
+          "amountMatches": [],
+          "excerpt": "e Team CSA TRUSTEE’S MESSAGE Placement Infrastructure Gallery International Study Trip EDUCATIONAL TOUR FIELD TRIPS FAQ Program B.Des &#8211; Data Visualization and Data Science B.Des &#038; Generative AI and Machine Learning B.Des – Communication and Industrial Design B.Des &#8211; Interior Design B.Arch PLACEMENT CELL Student Exchange &#038; Mobility Blog "
+        },
+        {
+          "url": "https://scsa.ac.in/course-structure/",
+          "title": "Course Structure &#8211; CSA | Best Architecture Colleges in Coimbatore, Tamil Nadu | b.arch colleges in coimbatore under Anna University",
+          "programmeScore": 15,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Course Structure &#8211; CSA | Best Architecture Colleges in Coimbatore, Tamil Nadu | b.arch colleges in coimbatore under Anna University Call us: +91 97901 72727 Email us: admissions@scsa.ac.in Counselling Code: 2361 Home About CSA We Team CSA TRUSTEE’S MESSAGE Placement Infrastructure Gallery International Study Trip EDUCATIONAL TOUR FIELD TRIPS FAQ Progra"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://scsa.ac.in/admission/",
+          "title": "Admission &#8211; CSA | Best Architecture Colleges in Coimbatore, Tamil Nadu | b.arch colleges in coimbatore under Anna University",
+          "programmeScore": 23,
+          "feeScore": 26,
+          "amountMatches": [],
+          "excerpt": "e Team CSA TRUSTEE’S MESSAGE Placement Infrastructure Gallery International Study Trip EDUCATIONAL TOUR FIELD TRIPS FAQ Program B.Des &#8211; Data Visualization and Data Science B.Des &#038; Generative AI and Machine Learning B.Des – Communication and Industrial Design B.Des &#8211; Interior Design B.Arch PLACEMENT CELL Student Exchange &#038; Mobility Blog "
+        }
+      ],
+      "amountMatches": [
+        "24,000",
+        "100,000"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": true
+      }
+    },
+    {
+      "order": 13,
+      "id": "school-of-architecture-kashmir",
+      "name": "School of Architecture Kashmir",
+      "aisheCode": "C-67375",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://gcetkashmir.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 6,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://gcetkashmir.ac.in/academics/departments/",
+          "title": "Departments &#8211; Government College of Engineering &amp; Technology",
+          "programmeScore": 14,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Departments &#8211; Government College of Engineering &amp; Technology Skip to content Government College of Engineering &amp; Technology Safapora Ganderbal Kashmir Safapora Ganderbal Kashmir gcet-k&#097;&#115;&#104;mir&#064;&#106;&#107;.go&#118;&#046;i&#110; Home About About the Institution Principal’s Message College Gallery Organisation Chart Academics Ad"
+        },
+        {
+          "url": "https://gcetkashmir.ac.in/academics/departments/",
+          "title": "Departments &#8211; Government College of Engineering &amp; Technology",
+          "programmeScore": 14,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Departments &#8211; Government College of Engineering &amp; Technology Skip to content Government College of Engineering &amp; Technology Safapora Ganderbal Kashmir Safapora Ganderbal Kashmir &#103;c&#101;&#116;-&#107;ash&#109;i&#114;&#064;j&#107;&#046;g&#111;&#118;.in Home About About the Institution Principal’s Message College Gallery Organisation Chart Ac"
+        },
+        {
+          "url": "https://gcetkashmir.ac.in/academics/",
+          "title": "Academics &#8211; Government College of Engineering &amp; Technology",
+          "programmeScore": 13,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Academics &#8211; Government College of Engineering &amp; Technology Skip to content Government College of Engineering &amp; Technology Safapora Ganderbal Kashmir Safapora Ganderbal Kashmir g&#099;&#101;&#116;&#045;&#107;a&#115;&#104;&#109;i&#114;&#064;&#106;&#107;&#046;gov&#046;&#105;&#110; Home About About the Institution Principal’s Message College Galler"
+        },
+        {
+          "url": "https://gcetkashmir.ac.in/",
+          "title": "Government College of Engineering &amp; Technology &#8211; Safapora Ganderbal Kashmir",
+          "programmeScore": 11,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "4;&#106;k.go&#118;&#046;i&#110; Home About About the Institution Principal’s Message College Gallery Organisation Chart Academics Admission Admission Procedure Intake Capacity Departments Biomedical Engineering Civil Engineering Computer Science &#038; Engineering Applied Sciences &#038; Humanities Electrical &#038; Electronics Engineering Mechanical Enginee"
+        },
+        {
+          "url": "https://gcetkashmir.ac.in/academics/admission/",
+          "title": "Admission &#8211; Government College of Engineering &amp; Technology",
+          "programmeScore": 10,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "4;jk&#046;&#103;ov&#046;i&#110; Home About About the Institution Principal’s Message College Gallery Organisation Chart Academics Admission Admission Procedure Intake Capacity Departments Biomedical Engineering Civil Engineering Computer Science &#038; Engineering Applied Sciences &#038; Humanities Electrical &#038; Electronics Engineering Mechanical Enginee"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 14,
+      "id": "school-of-architecture-coimbatore-institute-of-engineering-and-technology",
+      "name": "School of Architecture, Coimbatore Institute of Engineering and Technology",
+      "aisheCode": "C-59056",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.soaciet.edu.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 3,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.soaciet.edu.in/",
+          "title": "SOA CIET",
+          "programmeScore": 14,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "aciet@gmail.com × close Welcome to School of Architecture CIET To have an Architecture College is one more jewel in the academic crown of Kovai Kalaimagal Educational Trust (KKET). Email Address Enquire Now 13 Years of Excellence About School of Architecture - CIET Coimbatore, Tamilnadu, India was established in the year 2013 by the Kovai Kalaimagal Educatio"
+        },
+        {
+          "url": "https://www.soaciet.edu.in/admission",
+          "title": "SOA CIET",
+          "programmeScore": 13,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": " Us 0422-297-0703 soaciet@gmail.com × close Admission Home Admission ADMISSION FOR B.ARCH Admissions for B.Arch. degree programme is open to all Indians and foreign nationals, fulfilling the minimum requirements for admission as per the norms of Council of Architecture, New Delhi and Anna University, Chennai. Phone Number: +91 9789475876 - 8056845689 - 97895"
+        },
+        {
+          "url": "https://www.soaciet.edu.in/academics",
+          "title": "SOA CIET",
+          "programmeScore": 4,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Team SOA Admission Resources Placements Campus Life Contact Us 0422-297-0703 soaciet@gmail.com × close Campus Life Home Academics MODEL MAKING RURAL STUDY THESIS CO-WORKING SPACE PROJECT About Us School of Architecture – CIET, Coimbatore, Tamilnadu, India was established in the year 2013 by the Kovai Kalaimagal Educational Trust (KKET) with the motto of \"Lig"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 15,
+      "id": "school-of-architecture-mookambika-technical-campus",
+      "name": "School of Architecture, Mookambika Technical Campus",
+      "aisheCode": "C-62101",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Kerala",
+      "officialWebsite": "https://www.soamtc.org/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "TypeError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 16,
+      "id": "school-of-architecture-st-peters-college-of-engineering-and-technology",
+      "name": "School of Architecture, St. Peters College of Engineering and Technology",
+      "aisheCode": "C-60545",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.spcet.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.spcet.ac.in/",
+          "title": "Index",
+          "programmeScore": 12,
+          "feeScore": 0,
+          "amountMatches": [
+            "10,000",
+            "50,000"
+          ],
+          "excerpt": " Desk Faculty Profile St. Peter’s College of Engineering and Technology (AN AUTONOMOUS INSTITUTION) Home Administration Courses Courses ENGINEERING AND TECHNOLOGY Artificial Intelligence and Data Science Biotechnology Chemical Engineering Computer Science and Engineering Computer Science and Business Systems Electrical and Electronics Engineering Electronics"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [
+        "10,000",
+        "50,000"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": true
+      }
+    },
+    {
+      "order": 17,
+      "id": "school-of-environment-and-architecture",
+      "name": "School of Environment and Architecture",
+      "aisheCode": "C-58655",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "http://www.sea.edu.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 2,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://sea.edu.in/",
+          "title": "School Of Environment &amp; Architecture",
+          "programmeScore": 6,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School Of Environment &amp; Architecture \"> &#xfe0e; SCHOOL OF ENVIRONMENT AND ARCHITECTURE SCHOOL B. Arch Programme The School of Environment &amp; Architecture is set up as an academic space that furthers the discipline of architecture, enlarges it and makes it relevant for contemporary and future times. Along with sourcing experts and specialists from ac"
+        },
+        {
+          "url": "https://sea.edu.in/",
+          "title": "School Of Environment &amp; Architecture",
+          "programmeScore": 6,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School Of Environment &amp; Architecture \"> &#xfe0e; SCHOOL OF ENVIRONMENT AND ARCHITECTURE SCHOOL B. Arch Programme The School of Environment &amp; Architecture is set up as an academic space that furthers the discipline of architecture, enlarges it and makes it relevant for contemporary and future times. Along with sourcing experts and specialists from ac"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 18,
+      "id": "scms-school-of-architecture",
+      "name": "SCMS School of Architecture",
+      "aisheCode": "C-61624",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Kerala",
+      "officialWebsite": "https://www.scmsgroup.org/ssa",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 4,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://scmsgroup.org/",
+          "title": "SCMS Group Kerala | Leading Educational Institutions",
+          "programmeScore": 86,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "r Alumni We are SCMS Our Management SCMS @ 50 | Celebrating 50 Years of Excellence in Education Marking five decades of academic leadership, innovation, and societal impact &#8211; honouring our legacy and shaping the future. Marking five decades of academic leadership, innovation, and societal impact &#8211; honouring our legacy and shaping the future. Read"
+        },
+        {
+          "url": "https://scmsgroup.org/admission/",
+          "title": "SCMS Admissions 2026 | SCMS Group of Institutions",
+          "programmeScore": 10,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "ne MCA Apply Online B.TECH Apply Online M.TECH Apply Online B.ARCH Apply Online POLYTECHNIC DIPLOMA Apply Online FELLOW PROGRAMME IN MANAGEMENT Apply Online UG &amp; PG Courses Apply Online OUR PROGRAMS Post-graduate Diploma in Management Apply Online MBA From Northern Kentucky University USA Apply Online Fellow Programme in Management Apply Online School of"
+        },
+        {
+          "url": "https://scmsgroup.org/ssa/",
+          "title": "SCMS School of Architecture - SCMS Architecture",
+          "programmeScore": 7,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "hitecture - SCMS Architecture Admissions 2026 Enquire Now Admissions 2026 Download Brochure Skip to content NIRF Online Fee Payment Apply Careers Contact Us X Facebook-f Twitter Instagram SCMS School of Architecture Home About us Study Bachelor of Architecture Our Campus Student Life Infrastructure News &amp; Events NIRF NIRF 2025 NIRF 2026 People Online Fee"
+        },
+        {
+          "url": "https://scmsgroup.org/ssa/",
+          "title": "SCMS School of Architecture - SCMS Architecture",
+          "programmeScore": 7,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "hitecture - SCMS Architecture Admissions 2026 Enquire Now Admissions 2026 Download Brochure Skip to content NIRF Online Fee Payment Apply Careers Contact Us X Facebook-f Twitter Instagram SCMS School of Architecture Home About us Study Bachelor of Architecture Our Campus Student Life Infrastructure News &amp; Events NIRF NIRF 2025 NIRF 2026 People Online Fee"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://scmsgroup.org/ssa/",
+          "title": "SCMS School of Architecture - SCMS Architecture",
+          "programmeScore": 7,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "hitecture - SCMS Architecture Admissions 2026 Enquire Now Admissions 2026 Download Brochure Skip to content NIRF Online Fee Payment Apply Careers Contact Us X Facebook-f Twitter Instagram SCMS School of Architecture Home About us Study Bachelor of Architecture Our Campus Student Life Infrastructure News &amp; Events NIRF NIRF 2025 NIRF 2026 People Online Fee"
+        },
+        {
+          "url": "https://scmsgroup.org/ssa/",
+          "title": "SCMS School of Architecture - SCMS Architecture",
+          "programmeScore": 7,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "hitecture - SCMS Architecture Admissions 2026 Enquire Now Admissions 2026 Download Brochure Skip to content NIRF Online Fee Payment Apply Careers Contact Us X Facebook-f Twitter Instagram SCMS School of Architecture Home About us Study Bachelor of Architecture Our Campus Student Life Infrastructure News &amp; Events NIRF NIRF 2025 NIRF 2026 People Online Fee"
+        },
+        {
+          "url": "https://scmsgroup.org/admission/",
+          "title": "SCMS Admissions 2026 | SCMS Group of Institutions",
+          "programmeScore": 10,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "ne MCA Apply Online B.TECH Apply Online M.TECH Apply Online B.ARCH Apply Online POLYTECHNIC DIPLOMA Apply Online FELLOW PROGRAMME IN MANAGEMENT Apply Online UG &amp; PG Courses Apply Online OUR PROGRAMS Post-graduate Diploma in Management Apply Online MBA From Northern Kentucky University USA Apply Online Fellow Programme in Management Apply Online School of"
+        },
+        {
+          "url": "https://scmsgroup.org/",
+          "title": "SCMS Group Kerala | Leading Educational Institutions",
+          "programmeScore": 86,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "r Alumni We are SCMS Our Management SCMS @ 50 | Celebrating 50 Years of Excellence in Education Marking five decades of academic leadership, innovation, and societal impact &#8211; honouring our legacy and shaping the future. Marking five decades of academic leadership, innovation, and societal impact &#8211; honouring our legacy and shaping the future. Read"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 19,
+      "id": "sgi-school-of-architecture",
+      "name": "SGI School of Architecture",
+      "aisheCode": "C-52389",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Odisha",
+      "officialWebsite": "https://www.sgoi.org/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.sgoi.org/",
+          "title": "Suddhananda Group of Institutions - Premier Educational University",
+          "programmeScore": 33,
+          "feeScore": 0,
+          "amountMatches": [
+            "50,000"
+          ],
+          "excerpt": "India | Affiliated to BPUT & SCTE & VT, Odisha Apply Now Visit Campus Home About Us Vision & Mission Chairman's Message Academics Suddhananda Schools of Management & Computer Science Suddhananda Engineering And Research Centre SGI School of Architecture Suddhananda Residential Polytechnic SGI School of Business and Computer Science SGI Degree Science College"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [
+        "50,000"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": true
+      }
+    },
+    {
+      "order": 20,
+      "id": "sigma-college-of-architecture",
+      "name": "Sigma College of Architecture",
+      "aisheCode": "C-48274",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.sigmacollege.edu.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 2,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.sigmacollege.edu.in/",
+          "title": "Best Among Architecture Colleges in Trivandrum and Tamil Nadu | Sigma College",
+          "programmeScore": 30,
+          "feeScore": 2,
+          "amountMatches": [],
+          "excerpt": "erts, explore cutting-edge design studios, and build a successful career in architecture and urban design. COA Approved Program 100% Industry Exposure Modern Design Studios & Labs Register Now Limited Seats Available Visit Website 9443370072 sigmagroup155@gmail.com COUNSELLING CODE: 4671 Bank Details Contact Us Admission 2026-27 Registration SIGMA COLLEGE OF"
+        },
+        {
+          "url": "https://www.sigmacollege.edu.in/courses",
+          "title": "Courses | Architecture Admission in Kerala & Tamil Nadu | Sigma College",
+          "programmeScore": 22,
+          "feeScore": 2,
+          "amountMatches": [],
+          "excerpt": "Courses | Architecture Admission in Kerala & Tamil Nadu | Sigma College 9443370072 sigmagroup155@gmail.com COUNSELLING CODE: 4671 Bank Details Contact Us Admission 2026-27 Registration SIGMA COLLEGE OF ARCHITECTURE AND PLANNING Near Kuzhithurai West, Uthramcode junction, Anducode Post, Kanyakumari District-629168 Approved by COA-New Delhi & Affiliated to Ann"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.sigmacollege.edu.in/",
+          "title": "Best Among Architecture Colleges in Trivandrum and Tamil Nadu | Sigma College",
+          "programmeScore": 30,
+          "feeScore": 2,
+          "amountMatches": [],
+          "excerpt": "erts, explore cutting-edge design studios, and build a successful career in architecture and urban design. COA Approved Program 100% Industry Exposure Modern Design Studios & Labs Register Now Limited Seats Available Visit Website 9443370072 sigmagroup155@gmail.com COUNSELLING CODE: 4671 Bank Details Contact Us Admission 2026-27 Registration SIGMA COLLEGE OF"
+        },
+        {
+          "url": "https://www.sigmacollege.edu.in/courses",
+          "title": "Courses | Architecture Admission in Kerala & Tamil Nadu | Sigma College",
+          "programmeScore": 22,
+          "feeScore": 2,
+          "amountMatches": [],
+          "excerpt": "Courses | Architecture Admission in Kerala & Tamil Nadu | Sigma College 9443370072 sigmagroup155@gmail.com COUNSELLING CODE: 4671 Bank Details Contact Us Admission 2026-27 Registration SIGMA COLLEGE OF ARCHITECTURE AND PLANNING Near Kuzhithurai West, Uthramcode junction, Anducode Post, Kanyakumari District-629168 Approved by COA-New Delhi & Affiliated to Ann"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 21,
+      "id": "smt-k-l-tiwari-college-of-architecture",
+      "name": "Smt. K.L. Tiwari College of Architecture",
+      "aisheCode": "C-55804",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.skltca.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 12,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.skltca.in/courses",
+          "title": "Smt. K.L. Tiwari College of Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Smt. K.L. Tiwari College of Architecture"
+        },
+        {
+          "url": "https://www.skltca.in/course",
+          "title": "Smt. K.L. Tiwari College of Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Smt. K.L. Tiwari College of Architecture"
+        },
+        {
+          "url": "https://www.skltca.in/programmes",
+          "title": "Smt. K.L. Tiwari College of Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Smt. K.L. Tiwari College of Architecture"
+        },
+        {
+          "url": "https://www.skltca.in/programs",
+          "title": "Smt. K.L. Tiwari College of Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Smt. K.L. Tiwari College of Architecture"
+        },
+        {
+          "url": "https://www.skltca.in/academics",
+          "title": "Smt. K.L. Tiwari College of Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Smt. K.L. Tiwari College of Architecture"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 22,
+      "id": "st-andrews-college-of-architecture-and-planning",
+      "name": "St. Andrews College of Architecture and Planning",
+      "aisheCode": "C-72593",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Haryana",
+      "officialWebsite": "https://www.saca.edu.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 9,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://saca.edu.in/",
+          "title": "St. Andrews College of Architecture and Planning",
+          "programmeScore": 54,
+          "feeScore": 6,
+          "amountMatches": [
+            "Rs. 3",
+            "₹ 1,56,528"
+          ],
+          "excerpt": "St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Apply for B.Arch Admissions 2026 Start Your career with an edge of 300+ campus recruiters for placements and internship. Scholarship For Meritorio"
+        },
+        {
+          "url": "https://saca.edu.in/",
+          "title": "St. Andrews College of Architecture and Planning",
+          "programmeScore": 54,
+          "feeScore": 6,
+          "amountMatches": [
+            "Rs. 3",
+            "₹ 1,56,528"
+          ],
+          "excerpt": "St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Apply for B.Arch Admissions 2026 Start Your career with an edge of 300+ campus recruiters for placements and internship. Scholarship For Meritorio"
+        },
+        {
+          "url": "https://saca.edu.in/courses/",
+          "title": "Courses &#8211; St. Andrews College of Architecture and Planning",
+          "programmeScore": 49,
+          "feeScore": 14,
+          "amountMatches": [
+            "Rs. 1,10,000"
+          ],
+          "excerpt": "Courses &#8211; St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Bachelor of Architecture Designing Tomorrow: Build Your Vision with a Degree in Architecture Free Counseling – Sign Up Now Full Na"
+        },
+        {
+          "url": "https://saca.edu.in/courses/",
+          "title": "Courses &#8211; St. Andrews College of Architecture and Planning",
+          "programmeScore": 49,
+          "feeScore": 14,
+          "amountMatches": [
+            "Rs. 1,10,000"
+          ],
+          "excerpt": "Courses &#8211; St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Bachelor of Architecture Designing Tomorrow: Build Your Vision with a Degree in Architecture Free Counseling – Sign Up Now Full Na"
+        },
+        {
+          "url": "https://saca.edu.in/courses/",
+          "title": "Courses &#8211; St. Andrews College of Architecture and Planning",
+          "programmeScore": 49,
+          "feeScore": 14,
+          "amountMatches": [
+            "Rs. 1,10,000"
+          ],
+          "excerpt": "Courses &#8211; St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Bachelor of Architecture Designing Tomorrow: Build Your Vision with a Degree in Architecture Free Counseling – Sign Up Now Full Na"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://saca.edu.in/courses/",
+          "title": "Courses &#8211; St. Andrews College of Architecture and Planning",
+          "programmeScore": 49,
+          "feeScore": 14,
+          "amountMatches": [
+            "Rs. 1,10,000"
+          ],
+          "excerpt": "Courses &#8211; St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Bachelor of Architecture Designing Tomorrow: Build Your Vision with a Degree in Architecture Free Counseling – Sign Up Now Full Na"
+        },
+        {
+          "url": "https://saca.edu.in/courses/",
+          "title": "Courses &#8211; St. Andrews College of Architecture and Planning",
+          "programmeScore": 49,
+          "feeScore": 14,
+          "amountMatches": [
+            "Rs. 1,10,000"
+          ],
+          "excerpt": "Courses &#8211; St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Bachelor of Architecture Designing Tomorrow: Build Your Vision with a Degree in Architecture Free Counseling – Sign Up Now Full Na"
+        },
+        {
+          "url": "https://saca.edu.in/courses/",
+          "title": "Courses &#8211; St. Andrews College of Architecture and Planning",
+          "programmeScore": 49,
+          "feeScore": 14,
+          "amountMatches": [
+            "Rs. 1,10,000"
+          ],
+          "excerpt": "Courses &#8211; St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Bachelor of Architecture Designing Tomorrow: Build Your Vision with a Degree in Architecture Free Counseling – Sign Up Now Full Na"
+        },
+        {
+          "url": "https://saca.edu.in/",
+          "title": "St. Andrews College of Architecture and Planning",
+          "programmeScore": 54,
+          "feeScore": 6,
+          "amountMatches": [
+            "Rs. 3",
+            "₹ 1,56,528"
+          ],
+          "excerpt": "St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Apply for B.Arch Admissions 2026 Start Your career with an edge of 300+ campus recruiters for placements and internship. Scholarship For Meritorio"
+        },
+        {
+          "url": "https://saca.edu.in/",
+          "title": "St. Andrews College of Architecture and Planning",
+          "programmeScore": 54,
+          "feeScore": 6,
+          "amountMatches": [
+            "Rs. 3",
+            "₹ 1,56,528"
+          ],
+          "excerpt": "St. Andrews College of Architecture and Planning Skip to content +91-8505937772 About Us Courses B. Arch. (Bachelor of Architecture) Btech Academics Admissions Campus Facilities Careers Blog Contact Us X Apply Now Apply for B.Arch Admissions 2026 Start Your career with an edge of 300+ campus recruiters for placements and internship. Scholarship For Meritorio"
+        }
+      ],
+      "amountMatches": [
+        "Rs. 1,10,000",
+        "Rs. 3",
+        "₹ 1,56,528"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": true
+      }
+    },
+    {
+      "order": 23,
+      "id": "surya-school-of-architecture",
+      "name": "Surya School of Architecture",
+      "aisheCode": "C-51938",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.suryagroup.edu.in/soa/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 3,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://suryagroup.edu.in/",
+          "title": "Surya Group of Institutions &#8211; Empowering Rural India",
+          "programmeScore": 18,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Surya Group of Institutions &#8211; Empowering Rural India Skip to content About Us Contact Us Home Engineering UG Programmes PG Programmes Science &#038; Humanities MBA Placements Placement Cell Placement Record Placement Training Admission 2026 Admission Procedure Application Download Campus Transportation Hostel Mess Library Laboratory Sports &#038; Games"
+        },
+        {
+          "url": "https://www.suryagroup.edu.in/soa/",
+          "title": "Surya School of Architecture - villupuram , Architecture in tamil nadu , Architecture school, B.Arch in tamil nadu,surya group",
+          "programmeScore": 14,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Council Of Architecture code: TN102 : : Home About Us About Architecture Chairman Desk Principal Desk Integrated Campus Academics Admission Admission Details Downloads Placements Placement Cell Placement Record Placement Training Activities NASA Organized Gallery Examination Internal Assessment Test Results Facilities Transportation Hostel Mess Library Labor"
+        },
+        {
+          "url": "https://suryagroup.edu.in/admission-2024/",
+          "title": "Admission 2025 &#8211; Surya Group of Institutions",
+          "programmeScore": 12,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Admission 2025 &#8211; Surya Group of Institutions Skip to content About Us Contact Us Home Engineering UG Programmes PG Programmes Science &#038; Humanities MBA Placements Placement Cell Placement Record Placement Training Admission 2026 Admission Procedure Application Download Campus Transportation Hostel Mess Library Laboratory Sports &#038; Games Careers"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 24,
+      "id": "tamilnadu-school-of-architecture",
+      "name": "Tamilnadu School of Architecture",
+      "aisheCode": "C-37030",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.tnsa.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.tnsa.ac.in/",
+          "title": "Tamilnadu School of Architecture || Home",
+          "programmeScore": 3,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "hed in 2006 Working Hours - 09AM - 06PM Call O421 - 233 3016 Email director@tnsa.ac.in Address Coimbatore Home About us Course Outline Team TSA Facilities Extracurricular Gallery Students Works Rural Study Urban Study Educational trips Trophies Campus Life Alumni Admission Contact us Education Tamilnadu School of Architecture Our University Best Learning Ins"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 25,
+      "id": "tatyasaheb-kore-college-of-architecture-warananagar",
+      "name": "Tatyasaheb Kore College of Architecture, Warananagar",
+      "aisheCode": "C-75538",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.tkcoawarana.org/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 2,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.tkcoawarana.org/",
+          "title": "Welcome :: Tatayasaheb Kore College of Architecture Warananagar",
+          "programmeScore": 10,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "kietwarana.ac.in Home About Us About TKCOA Vision, Mission & Quality Policies Chairman's Desk CEO Desk Principal's Desk Academic Bachelor of Architecture News Highlight Admission Elgibility Criteria Fees Structure Faculty Teaching Faculty Non Teaching Faculty Facilities Gallery Contact Us An Education System Empowering Lives Globally Admission Now Download B"
+        },
+        {
+          "url": "https://www.tkcoawarana.org/academic",
+          "title": "Welcome :: Tatayasaheb Kore College of Architecture Warananagar",
+          "programmeScore": 3,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "kietwarana.ac.in Home About Us About TKCOA Vision, Mission & Quality Policies Chairman's Desk CEO Desk Principal's Desk Academic Bachelor of Architecture News Highlight Admission Elgibility Criteria Fees Structure Faculty Teaching Faculty Non Teaching Faculty Facilities Gallery Contact Us Bachelor of Architecture Home Bachelor of Architectures Sr. No. Title "
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.tkcoawarana.org/",
+          "title": "Welcome :: Tatayasaheb Kore College of Architecture Warananagar",
+          "programmeScore": 10,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "kietwarana.ac.in Home About Us About TKCOA Vision, Mission & Quality Policies Chairman's Desk CEO Desk Principal's Desk Academic Bachelor of Architecture News Highlight Admission Elgibility Criteria Fees Structure Faculty Teaching Faculty Non Teaching Faculty Facilities Gallery Contact Us An Education System Empowering Lives Globally Admission Now Download B"
+        },
+        {
+          "url": "https://www.tkcoawarana.org/academic",
+          "title": "Welcome :: Tatayasaheb Kore College of Architecture Warananagar",
+          "programmeScore": 3,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "kietwarana.ac.in Home About Us About TKCOA Vision, Mission & Quality Policies Chairman's Desk CEO Desk Principal's Desk Academic Bachelor of Architecture News Highlight Admission Elgibility Criteria Fees Structure Faculty Teaching Faculty Non Teaching Faculty Facilities Gallery Contact Us Bachelor of Architecture Home Bachelor of Architectures Sr. No. Title "
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 26,
+      "id": "thakur-school-of-architecture-and-planning",
+      "name": "Thakur School of Architecture and Planning",
+      "aisheCode": "C-50312",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.tsapmumbai.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 2,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.tsapmumbai.in/",
+          "title": "Best architecture college in mumbai - TSAP Mumbai",
+          "programmeScore": 45,
+          "feeScore": 11,
+          "amountMatches": [],
+          "excerpt": "91 93216 56571 Click Here For Admission Enquiry A.Y.-2026-2027 Excellence in Education Careers Media &amp; News Enquiry Fees Structure for First year B.Arch A.Y. 2026-27 &nbsp;&nbsp;&nbsp;&nbsp; &#8741; &nbsp;&nbsp;&nbsp;&nbsp TSAP Admission Notification For B.Arch A.Y.2026-27 &nbsp;&nbsp;&nbsp;&nbsp; &#8741; &nbsp;&nbsp;&nbsp;&nbsp M.Arch_Admission Notifica"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.tsapmumbai.in/",
+          "title": "Best architecture college in mumbai - TSAP Mumbai",
+          "programmeScore": 45,
+          "feeScore": 11,
+          "amountMatches": [],
+          "excerpt": "91 93216 56571 Click Here For Admission Enquiry A.Y.-2026-2027 Excellence in Education Careers Media &amp; News Enquiry Fees Structure for First year B.Arch A.Y. 2026-27 &nbsp;&nbsp;&nbsp;&nbsp; &#8741; &nbsp;&nbsp;&nbsp;&nbsp TSAP Admission Notification For B.Arch A.Y.2026-27 &nbsp;&nbsp;&nbsp;&nbsp; &#8741; &nbsp;&nbsp;&nbsp;&nbsp M.Arch_Admission Notifica"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 27,
+      "id": "the-oxford-school-of-architecture",
+      "name": "The Oxford School of Architecture",
+      "aisheCode": "C-66474",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.theoxford.edu/architecture",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 2,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.theoxford.edu/",
+          "title": "The Oxford Educational Institutions",
+          "programmeScore": 24,
+          "feeScore": 1,
+          "amountMatches": [],
+          "excerpt": "ion Society About Oxford Group Vision & Mission Founder President's/Chariman's Message Institutions Admissions Medicine Programs Dental Programs Engineering Programs Physiotherapy Programs Architecture Programs Polytechnic Programs Nursing Programs Pharmacy Programs Science Programs Arts Programs Business Management Programs Hotel Management Programs Law Pro"
+        },
+        {
+          "url": "https://www.theoxford.edu/architecture/",
+          "title": "The Oxford School of Architecture",
+          "programmeScore": 16,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "on Founder's Message Chairman's Message Director's Message Principal's Message Design Chair's Message Governing Council Academic COURSES OFFERED ELIGIBILITY Faculty Affiliations School Rating Admission Admission Process Brochure NATA Examination 2022 NATA Brochure 2022 Activities Achievements Student Faculty Student Works Facilities LIBRARY INFRASTRUCTURE LA"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.theoxford.edu/",
+          "title": "The Oxford Educational Institutions",
+          "programmeScore": 24,
+          "feeScore": 1,
+          "amountMatches": [],
+          "excerpt": "ion Society About Oxford Group Vision & Mission Founder President's/Chariman's Message Institutions Admissions Medicine Programs Dental Programs Engineering Programs Physiotherapy Programs Architecture Programs Polytechnic Programs Nursing Programs Pharmacy Programs Science Programs Arts Programs Business Management Programs Hotel Management Programs Law Pro"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 28,
+      "id": "tulsiramji-gaikwad-patil-college-of-architecture",
+      "name": "Tulsiramji Gaikwad-Patil College of Architecture",
+      "aisheCode": "C-51862",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.tgpca.com/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 12,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.tgpca.com/courses",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/course",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/programmes",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/programs",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/academics",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.tgpca.com/courses",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/course",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/programmes",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/programs",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        },
+        {
+          "url": "https://www.tgpca.com/academics",
+          "title": "Tulsiramji Gaikwad-Patil College of Architecture",
+          "programmeScore": 9,
+          "feeScore": 4,
+          "amountMatches": [],
+          "excerpt": "Tulsiramji Gaikwad-Patil College of Architecture PAY ONLINE FEES Admission Enquiry 9850301558 DTE CODE: 4635 COA CODE: MH-58 &nbsp;&nbsp; Toggle navigation Home About Us About Management Principal Message Administration Vision & Mission B.Arch Diploma in Architecture Diploma in Interior Design Admission B.Arch Fees Structure 2025-26 Gallery NAAC PEER TEAM VI"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 29,
+      "id": "vaishnavi-school-of-architecture-and-planning",
+      "name": "Vaishnavi School of Architecture and Planning",
+      "aisheCode": "C-53394",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Telangana",
+      "officialWebsite": "https://www.vaishnavi.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 12,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.vaishnavi.ac.in/courses",
+          "title": "School of Planning and Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School of Planning and Architecture Vaishnavi School of Architecture and Planning Hyderabad Vijayawada"
+        },
+        {
+          "url": "https://www.vaishnavi.ac.in/course",
+          "title": "School of Planning and Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School of Planning and Architecture Vaishnavi School of Architecture and Planning Hyderabad Vijayawada"
+        },
+        {
+          "url": "https://www.vaishnavi.ac.in/programmes",
+          "title": "School of Planning and Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School of Planning and Architecture Vaishnavi School of Architecture and Planning Hyderabad Vijayawada"
+        },
+        {
+          "url": "https://www.vaishnavi.ac.in/programs",
+          "title": "School of Planning and Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School of Planning and Architecture Vaishnavi School of Architecture and Planning Hyderabad Vijayawada"
+        },
+        {
+          "url": "https://www.vaishnavi.ac.in/academics",
+          "title": "School of Planning and Architecture",
+          "programmeScore": 1,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "School of Planning and Architecture Vaishnavi School of Architecture and Planning Hyderabad Vijayawada"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 30,
+      "id": "vedavyasa-college-of-architecture",
+      "name": "Vedavyasa College of Architecture",
+      "aisheCode": "C-61887",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Kerala",
+      "officialWebsite": "https://www.vedavyasa.org/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 31,
+      "id": "wadiyar-centre-for-architecture",
+      "name": "Wadiyar Centre for Architecture",
+      "aisheCode": "C-53299",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.wcfa.ac.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 7,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://wcfa.ac.in/admissions/admission-checklist/",
+          "title": "Admission Checklist &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 29,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "re for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life on Campus Student Welfare Abou"
+        },
+        {
+          "url": "https://wcfa.ac.in/academic/programmes/",
+          "title": "Programmes &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 29,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "Programmes &#045; Wadiyar Centre for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life "
+        },
+        {
+          "url": "https://wcfa.ac.in/academic/",
+          "title": "Academics &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 29,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "Academics &#045; Wadiyar Centre for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life o"
+        },
+        {
+          "url": "https://wcfa.ac.in/admissions/",
+          "title": "Admissions &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 22,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "re for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life on Campus Student Welfare Abou"
+        },
+        {
+          "url": "https://wcfa.ac.in/",
+          "title": "Home &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 17,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "re for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life on Campus Student Welfare Abou"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://wcfa.ac.in/admissions/",
+          "title": "Admissions &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 22,
+          "feeScore": 8,
+          "amountMatches": [],
+          "excerpt": "re for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life on Campus Student Welfare Abou"
+        },
+        {
+          "url": "https://wcfa.ac.in/admissions/admission-checklist/",
+          "title": "Admission Checklist &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 29,
+          "feeScore": 7,
+          "amountMatches": [],
+          "excerpt": "re for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life on Campus Student Welfare Abou"
+        },
+        {
+          "url": "https://wcfa.ac.in/academic/programmes/",
+          "title": "Programmes &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 29,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "Programmes &#045; Wadiyar Centre for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life "
+        },
+        {
+          "url": "https://wcfa.ac.in/academic/",
+          "title": "Academics &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 29,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "Academics &#045; Wadiyar Centre for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life o"
+        },
+        {
+          "url": "https://wcfa.ac.in/",
+          "title": "Home &#045; Wadiyar Centre for Architecture",
+          "programmeScore": 17,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "re for Architecture Celebrating 10 years of Experiential learning Introducing Master’s in Sustainable Architecture Menu Academics Ethos Programmes Learning Events Student Works Admissions College Code Eligibility Criteria Admission Categories Admission Process Fee Structure Other Relevant Info Campus College Infrastructure Life on Campus Student Welfare Abou"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 32,
+      "id": "yashoda-college-of-architecture-satara",
+      "name": "Yashoda College of Architecture Satara",
+      "aisheCode": "C-52468",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Maharashtra",
+      "officialWebsite": "http://ycoa.org.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "placementsOrOutcomes",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 13,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.ycoa.org.in/admission",
+          "title": "Admission",
+          "programmeScore": 32,
+          "feeScore": 39,
+          "amountMatches": [
+            "₹ 24,545.50",
+            "₹ 4,091",
+            "₹ 0",
+            "₹ 79,168.50",
+            "₹ 16,337",
+            "₹ 75,500",
+            "₹ 80,500"
+          ],
+          "excerpt": "Admission +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Prasarak "
+        },
+        {
+          "url": "https://www.ycoa.org.in/",
+          "title": "Yashoda College of Architecture, Satara",
+          "programmeScore": 8,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Yashoda College of Architecture, Satara +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gall"
+        },
+        {
+          "url": "https://www.ycoa.org.in/",
+          "title": "Yashoda College of Architecture, Satara",
+          "programmeScore": 8,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Yashoda College of Architecture, Satara +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gall"
+        },
+        {
+          "url": "https://www.ycoa.org.in/courses",
+          "title": "Page not found",
+          "programmeScore": 7,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Page not found +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Pras"
+        },
+        {
+          "url": "https://www.ycoa.org.in/course",
+          "title": "Page not found",
+          "programmeScore": 7,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Page not found +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Pras"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://www.ycoa.org.in/admission",
+          "title": "Admission",
+          "programmeScore": 32,
+          "feeScore": 39,
+          "amountMatches": [
+            "₹ 24,545.50",
+            "₹ 4,091",
+            "₹ 0",
+            "₹ 79,168.50",
+            "₹ 16,337",
+            "₹ 75,500",
+            "₹ 80,500"
+          ],
+          "excerpt": "Admission +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Prasarak "
+        },
+        {
+          "url": "https://www.ycoa.org.in/courses",
+          "title": "Page not found",
+          "programmeScore": 7,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Page not found +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Pras"
+        },
+        {
+          "url": "https://www.ycoa.org.in/course",
+          "title": "Page not found",
+          "programmeScore": 7,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Page not found +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Pras"
+        },
+        {
+          "url": "https://www.ycoa.org.in/programmes",
+          "title": "Page not found",
+          "programmeScore": 7,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Page not found +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Pras"
+        },
+        {
+          "url": "https://www.ycoa.org.in/programs",
+          "title": "Page not found",
+          "programmeScore": 7,
+          "feeScore": 3,
+          "amountMatches": [],
+          "excerpt": "Page not found +91-9665550226 +91-9172220775 principalarch@yes.edu.in College Notices FRA Fee Structure NIRF Alumni Alumni Register Alumni Login Alumni List Alumni Achievements Registration Certificate Administrative Committees Financial Reports Affiliations & Approvals Annual Reports MOU Policies Audit Report Achievements Media Gallery Yashoda Shikshan Pras"
+        }
+      ],
+      "amountMatches": [
+        "₹ 24,545.50",
+        "₹ 4,091",
+        "₹ 0",
+        "₹ 79,168.50",
+        "₹ 16,337",
+        "₹ 75,500",
+        "₹ 80,500"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": true
+      }
+    },
+    {
+      "order": 33,
+      "id": "ccls-college-of-architecture-and-design",
+      "name": "CCLS College of Architecture and Design",
+      "aisheCode": "C-51042",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Haryana",
+      "officialWebsite": "https://www.cclsarch.in/",
+      "missingFields": [
+        "coursesOrProgrammes",
+        "admissionProcess",
+        "officialAdmissionsLink",
+        "officialFeeSource",
+        "scholarships",
+        "facilities",
+        "contactOrLocationDetails"
+      ],
+      "fetchStatus": "TypeError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 34,
+      "id": "aditya-academy-of-architecture-and-design",
+      "name": "Aditya Academy of Architecture and Design",
+      "aisheCode": "C-53295",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.aaad.in/",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships",
+        "placementsOrOutcomes"
+      ],
+      "fetchStatus": "TypeError",
+      "pagesFetched": 0,
+      "pagesTried": 12,
+      "programmePages": [],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": false,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 35,
+      "id": "aalim-muhammed-salegh-academy-of-architecture",
+      "name": "Aalim Muhammed Salegh Academy of Architecture",
+      "aisheCode": "C-59061",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://amsarch.ac.in/",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://amsarch.ac.in/",
+          "title": "Home - Aalim Muhammed Salegh Academy of Architecture",
+          "programmeScore": 15,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "l Preloader No Widget Added Please add some widget in Offcanvs Sidebar Shopping cart Home About Us Placements Admission Eligibility Criteria 2026 National Aptitude Test in Architecture Infrastructure Students Life Beyond Academics Consultancy Faculty Achievement Faculty Achievement Faculty Achievement: Design Patent Awarded Jun 11, 2026 Prof. Ar. Harini &#82"
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://amsarch.ac.in/",
+          "title": "Home - Aalim Muhammed Salegh Academy of Architecture",
+          "programmeScore": 15,
+          "feeScore": 5,
+          "amountMatches": [],
+          "excerpt": "l Preloader No Widget Added Please add some widget in Offcanvs Sidebar Shopping cart Home About Us Placements Admission Eligibility Criteria 2026 National Aptitude Test in Architecture Infrastructure Students Life Beyond Academics Consultancy Faculty Achievement Faculty Achievement Faculty Achievement: Design Patent Awarded Jun 11, 2026 Prof. Ar. Harini &#82"
+        }
+      ],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 36,
+      "id": "aurora-s-design-institute",
+      "name": "Aurora's Design Institute",
+      "aisheCode": "C-53316",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Telangana",
+      "officialWebsite": "https://www.adi.edu.in/",
+      "missingFields": [
+        "officialFeeSource",
+        "scholarships"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.adi.edu.in/",
+          "title": "Aurora's Design Institute | Hyderabad | Best Design Institute | Best M.Arch College in Hyderabad",
+          "programmeScore": 16,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "stitute | Best M.Arch College in Hyderabad &#xf106; Login Register Here Home About Us About College Principal’s Message Academic Council Governing Council Programmes Offered B.Arch Academics Academic Team Architecture Life@ADI Our Campus Library Material Museum Computer Lab Art Court Workshop & Labs Hostel & Transportation Sports Facilities Mentor Series Med"
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 37,
+      "id": "chadalawada-aruna-school-of-architecture",
+      "name": "Chadalawada Aruna School of Architecture",
+      "aisheCode": "C-75222",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.casatirupati.in/",
+      "missingFields": [
+        "officialFeeSource"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 1,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://www.casatirupati.in/",
+          "title": "CHADALAWADA ARUNA SCHOOL OF ARCHITECTURE",
+          "programmeScore": 5,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "cated at Chadalawada Nagar, Renigunta road, Tirupati, Tirupati District – 517506., is the only college offering B. Arch programmes in the rayalaseema region of Andhra Pradesh. The College is positioned amidst lush green vegetation and rolling landscape. The college campus is located in an environment which is ideally suited for the teaching learning process."
+        }
+      ],
+      "feePages": [],
+      "amountMatches": [],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": false,
+        "feeAmountDetected": false
+      }
+    },
+    {
+      "order": 38,
+      "id": "delhi-institute-of-architecture-and-planning",
+      "name": "Delhi Institute of Architecture and Planning",
+      "aisheCode": "C-56420",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Haryana",
+      "officialWebsite": "https://diap.in/",
+      "missingFields": [
+        "officialFeeSource"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 6,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://diap.in/courses/",
+          "title": "Courses &#8211; Diap",
+          "programmeScore": 44,
+          "feeScore": 11,
+          "amountMatches": [
+            "INR 1",
+            "INR 3",
+            "Rs. 3.0",
+            "Rs. 9.5",
+            "Rs 6.00",
+            "Rs. 30,000",
+            "Rs. 35,000",
+            "Rs. 5"
+          ],
+          "excerpt": "Courses &#8211; Diap Skip to content Diap Admission Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Co"
+        },
+        {
+          "url": "https://diap.in/courses/",
+          "title": "Courses &#8211; Diap",
+          "programmeScore": 44,
+          "feeScore": 11,
+          "amountMatches": [
+            "INR 1",
+            "INR 3",
+            "Rs. 3.0",
+            "Rs. 9.5",
+            "Rs 6.00",
+            "Rs. 30,000",
+            "Rs. 35,000",
+            "Rs. 5"
+          ],
+          "excerpt": "Courses &#8211; Diap Skip to content Diap Admission Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Co"
+        },
+        {
+          "url": "https://diap.in/courses/",
+          "title": "Courses &#8211; Diap",
+          "programmeScore": 44,
+          "feeScore": 11,
+          "amountMatches": [
+            "INR 1",
+            "INR 3",
+            "Rs. 3.0",
+            "Rs. 9.5",
+            "Rs 6.00",
+            "Rs. 30,000",
+            "Rs. 35,000",
+            "Rs. 5"
+          ],
+          "excerpt": "Courses &#8211; Diap Skip to content Diap Admission Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Co"
+        },
+        {
+          "url": "https://diap.in/",
+          "title": "Diap",
+          "programmeScore": 8,
+          "feeScore": 1,
+          "amountMatches": [],
+          "excerpt": "ssion Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Delhi Institute of Architecture and planning, Fa"
+        },
+        {
+          "url": "https://diap.in/admission-enquiry/",
+          "title": "Admission Enquiry &#8211; Diap",
+          "programmeScore": 3,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "ssion Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Admission Enquiry Admission Enquiry Full Name * "
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://diap.in/courses/",
+          "title": "Courses &#8211; Diap",
+          "programmeScore": 44,
+          "feeScore": 11,
+          "amountMatches": [
+            "INR 1",
+            "INR 3",
+            "Rs. 3.0",
+            "Rs. 9.5",
+            "Rs 6.00",
+            "Rs. 30,000",
+            "Rs. 35,000",
+            "Rs. 5"
+          ],
+          "excerpt": "Courses &#8211; Diap Skip to content Diap Admission Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Co"
+        },
+        {
+          "url": "https://diap.in/courses/",
+          "title": "Courses &#8211; Diap",
+          "programmeScore": 44,
+          "feeScore": 11,
+          "amountMatches": [
+            "INR 1",
+            "INR 3",
+            "Rs. 3.0",
+            "Rs. 9.5",
+            "Rs 6.00",
+            "Rs. 30,000",
+            "Rs. 35,000",
+            "Rs. 5"
+          ],
+          "excerpt": "Courses &#8211; Diap Skip to content Diap Admission Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Co"
+        },
+        {
+          "url": "https://diap.in/courses/",
+          "title": "Courses &#8211; Diap",
+          "programmeScore": 44,
+          "feeScore": 11,
+          "amountMatches": [
+            "INR 1",
+            "INR 3",
+            "Rs. 3.0",
+            "Rs. 9.5",
+            "Rs 6.00",
+            "Rs. 30,000",
+            "Rs. 35,000",
+            "Rs. 5"
+          ],
+          "excerpt": "Courses &#8211; Diap Skip to content Diap Admission Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Co"
+        },
+        {
+          "url": "https://diap.in/",
+          "title": "Diap",
+          "programmeScore": 8,
+          "feeScore": 1,
+          "amountMatches": [],
+          "excerpt": "ssion Enquiry 8851440031 Home About Us Chairman’s Message Co founder Message Vice Chairman’s Messages Principal Message Programme Courses Training &amp; Placement Faculty Core Faculty Visiting Faculty Facilities &#038; Infrastructure Labs Library Gallery Contact Contact Us Admission Enquiry X Admission Enquiry Delhi Institute of Architecture and planning, Fa"
+        }
+      ],
+      "amountMatches": [
+        "INR 1",
+        "INR 3",
+        "Rs. 3.0",
+        "Rs. 9.5",
+        "Rs 6.00",
+        "Rs. 30,000",
+        "Rs. 35,000",
+        "Rs. 5"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": true
+      }
+    },
+    {
+      "order": 39,
+      "id": "papni-school-of-architecture",
+      "name": "Papni School of Architecture",
+      "aisheCode": "C-69047",
+      "category": "COA Architecture Institution",
+      "type": "Architecture Institution",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://papniarch.ac.in/",
+      "missingFields": [
+        "officialFeeSource"
+      ],
+      "fetchStatus": "fetched",
+      "pagesFetched": 4,
+      "pagesTried": 12,
+      "programmePages": [
+        {
+          "url": "https://papniarch.ac.in/admission/",
+          "title": "B.Arch Admission 2026 - PISA - Papni School of Architecture",
+          "programmeScore": 52,
+          "feeScore": 17,
+          "amountMatches": [
+            "INR 2,00,000",
+            "INR 8,00,000",
+            "INR 1,00,000",
+            "INR 2,50,000",
+            "INR 6,00,000",
+            "INR 7,000",
+            "INR 1,60,000"
+          ],
+          "excerpt": " of Architecture Skip to content Press Release 2024 / Jun 27: Comprehensive Guide to B Arch (Bachelor of Architecture): Course Overview, Eligibility, Admission, Career Prospects &#038; More | 2023 / Jul 1: Papni School of Architecture &#8211; Best Architecture College in Tamil Nadu | 2023 / Jun 30: B.Arch Admission 2023 PH: 9363631530 | PH: 9363621530 | M: p"
+        },
+        {
+          "url": "https://papniarch.ac.in/",
+          "title": "Papni School of Architecture: Top Architecture College in Tamil Nadu | B.Arch Only College | TNEA 1530",
+          "programmeScore": 46,
+          "feeScore": 18,
+          "amountMatches": [
+            "INR 2,00,000",
+            "INR 8,00,000",
+            "INR 1,00,000",
+            "INR 2,50,000",
+            "INR 6,00,000",
+            "INR 7,000",
+            "INR 1,60,000"
+          ],
+          "excerpt": "lege | TNEA 1530 Skip to content Press Release 2024 / Jun 27: Comprehensive Guide to B Arch (Bachelor of Architecture): Course Overview, Eligibility, Admission, Career Prospects &#038; More | 2023 / Jul 1: Papni School of Architecture &#8211; Best Architecture College in Tamil Nadu | 2023 / Jun 30: B.Arch Admission 2023 PH: 9363631530 | PH: 9363621530 | M: p"
+        },
+        {
+          "url": "https://papniarch.ac.in/academics-pisa-papni-school-of-architecture/",
+          "title": "Academics - PISA - Papni School of Architecture | TNEA 1530",
+          "programmeScore": 39,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Academics - PISA - Papni School of Architecture | TNEA 1530 Skip to content Press Release 2024 / Jun 27: Comprehensive Guide to B Arch (Bachelor of Architecture): Course Overview, Eligibility, Admission, Career Prospects &#038; More | 2023 / Jul 1: Papni School of Architecture &#8211; Best Architecture College in Tamil Nadu | 2023 / Jun 30: B.Arch Admission "
+        },
+        {
+          "url": "https://papniarch.ac.in/academics-pisa-papni-school-of-architecture/",
+          "title": "Academics - PISA - Papni School of Architecture | TNEA 1530",
+          "programmeScore": 39,
+          "feeScore": 0,
+          "amountMatches": [],
+          "excerpt": "Academics - PISA - Papni School of Architecture | TNEA 1530 Skip to content Press Release 2024 / Jun 27: Comprehensive Guide to B Arch (Bachelor of Architecture): Course Overview, Eligibility, Admission, Career Prospects &#038; More | 2023 / Jul 1: Papni School of Architecture &#8211; Best Architecture College in Tamil Nadu | 2023 / Jun 30: B.Arch Admission "
+        }
+      ],
+      "feePages": [
+        {
+          "url": "https://papniarch.ac.in/",
+          "title": "Papni School of Architecture: Top Architecture College in Tamil Nadu | B.Arch Only College | TNEA 1530",
+          "programmeScore": 46,
+          "feeScore": 18,
+          "amountMatches": [
+            "INR 2,00,000",
+            "INR 8,00,000",
+            "INR 1,00,000",
+            "INR 2,50,000",
+            "INR 6,00,000",
+            "INR 7,000",
+            "INR 1,60,000"
+          ],
+          "excerpt": "lege | TNEA 1530 Skip to content Press Release 2024 / Jun 27: Comprehensive Guide to B Arch (Bachelor of Architecture): Course Overview, Eligibility, Admission, Career Prospects &#038; More | 2023 / Jul 1: Papni School of Architecture &#8211; Best Architecture College in Tamil Nadu | 2023 / Jun 30: B.Arch Admission 2023 PH: 9363631530 | PH: 9363621530 | M: p"
+        },
+        {
+          "url": "https://papniarch.ac.in/admission/",
+          "title": "B.Arch Admission 2026 - PISA - Papni School of Architecture",
+          "programmeScore": 52,
+          "feeScore": 17,
+          "amountMatches": [
+            "INR 2,00,000",
+            "INR 8,00,000",
+            "INR 1,00,000",
+            "INR 2,50,000",
+            "INR 6,00,000",
+            "INR 7,000",
+            "INR 1,60,000"
+          ],
+          "excerpt": " of Architecture Skip to content Press Release 2024 / Jun 27: Comprehensive Guide to B Arch (Bachelor of Architecture): Course Overview, Eligibility, Admission, Career Prospects &#038; More | 2023 / Jul 1: Papni School of Architecture &#8211; Best Architecture College in Tamil Nadu | 2023 / Jun 30: B.Arch Admission 2023 PH: 9363631530 | PH: 9363621530 | M: p"
+        }
+      ],
+      "amountMatches": [
+        "INR 2,00,000",
+        "INR 8,00,000",
+        "INR 1,00,000",
+        "INR 2,50,000",
+        "INR 6,00,000",
+        "INR 7,000",
+        "INR 1,60,000"
+      ],
+      "coverageFlags": {
+        "programmePageFound": true,
+        "feePageFound": true,
+        "feeAmountDetected": true
+      }
+    }
+  ]
+}

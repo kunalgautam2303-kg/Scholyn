@@ -1,0 +1,105 @@
+{
+  "status": "official-source-evidence-in-progress",
+  "courseId": "bsc-hons-nursing",
+  "courseName": "BSc (Hons) Nursing",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2026-08-11",
+  "candidateSource": "data/course-candidates.json",
+  "approvedCatalogue": "data/courses.json",
+  "publicationEligible": false,
+  "indexable": false,
+  "sourceAuthorities": [
+    {
+      "name": "AIIMS Examinations",
+      "sourceUrl": "https://www.aiimsexams.ac.in/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institution-examination-portal",
+      "verifiedClaim": "AIIMS Examinations is the official AIIMS New Delhi assessment, examination and registration portal and provides academic-course, key-date and notice entry points.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "The currently rendered portal does not provide enough static evidence in this review to publish BSc (Hons) Nursing eligibility, examination dates, result details, counselling steps or participating institutes."
+    },
+    {
+      "name": "Medical Counselling Committee",
+      "sourceUrl": "https://mcc.nic.in/ug-medical-counselling/",
+      "sourceLastUpdated": "2026-07-08",
+      "authorityType": "official-counselling-authority",
+      "verifiedClaim": "MCC's official undergraduate counselling portal includes B.Sc Nursing within current and archived seat-allotment notices for the counselling categories covered by those notices.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "This evidence does not establish that every BSc (Hons) Nursing institution in the internal candidate registry uses MCC, nor does it establish a current complete 2026 schedule, seat matrix or eligibility rule."
+    },
+    {
+      "name": "AIIMS New Delhi main portal",
+      "sourceUrl": "https://www.aiims.edu/index.php/en",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institution-portal",
+      "verifiedClaim": "The AIIMS New Delhi main portal identifies the institute and links to student, undergraduate and AIIMS Examinations services.",
+      "volatile": false,
+      "recheckBeforePublication": true,
+      "boundary": "The institute homepage alone is not sufficient evidence for course duration, intake, fees, eligibility or a multi-campus offering claim."
+    }
+  ],
+  "candidateEvidence": {
+    "institutionCount": 6,
+    "evidenceCount": 6,
+    "sourceUrlCount": 6,
+    "instituteOwnedSources": [
+      "https://aiimsbhopal.edu.in/",
+      "https://aiimsguwahati.ac.in/",
+      "https://www.aiimsjodhpur.edu.in/",
+      "https://www.aiims.edu/index.php/en",
+      "https://aiimspatna.edu.in/",
+      "https://www.aiimsraipur.edu.in/"
+    ],
+    "evidenceBoundary": "The generated candidate registry records explicit programme evidence from curated institution records. Every final offering, campus, admission-route and current-session claim must be rechecked from the applicable institute or admission notice before publication."
+  },
+  "verifiedRequiredFields": [
+    "admissionProcess: official examination and counselling authorities identified at context level",
+    "institutionsOffering: internal candidate evidence exists but remains publication-ineligible",
+    "primarySources: AIIMS Examinations, MCC and AIIMS institute-owned portals recorded",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "unverifiedRequiredFields": [
+    "courseOverview",
+    "eligibility",
+    "duration",
+    "curriculumOrSubjects",
+    "current entrance examination route and dates",
+    "current counselling process and schedule",
+    "officialFeeSource",
+    "approved intake or seat matrix",
+    "final institutionsOffering verification",
+    "careerOutcomes",
+    "salaryContext",
+    "futureScope",
+    "faqs",
+    "current Indian Nursing Council or applicable regulator source"
+  ],
+  "publicationBoundary": {
+    "publicCourseRecordCreated": false,
+    "publicPageCreated": false,
+    "sitemapEntryCreated": false,
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "eligibilityPublished": false,
+    "durationPublished": false,
+    "curriculumPublished": false,
+    "examDatesPublished": false,
+    "counsellingSchedulePublished": false,
+    "rule": "This pack records partial primary-source evidence only. BSc (Hons) Nursing must remain draft, non-indexable and absent from the approved public catalogue until every required field is complete and the protected build is green."
+  },
+  "qualityChecks": [
+    "only official government, counselling, regulator or institute-owned sources are accepted",
+    "no aggregator is used as examination, counselling, regulator or institution evidence",
+    "no fee, intake, seat, cut-off, ranking, placement, salary or outcome value is introduced",
+    "volatile 2026 examination and counselling facts require recheck before publication",
+    "the generated BSc (Hons) Nursing candidate remains draft and non-indexable",
+    "data/courses.json remains unchanged until the complete publication standard passes"
+  ]
+}

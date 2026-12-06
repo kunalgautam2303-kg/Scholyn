@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/applied-arts.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/design/applied-arts.json",
+    "targetRole": "design career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "applied-arts",
+    "name": "Applied Arts",
+    "icon": "🎨",
+    "description": "Fine arts, visual arts, illustration and applied creative careers.",
+    "file": "applied-arts.json"
+  },
+  "records": [
+    {
+      "id": "illustrator",
+      "name": "Illustrator",
+      "overview": "Illustrators create drawings and visual artwork for books, media, brands, products and digital platforms.",
+      "eligibility": "Class 12 followed by fine arts, applied arts, visual communication or design program.",
+      "futureScope": "Good scope in publishing, advertising, design studios, animation and independent practice.",
+      "skills": [
+        "Drawing",
+        "Composition",
+        "Digital illustration",
+        "Creative thinking"
+      ]
+    },
+    {
+      "id": "fine-artist",
+      "name": "Fine Artist",
+      "overview": "Fine artists create original works in painting, sculpture, mixed media and contemporary art practices.",
+      "eligibility": "Class 12 followed by BFA or relevant art training.",
+      "futureScope": "Scope in galleries, exhibitions, commissions, teaching, curation and independent art practice.",
+      "skills": [
+        "Art practice",
+        "Observation",
+        "Concept development",
+        "Portfolio building"
+      ]
+    },
+    {
+      "id": "art-director",
+      "name": "Art Director",
+      "overview": "Art directors guide the visual style of campaigns, films, publications, brands and creative productions.",
+      "eligibility": "Design, applied arts, visual communication or related creative degree with portfolio.",
+      "futureScope": "Strong scope in advertising, film, branding, publishing and digital media.",
+      "skills": [
+        "Visual strategy",
+        "Leadership",
+        "Brand design",
+        "Concept development"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Applied Arts",
+    "careers": [
+      {
+        "id": "illustrator",
+        "name": "Illustrator",
+        "overview": "Illustrators create drawings and visual artwork for books, media, brands, products and digital platforms.",
+        "eligibility": "Class 12 followed by fine arts, applied arts, visual communication or design program.",
+        "futureScope": "Good scope in publishing, advertising, design studios, animation and independent practice.",
+        "skills": [
+          "Drawing",
+          "Composition",
+          "Digital illustration",
+          "Creative thinking"
+        ]
+      },
+      {
+        "id": "fine-artist",
+        "name": "Fine Artist",
+        "overview": "Fine artists create original works in painting, sculpture, mixed media and contemporary art practices.",
+        "eligibility": "Class 12 followed by BFA or relevant art training.",
+        "futureScope": "Scope in galleries, exhibitions, commissions, teaching, curation and independent art practice.",
+        "skills": [
+          "Art practice",
+          "Observation",
+          "Concept development",
+          "Portfolio building"
+        ]
+      },
+      {
+        "id": "art-director",
+        "name": "Art Director",
+        "overview": "Art directors guide the visual style of campaigns, films, publications, brands and creative productions.",
+        "eligibility": "Design, applied arts, visual communication or related creative degree with portfolio.",
+        "futureScope": "Strong scope in advertising, film, branding, publishing and digital media.",
+        "skills": [
+          "Visual strategy",
+          "Leadership",
+          "Brand design",
+          "Concept development"
+        ]
+      }
+    ]
+  }
+}

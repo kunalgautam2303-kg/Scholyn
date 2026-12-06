@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #586174;
+  --line: #dfe4ec;
+  --surface: #ffffff;
+  --soft: #f5f7fb;
+  --accent: #2346d8;
+  --warning: #7a4b00;
+  --warning-bg: #fff7df;
+  --success: #176a45;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--soft); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid #7ea1ff; outline-offset: 3px; }
+.registry-header, .registry-footer { background: #10182b; color: #fff; }
+.registry-header__inner, .registry-footer__inner, .registry-shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+.registry-header__inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.registry-brand { color: #fff; font-size: 1.3rem; font-weight: 800; text-decoration: none; letter-spacing: .01em; }
+.registry-header nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.registry-header nav a { color: #dfe7ff; text-decoration: none; font-weight: 650; }
+.registry-shell { padding: 28px 0 56px; }
+.registry-breadcrumb { font-size: .92rem; color: var(--muted); margin-bottom: 18px; }
+.registry-breadcrumb a { color: inherit; }
+.registry-card, .registry-directory-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 36px rgba(23, 32, 51, .07); padding: clamp(22px, 4vw, 42px); }
+.registry-kickers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.registry-badge { display: inline-flex; align-items: center; border: 1px solid #cfd8f5; border-radius: 999px; background: #eef2ff; color: #243d9c; padding: 5px 10px; font-size: .8rem; font-weight: 750; }
+.registry-badge--curated { border-color: #b6dec9; background: #edf9f2; color: var(--success); }
+h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.035em; }
+h2 { margin-top: 0; font-size: 1.35rem; }
+.registry-lead { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; max-width: 78ch; }
+.registry-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 26px; }
+.registry-facts div { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fbfcff; }
+.registry-facts dt { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .055em; color: var(--muted); }
+.registry-facts dd { margin: 5px 0 0; font-weight: 680; overflow-wrap: anywhere; }
+.registry-section { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 24px; }
+.registry-notice { border-radius: 12px; padding: 16px 18px; background: var(--warning-bg); color: var(--warning); border: 1px solid #f0d899; }
+.registry-source-status { color: var(--muted); }
+.registry-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.registry-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; padding: 10px 16px; font-weight: 760; text-decoration: none; border: 1px solid var(--accent); }
+.registry-button--primary { background: var(--accent); color: #fff; }
+.registry-button--secondary { background: #fff; color: var(--accent); }
+.registry-pagination { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.registry-pagination a { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; font-weight: 700; }
+.registry-directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+.registry-directory-grid a, .registry-list a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-decoration: none; font-weight: 720; }
+.registry-directory-grid small, .registry-list small { display: block; color: var(--muted); font-weight: 500; margin-top: 3px; }
+.registry-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+.registry-page-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; }
+.registry-footer__inner { padding: 24px 0; color: #cdd7ef; font-size: .9rem; }
+@media (max-width: 680px) {
+  .registry-header__inner { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+  .registry-card, .registry-directory-card { padding: 20px; border-radius: 14px; }
+  .registry-pagination { flex-direction: column; }
+}

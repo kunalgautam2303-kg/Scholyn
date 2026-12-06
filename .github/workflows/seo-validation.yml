@@ -1,0 +1,42 @@
+name: Scholyn SEO Build Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scholyn-seo-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  seo-build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run canonical generation
+        run: npm run generate
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Validate generated SEO output
+        run: npm run seo:validate
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+
+      - name: Confirm this workflow is read-only
+        run: |
+          echo "SEO validation never commits generated files."
+          echo "Pull-request synchronization is handled only by sync-generated-output-pr.yml."
+          echo "main drift is handled only as a failing verification, never as a repair commit."

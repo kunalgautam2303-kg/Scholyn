@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/medical/gpat.json",
+    "targetRole": "medical exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "gpat",
+    "name": "GPAT",
+    "fullName": "Graduate Pharmacy Aptitude Test",
+    "authority": {
+      "name": "National Testing Agency",
+      "officialWebsite": "https://exams.nta.ac.in/GPAT/"
+    },
+    "category": "medicine",
+    "level": "Postgraduate pharmacy",
+    "scope": "national",
+    "examType": [
+      "medicine",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://exams.nta.ac.in/GPAT/",
+    "overview": "Graduate Pharmacy Aptitude Test (GPAT) is a Postgraduate pharmacy examination, admission or professional-selection route associated with Medicine & Healthcare. GPAT is a postgraduate pharmacy entrance route used for M.Pharm and allied pharmacy admissions at participating institutions. The recorded outcomes include M.Pharm programs and Postgraduate pharmacy specializations. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Candidates generally need a B.Pharm degree or equivalent pharmacy qualification and must satisfy the latest official eligibility rules.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Pharmaceutics",
+      "Pharmaceutical chemistry",
+      "Pharmacology",
+      "Pharmacognosy",
+      "Pharmaceutical analysis",
+      "Biochemistry and microbiology"
+    ],
+    "examPattern": "The exam pattern is notified by the conducting authority and generally assesses core pharmacy knowledge through objective questions.",
+    "admissionOptions": [
+      "M.Pharm programs",
+      "Postgraduate pharmacy specializations",
+      "Pharmaceutical research and industry pathways",
+      "Participating pharmacy college admissions"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Pharmacy colleges",
+      "Participating universities",
+      "Postgraduate pharmacy programs"
+    ],
+    "relatedCareers": [],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates generally need a B.Pharm degree or equivalent pharmacy qualification and must satisfy the latest official eligibility rules.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current GPAT notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for GPAT, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for GPAT are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the GPAT route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official GPAT notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "GPAT examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Pharmaceutics",
+          "note": "See the current official GPAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Pharmaceutical chemistry",
+          "note": "See the current official GPAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Pharmacology",
+          "note": "See the current official GPAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Pharmacognosy",
+          "note": "See the current official GPAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Pharmaceutical analysis",
+          "note": "See the current official GPAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Biochemistry and microbiology",
+          "note": "See the current official GPAT pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The exam pattern is notified by the conducting authority and generally assesses core pharmacy knowledge through objective questions.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for GPAT to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Pharmaceutics",
+        "topics": [
+          "Use the current official GPAT syllabus for the exact topics under Pharmaceutics."
+        ],
+        "officialSyllabusSourceRef": "official-gpat"
+      },
+      {
+        "subject": "Pharmaceutical chemistry",
+        "topics": [
+          "Use the current official GPAT syllabus for the exact topics under Pharmaceutical chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-gpat"
+      },
+      {
+        "subject": "Pharmacology",
+        "topics": [
+          "Use the current official GPAT syllabus for the exact topics under Pharmacology."
+        ],
+        "officialSyllabusSourceRef": "official-gpat"
+      },
+      {
+        "subject": "Pharmacognosy",
+        "topics": [
+          "Use the current official GPAT syllabus for the exact topics under Pharmacognosy."
+        ],
+        "officialSyllabusSourceRef": "official-gpat"
+      },
+      {
+        "subject": "Pharmaceutical analysis",
+        "topics": [
+          "Use the current official GPAT syllabus for the exact topics under Pharmaceutical analysis."
+        ],
+        "officialSyllabusSourceRef": "official-gpat"
+      },
+      {
+        "subject": "Biochemistry and microbiology",
+        "topics": [
+          "Use the current official GPAT syllabus for the exact topics under Biochemistry and microbiology."
+        ],
+        "officialSyllabusSourceRef": "official-gpat"
+      }
+    ],
+    "selectionProcess": [
+      "GPAT application and eligibility verification through the official process.",
+      "GPAT assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "M.Pharm programs",
+        "Postgraduate pharmacy specializations",
+        "Pharmaceutical research and industry pathways",
+        "Participating pharmacy college admissions"
+      ],
+      "institutionsOrServices": [
+        "Pharmacy colleges",
+        "Participating universities",
+        "Postgraduate pharmacy programs"
+      ],
+      "nextStepAfterResult": "After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in GPAT depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed GPAT mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated GPAT pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official GPAT website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AIAPGET",
+      "AIIMS B.Sc Nursing",
+      "AIIMS Exams",
+      "AIIMS M.Sc Nursing",
+      "DNB PDCET",
+      "FMGE"
+    ],
+    "sources": [
+      {
+        "id": "official-gpat",
+        "label": "Official GPAT page",
+        "name": "Official GPAT page",
+        "url": "https://exams.nta.ac.in/GPAT/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for GPAT; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "gpat-purpose",
+        "question": "What is GPAT used for?",
+        "answer": "Graduate Pharmacy Aptitude Test (GPAT) is a Postgraduate pharmacy examination, admission or professional-selection route associated with Medicine & Healthcare. GPAT is a postgraduate pharmacy entrance route used for M.Pharm and allied pharmacy admissions at participating institutions. The recorded outcomes include M.Pharm programs and Postgraduate pharmacy specializations. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-authority",
+        "question": "Who conducts or governs GPAT?",
+        "answer": "National Testing Agency is the official authority recorded for GPAT. Use https://exams.nta.ac.in/GPAT/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-eligibility",
+        "question": "Who is eligible for GPAT?",
+        "answer": "Candidates generally need a B.Pharm degree or equivalent pharmacy qualification and must satisfy the latest official eligibility rules. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-subjects",
+        "question": "Which subjects are required for GPAT?",
+        "answer": "No universal subject list is published in this stable profile because GPAT subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-age-attempts",
+        "question": "Is there an age limit or attempt limit for GPAT?",
+        "answer": "Check the current GPAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for GPAT, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-mode",
+        "question": "What is the mode of GPAT?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-pattern",
+        "question": "What is the exam pattern of GPAT?",
+        "answer": "The exam pattern is notified by the conducting authority and generally assesses core pharmacy knowledge through objective questions. The assessment or selection stages recorded here are GPAT examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-syllabus",
+        "question": "What is the syllabus for GPAT?",
+        "answer": "The stable syllabus framework currently records Pharmaceutics, Pharmaceutical chemistry, Pharmacology, Pharmacognosy, Pharmaceutical analysis. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-negative-marking",
+        "question": "Does GPAT have negative marking?",
+        "answer": "The exam pattern is notified by the conducting authority and generally assesses core pharmacy knowledge through objective questions. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-selection",
+        "question": "What happens after the GPAT exam or assessment?",
+        "answer": "GPAT application and eligibility verification through the official process. GPAT assessment according to the official pattern. Download admit card and follow exam-day instructions. After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-outcomes",
+        "question": "Which courses, posts or outcomes are available through GPAT?",
+        "answer": "M.Pharm programs; Postgraduate pharmacy specializations; Pharmaceutical research and industry pathways; Participating pharmacy college admissions Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-accepted-by",
+        "question": "Which institutions or services accept GPAT?",
+        "answer": "Pharmacy colleges, Participating universities, Postgraduate pharmacy programs are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-preparation",
+        "question": "How should I prepare for GPAT?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-after-result",
+        "question": "What should I do after the GPAT result?",
+        "answer": "After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-alternatives",
+        "question": "What are alternatives or related exams to GPAT?",
+        "answer": "Related exams in the same broad category include AIAPGET, AIIMS B.Sc Nursing, AIIMS Exams, AIIMS M.Sc Nursing, DNB PDCET.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-application-process",
+        "question": "How do I apply for GPAT?",
+        "answer": "The recorded application route for GPAT is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-application-documents",
+        "question": "Which documents are required for the GPAT application?",
+        "answer": "The exact document and upload-specification list for GPAT belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://exams.nta.ac.in/GPAT/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-application-correction",
+        "question": "Can I correct my GPAT application after submitting it?",
+        "answer": "A correction facility for GPAT, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://exams.nta.ac.in/GPAT/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-result-score-rank",
+        "question": "How are the GPAT result, score or rank used?",
+        "answer": "After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-counselling",
+        "question": "Is counselling or another selection stage required after GPAT?",
+        "answer": "After the GPAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-exam-day",
+        "question": "What should I carry on the GPAT exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for GPAT are current-cycle rules. Follow the current admit card and official exam-day instructions at https://exams.nta.ac.in/GPAT/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-dates-fees",
+        "question": "Where should I check the latest GPAT dates and fees?",
+        "answer": "Use https://exams.nta.ac.in/GPAT/ for the latest GPAT notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-eligibility-check",
+        "question": "How can I confirm that I am eligible for GPAT?",
+        "answer": "Candidates generally need a B.Pharm degree or equivalent pharmacy qualification and must satisfy the latest official eligibility rules. Check the current GPAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for GPAT, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-language-calculator",
+        "question": "Which languages and calculator rules apply to GPAT?",
+        "answer": "Language availability is not treated as universal in the stable GPAT profile. Follow the current official exam-day instructions for GPAT to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      },
+      {
+        "id": "gpat-preparation-resources",
+        "question": "Which official preparation resources should I use for GPAT?",
+        "answer": "For GPAT, the stable profile recommends: Check the official GPAT website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-gpat"
+        ]
+      }
+    ],
+    "metaDescription": "GPAT: Graduate Pharmacy Aptitude Test (GPAT) is a Postgraduate pharmacy examination, admission or professional-selection route associated with Medicine &...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 11,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

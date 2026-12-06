@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/defense.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/defense.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "defense",
+    "name": "Defense",
+    "icon": "🛡️",
+    "description": "Army, Navy, Air Force, defence services and national security careers.",
+    "file": "defense.json"
+  },
+  "records": [
+    {
+      "id": "army-officer",
+      "name": "Army Officer",
+      "overview": "Army officers lead soldiers, manage operations and serve in national defence through combat, technical and administrative roles.",
+      "eligibility": "NDA after Class 12 or CDS/technical entry after graduation as per official criteria.",
+      "futureScope": "Leadership role with opportunities in operations, strategy, training and specialised defence services.",
+      "skills": [
+        "Leadership",
+        "Discipline",
+        "Physical fitness",
+        "Decision making"
+      ],
+      "entranceExams": [
+        "NDA",
+        "CDS"
+      ]
+    },
+    {
+      "id": "naval-officer",
+      "name": "Naval Officer",
+      "overview": "Naval officers serve in maritime defence, ships, submarines, aviation, engineering and logistics branches.",
+      "eligibility": "NDA, CDS or technical entries depending on education and branch.",
+      "futureScope": "Scope in defence leadership, maritime security, technical operations and command roles.",
+      "skills": [
+        "Navigation",
+        "Leadership",
+        "Engineering awareness",
+        "Teamwork"
+      ]
+    },
+    {
+      "id": "air-force-officer",
+      "name": "Air Force Officer",
+      "overview": "Air Force officers serve in flying, technical and ground duty branches supporting air defence and aviation operations.",
+      "eligibility": "NDA, AFCAT, CDS or technical entries as per branch requirements.",
+      "futureScope": "Scope in aviation, operations, engineering, administration and defence technology.",
+      "skills": [
+        "Aviation aptitude",
+        "Discipline",
+        "Technical knowledge",
+        "Pressure handling"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Defense",
+    "careers": [
+      {
+        "id": "army-officer",
+        "name": "Army Officer",
+        "overview": "Army officers lead soldiers, manage operations and serve in national defence through combat, technical and administrative roles.",
+        "eligibility": "NDA after Class 12 or CDS/technical entry after graduation as per official criteria.",
+        "futureScope": "Leadership role with opportunities in operations, strategy, training and specialised defence services.",
+        "skills": [
+          "Leadership",
+          "Discipline",
+          "Physical fitness",
+          "Decision making"
+        ],
+        "entranceExams": [
+          "NDA",
+          "CDS"
+        ]
+      },
+      {
+        "id": "naval-officer",
+        "name": "Naval Officer",
+        "overview": "Naval officers serve in maritime defence, ships, submarines, aviation, engineering and logistics branches.",
+        "eligibility": "NDA, CDS or technical entries depending on education and branch.",
+        "futureScope": "Scope in defence leadership, maritime security, technical operations and command roles.",
+        "skills": [
+          "Navigation",
+          "Leadership",
+          "Engineering awareness",
+          "Teamwork"
+        ]
+      },
+      {
+        "id": "air-force-officer",
+        "name": "Air Force Officer",
+        "overview": "Air Force officers serve in flying, technical and ground duty branches supporting air defence and aviation operations.",
+        "eligibility": "NDA, AFCAT, CDS or technical entries as per branch requirements.",
+        "futureScope": "Scope in aviation, operations, engineering, administration and defence technology.",
+        "skills": [
+          "Aviation aptitude",
+          "Discipline",
+          "Technical knowledge",
+          "Pressure handling"
+        ]
+      }
+    ]
+  }
+}

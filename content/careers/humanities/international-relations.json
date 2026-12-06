@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/international-relations.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/international-relations.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "international-relations",
+    "name": "International Relations",
+    "icon": "🌐",
+    "description": "Diplomacy, global policy, international affairs and development careers.",
+    "file": "international-relations.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

@@ -1,0 +1,38 @@
+name: Weekly Search and AI discovery audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-discovery-weekly
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build and validate discovery system
+        run: npm run build
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+
+      - name: Upload weekly operating reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: scholyn-search-discovery-${{ github.run_id }}
+          path: .seo/
+          if-no-files-found: error
+          retention-days: 30

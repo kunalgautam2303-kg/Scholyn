@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 4,
+  "status": "approved",
+  "scope": "Phase 1 national government/public institution coverage",
+  "snapshotIdentityCount": 71841,
+  "categories": {
+    "universities": 1420,
+    "colleges": 53615,
+    "standalone": 16806
+  },
+  "mergePrecedence": [
+    "reviewed institution-owned and official-authority enrichment",
+    "curated Scholyn canonical institution record",
+    "professional-regulator or official directory identity record",
+    "AISHE registry-only identity record"
+  ],
+  "sorting": [
+    "normalized institution name",
+    "state or union territory",
+    "institution category",
+    "AISHE code"
+  ],
+  "identityRules": {
+    "sourceRegistryRetainedForEnrichment": true,
+    "curatedIdentityNeverOverwritten": true,
+    "emptyRegistryValuesNeverEraseCuratedValues": true,
+    "exactAisheCodeMatchPreferred": true,
+    "exactNormalizedNameAndStateFallback": true,
+    "duplicateCanonicalPagesDisallowed": true
+  },
+  "publicationRules": {
+    "governmentPublicInstitutionsOnly": true,
+    "privateUniversitiesExcluded": true,
+    "privateCollegesExcluded": true,
+    "privateUniversityEntranceTestsExcluded": true,
+    "sourceRegistryRetainedForEnrichment": true,
+    "requiredPublicSections": [
+      "institution identity"
+    ],
+    "missingOptionalFieldsRemainBlank": true,
+    "verifiedCuratedPageReceivesCanonicalPrecedence": true,
+    "aisheListedWebsiteIsCandidateOnly": true,
+    "blockedOrInvalidWebsiteValuesAreNeverLinked": true,
+    "unsupportedIntakeSeatsFeesCutoffsRankingsPlacementsSalariesOutcomes": "leave blank until data is available"
+  },
+  "deployment": {
+    "generatedAtBuildTime": true,
+    "generatedFilesCommittedToGit": false,
+    "staticEntityPages": true,
+    "cleanUrls": true,
+    "sitemapShardMaximumUrls": 25000,
+    "sourceRegistryIdentityCount": 71841,
+    "requiredEntityPageCountMode": "government-public-filtered-source-identities"
+  }
+}

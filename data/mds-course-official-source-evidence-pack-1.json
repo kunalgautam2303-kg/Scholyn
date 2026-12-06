@@ -1,0 +1,116 @@
+{
+  "status": "official-source-evidence-in-progress",
+  "courseId": "mds",
+  "courseName": "MDS",
+  "reviewedAt": "2026-07-11",
+  "nextReviewAt": "2026-08-11",
+  "candidateSource": "data/course-candidates.json",
+  "approvedCatalogue": "data/courses.json",
+  "publicationEligible": false,
+  "indexable": false,
+  "sourceAuthorities": [
+    {
+      "name": "National Board of Examinations in Medical Sciences — NEET-MDS",
+      "sourceUrl": "https://natboard.edu.in/viewnbeexam?exam=neetmds",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-examination-authority",
+      "verifiedClaim": "NBEMS identifies NEET-MDS as the eligibility-cum-ranking entrance examination for MDS admissions within its stated scope and provides a 2026 information-bulletin entry point.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "The same official page identifies exclusions from centralised NEET-MDS admissions, including AIIMS New Delhi. The route must not be generalised to every institution in Scholyn's AIIMS-derived candidate set."
+    },
+    {
+      "name": "Medical Counselling Committee — MDS Counselling",
+      "sourceUrl": "https://mcc.nic.in/mds-counselling/",
+      "sourceLastUpdated": "2026-07-08",
+      "authorityType": "official-counselling-authority",
+      "verifiedClaim": "MCC publishes an official MDS counselling service for the postgraduate dental seats within its stated counselling scope.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "The currently displayed cycle is 2025. No 2026 schedule, seat matrix, participating-institute claim or category-specific allotment detail is copied into Scholyn."
+    },
+    {
+      "name": "National Dental Commission",
+      "sourceUrl": "https://dciindia.gov.in/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-dental-regulator",
+      "verifiedClaim": "The official dental regulator portal provides Acts, rules, regulations and downloadable regulatory resources.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "A current applicable MDS regulation, speciality structure, institution recognition and intake source must be selected and verified before publication."
+    },
+    {
+      "name": "AIIMS Examinations",
+      "sourceUrl": "https://www.aiimsexams.ac.in/",
+      "sourceLastUpdated": "2026-07-11",
+      "authorityType": "official-institution-examination-portal",
+      "verifiedClaim": "AIIMS Examinations is the official AIIMS assessment, examination and registration portal.",
+      "volatile": true,
+      "recheckBeforePublication": true,
+      "boundary": "No current MDS-specific AIIMS admission route, examination notice or institute list was sufficiently verified in this review."
+    }
+  ],
+  "candidateEvidence": {
+    "institutionCount": 5,
+    "evidenceCount": 5,
+    "sourceUrlCount": 5,
+    "instituteOwnedSources": [
+      "https://aiimsbhopal.edu.in/",
+      "https://aiimsguwahati.ac.in/",
+      "https://www.aiimsjodhpur.edu.in/",
+      "https://aiimspatna.edu.in/",
+      "https://www.aiimsraipur.edu.in/"
+    ],
+    "evidenceBoundary": "Candidate evidence comes from explicit programme fields in curated AIIMS records. Every MDS speciality, current offering and admission route must be rechecked from institute-specific current notices before publication."
+  },
+  "partiallyVerifiedFields": [
+    "entranceExams: national NEET-MDS authority and scope boundary identified",
+    "admissionProcess: MCC MDS counselling authority context identified",
+    "institutionsOffering: internal candidate evidence exists but remains publication-ineligible",
+    "primarySources",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "unverifiedRequiredFields": [
+    "courseOverview and speciality structure",
+    "eligibility for the applicable admission route",
+    "duration",
+    "curriculumOrSubjects",
+    "current AIIMS-specific admission route",
+    "current 2026 examination and counselling schedule",
+    "officialFeeSource",
+    "approved intake or seat matrix",
+    "final institutionsOffering verification",
+    "careerOutcomes",
+    "salaryContext",
+    "futureScope",
+    "faqs",
+    "current applicable MDS regulation and recognition source"
+  ],
+  "publicationBoundary": {
+    "publicCourseRecordCreated": false,
+    "publicPageCreated": false,
+    "sitemapEntryCreated": false,
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "eligibilityPublished": false,
+    "durationPublished": false,
+    "curriculumPublished": false,
+    "examDatesPublished": false,
+    "counsellingSchedulePublished": false,
+    "specialitiesPublished": false,
+    "rule": "This pack records partial primary-source authority context only. MDS must remain draft, non-indexable and absent from the approved public catalogue until the degree family is clearly structured and every required field is verified."
+  },
+  "qualityChecks": [
+    "only official examination, counselling, regulator and institute-owned sources are accepted",
+    "NEET-MDS and MCC scope is not generalised to excluded or separately administered institutions",
+    "no aggregator is used as examination, counselling, regulator or institution evidence",
+    "no fee, intake, seat, cut-off, ranking, placement, salary or outcome value is introduced",
+    "the generated MDS candidate remains draft and non-indexable",
+    "data/courses.json remains unchanged until the complete publication standard passes"
+  ]
+}

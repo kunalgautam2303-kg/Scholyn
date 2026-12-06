@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/cabin-crew.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/cabin-crew.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 3
+  },
+  "domain": {
+    "id": "cabin-crew",
+    "name": "Cabin Crew",
+    "icon": "🛫",
+    "description": "Airline hospitality, passenger service and in-flight safety careers.",
+    "file": "cabin-crew.json"
+  },
+  "records": [
+    {
+      "id": "cabin-crew-member",
+      "name": "Cabin Crew Member",
+      "overview": "Cabin crew members ensure passenger safety, comfort and service quality during flights.",
+      "eligibility": "Class 12, communication skills, grooming standards, medical fitness and airline selection process.",
+      "futureScope": "Scope in domestic and international airlines, premium service and airline training.",
+      "skills": [
+        "Communication",
+        "Customer service",
+        "Safety awareness",
+        "Presence of mind"
+      ]
+    },
+    {
+      "id": "flight-purser",
+      "name": "Flight Purser",
+      "overview": "Flight pursers supervise cabin crew operations, service delivery and passenger experience on flights.",
+      "eligibility": "Cabin crew experience with airline training and internal promotion.",
+      "futureScope": "Progression into senior crew, training, service quality and airline operations.",
+      "skills": [
+        "Leadership",
+        "Service management",
+        "Conflict handling",
+        "Safety compliance"
+      ]
+    },
+    {
+      "id": "airline-ground-staff",
+      "name": "Airline Ground Staff",
+      "overview": "Ground staff support check-in, boarding, baggage, customer service and airport passenger operations.",
+      "eligibility": "Class 12 or graduation with aviation/hospitality/customer-service training preferred.",
+      "futureScope": "Scope in airports, airlines, ground handling agencies and aviation services.",
+      "skills": [
+        "Customer handling",
+        "Coordination",
+        "Documentation",
+        "Airport operations"
+      ]
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Cabin Crew",
+    "careers": [
+      {
+        "id": "cabin-crew-member",
+        "name": "Cabin Crew Member",
+        "overview": "Cabin crew members ensure passenger safety, comfort and service quality during flights.",
+        "eligibility": "Class 12, communication skills, grooming standards, medical fitness and airline selection process.",
+        "futureScope": "Scope in domestic and international airlines, premium service and airline training.",
+        "skills": [
+          "Communication",
+          "Customer service",
+          "Safety awareness",
+          "Presence of mind"
+        ]
+      },
+      {
+        "id": "flight-purser",
+        "name": "Flight Purser",
+        "overview": "Flight pursers supervise cabin crew operations, service delivery and passenger experience on flights.",
+        "eligibility": "Cabin crew experience with airline training and internal promotion.",
+        "futureScope": "Progression into senior crew, training, service quality and airline operations.",
+        "skills": [
+          "Leadership",
+          "Service management",
+          "Conflict handling",
+          "Safety compliance"
+        ]
+      },
+      {
+        "id": "airline-ground-staff",
+        "name": "Airline Ground Staff",
+        "overview": "Ground staff support check-in, boarding, baggage, customer service and airport passenger operations.",
+        "eligibility": "Class 12 or graduation with aviation/hospitality/customer-service training preferred.",
+        "futureScope": "Scope in airports, airlines, ground handling agencies and aviation services.",
+        "skills": [
+          "Customer handling",
+          "Coordination",
+          "Documentation",
+          "Airport operations"
+        ]
+      }
+    ]
+  }
+}

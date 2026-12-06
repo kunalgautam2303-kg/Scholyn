@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "applicationJourney",
+    "targetPath": "content/study-abroad/programmes/application-journey.json",
+    "targetRole": "application journey records",
+    "sourceAvailable": true,
+    "recordCount": 12
+  },
+  "records": [
+    "Determine career and course direction",
+    "Choose target countries",
+    "Check eligibility and test needs",
+    "Prepare for English or academic tests",
+    "Shortlist universities and programs",
+    "Calculate finances and source scholarships",
+    "Prepare SOP, LOR, CV, portfolio and transcripts",
+    "Submit applications through official routes",
+    "Track decisions, offers and deposits",
+    "Complete visa requirements from government sources",
+    "Arrange accommodation, insurance and travel",
+    "Complete pre-departure and arrival registration"
+  ]
+}

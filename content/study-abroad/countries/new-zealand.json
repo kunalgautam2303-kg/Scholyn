@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "country profile",
+    "targetPath": "content/study-abroad/countries/new-zealand.json",
+    "targetRole": "country profile",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "country": {
+    "id": "new-zealand",
+    "slug": "new-zealand",
+    "name": "New Zealand",
+    "shortName": "New Zealand",
+    "flagCode": "NZ",
+    "capital": "Wellington",
+    "currency": "NZD",
+    "languages": [
+      "English",
+      "Maori"
+    ],
+    "timeDifferenceFromIndia": "New Zealand is generally 6.5 to 7.5 hours ahead of India, depending on daylight saving.",
+    "climate": "Temperate maritime climate with regional differences between North and South Island.",
+    "majorStudentCities": [
+      "Auckland",
+      "Wellington",
+      "Christchurch",
+      "Dunedin",
+      "Hamilton",
+      "Palmerston North"
+    ],
+    "overview": "A smaller destination with universities, institutes and an official Study with New Zealand discovery portal.",
+    "whyStudy": [
+      "Official course and provider discovery",
+      "Smaller class and campus settings in many programs",
+      "Outdoor and student-life appeal",
+      "Clear immigration source routes"
+    ],
+    "rightForYou": [
+      "You prefer a smaller English-speaking destination.",
+      "You are comparing applied, health, business, agriculture or technology pathways.",
+      "You value safety, lifestyle and campus community."
+    ],
+    "cautions": [
+      "Program choice is smaller than the USA or UK.",
+      "Travel distance from India is significant.",
+      "Visa and post-study settings must be verified through Immigration New Zealand."
+    ],
+    "educationSystem": {
+      "afterClass12": [
+        "Bachelor's degree",
+        "Diploma",
+        "Foundation",
+        "Certificate pathway"
+      ],
+      "afterGraduation": [
+        "Master's degree",
+        "Graduate diploma",
+        "Postgraduate diploma"
+      ],
+      "research": [
+        "Master by research",
+        "PhD"
+      ],
+      "notes": [
+        "New Zealand Qualifications Framework levels help compare credentials.",
+        "University and polytechnic pathways can differ.",
+        "Course-specific prerequisites matter."
+      ]
+    },
+    "intakes": [
+      {
+        "name": "Semester 1",
+        "typicalMonths": "February to March",
+        "status": "major"
+      },
+      {
+        "name": "Semester 2",
+        "typicalMonths": "July",
+        "status": "secondary"
+      },
+      {
+        "name": "Rolling",
+        "typicalMonths": "Provider-specific",
+        "status": "limited"
+      }
+    ],
+    "popularFields": [
+      "Business",
+      "IT",
+      "Agriculture",
+      "Environmental Science",
+      "Hospitality",
+      "Health",
+      "Engineering"
+    ],
+    "costProfile": {
+      "annualTuitionPlanningRange": "Confirm exact tuition on provider program pages.",
+      "monthlyLivingPlanningRange": "City and accommodation type drive the estimate.",
+      "planningEstimate": true
+    },
+    "visa": {
+      "name": "Student visa",
+      "sourceIds": [
+        "new-zealand-study-visa",
+        "new-zealand-student-fund-requirements",
+        "new-zealand-fees-processing-times",
+        "study-new-zealand"
+      ],
+      "sourceLimitedNotice": "Visa, offer-of-place, financial and work rules must be verified on Immigration New Zealand."
+    },
+    "work": {
+      "duringStudy": "Verify student visa work conditions from Immigration New Zealand.",
+      "afterGraduation": "Verify post-study work visa conditions by qualification and provider.",
+      "sourceIds": [
+        "new-zealand-study-visa"
+      ]
+    },
+    "sourceIds": [
+      "study-new-zealand",
+      "new-zealand-study-visa",
+      "new-zealand-student-fund-requirements",
+      "new-zealand-fees-processing-times"
+    ],
+    "planningDefaults": {
+      "annualTuitionInr": 1900000,
+      "monthlyLivingInr": 100000,
+      "visaInsuranceTravelInr": 420000
+    },
+    "studentQueryMap": [
+      "Can I study in New Zealand after Class 12, graduation or work experience?",
+      "Which course, institution type, city and intake fit my profile?",
+      "Which intake should I target and when should I start?",
+      "Do I need IELTS, TOEFL, PTE, Duolingo, SAT, GRE, GMAT, local language or portfolio evidence?",
+      "How much money should my family plan before applications and visa?",
+      "How do scholarships, bursaries, assistantships, waivers or funding routes work in New Zealand?",
+      "What documents are needed for admission, scholarship and visa stages?",
+      "What official visa or residence documents do I need for New Zealand?",
+      "Can I work while studying, do internships or stay after graduation?",
+      "How should parents or sponsors verify safety, housing, cost and official credibility?"
+    ],
+    "studyLevelGuidance": [
+      {
+        "title": "After Class 12",
+        "items": [
+          "Bachelor degree",
+          "Diploma or certificate",
+          "Foundation or pathway program",
+          "Applied or polytechnic route where it fits the career plan"
+        ]
+      },
+      {
+        "title": "After graduation",
+        "items": [
+          "Master degree",
+          "MBA or professional master",
+          "Graduate diploma",
+          "Research master or PhD"
+        ]
+      },
+      {
+        "title": "Research or PhD",
+        "items": [
+          "Start with research area, faculty or supervisor fit and funding model.",
+          "Prepare academic CV, research statement, writing sample and strong recommendations where required.",
+          "Check whether funding comes from the department, project, scholarship, supervisor or self-funded route.",
+          "Verify lab, ethics, licensing, fieldwork and language requirements before applying."
+        ]
+      },
+      {
+        "title": "Pathways and professional courses",
+        "items": [
+          "Pathway and diploma routes should be checked for NZQF level, provider status, progression and post-study implications.",
+          "For medicine, nursing, law, psychology, architecture, education and other regulated fields, check licensing before choosing a course.",
+          "Compare direct entry, pathway, diploma and transfer routes by final degree outcome and total cost.",
+          "Do not assume a pathway guarantees progression unless the official contract and conditions say so."
+        ]
+      }
+    ],
+    "applicationPlan": [
+      {
+        "title": "18 to 12 months before intake",
+        "items": [
+          "Choose career direction, target level and course family.",
+          "Study the country profile using Study with New Zealand and official university pages.",
+          "Set a family budget ceiling and scholarship strategy.",
+          "Plan English evidence and program-specific academic or professional prerequisites early."
+        ]
+      },
+      {
+        "title": "12 to 8 months before intake",
+        "items": [
+          "Build a balanced shortlist by program fit, recognition, cost, city, student support and outcomes.",
+          "Collect passport, transcripts, marksheets, grading explanations and test plans.",
+          "Request recommendations before deadline pressure begins.",
+          "Start SOP, personal statement, CV, essays, portfolio or research proposal where required."
+        ]
+      },
+      {
+        "title": "8 to 4 months before intake",
+        "items": [
+          "Submit through official university, national or approved application routes.",
+          "Track scholarship, accommodation, deposit and document-upload deadlines.",
+          "Compare offers by total cost, course value, location and official conditions.",
+          "Do not pay deposits until refund rules, conditions and visa consequences are clear."
+        ]
+      },
+      {
+        "title": "After admission",
+        "items": [
+          "Complete student visa, offer of place and approved provider checks from Immigration New Zealand or the university's official international office.",
+          "Prepare financial proof, health insurance, accommodation and travel documents as instructed.",
+          "Keep application answers, visa documents and funding story consistent.",
+          "Book travel only after visa, entry timing, housing and orientation details are clear."
+        ]
+      }
+    ],
+    "documentGuidance": [
+      {
+        "title": "Academic documents",
+        "items": [
+          "Class 10 and Class 12 marksheets or predicted scores for undergraduate routes.",
+          "Undergraduate transcripts, degree certificate and grading scale for postgraduate routes.",
+          "Official translations, apostille/legalisation or credential evaluation where required.",
+          "Syllabus, course descriptions or credit details where the university asks for them."
+        ]
+      },
+      {
+        "title": "Application documents",
+        "items": [
+          "Passport and official application form.",
+          "SOP, personal statement or essays tailored to the program and country.",
+          "Letters of recommendation from teachers, professors, employers or mentors who know your work.",
+          "CV, portfolio, writing sample, research proposal or interview material where required."
+        ]
+      },
+      {
+        "title": "Testing documents",
+        "items": [
+          "English evidence and program-specific academic or professional prerequisites.",
+          "SAT, ACT, GRE, GMAT or specialist tests only where the official program requires or values them.",
+          "Portfolio, audition, design task or entrance test for creative and selective programs.",
+          "Retest plan and score-send deadlines aligned with the application calendar."
+        ]
+      },
+      {
+        "title": "Money and visa documents",
+        "items": [
+          "Admission letter and documents required for student visa, offer of place and approved provider checks.",
+          "Bank, sponsor, scholarship, loan or assistantship evidence that matches official instructions.",
+          "Accommodation, insurance, medical, biometrics or registration records where required.",
+          "Copies of every submitted application, receipt and decision letter."
+        ]
+      }
+    ],
+    "budgetGuidance": [
+      {
+        "title": "Build the full cost, not only tuition",
+        "items": [
+          "Add tuition, mandatory fees, housing, food, transport, books, laptop, health insurance, visa-related costs and travel.",
+          "Plan tuition, living-cost proof, insurance, housing deposit, transport, visa-related costs, travel and smaller-city versus Auckland/Wellington cost differences.",
+          "Keep a currency buffer and emergency amount for the first term.",
+          "Check deposit and refund terms before payment."
+        ]
+      },
+      {
+        "title": "Funding routes to compare",
+        "items": [
+          "University scholarships, bursaries, fee waivers or merit awards.",
+          "Government, national agency or provider scholarships where available.",
+          "Assistantships, fellowships, paid placements or co-op only where officially permitted.",
+          "Education loan, family sponsorship and documented sponsor support."
+        ]
+      },
+      {
+        "title": "Scholarship reality check",
+        "items": [
+          "Scholarship deadlines may close before admission deadlines.",
+          "Awards can be partial, competitive and renewable only if conditions are met.",
+          "Funding may depend on course, nationality, level, department or academic performance.",
+          "No agent or listing should be treated as final unless the official provider confirms it."
+        ]
+      },
+      {
+        "title": "Affordable-shortlist strategy",
+        "items": [
+          "Mix ambitious choices with realistic admission and financially workable options.",
+          "Compare city cost, housing availability and transport with tuition.",
+          "Look at graduation outcomes, internships, support services and recognition, not only annual tuition.",
+          "Keep at least one option that remains workable without a major scholarship."
+        ]
+      }
+    ],
+    "visaStatusGuidance": [
+      {
+        "title": "Before applying for visa",
+        "items": [
+          "Confirm offer of place, student visa, NZQF/provider status and post-study work from official sources.",
+          "Use only official government, national agency and university pages for current visa requirements.",
+          "Make sure the course, institution, funding and study intent are consistent across all documents.",
+          "Check whether dependants, minors, health insurance, medical tests or biometrics add extra steps."
+        ]
+      },
+      {
+        "title": "Visa or residence preparation",
+        "items": [
+          "Be ready to explain why this course, institution, city and career direction fit your background.",
+          "Carry academic documents, admission documents, financial proof and test results as instructed.",
+          "Do not use false documents, vague funding or copied statements.",
+          "Remember that visa approval and border entry are separate official decisions."
+        ]
+      },
+      {
+        "title": "After arrival",
+        "items": [
+          "Complete registration, address, health insurance, biometric or residence-card steps where required.",
+          "Attend the institution and course connected to your visa or residence status.",
+          "Ask the international office before changing course, dropping credits, working or travelling.",
+          "Track visa expiry, renewal, extension, transfer and post-study timelines."
+        ]
+      },
+      {
+        "title": "Family and sponsors",
+        "items": [
+          "Dependants may have separate eligibility, cost and work rules.",
+          "Sponsor funds must be documented in the format official instructions require.",
+          "Parents should verify housing, safety, insurance, emergency support and refund rules.",
+          "Do not assume family travel or stay rights until official guidance confirms them."
+        ]
+      }
+    ],
+    "workCareerGuidance": [
+      {
+        "title": "During study",
+        "items": [
+          "Work rights are tied to visa conditions and must be checked through Immigration New Zealand for the exact program.",
+          "Work should support the study plan, not become the main way to fund tuition.",
+          "Unauthorized work can damage immigration status and future applications.",
+          "Check campus career services and international-office guidance before accepting work."
+        ]
+      },
+      {
+        "title": "Internships and placements",
+        "items": [
+          "Confirm whether internships are compulsory, optional, credit-bearing, paid or restricted.",
+          "Check whether the placement needs university approval, employer paperwork or visa/residence permission.",
+          "For co-op, practicum, clinical, teaching or industry placements, check eligibility before enrolling.",
+          "Keep written approval and records for every authorized placement."
+        ]
+      },
+      {
+        "title": "After graduation",
+        "items": [
+          "Post-study work eligibility depends on qualification, level, duration, location and current Immigration New Zealand rules.",
+          "Post-study permission is not the same as a job offer, permanent residence or guaranteed immigration outcome.",
+          "Career planning should include employer demand, networking, internships and backup routes.",
+          "Regulated professions may require exams, local registration or supervised practice."
+        ]
+      },
+      {
+        "title": "Career planning",
+        "items": [
+          "Compare university career support, alumni outcomes, industry location and internship access.",
+          "Build projects, research, competitions, volunteering or work samples from the first term.",
+          "Understand salary, work permit and return-on-investment scenarios before choosing the most expensive option.",
+          "Keep a realistic India, home-country or alternate-destination plan."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Choosing a country or university only by ranking without checking course fit, recognition, cost and outcomes.",
+      "Assuming every institution follows the same deadline, test policy or scholarship process.",
+      "Ignoring housing, insurance, visa costs, deposits, travel and currency movement.",
+      "Applying late for scholarships, accommodation or visa appointments.",
+      "Using generic SOP, essay, CV or recommendation content for every application.",
+      "Treating visa, work or post-study claims from non-official sources as final.",
+      "Not checking offer of place, student visa, NZQF/provider status and post-study work before paying deposits.",
+      "Accepting work or internships before confirming authorization.",
+      "Skipping licensing checks for regulated careers.",
+      "Booking travel before visa, entry timing, housing and orientation details are confirmed."
+    ],
+    "studentFaqs": [
+      {
+        "question": "Can I study in New Zealand after Class 12?",
+        "answer": "Yes, but the best route depends on your subjects, marks, budget, language readiness and official entry requirements. Common routes include Bachelor degree, Diploma or certificate, Foundation or pathway program."
+      },
+      {
+        "question": "Can I go to New Zealand after graduation from India?",
+        "answer": "Yes. Students usually compare Master degree, MBA or professional master, Graduate diploma. The program page decides degree, CGPA, prerequisite, test and work-experience rules."
+      },
+      {
+        "question": "Which intake should I target?",
+        "answer": "February/March and July are common, but institutions may offer more starts. Students should check scholarship, accommodation and visa timing early."
+      },
+      {
+        "question": "Do I need an English or local language test?",
+        "answer": "Check each program page. English evidence and program-specific academic or professional prerequisites may apply, and waiver rules vary by institution."
+      },
+      {
+        "question": "Do I need SAT, GRE, GMAT or a portfolio?",
+        "answer": "Only where the official program requires, recommends or values it. Do not spend on tests until your target list is clear."
+      },
+      {
+        "question": "Is a pathway or foundation course a good option?",
+        "answer": "Pathway and diploma routes should be checked for NZQF level, provider status, progression and post-study implications."
+      },
+      {
+        "question": "How much will it cost?",
+        "answer": "Costs vary by city, institution and course. Plan tuition, living-cost proof, insurance, housing deposit, transport, visa-related costs, travel and smaller-city versus Auckland/Wellington cost differences. Replace planning estimates with official tuition, fee and living-cost figures before applying."
+      },
+      {
+        "question": "Can I get a scholarship?",
+        "answer": "Possibly, but it is competitive and program-specific. Check official scholarship, department and university pages before assuming any award."
+      },
+      {
+        "question": "Can I work while studying?",
+        "answer": "Work rights are tied to visa conditions and must be checked through Immigration New Zealand for the exact program."
+      },
+      {
+        "question": "Can I stay after graduation?",
+        "answer": "Post-study work eligibility depends on qualification, level, duration, location and current Immigration New Zealand rules."
+      },
+      {
+        "question": "What official visa document should I understand for New Zealand?",
+        "answer": "Start with student visa, offer of place and approved provider checks. Use Immigration New Zealand and the university international office for the current sequence and documents."
+      },
+      {
+        "question": "How many universities should I apply to?",
+        "answer": "Build a balanced shortlist across ambitious, realistic and affordable choices. The right number depends on application fees, document effort, deadlines and course availability."
+      },
+      {
+        "question": "How should parents verify safety and authenticity?",
+        "answer": "Use official university pages, Study with New Zealand, government visa pages and institution housing/support information. Check refund policy, emergency support, insurance and total cost before payment."
+      },
+      {
+        "question": "Can admission, visa or post-study work be guaranteed?",
+        "answer": "No. Admission, visa, scholarships and work outcomes are separate decisions controlled by institutions, governments and employers."
+      }
+    ],
+    "officialProgrammeFeeRecordIds": [
+      "auckland-master-data-science-2026"
+    ]
+  }
+}

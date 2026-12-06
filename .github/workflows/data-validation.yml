@@ -1,0 +1,45 @@
+name: Scholyn Data Validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scholyn-data-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate AISHE registry
+        run: npm run data:aishe:validate
+
+      - name: Validate canonical institution data
+        run: npm run data:validate
+        env:
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Validate Phase 1 institution source
+        run: npm run data:phase1:validate
+        env:
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Validate Study Abroad data
+        run: npm run data:study-abroad:validate

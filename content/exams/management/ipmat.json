@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/ipmat.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "ipmat",
+    "name": "IPMAT",
+    "fullName": "Integrated Programme in Management Aptitude Test",
+    "authority": {
+      "name": "Official authority for IPMAT",
+      "officialWebsite": "https://www.iimidr.ac.in/"
+    },
+    "category": "management",
+    "level": "Undergraduate / integrated management",
+    "scope": "mixed",
+    "examType": [
+      "management",
+      "recruitment"
+    ],
+    "officialWebsite": "https://www.iimidr.ac.in/",
+    "overview": "Integrated Programme in Management Aptitude Test (IPMAT) is a Undergraduate / integrated management examination, admission, recruitment or professional-qualification route governed by Official authority for IPMAT. It is used for MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs. Recorded accepting institutions or services include Business schools; IIMs; Private universities. The selection path includes IPMAT application and eligibility verification through the official process. IPMAT assessment according to the official pattern. Candidates should use the official IPMAT notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams.",
+    "mode": "Aptitude test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Quantitative Aptitude",
+      "Verbal Ability",
+      "Logical Reasoning",
+      "Data Interpretation",
+      "Business Awareness"
+    ],
+    "examPattern": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections.",
+    "admissionOptions": [
+      "MBA / PGDM programs",
+      "BBA or integrated management programs where applicable",
+      "Business analytics or management-specialization programs",
+      "Institute selection through test score, interview and profile"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Business schools",
+      "IIMs",
+      "Private universities",
+      "Management institutes"
+    ],
+    "relatedCareers": [
+      "Business Manager",
+      "Marketing Manager",
+      "Human Resource Manager",
+      "Financial Manager",
+      "Operations Manager",
+      "Business Analyst",
+      "Management Consultant",
+      "Investment Banker",
+      "Entrepreneur",
+      "Product Manager",
+      "Project Manager",
+      "Retail Manager"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current IPMAT notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for IPMAT, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for IPMAT are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the IPMAT route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official IPMAT notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Aptitude test",
+      "stages": [
+        "IPMAT examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Quantitative Aptitude",
+          "note": "See the current official IPMAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Verbal Ability",
+          "note": "See the current official IPMAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Logical Reasoning",
+          "note": "See the current official IPMAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Data Interpretation",
+          "note": "See the current official IPMAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Business Awareness",
+          "note": "See the current official IPMAT pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for IPMAT to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Quantitative Aptitude",
+        "topics": [
+          "Use the current official IPMAT syllabus for the exact topics under Quantitative Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-ipmat"
+      },
+      {
+        "subject": "Verbal Ability",
+        "topics": [
+          "Use the current official IPMAT syllabus for the exact topics under Verbal Ability."
+        ],
+        "officialSyllabusSourceRef": "official-ipmat"
+      },
+      {
+        "subject": "Logical Reasoning",
+        "topics": [
+          "Use the current official IPMAT syllabus for the exact topics under Logical Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-ipmat"
+      },
+      {
+        "subject": "Data Interpretation",
+        "topics": [
+          "Use the current official IPMAT syllabus for the exact topics under Data Interpretation."
+        ],
+        "officialSyllabusSourceRef": "official-ipmat"
+      },
+      {
+        "subject": "Business Awareness",
+        "topics": [
+          "Use the current official IPMAT syllabus for the exact topics under Business Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-ipmat"
+      }
+    ],
+    "selectionProcess": [
+      "IPMAT application and eligibility verification through the official process.",
+      "IPMAT assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MBA / PGDM programs",
+        "BBA or integrated management programs where applicable",
+        "Business analytics or management-specialization programs",
+        "Institute selection through test score, interview and profile"
+      ],
+      "institutionsOrServices": [
+        "Business schools",
+        "IIMs",
+        "Private universities",
+        "Management institutes"
+      ],
+      "nextStepAfterResult": "After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in IPMAT depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed IPMAT mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated IPMAT pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official IPMAT website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CAT",
+      "CMAT",
+      "GMAT",
+      "MAT",
+      "NMAT",
+      "SNAP"
+    ],
+    "sources": [
+      {
+        "id": "official-ipmat",
+        "label": "Official IPMAT page",
+        "name": "Official IPMAT page",
+        "url": "https://www.iimidr.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for IPMAT; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "ipmat-purpose",
+        "question": "What is IPMAT used for?",
+        "answer": "Integrated Programme in Management Aptitude Test (IPMAT) is a Undergraduate / integrated management examination, admission, recruitment or professional-qualification route governed by Official authority for IPMAT. It is used for MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs. Recorded accepting institutions or services include Business schools; IIMs; Private universities. The selection path includes IPMAT application and eligibility verification through the official process. IPMAT assessment according to the official pattern. Candidates should use the official IPMAT notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-authority",
+        "question": "Who conducts or governs IPMAT?",
+        "answer": "Official authority for IPMAT is the official authority recorded for IPMAT. Use https://www.iimidr.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-eligibility",
+        "question": "Who is eligible for IPMAT?",
+        "answer": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-subjects",
+        "question": "Which subjects are required for IPMAT?",
+        "answer": "No universal subject list is published in this stable profile because IPMAT subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-age-attempts",
+        "question": "Is there an age limit or attempt limit for IPMAT?",
+        "answer": "Check the current IPMAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for IPMAT, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-mode",
+        "question": "What is the mode of IPMAT?",
+        "answer": "Aptitude test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-pattern",
+        "question": "What is the exam pattern of IPMAT?",
+        "answer": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections. The assessment or selection stages recorded here are IPMAT examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-syllabus",
+        "question": "What is the syllabus for IPMAT?",
+        "answer": "The stable syllabus framework currently records Quantitative Aptitude, Verbal Ability, Logical Reasoning, Data Interpretation, Business Awareness. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-negative-marking",
+        "question": "Does IPMAT have negative marking?",
+        "answer": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-selection",
+        "question": "What happens after the IPMAT exam or assessment?",
+        "answer": "IPMAT application and eligibility verification through the official process. IPMAT assessment according to the official pattern. Download admit card and follow exam-day instructions. After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-outcomes",
+        "question": "Which courses, posts or outcomes are available through IPMAT?",
+        "answer": "MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs; Institute selection through test score, interview and profile Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-accepted-by",
+        "question": "Which institutions or services accept IPMAT?",
+        "answer": "Business schools, IIMs, Private universities, Management institutes are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-preparation",
+        "question": "How should I prepare for IPMAT?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-after-result",
+        "question": "What should I do after the IPMAT result?",
+        "answer": "After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-alternatives",
+        "question": "What are alternatives or related exams to IPMAT?",
+        "answer": "Related exams in the same broad category include CAT, CMAT, GMAT, MAT, NMAT.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-application-process",
+        "question": "How do I apply for IPMAT?",
+        "answer": "The recorded application route for IPMAT is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-application-documents",
+        "question": "Which documents are required for the IPMAT application?",
+        "answer": "The exact document and upload-specification list for IPMAT belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.iimidr.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-application-correction",
+        "question": "Can I correct my IPMAT application after submitting it?",
+        "answer": "A correction facility for IPMAT, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.iimidr.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-result-score-rank",
+        "question": "How are the IPMAT result, score or rank used?",
+        "answer": "After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-counselling",
+        "question": "Is counselling or another selection stage required after IPMAT?",
+        "answer": "After the IPMAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-exam-day",
+        "question": "What should I carry on the IPMAT exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for IPMAT are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.iimidr.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-dates-fees",
+        "question": "Where should I check the latest IPMAT dates and fees?",
+        "answer": "Use https://www.iimidr.ac.in/ for the latest IPMAT notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-eligibility-check",
+        "question": "How can I confirm that I am eligible for IPMAT?",
+        "answer": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams. Check the current IPMAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for IPMAT, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-language-calculator",
+        "question": "Which languages and calculator rules apply to IPMAT?",
+        "answer": "Language availability is not treated as universal in the stable IPMAT profile. Follow the current official exam-day instructions for IPMAT to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      },
+      {
+        "id": "ipmat-preparation-resources",
+        "question": "Which official preparation resources should I use for IPMAT?",
+        "answer": "For IPMAT, the stable profile recommends: Check the official IPMAT website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-ipmat"
+        ]
+      }
+    ],
+    "metaDescription": "IPMAT: Integrated Programme in Management Aptitude Test (IPMAT) is a Undergraduate / integrated management examination, admission, recruitment or...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

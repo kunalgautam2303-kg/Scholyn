@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": 1,
+  "reportDate": "2026-10-29",
+  "startedAt": "2026-10-29T03:37:59.970Z",
+  "completedAt": "2026-10-29T03:38:26.038Z",
+  "generatedAt": "2026-10-29T03:42:53.232Z",
+  "repository": "kunalgautamsa2303/CareerGuide",
+  "scope": "Access follow-up of exactly the 20 final non-reachable active URLs in the 2026-10-26 audit, with recovered content identity inspected. No programme claim-completion or full 507-source re-audit.",
+  "inputs": [
+    {
+      "path": "docs/reviews/course-library-official-link-audit-2026-10-26.json",
+      "sha256": "73613c05d32a8ec88cb8df8b2c5ceb6fc66022dadeffbb7f4154967bfc391718",
+      "unchanged": true,
+      "selection": "Final results with classification other than reachable: exactly 20 distinct originals. Initial failures later marked reachable excluded."
+    },
+    {
+      "path": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+      "sha256": "8ba988ce5a966f95ac33bf1d73d7d5eee85c3acc7eb4b97f1f6555db315894bc",
+      "unchanged": true,
+      "usage": "Prior access explanations and remaining documentary gaps; historical evidence distinguished from fresh retrieval."
+    }
+  ],
+  "originalAuditCounts": {
+    "reachable": 487,
+    "network-or-tls": 4,
+    "access-limited": 16
+  },
+  "originalSelectedOutcomes": {
+    "total": 20,
+    "accessLimitedHTTP409": 16,
+    "expiredCertificate": 2,
+    "networkTimeout": 2
+  },
+  "method": {
+    "client": "Windows curl.exe 8.21.0 / libcurl 8.21.0 Schannel",
+    "requests": "Public unauthenticated HTTPS GET, one normal-network attempt per exact original URL plus one ordinary HTTPS redirect for NID. No supplemental or replacement URLs requested.",
+    "certificateValidation": "Default Windows Schannel certificate validation. No insecure flags, certificate/revocation overrides, trust-store changes or custom callbacks.",
+    "concurrency": 4,
+    "connectTimeoutSeconds": 10,
+    "totalRequestTimeoutSeconds": 25,
+    "processWatchdogSeconds": 30,
+    "maximumHTTPSRedirects": 4,
+    "maximumBodyBytes": 20971520,
+    "automaticRetries": 0,
+    "curlOptions": [
+      "--disable",
+      "--silent",
+      "--show-error",
+      "--request",
+      "GET",
+      "--location",
+      "--proto",
+      "=https",
+      "--proto-redir",
+      "=https",
+      "--max-redirs",
+      "4",
+      "--connect-timeout",
+      "10",
+      "--max-time",
+      "25",
+      "--max-filesize",
+      "20971520",
+      "--dump-header",
+      "<temporary headers>",
+      "--output",
+      "<temporary body>",
+      "--write-out",
+      "%{json}",
+      "<original URL>"
+    ],
+    "accessControls": "Challenge JavaScript read as text only. No challenge cookies executed/replayed, CAPTCHAs solved, authenticated sessions used or login/signup/dashboard pages opened. Linked handbooks/programme URLs inspected as anchors only, not followed.",
+    "preliminaryEnvironmentAttempt": {
+      "startedAt": "2026-10-29T03:37:37.309Z",
+      "completedAt": "2026-10-29T03:37:37.929Z",
+      "originalURLsAttempted": 20,
+      "outcome": "All 20 failed restricted-environment DNS resolution: curl exit 6, Could not resolve host, no HTTP response. These preliminary errors are not origin classifications. Subsequent authorised normal-network GETs supply all per-URL findings below."
+    },
+    "evidenceRetention": "Status lines, body lengths/hashes, identity markers, complete small challenge bodies, errors and timestamps embedded here. Raw public response bodies/diagnostics staged only in OS temporary directories. No additional repository evidence files or response cookies written."
+  },
+  "classificationDefinitions": {
+    "recovered-relevant-document": "Complete successful HTTPS GET whose body identifies the relevant official organisation/document or page. Does not verify all claims, named edition or linked documents.",
+    "http-challenge-or-access-control": "Inspected HTTP response body indicates an access gate rather than expected document.",
+    "certificate-failure": "Normal TLS certificate validation prevented HTTP document access.",
+    "temporary-network-or-server-failure": "Timeout, network/DNS failure or temporary server response; recorded subtype does not establish permanent removal.",
+    "genuine-404-or-410": "HTTP 404/410 supported by inspected missing/gone content, not challenge or unrelated page; none observed.",
+    "retrieved-content-not-verified": "Body returned but relevant identity unestablished; none observed."
+  },
+  "counts": {
+    "totalOriginalURLsChecked": 20,
+    "byClassification": {
+      "recovered-relevant-document": 1,
+      "http-challenge-or-access-control": 16,
+      "certificate-failure": 1,
+      "temporary-network-or-server-failure": 2,
+      "genuine-404-or-410": 0,
+      "retrieved-content-not-verified": 0
+    },
+    "httpStatus": {
+      "200": 1,
+      "409": 16,
+      "noHTTPResponse": 3
+    },
+    "recoveredRelevantHTMLPages": 1,
+    "recoveredPDFs": 0,
+    "originalNamedNID2026_27EditionVerified": 0,
+    "stillUnretrievableOriginalURLs": 19,
+    "genuine404": 0,
+    "genuine410": 0,
+    "http5xx": 0,
+    "newProgrammeClaimReviews": 0
+  },
+  "results": [
+    {
+      "originalURL": "https://admissions.nid.edu/",
+      "sourceName": "NID Admissions 2026–27",
+      "affectedCourseIDs": [
+        "master-of-design-m-des"
+      ],
+      "originalOutcome": {
+        "classification": "network-or-tls",
+        "httpStatus": null,
+        "error": "CERT_HAS_EXPIRED",
+        "detail": "fetch failed",
+        "checkedAt": "2026-10-26T04:51:26.485Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure channel.\"",
+          "checkedAt": "2026-10-26T04:55:22.126Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:00.193Z",
+      "checkedAt": "2026-10-29T03:38:01.419Z",
+      "method": "HTTPS GET",
+      "httpStatus": 200,
+      "responseStatusLines": [
+        "HTTP/1.1 302 Found",
+        "HTTP/1.1 200 OK"
+      ],
+      "finalURL": "https://admissions.nid.edu/NIDA2027/Default.aspx",
+      "redirectCount": 1,
+      "contentType": "text/html; charset=utf-8",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 1.132437,
+      "responseBody": {
+        "bytes": 26001,
+        "sha256": "46aa9f136459ee6f15fe61239481e4c8a129d82447ba286edcc7c2dbbc4f42ed",
+        "isPDF": false
+      },
+      "classification": "recovered-relevant-document",
+      "contentInspection": {
+        "documentKind": "HTML admissions landing page",
+        "title": "NID Admission: 2027-28",
+        "inspected": "Downloaded HTML body: title, page heading, visible M.Des entries and programme/handbook anchors. Comments, scripts and styles excluded from displayed-text inspection.",
+        "identityMarkers": [
+          "NID Admission: 2027-28",
+          "Master of Design at NID Ahmedabad, Gandhinagar & Bengaluru",
+          "ADMISSIONS HANDBOOK 2027-28"
+        ],
+        "identityMatchesRelevantOrganisationAndProgramme": true,
+        "currentPortalCycle": "2027-28",
+        "originalSourceLabelCycle": "2026-27",
+        "cycleMismatch": true,
+        "originalNamedEditionVerified": false,
+        "linkedDocumentContentsRead": false
+      },
+      "relevanceNotes": "Official NID portal recovered via ordinary HTTPS redirect; actual body identifies NID and M.Des entries. Recovery establishes relevant portal identity only. Live page is 2027-28 while source label says 2026-27. Older edition, linked handbooks, eligibility, curriculum and programme claims were not verified.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "section": "additionalFinalAvailabilityFinding",
+        "scope": "Historical NID TLS warning and separate corroboration. Fresh retrieval limited to exact admissions root and ordinary redirect."
+      }
+    },
+    {
+      "originalURL": "https://ncism-neet-sr.cihts.ac.in/admin-panel-assets/images/INFORMATION_BROCHURE_NCISM_NEET_SR_2026-27.pdf",
+      "sourceName": "CIHTS/NCISM - NCISM NEET SR UG Information Brochure 2026-27",
+      "affectedCourseIDs": [
+        "bachelor-of-sowa-rigpa-medicine-and-surgery-bsrms"
+      ],
+      "originalOutcome": {
+        "classification": "network-or-tls",
+        "httpStatus": null,
+        "error": "CERT_HAS_EXPIRED",
+        "detail": "fetch failed",
+        "checkedAt": "2026-10-26T04:51:36.828Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure channel.\"",
+          "checkedAt": "2026-10-26T04:55:15.813Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:00.212Z",
+      "checkedAt": "2026-10-29T03:38:00.967Z",
+      "method": "HTTPS GET",
+      "httpStatus": null,
+      "responseStatusLines": [],
+      "finalURL": "https://ncism-neet-sr.cihts.ac.in/admin-panel-assets/images/INFORMATION_BROCHURE_NCISM_NEET_SR_2026-27.pdf",
+      "redirectCount": 0,
+      "contentType": null,
+      "curlExitCode": 35,
+      "error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_CERT_EXPIRED (0x80090328) - The received certificate has expired.",
+      "elapsedSeconds": 0.666325,
+      "responseBody": {
+        "bytes": 0,
+        "sha256": null,
+        "isPDF": false
+      },
+      "classification": "certificate-failure",
+      "contentInspection": {
+        "documentKind": null,
+        "expectedDocumentRetrieved": false,
+        "certificateError": "SEC_E_CERT_EXPIRED (0x80090328)",
+        "interpretation": "Default Schannel validation rejected an expired certificate before HTTP access. Expiry date and affected leaf/chain certificate were not independently extracted."
+      },
+      "relevanceNotes": "Exact 2026-27 Sowa-Rigpa brochure not retrieved because normal certificate validation failed. No HTTP status or PDF identity available. Previously corroborating copies are historical evidence only.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "TLS_CERTIFICATE_EXPIRED",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "normal-TLS-handshake-error",
+          "live-institution-hosted-brochure-copy",
+          "live-exam-authority-advertisement"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://ncismindia.org/NCISM_IBSMS_SIDUG-UK.pdf",
+      "sourceName": "NCISM - First Professional BSMS Udal Koorugal, SIDUG-UK",
+      "affectedCourseIDs": [
+        "bachelor-of-siddha-medicine-and-surgery-bsms"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:51:37.440Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:15.016Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:00.231Z",
+      "checkedAt": "2026-10-29T03:38:01.189Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://ncismindia.org/NCISM_IBSMS_SIDUG-UK.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.873026,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM - First Professional BSMS Udal Koorugal, SIDUG-UK replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "live-institution-hosted-regulator-document-copy"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+      "sourceName": "India Code - Mental Healthcare Act 2017",
+      "affectedCourseIDs": [
+        "md-homoeopathy-psychiatry"
+      ],
+      "originalOutcome": {
+        "classification": "network-or-tls",
+        "httpStatus": null,
+        "error": 23,
+        "detail": "The operation was aborted due to timeout",
+        "checkedAt": "2026-10-26T04:52:22.956Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The operation has timed out\"",
+          "checkedAt": "2026-10-26T04:55:50.455Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:00.250Z",
+      "checkedAt": "2026-10-29T03:38:25.323Z",
+      "method": "HTTPS GET",
+      "httpStatus": null,
+      "responseStatusLines": [],
+      "finalURL": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+      "redirectCount": 0,
+      "contentType": null,
+      "curlExitCode": 28,
+      "error": "curl: (28) Operation timed out after 25007 milliseconds with 0 bytes received",
+      "elapsedSeconds": 25.008722,
+      "responseBody": {
+        "bytes": 0,
+        "sha256": null,
+        "isPDF": false
+      },
+      "classification": "temporary-network-or-server-failure",
+      "contentInspection": {
+        "documentKind": null,
+        "expectedDocumentRetrieved": false,
+        "failureSubtype": "response-timeout",
+        "interpretation": "25-second deadline elapsed without HTTP response or body; origin-side versus intervening-network cause cannot be distinguished."
+      },
+      "relevanceNotes": "India Code - Mental Healthcare Act 2017 not returned by exact India Code URL within deadline; statutory content and identity remain uninspected here. No removal, 404/410 or server-side cause established.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "NETWORK_RESPONSE_TIMEOUT",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "exact-URL-normal-TLS-retry",
+          "live-government-Act-copy"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.indiacode.nic.in/indiacode/handle/123456789/16824?view_type=browse",
+      "sourceName": "India Code — National Commission for Allied and Healthcare Professions Act, 2021",
+      "affectedCourseIDs": [
+        "b-sc-cardiac-care-technology",
+        "b-sc-community-health",
+        "b-sc-emergency-and-trauma-care-technology",
+        "b-sc-health-information-management",
+        "b-sc-medical-laboratory-technology",
+        "b-sc-medical-radiology-and-imaging-technology",
+        "b-sc-neuroscience-technology",
+        "b-sc-nutrition-and-dietetics",
+        "b-sc-operation-theatre-and-anaesthesia-technology",
+        "b-sc-physician-assistant",
+        "b-sc-radiotherapy-technology",
+        "b-sc-renal-dialysis-technology",
+        "bachelor-of-occupational-therapy-bot",
+        "bachelor-of-optometry",
+        "bachelor-of-physiotherapy-bpt"
+      ],
+      "originalOutcome": {
+        "classification": "network-or-tls",
+        "httpStatus": null,
+        "error": 23,
+        "detail": "The operation was aborted due to timeout",
+        "checkedAt": "2026-10-26T04:52:23.120Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The operation has timed out\"",
+          "checkedAt": "2026-10-26T04:55:39.943Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:00.968Z",
+      "checkedAt": "2026-10-29T03:38:26.037Z",
+      "method": "HTTPS GET",
+      "httpStatus": null,
+      "responseStatusLines": [],
+      "finalURL": "https://www.indiacode.nic.in/indiacode/handle/123456789/16824?view_type=browse",
+      "redirectCount": 0,
+      "contentType": null,
+      "curlExitCode": 28,
+      "error": "curl: (28) Operation timed out after 25014 milliseconds with 0 bytes received",
+      "elapsedSeconds": 25.015398,
+      "responseBody": {
+        "bytes": 0,
+        "sha256": null,
+        "isPDF": false
+      },
+      "classification": "temporary-network-or-server-failure",
+      "contentInspection": {
+        "documentKind": null,
+        "expectedDocumentRetrieved": false,
+        "failureSubtype": "response-timeout",
+        "interpretation": "25-second deadline elapsed without HTTP response or body; origin-side versus intervening-network cause cannot be distinguished."
+      },
+      "relevanceNotes": "India Code — National Commission for Allied and Healthcare Professions Act, 2021 not returned by exact India Code URL within deadline; statutory content and identity remain uninspected here. No removal, 404/410 or server-side cause established.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "NETWORK_RESPONSE_TIMEOUT",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "exact-URL-normal-TLS-retry",
+          "live-government-framework-description",
+          "existing-profession-specific-PDF-caches"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/ncism_sem-3-6_AYPG-AT.pdf",
+      "sourceName": "NCISM AYPG-AT semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-agada-tantra-and-vidhi-vaidyaka"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:17.334Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:22.682Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:01.191Z",
+      "checkedAt": "2026-10-29T03:38:01.808Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/ncism_sem-3-6_AYPG-AT.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.551,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-AT semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Ayurveda%20Samhita%20and%20Siddhanta.pdf",
+      "sourceName": "NCISM AYPG-SS semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-samhita-and-siddhanta"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:17.345Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:25.034Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:01.421Z",
+      "checkedAt": "2026-10-29T03:38:01.778Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Ayurveda%20Samhita%20and%20Siddhanta.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.297124,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-SS semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Dravyaguna%20Vijnana.pdf",
+      "sourceName": "NCISM AYPG-DG semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-dravyaguna-vijnana"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:17.464Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:23.400Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:01.780Z",
+      "checkedAt": "2026-10-29T03:38:02.256Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Dravyaguna%20Vijnana.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.419048,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-DG semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KB.pdf",
+      "sourceName": "NCISM AYPG-KB semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-kaumarabhritya"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:24.811Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:23.682Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:01.810Z",
+      "checkedAt": "2026-10-29T03:38:02.191Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KB.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.311599,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-KB semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KC.pdf",
+      "sourceName": "NCISM AYPG-KC semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-kayachikitsa"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:17.591Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:23.907Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:02.192Z",
+      "checkedAt": "2026-10-29T03:38:02.571Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KC.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.320329,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-KC semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KS.pdf",
+      "sourceName": "NCISM AYPG-KS semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-kriya-sharira"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:17.910Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:24.150Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:02.257Z",
+      "checkedAt": "2026-10-29T03:38:02.622Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KS.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.313872,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-KS semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-PK.pdf",
+      "sourceName": "NCISM AYPG-PK semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-panchakarma"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:18.171Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:24.210Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:02.573Z",
+      "checkedAt": "2026-10-29T03:38:03.250Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-PK.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.551953,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-PK semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RB.pdf",
+      "sourceName": "NCISM AYPG-RB semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-rasashastra-and-bhaishajya-kalpana"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:19.915Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:24.736Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:02.642Z",
+      "checkedAt": "2026-10-29T03:38:03.334Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RB.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.634902,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-RB semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RN.pdf",
+      "sourceName": "NCISM AYPG-RN semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-roganidana-vikritivijnana"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:25.567Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:24.707Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:03.251Z",
+      "checkedAt": "2026-10-29T03:38:03.622Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RN.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.310432,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-RN semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RS.pdf",
+      "sourceName": "NCISM AYPG-RS semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-rachana-sharira"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:18.526Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:24.437Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:03.335Z",
+      "checkedAt": "2026-10-29T03:38:03.710Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RS.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.321012,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-RS semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Shalya%20Tantra.pdf",
+      "sourceName": "NCISM AYPG-ST semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "ms-ayurveda-shalya-tantra"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:18.942Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:25.890Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:03.623Z",
+      "checkedAt": "2026-10-29T03:38:03.971Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Shalya%20Tantra.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.291743,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-ST semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SRPT.pdf",
+      "sourceName": "NCISM AYPG-SRPT semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "ms-ayurveda-stree-roga-prasuti-tantra"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:19.388Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:27.041Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:03.712Z",
+      "checkedAt": "2026-10-29T03:38:04.149Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SRPT.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.374099,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-SRPT semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SW.pdf",
+      "sourceName": "NCISM AYPG-SW semesters III-VI curriculum, regulator-hosted document",
+      "affectedCourseIDs": [
+        "md-ayurveda-swasthavritta-and-yoga"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:19.746Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:25.279Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:03.972Z",
+      "checkedAt": "2026-10-29T03:38:04.320Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SW.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.288536,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM AYPG-SW semesters III-VI curriculum, regulator-hosted document replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-authenticated-document-cache"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/guidelines.php",
+      "sourceName": "NCISM — Guidelines and Regulations",
+      "affectedCourseIDs": [
+        "md-ayurveda-ayurveda-biology",
+        "ms-ayurveda-shalakya-tantra-netra"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:20.874Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:23.891Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:04.181Z",
+      "checkedAt": "2026-10-29T03:38:05.200Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/guidelines.php",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.926922,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM guidelines/regulations index replaced by an 83-byte HTML challenge; no index content inspected.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-official-Gazette-copy"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    },
+    {
+      "originalURL": "https://www.ncismindia.org/NCISM(Minimum-Essential-Standards-Assessment-and-Rating-for-Postgraduate-Institutions-Minimum-Standards-for-Postgraduate-Education-in-Ayurveda)-Regulations-2024.pdf",
+      "sourceName": "NCISM — Postgraduate Education in Ayurveda Regulations 2024",
+      "affectedCourseIDs": [
+        "md-ayurveda-ayurveda-biology",
+        "ms-ayurveda-shalakya-tantra-netra"
+      ],
+      "originalOutcome": {
+        "classification": "access-limited",
+        "httpStatus": 409,
+        "error": null,
+        "detail": null,
+        "checkedAt": "2026-10-26T04:52:20.198Z",
+        "nativeCheck": {
+          "error": "Exception calling \"GetResponse\" with \"0\" argument(s): \"The remote server returned an error: (409) Conflict.\"",
+          "checkedAt": "2026-10-26T04:55:23.169Z",
+          "method": "Windows HTTPS GET, normal certificate and proxy handling; response closed after headers"
+        }
+      },
+      "requestStartedAt": "2026-10-29T03:38:04.321Z",
+      "checkedAt": "2026-10-29T03:38:04.673Z",
+      "method": "HTTPS GET",
+      "httpStatus": 409,
+      "responseStatusLines": [
+        "HTTP/1.1 409 Conflict"
+      ],
+      "finalURL": "https://www.ncismindia.org/NCISM(Minimum-Essential-Standards-Assessment-and-Rating-for-Postgraduate-Institutions-Minimum-Standards-for-Postgraduate-Education-in-Ayurveda)-Regulations-2024.pdf",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=iso-8859-1",
+      "curlExitCode": 0,
+      "error": null,
+      "elapsedSeconds": 0.28931,
+      "responseBody": {
+        "bytes": 83,
+        "sha256": "769e8ab745a0fe4bf811036e75a8630e38c50a18cb3e24d539ce4a0722c7c85e",
+        "isPDF": false
+      },
+      "classification": "http-challenge-or-access-control",
+      "contentInspection": {
+        "documentKind": "HTML cookie/reload challenge",
+        "fullChallengeBody": "<script>document.cookie = \"humans_21909=1\"; document.location.reload(true)</script>",
+        "challengeExecuted": false,
+        "expectedDocumentRetrieved": false,
+        "interpretation": "Access gate inferred from actual body; HTTP 409 does not establish vendor, authentication requirement, underlying document existence or removal."
+      },
+      "relevanceNotes": "Expected NCISM — Postgraduate Education in Ayurveda Regulations 2024 replaced by an 83-byte HTML challenge, not a PDF; document identity and substantive content could not be checked.",
+      "programmeClaimsVerified": false,
+      "priorRemediationContext": {
+        "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+        "cause": "ACCESS_CONTROL_JS_COOKIE_CHALLENGE_HTTP_409",
+        "finalDisposition": "NONCRITICAL_ACCESS_WARNING",
+        "evidenceKinds": [
+          "live-access-control-response",
+          "retained-official-Gazette-copy"
+        ],
+        "scope": "Historical context only; supplemental URLs/caches not requested or revalidated here."
+      }
+    }
+  ],
+  "releaseInterpretation": "Nineteen originals remain inaccessible, and the recovered NID root now identifies a different admissions edition. These are access/edition limits, not nineteen newly established release blockers. The prior claim-level remediation remains unchanged; unavailable originals must not support new claims without independent verified evidence. This follow-up neither upgrades the 43 framework profiles nor invalidates reviewed claims supported by the previously documented evidence.",
+  "remainingEvidenceAndAccessLimits": [
+    {
+      "kind": "exact-source-access",
+      "count": 16,
+      "classification": "http-challenge-or-access-control",
+      "originalURLs": [
+        "https://ncismindia.org/NCISM_IBSMS_SIDUG-UK.pdf",
+        "https://www.ncismindia.org/assets/pdf/ncism_sem-3-6_AYPG-AT.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Ayurveda%20Samhita%20and%20Siddhanta.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Dravyaguna%20Vijnana.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KB.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KC.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-KS.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-PK.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RB.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RN.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-RS.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-Shalya%20Tantra.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SRPT.pdf",
+        "https://www.ncismindia.org/assets/pdf/NCISM_Sem3-6_AYPG-SW.pdf",
+        "https://www.ncismindia.org/guidelines.php",
+        "https://www.ncismindia.org/NCISM(Minimum-Essential-Standards-Assessment-and-Rating-for-Postgraduate-Institutions-Minimum-Standards-for-Postgraduate-Education-in-Ayurveda)-Regulations-2024.pdf"
+      ],
+      "notes": "Identical 83-byte NCISM challenges prevent current inspection of original syllabi, guidelines and regulations. Historical corroboration is not fresh retrieval of these originals."
+    },
+    {
+      "kind": "exact-source-access",
+      "count": 1,
+      "classification": "certificate-failure",
+      "originalURLs": [
+        "https://ncism-neet-sr.cihts.ac.in/admin-panel-assets/images/INFORMATION_BROCHURE_NCISM_NEET_SR_2026-27.pdf"
+      ],
+      "notes": "CIHTS/NCISM 2026-27 brochure remains blocked by expired-certificate validation."
+    },
+    {
+      "kind": "exact-source-access",
+      "count": 2,
+      "classification": "temporary-network-or-server-failure",
+      "originalURLs": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+        "https://www.indiacode.nic.in/indiacode/handle/123456789/16824?view_type=browse"
+      ],
+      "notes": "Both India Code originals unavailable after 25-second GETs; no permanent-removal conclusion."
+    },
+    {
+      "kind": "edition-and-claim-scope",
+      "count": 1,
+      "originalURLs": [
+        "https://admissions.nid.edu/"
+      ],
+      "notes": "NID recovered as a 2027-28 landing page; original 2026-27 label/edition remains unverified. Neither linked handbook nor curriculum read; programme or cycle-specific evidence gaps remain."
+    },
+    {
+      "kind": "inherited-programme-documentation",
+      "freshlyReaudited": false,
+      "report": "docs/reviews/course-library-source-remediation-2026-10-26.json",
+      "notes": "Prior report records 43 incomplete/framework profiles, including 15 allied-health frameworks and Ayurveda Biology / Shalakya Tantra Netra. Existing exact-award, provider/offering, curriculum, admission, duration, equivalence and clinical-scope gaps are not resolved by access alone. Separate M.Des bulletin-credit discrepancy and missing next-cycle taught-Interaction-Design evidence also remain outside scope. No status promotion follows."
+    }
+  ],
+  "limitations": [
+    "Point-in-time findings from this client. One bounded normal-network attempt per original cannot establish global availability or permanence.",
+    "Relevant admissions-page recovery is not historical-edition recovery or completed claim review. NID source label left unchanged.",
+    "HTTP 409 mechanism inferred from cookie/reload bodies; vendor and underlying document existence not established.",
+    "Certificate expiry date and affected chain element not independently extracted.",
+    "487 previously reachable audit URLs, removed ICAR sources, historical TANUVAS 2025-26 URL and supplemental sources excluded from fresh requests.",
+    "Prior remediation caches/alternate government and institutional copies remain historical context, without new authentication here."
+  ],
+  "changeControl": {
+    "scope": "Actions by the bounded access-research sub-agent at report creation; parent integration and validation are tracked in PR #222.",
+    "repositoryFilesWritten": [
+      "docs/reviews/course-library-source-access-followup-2026-10-29.json"
+    ],
+    "priorAuditChanged": false,
+    "priorRemediationChanged": false,
+    "courseRecordsChanged": false,
+    "applicationFilesChanged": false,
+    "protectedWorkflowsAccessed": false,
+    "testAccountsUsed": false,
+    "realStudentDataTouched": false,
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "deployed": false,
+    "validation": "Exact 20-URL set, uniqueness, outcome mapping, evidence, required fields and counts checked; input SHA-256 hashes match. Git baseline clean before normal-network retrieval."
+  }
+}

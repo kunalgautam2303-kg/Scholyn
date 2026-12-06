@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "country profile",
+    "targetPath": "content/study-abroad/countries/germany.json",
+    "targetRole": "country profile",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "country": {
+    "id": "germany",
+    "slug": "germany",
+    "name": "Germany",
+    "shortName": "Germany",
+    "flagCode": "DE",
+    "capital": "Berlin",
+    "currency": "EUR",
+    "languages": [
+      "German",
+      "English for many international programs"
+    ],
+    "timeDifferenceFromIndia": "India is generally 3.5 to 4.5 hours ahead, depending on daylight saving.",
+    "climate": "Temperate climate with cold winters and mild summers.",
+    "majorStudentCities": [
+      "Berlin",
+      "Munich",
+      "Aachen",
+      "Hamburg",
+      "Stuttgart",
+      "Dresden",
+      "Frankfurt"
+    ],
+    "overview": "A strong public-university system with many technical, research and applied-sciences options, including English-taught programs.",
+    "whyStudy": [
+      "Strong engineering and research reputation",
+      "Many public universities",
+      "DAAD-backed discovery and scholarship data",
+      "Industry links in technical fields"
+    ],
+    "rightForYou": [
+      "Budget matters and you are ready to handle documentation carefully.",
+      "You are comfortable with German language and culture even in English-taught programs.",
+      "Your course profile aligns with Germany's academic structures."
+    ],
+    "cautions": [
+      "German language can matter for daily life and internships.",
+      "Admission can be strict about subject background.",
+      "Blocked-account and visa details must be checked from official sources."
+    ],
+    "educationSystem": {
+      "afterClass12": [
+        "Bachelor's degree",
+        "Studienkolleg or pathway where required",
+        "University of Applied Sciences pathway"
+      ],
+      "afterGraduation": [
+        "Master's degree",
+        "MBA",
+        "Specialised master's"
+      ],
+      "research": [
+        "Doctoral research",
+        "Structured PhD program"
+      ],
+      "notes": [
+        "Public universities and universities of applied sciences have different academic orientations.",
+        "Eligibility after Indian Class 12 can require careful pathway review.",
+        "English-taught program databases should be checked at DAAD and university sites."
+      ]
+    },
+    "intakes": [
+      {
+        "name": "Winter",
+        "typicalMonths": "September to October",
+        "status": "major"
+      },
+      {
+        "name": "Summer",
+        "typicalMonths": "March to April",
+        "status": "secondary"
+      }
+    ],
+    "popularFields": [
+      "Engineering",
+      "Computer Science",
+      "Automotive",
+      "Data Science",
+      "Renewable Energy",
+      "Business",
+      "Life Sciences"
+    ],
+    "costProfile": {
+      "annualTuitionPlanningRange": "Some public pathways may have low tuition, but semester contributions and state-specific fees vary.",
+      "monthlyLivingPlanningRange": "Living-cost proof and city expenses must be verified from official sources.",
+      "planningEstimate": true
+    },
+    "visa": {
+      "name": "Student visa or residence route for study",
+      "sourceIds": [
+        "daad",
+        "daad-visa",
+        "daad-programmes"
+      ],
+      "sourceLimitedNotice": "Visa, blocked-account and residence requirements must be verified from German mission or official government sources for the applicant's location."
+    },
+    "work": {
+      "duringStudy": "Verify student work limits from official German sources.",
+      "afterGraduation": "Verify post-study job-seeker and work routes from official German sources.",
+      "sourceIds": [
+        "daad"
+      ]
+    },
+    "sourceIds": [
+      "daad",
+      "daad-programmes",
+      "daad-scholarships",
+      "daad-visa"
+    ],
+    "planningDefaults": {
+      "annualTuitionInr": 300000,
+      "monthlyLivingInr": 85000,
+      "visaInsuranceTravelInr": 300000
+    },
+    "studentQueryMap": [
+      "Can I study in Germany after Class 12, graduation or work experience?",
+      "Which course, institution type, city and intake fit my profile?",
+      "Which intake should I target and when should I start?",
+      "Do I need IELTS, TOEFL, PTE, Duolingo, SAT, GRE, GMAT, local language or portfolio evidence?",
+      "How much money should my family plan before applications and visa?",
+      "How do scholarships, bursaries, assistantships, waivers or funding routes work in Germany?",
+      "What documents are needed for admission, scholarship and visa stages?",
+      "What official visa or residence documents do I need for Germany?",
+      "Can I work while studying, do internships or stay after graduation?",
+      "How should parents or sponsors verify safety, housing, cost and official credibility?"
+    ],
+    "studyLevelGuidance": [
+      {
+        "title": "After Class 12",
+        "items": [
+          "Direct bachelor route only where Indian Class 12 eligibility is accepted",
+          "Studienkolleg or pathway where required",
+          "University of Applied Sciences route",
+          "English-taught bachelor where official subject and language rules match"
+        ]
+      },
+      {
+        "title": "After graduation",
+        "items": [
+          "Consecutive master in the same or related field",
+          "Non-consecutive or professional master where offered",
+          "MBA with work-experience checks",
+          "Research master or PhD with professor and funding fit"
+        ]
+      },
+      {
+        "title": "Research or PhD",
+        "items": [
+          "Start with research area, faculty or supervisor fit and funding model.",
+          "Prepare academic CV, research statement, writing sample and strong recommendations where required.",
+          "Check whether funding comes from the department, project, scholarship, supervisor or self-funded route.",
+          "Verify lab, ethics, licensing, fieldwork and language requirements before applying."
+        ]
+      },
+      {
+        "title": "Pathways and professional courses",
+        "items": [
+          "Students must check whether their school or degree background meets German higher-education entrance rules before assuming direct admission.",
+          "For medicine, nursing, law, psychology, architecture, education and other regulated fields, check licensing before choosing a course.",
+          "Compare direct entry, pathway, diploma and transfer routes by final degree outcome and total cost.",
+          "Do not assume a pathway guarantees progression unless the official contract and conditions say so."
+        ]
+      }
+    ],
+    "applicationPlan": [
+      {
+        "title": "18 to 12 months before intake",
+        "items": [
+          "Choose career direction, target level and course family.",
+          "Study the country profile using DAAD and official university pages.",
+          "Set a family budget ceiling and scholarship strategy.",
+          "Plan German or English language proof depending on the program, plus APS or document checks where applicable early."
+        ]
+      },
+      {
+        "title": "12 to 8 months before intake",
+        "items": [
+          "Build a balanced shortlist by program fit, recognition, cost, city, student support and outcomes.",
+          "Collect passport, transcripts, marksheets, grading explanations and test plans.",
+          "Request recommendations before deadline pressure begins.",
+          "Start SOP, personal statement, CV, essays, portfolio or research proposal where required."
+        ]
+      },
+      {
+        "title": "8 to 4 months before intake",
+        "items": [
+          "Submit through official university, national or approved application routes.",
+          "Track scholarship, accommodation, deposit and document-upload deadlines.",
+          "Compare offers by total cost, course value, location and official conditions.",
+          "Do not pay deposits until refund rules, conditions and visa consequences are clear."
+        ]
+      },
+      {
+        "title": "After admission",
+        "items": [
+          "Complete student visa/residence permit, blocked-account or financial proof and admission checks from official German mission or immigration sources or the university's official international office.",
+          "Prepare financial proof, health insurance, accommodation and travel documents as instructed.",
+          "Keep application answers, visa documents and funding story consistent.",
+          "Book travel only after visa, entry timing, housing and orientation details are clear."
+        ]
+      }
+    ],
+    "documentGuidance": [
+      {
+        "title": "Academic documents",
+        "items": [
+          "Class 10 and Class 12 marksheets or predicted scores for undergraduate routes.",
+          "Undergraduate transcripts, degree certificate and grading scale for postgraduate routes.",
+          "Official translations, apostille/legalisation or credential evaluation where required.",
+          "Syllabus, course descriptions or credit details where the university asks for them."
+        ]
+      },
+      {
+        "title": "Application documents",
+        "items": [
+          "Passport and official application form.",
+          "SOP, personal statement or essays tailored to the program and country.",
+          "Letters of recommendation from teachers, professors, employers or mentors who know your work.",
+          "CV, portfolio, writing sample, research proposal or interview material where required."
+        ]
+      },
+      {
+        "title": "Testing documents",
+        "items": [
+          "German or English language proof depending on the program, plus APS or document checks where applicable.",
+          "SAT, ACT, GRE, GMAT or specialist tests only where the official program requires or values them.",
+          "Portfolio, audition, design task or entrance test for creative and selective programs.",
+          "Retest plan and score-send deadlines aligned with the application calendar."
+        ]
+      },
+      {
+        "title": "Money and visa documents",
+        "items": [
+          "Admission letter and documents required for student visa/residence permit, blocked-account or financial proof and admission checks.",
+          "Bank, sponsor, scholarship, loan or assistantship evidence that matches official instructions.",
+          "Accommodation, insurance, medical, biometrics or registration records where required.",
+          "Copies of every submitted application, receipt and decision letter."
+        ]
+      }
+    ],
+    "budgetGuidance": [
+      {
+        "title": "Build the full cost, not only tuition",
+        "items": [
+          "Add tuition, mandatory fees, housing, food, transport, books, laptop, health insurance, visa-related costs and travel.",
+          "Plan semester contribution, possible tuition in some states/programs, blocked-account proof, health insurance, housing deposit, city rent and visa costs.",
+          "Keep a currency buffer and emergency amount for the first term.",
+          "Check deposit and refund terms before payment."
+        ]
+      },
+      {
+        "title": "Funding routes to compare",
+        "items": [
+          "University scholarships, bursaries, fee waivers or merit awards.",
+          "Government, national agency or provider scholarships where available.",
+          "Assistantships, fellowships, paid placements or co-op only where officially permitted.",
+          "Education loan, family sponsorship and documented sponsor support."
+        ]
+      },
+      {
+        "title": "Scholarship reality check",
+        "items": [
+          "Scholarship deadlines may close before admission deadlines.",
+          "Awards can be partial, competitive and renewable only if conditions are met.",
+          "Funding may depend on course, nationality, level, department or academic performance.",
+          "No agent or listing should be treated as final unless the official provider confirms it."
+        ]
+      },
+      {
+        "title": "Affordable-shortlist strategy",
+        "items": [
+          "Mix ambitious choices with realistic admission and financially workable options.",
+          "Compare city cost, housing availability and transport with tuition.",
+          "Look at graduation outcomes, internships, support services and recognition, not only annual tuition.",
+          "Keep at least one option that remains workable without a major scholarship."
+        ]
+      }
+    ],
+    "visaStatusGuidance": [
+      {
+        "title": "Before applying for visa",
+        "items": [
+          "Confirm DAAD program fit, language proof, APS where applicable, blocked account and residence permit from official sources.",
+          "Use only official government, national agency and university pages for current visa requirements.",
+          "Make sure the course, institution, funding and study intent are consistent across all documents.",
+          "Check whether dependants, minors, health insurance, medical tests or biometrics add extra steps."
+        ]
+      },
+      {
+        "title": "Visa or residence preparation",
+        "items": [
+          "Be ready to explain why this course, institution, city and career direction fit your background.",
+          "Carry academic documents, admission documents, financial proof and test results as instructed.",
+          "Do not use false documents, vague funding or copied statements.",
+          "Remember that visa approval and border entry are separate official decisions."
+        ]
+      },
+      {
+        "title": "After arrival",
+        "items": [
+          "Complete registration, address, health insurance, biometric or residence-card steps where required.",
+          "Attend the institution and course connected to your visa or residence status.",
+          "Ask the international office before changing course, dropping credits, working or travelling.",
+          "Track visa expiry, renewal, extension, transfer and post-study timelines."
+        ]
+      },
+      {
+        "title": "Family and sponsors",
+        "items": [
+          "Dependants may have separate eligibility, cost and work rules.",
+          "Sponsor funds must be documented in the format official instructions require.",
+          "Parents should verify housing, safety, insurance, emergency support and refund rules.",
+          "Do not assume family travel or stay rights until official guidance confirms them."
+        ]
+      }
+    ],
+    "workCareerGuidance": [
+      {
+        "title": "During study",
+        "items": [
+          "Student employment, internships and thesis work should be checked from official German rules and the university international office.",
+          "Work should support the study plan, not become the main way to fund tuition.",
+          "Unauthorized work can damage immigration status and future applications.",
+          "Check campus career services and international-office guidance before accepting work."
+        ]
+      },
+      {
+        "title": "Internships and placements",
+        "items": [
+          "Confirm whether internships are compulsory, optional, credit-bearing, paid or restricted.",
+          "Check whether the placement needs university approval, employer paperwork or visa/residence permission.",
+          "For co-op, practicum, clinical, teaching or industry placements, check eligibility before enrolling.",
+          "Keep written approval and records for every authorized placement."
+        ]
+      },
+      {
+        "title": "After graduation",
+        "items": [
+          "Post-study residence or job-search routes must be verified from official German immigration sources for the exact qualification and situation.",
+          "Post-study permission is not the same as a job offer, permanent residence or guaranteed immigration outcome.",
+          "Career planning should include employer demand, networking, internships and backup routes.",
+          "Regulated professions may require exams, local registration or supervised practice."
+        ]
+      },
+      {
+        "title": "Career planning",
+        "items": [
+          "Compare university career support, alumni outcomes, industry location and internship access.",
+          "Build projects, research, competitions, volunteering or work samples from the first term.",
+          "Understand salary, work permit and return-on-investment scenarios before choosing the most expensive option.",
+          "Keep a realistic India, home-country or alternate-destination plan."
+        ]
+      }
+    ],
+    "commonMistakes": [
+      "Choosing a country or university only by ranking without checking course fit, recognition, cost and outcomes.",
+      "Assuming every institution follows the same deadline, test policy or scholarship process.",
+      "Ignoring housing, insurance, visa costs, deposits, travel and currency movement.",
+      "Applying late for scholarships, accommodation or visa appointments.",
+      "Using generic SOP, essay, CV or recommendation content for every application.",
+      "Treating visa, work or post-study claims from non-official sources as final.",
+      "Not checking DAAD program fit, language proof, APS where applicable, blocked account and residence permit before paying deposits.",
+      "Accepting work or internships before confirming authorization.",
+      "Skipping licensing checks for regulated careers.",
+      "Booking travel before visa, entry timing, housing and orientation details are confirmed."
+    ],
+    "studentFaqs": [
+      {
+        "question": "Can I study in Germany after Class 12?",
+        "answer": "Yes, but the best route depends on your subjects, marks, budget, language readiness and official entry requirements. Common routes include Direct bachelor route only where Indian Class 12 eligibility is accepted, Studienkolleg or pathway where required, University of Applied Sciences route."
+      },
+      {
+        "question": "Can I go to Germany after graduation from India?",
+        "answer": "Yes. Students usually compare Consecutive master in the same or related field, Non-consecutive or professional master where offered, MBA with work-experience checks. The program page decides degree, CGPA, prerequisite, test and work-experience rules."
+      },
+      {
+        "question": "Which intake should I target?",
+        "answer": "Winter intake is the main start for many programs, while Summer intake is available in selected programs. Deadlines can be much earlier for uni-assist, APS or visa preparation."
+      },
+      {
+        "question": "Do I need an English or local language test?",
+        "answer": "Check each program page. German or English language proof depending on the program, plus APS or document checks where applicable may apply, and waiver rules vary by institution."
+      },
+      {
+        "question": "Do I need SAT, GRE, GMAT or a portfolio?",
+        "answer": "Only where the official program requires, recommends or values it. Do not spend on tests until your target list is clear."
+      },
+      {
+        "question": "Is a pathway or foundation course a good option?",
+        "answer": "Students must check whether their school or degree background meets German higher-education entrance rules before assuming direct admission."
+      },
+      {
+        "question": "How much will it cost?",
+        "answer": "Costs vary by city, institution and course. Plan semester contribution, possible tuition in some states/programs, blocked-account proof, health insurance, housing deposit, city rent and visa costs. Replace planning estimates with official tuition, fee and living-cost figures before applying."
+      },
+      {
+        "question": "Can I get a scholarship?",
+        "answer": "Possibly, but it is competitive and program-specific. Check official scholarship, department and university pages before assuming any award."
+      },
+      {
+        "question": "Can I work while studying?",
+        "answer": "Student employment, internships and thesis work should be checked from official German rules and the university international office."
+      },
+      {
+        "question": "Can I stay after graduation?",
+        "answer": "Post-study residence or job-search routes must be verified from official German immigration sources for the exact qualification and situation."
+      },
+      {
+        "question": "What official visa document should I understand for Germany?",
+        "answer": "Start with student visa/residence permit, blocked-account or financial proof and admission checks. Use official German mission or immigration sources and the university international office for the current sequence and documents."
+      },
+      {
+        "question": "How many universities should I apply to?",
+        "answer": "Build a balanced shortlist across ambitious, realistic and affordable choices. The right number depends on application fees, document effort, deadlines and course availability."
+      },
+      {
+        "question": "How should parents verify safety and authenticity?",
+        "answer": "Use official university pages, DAAD, government visa pages and institution housing/support information. Check refund policy, emergency support, insurance and total cost before payment."
+      },
+      {
+        "question": "Can admission, visa or post-study work be guaranteed?",
+        "answer": "No. Admission, visa, scholarships and work outcomes are separate decisions controlled by institutions, governments and employers."
+      }
+    ],
+    "officialProgrammeFeeRecordIds": [
+      "tum-data-engineering-analytics-msc-2026"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "examId": "neet-ug",
+  "cycle": "NEET (UG) 2026",
+  "status": "result-declared",
+  "currentPhase": "NEET (UG) 2026 was re-conducted on 21 June 2026 after the original 3 May examination. NTA has published final answer keys, results and the 2026 scorecard; medical and allied admission counselling now proceeds through the relevant counselling authorities.",
+  "dates": {
+    "notification": {"value": "NEET (UG) 2026 Information Bulletin", "status": "announced", "sourceRef": "neet-2026-bulletin"},
+    "registrationOpen": {"value": "2026-02-08", "status": "announced", "sourceRef": "neet-2026-bulletin"},
+    "registrationClose": {"value": "2026-03-08 21:00 IST; fee payment permitted until 23:50 IST", "status": "announced", "sourceRef": "neet-2026-bulletin"},
+    "correctionWindow": {"value": "2026-03-10 to 2026-03-12", "status": "announced", "sourceRef": "neet-2026-bulletin"},
+    "admitCard": {"value": "Admit cards were released for the 21 June 2026 re-examination", "status": "announced", "sourceRef": "neet-2026-public-notices"},
+    "examDates": [
+      {"value": "Original examination: 2026-05-03 14:00-17:00 IST; NTA subsequently published fee-refund/re-examination action", "status": "announced", "sourceRef": "neet-2026-bulletin"},
+      {"value": "Re-examination: 2026-06-21", "status": "announced", "sourceRef": "neet-2026-public-notices"}
+    ],
+    "answerKey": {"value": "Final answer keys for the NEET (UG) 2026 re-examination are published", "status": "announced", "sourceRef": "neet-2026-documents"},
+    "result": {"value": "Result published for the 21 June re-examination; scorecard page published 2026-07-16", "status": "announced", "sourceRef": "neet-2026-scorecard"},
+    "counselling": {"value": "Counselling/admission schedules are published separately by the competent central, state and institutional counselling authorities after the NTA result", "status": "awaiting-notification", "sourceRef": "neet-2026-home"}
+  },
+  "application": {
+    "officialApplyUrl": null,
+    "fees": [
+      {"category": "General — examination centres in India", "amount": "₹1,700"},
+      {"category": "General-EWS/OBC-NCL — examination centres in India", "amount": "₹1,600"},
+      {"category": "SC/ST/PwBD/PwD/Third Gender — examination centres in India", "amount": "₹1,000"},
+      {"category": "Candidates using examination centres outside India", "amount": "₹9,500"},
+      {"category": "2026 special action", "amount": "NTA published refund notices for the examination held on 3 May 2026", "note": "This was a cycle-specific refund action and does not change the original fee schedule."}
+    ],
+    "documents": ["Application identity/personal details", "Photograph and signature", "Class 10/12 and eligibility details", "Category/EWS/PwD documentation where applicable", "Identity/document details required by NTA"],
+    "uploadSpecifications": ["Use the NEET (UG) 2026 Information Bulletin for the exact image/document formats and file-size limits."],
+    "correctionPolicy": "The announced 2026 correction window ran from 10 to 12 March 2026 for permitted particulars; later NTA notices separately handled bank-account details for the special fee-refund process.",
+    "helpline": []
+  },
+  "currentPatternOverrides": {
+    "mode": "Pen-and-paper examination",
+    "duration": "3 hours",
+    "totalQuestions": 180,
+    "totalMarks": 720,
+    "sections": ["Physics — 45 questions / 180 marks", "Chemistry — 45 questions / 180 marks", "Biology — 90 questions / 360 marks"]
+  },
+  "currentEligibilityOverrides": {},
+  "examDay": {
+    "reporting": "Follow the reporting and gate-closing time printed on the NEET (UG) 2026 re-examination admit card.",
+    "documentsToCarry": ["NEET (UG) 2026 admit card", "Identity/documentation specified in the NTA admit-card instructions"],
+    "prohibitedItems": ["Items prohibited by the NTA NEET exam-day and dress-code advisories"],
+    "dressCode": "NTA published a specific dress-code and permissible-items advisory for the 2026 re-examination; candidates were required to follow that advisory and their admit card.",
+    "lateEntryRule": "Follow the centre gate-closing rule printed on the admit card.",
+    "scribeOrPwDArrangements": "NTA published dedicated scribe and compensatory-time instructions for eligible PwD/PwBD candidates for the 21 June 2026 re-examination."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "NTA publishes the NEET (UG) score/rank. Admission is then governed by the applicable central/state counselling authority, reservation rules, programme eligibility and participating institution rules.",
+    "tieBreaking": "Follow the NEET (UG) 2026 Information Bulletin/result rules for rank and tie-breaking.",
+    "scoreValidity": "Used for the NEET (UG) 2026 admission cycle and other programmes legally using the 2026 NEET score.",
+    "answerKeyChallenge": "NTA published a provisional-answer-key challenge process for the 21 June 2026 re-examination before releasing final answer keys.",
+    "counsellingOrNextStep": "Candidates use the 2026 score/rank in the counselling route applicable to their quota/programme — for example the competent national counselling body or the relevant state counselling authority. NTA itself conducts the examination and result, not all downstream seat counselling.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "neet-2026-bulletin", "name": "NTA — NEET (UG) 2026 Information Bulletin", "url": "https://neet.nta.nic.in/document-category/public-notices/page/4/", "sourceType": "official-exam-authority", "claimsSupported": ["Registration dates", "application fee schedule", "correction window", "original exam schedule and pattern"]},
+    {"id": "neet-2026-public-notices", "name": "NTA — NEET (UG) 2026 Public Notices", "url": "https://neet.nta.nic.in/public-notices/", "sourceType": "official-exam-authority", "claimsSupported": ["21 June 2026 re-examination", "admit cards", "answer-key challenge", "refund notices"]},
+    {"id": "neet-2026-documents", "name": "NTA — NEET (UG) 2026 Documents", "url": "https://neet.nta.nic.in/documents/", "sourceType": "official-exam-authority", "claimsSupported": ["Final answer keys", "result press release", "fee-refund notices"]},
+    {"id": "neet-2026-scorecard", "name": "NTA — Score Card for NEET (UG) 2026", "url": "https://neet.nta.nic.in/score-card-for-neet-ug-2026/", "sourceType": "official-exam-authority", "claimsSupported": ["2026 scorecard publication"]},
+    {"id": "neet-2026-home", "name": "NTA — NEET official 2026 website", "url": "https://neet.nta.nic.in/", "sourceType": "official-exam-authority", "claimsSupported": ["Current result/scorecard and 2026 public-notice state"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

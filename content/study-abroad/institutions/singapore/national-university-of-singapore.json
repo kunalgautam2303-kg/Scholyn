@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/singapore/national-university-of-singapore.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "national-university-of-singapore",
+    "officialName": "National University of Singapore",
+    "countryId": "singapore",
+    "city": "Singapore",
+    "type": "Autonomous university",
+    "officialWebsite": "https://www.nus.edu.sg/",
+    "internationalAdmissionsUrl": "https://www.nus.edu.sg/oam/admissions/international-qualifications",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Computer Science",
+      "Engineering",
+      "Business",
+      "Medicine",
+      "Data Science"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on National University of Singapore official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Master of Computing with Specialisations. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Master of Computing with Specialisations: Tuition fees including prevailing 9% GST: SGD 67,144 for new students from Semester 1 AY2026/2027 onward.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "nus-master-computing-specialisation-2026"
+    ]
+  }
+}

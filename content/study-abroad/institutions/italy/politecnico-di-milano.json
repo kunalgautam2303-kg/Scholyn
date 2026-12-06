@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/italy/politecnico-di-milano.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "politecnico-di-milano",
+    "officialName": "Politecnico di Milano",
+    "countryId": "italy",
+    "city": "Milan",
+    "type": "Public technical university",
+    "officialWebsite": "https://www.polimi.it/en",
+    "internationalAdmissionsUrl": "https://www.polimi.it/en/international-prospective-students",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Engineering",
+      "Architecture",
+      "Design",
+      "Computer Science",
+      "Data Science"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on Politecnico di Milano official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Computer Science and Engineering, Laurea Magistrale. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Computer Science and Engineering, Laurea Magistrale: Official Laurea/Laurea Magistrale fee guidance shows annual fee calculation from EUR 157.04 up to a maximum of EUR 3,943.04 for a standard study plan, depending on fee band/economic documentation.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "polimi-computer-science-engineering-msc-2026"
+    ]
+  }
+}

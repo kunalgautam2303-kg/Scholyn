@@ -1,0 +1,167 @@
+{
+  "status": "active",
+  "version": "2026-07-08-weeks-1-4",
+  "principle": "No thin or unverified public page should be published. Weak records remain draft/noindex until they pass the quality gate.",
+  "weeks1To4Goal": "Create a strict publication standard for career, exam, college, university, institute and course pages before scaling URLs.",
+  "publicationGate": {
+    "requiredForEveryPublicPage": [
+      "title or name",
+      "slug or id",
+      "canonicalUrl",
+      "minimum word count",
+      "all required sections",
+      "official source URL",
+      "lastVerifiedAt",
+      "nextReviewAt for changing facts",
+      "approved reviewStatus"
+    ],
+    "blockedStatuses": ["draft", "needs-review", "needs-official-fee-verification", "source-limited"],
+    "sitemapRule": "Only approved, complete, official-source-backed and indexable records can enter sitemap files."
+  },
+  "minimumWordCount": {
+    "careers": 900,
+    "exams": 1000,
+    "colleges": 1200,
+    "universities": 1200,
+    "institutes": 1200,
+    "courses": 900,
+    "questions": 350,
+    "compare": 650,
+    "guides": 900
+  },
+  "careerPageRequiredSections": [
+    "overview",
+    "eligibility",
+    "subjects",
+    "pathway",
+    "degrees",
+    "entranceExams",
+    "skills",
+    "salary",
+    "workEnvironment",
+    "specializations",
+    "employers",
+    "futureScope",
+    "aiImpact",
+    "alternatives",
+    "faqs",
+    "relatedCareers",
+    "sources"
+  ],
+  "examPageRequiredSections": [
+    "overview",
+    "eligibility",
+    "dates",
+    "syllabus",
+    "pattern",
+    "application",
+    "fees",
+    "preparation",
+    "cutoffs",
+    "counselling",
+    "participatingInstitutions",
+    "mistakes",
+    "faqs",
+    "sources"
+  ],
+  "collegeUniversityInstitutePageRequiredSections": [
+    "overview",
+    "coursesOffered",
+    "eligibility",
+    "admissions",
+    "examsAccepted",
+    "fees",
+    "scholarships",
+    "location",
+    "accreditation",
+    "placements",
+    "facilities",
+    "comparisons",
+    "faqs",
+    "officialLinks"
+  ],
+  "coursePageRequiredSections": [
+    "overview",
+    "eligibility",
+    "duration",
+    "subjects",
+    "admissionProcess",
+    "entranceExams",
+    "collegesOffering",
+    "fees",
+    "careerOptions",
+    "salary",
+    "futureScope",
+    "faqs",
+    "sources"
+  ],
+  "officialSourceHierarchy": {
+    "highestTrust": [
+      "official institution website",
+      "official admission portal",
+      "official fee page",
+      "official prospectus PDF",
+      "official regulator database",
+      "official counselling authority",
+      "official statutory disclosure",
+      "official NIRF data where applicable"
+    ],
+    "contextOnly": [
+      "news reports",
+      "student reviews",
+      "third-party college portals",
+      "blogs",
+      "social posts"
+    ]
+  },
+  "sectionRules": {
+    "salary": "Use ranges with role, location, experience, sector, source date and limitations.",
+    "fees": "Publish fee values only when an official fee source URL is present. Otherwise keep the page draft/noindex.",
+    "dates": "Use current official exam/admission dates. If not released, clearly say not released.",
+    "cutoffs": "Label year, round, category, quota and official source.",
+    "placements": "Use official placement reports, NIRF data, mandatory disclosures, audited reports or official career-services pages with year and cohort context.",
+    "accreditation": "Use regulator, accreditation, approval or statutory disclosure sources only.",
+    "comparisons": "Compare only relevant institutions by course, location, exam route, approval status, fee and student-fit factors."
+  },
+  "courseAndFeeStandard": {
+    "requiredForEachCourse": [
+      "courseName",
+      "level",
+      "duration",
+      "eligibility",
+      "courseSourceUrl",
+      "annualFee or totalFee",
+      "feeSourceUrl",
+      "lastVerifiedAt",
+      "reviewStatus"
+    ],
+    "rule": "Do not publish course or fee facts unless they are backed by official institution, admission, prospectus, fee, counselling or regulator sources."
+  },
+  "allIndiaInstitutionCoverageStandard": {
+    "goal": "Scholyn should build coverage for every currently operating and officially recognised higher-education college, university and institute in India.",
+    "internalRegistryRule": "A record can exist internally before it is publishable. Indexable publication requires complete details and official verification.",
+    "coverageSources": [
+      "AISHE institution registry",
+      "UGC university lists",
+      "AICTE approved institution dashboard",
+      "NMC medical college lists",
+      "BCI law college approvals",
+      "PCI pharmacy approvals",
+      "INC and state nursing council approvals",
+      "DCI dental college approvals",
+      "COA architecture institution approvals",
+      "ICAR agriculture education sources",
+      "NCTE teacher-education approvals",
+      "official institute group lists such as IIT, NIT, IIIT, IIM, AIIMS, NID, NIFT and FDDI"
+    ],
+    "pipeline": [
+      "Create national institution registry from official and regulator sources.",
+      "Deduplicate by AISHE code, regulator code, name, city, state and official website.",
+      "Create state-wise and regulator-wise batches.",
+      "Keep incomplete records draft/noindex.",
+      "Verify courses, admissions and fees from official sources.",
+      "Generate data/generated/institutions/universities.json from approved batches.",
+      "Publish sitemap URLs only after the quality gate passes."
+    ]
+  }
+}

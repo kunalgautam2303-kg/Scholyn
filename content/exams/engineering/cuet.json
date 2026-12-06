@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/cuet.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "cuet",
+    "name": "CUET",
+    "fullName": "Common University Entrance Test",
+    "authority": {
+      "name": "Official authority for CUET",
+      "officialWebsite": "https://cuet.nta.nic.in/"
+    },
+    "category": "general",
+    "level": "Undergraduate / postgraduate depending on version",
+    "scope": "national",
+    "examType": [
+      "general",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://cuet.nta.nic.in/",
+    "overview": "CUET is a common entrance test used by central universities and other participating universities for admission to undergraduate or postgraduate programs, depending on the CUET version and course.",
+    "eligibility": "Eligibility depends on the selected university, course and subject combination. Students should check both the CUET information bulletin and the admission rules of each target university.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year for each admission cycle",
+    "syllabus": [
+      "Language test",
+      "Domain-specific subjects",
+      "General test",
+      "Reasoning",
+      "Quantitative aptitude",
+      "Current awareness"
+    ],
+    "examPattern": "CUET is conducted as a computer-based test with language, domain-subject and general-test sections. Candidates choose subjects according to their target course and university requirements.",
+    "admissionOptions": [
+      "Undergraduate programs such as B.A., B.Sc., B.Com, BBA, BCA, B.Voc and other university-specific courses",
+      "Honours and major programs in humanities, science, commerce, languages, social sciences and interdisciplinary fields",
+      "Participating central, state, deemed and private university admissions",
+      "Course-specific admission based on CUET subject combination, university eligibility and merit list",
+      "Postgraduate admission where the relevant CUET PG route is used"
+    ],
+    "applicationProcess": [
+      "Check target university and course subject requirements.",
+      "Register for CUET and select the correct language, domain and general-test papers.",
+      "Complete application, fee payment and correction steps if opened.",
+      "Download admit card or city intimation as released.",
+      "Use CUET scores for university-specific counselling or admission forms."
+    ],
+    "preparationTips": [
+      "Match your preparation to the exact subjects required by target universities.",
+      "Revise NCERT or domain subjects for Class 12 level concepts.",
+      "Practice language comprehension and vocabulary daily.",
+      "Work on reasoning, arithmetic and current awareness for the general test.",
+      "Track each university's separate admission portal after results."
+    ],
+    "acceptedBy": [
+      "Central universities",
+      "State universities",
+      "Deemed universities",
+      "Private universities",
+      "Other participating institutions"
+    ],
+    "relatedCareers": [
+      "Computer Science Engineer",
+      "Artificial Intelligence Engineer",
+      "Data Science Engineer",
+      "Machine Learning Engineer",
+      "Software Engineer",
+      "Mechanical Engineer",
+      "Civil Engineer",
+      "Electrical Engineer",
+      "Electronics Engineer",
+      "Electronics & Communication Engineer",
+      "Robotics Engineer",
+      "Automobile Engineer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility depends on the selected university, course and subject combination. Students should check both the CUET information bulletin and the admission rules of each target university.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current CUET notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for CUET, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for CUET are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the CUET route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official CUET notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "CUET examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Language test",
+          "note": "See the current official CUET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Domain-specific subjects",
+          "note": "See the current official CUET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General test",
+          "note": "See the current official CUET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Reasoning",
+          "note": "See the current official CUET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Quantitative aptitude",
+          "note": "See the current official CUET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Current awareness",
+          "note": "See the current official CUET pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "CUET is conducted as a computer-based test with language, domain-subject and general-test sections. Candidates choose subjects according to their target course and university requirements.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for CUET to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Language test",
+        "topics": [
+          "Use the current official CUET syllabus for the exact topics under Language test."
+        ],
+        "officialSyllabusSourceRef": "official-cuet"
+      },
+      {
+        "subject": "Domain-specific subjects",
+        "topics": [
+          "Use the current official CUET syllabus for the exact topics under Domain-specific subjects."
+        ],
+        "officialSyllabusSourceRef": "official-cuet"
+      },
+      {
+        "subject": "General test",
+        "topics": [
+          "Use the current official CUET syllabus for the exact topics under General test."
+        ],
+        "officialSyllabusSourceRef": "official-cuet"
+      },
+      {
+        "subject": "Reasoning",
+        "topics": [
+          "Use the current official CUET syllabus for the exact topics under Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-cuet"
+      },
+      {
+        "subject": "Quantitative aptitude",
+        "topics": [
+          "Use the current official CUET syllabus for the exact topics under Quantitative aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-cuet"
+      },
+      {
+        "subject": "Current awareness",
+        "topics": [
+          "Use the current official CUET syllabus for the exact topics under Current awareness."
+        ],
+        "officialSyllabusSourceRef": "official-cuet"
+      }
+    ],
+    "selectionProcess": [
+      "CUET application and eligibility verification through the official process.",
+      "CUET assessment according to the official pattern.",
+      "Use CUET scores for university-specific counselling or admission forms.",
+      "After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Undergraduate programs such as B.A., B.Sc., B.Com, BBA, BCA, B.Voc and other university-specific courses",
+        "Honours and major programs in humanities, science, commerce, languages, social sciences and interdisciplinary fields",
+        "Participating central, state, deemed and private university admissions",
+        "Course-specific admission based on CUET subject combination, university eligibility and merit list",
+        "Postgraduate admission where the relevant CUET PG route is used"
+      ],
+      "institutionsOrServices": [
+        "Central universities",
+        "State universities",
+        "Deemed universities",
+        "Private universities",
+        "Other participating institutions"
+      ],
+      "nextStepAfterResult": "After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in CUET depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Match your preparation to the exact subjects required by target universities.",
+        "Revise NCERT or domain subjects for Class 12 level concepts.",
+        "Practice language comprehension and vocabulary daily.",
+        "Work on reasoning, arithmetic and current awareness for the general test.",
+        "Track each university's separate admission portal after results."
+      ],
+      "mockTestStrategy": [
+        "Use timed CUET mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated CUET pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official CUET website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CUET PG",
+      "CUSAT CAT",
+      "Institute Entrance",
+      "Institute Specific",
+      "Institute Specific Admissions",
+      "Manipal MET"
+    ],
+    "sources": [
+      {
+        "id": "official-cuet",
+        "label": "Official CUET page",
+        "name": "Official CUET page",
+        "url": "https://cuet.nta.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for CUET; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "cuet-purpose",
+        "question": "What is CUET used for?",
+        "answer": "CUET is a common entrance test used by central universities and other participating universities for admission to undergraduate or postgraduate programs, depending on the CUET version and course.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-authority",
+        "question": "Who conducts or governs CUET?",
+        "answer": "Official authority for CUET is the official authority recorded for CUET. Use https://cuet.nta.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-eligibility",
+        "question": "Who is eligible for CUET?",
+        "answer": "Eligibility depends on the selected university, course and subject combination. Students should check both the CUET information bulletin and the admission rules of each target university. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-subjects",
+        "question": "Which subjects are required for CUET?",
+        "answer": "No universal subject list is published in this stable profile because CUET subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-age-attempts",
+        "question": "Is there an age limit or attempt limit for CUET?",
+        "answer": "Check the current CUET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CUET, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-mode",
+        "question": "What is the mode of CUET?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-pattern",
+        "question": "What is the exam pattern of CUET?",
+        "answer": "CUET is conducted as a computer-based test with language, domain-subject and general-test sections. Candidates choose subjects according to their target course and university requirements. The assessment or selection stages recorded here are CUET examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-syllabus",
+        "question": "What is the syllabus for CUET?",
+        "answer": "The stable syllabus framework currently records Language test, Domain-specific subjects, General test, Reasoning, Quantitative aptitude. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-negative-marking",
+        "question": "Does CUET have negative marking?",
+        "answer": "CUET is conducted as a computer-based test with language, domain-subject and general-test sections. Candidates choose subjects according to their target course and university requirements. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-selection",
+        "question": "What happens after the CUET exam or assessment?",
+        "answer": "CUET application and eligibility verification through the official process. CUET assessment according to the official pattern. Use CUET scores for university-specific counselling or admission forms. After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-outcomes",
+        "question": "Which courses, posts or outcomes are available through CUET?",
+        "answer": "Undergraduate programs such as B.A., B.Sc., B.Com, BBA, BCA, B.Voc and other university-specific courses; Honours and major programs in humanities, science, commerce, languages, social sciences and interdisciplinary fields; Participating central, state, deemed and private university admissions; Course-specific admission based on CUET subject combination, university eligibility and merit list Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-accepted-by",
+        "question": "Which institutions or services accept CUET?",
+        "answer": "Central universities, State universities, Deemed universities, Private universities, Other participating institutions are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-preparation",
+        "question": "How should I prepare for CUET?",
+        "answer": "Match your preparation to the exact subjects required by target universities. Revise NCERT or domain subjects for Class 12 level concepts. Practice language comprehension and vocabulary daily. Work on reasoning, arithmetic and current awareness for the general test. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-after-result",
+        "question": "What should I do after the CUET result?",
+        "answer": "After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-alternatives",
+        "question": "What are alternatives or related exams to CUET?",
+        "answer": "Related exams in the same broad category include CUET PG, CUSAT CAT, Institute Entrance, Institute Specific, Institute Specific Admissions.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-application-process",
+        "question": "How do I apply for CUET?",
+        "answer": "The recorded application route for CUET is: Check target university and course subject requirements; Register for CUET and select the correct language, domain and general-test papers; Complete application, fee payment and correction steps if opened; Download admit card or city intimation as released; Use CUET scores for university-specific counselling or admission forms.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-application-documents",
+        "question": "Which documents are required for the CUET application?",
+        "answer": "The exact document and upload-specification list for CUET belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://cuet.nta.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-application-correction",
+        "question": "Can I correct my CUET application after submitting it?",
+        "answer": "A correction facility for CUET, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://cuet.nta.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-result-score-rank",
+        "question": "How are the CUET result, score or rank used?",
+        "answer": "After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-counselling",
+        "question": "Is counselling or another selection stage required after CUET?",
+        "answer": "After the CUET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-exam-day",
+        "question": "What should I carry on the CUET exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for CUET are current-cycle rules. Follow the current admit card and official exam-day instructions at https://cuet.nta.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-dates-fees",
+        "question": "Where should I check the latest CUET dates and fees?",
+        "answer": "Use https://cuet.nta.nic.in/ for the latest CUET notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-eligibility-check",
+        "question": "How can I confirm that I am eligible for CUET?",
+        "answer": "Eligibility depends on the selected university, course and subject combination. Students should check both the CUET information bulletin and the admission rules of each target university. Check the current CUET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CUET, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-language-calculator",
+        "question": "Which languages and calculator rules apply to CUET?",
+        "answer": "Language availability is not treated as universal in the stable CUET profile. Follow the current official exam-day instructions for CUET to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      },
+      {
+        "id": "cuet-preparation-resources",
+        "question": "Which official preparation resources should I use for CUET?",
+        "answer": "For CUET, the stable profile recommends: Check the official CUET website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-cuet"
+        ]
+      }
+    ],
+    "metaDescription": "CUET: CUET is a common entrance test used by central universities and other participating universities for admission to undergraduate or postgraduate...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": "CUET UG 2026",
+      "currentCycleStatus": "result-declared",
+      "placeholderCount": 11,
+      "faqCount": 25,
+      "status": "source-limited-cycle-verified"
+    }
+  }
+}

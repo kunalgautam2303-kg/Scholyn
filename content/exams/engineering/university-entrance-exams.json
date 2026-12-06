@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/university-entrance-exams.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "university-entrance-exams",
+    "name": "University Entrance Exams",
+    "fullName": "University Entrance Examinations",
+    "authority": {
+      "name": "Official authority for University Entrance Exams",
+      "officialWebsite": "https://cuet.nta.nic.in/"
+    },
+    "category": "general",
+    "level": "Undergraduate / postgraduate / certification depending on the exam",
+    "scope": "mixed",
+    "examType": [
+      "general",
+      "recruitment"
+    ],
+    "officialWebsite": "https://cuet.nta.nic.in/",
+    "overview": "University Entrance Examinations (University Entrance Exams) is a Undergraduate / postgraduate / certification depending on the exam examination, admission, recruitment or professional-qualification route governed by Official authority for University Entrance Exams. It is used for Undergraduate programs in participating universities; Postgraduate programs where applicable; Course-specific university admission. Recorded accepting institutions or services include Participating universities; Private institutes; Government institutions. The selection path includes University Entrance Exams application and eligibility verification through the official process. University Entrance Exams assessment according to the official pattern. Candidates should use the official University Entrance Exams notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Eligibility varies by course, level and institution. Students should check the official notification before applying.",
+    "mode": "Institution-specific tests",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Aptitude",
+      "Subject Knowledge",
+      "Language",
+      "Reasoning",
+      "General Awareness"
+    ],
+    "examPattern": "Exam pattern varies by the conducting body and selected course.",
+    "admissionOptions": [
+      "Undergraduate programs in participating universities",
+      "Postgraduate programs where applicable",
+      "Course-specific university admission",
+      "Institute counselling or merit-list based admission"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Participating universities",
+      "Private institutes",
+      "Government institutions",
+      "Professional programs"
+    ],
+    "relatedCareers": [
+      "Audiologist",
+      "Speech Therapist",
+      "Medical Laboratory Technologist",
+      "Optometrist",
+      "Clinical Psychologist",
+      "Counselling Psychologist",
+      "Child Psychologist",
+      "Educational Psychologist",
+      "Industrial & Organizational Psychologist",
+      "Forensic Psychologist",
+      "Sports Psychologist",
+      "Health Psychologist"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility varies by course, level and institution. Students should check the official notification before applying.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current University Entrance Exams notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for University Entrance Exams, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for University Entrance Exams are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the University Entrance Exams route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official University Entrance Exams notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Institution-specific tests",
+      "stages": [
+        "University Entrance Exams examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Aptitude",
+          "note": "See the current official University Entrance Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Subject Knowledge",
+          "note": "See the current official University Entrance Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Language",
+          "note": "See the current official University Entrance Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Reasoning",
+          "note": "See the current official University Entrance Exams pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Awareness",
+          "note": "See the current official University Entrance Exams pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Exam pattern varies by the conducting body and selected course.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for University Entrance Exams to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official University Entrance Exams syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-university-entrance-exams"
+      },
+      {
+        "subject": "Subject Knowledge",
+        "topics": [
+          "Use the current official University Entrance Exams syllabus for the exact topics under Subject Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-university-entrance-exams"
+      },
+      {
+        "subject": "Language",
+        "topics": [
+          "Use the current official University Entrance Exams syllabus for the exact topics under Language."
+        ],
+        "officialSyllabusSourceRef": "official-university-entrance-exams"
+      },
+      {
+        "subject": "Reasoning",
+        "topics": [
+          "Use the current official University Entrance Exams syllabus for the exact topics under Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-university-entrance-exams"
+      },
+      {
+        "subject": "General Awareness",
+        "topics": [
+          "Use the current official University Entrance Exams syllabus for the exact topics under General Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-university-entrance-exams"
+      }
+    ],
+    "selectionProcess": [
+      "University Entrance Exams application and eligibility verification through the official process.",
+      "University Entrance Exams assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Undergraduate programs in participating universities",
+        "Postgraduate programs where applicable",
+        "Course-specific university admission",
+        "Institute counselling or merit-list based admission"
+      ],
+      "institutionsOrServices": [
+        "Participating universities",
+        "Private institutes",
+        "Government institutions",
+        "Professional programs"
+      ],
+      "nextStepAfterResult": "After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in University Entrance Exams depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed University Entrance Exams mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated University Entrance Exams pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official University Entrance Exams website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CUET",
+      "CUET PG",
+      "CUSAT CAT",
+      "Institute Entrance",
+      "Institute Specific",
+      "Institute Specific Admissions"
+    ],
+    "sources": [
+      {
+        "id": "official-university-entrance-exams",
+        "label": "Official University Entrance Exams page",
+        "name": "Official University Entrance Exams page",
+        "url": "https://cuet.nta.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for University Entrance Exams; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "university-entrance-exams-purpose",
+        "question": "What is University Entrance Exams used for?",
+        "answer": "University Entrance Examinations (University Entrance Exams) is a Undergraduate / postgraduate / certification depending on the exam examination, admission, recruitment or professional-qualification route governed by Official authority for University Entrance Exams. It is used for Undergraduate programs in participating universities; Postgraduate programs where applicable; Course-specific university admission. Recorded accepting institutions or services include Participating universities; Private institutes; Government institutions. The selection path includes University Entrance Exams application and eligibility verification through the official process. University Entrance Exams assessment according to the official pattern. Candidates should use the official University Entrance Exams notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-authority",
+        "question": "Who conducts or governs University Entrance Exams?",
+        "answer": "Official authority for University Entrance Exams is the official authority recorded for University Entrance Exams. Use https://cuet.nta.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-eligibility",
+        "question": "Who is eligible for University Entrance Exams?",
+        "answer": "Eligibility varies by course, level and institution. Students should check the official notification before applying. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-subjects",
+        "question": "Which subjects are required for University Entrance Exams?",
+        "answer": "No universal subject list is published in this stable profile because University Entrance Exams subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-age-attempts",
+        "question": "Is there an age limit or attempt limit for University Entrance Exams?",
+        "answer": "Check the current University Entrance Exams notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for University Entrance Exams, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-mode",
+        "question": "What is the mode of University Entrance Exams?",
+        "answer": "Institution-specific tests The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-pattern",
+        "question": "What is the exam pattern of University Entrance Exams?",
+        "answer": "Exam pattern varies by the conducting body and selected course. The assessment or selection stages recorded here are University Entrance Exams examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-syllabus",
+        "question": "What is the syllabus for University Entrance Exams?",
+        "answer": "The stable syllabus framework currently records Aptitude, Subject Knowledge, Language, Reasoning, General Awareness. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-negative-marking",
+        "question": "Does University Entrance Exams have negative marking?",
+        "answer": "Exam pattern varies by the conducting body and selected course. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-selection",
+        "question": "What happens after the University Entrance Exams exam or assessment?",
+        "answer": "University Entrance Exams application and eligibility verification through the official process. University Entrance Exams assessment according to the official pattern. Download admit card and follow exam-day instructions. After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-outcomes",
+        "question": "Which courses, posts or outcomes are available through University Entrance Exams?",
+        "answer": "Undergraduate programs in participating universities; Postgraduate programs where applicable; Course-specific university admission; Institute counselling or merit-list based admission Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-accepted-by",
+        "question": "Which institutions or services accept University Entrance Exams?",
+        "answer": "Participating universities, Private institutes, Government institutions, Professional programs are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-preparation",
+        "question": "How should I prepare for University Entrance Exams?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-after-result",
+        "question": "What should I do after the University Entrance Exams result?",
+        "answer": "After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-alternatives",
+        "question": "What are alternatives or related exams to University Entrance Exams?",
+        "answer": "Related exams in the same broad category include CUET, CUET PG, CUSAT CAT, Institute Entrance, Institute Specific.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-application-process",
+        "question": "How do I apply for University Entrance Exams?",
+        "answer": "The recorded application route for University Entrance Exams is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-application-documents",
+        "question": "Which documents are required for the University Entrance Exams application?",
+        "answer": "The exact document and upload-specification list for University Entrance Exams belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://cuet.nta.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-application-correction",
+        "question": "Can I correct my University Entrance Exams application after submitting it?",
+        "answer": "A correction facility for University Entrance Exams, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://cuet.nta.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-result-score-rank",
+        "question": "How are the University Entrance Exams result, score or rank used?",
+        "answer": "After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-counselling",
+        "question": "Is counselling or another selection stage required after University Entrance Exams?",
+        "answer": "After the University Entrance Exams result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-exam-day",
+        "question": "What should I carry on the University Entrance Exams exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for University Entrance Exams are current-cycle rules. Follow the current admit card and official exam-day instructions at https://cuet.nta.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-dates-fees",
+        "question": "Where should I check the latest University Entrance Exams dates and fees?",
+        "answer": "Use https://cuet.nta.nic.in/ for the latest University Entrance Exams notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-eligibility-check",
+        "question": "How can I confirm that I am eligible for University Entrance Exams?",
+        "answer": "Eligibility varies by course, level and institution. Students should check the official notification before applying. Check the current University Entrance Exams notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for University Entrance Exams, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-language-calculator",
+        "question": "Which languages and calculator rules apply to University Entrance Exams?",
+        "answer": "Language availability is not treated as universal in the stable University Entrance Exams profile. Follow the current official exam-day instructions for University Entrance Exams to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      },
+      {
+        "id": "university-entrance-exams-preparation-resources",
+        "question": "Which official preparation resources should I use for University Entrance Exams?",
+        "answer": "For University Entrance Exams, the stable profile recommends: Check the official University Entrance Exams website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-university-entrance-exams"
+        ]
+      }
+    ],
+    "metaDescription": "University Entrance Exams: University Entrance Examinations (University Entrance Exams) is a Undergraduate / postgraduate / certification depending on the...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

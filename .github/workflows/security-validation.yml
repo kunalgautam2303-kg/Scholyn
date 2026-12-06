@@ -1,0 +1,54 @@
+name: Scholyn Security Validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scholyn-security-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run security test source set
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' categorized_tests < <(find tests/security -type f -name '*.test.mjs' -print0 | sort -z)
+          if [ "${#categorized_tests[@]}" -eq 0 ]; then
+            echo "No categorized security tests were found."
+            exit 1
+          fi
+
+          security_tests=()
+          for categorized in "${categorized_tests[@]}"; do
+            source_test="tests/$(basename "$categorized")"
+            if [ ! -f "$source_test" ]; then
+              echo "Missing authoritative root test for categorized security mirror: $categorized -> $source_test"
+              exit 1
+            fi
+            security_tests+=("$source_test")
+          done
+
+          printf 'Security source tests selected from categorized mirrors:\n'
+          printf ' - %s\n' "${security_tests[@]}"
+          node --test "${security_tests[@]}"
+
+      - name: Validate JavaScript syntax
+        run: npm run site:syntax

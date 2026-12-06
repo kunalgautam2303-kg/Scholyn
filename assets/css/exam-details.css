@@ -1,0 +1,223 @@
+/* ==========================================================
+   Scholyn
+   Exam Details
+========================================================== */
+
+.exam-details-hero{
+    padding:42px 0;
+    background:
+        radial-gradient(circle at top right,rgba(219,234,254,.9) 0%,transparent 34%),
+        linear-gradient(180deg,#F8FAFC 0%,#EEF4FF 100%);
+    border-bottom:1px solid var(--border);
+}
+
+.exam-hero-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 360px;
+    gap:34px;
+    align-items:start;
+    padding:38px;
+    border:1px solid var(--border);
+    border-radius:28px;
+    background:rgba(255,255,255,.94);
+    box-shadow:var(--shadow-lg);
+}
+
+.exam-details-hero h1{
+    max-width:760px;
+    color:var(--text);
+    font-size:44px;
+    line-height:1.08;
+    margin-bottom:14px;
+}
+
+.exam-details-hero p{
+    max-width:720px;
+    color:var(--text-secondary);
+    font-size:15px;
+    line-height:1.75;
+    margin-bottom:22px;
+}
+
+.official-exam-card{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-width:720px;
+    padding:16px 18px;
+    margin:0 0 20px;
+    border:1px solid rgba(37,99,235,.18);
+    border-radius:16px;
+    background:#EFF6FF;
+}
+
+.official-exam-card span{
+    color:var(--text);
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+
+.official-exam-card a{
+    color:var(--primary);
+    font-size:15px;
+    font-weight:700;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+}
+
+.mini-card p{
+    color:var(--text-secondary);
+    font-size:13px;
+    line-height:1.6;
+    margin-top:8px;
+}
+
+.admission-card{
+    min-height:138px;
+}
+
+.admission-card h3{
+    font-size:14px;
+    line-height:1.55;
+}
+
+#officialExamLink[hidden]{display:none;}
+.official-exam-card[hidden]{display:none;}
+
+/* Complete Exam Library presentation: natural card heights and readable long-form content. */
+#examV2DecisionDossier .card-grid{
+    align-items:start;
+    grid-auto-rows:max-content;
+}
+
+#examV2DecisionDossier .content-card{
+    height:auto;
+    min-width:0;
+    align-self:start;
+    overflow:visible;
+}
+
+#examV2DecisionDossier .content-card p,
+#examV2DecisionDossier .content-card li,
+#examV2DecisionDossier .info-chip{
+    overflow-wrap:anywhere;
+    word-break:normal;
+}
+
+#examV2DecisionDossier .exam-v2-cycle-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+#examV2DecisionDossier .exam-v2-balanced-grid,
+#examV2DecisionDossier .exam-v2-longform-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+#examV2DecisionDossier .exam-v2-related-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+#examV2DecisionDossier .content-card h3{
+    font-size:18px;
+    line-height:1.35;
+    margin-bottom:12px;
+}
+
+#examV2DecisionDossier .content-card p,
+#examV2DecisionDossier .content-card li{
+    font-size:13px;
+    line-height:1.65;
+}
+
+#examV2DecisionDossier .content-card ul{
+    margin:8px 0 0;
+    padding-left:20px;
+}
+
+#examV2DecisionDossier .content-card li + li{
+    margin-top:7px;
+}
+
+#examV2DecisionDossier .chip-grid{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:8px;
+}
+
+#examV2DecisionDossier .info-chip{
+    white-space:normal;
+    line-height:1.45;
+}
+
+#examV2DecisionDossier .exam-syllabus-block{
+    padding:10px 0;
+    border-bottom:1px solid var(--border-light,#e2e8f0);
+}
+
+#examV2DecisionDossier .exam-syllabus-block:last-child{
+    border-bottom:0;
+}
+
+#examV2DecisionDossier .exam-source-card{
+    max-width:none;
+}
+
+#examV2DecisionDossier .exam-source-card a{
+    overflow-wrap:anywhere;
+}
+
+#admissionOptions,
+#preparationTips,
+#relatedCareerGrid{
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    align-items:start;
+    grid-auto-rows:max-content;
+}
+
+#admissionOptions > *,
+#preparationTips > *,
+#relatedCareerGrid > *{
+    height:auto;
+    min-height:0;
+    align-self:start;
+}
+
+#applicationProcess{
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    align-items:start;
+    grid-auto-rows:max-content;
+}
+
+#applicationProcess .timeline-item{
+    height:auto;
+    min-height:0;
+    align-self:start;
+}
+
+@media(max-width:1100px){
+    .exam-hero-grid{grid-template-columns:1fr;}
+}
+
+@media(max-width:820px){
+    #examV2DecisionDossier .exam-v2-cycle-grid,
+    #examV2DecisionDossier .exam-v2-balanced-grid,
+    #examV2DecisionDossier .exam-v2-longform-grid,
+    #examV2DecisionDossier .exam-v2-related-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+    .exam-details-hero{padding:24px 0 34px;}
+    .exam-hero-grid{padding:24px;border-radius:22px;}
+    .exam-details-hero h1{font-size:32px;}
+}
+
+@media(max-width:520px){
+    .exam-hero-grid{padding:20px;border-radius:20px;}
+    .exam-details-hero h1{font-size:28px;}
+}

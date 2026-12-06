@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "courseId": "md-aerospace-medicine",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-23",
+      "reviewedAt": "2026-10-23",
+      "nextReviewAt": "2027-01-23",
+      "exampleLabel": "IAM Bengaluru MD Aerospace Medicine / AFMS 2026 admission framework",
+      "evidenceScope": "The individually read NMC Aerospace Medicine curriculum and RGUHS's exact 2025-26 affiliation notification establish the MD and named teaching institute. The actual AFMS 2026-29 bulletin establishes current priority-based entry, not universal national eligibility or an unrestricted civilian seat. The 2025-26 intake notification is not a 2026 vacancy guarantee. Published training examples are not proof that every old visit itinerary or piece of equipment remains available unchanged.",
+      "institution": {
+        "name": "Institute of Aerospace Medicine, Indian Air Force, Bengaluru",
+        "programmeSourceId": "rguhs-offering",
+        "publicStatusEvidence": "The Ministry of Defence AFMS official 2026-29 bulletin, Appendix F page 35, identifies IAM as an Indian Air Force institute providing postgraduate Aerospace Medicine training; it gives its RGUHS affiliation and public-service context.",
+        "publicStatusSource": "https://afmcdg1d.gov.in/showfile.php?lang=1&level=1&ls_id=336&lid=233",
+        "scope": "Exact MD Aerospace Medicine at IAM Bengaluru, named in RGUHS's 2025-26 notification. The active AFMS/MCC matrix and priority rules control later seat availability."
+      },
+      "missingEvidence": [],
+      "sourcesChecked": [
+        {
+          "id": "curriculum",
+          "name": "NMC - MD Aerospace Medicine competency curriculum",
+          "url": "https://nmc.org.in/storage/new/MD-Aerospace-medicine.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "33-page PDF. Pages 1-7 read for exact award, medical objectives, four content parts and three-year training; pages 9 and 12 for rotations, thesis and logbook; Appendix B pages 19 and 23-25 for applied physics, physiological measurements, high-altitude systems and acceleration/spatial-disorientation practicals. Historic visit examples and curricular competency targets are not universal current permissions or facility guarantees.",
+          "claims": ["qualification", "duration", "curriculum", "practicalTraining", "careerRoutes"]
+        },
+        {
+          "id": "rguhs-offering",
+          "name": "RGUHS - IAM continuation of affiliation, academic year 2025-26",
+          "url": "https://www.rguhs.ac.in/PreviousWebsite/institutions_rguhs/2026/MedicalColleges2025-26/2.AEROSPACE.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "One-page scanned notification, rendered and visually read. Dated 11 November 2025 and digitally signed 12 November 2025; explicitly names Institute of Aerospace Medicine, Vimanapura, Bengaluru and MD Aerospace Medicine for 2025-26. Used for the exact institution-award association, not an open 2026 seat or permanent intake.",
+          "claims": ["qualification", "institutionOffering", "dated affiliation boundary"]
+        },
+        {
+          "id": "afms-2026",
+          "name": "AFMS - PG courses through NEET PG/MDS 2026 information bulletin",
+          "url": "https://afmcdg1d.gov.in/showfile.php?lang=1&level=1&ls_id=336&lid=233",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Followed the live official News and Highlights link in a normal browser. The 36-page PDF response contains a 13-byte HTML prefix; unchanged embedded PDF bytes parsed successfully after excluding that wrapper. Pages 3-6, 8-9 and 11-13 read for priorities, NEET-PG, registration, medical entry, conditional civilian access and service/bond requirements; page 35 identifies IAM's Air Force/public teaching and university context. No TLS verification or browser warning was bypassed.",
+          "claims": ["eligibility", "entranceExams", "admissionProcess", "public institution identity", "service conditions"]
+        },
+        {
+          "id": "school-route",
+          "name": "NTA - NEET UG 2026 Information Bulletin",
+          "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/20260208939209382.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "Qualifying-examination codes on PDF pages 31-32 identify Physics, Chemistry, Biology/Biotechnology and English for the earlier medical-entry pathway. Reused only for school planning, not as the postgraduate selection route.",
+          "claims": ["schoolPathway", "earlier MBBS subjects"]
+        }
+      ],
+      "claimEvidence": {
+        "qualification": ["curriculum", "rguhs-offering"],
+        "curriculum": ["curriculum"],
+        "eligibility": ["afms-2026"],
+        "duration": ["curriculum"],
+        "practicalTraining": ["curriculum"],
+        "entranceExams": ["afms-2026"],
+        "institutionOffering": ["rguhs-offering", "afms-2026"],
+        "careerRoutes": ["curriculum", "afms-2026"],
+        "schoolPathway": ["school-route"]
+      },
+      "fields": {
+        "overview": "MD Aerospace Medicine applies medical science to people exposed to flight and related environments: altitude, acceleration, pressure change, noise, fatigue and human-system interaction. The IAM example combines clinical assessment with physiology, aviation operations, equipment evaluation and research. It is a medical postgraduate qualification, not aircraft-design engineering or pilot training.",
+        "eligibility": "The reviewed AFMS route is for recognised medical graduates meeting registration, internship, NEET-PG and the applicable priority conditions. AFMS first trains its own officers; surplus places, if any, follow the published priority system. For 2026-29, civilian Priority V access also has specified age, commissioning-medical and five-year service/bond conditions. A qualifying examination result alone does not establish eligibility, an available civilian place or admission. Check the active bulletin, later notices and exact seat before applying.",
+        "duration": "NMC's individual Aerospace Medicine document describes a three-year MD with clinical and departmental attachments, practical work and a thesis. Later service liability is a separate admission condition, not an extra academic year automatically added to the MD.",
+        "subjects": [
+          "Aeronautics, atmospheric physics, cabin pressure and biomedical instrumentation",
+          "High-altitude, acceleration, thermal and space physiology",
+          "Spatial disorientation, human factors, ergonomics and aircrew equipment",
+          "Clinical aviation medicine, visual and vestibular assessment and fatigue",
+          "Aeromedical investigation, prevention, research methods and biostatistics"
+        ],
+        "practicalTraining": "The curriculum includes supervised physiological measurements, high-altitude/oxygen-system demonstrations, aircrew-clothing fitment and acceleration/spatial-disorientation training. Clinical and departmental rotations connect this work to medical evaluation and human factors; a thesis and assessed logbook are required learning components. Its illustrative itinerary is not a guarantee of access to every listed base or system. Pressure, acceleration and other human-exposure exercises require authorised facilities and supervision, not home experimentation.",
+        "fitGuidance": "Consider whether you enjoy linking a physiological change to a real operating environment and explaining the uncertainty in a fitness or safety assessment. Interest in aviation can motivate study, but the everyday work also demands medical judgement, careful records, measurement, teamwork and responsibility for other people's safety.",
+        "reconsiderGuidance": "Compare this medical route with Aerospace Engineering if designing aircraft is the central attraction, or pilot training if operating aircraft is your aim. Do not choose IAM on the assumption of unrestricted civilian entry or no service commitments. Investigate actual duties, current admissions, fitness assessment and obligations before accepting a place.",
+        "mathematicsRequirement": "The MD gate is medical graduation and postgraduate eligibility, not an engineering Mathematics qualification. Quantitative reasoning remains central to gas/pressure relationships, acceleration, physiological data and research statistics. Check the earlier MBBS school-subject rules separately rather than assuming engineering entrance requirements apply to this medical degree.",
+        "biologyRequirement": "The earlier MBBS pathway uses current NEET-UG qualifying-subject conditions including Biology/Biotechnology, Physics, Chemistry and English. Aerospace Medicine then adds postgraduate medical selection and AFMS conditions. An interest in space biology, a B.Sc or an engineering degree alone does not replace MBBS for the reviewed route.",
+        "schoolPathway": {
+          "afterClass10": [
+            "Plan the senior-secondary subjects and recognised MBBS pathway before considering this later medical specialty.",
+            "Explore flight physiology through reading, safe simulations and public aggregate data; avoid human pressure, oxygen or acceleration experiments."
+          ],
+          "class11And12Subjects": [
+            "Check the active NEET-UG medical-entry subjects and develop Physics, Biology, clear communication and basic data interpretation."
+          ],
+          "afterClass12Routes": [
+            "Complete recognised MBBS, internship and medical registration requirements, then examine the current NEET-PG/AFMS priority route for the exact IAM MD offering."
+          ]
+        },
+        "entranceExams": [
+          "NEET-PG with the AFMS priority-based process for the reviewed 2026-29 route; all candidates register for AFMS through MCC, while the bulletin distinguishes DGAFMS handling of Priorities I/II from MCC counselling for III/IV/V. JEE is not this medical postgraduate entrance."
+        ],
+        "admissionProcess": [
+          "Check current medical qualification, internship, registration and NEET-PG requirements, then establish the exact AFMS priority and its documentary conditions.",
+          "Read the live AFMS bulletin and notices before selecting a seat, including civilian age, medical-board and service/bond obligations where applicable; confirm an actual Aerospace Medicine place in the active matrix.",
+          "Follow the appropriate DGAFMS/MCC process and institutional verification. The dated university affiliation notification establishes the programme, not an automatic current allotment."
+        ],
+        "collegesOffering": [
+          "Institute of Aerospace Medicine, Indian Air Force, Bengaluru: RGUHS's 2025-26 notification explicitly names MD Aerospace Medicine at this institute; the AFMS 2026-29 bulletin separately identifies its public postgraduate-training context. Current vacancies must be checked."
+        ],
+        "skills": [
+          "Relating flight-environment stresses to clinical and physiological findings",
+          "Interpreting measurements, operational context and limitations together",
+          "Communicating aeromedical opinions and safety concerns clearly",
+          "Evaluating human factors and equipment under authorised supervision",
+          "Designing research and maintaining accountable medical records"
+        ],
+        "specialisationGuidance": "Compare clinical aeromedical evaluation, human factors, physiological systems and research through actual supervised projects. A space-physiology module does not award an astronaut credential, and aircraft-related coursework is not pilot licensing. Check the additional authorisations and selection rules of any intended medical certification or operational role.",
+        "careerOptions": [
+          "Aeromedical or occupational-health work where the organisation accepts the MD and the doctor meets registration, training, authorisation and recruitment conditions",
+          "Aerospace physiology, human-factors, teaching or research work with the appropriate project, appointment and professional requirements"
+        ],
+        "higherStudies": [
+          "Investigate a relevant research doctorate after checking the university's accepted qualifications, supervisor, facilities and selection process.",
+          "Compare structured advanced work in occupational physiology, human factors or clinical aviation assessment only after verifying its award, entry and professional-authorisation conditions."
+        ],
+        "futureScope": "This is a focused medical field rather than a guarantee of an airline, defence or space-agency position. Progress depends on clinical competence, approved responsibilities, service conditions, research preparation and recruitment. The training title alone does not confer unrestricted authority to certify every aircrew category or access operational systems.",
+        "alternatives": [
+          "MD Physiology for a broader medical study of body function and experimental/research methods, with its own verified programme and admission route",
+          "MD Community Medicine for population and occupational-health questions approached through a different curriculum; it is not automatically equivalent to Aerospace Medicine"
+        ],
+        "counselorPrompts": [
+          "Am I more interested in human health in flight than in aircraft design or piloting?",
+          "Which AFMS priority would apply, and have I read all its current conditions?",
+          "What supervised clinical and physiological work does the institute actually provide?",
+          "How would I explain uncertainty in an assessment that affects another person's safety?",
+          "Have I understood service and bond obligations before treating a civilian seat as an option?"
+        ],
+        "regulation": "The evidence concerns a medical MD at IAM, with the exact 2025-26 university notification and AFMS 2026-29 entry framework kept distinct. Admission, commissioning standards, medical registration and later certification authority must be verified with the responsible bodies. Curriculum examples are not universal occupational permissions, a permanent intake or confirmation of a currently open seat.",
+        "faqs": [
+          {"question":"Is MD Aerospace Medicine an engineering degree?","answer":"No. The reviewed MD trains medical graduates in health, physiology and human performance in flight-related environments; aircraft design is a different engineering pathway."},
+          {"question":"Can I enter directly after Class 12 or B.Tech?","answer":"No direct substitution is established. The reviewed route requires recognised medical graduation and the applicable internship, registration and postgraduate conditions."},
+          {"question":"Which exact public programme is evidenced?","answer":"RGUHS's 2025-26 notification names MD Aerospace Medicine at the Institute of Aerospace Medicine, Indian Air Force, Bengaluru; AFMS's current bulletin identifies its training context."},
+          {"question":"Does that affiliation notification prove a civilian seat is open now?","answer":"No. Its academic year is 2025-26. The current AFMS/MCC matrix, priority, eligibility and allocation process must establish any later available place."},
+          {"question":"What entrance route supports this example?","answer":"NEET-PG with AFMS registration and priority-based handling supports the reviewed 2026-29 process; the relevant counselling authority differs by priority."},
+          {"question":"Can every civilian medical graduate join without further conditions?","answer":"No. The bulletin makes surplus-seat access conditional and specifies civilian age, commissioning-medical, service and bond requirements. Qualification alone is insufficient."},
+          {"question":"How long is the academic MD?","answer":"The individual NMC curriculum describes three years of academic, practical, clinical and research training; later service liability is a separate admission obligation."},
+          {"question":"What distinctive subjects are studied?","answer":"High-altitude and acceleration physiology, spatial disorientation, aircrew systems, human factors and clinical aeromedical evaluation connect medical science with flight environments."},
+          {"question":"What practical work is actually described?","answer":"Published examples include physiological measurements, oxygen-system demonstrations, clothing fitment and acceleration/spatial-disorientation work within supervised institutional training."},
+          {"question":"Can I try pressure or acceleration experiments as school preparation?","answer":"No. Use safe reading and simulations instead. Human exposure and specialised equipment require authorised facilities, screening and professional supervision."},
+          {"question":"Does the MD make me a pilot or astronaut?","answer":"No. Flight physiology and operational-context study do not award a pilot licence or an astronaut appointment, each of which has separate requirements and selection."},
+          {"question":"Is an airline or space-agency job assured?","answer":"No. Opportunities depend on competence, registration, role-specific authorisations, vacancies and recruitment; the public institute or course title guarantees no particular employer."}
+        ]
+      }
+    },
+    {
+      "courseId": "md-marine-medicine",
+      "status": "research-in-progress",
+      "attemptedAt": "2026-10-23",
+      "evidenceScope": "Read the individual NMC Marine Medicine document and current AFMS postgraduate-entry bulletin. The NMC preamble describes an existing Diploma in Marine Medicine at INHS Asvini and proposes its upgrade to a three-year MD. That proposed curriculum and a general Marine Medicine subject listing cannot by themselves establish an exact current MD offering. No national non-availability conclusion is made.",
+      "sourcesChecked": [
+        {
+          "id": "marine-curriculum",
+          "name": "NMC - MD Marine Medicine competency curriculum",
+          "url": "https://nmc.org.in/storage/new/MD-Marine_Medicine.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "84-page PDF; pages 1-4 read for maritime, diving and hyperbaric domains. Page 1 explicitly refers to an existing DMM at Institute of Naval Medicine, INHS Asvini and a proposed MD upgrade. That historical proposal is not treated as proof of current degree permission, current civilian access or unrestricted hyperbaric practice.",
+          "claims": ["individual curriculum located", "MD/Diploma implementation gap", "specialty domains"]
+        },
+        {
+          "id": "qualification-list",
+          "name": "NMC - Post-Graduate Medical Education Regulations 2023",
+          "url": "https://nmc.org.in/storage/cms/rules-regulation-nmc/V2DvjM4NiDLYroNAyPmg0KK95sLUTMnWbjTdcDO2.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "English Annexure 1 page 42 lists MD Marine Medicine, while Annexure 3 separately lists a Marine Medicine diploma. These labels confirm a regulatory distinction, not the currently offered exact award at one teaching campus.",
+          "claims": ["distinct regulatory award labels", "provider evidence boundary"]
+        },
+        {
+          "id": "afms-2026",
+          "name": "AFMS - PG courses through NEET PG/MDS 2026 information bulletin",
+          "url": "https://afmcdg1d.gov.in/showfile.php?lang=1&level=1&ls_id=336&lid=233",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-23",
+          "scope": "36-page official bulletin read for general medical/priority entry, counselling and civilian service/medical conditions. It is not an exact Marine Medicine degree seat matrix; those rules cannot be presented as proof that a specific MD place is available.",
+          "claims": ["AFMS entry context", "priority and service limitations", "exact offering gap"]
+        }
+      ],
+      "missingEvidence": [
+        "Obtain a current official institution/university permission or admission matrix explicitly naming MD Marine Medicine at a public teaching campus, distinguishing it from the existing diploma and from a proposed upgrade.",
+        "Verify that exact programme's implemented curriculum, practical/clinical assessment and entry route, including any AFMS priority and service restrictions.",
+        "Complete bespoke career, professional-authorisation, progression, school and FAQ guidance only after the exact award and provider evidence is resolved; do not infer that every medical graduate may independently run hyperbaric services."
+      ]
+    }
+  ]
+}

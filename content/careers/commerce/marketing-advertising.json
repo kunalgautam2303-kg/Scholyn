@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/marketing-advertising.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/commerce/marketing-advertising.json",
+    "targetRole": "commerce career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "marketing-advertising",
+    "name": "Marketing & Advertising",
+    "icon": "📣",
+    "description": "Branding, digital marketing, advertising and consumer communication careers.",
+    "file": "marketing-advertising.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

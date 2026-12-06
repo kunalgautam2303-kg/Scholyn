@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/government/upsc-cse.json",
+    "targetRole": "government exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "upsc-cse",
+    "name": "UPSC CSE",
+    "fullName": "Union Public Service Commission Civil Services Examination",
+    "authority": {
+      "name": "Union Public Service Commission",
+      "officialWebsite": "https://upsc.gov.in/"
+    },
+    "category": "humanities-social-sciences",
+    "level": "Graduate recruitment",
+    "scope": "national",
+    "examType": [
+      "humanities-social-sciences",
+      "recruitment"
+    ],
+    "officialWebsite": "https://upsc.gov.in/",
+    "overview": "Union Public Service Commission Civil Services Examination (UPSC CSE) is a Graduate recruitment examination, admission or professional-selection route associated with Humanities & Social Sciences. UPSC CSE is the national civil services examination for IAS, IPS, IFS and other central services. It is one of India's major public-service recruitment routes. The recorded outcomes include Indian Administrative Service and Indian Police Service. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Candidates usually need a bachelor's degree and must meet UPSC rules on age, attempts, nationality and category relaxation.",
+    "mode": "Prelims, mains and personality test",
+    "frequency": "Usually once a year",
+    "syllabus": [
+      "General Studies",
+      "CSAT",
+      "Essay",
+      "Indian heritage and history",
+      "Governance",
+      "Economy",
+      "Environment",
+      "Ethics",
+      "Optional subject"
+    ],
+    "examPattern": "The exam has objective prelims, descriptive mains and personality test. Final allocation depends on total marks, service preference, rank, category and vacancies.",
+    "admissionOptions": [
+      "Indian Administrative Service",
+      "Indian Police Service",
+      "Indian Foreign Service",
+      "Indian Revenue Service and other central services",
+      "Policy, governance, diplomacy and public administration careers"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "UPSC",
+      "Government of India",
+      "All India Services",
+      "Central civil services"
+    ],
+    "relatedCareers": [
+      "Army Officer",
+      "Navy Officer",
+      "Air Force Officer",
+      "Police Officer",
+      "IAS Officer",
+      "IPS Officer",
+      "IFS Officer",
+      "Defence Scientist",
+      "Paramilitary Officer",
+      "Disaster Management Specialist",
+      "Intelligence Analyst",
+      "Fire Safety Officer"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates usually need a bachelor's degree and must meet UPSC rules on age, attempts, nationality and category relaxation.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current UPSC CSE notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for UPSC CSE, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for UPSC CSE are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the UPSC CSE route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official UPSC CSE notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Prelims, mains and personality test",
+      "stages": [
+        "UPSC CSE examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "General Studies",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "CSAT",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Essay",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Indian heritage and history",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Governance",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Economy",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Environment",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Ethics",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Optional subject",
+          "note": "See the current official UPSC CSE pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The exam has objective prelims, descriptive mains and personality test. Final allocation depends on total marks, service preference, rank, category and vacancies.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for UPSC CSE to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "General Studies",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under General Studies."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "CSAT",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under CSAT."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Essay",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Essay."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Indian heritage and history",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Indian heritage and history."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Governance",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Governance."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Economy",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Economy."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Environment",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Environment."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Ethics",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Ethics."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      },
+      {
+        "subject": "Optional subject",
+        "topics": [
+          "Use the current official UPSC CSE syllabus for the exact topics under Optional subject."
+        ],
+        "officialSyllabusSourceRef": "official-upsc-cse"
+      }
+    ],
+    "selectionProcess": [
+      "UPSC CSE application and eligibility verification through the official process.",
+      "UPSC CSE assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Indian Administrative Service",
+        "Indian Police Service",
+        "Indian Foreign Service",
+        "Indian Revenue Service and other central services",
+        "Policy, governance, diplomacy and public administration careers"
+      ],
+      "institutionsOrServices": [
+        "UPSC",
+        "Government of India",
+        "All India Services",
+        "Central civil services"
+      ],
+      "nextStepAfterResult": "After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in UPSC CSE depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed UPSC CSE mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated UPSC CSE pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official UPSC CSE website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "Civil Services Exam",
+      "State PSC",
+      "State Public Service Exams"
+    ],
+    "sources": [
+      {
+        "id": "official-upsc-cse",
+        "label": "Official UPSC CSE page",
+        "name": "Official UPSC CSE page",
+        "url": "https://upsc.gov.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for UPSC CSE; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "upsc-cse-purpose",
+        "question": "What is UPSC CSE used for?",
+        "answer": "Union Public Service Commission Civil Services Examination (UPSC CSE) is a Graduate recruitment examination, admission or professional-selection route associated with Humanities & Social Sciences. UPSC CSE is the national civil services examination for IAS, IPS, IFS and other central services. It is one of India's major public-service recruitment routes. The recorded outcomes include Indian Administrative Service and Indian Police Service. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-authority",
+        "question": "Who conducts or governs UPSC CSE?",
+        "answer": "Union Public Service Commission is the official authority recorded for UPSC CSE. Use https://upsc.gov.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-eligibility",
+        "question": "Who is eligible for UPSC CSE?",
+        "answer": "Candidates usually need a bachelor's degree and must meet UPSC rules on age, attempts, nationality and category relaxation. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-subjects",
+        "question": "Which subjects are required for UPSC CSE?",
+        "answer": "No universal subject list is published in this stable profile because UPSC CSE subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-age-attempts",
+        "question": "Is there an age limit or attempt limit for UPSC CSE?",
+        "answer": "Check the current UPSC CSE notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for UPSC CSE, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-mode",
+        "question": "What is the mode of UPSC CSE?",
+        "answer": "Prelims, mains and personality test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-pattern",
+        "question": "What is the exam pattern of UPSC CSE?",
+        "answer": "The exam has objective prelims, descriptive mains and personality test. Final allocation depends on total marks, service preference, rank, category and vacancies. The assessment or selection stages recorded here are UPSC CSE examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-syllabus",
+        "question": "What is the syllabus for UPSC CSE?",
+        "answer": "The stable syllabus framework currently records General Studies, CSAT, Essay, Indian heritage and history, Governance. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-negative-marking",
+        "question": "Does UPSC CSE have negative marking?",
+        "answer": "The exam has objective prelims, descriptive mains and personality test. Final allocation depends on total marks, service preference, rank, category and vacancies. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-selection",
+        "question": "What happens after the UPSC CSE exam or assessment?",
+        "answer": "UPSC CSE application and eligibility verification through the official process. UPSC CSE assessment according to the official pattern. Download admit card and follow exam-day instructions. After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-outcomes",
+        "question": "Which courses, posts or outcomes are available through UPSC CSE?",
+        "answer": "Indian Administrative Service; Indian Police Service; Indian Foreign Service; Indian Revenue Service and other central services Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-accepted-by",
+        "question": "Which institutions or services accept UPSC CSE?",
+        "answer": "UPSC, Government of India, All India Services, Central civil services are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-preparation",
+        "question": "How should I prepare for UPSC CSE?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-after-result",
+        "question": "What should I do after the UPSC CSE result?",
+        "answer": "After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-alternatives",
+        "question": "What are alternatives or related exams to UPSC CSE?",
+        "answer": "Related exams in the same broad category include Civil Services Exam, State PSC, State Public Service Exams.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-application-process",
+        "question": "How do I apply for UPSC CSE?",
+        "answer": "The recorded application route for UPSC CSE is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-application-documents",
+        "question": "Which documents are required for the UPSC CSE application?",
+        "answer": "The exact document and upload-specification list for UPSC CSE belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://upsc.gov.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-application-correction",
+        "question": "Can I correct my UPSC CSE application after submitting it?",
+        "answer": "A correction facility for UPSC CSE, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://upsc.gov.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-result-score-rank",
+        "question": "How are the UPSC CSE result, score or rank used?",
+        "answer": "After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-counselling",
+        "question": "Is counselling or another selection stage required after UPSC CSE?",
+        "answer": "After the UPSC CSE result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-exam-day",
+        "question": "What should I carry on the UPSC CSE exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for UPSC CSE are current-cycle rules. Follow the current admit card and official exam-day instructions at https://upsc.gov.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-dates-fees",
+        "question": "Where should I check the latest UPSC CSE dates and fees?",
+        "answer": "Use https://upsc.gov.in/ for the latest UPSC CSE notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-eligibility-check",
+        "question": "How can I confirm that I am eligible for UPSC CSE?",
+        "answer": "Candidates usually need a bachelor's degree and must meet UPSC rules on age, attempts, nationality and category relaxation. Check the current UPSC CSE notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for UPSC CSE, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-language-calculator",
+        "question": "Which languages and calculator rules apply to UPSC CSE?",
+        "answer": "Language availability is not treated as universal in the stable UPSC CSE profile. Follow the current official exam-day instructions for UPSC CSE to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      },
+      {
+        "id": "upsc-cse-preparation-resources",
+        "question": "Which official preparation resources should I use for UPSC CSE?",
+        "answer": "For UPSC CSE, the stable profile recommends: Check the official UPSC CSE website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-upsc-cse"
+        ]
+      }
+    ],
+    "metaDescription": "UPSC CSE: Union Public Service Commission Civil Services Examination (UPSC CSE) is a Graduate recruitment examination, admission or professional-selection...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": "Civil Services Examination 2026",
+      "currentCycleStatus": "registration-closed",
+      "placeholderCount": 14,
+      "faqCount": 25,
+      "status": "source-limited-cycle-verified"
+    }
+  }
+}

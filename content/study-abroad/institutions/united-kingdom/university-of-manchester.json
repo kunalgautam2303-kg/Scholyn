@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/united-kingdom/university-of-manchester.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "university-of-manchester",
+    "officialName": "University of Manchester",
+    "countryId": "united-kingdom",
+    "city": "Manchester",
+    "type": "Public research university",
+    "officialWebsite": "https://www.manchester.ac.uk/",
+    "internationalAdmissionsUrl": "https://www.manchester.ac.uk/study/international/",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Engineering",
+      "Business",
+      "Computer Science",
+      "Life Sciences",
+      "Public Policy"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on University of Manchester official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: MSc Advanced Computer Science. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for MSc Advanced Computer Science: International, including EU, tuition GBP 39,400 per annum.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "manchester-advanced-computer-science-msc-2026"
+    ]
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/government/civil-services-exam.json",
+    "targetRole": "government exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "civil-services-exam",
+    "name": "Civil Services Exam",
+    "fullName": "Civil Services Examination",
+    "authority": {
+      "name": "Union Public Service Commission",
+      "officialWebsite": "https://upsc.gov.in/"
+    },
+    "category": "humanities-social-sciences",
+    "level": "Graduate recruitment",
+    "scope": "national",
+    "examType": [
+      "humanities-social-sciences",
+      "recruitment"
+    ],
+    "officialWebsite": "https://upsc.gov.in/",
+    "overview": "Civil Services Examination (Civil Services Exam) is a Graduate recruitment examination, admission or professional-selection route associated with Humanities & Social Sciences. The Civil Services Examination is the national recruitment process for IAS, IPS, IFS and other central civil services. It is conducted by UPSC. The recorded outcomes include Indian Administrative Service and allied civil services and Indian Police Service and other security/administrative services. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Candidates usually need a bachelor's degree and must satisfy nationality, age, attempt and category rules in the official notification.",
+    "mode": "Preliminary examination, main examination and personality test",
+    "frequency": "Usually once a year as notified by UPSC",
+    "syllabus": [
+      "Current affairs",
+      "Indian history and culture",
+      "Geography",
+      "Polity and governance",
+      "Economy",
+      "Environment",
+      "Science and technology",
+      "Ethics",
+      "Optional subject"
+    ],
+    "examPattern": "The route includes objective prelims, descriptive mains papers and a personality test. Final service allocation depends on marks, rank, preferences, category and vacancies.",
+    "admissionOptions": [
+      "Indian Administrative Service and allied civil services",
+      "Indian Police Service and other security/administrative services",
+      "Indian Foreign Service",
+      "Central Group A and Group B services",
+      "Policy, governance and public-administration career pathways"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "UPSC",
+      "Government of India civil services",
+      "All India Services",
+      "Central civil services"
+    ],
+    "relatedCareers": [
+      "Sociologist",
+      "Political Scientist",
+      "Historian",
+      "Archaeologist",
+      "Anthropologist",
+      "Civil Services Officer",
+      "Public Policy Analyst",
+      "Social Worker",
+      "International Relations Specialist",
+      "Economist",
+      "Geographer",
+      "Linguist"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Candidates usually need a bachelor's degree and must satisfy nationality, age, attempt and category rules in the official notification.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current Civil Services Exam notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for Civil Services Exam, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for Civil Services Exam are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the Civil Services Exam route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official Civil Services Exam notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Preliminary examination, main examination and personality test",
+      "stages": [
+        "Civil Services Exam examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Current affairs",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Indian history and culture",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Geography",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Polity and governance",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Economy",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Environment",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Science and technology",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Ethics",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Optional subject",
+          "note": "See the current official Civil Services Exam pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The route includes objective prelims, descriptive mains papers and a personality test. Final service allocation depends on marks, rank, preferences, category and vacancies.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for Civil Services Exam to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Current affairs",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Current affairs."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Indian history and culture",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Indian history and culture."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Geography",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Geography."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Polity and governance",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Polity and governance."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Economy",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Economy."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Environment",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Environment."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Science and technology",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Science and technology."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Ethics",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Ethics."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      },
+      {
+        "subject": "Optional subject",
+        "topics": [
+          "Use the current official Civil Services Exam syllabus for the exact topics under Optional subject."
+        ],
+        "officialSyllabusSourceRef": "official-civil-services-exam"
+      }
+    ],
+    "selectionProcess": [
+      "Civil Services Exam application and eligibility verification through the official process.",
+      "Civil Services Exam assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "Indian Administrative Service and allied civil services",
+        "Indian Police Service and other security/administrative services",
+        "Indian Foreign Service",
+        "Central Group A and Group B services",
+        "Policy, governance and public-administration career pathways"
+      ],
+      "institutionsOrServices": [
+        "UPSC",
+        "Government of India civil services",
+        "All India Services",
+        "Central civil services"
+      ],
+      "nextStepAfterResult": "After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in Civil Services Exam depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed Civil Services Exam mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated Civil Services Exam pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official Civil Services Exam website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "State PSC",
+      "State Public Service Exams",
+      "UPSC CSE"
+    ],
+    "sources": [
+      {
+        "id": "official-civil-services-exam",
+        "label": "Official Civil Services Exam page",
+        "name": "Official Civil Services Exam page",
+        "url": "https://upsc.gov.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for Civil Services Exam; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "civil-services-exam-purpose",
+        "question": "What is Civil Services Exam used for?",
+        "answer": "Civil Services Examination (Civil Services Exam) is a Graduate recruitment examination, admission or professional-selection route associated with Humanities & Social Sciences. The Civil Services Examination is the national recruitment process for IAS, IPS, IFS and other central civil services. It is conducted by UPSC. The recorded outcomes include Indian Administrative Service and allied civil services and Indian Police Service and other security/administrative services. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-authority",
+        "question": "Who conducts or governs Civil Services Exam?",
+        "answer": "Union Public Service Commission is the official authority recorded for Civil Services Exam. Use https://upsc.gov.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-eligibility",
+        "question": "Who is eligible for Civil Services Exam?",
+        "answer": "Candidates usually need a bachelor's degree and must satisfy nationality, age, attempt and category rules in the official notification. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-subjects",
+        "question": "Which subjects are required for Civil Services Exam?",
+        "answer": "No universal subject list is published in this stable profile because Civil Services Exam subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-age-attempts",
+        "question": "Is there an age limit or attempt limit for Civil Services Exam?",
+        "answer": "Check the current Civil Services Exam notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Civil Services Exam, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-mode",
+        "question": "What is the mode of Civil Services Exam?",
+        "answer": "Preliminary examination, main examination and personality test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-pattern",
+        "question": "What is the exam pattern of Civil Services Exam?",
+        "answer": "The route includes objective prelims, descriptive mains papers and a personality test. Final service allocation depends on marks, rank, preferences, category and vacancies. The assessment or selection stages recorded here are Civil Services Exam examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-syllabus",
+        "question": "What is the syllabus for Civil Services Exam?",
+        "answer": "The stable syllabus framework currently records Current affairs, Indian history and culture, Geography, Polity and governance, Economy. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-negative-marking",
+        "question": "Does Civil Services Exam have negative marking?",
+        "answer": "The route includes objective prelims, descriptive mains papers and a personality test. Final service allocation depends on marks, rank, preferences, category and vacancies. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-selection",
+        "question": "What happens after the Civil Services Exam exam or assessment?",
+        "answer": "Civil Services Exam application and eligibility verification through the official process. Civil Services Exam assessment according to the official pattern. Download admit card and follow exam-day instructions. After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-outcomes",
+        "question": "Which courses, posts or outcomes are available through Civil Services Exam?",
+        "answer": "Indian Administrative Service and allied civil services; Indian Police Service and other security/administrative services; Indian Foreign Service; Central Group A and Group B services Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-accepted-by",
+        "question": "Which institutions or services accept Civil Services Exam?",
+        "answer": "UPSC, Government of India civil services, All India Services, Central civil services are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-preparation",
+        "question": "How should I prepare for Civil Services Exam?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-after-result",
+        "question": "What should I do after the Civil Services Exam result?",
+        "answer": "After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-alternatives",
+        "question": "What are alternatives or related exams to Civil Services Exam?",
+        "answer": "Related exams in the same broad category include State PSC, State Public Service Exams, UPSC CSE.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-application-process",
+        "question": "How do I apply for Civil Services Exam?",
+        "answer": "The recorded application route for Civil Services Exam is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-application-documents",
+        "question": "Which documents are required for the Civil Services Exam application?",
+        "answer": "The exact document and upload-specification list for Civil Services Exam belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://upsc.gov.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-application-correction",
+        "question": "Can I correct my Civil Services Exam application after submitting it?",
+        "answer": "A correction facility for Civil Services Exam, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://upsc.gov.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-result-score-rank",
+        "question": "How are the Civil Services Exam result, score or rank used?",
+        "answer": "After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-counselling",
+        "question": "Is counselling or another selection stage required after Civil Services Exam?",
+        "answer": "After the Civil Services Exam result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-exam-day",
+        "question": "What should I carry on the Civil Services Exam exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for Civil Services Exam are current-cycle rules. Follow the current admit card and official exam-day instructions at https://upsc.gov.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-dates-fees",
+        "question": "Where should I check the latest Civil Services Exam dates and fees?",
+        "answer": "Use https://upsc.gov.in/ for the latest Civil Services Exam notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-eligibility-check",
+        "question": "How can I confirm that I am eligible for Civil Services Exam?",
+        "answer": "Candidates usually need a bachelor's degree and must satisfy nationality, age, attempt and category rules in the official notification. Check the current Civil Services Exam notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for Civil Services Exam, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-language-calculator",
+        "question": "Which languages and calculator rules apply to Civil Services Exam?",
+        "answer": "Language availability is not treated as universal in the stable Civil Services Exam profile. Follow the current official exam-day instructions for Civil Services Exam to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      },
+      {
+        "id": "civil-services-exam-preparation-resources",
+        "question": "Which official preparation resources should I use for Civil Services Exam?",
+        "answer": "For Civil Services Exam, the stable profile recommends: Check the official Civil Services Exam website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-civil-services-exam"
+        ]
+      }
+    ],
+    "metaDescription": "Civil Services Exam: Civil Services Examination (Civil Services Exam) is a Graduate recruitment examination, admission or professional-selection route...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": "Civil Services Examination 2026",
+      "currentCycleStatus": "registration-closed",
+      "placeholderCount": 14,
+      "faqCount": 25,
+      "status": "source-limited-cycle-verified"
+    }
+  }
+}

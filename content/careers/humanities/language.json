@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/language.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/humanities/language.json",
+    "targetRole": "humanities career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "language",
+    "name": "Language",
+    "icon": "🗣️",
+    "description": "Languages, translation, interpretation, linguistics and communication careers.",
+    "file": "language.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

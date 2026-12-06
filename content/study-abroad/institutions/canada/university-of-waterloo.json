@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/canada/university-of-waterloo.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "university-of-waterloo",
+    "officialName": "University of Waterloo",
+    "countryId": "canada",
+    "city": "Waterloo",
+    "type": "Public university",
+    "officialWebsite": "https://uwaterloo.ca/",
+    "internationalAdmissionsUrl": "https://uwaterloo.ca/future-students/admissions/international-students",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Computer Science",
+      "Engineering",
+      "Data Science",
+      "Business",
+      "Mathematics"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on University of Waterloo official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Master of Data Science and Artificial Intelligence. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Master of Data Science and Artificial Intelligence: Official Waterloo fee schedule lists MDSAI international tuition as CAD 6,210.00 per course, with incidental/co-op fees shown separately.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "waterloo-mdsai-official-fee-2025"
+    ]
+  }
+}

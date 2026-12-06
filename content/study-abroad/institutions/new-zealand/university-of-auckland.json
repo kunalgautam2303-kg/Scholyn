@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/new-zealand/university-of-auckland.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "university-of-auckland",
+    "officialName": "University of Auckland",
+    "countryId": "new-zealand",
+    "city": "Auckland",
+    "type": "University",
+    "officialWebsite": "https://www.auckland.ac.nz/en.html",
+    "internationalAdmissionsUrl": "https://www.auckland.ac.nz/en/study/international-students.html",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Computer Science",
+      "Engineering",
+      "Business",
+      "Health Sciences",
+      "Life Sciences"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on University of Auckland official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Master of Data Science. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Master of Data Science: International students NZD 55,214 to NZD 55,484 for 2026, plus Student Services Fee NZD 9.44 per point, estimated NZD 1,132.80 for 120 points.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "auckland-master-data-science-2026"
+    ]
+  }
+}

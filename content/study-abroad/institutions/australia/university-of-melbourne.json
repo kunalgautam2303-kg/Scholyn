@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "official university route",
+    "targetPath": "content/study-abroad/institutions/australia/university-of-melbourne.json",
+    "targetRole": "official university route",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "institution": {
+    "id": "university-of-melbourne",
+    "officialName": "University of Melbourne",
+    "countryId": "australia",
+    "city": "Melbourne",
+    "type": "Public research university",
+    "officialWebsite": "https://www.unimelb.edu.au/",
+    "internationalAdmissionsUrl": "https://study.unimelb.edu.au/how-to-apply/international-students",
+    "profileStatus": "official-application-route",
+    "popularDegreeCategories": [
+      "Business",
+      "Engineering",
+      "Computer Science",
+      "Health Sciences",
+      "Arts"
+    ],
+    "applicationLevels": [
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "sourceLimitedNotice": "Official application route only. Program availability, eligibility, fees, scholarships, deadlines and India-specific document rules must be verified on University of Melbourne official pages before a student applies.",
+    "studentCriticalFields": [
+      "Exact programme title and campus",
+      "Study level and duration",
+      "International entry requirements for Indian qualifications",
+      "English and entrance exam requirements",
+      "Official tuition, mandatory fees and deposits",
+      "Scholarship eligibility, amount and renewal rules",
+      "Accommodation, arrival and international office contact",
+      "Application deadline and application portal"
+    ],
+    "officialProgramSourceStatus": "Official programme-fee record stored: Master of Business Analytics. More programmes still require official-page verification.",
+    "officialFeeSourceStatus": "Official fee evidence stored for Master of Business Analytics: AUD 76,656 indicative total course fee for 2026.",
+    "officialScholarshipSourceStatus": "Scholarship claims remain source-limited until the university or provider page confirms Indian applicant eligibility and deadline.",
+    "indiaApplicantBoundary": "For Indian students, convert marks, board results, degree classification, backlog rules, English waivers and financial documents only from the official university page or offer letter.",
+    "programmeFeeHighlightIds": [
+      "melbourne-master-business-analytics-2026"
+    ]
+  }
+}

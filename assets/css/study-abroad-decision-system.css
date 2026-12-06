@@ -1,0 +1,51 @@
+/* Scholyn Study Abroad Decision System */
+.sa-decision-icon { font-size: 28px; color: var(--sa-blue); }
+.sa-decision-results { display: grid; gap: 28px; margin-top: 24px; }
+.sa-search-group { display: grid; gap: 14px; }
+.sa-search-group h3 { display: flex; align-items: center; gap: 10px; margin: 0; }
+.sa-search-group h3 span { display: inline-flex; min-width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; background: #eaf1ff; color: var(--sa-blue); font-size: 12px; }
+.sa-chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+.sa-chip { display: inline-flex; padding: 5px 9px; border: 1px solid var(--sa-line); border-radius: 999px; background: #f8fbff; color: #334155; font-size: 11px; font-weight: 700; }
+.sa-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.sa-evidence-grid { display: grid; grid-template-columns: minmax(120px,.7fr) minmax(0,1.3fr); gap: 8px 14px; margin: 16px 0; padding: 14px; border: 1px solid var(--sa-line); border-radius: 8px; background: #fbfdff; font-size: 12px; }
+.sa-evidence-grid span { color: var(--sa-muted); }
+.sa-evidence-grid strong { overflow-wrap: anywhere; }
+.sa-evidence-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--sa-line); font-size: 12px; }
+.sa-shortlist-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 20px; }
+.sa-readiness-list { display: grid; gap: 16px; margin-top: 18px; }
+.sa-readiness-card { display: grid; grid-template-columns: minmax(220px,.8fr) minmax(0,1.6fr) auto; gap: 18px; align-items: start; padding: 18px; border: 1px solid var(--sa-line); border-radius: 8px; background: #fff; }
+.sa-readiness-card h3 { margin: 10px 0 8px; font-size: 18px; }
+.sa-readiness-summary { margin: 16px 0; padding: 14px; border-left: 4px solid var(--sa-blue); background: #eef4ff; }
+.sa-cost-summary { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.sa-cost-summary div { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--sa-line); border-radius: 8px; background: #fff; }
+.sa-cost-summary span { color: var(--sa-muted); font-size: 12px; }
+.sa-cost-summary strong { font-size: 20px; overflow-wrap: anywhere; }
+.sa-table-wrap { overflow-x: auto; margin-top: 22px; }
+.sa-comparison-table { width: 100%; min-width: 900px; border-collapse: collapse; background: #fff; border: 1px solid var(--sa-line); }
+.sa-comparison-table th, .sa-comparison-table td { padding: 14px; border: 1px solid var(--sa-line); vertical-align: top; text-align: left; font-size: 12px; line-height: 1.55; }
+.sa-comparison-table thead th { position: sticky; top: 68px; background: #eef4ff; color: var(--sa-ink); z-index: 2; }
+.sa-comparison-table tbody th { min-width: 180px; background: #f8fbff; }
+.sa-timeline { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+.sa-application-list { display: grid; gap: 12px; margin-top: 18px; }
+.sa-application-row { display: grid; grid-template-columns: 1.3fr .7fr .7fr 1fr auto; gap: 14px; align-items: center; padding: 15px; border: 1px solid var(--sa-line); border-radius: 8px; background: #fff; }
+.sa-application-row > div { display: grid; gap: 5px; }
+.sa-application-row span { color: var(--sa-muted); font-size: 11px; }
+.sa-application-row strong { overflow-wrap: anywhere; }
+.sa-tool-grid label { display: grid; gap: 7px; color: var(--sa-ink); font-size: 12px; font-weight: 700; }
+.sa-tool-grid input, .sa-tool-grid select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--sa-line); border-radius: 7px; background: #fff; color: var(--sa-ink); font: inherit; }
+.sa-tool-result { margin-top: 20px; }
+.sa-result-meta { margin: 12px 0; color: var(--sa-muted); font-size: 13px; font-weight: 700; }
+.sa-alert { margin: 14px 0; padding: 13px 15px; border: 1px solid #f5d29c; border-radius: 8px; background: #fff8e8; color: #74400a; font-size: 12px; line-height: 1.6; }
+.sa-tag.sa-green { background: #e8f7f0; color: var(--sa-green); }
+@media (max-width: 900px) {
+  .sa-readiness-card { grid-template-columns: 1fr; }
+  .sa-cost-summary, .sa-timeline { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sa-application-row { grid-template-columns: 1fr 1fr; }
+  .sa-application-row > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .sa-decision-search { grid-template-columns: auto minmax(0,1fr); }
+  .sa-decision-search .sa-button { grid-column: 1 / -1; width: 100%; }
+  .sa-shortlist-toolbar { align-items: stretch; flex-direction: column; }
+  .sa-cost-summary, .sa-timeline, .sa-application-row { grid-template-columns: 1fr; }
+}

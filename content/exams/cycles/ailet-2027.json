@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "examId": "ailet",
+  "cycle": "AILET 2027",
+  "status": "registration-open",
+  "currentPhase": "AILET 2027 online applications are open. National Law University Delhi has scheduled the examination for 13 December 2026 from 2:00 PM to 4:00 PM.",
+  "dates": {
+    "notification": {"value": "AILET 2027 admission information is published on the NLU Delhi AILET portal", "status": "announced", "sourceRef": "ailet-2027-faq"},
+    "registrationOpen": {"value": "2026-08-07", "status": "announced", "sourceRef": "ailet-2027-faq"},
+    "registrationClose": {"value": "2026-11-10", "status": "announced", "sourceRef": "ailet-2027-faq"},
+    "correctionWindow": {"status": "awaiting-notification", "sourceRef": "ailet-2027-faq"},
+    "admitCard": {"status": "awaiting-notification", "sourceRef": "ailet-2027-faq"},
+    "examDates": [{"value": "2026-12-13 14:00-16:00 IST", "status": "announced", "sourceRef": "ailet-2027-faq"}],
+    "answerKey": {"status": "awaiting-notification", "sourceRef": "ailet-2027-faq"},
+    "result": {"status": "awaiting-notification", "sourceRef": "ailet-2027-faq"},
+    "counselling": {"status": "awaiting-notification", "sourceRef": "ailet-2027-faq"}
+  },
+  "application": {
+    "officialApplyUrl": "https://nationallawuniversitydelhi.in/",
+    "fees": [
+      {"category": "General application fee", "amount": "₹3,000"},
+      {"category": "SC/ST/PwD application fee", "amount": "₹1,000"},
+      {"category": "SC/ST and women candidates who are BPL applicants", "amount": "Exempt", "note": "As stated in the official AILET 2027 FAQ"}
+    ],
+    "documents": ["Photograph/signature and identity/academic/category documents required by the AILET 2027 online application for the selected programme"],
+    "uploadSpecifications": [],
+    "correctionPolicy": "Use the correction/edit instructions published in the AILET 2027 application portal; programme-specific details must be checked before final submission.",
+    "helpline": []
+  },
+  "currentPatternOverrides": {
+    "mode": "Offline pen-and-paper examination using OMR where applicable",
+    "duration": "2 hours",
+    "marking": "Objective questions use negative marking of 0.25 mark for each incorrect answer; use the programme-specific AILET 2027 pattern for the exact section structure."
+  },
+  "currentEligibilityOverrides": {
+    "ageRules": "There is no maximum or minimum age limit for appearing in AILET 2027 for any programme.",
+    "nationality": "Foreign nationals and OCI/PIO candidates are exempt from AILET 2027 subject to the direct-admission rules applicable to those categories; other candidates follow the AILET route for the relevant programme."
+  },
+  "examDay": {
+    "reporting": "Follow the reporting and gate-closing times printed on the AILET 2027 admit card when released.",
+    "documentsToCarry": ["AILET 2027 admit card when released", "Identity/document set stated in the admit-card instructions"],
+    "prohibitedItems": [],
+    "dressCode": "Follow the AILET 2027 admit-card and centre instructions.",
+    "lateEntryRule": "Follow the gate-closing rule stated on the AILET 2027 admit card.",
+    "scribeOrPwDArrangements": "PwD arrangements follow the AILET 2027 programme and examination instructions published by NLU Delhi."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "AILET 2027 merit is used for admission to the relevant National Law University Delhi programme subject to programme eligibility, reservation and seat rules.",
+    "tieBreaking": "Use the programme-specific AILET 2027 merit/tie-breaking rule published by NLU Delhi.",
+    "scoreValidity": "Used for the AILET 2027 admission cycle.",
+    "answerKeyChallenge": "Follow the AILET 2027 answer-key and objection notice when published.",
+    "counsellingOrNextStep": "Candidates who qualify follow NLU Delhi's programme-specific admission, merit-list and counselling/fee-payment process. AILET is not a common counselling route for other NLUs.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "ailet-2027-faq", "name": "National Law University Delhi — AILET 2027 FAQ", "url": "https://nationallawuniversitydelhi.in/faq.html", "sourceType": "official-exam-authority", "claimsSupported": ["registration dates", "exam date/time", "application fees and exemptions", "age rule", "foreign-national/OCI-PIO route", "negative marking"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}

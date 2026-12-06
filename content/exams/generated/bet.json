@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "Phase-1-V2",
+    "domain": "exams",
+    "sourceFile": "data/exams.json",
+    "targetPath": "content\\exams\\generated\\bet.json",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "bet",
+    "name": "BET",
+    "fullName": "Biotechnology Eligibility Test",
+    "authority": {
+      "name": "Department of Biotechnology / Regional Centre for Biotechnology",
+      "officialWebsite": "https://rcb.res.in/DBTPG/"
+    },
+    "category": "pure-sciences-research",
+    "level": "Postgraduate research fellowship eligibility",
+    "scope": "national",
+    "examType": [
+      "pure-sciences-research",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://rcb.res.in/DBTPG/",
+    "overview": "Biotechnology Eligibility Test (BET) is an official entrance examination route administered or governed by Department of Biotechnology / Regional Centre for Biotechnology. It is used for eligibility test associated with DBT-Junior Research Fellowship under the current programme rules. Recorded outcomes include DBT-JRF eligibility outcomes. Candidates should verify current-cycle eligibility, application windows, fees, paper rules and subsequent admission stages on the official authority website because those details can change between cycles.",
+    "eligibility": "Eligibility for BET is defined by the current official notification and depends on the qualifying education, age, category, subject, experience, registration or service conditions applicable to the exact admission route. Candidates must verify the active notice before applying.",
+    "mode": "Computer-based test",
+    "frequency": "",
+    "syllabus": [
+      "Official syllabus and subject framework",
+      "Exam-specific aptitude, domain or professional knowledge prescribed by the authority",
+      "Current paper, section and stage requirements"
+    ],
+    "examPattern": "Computer-based test. The exact number of papers or sections, question types, marks, duration, negative-marking rules and qualifying stages are defined in the current official notification for BET.",
+    "admissionOptions": [
+      "DBT-JRF eligibility outcomes"
+    ],
+    "applicationProcess": [
+      "Read the current official BET notification or information bulletin.",
+      "Register and submit the application only through the official authority route.",
+      "Complete the examination or assessment and follow the current result-based admission process."
+    ],
+    "preparationTips": [
+      "Start with the current official syllabus and examination scheme for BET.",
+      "Use official sample papers, previous papers, answer keys or practice resources where the authority provides them.",
+      "Track errors by subject and question type, and practise under the timing and stage conditions in the current official pattern.",
+      "Keep eligibility, documents and post-result stages in the preparation plan so a valid score is not lost through an application or verification error."
+    ],
+    "acceptedBy": [
+      "Department of Biotechnology / Regional Centre for Biotechnology and the participating institutions, services or qualification routes named in the current official notice"
+    ],
+    "relatedCareers": [],
+    "eligibilityFramework": {
+      "academicQualification": "Eligibility for BET is defined by the current official notification and depends on the qualifying education, age, category, subject, experience, registration or service conditions applicable to the exact admission route. Candidates must verify the active notice before applying.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current BET notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for BET, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for BET are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the BET route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official BET notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "BET application and eligibility verification under the current official notice.",
+        "BET examination or assessment according to the current official scheme.",
+        "Result-based admission, document verification, interview, physical/medical assessment, counselling or programme progression where the official route requires it."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Official syllabus and subject framework",
+          "note": "See the current official BET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Exam-specific aptitude, domain or professional knowledge prescribed by the authority",
+          "note": "See the current official BET pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Current paper, section and stage requirements",
+          "note": "See the current official BET pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Computer-based test. The exact number of papers or sections, question types, marks, duration, negative-marking rules and qualifying stages are defined in the current official notification for BET.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for BET to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Official syllabus and subject framework",
+        "topics": [
+          "Use the current official BET syllabus for the exact topics under Official syllabus and subject framework."
+        ],
+        "officialSyllabusSourceRef": "official-bet"
+      },
+      {
+        "subject": "Exam-specific aptitude, domain or professional knowledge prescribed by the authority",
+        "topics": [
+          "Use the current official BET syllabus for the exact topics under Exam-specific aptitude, domain or professional knowledge prescribed by the authority."
+        ],
+        "officialSyllabusSourceRef": "official-bet"
+      },
+      {
+        "subject": "Current paper, section and stage requirements",
+        "topics": [
+          "Use the current official BET syllabus for the exact topics under Current paper, section and stage requirements."
+        ],
+        "officialSyllabusSourceRef": "official-bet"
+      }
+    ],
+    "selectionProcess": [
+      "BET application and eligibility verification under the current official notice.",
+      "BET examination or assessment according to the current official scheme.",
+      "Result-based admission, document verification, interview, physical/medical assessment, counselling or programme progression where the official route requires it."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "DBT-JRF eligibility outcomes"
+      ],
+      "institutionsOrServices": [
+        "Department of Biotechnology / Regional Centre for Biotechnology and the participating institutions, services or qualification routes named in the current official notice"
+      ],
+      "nextStepAfterResult": "After the BET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in BET depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Start with the current official syllabus and examination scheme for BET.",
+        "Use official sample papers, previous papers, answer keys or practice resources where the authority provides them.",
+        "Track errors by subject and question type, and practise under the timing and stage conditions in the current official pattern.",
+        "Keep eligibility, documents and post-result stages in the preparation plan so a valid score is not lost through an application or verification error."
+      ],
+      "mockTestStrategy": [
+        "Use timed BET mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated BET pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official BET website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CMI Entrance",
+      "CSIR UGC NET",
+      "GAT-B",
+      "IISER Aptitude Test",
+      "IIT JAM",
+      "ISI Admission Test"
+    ],
+    "sources": [
+      {
+        "id": "official-bet",
+        "label": "Official BET page",
+        "name": "Official BET page",
+        "url": "https://rcb.res.in/DBTPG/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for BET; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "bet-purpose",
+        "question": "What is BET used for?",
+        "answer": "Biotechnology Eligibility Test (BET) is an official entrance examination route administered or governed by Department of Biotechnology / Regional Centre for Biotechnology. It is used for eligibility test associated with DBT-Junior Research Fellowship under the current programme rules. Recorded outcomes include DBT-JRF eligibility outcomes. Candidates should verify current-cycle eligibility, application windows, fees, paper rules and subsequent admission stages on the official authority website because those details can change between cycles.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-authority",
+        "question": "Who conducts or governs BET?",
+        "answer": "Department of Biotechnology / Regional Centre for Biotechnology is the official authority recorded for BET. Use https://rcb.res.in/DBTPG/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-eligibility",
+        "question": "Who is eligible for BET?",
+        "answer": "Eligibility for BET is defined by the current official notification and depends on the qualifying education, age, category, subject, experience, registration or service conditions applicable to the exact admission route. Candidates must verify the active notice before applying. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-subjects",
+        "question": "Which subjects are required for BET?",
+        "answer": "No universal subject list is published in this stable profile because BET subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-age-attempts",
+        "question": "Is there an age limit or attempt limit for BET?",
+        "answer": "Check the current BET notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for BET, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-mode",
+        "question": "What is the mode of BET?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-pattern",
+        "question": "What is the exam pattern of BET?",
+        "answer": "Computer-based test. The exact number of papers or sections, question types, marks, duration, negative-marking rules and qualifying stages are defined in the current official notification for BET. The assessment or selection stages recorded here are BET application and eligibility verification under the current official notice. → BET examination or assessment according to the current official scheme. → Result-based admission, document verification, interview, physical/medical assessment, counselling or programme progression where the official route requires it.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-syllabus",
+        "question": "What is the syllabus for BET?",
+        "answer": "The stable syllabus framework currently records Official syllabus and subject framework, Exam-specific aptitude, domain or professional knowledge prescribed by the authority, Current paper, section and stage requirements. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-negative-marking",
+        "question": "Does BET have negative marking?",
+        "answer": "Computer-based test. The exact number of papers or sections, question types, marks, duration, negative-marking rules and qualifying stages are defined in the current official notification for BET. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-selection",
+        "question": "What happens after the BET exam or assessment?",
+        "answer": "BET application and eligibility verification under the current official notice. BET examination or assessment according to the current official scheme. Result-based admission, document verification, interview, physical/medical assessment, counselling or programme progression where the official route requires it. After the BET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-outcomes",
+        "question": "Which courses, posts or outcomes are available through BET?",
+        "answer": "DBT-JRF eligibility outcomes Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-accepted-by",
+        "question": "Which institutions or services accept BET?",
+        "answer": "Department of Biotechnology / Regional Centre for Biotechnology and the participating institutions, services or qualification routes named in the current official notice are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-preparation",
+        "question": "How should I prepare for BET?",
+        "answer": "Start with the current official syllabus and examination scheme for BET. Use official sample papers, previous papers, answer keys or practice resources where the authority provides them. Track errors by subject and question type, and practise under the timing and stage conditions in the current official pattern. Keep eligibility, documents and post-result stages in the preparation plan so a valid score is not lost through an application or verification error. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-after-result",
+        "question": "What should I do after the BET result?",
+        "answer": "After the BET result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      },
+      {
+        "id": "bet-alternatives",
+        "question": "What are alternatives or related exams to BET?",
+        "answer": "Related exams in the same broad category include CMI Entrance, CSIR UGC NET, GAT-B, IISER Aptitude Test, IIT JAM.",
+        "sourceRefs": [
+          "official-bet"
+        ]
+      }
+    ],
+    "metaDescription": "BET: Biotechnology Eligibility Test (BET) is an official entrance examination route administered or governed by Department of Biotechnology / Regional..."
+  }
+}

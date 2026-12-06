@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/engineering/icar-aieea.json",
+    "targetRole": "engineering exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "icar-aieea",
+    "name": "ICAR AIEEA",
+    "fullName": "ICAR All India Entrance Examination for Admission",
+    "authority": {
+      "name": "Official authority for ICAR AIEEA",
+      "officialWebsite": "https://icar.nta.nic.in/"
+    },
+    "category": "engineering",
+    "level": "Undergraduate / postgraduate",
+    "scope": "mixed",
+    "examType": [
+      "engineering",
+      "recruitment"
+    ],
+    "officialWebsite": "https://icar.nta.nic.in/",
+    "overview": "ICAR All India Entrance Examination for Admission (ICAR AIEEA) is a Undergraduate / postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for ICAR AIEEA. It is used for B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable. Recorded accepting institutions or services include Engineering colleges; Technology institutes; Private universities. The selection path includes ICAR AIEEA application and eligibility verification through the official process. ICAR AIEEA assessment according to the official pattern. Candidates should use the official ICAR AIEEA notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution.",
+    "mode": "Entrance examination",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Aptitude",
+      "Problem Solving"
+    ],
+    "examPattern": "Objective questions, aptitude-based sections or institute-specific format depending on the exam.",
+    "admissionOptions": [
+      "B.Tech / B.E. programs",
+      "Integrated engineering programs",
+      "Architecture or planning pathways where applicable",
+      "Engineering institute counselling based on rank"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Engineering colleges",
+      "Technology institutes",
+      "Private universities",
+      "Participating state and national institutions"
+    ],
+    "relatedCareers": [
+      "Veterinarian",
+      "Agricultural Scientist",
+      "Agronomist",
+      "Horticulturist",
+      "Food Technologist",
+      "Dairy Technologist",
+      "Fisheries Scientist",
+      "Forestry Officer",
+      "Soil Scientist",
+      "Farm Management Specialist",
+      "Agri-Business Manager",
+      "Plant Breeder"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current ICAR AIEEA notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for ICAR AIEEA, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for ICAR AIEEA are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the ICAR AIEEA route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official ICAR AIEEA notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Entrance examination",
+      "stages": [
+        "ICAR AIEEA examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official ICAR AIEEA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official ICAR AIEEA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Mathematics",
+          "note": "See the current official ICAR AIEEA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Aptitude",
+          "note": "See the current official ICAR AIEEA pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Problem Solving",
+          "note": "See the current official ICAR AIEEA pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Objective questions, aptitude-based sections or institute-specific format depending on the exam.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for ICAR AIEEA to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official ICAR AIEEA syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-icar-aieea"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official ICAR AIEEA syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-icar-aieea"
+      },
+      {
+        "subject": "Mathematics",
+        "topics": [
+          "Use the current official ICAR AIEEA syllabus for the exact topics under Mathematics."
+        ],
+        "officialSyllabusSourceRef": "official-icar-aieea"
+      },
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official ICAR AIEEA syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-icar-aieea"
+      },
+      {
+        "subject": "Problem Solving",
+        "topics": [
+          "Use the current official ICAR AIEEA syllabus for the exact topics under Problem Solving."
+        ],
+        "officialSyllabusSourceRef": "official-icar-aieea"
+      }
+    ],
+    "selectionProcess": [
+      "ICAR AIEEA application and eligibility verification through the official process.",
+      "ICAR AIEEA assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "B.Tech / B.E. programs",
+        "Integrated engineering programs",
+        "Architecture or planning pathways where applicable",
+        "Engineering institute counselling based on rank"
+      ],
+      "institutionsOrServices": [
+        "Engineering colleges",
+        "Technology institutes",
+        "Private universities",
+        "Participating state and national institutions"
+      ],
+      "nextStepAfterResult": "After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in ICAR AIEEA depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed ICAR AIEEA mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated ICAR AIEEA pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official ICAR AIEEA website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AP EAPCET",
+      "BITSAT",
+      "COMEDK UGET",
+      "GATE for PG",
+      "GUJCET",
+      "JEE Advanced"
+    ],
+    "sources": [
+      {
+        "id": "official-icar-aieea",
+        "label": "Official ICAR AIEEA page",
+        "name": "Official ICAR AIEEA page",
+        "url": "https://icar.nta.nic.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for ICAR AIEEA; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "icar-aieea-purpose",
+        "question": "What is ICAR AIEEA used for?",
+        "answer": "ICAR All India Entrance Examination for Admission (ICAR AIEEA) is a Undergraduate / postgraduate examination, admission, recruitment or professional-qualification route governed by Official authority for ICAR AIEEA. It is used for B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable. Recorded accepting institutions or services include Engineering colleges; Technology institutes; Private universities. The selection path includes ICAR AIEEA application and eligibility verification through the official process. ICAR AIEEA assessment according to the official pattern. Candidates should use the official ICAR AIEEA notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-authority",
+        "question": "Who conducts or governs ICAR AIEEA?",
+        "answer": "Official authority for ICAR AIEEA is the official authority recorded for ICAR AIEEA. Use https://icar.nta.nic.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-eligibility",
+        "question": "Who is eligible for ICAR AIEEA?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-subjects",
+        "question": "Which subjects are required for ICAR AIEEA?",
+        "answer": "No universal subject list is published in this stable profile because ICAR AIEEA subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-age-attempts",
+        "question": "Is there an age limit or attempt limit for ICAR AIEEA?",
+        "answer": "Check the current ICAR AIEEA notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for ICAR AIEEA, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-mode",
+        "question": "What is the mode of ICAR AIEEA?",
+        "answer": "Entrance examination The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-pattern",
+        "question": "What is the exam pattern of ICAR AIEEA?",
+        "answer": "Objective questions, aptitude-based sections or institute-specific format depending on the exam. The assessment or selection stages recorded here are ICAR AIEEA examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-syllabus",
+        "question": "What is the syllabus for ICAR AIEEA?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Mathematics, Aptitude, Problem Solving. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-negative-marking",
+        "question": "Does ICAR AIEEA have negative marking?",
+        "answer": "Objective questions, aptitude-based sections or institute-specific format depending on the exam. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-selection",
+        "question": "What happens after the ICAR AIEEA exam or assessment?",
+        "answer": "ICAR AIEEA application and eligibility verification through the official process. ICAR AIEEA assessment according to the official pattern. Download admit card and follow exam-day instructions. After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-outcomes",
+        "question": "Which courses, posts or outcomes are available through ICAR AIEEA?",
+        "answer": "B.Tech / B.E. programs; Integrated engineering programs; Architecture or planning pathways where applicable; Engineering institute counselling based on rank Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-accepted-by",
+        "question": "Which institutions or services accept ICAR AIEEA?",
+        "answer": "Engineering colleges, Technology institutes, Private universities, Participating state and national institutions are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-preparation",
+        "question": "How should I prepare for ICAR AIEEA?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-after-result",
+        "question": "What should I do after the ICAR AIEEA result?",
+        "answer": "After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-alternatives",
+        "question": "What are alternatives or related exams to ICAR AIEEA?",
+        "answer": "Related exams in the same broad category include AP EAPCET, BITSAT, COMEDK UGET, GATE for PG, GUJCET.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-application-process",
+        "question": "How do I apply for ICAR AIEEA?",
+        "answer": "The recorded application route for ICAR AIEEA is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-application-documents",
+        "question": "Which documents are required for the ICAR AIEEA application?",
+        "answer": "The exact document and upload-specification list for ICAR AIEEA belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://icar.nta.nic.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-application-correction",
+        "question": "Can I correct my ICAR AIEEA application after submitting it?",
+        "answer": "A correction facility for ICAR AIEEA, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://icar.nta.nic.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-result-score-rank",
+        "question": "How are the ICAR AIEEA result, score or rank used?",
+        "answer": "After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-counselling",
+        "question": "Is counselling or another selection stage required after ICAR AIEEA?",
+        "answer": "After the ICAR AIEEA result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-exam-day",
+        "question": "What should I carry on the ICAR AIEEA exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for ICAR AIEEA are current-cycle rules. Follow the current admit card and official exam-day instructions at https://icar.nta.nic.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-dates-fees",
+        "question": "Where should I check the latest ICAR AIEEA dates and fees?",
+        "answer": "Use https://icar.nta.nic.in/ for the latest ICAR AIEEA notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-eligibility-check",
+        "question": "How can I confirm that I am eligible for ICAR AIEEA?",
+        "answer": "Usually Class 12 with Physics, Chemistry and Mathematics. Exact criteria vary by exam and institution. Check the current ICAR AIEEA notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for ICAR AIEEA, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-language-calculator",
+        "question": "Which languages and calculator rules apply to ICAR AIEEA?",
+        "answer": "Language availability is not treated as universal in the stable ICAR AIEEA profile. Follow the current official exam-day instructions for ICAR AIEEA to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      },
+      {
+        "id": "icar-aieea-preparation-resources",
+        "question": "Which official preparation resources should I use for ICAR AIEEA?",
+        "answer": "For ICAR AIEEA, the stable profile recommends: Check the official ICAR AIEEA website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-icar-aieea"
+        ]
+      }
+    ],
+    "metaDescription": "ICAR AIEEA: ICAR All India Entrance Examination for Admission (ICAR AIEEA) is a Undergraduate / postgraduate examination, admission, recruitment or...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

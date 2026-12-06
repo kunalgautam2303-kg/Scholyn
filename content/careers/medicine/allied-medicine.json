@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/allied-medicine.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/medicine/allied-medicine.json",
+    "targetRole": "medicine career domain shard",
+    "sourceAvailable": true,
+    "recordCount": 16
+  },
+  "domain": {
+    "id": "allied-medicine",
+    "name": "Allied Medicine",
+    "icon": "🩺",
+    "description": "Healthcare support, diagnostics, therapy and allied health careers.",
+    "file": "allied-medicine.json"
+  },
+  "records": [
+    {
+      "id": "physiotherapist",
+      "name": "Physiotherapist"
+    },
+    {
+      "id": "medical-laboratory-technologist",
+      "name": "Medical Laboratory Technologist"
+    },
+    {
+      "id": "radiographer",
+      "name": "Radiographer"
+    },
+    {
+      "id": "occupational-therapist",
+      "name": "Occupational Therapist"
+    },
+    {
+      "id": "audiologist",
+      "name": "Audiologist"
+    },
+    {
+      "id": "speech-therapist",
+      "name": "Speech Therapist"
+    },
+    {
+      "id": "optometrist",
+      "name": "Optometrist"
+    },
+    {
+      "id": "biomedical-scientist",
+      "name": "Biomedical Scientist"
+    },
+    {
+      "id": "genetic-counselor",
+      "name": "Genetic Counselor"
+    },
+    {
+      "id": "healthcare-administrator",
+      "name": "Healthcare Administrator"
+    },
+    {
+      "id": "medical-coder",
+      "name": "Medical Coder"
+    },
+    {
+      "id": "sonographer",
+      "name": "Sonographer"
+    },
+    {
+      "id": "operation-theatre-technologist",
+      "name": "Operation Theatre Technologist"
+    },
+    {
+      "id": "dialysis-technologist",
+      "name": "Dialysis Technologist"
+    },
+    {
+      "id": "physician-assistant",
+      "name": "Physician Assistant"
+    },
+    {
+      "id": "paramedic",
+      "name": "Paramedic"
+    }
+  ],
+  "legacyDocument": {
+    "domain": "Allied Medicine",
+    "description": "Healthcare support, diagnostics, rehabilitation, therapy and allied health careers.",
+    "careers": [
+      {
+        "id": "physiotherapist",
+        "name": "Physiotherapist"
+      },
+      {
+        "id": "medical-laboratory-technologist",
+        "name": "Medical Laboratory Technologist"
+      },
+      {
+        "id": "radiographer",
+        "name": "Radiographer"
+      },
+      {
+        "id": "occupational-therapist",
+        "name": "Occupational Therapist"
+      },
+      {
+        "id": "audiologist",
+        "name": "Audiologist"
+      },
+      {
+        "id": "speech-therapist",
+        "name": "Speech Therapist"
+      },
+      {
+        "id": "optometrist",
+        "name": "Optometrist"
+      },
+      {
+        "id": "biomedical-scientist",
+        "name": "Biomedical Scientist"
+      },
+      {
+        "id": "genetic-counselor",
+        "name": "Genetic Counselor"
+      },
+      {
+        "id": "healthcare-administrator",
+        "name": "Healthcare Administrator"
+      },
+      {
+        "id": "medical-coder",
+        "name": "Medical Coder"
+      },
+      {
+        "id": "sonographer",
+        "name": "Sonographer"
+      },
+      {
+        "id": "operation-theatre-technologist",
+        "name": "Operation Theatre Technologist"
+      },
+      {
+        "id": "dialysis-technologist",
+        "name": "Dialysis Technologist"
+      },
+      {
+        "id": "physician-assistant",
+        "name": "Physician Assistant"
+      },
+      {
+        "id": "paramedic",
+        "name": "Paramedic"
+      }
+    ]
+  }
+}

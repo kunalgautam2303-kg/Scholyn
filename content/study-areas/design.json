@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "domain": {
+    "id": "design",
+    "name": "Design",
+    "publicLabel": "Design Courses & Specialisations",
+    "description": "Explore design study areas, exact programme titles and institutions offering those programmes in India."
+  },
+  "publicationPolicy": {
+    "institutionProfiles": "publish-first-improve-continuously",
+    "programmeAssociations": "evidence-before-association",
+    "rule": "An institution may be public with an incomplete profile, but it is connected to a study area only when Scholyn already has a programme title that matches a controlled alias.",
+    "ranking": "No fabricated rankings. Default ordering uses matched programme evidence, profile completeness and institution name."
+  },
+  "lastReviewedAt": "2026-08-24",
+  "studyAreas": [
+    {
+      "id": "communication-design",
+      "name": "Communication Design",
+      "description": "Visual communication, branding, typography and digital media.",
+      "overview": "Communication Design focuses on how ideas and information are expressed through visual, verbal and digital systems. Scholyn groups clearly related programme titles while preserving each institution's exact programme name.",
+      "degreePathways": ["B.Des", "BFA / BVA", "Diploma pathways", "M.Des / postgraduate pathways"],
+      "eligibility": "Undergraduate eligibility commonly starts after Class 12 or equivalent. Subject, portfolio, age and entrance-test requirements vary by institution.",
+      "duration": "Undergraduate routes are commonly three to four years; postgraduate and diploma durations vary.",
+      "entranceExams": [{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"UCEED","path":"/exams/uceed/"},{"name":"Institution-specific design tests","path":"/careers/exams.html"}],
+      "skills": ["Visual storytelling", "Typography and layout", "Brand systems", "Research and ideation", "Digital communication"],
+      "careers": ["Communication Designer", "Graphic Designer", "Brand Designer", "Art Director", "Visual Designer"],
+      "aliases": ["communication design", "visual communication", "visual communication design", "graphic design", "graphic communication", "visual design"]
+    },
+    {
+      "id": "fashion-design",
+      "name": "Fashion Design",
+      "description": "Apparel, materials, collections and fashion construction.",
+      "overview": "Fashion Design covers apparel and fashion products from research and concept through material exploration, construction and presentation. Associations require an explicit fashion-design or apparel-design signal in the programme title.",
+      "degreePathways": ["B.Des in Fashion Design", "Fashion-design degree pathways", "Diploma pathways", "Postgraduate fashion pathways"],
+      "eligibility": "Undergraduate routes generally require Class 12 or equivalent. Entrance tests, portfolios and subject criteria depend on the institution.",
+      "duration": "Bachelor-level design routes are commonly three to four years; diploma and postgraduate routes vary.",
+      "entranceExams": [{"name":"NIFT Entrance Examination","path":"/exams/nift-entrance/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"Institution-specific design tests","path":"/careers/exams.html"}],
+      "skills": ["Design research", "Fashion illustration", "Material understanding", "Pattern and construction awareness", "Collection development"],
+      "careers": ["Fashion Designer", "Apparel Designer", "Fashion Illustrator", "Design Researcher", "Fashion Entrepreneur"],
+      "aliases": ["fashion design", "apparel design", "fashion and apparel design", "fashion design and technology", "fashion design technology"]
+    },
+    {
+      "id": "ui-ux-design",
+      "name": "UI/UX Design",
+      "description": "Interfaces, user research, usability and digital experiences.",
+      "overview": "UI/UX Design focuses on useful, usable and understandable digital experiences. Scholyn keeps this study area distinct from Interaction Design unless the exact programme title explicitly supports the UI or UX association.",
+      "degreePathways": ["B.Des / design-degree UI or UX pathways", "B.Sc / B.Voc pathways where applicable", "Diploma or certificate pathways", "M.Des / postgraduate UX pathways"],
+      "eligibility": "Requirements vary because UI/UX can sit inside design, computing or interdisciplinary programmes. Confirm current eligibility and portfolio or entrance requirements with each institution.",
+      "duration": "Duration depends on the degree structure; full undergraduate design degrees are usually longer than specialised diplomas or certificates.",
+      "entranceExams": [{"name":"UCEED","path":"/exams/uceed/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"Institution-specific admission process","path":"/careers/exams.html"}],
+      "skills": ["User research", "Information architecture", "Wireframing", "Prototyping", "Interface design", "Usability testing"],
+      "careers": ["UI Designer", "UX Designer", "Product Designer", "UX Researcher", "Digital Product Designer"],
+      "aliases": ["ui ux design", "ui/ux design", "ui design", "ux design", "user interface design", "user experience design", "user interface and user experience design", "user experience and interface design"]
+    },
+    {
+      "id": "product-design",
+      "name": "Product Design",
+      "description": "Physical products, materials, systems and prototyping.",
+      "overview": "Product Design develops physical products and product systems through user research, form development, materials, ergonomics, prototyping and manufacturing awareness. Industrial Design titles are grouped here while their exact names remain visible.",
+      "degreePathways": ["B.Des in Product / Industrial Design", "Product-specialisation design degrees", "M.Des in Product / Industrial Design"],
+      "eligibility": "Undergraduate design routes generally require Class 12 or equivalent. Entrance examinations, portfolios and subject requirements vary.",
+      "duration": "Bachelor-level design pathways are commonly four years; postgraduate pathways vary.",
+      "entranceExams": [{"name":"UCEED","path":"/exams/uceed/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"CEED","path":"/exams/ceed/"}],
+      "skills": ["Human-centred research", "Form development", "Materials", "Prototyping", "Ergonomics", "Design for manufacture"],
+      "careers": ["Product Designer", "Industrial Designer", "Design Researcher", "Furniture Designer", "Design Consultant"],
+      "aliases": ["product design", "industrial design", "product and industrial design", "industrial product design"]
+    },
+    {
+      "id": "interior-design",
+      "name": "Interior Design",
+      "description": "Interior spaces, materials, furniture and detailing.",
+      "overview": "Interior Design focuses on interior spatial planning, materials, lighting, furniture, detailing and communication. Interior Architecture is included only when the programme title clearly identifies an interiors-focused pathway.",
+      "degreePathways": ["B.Des in Interior Design", "B.Sc / B.Voc Interior Design", "Diploma pathways", "Postgraduate spatial pathways"],
+      "eligibility": "Eligibility differs across design, vocational and architecture-linked programmes. Confirm subject and entrance requirements with each institution.",
+      "duration": "Undergraduate pathways commonly range from three to four years; diploma and postgraduate routes vary.",
+      "entranceExams": [{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"Institution-specific design tests","path":"/careers/exams.html"}],
+      "skills": ["Space planning", "Material specification", "Lighting awareness", "Drawing and visualisation", "Furniture and detailing"],
+      "careers": ["Interior Designer", "Spatial Designer", "Interior Stylist", "Exhibition Designer", "Design Consultant"],
+      "aliases": ["interior design", "interior and spatial design", "spatial design", "interior architecture and design", "interior design and decoration"]
+    },
+    {
+      "id": "jewellery-design",
+      "name": "Jewellery Design",
+      "description": "Jewellery, materials, craft processes and collections.",
+      "overview": "Jewellery Design combines concept development, materials, craft processes, prototyping and collection thinking for jewellery and closely related accessories.",
+      "degreePathways": ["B.Des in Jewellery Design", "Jewellery / accessory design degrees", "Diploma pathways", "Postgraduate design pathways"],
+      "eligibility": "Undergraduate entry generally follows Class 12 or equivalent; portfolio and entrance requirements vary.",
+      "duration": "Bachelor-level design programmes are commonly three to four years; other pathways vary.",
+      "entranceExams": [{"name":"NIFT Entrance Examination","path":"/exams/nift-entrance/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"Institution-specific design tests","path":"/careers/exams.html"}],
+      "skills": ["Concept sketching", "Materials awareness", "Craft processes", "CAD awareness", "Prototyping", "Collection development"],
+      "careers": ["Jewellery Designer", "Accessory Designer", "CAD Jewellery Designer", "Design Entrepreneur", "Product Developer"],
+      "aliases": ["jewellery design", "jewelry design", "jewellery and accessory design", "jewelry and accessory design"]
+    },
+    {
+      "id": "animation-design",
+      "name": "Animation Design",
+      "description": "Animation, motion, storytelling and visual development.",
+      "overview": "Animation Design covers visual storytelling through moving images. Generic media or computer-animation courses are not mapped unless the programme title contains a clear animation-design or motion-design signal.",
+      "degreePathways": ["B.Des in Animation / Motion Design", "Design-led animation degree pathways", "Diploma pathways", "Postgraduate animation pathways"],
+      "eligibility": "Eligibility and portfolio or aptitude requirements vary across design, fine-art and media institutions.",
+      "duration": "Undergraduate routes commonly range from three to four years; specialised and postgraduate programmes vary.",
+      "entranceExams": [{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"UCEED","path":"/exams/uceed/"},{"name":"Institution-specific design tests","path":"/careers/exams.html"}],
+      "skills": ["Storyboarding", "Visual development", "Motion principles", "Digital production", "Narrative communication"],
+      "careers": ["Animation Designer", "Animator", "Motion Designer", "Storyboard Artist", "Visual Development Artist"],
+      "aliases": ["animation design", "animation and motion design", "motion design", "motion graphics design", "animation film design", "animated film design"]
+    },
+    {
+      "id": "interaction-design",
+      "name": "Interaction Design",
+      "description": "Interactive systems, interfaces and user behaviours.",
+      "overview": "Interaction Design focuses on the behaviour of products, services and systems across digital and physical touchpoints. It overlaps with UX but remains distinct when institutions explicitly use Interaction Design in the programme title.",
+      "degreePathways": ["B.Des in Interaction Design", "Human-computer-interaction design pathways", "M.Des in Interaction Design", "Interdisciplinary technology-design pathways"],
+      "eligibility": "Entry requirements depend on whether the programme is housed in design, technology or an interdisciplinary school.",
+      "duration": "Bachelor and postgraduate programme lengths vary by institution and degree type.",
+      "entranceExams": [{"name":"UCEED","path":"/exams/uceed/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"CEED","path":"/exams/ceed/"}],
+      "skills": ["Interaction modelling", "Prototyping", "User research", "Systems thinking", "Interface behaviour"],
+      "careers": ["Interaction Designer", "UX Designer", "Experience Designer", "Product Designer", "Design Researcher"],
+      "aliases": ["interaction design", "human computer interaction design", "human-computer interaction design", "interaction and experience design"]
+    },
+    {
+      "id": "game-design",
+      "name": "Game Design",
+      "description": "Game systems, mechanics, levels and player experience.",
+      "overview": "Game Design focuses on rules, systems, levels, player experience and interactive storytelling. Generic game-development or computer-science programmes are not mapped unless the title explicitly identifies game design or game art/design.",
+      "degreePathways": ["B.Des in Game Design", "Specialised game-design degrees", "Diploma pathways", "Postgraduate game-design pathways"],
+      "eligibility": "Requirements vary by design, media and technology institution. Portfolios, aptitude tests or technical prerequisites may apply.",
+      "duration": "Specialised undergraduate and diploma pathways vary in length.",
+      "entranceExams": [{"name":"Institution-specific design or aptitude tests","path":"/careers/exams.html"}],
+      "skills": ["Game mechanics", "Level design", "Player research", "Systems thinking", "Interactive narrative", "Playtesting"],
+      "careers": ["Game Designer", "Level Designer", "Systems Designer", "Narrative Designer", "Game UX Designer"],
+      "aliases": ["game design", "game art and design", "game arts and design", "gaming design", "game and interactive media design"]
+    },
+    {
+      "id": "textile-design",
+      "name": "Textile Design",
+      "description": "Textile surfaces, colour, materials, craft and production.",
+      "overview": "Textile Design explores woven, printed, knitted and surface-based material systems, combining visual development with material knowledge, craft and production processes.",
+      "degreePathways": ["B.Des in Textile Design", "Textile-design degree pathways", "Diploma pathways", "Postgraduate textile pathways"],
+      "eligibility": "Undergraduate entry commonly follows Class 12 or equivalent; institution-specific design tests, portfolios and subject criteria may apply.",
+      "duration": "Bachelor-level pathways commonly span three to four years; diploma and postgraduate pathways vary.",
+      "entranceExams": [{"name":"NIFT Entrance Examination","path":"/exams/nift-entrance/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"Institution-specific design tests","path":"/careers/exams.html"}],
+      "skills": ["Colour and composition", "Material exploration", "Weave / print awareness", "Surface development", "Craft research"],
+      "careers": ["Textile Designer", "Surface Designer", "Print Designer", "Material Designer", "Textile Product Developer"],
+      "aliases": ["textile design", "textiles design", "textile and surface design", "surface textile design", "textile product design"]
+    },
+    {
+      "id": "transportation-design",
+      "name": "Transportation Design",
+      "description": "Vehicle form, ergonomics, mobility and transport systems.",
+      "overview": "Transportation Design applies product and systems thinking to vehicles and mobility experiences. Mobility Design is grouped here only when the exact programme title provides the relevant design signal.",
+      "degreePathways": ["B.Des in Transportation / Mobility Design", "Product-design pathways with transportation specialisation", "M.Des in Transportation / Mobility Design"],
+      "eligibility": "Design entrance tests, portfolios and institution-specific criteria are common. Some postgraduate routes require a relevant prior degree.",
+      "duration": "Programme length depends on level and institution.",
+      "entranceExams": [{"name":"UCEED","path":"/exams/uceed/"},{"name":"NID DAT","path":"/exams/nid-dat/"},{"name":"CEED","path":"/exams/ceed/"}],
+      "skills": ["Vehicle sketching", "Form development", "Ergonomics", "Digital modelling awareness", "Mobility research", "Prototyping"],
+      "careers": ["Transportation Designer", "Automotive Designer", "Mobility Designer", "CMF Designer", "Product Designer"],
+      "aliases": ["transportation design", "transport design", "automotive design", "automobile design", "mobility design", "transportation and mobility design"]
+    }
+  ]
+}

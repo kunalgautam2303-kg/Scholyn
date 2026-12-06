@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "courseId": "btech-in-ceramic-engineering",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-25",
+      "reviewedAt": "2026-10-25",
+      "nextReviewAt": "2027-01-25",
+      "exampleLabel": "IIT (BHU), Varanasi - four-year B.Tech. Ceramic Engineering",
+      "evidenceScope": "Exact four-year B.Tech. Ceramic Engineering taught by the Department of Ceramic Engineering at IIT (BHU), Varanasi, Uttar Pradesh 221005; not universal national guidance. Curriculum and practicals follow the actual eight-semester structure labelled 2025-26 onwards. Admissions use the checked 2026 JEE (Advanced)/JoSAA rules for Indian applicants, with separately stated nationality and exception rules; this is not an assertion that 2026 applications remain open. The distinct five-year B.Tech. plus M.Tech. IDD is not substituted.",
+      "institution": {
+        "name": "Department of Ceramic Engineering, Indian Institute of Technology (Banaras Hindu University), Varanasi, Uttar Pradesh 221005",
+        "programmeSourceId": "cer-department",
+        "publicStatusEvidence": "The institute's administration page identifies its parliamentary establishment under the 2012 amendment and central IIT Council governance. The department establishes the actual teaching programme, and JoSAA's 2026 institute profile independently confirms IIT (BHU), Varanasi and PIN 221005.",
+        "publicStatusSource": "https://iitbhu.ac.in/administration",
+        "scope": "The named public IIT teaching department in Varanasi; neither an affiliated private college nor the separately offered integrated dual degree."
+      },
+      "researchNotes": [
+        "The read-only loader initially returned 211 reviews and no record for any of the three assigned IDs; the assigned file was absent before creation.",
+        "Read all three pages of the live programme structure: semesters I-VIII, practical-hour columns, internship, exploratory project and optional honours projects. Search snippets for the same URL describe an older syllabus and were not used as current text.",
+        "PDF screenshot retrieval returned cache-miss errors. Read the extracted programme-labelled tables and their L/T/P legend; no visual screenshot success is claimed.",
+        "Read JoSAA 2026 general admission provisions and Annexure 2(a), not the different NIT+ Annexure 2(b). Read all five JEE (Advanced) Indian-candidate appearance criteria, including the board-result-date exception.",
+        "Fit, comparisons, counselor prompts and tentative job-role suggestions are editorial guidance derived from the documented materials, projects and research areas, rather than official placement promises."
+      ],
+      "sourcesChecked": [
+        {
+          "id": "cer-current-structure",
+          "name": "IIT (BHU) Ceramic Engineering B.Tech. course structure, 2025-26 onwards",
+          "url": "https://www.iitbhu.ac.in/sites/default/files/cer/doc/cer_syllabus_btech.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-25",
+          "scope": "Read all three pages of the 2025-26-onwards B.Tech. structure, including each semester, L/T/P legend, core/elective distinction, MCR291 exploratory project, semester-VI MCR305 internship, MCR492 industrial laboratory and separately marked honours projects. Credit columns do not establish internship weeks or a guaranteed host.",
+          "passage": "B.Tech. Course Structure for Ceramic Engineering (2025-2026 onwards)",
+          "claims": ["qualification", "curriculum", "duration", "practicalTraining", "skills"]
+        },
+        {
+          "id": "cer-department",
+          "name": "IIT (BHU) Department of Ceramic Engineering - academic programmes and research areas",
+          "url": "https://www.iitbhu.ac.in/dept/cer",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-25",
+          "scope": "Read the separate four-year B.Tech. and five-year IDD descriptions, traditional and advanced ceramic/glass areas, project/elective flexibility, postgraduate offerings and research/industrial engagement. These support disciplinary pathways, not vacancy counts, salary or guaranteed placements.",
+          "passage": "Ceramic Engineering Programme is a 4-Year engineering Degree programme",
+          "claims": ["qualification", "duration", "institutionOffering", "careerRoutes", "higherStudies"]
+        },
+        {
+          "id": "cer-public-institute",
+          "name": "IIT (BHU) - administration and statutory governance",
+          "url": "https://iitbhu.ac.in/administration",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-25",
+          "scope": "Read parliamentary establishment under the Institutes of Technology (Amendment) Act, 2012, central IIT Council governance and Senate authority over courses and examinations. This corroborates public status; the programme is established separately by its department.",
+          "passage": "All the IITs are administered centrally by the IIT Council",
+          "claims": ["public teaching provider", "regulation"]
+        },
+        {
+          "id": "cer-josaa-institute-2026",
+          "name": "JoSAA 2026 - IIT (BHU), Varanasi institute profile",
+          "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=116",
+          "sourceType": "exam-authority",
+          "checkedAt": "2026-10-25",
+          "scope": "Read the 2026-27 institute heading, IIT type, Varanasi identity, Uttar Pradesh 221005 address and parliamentary-conversion history. The profile corroborates the campus, not a numerical branch cutoff.",
+          "passage": "Indian Institute of Technology (BHU) Varanasi",
+          "claims": ["institutionOffering", "teaching campus", "admissionProcess"]
+        },
+        {
+          "id": "cer-josaa-rules-2026",
+          "name": "JoSAA Business Rules 2026 - IIT admission and Class XII Annexure 2(a)",
+          "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+          "sourceType": "exam-authority",
+          "checkedAt": "2026-10-25",
+          "scope": "Read PDF pages 9-10 and 88-92 (printed general provisions and Annexure 2(a)): Advanced-based IIT allocation, mandatory JoSAA registration, PCM, five-subject board aggregate/top-percentile alternatives and improvement rules. The separate NIT+ subject rules are not transferred to this IIT example.",
+          "passage": "Applicable only for candidates seeking admission to IITs/IISc",
+          "claims": ["eligibility", "entranceExams", "admissionProcess", "mathematicsRequirement", "biologyRequirement"]
+        },
+        {
+          "id": "cer-advanced-eligibility-2026",
+          "name": "JEE (Advanced) 2026 - Indian national and OCI/PIO (I) eligibility",
+          "url": "https://jeeadv.ac.in/eligibility.html",
+          "sourceType": "exam-authority",
+          "checkedAt": "2026-10-25",
+          "scope": "Read all five appearance criteria: JEE Main shortlisting, age/relaxation, two consecutive attempts, first Class XII appearance with PCM in 2025/2026 and limited 2024 result-date exception, plus prior-IIT-admission restrictions/exceptions. Foreign/other OCI candidates have separately published provisions.",
+          "passage": "A candidate can attempt JEE (Advanced) maximum of two times in two consecutive years.",
+          "claims": ["eligibility", "entranceExams", "schoolPathway"]
+        }
+      ],
+      "missingEvidence": [],
+      "claimEvidence": {
+        "qualification": ["cer-department", "cer-current-structure"],
+        "curriculum": ["cer-current-structure", "cer-department"],
+        "eligibility": ["cer-josaa-rules-2026", "cer-advanced-eligibility-2026"],
+        "duration": ["cer-department", "cer-current-structure"],
+        "practicalTraining": ["cer-current-structure"],
+        "entranceExams": ["cer-advanced-eligibility-2026", "cer-josaa-rules-2026"],
+        "institutionOffering": ["cer-department", "cer-josaa-institute-2026", "cer-public-institute"],
+        "careerRoutes": ["cer-department", "cer-current-structure"]
+      },
+      "fields": {
+        "overview": "Ceramic Engineering studies how composition, processing and structure control ceramic and glass performance. IIT (BHU)'s exact four-year B.Tech. connects materials science with traditional products and advanced functional materials. Its Varanasi teaching department also offers a distinct five-year dual degree, which requires a different programme choice.",
+        "eligibility": "For the checked 2026 Indian-applicant IIT route, Class XII must include Physics, Chemistry and Mathematics. JoSAA requires either 75% in its specified five-subject aggregate (65% for SC/ST/PwD) or the applicable category-wise board top-20-percentile standard. JEE (Advanced) appearance separately requires Main shortlisting, permitted age/attempts, the eligible first-Class-XII-appearance year and compliance with prior-IIT-admission rules. Normally the first appearance is 2025 or 2026; a limited 2024 board-result-date exception exists. Read the full rules for improvement cases and nationality-specific routes.",
+        "duration": "Four academic years across eight semesters in the checked B.Tech. structure. The department separately identifies a five-year B.Tech. plus M.Tech. integrated dual degree; it is not the duration of this award.",
+        "subjects": [
+          "Ceramic raw materials, materials structure and properties",
+          "Thermodynamics, phase transformation, particle behaviour and materials processing",
+          "Glass engineering, refractories, electrical/electronic ceramics and bioceramics",
+          "Materials characterisation, energy-device materials and an industrial ceramic laboratory",
+          "Engineering mathematics, programming, drawing, manufacturing practice and heat/mass transfer",
+          "Elective examples: coatings, composites, computational ceramics and sustainable building materials; these are choices, not compulsory specialisations"
+        ],
+        "practicalTraining": "The actual table gives practical hours for Basic Ceramic Practice, raw materials, processing, glass, refractories and electronic/bioceramic courses. It includes a fourth-semester exploratory project, sixth-semester internship carrying 15 credits, and final-semester industrial laboratory. The structure alone does not specify internship weeks or guarantee a host. Additional stream projects are explicitly marked for honours.",
+        "fitGuidance": "Consider this degree if you like explaining why a material cracks, conducts, resists heat or changes during processing. Compare a manufacturing or materials problem with a supervised school experiment. Enjoyment of chemistry, physics, calculation and careful observation is more informative than interest in decorative pottery alone.",
+        "reconsiderGuidance": "Compare a design or fine-arts route if your main interest is making artistic ceramic objects. Compare broader Materials, Metallurgical or Chemical Engineering programmes if their subject mix fits better. Choosing an IIT branch solely for the institute name can leave a poor match with sustained laboratory and process study.",
+        "mathematicsRequirement": "Mathematics is compulsory for this IIT admission route and appears in the programme's foundational teaching. Materials thermodynamics, heat transfer and quantitative characterisation require continued mathematical work. Biology, an art portfolio or enthusiasm for pottery does not replace the checked PCM entry requirements.",
+        "biologyRequirement": "Biology is not a compulsory school entry subject under the checked IIT PCM rule. The curriculum includes bioceramics, so biological applications can become an interest within materials engineering. That subject does not turn the degree into a clinical qualification or waive Physics, Chemistry and Mathematics.",
+        "schoolPathway": {
+          "afterClass10": [
+            "Keep Physics, Chemistry and Mathematics available for Classes XI-XII, with the language and other subjects needed for the board qualification.",
+            "Explore materials through safe supervised observations and quantitative science projects; avoid unsupervised furnace, chemical or machinery work."
+          ],
+          "class11And12Subjects": [
+            "Study PCM seriously alongside board subjects. Track both the IIT board-performance requirement and JEE preparation; meeting one does not establish the other."
+          ],
+          "afterClass12Routes": [
+            "For the normal Indian-candidate route, qualify through JEE Main shortlisting and JEE Advanced, then participate in JoSAA and choose IIT (BHU) Ceramic Engineering four-year B.Tech. Recheck the joining year's rules and deadlines."
+          ]
+        },
+        "entranceExams": [
+          "JEE Main B.E./B.Tech. paper provides the normal Indian-candidate shortlisting route to JEE Advanced; IIT seat allocation uses the Advanced rank through JoSAA, subject to all eligibility rules."
+        ],
+        "admissionProcess": [
+          "Check board subjects/performance, first-appearance year, age, attempts, category evidence and prior-IIT-admission provisions for the relevant cycle.",
+          "Complete the applicable entrance registrations, obtain the required rank, register for JoSAA and order the exact four-year programme preference.",
+          "If allotted, complete acceptance, document verification, required payment and institute reporting within that cycle's deadlines. A qualifying rank does not itself guarantee admission."
+        ],
+        "collegesOffering": [
+          "Department of Ceramic Engineering, IIT (BHU), Varanasi, Uttar Pradesh 221005: exact four-year B.Tech. Ceramic Engineering at the public IIT teaching campus."
+        ],
+        "skills": [
+          "Connecting material structure and processing with performance",
+          "Recording laboratory observations and interpreting characterisation results",
+          "Analysing thermal and materials-processing problems quantitatively",
+          "Documenting projects and communicating technical choices"
+        ],
+        "specialisationGuidance": "Use core study, electives and projects to compare glass, refractories, functional ceramics, bioceramics or sustainable materials. An available elective does not guarantee an annually offered seat or a separate awarded specialisation. Ask the department about current choices and the additional requirements for honours.",
+        "careerOptions": [
+          "Ceramic/glass/refractory production or process-support roles, subject to the employer's accepted degree and required practical competence",
+          "Materials testing, quality or research-project support aligned with the documented characterisation and processing training; advanced R&D roles may require postgraduate study"
+        ],
+        "higherStudies": [
+          "M.Tech. study in Ceramic Engineering or a related materials field after checking the target programme's degree and selection rules",
+          "Research study in ceramic/materials science through the target institute's eligible master's or doctoral route; admission is a separate selection"
+        ],
+        "futureScope": "The department documents both traditional ceramic/glass areas and research in electronic, energy, structural and biological applications. Students can use projects to identify a credible direction and build evidence of competence. These academic areas establish possible pathways, not guaranteed recruitment, salary or automatic recognition for every materials vacancy.",
+        "regulation": "IIT (BHU) is a parliamentary-established public Institute of National Importance; its Senate governs curriculum and examinations. Use the institute's award rules and the current JEE/JoSAA admission provisions. This review does not certify automatic eligibility for every government engineering recruitment or overseas professional-recognition route.",
+        "alternatives": [
+          "Materials or Metallurgical Engineering for a different materials focus; inspect the actual award and curriculum",
+          "Chemical Engineering for broader chemical-process study, or a ceramics design/fine-arts route for studio-centred goals"
+        ],
+        "counselorPrompts": [
+          "Which interests you more: materials processing and testing, or making and designing artistic ceramic objects?",
+          "How comfortable are you with PCM and the mathematical work behind thermal and materials behaviour?",
+          "Can you explain the difference between the four-year B.Tech. and IIT (BHU)'s five-year integrated dual degree?",
+          "Which documented area would you explore through a project: glass, refractories, electronic ceramics or bioceramics?",
+          "Have you checked your board year, category documents and both the entrance and JoSAA eligibility rules?",
+          "What evidence about actual laboratory supervision and internship arrangements would help you assess the department?"
+        ],
+        "faqs": [
+          {"question": "Is Ceramic Engineering mainly a pottery-design degree?", "answer": "The checked IIT B.Tech. is an engineering programme covering materials processing, glass, refractories and advanced ceramics. Studio design goals need a separate course comparison."},
+          {"question": "Is the IIT (BHU) example a B.Tech. or an integrated dual degree?", "answer": "The department offers both. This example uses its four-year B.Tech.; the five-year programme awards B.Tech. and M.Tech. and is a separate choice."},
+          {"question": "Does JEE Main alone admit me to this IIT ceramic programme?", "answer": "For the normal Indian route, Main provides shortlisting for Advanced. IIT allocation uses Advanced rank through JoSAA with separate board and other eligibility checks."},
+          {"question": "Is the IIT board requirement 75% in PCM alone?", "answer": "JoSAA specifies a five-subject aggregate calculation, or the applicable top-percentile alternative. Read Annexure 2(a), including category and improvement provisions."},
+          {"question": "Can Biology replace Mathematics for this Ceramic Engineering example?", "answer": "No. The checked IIT route requires Physics, Chemistry and Mathematics; bioceramics teaching later in the degree does not change that entry rule."},
+          {"question": "Which campus teaches the verified ceramic B.Tech.?", "answer": "The named example is the Department of Ceramic Engineering at IIT (BHU), Varanasi, Uttar Pradesh 221005, corroborated by the 2026 JoSAA institute profile."},
+          {"question": "Does the current structure include an internship?", "answer": "Yes. The 2025-26-onwards table includes a sixth-semester internship worth 15 credits. It does not by itself establish weeks, payment or a guaranteed host."},
+          {"question": "Will I study glass and electronic ceramics as well as traditional products?", "answer": "The checked structure includes glass, refractories and electrical/electronic ceramics, alongside later bioceramics and energy-device materials."},
+          {"question": "Are honours stream projects compulsory for every ceramic student?", "answer": "The table separately marks additional stream projects for honours. Confirm the applicable honours rules instead of presenting those extra projects as universal requirements."},
+          {"question": "Is sustainable building-materials study a separate undergraduate award?", "answer": "The checked structure lists a relevant departmental elective. That is evidence of a study option, not a separately awarded construction or sustainability degree."},
+          {"question": "What work can ceramic laboratory and characterisation study prepare me to explore?", "answer": "It can support exploration of materials testing, quality and process work. Job eligibility and the level of responsibility depend on the employer and your demonstrated competence."},
+          {"question": "Does completing this B.Tech. automatically provide an M.Tech. place?", "answer": "No. A later master's has its own eligibility and selection. The separately offered five-year dual degree must not be confused with automatic progression from this B.Tech."}
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-printing-technology",
+      "status": "programme-reviewed",
+      "attemptedAt": "2026-10-25",
+      "reviewedAt": "2026-10-25",
+      "nextReviewAt": "2027-01-25",
+      "exampleLabel": "GJUST university teaching department, Hisar - B.Tech. Printing Technology",
+      "evidenceScope": "Exact four-year regular B.Tech. Printing Technology taught in GJUST's Department of Printing Technology, Delhi-Sirsa Road, Hisar, Haryana 125001; not universal national guidance. Current teaching evidence is the detailed first-year scheme effective from 2026. The separately labelled 2025-29 scheme establishes an older semesters-III-VIII baseline, not guaranteed later-semester requirements for the 2026 cohort. Current admission evidence is HSTES 2026-27, whose eligibility table uses the major-discipline heading Printing Engineering while its institution table explicitly lists GJUST Printing Technology. This does not rename or equate the awards. The dated September university vacancy notice is historical cycle evidence, not an open application invitation.",
+      "institution": {
+        "name": "Department of Printing Technology, Guru Jambheshwar University of Science and Technology, Delhi-Sirsa Road, Hisar, Haryana 125001",
+        "programmeSourceId": "print-programmes",
+        "publicStatusEvidence": "GJUST's current institute-level counselling notice identifies establishment by Haryana State Legislature Act 17 of 1995. Its prospectus identifies the actual university teaching department; HSTES 2026-27 lists the exact Printing Technology offering at the Delhi-Sirsa Road, Hisar university campus.",
+        "publicStatusSource": "https://gjust.ac.in/portal/upload/4th%20Physical%20Counselling%20Schedule%20for%20B.Tech%20(1st%20Yr)%20and%20B.Tech%20(LEET)%202026-27_02September2026_15-47-34-72.pdf",
+        "scope": "Public university teaching department at Hisar, not a private affiliated college or the separate Packaging Technology degree."
+      },
+      "researchNotes": [
+        "Read the actual 60-page 2026 programme PDF's title, PEO/PSO statements, first-year scheme, conventional-printing theory and experiments, prepress units, and non-conventional-printing laboratory. Only first-year teaching is presented as verified 2026 curriculum.",
+        "Read the separate 2025-29 scheme's semesters III-VIII, summer-training notes and optional full-semester industrial-training conditions. Its older batch label is retained wherever those details are discussed.",
+        "Read HSTES 2026-27 Chapter 3, including the Printing Engineering major-discipline row, bridge-course note, 45%/40% threshold and Main-based selection, plus its exact GJUST Printing Technology campus/intake entry. The table does not impose PCM on every printing applicant.",
+        "Read GJUST 2026-27 prospectus PDF pages 18, 25, 58-59 and 87 for the exact offering, HSTES reporting, teaching/practical exposure and Printing Technology master's eligibility. M.Tech. requirements are not used as B.Tech. entry requirements.",
+        "The university's fourth physical counselling notice dated September 2026 separately sequences JEE ranks and qualifying-examination candidates for leftover first-year seats; OCET in that notice belongs to lateral entry.",
+        "PDF screenshot retrieval failed with cache-miss errors; extracted programme-labelled subject/practical tables were read. Suggested roles and fit/comparison guidance are editorial interpretations, not placement statistics."
+      ],
+      "sourcesChecked": [
+        {
+          "id": "print-programmes",
+          "name": "GJUST Department of Printing Technology - programmes",
+          "url": "https://gjust.ac.in/Page/Index_Course/Programmes/201",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-25",
+          "scope": "Read the separate four-year regular B.Tech. Printing Technology listing and linked 2026 scheme. Packaging Technology is separately listed and is not substituted.",
+          "passage": "B. Tech. (Printing Technology)",
+          "claims": ["qualification", "duration", "institutionOffering"]
+        },
+        {
+          "id": "print-syllabus-2026",
+          "name": "GJUST B.Tech. Printing Technology scheme and syllabus effective from 2026, NEP-2020",
+          "url": "https://gjust.ac.in/portal/upload/B.%20Tech.%20(Printing%20Technology)%20wef%202026%20(as%20per%20NEP)_10September2026_14-57-51-67.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-25",
+          "scope": "Read PDF pages 1-6, 11-15, 25-26 and 36-40: exact award, educational outcomes, first-year subjects, image-transfer and digital workflows, and actual conventional/non-conventional laboratory experiments. This document supplies detailed first-year teaching, not a newly verified eight-semester 2026 structure.",
+          "passage": "SCHEME & SYLLABUS B. TECH. PRINTING TECHNOLOGY w.e.f. Session 2026 onwards",
+          "claims": ["qualification", "curriculum", "practicalTraining", "careerRoutes", "skills"]
+        },
+        {
+          "id": "print-scheme-2025-29",
+          "name": "GJUST B.Tech. Printing Technology scheme, batch 2025-29 onwards",
+          "url": "https://gjust.ac.in/portal/upload/Printing%20%20scheem%202025-29_10February2026_09-52-20-92.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-25",
+          "scope": "Read the 20-page file's semesters III-VIII, subject/practical pairings, two 4-6-week summer-training notes, final projects and conditional alternative full-semester training. Retained as a specifically labelled older-batch baseline; these timings and later courses are not guaranteed for 2026 entrants.",
+          "passage": "Scheme, B. Tech. (Printing Technology), Batch 2025-29 onward",
+          "claims": ["older-batch curriculum", "older-batch practicalTraining", "specialisationGuidance"]
+        },
+        {
+          "id": "print-hstes-2026",
+          "name": "HSTES B.E./B.Tech./B.Arch. admission brochure 2026-27",
+          "url": "https://www.hstes.org.in/Documents/2026/Prospectus/BE-BTech-BArch-Prospectus-2026.pdf",
+          "sourceType": "exam-authority",
+          "checkedAt": "2026-10-25",
+          "scope": "Read PDF pages 22-24 (printed 15-17) and 110 (printed 103): discipline-specific school subjects, marks, bridge-course provision, JEE Main Paper-I selection and the exact GJUST Printing Technology entry at Delhi-Sirsa Road, Hisar. The broad major-discipline heading Printing Engineering is distinguished from the exact award in the campus table.",
+          "passage": "PRINTING TECHNOLOGY 60",
+          "claims": ["eligibility", "entranceExams", "admissionProcess", "institutionOffering", "teaching campus"]
+        },
+        {
+          "id": "print-gjust-prospectus-2026",
+          "name": "GJUST university prospectus 2026-27 - Printing Technology teaching department",
+          "url": "https://gjust.ac.in/portal/upload/University_prospects_final_05May2026_18-36-19-48.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-25",
+          "scope": "Read exact B.Tech. title/duration, university teaching department and English regular-mode delivery, laboratory/summer-training/industry-project exposure, HSTES-admitted student registration and separate M.Tech. Printing Technology eligibility. Promotional growth or placement language is not treated as a forecast or guarantee.",
+          "passage": "B.Tech. (Printing Technology) (4 years, Semester System)",
+          "claims": ["qualification", "duration", "institutionOffering", "practicalTraining", "higherStudies", "careerRoutes"]
+        },
+        {
+          "id": "print-gjust-vacancy-2026",
+          "name": "GJUST fourth physical counselling schedule for B.Tech. first year and lateral entry, 2026-27",
+          "url": "https://gjust.ac.in/portal/upload/4th%20Physical%20Counselling%20Schedule%20for%20B.Tech%20(1st%20Yr)%20and%20B.Tech%20(LEET)%202026-27_02September2026_15-47-34-72.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-25",
+          "scope": "Read the complete one-page dated notice: Haryana Act establishment, leftover-seat scope, registration deadline 13 September and counselling 14 September 2026, JEE-rank-first and later qualifying-exam sequence, and separate LEET/OCET line. This establishes a past cycle's fallback, not a currently vacant printing seat or a national no-exam route.",
+          "passage": "Established by Haryana State Legislature Act 17 of 1995",
+          "claims": ["public teaching provider", "admissionProcess", "entranceExams"]
+        }
+      ],
+      "missingEvidence": [],
+      "claimEvidence": {
+        "qualification": ["print-programmes", "print-syllabus-2026", "print-gjust-prospectus-2026"],
+        "curriculum": ["print-syllabus-2026"],
+        "eligibility": ["print-hstes-2026"],
+        "duration": ["print-programmes", "print-gjust-prospectus-2026"],
+        "practicalTraining": ["print-syllabus-2026", "print-gjust-prospectus-2026"],
+        "entranceExams": ["print-hstes-2026", "print-gjust-vacancy-2026"],
+        "institutionOffering": ["print-programmes", "print-hstes-2026", "print-gjust-prospectus-2026", "print-gjust-vacancy-2026"],
+        "careerRoutes": ["print-syllabus-2026", "print-gjust-prospectus-2026"]
+      },
+      "fields": {
+        "overview": "Printing Technology combines image preparation, materials and production engineering for reproducible printed output. The exact GJUST B.Tech. is a four-year regular programme taught at its Hisar university department. The checked 2026 first-year syllabus includes conventional and digital processes, prepress and materials, alongside applied science and practical work.",
+        "eligibility": "HSTES 2026-27's Printing Engineering major-discipline row specifies Physics and Chemistry plus one subject from its permitted list, with at least 45% in the relevant subjects together, or 40% for reserved-category candidates. The same brochure lists the exact GJUST Printing Technology award in its campus table; the discipline heading does not rename that award. Its bridge-course note addresses diverse school backgrounds. Verify the particular subject combination, category and any alternative qualification against the joining year's rules during counselling; the general website's broad subject list should not override the discipline table.",
+        "duration": "Four academic years in the university's semester system for regular first-year entry. Lateral entry is separately governed and must not be presented as the standard duration or automatically available to every diploma holder.",
+        "subjects": [
+          "2026 first year: conventional and non-conventional printing processes with laboratories",
+          "2026 first year: prepress, image preparation, colour models and workflow checks",
+          "2026 first year: printing materials, applied mathematics and applied chemistry with laboratory work",
+          "2026 first year: mechanical fundamentals, electrical safety, innovation and graphic-design proficiency",
+          "Older 2025-29 later-semester baseline: flexography, gravure, ink, print quality and costing; confirm revised later teaching for a 2026 entrant"
+        ],
+        "practicalTraining": "Read 2026 laboratory activities include identifying press components, preparing image carriers, screen printing, comparing processes and examining defects. The digital-process laboratory covers inkjet, electrophotography, thermal and additive-printing study. GJUST also describes summer training and industry projects. The older 2025-29 scheme specifies two 4-6-week summer periods and a conditional final-semester training option; those exact arrangements are not asserted for the 2026 cohort.",
+        "fitGuidance": "Consider this route if you enjoy connecting a visual result with machinery, materials and repeatable quality. Comparing a proof with printed samples can reveal whether diagnosing a production defect interests you. It suits curiosity about both digital workflows and physical processes, with willingness to measure, troubleshoot and document work.",
+        "reconsiderGuidance": "Compare communication or graphic design if you mainly want creative image-making and little interest in equipment or production science. Compare Mechanical Engineering if broader machine design is the main goal. A Printing Technology degree should be chosen for its process and materials content rather than assumed to be a general design credential.",
+        "mathematicsRequirement": "The checked HSTES printing-discipline row does not make school Mathematics compulsory for every permitted subject combination. Mathematics nevertheless forms part of the 2026 teaching, and the normal JEE Main route includes mathematical preparation. Keep Mathematics where possible and obtain an authoritative eligibility check for a non-Mathematics background; a bridge-course note is not an unconditional admission promise.",
+        "biologyRequirement": "Biology appears among HSTES's permitted additional subjects; it is not universally compulsory for the checked printing route. Physics and Chemistry remain required by that discipline row. The programme concerns engineering processes and materials rather than clinical or biological professional training, even when a student enters with a Biology background.",
+        "schoolPathway": {
+          "afterClass10": [
+            "Plan Physics and Chemistry with an eligible third subject; keeping Mathematics supports the normal engineering entrance route and later quantitative study.",
+            "Explore print quality and page preparation through supervised school activities, asking how files, paper and the chosen process affect the result."
+          ],
+          "class11And12Subjects": [
+            "Use the HSTES discipline-specific table, not only its general subject list. Prepare Mathematics if following JEE Main and preserve evidence of the relevant subject aggregate and category."
+          ],
+          "afterClass12Routes": [
+            "Use HSTES's applicable Main-based counselling route and select GJUST Printing Technology at Hisar. Any university leftover-seat process needs its own live notice, registration and vacancy check."
+          ]
+        },
+        "entranceExams": [
+          "The normal HSTES 2026-27 B.Tech. allocation route uses JEE Main Paper-I merit; a university prospectus entrance-test section for other degrees is not evidence of a separate Printing B.Tech. test.",
+          "GJUST's dated September 2026 leftover-seat notice considered first-year JEE ranks before qualifying-examination merit. Its OCET line applies to lateral entry, and the expired notice does not establish a current vacancy."
+        ],
+        "admissionProcess": [
+          "Confirm accepted subjects, aggregate, category and the exact first-year route in the relevant year's HSTES brochure.",
+          "Register, submit preferences and documents through the prescribed counselling system, choosing Printing Technology at the Hisar university teaching department.",
+          "Complete allotment acceptance, verification, payment and GJUST's subsequent registration as directed. Check separate current notices before relying on any leftover-seat round."
+        ],
+        "collegesOffering": [
+          "Department of Printing Technology, Guru Jambheshwar University of Science and Technology, Delhi-Sirsa Road, Hisar, Haryana 125001: exact four-year regular B.Tech. Printing Technology in a public university teaching department."
+        ],
+        "skills": [
+          "Selecting a printing process for its substrate and intended output",
+          "Preparing and checking image and prepress workflows",
+          "Recognising registration, ink and substrate-related defects",
+          "Recording practical observations and communicating quality decisions"
+        ],
+        "specialisationGuidance": "Compare interests in prepress, press processes, digital output and print quality through actual practical work. The older scheme lists elective choices such as colour management and printed electronics, but confirm the 2026 cohort's later options. Packaging Technology is a separate GJUST award, even where a printing course discusses packaging applications.",
+        "careerOptions": [
+          "Prepress or print-production technical roles where the employer accepts the degree and the applicant demonstrates workflow competence",
+          "Print-quality, process-support or allied production roles aligned with laboratory skills; the precise job and responsibility depend on vacancy requirements"
+        ],
+        "higherStudies": [
+          "GJUST M.Tech. Printing Technology: the 2026 prospectus accepts B.E./B.Tech. Printing Technology among listed degrees with its specified marks and separate selection rules",
+          "An allied or interdisciplinary postgraduate programme after checking its accepted degrees, prerequisites and admission process; the programme outcomes describe further study as a possible direction"
+        ],
+        "futureScope": "The checked curriculum and educational outcomes connect conventional production with digital and allied printing work. A portfolio of documented practical investigations can show how you solve process and quality problems. Official descriptions of training and career aims do not establish a guaranteed placement, salary or uniform demand across every printing segment.",
+        "regulation": "GJUST's current admission notice identifies it as established under Haryana State Legislature Act 17 of 1995. HSTES administers the checked state engineering allocation route, while the university controls teaching and award requirements. Admission, lateral entry and recognition for a particular vacancy require their own applicable rules; accreditation language alone does not establish these details.",
+        "alternatives": [
+          "GJUST's separately titled B.Tech. Packaging Technology when packaging systems are the main interest; compare its own curriculum and eligibility",
+          "Graphic/communication design for primarily creative visual work, or Mechanical Engineering for a broader machine-focused curriculum"
+        ],
+        "counselorPrompts": [
+          "Do you enjoy diagnosing why a printed result differs from a proof as much as creating the visual design?",
+          "How comfortable are you with chemistry, quantitative work and supervised equipment-based practicals?",
+          "Have you checked the printing-specific HSTES subject row and how your school combination fits the chosen admission route?",
+          "Which would you explore first: prepress, press operation, digital processes or print-quality measurement?",
+          "Can you distinguish GJUST's Printing Technology award from its separate Packaging Technology programme?",
+          "What current information would you request about the 2026 cohort's later-semester subjects and training arrangements?"
+        ],
+        "faqs": [
+          {"question": "Is GJUST's verified award Printing Technology or Packaging Technology?", "answer": "It is B.Tech. Printing Technology. The university lists Packaging Technology separately; shared applications or departmental facilities do not make them the same award."},
+          {"question": "Which public campus teaches this Printing Technology B.Tech.?", "answer": "The verified example is GJUST's own Department of Printing Technology at Delhi-Sirsa Road, Hisar, Haryana 125001, listed in HSTES's 2026-27 brochure."},
+          {"question": "Is Printing Technology simply a graphic-design course?", "answer": "The actual 2026 syllabus includes print processes, materials, science and laboratory work as well as prepress and graphics. Compare a design degree if creative communication is your main goal."},
+          {"question": "Does the checked Haryana printing rule require PCM from every applicant?", "answer": "Its printing major-discipline row requires Physics and Chemistry plus an allowed third subject. Mathematics remains part of study and preparation for the normal JEE route; verify your combination during counselling."},
+          {"question": "Is Biology compulsory for this printing example?", "answer": "No. It is among the permitted additional-subject options in the HSTES list. The printing-specific Physics/Chemistry requirements and relevant marks still apply."},
+          {"question": "Which entrance route is documented for normal first-year allocation?", "answer": "HSTES 2026-27 specifies JEE Main Paper-I merit for the normal engineering allocation route. Do not transfer a postgraduate departmental entrance test to this B.Tech."},
+          {"question": "Can I assume the September 2026 no-JEE fallback is still available?", "answer": "No. That dated leftover-seat notice gave qualifying-examination applicants a later slot after JEE ranks. A fresh live notice, eligibility and an actual vacancy are necessary."},
+          {"question": "What conventional-printing practical work appears in the 2026 syllabus?", "answer": "The laboratory studies press components, image carriers, screen printing and defect diagnosis, with practical reports comparing process parameters and output."},
+          {"question": "Does the 2026 first-year teaching include digital printing?", "answer": "Yes. The non-conventional-process teaching and laboratory cover digital methods including inkjet, electrophotography and thermal printing, with additive-printing study."},
+          {"question": "Are two 4-6-week internships confirmed for every 2026 entrant?", "answer": "Those exact summer-training lengths are stated in the separately labelled 2025-29 scheme. Obtain the 2026 cohort's later teaching and training rules before assuming the same arrangement."},
+          {"question": "Does admission automatically include a full-semester industry placement?", "answer": "No. The older scheme describes a conditional alternative with an offer and university approval. It does not guarantee a training employer or establish the revised cohort's entitlement."},
+          {"question": "Can a Printing Technology graduate apply for GJUST's relevant master's?", "answer": "The 2026 prospectus lists B.E./B.Tech. Printing Technology among accepted degrees for M.Tech. Printing Technology. Minimum marks and the separate postgraduate selection still apply."}
+        ]
+      }
+    },
+    {
+      "courseId": "btech-in-construction-technology",
+      "status": "research-in-progress",
+      "attemptedAt": "2026-10-25",
+      "evidenceScope": "Limited official-source investigation of the exact Indian B.Tech. Construction Technology title, checked 2026-10-25; not universal national guidance and not evidence of national nonavailability. Read JMI's actual faculty programme list and BPUT's historical Civil Engineering subject syllabus. Neither establishes the exact standalone award at a current public teaching campus. An exact-title KIIT search lead could not be retrieved and does not establish the required public-provider example. No related B.Tech. Civil Engineering specialisation, B.E. award, individual subject or foreign programme is silently substituted.",
+      "researchNotes": [
+        "Confirmed absence of this assigned ID through the read-only loader before creating a new record. No existing identity, aliases or publication fields are replaced.",
+        "JMI's faculty page was read directly, including its eight-semester undergraduate list and Jamia Nagar, New Delhi-110025 address. The displayed award is Civil Engineering (Construction Technology), self-financed, not the requested standalone title. Its listed location belongs only to that related programme.",
+        "Read BPUT's 118-page Third Semester B.Tech Syllabus for Admission Batch 2015-16 contents and PDF pages 67-68. Construction Technology is a three-credit theory subject inside the Civil Engineering section, not a degree heading. Adjacent soil-laboratory experiments cannot establish practical training for a separate Construction Technology degree.",
+        "A KIIT School of Civil Engineering official search excerpt displayed an exact-title four-year programme lead. Direct retrieval twice returned 404, so no curriculum, admission rule, public status or teaching-campus claim is promoted from that lead.",
+        "The current JMI prospectus URL was attempted but the browser rejected its 20,095,423-byte size. Search excerpts contain inconsistent exam-year wording, so they are not used to invent a current selection rule or transfer JMI's related-course admissions to this exact ID.",
+        "Research remains incomplete for an exact public programme example; this is a bounded evidence gap, not a conclusion about all Indian institutions. No unsupported school/admission guidance, careers, FAQs or eight-claim completion is published."
+      ],
+      "sourcesChecked": [
+        {
+          "id": "jmi-related-faculty",
+          "name": "Jamia Millia Islamia Faculty of Engineering and Technology - programmes of study",
+          "url": "https://jmi.ac.in/fet",
+          "sourceType": "official-page",
+          "checkedAt": "2026-10-25",
+          "scope": "Read the eight-semester undergraduate list and Jamia Nagar, New Delhi address. This establishes a related named programme, not the exact standalone award requested.",
+          "passage": "B.Tech. Civil Engineering (Construction Technology) (Self-Financed)",
+          "claims": ["related programme title", "title mismatch", "related teaching location"]
+        },
+        {
+          "id": "bput-civil-subject-2015",
+          "name": "BPUT Third Semester B.Tech Syllabus for Admission Batch 2015-16 - Civil Engineering subject",
+          "url": "https://www.bput.ac.in/documents/bput_1470310707.pdf",
+          "sourceType": "official-pdf",
+          "checkedAt": "2026-10-25",
+          "scope": "Read contents page and PDF pages 67-68 (printed 67-68): Construction Technology is a three-credit Civil Engineering theory subject covering construction processes, earthwork, concrete, mechanisation and safety. This historical individual subject does not establish an exact current B.Tech. Construction Technology award, its own practicals or a teaching campus.",
+          "passage": "CONSTRUCTION TECHNOLOGY Theory L/T (Hours per week): 3/0, Credit: 3",
+          "claims": ["historical related subject curriculum", "subject-versus-award distinction", "historical version date"]
+        }
+      ],
+      "accessAttempts": [
+        {
+          "url": "https://civil.kiit.ac.in/new-admission/",
+          "attemptedAt": "2026-10-25",
+          "result": "Exact-title official search lead; direct browser retrieval returned 404 twice. No page-content verification or public-campus claim."
+        },
+        {
+          "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+          "attemptedAt": "2026-10-25",
+          "result": "Browser retrieval failed because content length was too large (20,095,423 bytes). The current prospectus body was not read, and its admissions are not attributed to the assigned exact award."
+        }
+      ],
+      "missingEvidence": [
+        "Find an official programme/award document naming the exact standalone B.Tech. Construction Technology and a verifiable public institution that actually teaches it at a specified campus. JMI's Civil Engineering specialisation is a documented title mismatch, not an approved equivalent.",
+        "Read the exact programme's own curriculum and laboratory/site/project/internship requirements. BPUT's historical three-credit Civil Engineering subject is not a sufficient degree curriculum or practical-training source.",
+        "Read current-cycle exact-programme eligibility, school-subject and minimum-mark rules, duration, entrance/selection route and counselling notice. The inaccessible JMI prospectus and KIIT page do not supply that evidence.",
+        "Corroborate programme-specific further-study and career directions before publishing complete counselor guidance, 12 bespoke FAQs and all eight claim mappings. No national unavailability is inferred from these unresolved leads."
+      ]
+    }
+  ]
+}

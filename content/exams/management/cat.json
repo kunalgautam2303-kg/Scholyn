@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/management/cat.json",
+    "targetRole": "management exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "cat",
+    "name": "CAT",
+    "fullName": "Common Admission Test",
+    "authority": {
+      "name": "Indian Institutes of Management — CAT",
+      "officialWebsite": "https://iimcat.ac.in/"
+    },
+    "category": "management",
+    "level": "Postgraduate",
+    "scope": "national",
+    "examType": [
+      "management",
+      "recruitment"
+    ],
+    "officialWebsite": "https://iimcat.ac.in/",
+    "overview": "Common Admission Test (CAT) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Indian Institutes of Management — CAT. It is used for MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs. Recorded accepting institutions or services include Business schools; IIMs; Private universities. The selection path includes CAT application and eligibility verification through the official process. CAT assessment according to the official pattern. Candidates should use the official CAT notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+    "eligibility": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams.",
+    "mode": "Computer-based test",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Quantitative Aptitude",
+      "Verbal Ability",
+      "Logical Reasoning",
+      "Data Interpretation",
+      "Business Awareness"
+    ],
+    "examPattern": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections.",
+    "admissionOptions": [
+      "MBA / PGDM programs",
+      "BBA or integrated management programs where applicable",
+      "Business analytics or management-specialization programs",
+      "Institute selection through test score, interview and profile"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "Business schools",
+      "IIMs",
+      "Private universities",
+      "Management institutes"
+    ],
+    "relatedCareers": [
+      "Business Manager",
+      "Marketing Manager",
+      "Human Resource Manager",
+      "Financial Manager",
+      "Operations Manager",
+      "Business Analyst",
+      "Management Consultant",
+      "Investment Banker",
+      "Entrepreneur",
+      "Product Manager",
+      "Project Manager",
+      "Retail Manager"
+    ],
+    "eligibilityFramework": {
+      "academicQualification": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current CAT notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for CAT, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for CAT are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the CAT route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official CAT notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based test",
+      "stages": [
+        "CAT examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Quantitative Aptitude",
+          "note": "See the current official CAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Verbal Ability",
+          "note": "See the current official CAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Logical Reasoning",
+          "note": "See the current official CAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Data Interpretation",
+          "note": "See the current official CAT pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Business Awareness",
+          "note": "See the current official CAT pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for CAT to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Quantitative Aptitude",
+        "topics": [
+          "Use the current official CAT syllabus for the exact topics under Quantitative Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-cat"
+      },
+      {
+        "subject": "Verbal Ability",
+        "topics": [
+          "Use the current official CAT syllabus for the exact topics under Verbal Ability."
+        ],
+        "officialSyllabusSourceRef": "official-cat"
+      },
+      {
+        "subject": "Logical Reasoning",
+        "topics": [
+          "Use the current official CAT syllabus for the exact topics under Logical Reasoning."
+        ],
+        "officialSyllabusSourceRef": "official-cat"
+      },
+      {
+        "subject": "Data Interpretation",
+        "topics": [
+          "Use the current official CAT syllabus for the exact topics under Data Interpretation."
+        ],
+        "officialSyllabusSourceRef": "official-cat"
+      },
+      {
+        "subject": "Business Awareness",
+        "topics": [
+          "Use the current official CAT syllabus for the exact topics under Business Awareness."
+        ],
+        "officialSyllabusSourceRef": "official-cat"
+      }
+    ],
+    "selectionProcess": [
+      "CAT application and eligibility verification through the official process.",
+      "CAT assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MBA / PGDM programs",
+        "BBA or integrated management programs where applicable",
+        "Business analytics or management-specialization programs",
+        "Institute selection through test score, interview and profile"
+      ],
+      "institutionsOrServices": [
+        "Business schools",
+        "IIMs",
+        "Private universities",
+        "Management institutes"
+      ],
+      "nextStepAfterResult": "After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in CAT depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed CAT mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated CAT pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official CAT website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "CMAT",
+      "GMAT",
+      "IPMAT",
+      "MAT",
+      "NMAT",
+      "SNAP"
+    ],
+    "sources": [
+      {
+        "id": "official-cat",
+        "label": "Official CAT page",
+        "name": "Official CAT page",
+        "url": "https://iimcat.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for CAT; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "cat-purpose",
+        "question": "What is CAT used for?",
+        "answer": "Common Admission Test (CAT) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Indian Institutes of Management — CAT. It is used for MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs. Recorded accepting institutions or services include Business schools; IIMs; Private universities. The selection path includes CAT application and eligibility verification through the official process. CAT assessment according to the official pattern. Candidates should use the official CAT notification for the current cycle because dates, fees, eligibility details, pattern rules and participating institutions or services can change.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-authority",
+        "question": "Who conducts or governs CAT?",
+        "answer": "Indian Institutes of Management — CAT is the official authority recorded for CAT. Use https://iimcat.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-eligibility",
+        "question": "Who is eligible for CAT?",
+        "answer": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-subjects",
+        "question": "Which subjects are required for CAT?",
+        "answer": "No universal subject list is published in this stable profile because CAT subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-age-attempts",
+        "question": "Is there an age limit or attempt limit for CAT?",
+        "answer": "Check the current CAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CAT, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-mode",
+        "question": "What is the mode of CAT?",
+        "answer": "Computer-based test The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-pattern",
+        "question": "What is the exam pattern of CAT?",
+        "answer": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections. The assessment or selection stages recorded here are CAT examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-syllabus",
+        "question": "What is the syllabus for CAT?",
+        "answer": "The stable syllabus framework currently records Quantitative Aptitude, Verbal Ability, Logical Reasoning, Data Interpretation, Business Awareness. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-negative-marking",
+        "question": "Does CAT have negative marking?",
+        "answer": "Computer-based objective tests with aptitude, reasoning, language and data interpretation sections. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-selection",
+        "question": "What happens after the CAT exam or assessment?",
+        "answer": "CAT application and eligibility verification through the official process. CAT assessment according to the official pattern. Download admit card and follow exam-day instructions. After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-outcomes",
+        "question": "Which courses, posts or outcomes are available through CAT?",
+        "answer": "MBA / PGDM programs; BBA or integrated management programs where applicable; Business analytics or management-specialization programs; Institute selection through test score, interview and profile Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-accepted-by",
+        "question": "Which institutions or services accept CAT?",
+        "answer": "Business schools, IIMs, Private universities, Management institutes are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-preparation",
+        "question": "How should I prepare for CAT?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-after-result",
+        "question": "What should I do after the CAT result?",
+        "answer": "After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-alternatives",
+        "question": "What are alternatives or related exams to CAT?",
+        "answer": "Related exams in the same broad category include CMAT, GMAT, IPMAT, MAT, NMAT.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-application-process",
+        "question": "How do I apply for CAT?",
+        "answer": "The recorded application route for CAT is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-application-documents",
+        "question": "Which documents are required for the CAT application?",
+        "answer": "The exact document and upload-specification list for CAT belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://iimcat.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-application-correction",
+        "question": "Can I correct my CAT application after submitting it?",
+        "answer": "A correction facility for CAT, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://iimcat.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-result-score-rank",
+        "question": "How are the CAT result, score or rank used?",
+        "answer": "After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-counselling",
+        "question": "Is counselling or another selection stage required after CAT?",
+        "answer": "After the CAT result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-exam-day",
+        "question": "What should I carry on the CAT exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for CAT are current-cycle rules. Follow the current admit card and official exam-day instructions at https://iimcat.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-dates-fees",
+        "question": "Where should I check the latest CAT dates and fees?",
+        "answer": "Use https://iimcat.ac.in/ for the latest CAT notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-eligibility-check",
+        "question": "How can I confirm that I am eligible for CAT?",
+        "answer": "Class 12 for undergraduate management programs; graduation for MBA/PGDM exams. Check the current CAT notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for CAT, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-language-calculator",
+        "question": "Which languages and calculator rules apply to CAT?",
+        "answer": "Language availability is not treated as universal in the stable CAT profile. Follow the current official exam-day instructions for CAT to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      },
+      {
+        "id": "cat-preparation-resources",
+        "question": "Which official preparation resources should I use for CAT?",
+        "answer": "For CAT, the stable profile recommends: Check the official CAT website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-cat"
+        ]
+      }
+    ],
+    "metaDescription": "CAT: Common Admission Test (CAT) is a Postgraduate examination, admission, recruitment or professional-qualification route governed by Indian Institutes of...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

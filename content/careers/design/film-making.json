@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/film-making.json",
+    "sourceRole": "career domain source",
+    "targetPath": "content/careers/design/film-making.json",
+    "targetRole": "design career domain shard",
+    "sourceAvailable": false,
+    "recordCount": 0
+  },
+  "domain": {
+    "id": "film-making",
+    "name": "Film Making",
+    "icon": "🎬",
+    "description": "Direction, cinematography, editing, production and screen storytelling careers.",
+    "file": "film-making.json"
+  },
+  "records": [],
+  "legacyDocument": null
+}

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "examPlanningRecords",
+    "targetPath": "content/study-abroad/programmes/exam-planning.json",
+    "targetRole": "exam planning records",
+    "sourceAvailable": true,
+    "recordCount": 11
+  },
+  "records": [
+    {
+      "examId": "ielts",
+      "provider": "IELTS Partners",
+      "officialSourceIds": [
+        "ielts-official"
+      ],
+      "useFor": [
+        "English-language proof for university admission, professional registration or immigration where accepted."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "germany",
+        "ireland",
+        "france",
+        "new-zealand",
+        "netherlands",
+        "singapore",
+        "italy",
+        "uae"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "toefl",
+      "provider": "ETS",
+      "officialSourceIds": [
+        "toefl-official"
+      ],
+      "useFor": [
+        "English-language proof for universities that accept TOEFL iBT scores."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "germany",
+        "ireland",
+        "france",
+        "new-zealand",
+        "netherlands",
+        "singapore",
+        "italy",
+        "uae"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "pte",
+      "provider": "Pearson",
+      "officialSourceIds": [
+        "pte-academic-official"
+      ],
+      "useFor": [
+        "Computer-based English proof for study, work or migration routes where accepted."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "germany",
+        "ireland",
+        "france",
+        "new-zealand",
+        "netherlands",
+        "singapore",
+        "italy",
+        "uae"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "duolingo",
+      "provider": "Duolingo",
+      "officialSourceIds": [
+        "duolingo-english-test-official"
+      ],
+      "useFor": [
+        "Online English proof only when the target university and visa route accept it."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "united-kingdom",
+        "canada",
+        "australia",
+        "germany",
+        "ireland",
+        "france",
+        "new-zealand",
+        "netherlands",
+        "singapore",
+        "italy",
+        "uae"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "sat",
+      "provider": "College Board",
+      "officialSourceIds": [
+        "sat-official"
+      ],
+      "useFor": [
+        "Undergraduate admission evidence, strongest for U.S. applications and selected universities elsewhere."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "canada",
+        "singapore",
+        "uae"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "act",
+      "provider": "ACT",
+      "officialSourceIds": [
+        "act-official"
+      ],
+      "useFor": [
+        "Undergraduate admission evidence, strongest for U.S. applications and selected universities elsewhere."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "canada"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "gre",
+      "provider": "ETS",
+      "officialSourceIds": [
+        "gre-official"
+      ],
+      "useFor": [
+        "Graduate admission evidence for selected masters, PhD, business and law programmes."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "canada",
+        "united-kingdom",
+        "australia",
+        "germany",
+        "netherlands",
+        "singapore"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "gmat",
+      "provider": "GMAC",
+      "officialSourceIds": [
+        "gmat-official"
+      ],
+      "useFor": [
+        "Graduate management admission evidence for MBA and business masters programmes."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "canada",
+        "united-kingdom",
+        "australia",
+        "france",
+        "singapore",
+        "uae"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "mcat",
+      "provider": "AAMC",
+      "officialSourceIds": [
+        "mcat-official"
+      ],
+      "useFor": [
+        "Medical-school admission test for programmes that explicitly require MCAT."
+      ],
+      "priorityCountryIds": [
+        "usa",
+        "canada"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "ucat",
+      "provider": "UCAT Consortium",
+      "officialSourceIds": [
+        "ucat-official"
+      ],
+      "useFor": [
+        "Medicine and dentistry selection test for universities that use UCAT or UCAT ANZ routes."
+      ],
+      "priorityCountryIds": [
+        "united-kingdom",
+        "australia",
+        "new-zealand"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    },
+    {
+      "examId": "lnat",
+      "provider": "LNAT Consortium",
+      "officialSourceIds": [
+        "lnat-official"
+      ],
+      "useFor": [
+        "Law admission test for universities that explicitly list LNAT as a requirement."
+      ],
+      "priorityCountryIds": [
+        "united-kingdom"
+      ],
+      "planningWhen": "Start only after shortlisting countries and programmes, then book early enough for score reporting before application deadlines.",
+      "scoreBoundary": "Score requirements belong to the target university or programme, not the exam provider alone.",
+      "feeBoundary": "Registration fees, rescheduling, cancellation and score-send charges must be checked on the official provider page at booking time.",
+      "bookingBoundary": "Book only through the official provider or an authorised test-registration flow, and check passport or ID rules for India.",
+      "sourceLimitedNotice": "Acceptance is programme-specific. A test being popular in a country does not prove a selected university accepts it."
+    }
+  ]
+}

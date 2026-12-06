@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "careers",
+    "sourceFile": "data/careers.json",
+    "sourceRole": "career domain index",
+    "targetPath": "content/careers/directory/domains.json",
+    "targetRole": "career domain index",
+    "sourceAvailable": true,
+    "recordCount": 32
+  },
+  "domains": [
+    {
+      "id": "actuarial-sciences",
+      "name": "Actuarial Sciences",
+      "icon": "📊",
+      "description": "Risk, insurance, statistics and actuarial careers.",
+      "file": "actuarial-sciences.json"
+    },
+    {
+      "id": "allied-medicine",
+      "name": "Allied Medicine",
+      "icon": "🩺",
+      "description": "Healthcare support, diagnostics, therapy and allied health careers.",
+      "file": "allied-medicine.json"
+    },
+    {
+      "id": "animation-graphics",
+      "name": "Animation & Graphics",
+      "icon": "🎞️",
+      "description": "Animation, VFX, graphics, gaming and visual storytelling careers.",
+      "file": "animation-graphics.json"
+    },
+    {
+      "id": "applied-arts",
+      "name": "Applied Arts",
+      "icon": "🎨",
+      "description": "Fine arts, visual arts, illustration and applied creative careers.",
+      "file": "applied-arts.json"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "icon": "🏛️",
+      "description": "Architecture, planning, built environment and spatial design careers.",
+      "file": "architecture.json"
+    },
+    {
+      "id": "aviation",
+      "name": "Aviation",
+      "icon": "✈️",
+      "description": "Flying, airport operations, aviation management and aerospace service careers.",
+      "file": "aviation.json"
+    },
+    {
+      "id": "cabin-crew",
+      "name": "Cabin Crew",
+      "icon": "🛫",
+      "description": "Airline hospitality, passenger service and in-flight safety careers.",
+      "file": "cabin-crew.json"
+    },
+    {
+      "id": "civil-services",
+      "name": "Civil Services",
+      "icon": "🏛️",
+      "description": "UPSC, state services, governance, policy and public administration careers.",
+      "file": "civil-services.json"
+    },
+    {
+      "id": "commerce-accounts",
+      "name": "Commerce & Accounts",
+      "icon": "💼",
+      "description": "Accounting, taxation, audit, commerce and financial record careers.",
+      "file": "commerce-accounts.json"
+    },
+    {
+      "id": "computer-application-it",
+      "name": "Computer Application & IT",
+      "icon": "💻",
+      "description": "Software, applications, cloud, networking and IT service careers.",
+      "file": "computer-application-it.json"
+    },
+    {
+      "id": "culinary-arts",
+      "name": "Culinary Arts",
+      "icon": "👨‍🍳",
+      "description": "Food production, culinary innovation, bakery and kitchen management careers.",
+      "file": "culinary-arts.json"
+    },
+    {
+      "id": "data-science-artificial-intelligence",
+      "name": "Data Science & Artificial Intelligence",
+      "icon": "🤖",
+      "description": "AI, machine learning, data analytics and automation careers.",
+      "file": "data-science-artificial-intelligence.json"
+    },
+    {
+      "id": "defense",
+      "name": "Defense",
+      "icon": "🛡️",
+      "description": "Army, Navy, Air Force, defence services and national security careers.",
+      "file": "defense.json"
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "icon": "🧩",
+      "description": "Product, communication, fashion, UX, interior and design innovation careers.",
+      "file": "design.json"
+    },
+    {
+      "id": "distribution-logistics",
+      "name": "Distribution & Logistics",
+      "icon": "🚚",
+      "description": "Supply chain, logistics, warehousing, distribution and operations careers.",
+      "file": "distribution-logistics.json"
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "icon": "📈",
+      "description": "Economics, policy, research, development and analytical careers.",
+      "file": "economics.json"
+    },
+    {
+      "id": "education-training",
+      "name": "Education & Training",
+      "icon": "🎓",
+      "description": "Teaching, training, EdTech, curriculum and learning-design careers.",
+      "file": "education-training.json"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "icon": "⚙️",
+      "description": "Core, technical, interdisciplinary and applied engineering careers.",
+      "file": "engineering.json"
+    },
+    {
+      "id": "entrepreneurship",
+      "name": "Entrepreneurship",
+      "icon": "🚀",
+      "description": "Startup, venture building, innovation and business creation careers.",
+      "file": "entrepreneurship.json"
+    },
+    {
+      "id": "ethical-hacking",
+      "name": "Ethical Hacking",
+      "icon": "🔐",
+      "description": "Cybersecurity, penetration testing, digital forensics and security careers.",
+      "file": "ethical-hacking.json"
+    },
+    {
+      "id": "film-making",
+      "name": "Film Making",
+      "icon": "🎬",
+      "description": "Direction, cinematography, editing, production and screen storytelling careers.",
+      "file": "film-making.json"
+    },
+    {
+      "id": "finance-banking",
+      "name": "Finance & Banking",
+      "icon": "🏦",
+      "description": "Banking, investment, wealth, financial planning and markets careers.",
+      "file": "finance-banking.json"
+    },
+    {
+      "id": "food-agriculture",
+      "name": "Food & Agriculture",
+      "icon": "🌾",
+      "description": "Agriculture, food technology, agribusiness and sustainability careers.",
+      "file": "food-agriculture.json"
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "icon": "🌍",
+      "description": "Geospatial science, environment, planning, GIS and earth systems careers.",
+      "file": "geography.json"
+    },
+    {
+      "id": "hotel-management",
+      "name": "Hotel Management",
+      "icon": "🏨",
+      "description": "Hospitality, hotel operations, events, tourism and guest experience careers.",
+      "file": "hotel-management.json"
+    },
+    {
+      "id": "international-relations",
+      "name": "International Relations",
+      "icon": "🌐",
+      "description": "Diplomacy, global policy, international affairs and development careers.",
+      "file": "international-relations.json"
+    },
+    {
+      "id": "language",
+      "name": "Language",
+      "icon": "🗣️",
+      "description": "Languages, translation, interpretation, linguistics and communication careers.",
+      "file": "language.json"
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "icon": "⚖️",
+      "description": "Legal practice, corporate law, litigation, policy and judicial careers.",
+      "file": "law.json"
+    },
+    {
+      "id": "life-science-environment",
+      "name": "Life Science & Environment",
+      "icon": "🧬",
+      "description": "Biology, ecology, environmental science and life science careers.",
+      "file": "life-science-environment.json"
+    },
+    {
+      "id": "management",
+      "name": "Management",
+      "icon": "📌",
+      "description": "Business administration, leadership, operations and strategy careers.",
+      "file": "management.json"
+    },
+    {
+      "id": "marketing-advertising",
+      "name": "Marketing & Advertising",
+      "icon": "📣",
+      "description": "Branding, digital marketing, advertising and consumer communication careers.",
+      "file": "marketing-advertising.json"
+    },
+    {
+      "id": "maths-statistics",
+      "name": "Maths & Statistics",
+      "icon": "∑",
+      "description": "Mathematics, statistics, analytics, research and quantitative careers.",
+      "file": "maths-statistics.json"
+    }
+  ]
+}

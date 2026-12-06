@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "layer": "canonical_reviewed",
+    "migrationId": "institution-domains-v1-2026-07-28",
+    "editable": true,
+    "note": "Canonical socialLinks records joined only through institutionId."
+  },
+  "socialLinks": [
+    {
+      "id": "soc-abate-institute-of-architecture",
+      "institutionId": "abate-institute-of-architecture",
+      "socialLinks": [
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/abateinstitutions"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/abateinstitutions"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@AbateInstitutions"
+        }
+      ]
+    },
+    {
+      "id": "soc-academy-of-architecture",
+      "institutionId": "academy-of-architecture",
+      "socialLinks": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/aoamumbai/"
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://in.linkedin.com/school/rachana-sansad%27s-academy-of-architecture-278-shankar-ghanekar-marg-prabhadevi-mumbai--400025./"
+        },
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/academyofarchitecturemumbai/"
+        }
+      ]
+    },
+    {
+      "id": "soc-acharya-s-nrv-school-of-architecture",
+      "institutionId": "acharya-s-nrv-school-of-architecture",
+      "socialLinks": [
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/acharya.ac.in"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/acharyainstitutes/"
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/school/acharya-institutes/"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@acharyabangalore"
+        }
+      ]
+    },
+    {
+      "id": "soc-pp-savani-school-of-architecture",
+      "institutionId": "pp-savani-school-of-architecture",
+      "socialLinks": [
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/ppsuni"
+        },
+        {
+          "platform": "Twitter",
+          "url": "https://twitter.com/ppsavaniuni"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/ppsavaniuniversity/"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/ppsavaniuniversityofficial"
+        }
+      ]
+    }
+  ]
+}

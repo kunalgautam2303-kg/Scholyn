@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "exams",
+    "sourceFile": "data/exam-details.json",
+    "sourceRole": "exam detail record",
+    "targetPath": "content/exams/medical/aiims-b-sc-nursing.json",
+    "targetRole": "medical exam detail",
+    "sourceAvailable": true,
+    "recordCount": 1
+  },
+  "exam": {
+    "schemaVersion": 2,
+    "id": "aiims-b-sc-nursing",
+    "name": "AIIMS B.Sc Nursing",
+    "fullName": "AIIMS B.Sc Nursing Entrance Examination",
+    "authority": {
+      "name": "All India Institute of Medical Sciences",
+      "officialWebsite": "https://www.aiimsexams.ac.in/"
+    },
+    "category": "medicine",
+    "level": "Undergraduate nursing",
+    "scope": "institution",
+    "examType": [
+      "medicine",
+      "admission/qualification"
+    ],
+    "officialWebsite": "https://www.aiimsexams.ac.in/",
+    "overview": "AIIMS B.Sc Nursing Entrance Examination (AIIMS B.Sc Nursing) is a Undergraduate nursing examination, admission or professional-selection route associated with Medicine & Healthcare. AIIMS B.Sc Nursing entrance is used for admission to undergraduate nursing programs offered by AIIMS institutes. The recorded outcomes include MBBS / BDS where applicable and Nursing or allied health programs where applicable. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+    "eligibility": "Students generally need Class 12 with science subjects including Biology, subject to the latest AIIMS nursing prospectus.",
+    "mode": "Computer-based / institute-notified mode",
+    "frequency": "Usually once a year or as announced by the conducting body",
+    "syllabus": [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "General Knowledge",
+      "Aptitude"
+    ],
+    "examPattern": "The pattern is notified by AIIMS for the relevant nursing admission session and may include science and aptitude-based questions.",
+    "admissionOptions": [
+      "MBBS / BDS where applicable",
+      "Nursing or allied health programs where applicable",
+      "MD / MS / MDS for postgraduate exams",
+      "Counselling or recruitment routes notified by the official body"
+    ],
+    "applicationProcess": [
+      "Check the latest official notification.",
+      "Confirm eligibility for the selected course or institution.",
+      "Register online and fill the application form.",
+      "Upload required documents and pay the application fee.",
+      "Download admit card and follow exam-day instructions."
+    ],
+    "preparationTips": [
+      "Understand the latest syllabus and pattern before starting.",
+      "Make a weekly study plan with revision slots.",
+      "Solve previous papers and mock tests.",
+      "Track mistakes and revise weak topics regularly.",
+      "Check official updates before relying on dates or rules."
+    ],
+    "acceptedBy": [
+      "AIIMS nursing colleges",
+      "AIIMS undergraduate nursing programs"
+    ],
+    "relatedCareers": [],
+    "eligibilityFramework": {
+      "academicQualification": "Students generally need Class 12 with science subjects including Biology, subject to the latest AIIMS nursing prospectus.",
+      "minimumMarks": "Check the current official notification; minimum marks can vary by course, category or year.",
+      "requiredSubjects": [],
+      "ageRules": "Check the current AIIMS B.Sc Nursing notification for age or date-of-birth rules; no unsourced age figure is published here.",
+      "attemptRules": "Attempt limits for AIIMS B.Sc Nursing, if any, must be confirmed from the current official notification.",
+      "nationalityOrDomicile": "Nationality/domicile conditions for AIIMS B.Sc Nursing are governed by the current official rules and the target institution/service.",
+      "workExperience": "Not universally required unless the selected programme, post or professional level states otherwise.",
+      "physicalOrMedicalStandards": "Physical or medical standards apply only where the AIIMS B.Sc Nursing route or resulting service/programme specifies them.",
+      "reservationOrCategoryRules": "Reservation/category rules, where applicable, follow the current official AIIMS B.Sc Nursing notification and counselling/recruitment policy.",
+      "specialConditions": []
+    },
+    "patternFramework": {
+      "mode": "Computer-based / institute-notified mode",
+      "stages": [
+        "AIIMS B.Sc Nursing examination or assessment according to the current official pattern."
+      ],
+      "papersOrSections": [
+        {
+          "name": "Physics",
+          "note": "See the current official AIIMS B.Sc Nursing pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Chemistry",
+          "note": "See the current official AIIMS B.Sc Nursing pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Biology",
+          "note": "See the current official AIIMS B.Sc Nursing pattern for question count, marks and section rules."
+        },
+        {
+          "name": "General Knowledge",
+          "note": "See the current official AIIMS B.Sc Nursing pattern for question count, marks and section rules."
+        },
+        {
+          "name": "Aptitude",
+          "note": "See the current official AIIMS B.Sc Nursing pattern for question count, marks and section rules."
+        }
+      ],
+      "markingNotes": "The pattern is notified by AIIMS for the relevant nursing admission session and may include science and aptitude-based questions.",
+      "languageOptions": [],
+      "calculatorPolicy": "Follow the current official exam-day instructions for AIIMS B.Sc Nursing to confirm calculator or electronic-device rules."
+    },
+    "syllabusFramework": [
+      {
+        "subject": "Physics",
+        "topics": [
+          "Use the current official AIIMS B.Sc Nursing syllabus for the exact topics under Physics."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-b-sc-nursing"
+      },
+      {
+        "subject": "Chemistry",
+        "topics": [
+          "Use the current official AIIMS B.Sc Nursing syllabus for the exact topics under Chemistry."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-b-sc-nursing"
+      },
+      {
+        "subject": "Biology",
+        "topics": [
+          "Use the current official AIIMS B.Sc Nursing syllabus for the exact topics under Biology."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-b-sc-nursing"
+      },
+      {
+        "subject": "General Knowledge",
+        "topics": [
+          "Use the current official AIIMS B.Sc Nursing syllabus for the exact topics under General Knowledge."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-b-sc-nursing"
+      },
+      {
+        "subject": "Aptitude",
+        "topics": [
+          "Use the current official AIIMS B.Sc Nursing syllabus for the exact topics under Aptitude."
+        ],
+        "officialSyllabusSourceRef": "official-aiims-b-sc-nursing"
+      }
+    ],
+    "selectionProcess": [
+      "AIIMS B.Sc Nursing application and eligibility verification through the official process.",
+      "AIIMS B.Sc Nursing assessment according to the official pattern.",
+      "Download admit card and follow exam-day instructions.",
+      "After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome."
+    ],
+    "admissionOrRecruitmentOutcomes": {
+      "coursesOrPosts": [
+        "MBBS / BDS where applicable",
+        "Nursing or allied health programs where applicable",
+        "MD / MS / MDS for postgraduate exams",
+        "Counselling or recruitment routes notified by the official body"
+      ],
+      "institutionsOrServices": [
+        "AIIMS nursing colleges",
+        "AIIMS undergraduate nursing programs"
+      ],
+      "nextStepAfterResult": "After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+      "counsellingAuthority": ""
+    },
+    "preparation": {
+      "difficultyContext": "Difficulty in AIIMS B.Sc Nursing depends on competition, breadth of syllabus, time pressure and the score/rank needed for the target programme or post. Scholyn does not publish a universal difficulty rating without a defined comparison basis.",
+      "coreStrategy": [
+        "Understand the latest syllabus and pattern before starting.",
+        "Make a weekly study plan with revision slots.",
+        "Solve previous papers and mock tests.",
+        "Track mistakes and revise weak topics regularly.",
+        "Check official updates before relying on dates or rules."
+      ],
+      "mockTestStrategy": [
+        "Use timed AIIMS B.Sc Nursing mocks or official sample papers after covering the relevant syllabus, then analyse every error and time-management problem."
+      ],
+      "commonMistakes": [
+        "Preparing from an outdated AIIMS B.Sc Nursing pattern or syllabus.",
+        "Ignoring eligibility, application or counselling/recruitment rules while focusing only on the test."
+      ],
+      "officialPracticeResources": [
+        "Check the official AIIMS B.Sc Nursing website for information bulletins, sample papers, answer keys or previous papers where provided."
+      ]
+    },
+    "relatedExams": [
+      "AIAPGET",
+      "AIIMS Exams",
+      "AIIMS M.Sc Nursing",
+      "DNB PDCET",
+      "FMGE",
+      "GPAT"
+    ],
+    "sources": [
+      {
+        "id": "official-aiims-b-sc-nursing",
+        "label": "Official AIIMS B.Sc Nursing page",
+        "name": "Official AIIMS B.Sc Nursing page",
+        "url": "https://www.aiimsexams.ac.in/",
+        "sourceType": "official-exam-authority",
+        "claimsSupported": [
+          "Official authority and current rules for AIIMS B.Sc Nursing; use the current notification/bulletin for cycle-specific eligibility, dates, fees and instructions."
+        ],
+        "lastVerifiedAt": "2026-08-23"
+      }
+    ],
+    "profileComplete": true,
+    "reviewStatus": "official-source-enriched",
+    "lastVerifiedAt": "2026-08-23",
+    "nextReviewAt": "2027-02-23",
+    "faqs": [
+      {
+        "id": "aiims-b-sc-nursing-purpose",
+        "question": "What is AIIMS B.Sc Nursing used for?",
+        "answer": "AIIMS B.Sc Nursing Entrance Examination (AIIMS B.Sc Nursing) is a Undergraduate nursing examination, admission or professional-selection route associated with Medicine & Healthcare. AIIMS B.Sc Nursing entrance is used for admission to undergraduate nursing programs offered by AIIMS institutes. The recorded outcomes include MBBS / BDS where applicable and Nursing or allied health programs where applicable. Students should use the official authority for current-cycle rules because dates, fees, attempts and participating institutions can change.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-authority",
+        "question": "Who conducts or governs AIIMS B.Sc Nursing?",
+        "answer": "All India Institute of Medical Sciences is the official authority recorded for AIIMS B.Sc Nursing. Use https://www.aiimsexams.ac.in/ for the current notification, application and cycle-specific rules.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-eligibility",
+        "question": "Who is eligible for AIIMS B.Sc Nursing?",
+        "answer": "Students generally need Class 12 with science subjects including Biology, subject to the latest AIIMS nursing prospectus. Minimum marks, category and special conditions must be checked in the current official notice.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-subjects",
+        "question": "Which subjects are required for AIIMS B.Sc Nursing?",
+        "answer": "No universal subject list is published in this stable profile because AIIMS B.Sc Nursing subject eligibility can depend on the programme or current notification. Always confirm before applying.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-age-attempts",
+        "question": "Is there an age limit or attempt limit for AIIMS B.Sc Nursing?",
+        "answer": "Check the current AIIMS B.Sc Nursing notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for AIIMS B.Sc Nursing, if any, must be confirmed from the current official notification.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-mode",
+        "question": "What is the mode of AIIMS B.Sc Nursing?",
+        "answer": "Computer-based / institute-notified mode The authority can change delivery details, sessions or exam-day instructions between cycles.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-pattern",
+        "question": "What is the exam pattern of AIIMS B.Sc Nursing?",
+        "answer": "The pattern is notified by AIIMS for the relevant nursing admission session and may include science and aptitude-based questions. The assessment or selection stages recorded here are AIIMS B.Sc Nursing examination or assessment according to the current official pattern.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-syllabus",
+        "question": "What is the syllabus for AIIMS B.Sc Nursing?",
+        "answer": "The stable syllabus framework currently records Physics, Chemistry, Biology, General Knowledge, Aptitude. Topic-level preparation should follow the latest official bulletin rather than an older coaching list.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-negative-marking",
+        "question": "Does AIIMS B.Sc Nursing have negative marking?",
+        "answer": "The pattern is notified by AIIMS for the relevant nursing admission session and may include science and aptitude-based questions. Because marking schemes can change, use the current official pattern to confirm negative marking rather than assuming a previous-year rule.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-selection",
+        "question": "What happens after the AIIMS B.Sc Nursing exam or assessment?",
+        "answer": "AIIMS B.Sc Nursing application and eligibility verification through the official process. AIIMS B.Sc Nursing assessment according to the official pattern. Download admit card and follow exam-day instructions. After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-outcomes",
+        "question": "Which courses, posts or outcomes are available through AIIMS B.Sc Nursing?",
+        "answer": "MBBS / BDS where applicable; Nursing or allied health programs where applicable; MD / MS / MDS for postgraduate exams; Counselling or recruitment routes notified by the official body Confirm the exact participating programme, post, service or qualification in the current official notice before relying on this route.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-accepted-by",
+        "question": "Which institutions or services accept AIIMS B.Sc Nursing?",
+        "answer": "AIIMS nursing colleges, AIIMS undergraduate nursing programs are recorded in the current source data. Verify the target institution before applying.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-preparation",
+        "question": "How should I prepare for AIIMS B.Sc Nursing?",
+        "answer": "Understand the latest syllabus and pattern before starting. Make a weekly study plan with revision slots. Solve previous papers and mock tests. Track mistakes and revise weak topics regularly. Use mocks only after aligning preparation to the current official syllabus and pattern.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-after-result",
+        "question": "What should I do after the AIIMS B.Sc Nursing result?",
+        "answer": "After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. Keep scorecards, identity/academic documents and category certificates required by the official process.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-alternatives",
+        "question": "What are alternatives or related exams to AIIMS B.Sc Nursing?",
+        "answer": "Related exams in the same broad category include AIAPGET, AIIMS Exams, AIIMS M.Sc Nursing, DNB PDCET, FMGE.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-application-process",
+        "question": "How do I apply for AIIMS B.Sc Nursing?",
+        "answer": "The recorded application route for AIIMS B.Sc Nursing is: Check the latest official notification; Confirm eligibility for the selected course or institution; Register online and fill the application form; Upload required documents and pay the application fee; Download admit card and follow exam-day instructions.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-application-documents",
+        "question": "Which documents are required for the AIIMS B.Sc Nursing application?",
+        "answer": "The exact document and upload-specification list for AIIMS B.Sc Nursing belongs to the current exam cycle and can change. Use the current information bulletin or application portal at https://www.aiimsexams.ac.in/; do not rely on a previous year's photograph, signature or certificate specifications.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-application-correction",
+        "question": "Can I correct my AIIMS B.Sc Nursing application after submitting it?",
+        "answer": "A correction facility for AIIMS B.Sc Nursing, the fields that may be edited and any correction dates are cycle-specific. Scholyn treats this as current-cycle information, so the official notice at https://www.aiimsexams.ac.in/ should be checked before assuming that a submitted field can be changed.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-result-score-rank",
+        "question": "How are the AIIMS B.Sc Nursing result, score or rank used?",
+        "answer": "After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The exact score, percentile, normalisation, rank and tie-breaking method must be taken from the current official rules when those methods apply.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-counselling",
+        "question": "Is counselling or another selection stage required after AIIMS B.Sc Nursing?",
+        "answer": "After the AIIMS B.Sc Nursing result, candidates must follow the official counselling, interview, seat-allocation, document-verification, service-selection or professional-progression process that applies to their target outcome. The responsible counselling, interview, seat-allocation or recruitment authority should be confirmed from the current result notice.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-exam-day",
+        "question": "What should I carry on the AIIMS B.Sc Nursing exam day?",
+        "answer": "Exam-day documents, permitted stationery, reporting time, dress instructions, biometric requirements and prohibited items for AIIMS B.Sc Nursing are current-cycle rules. Follow the current admit card and official exam-day instructions at https://www.aiimsexams.ac.in/; Scholyn does not publish a fixed list when the authority can change it.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-dates-fees",
+        "question": "Where should I check the latest AIIMS B.Sc Nursing dates and fees?",
+        "answer": "Use https://www.aiimsexams.ac.in/ for the latest AIIMS B.Sc Nursing notification, registration window, correction window, admit card, exam date, result, counselling dates and application fees. These are intentionally kept outside the stable Exam Profile so an old cycle cannot appear as current information.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-eligibility-check",
+        "question": "How can I confirm that I am eligible for AIIMS B.Sc Nursing?",
+        "answer": "Students generally need Class 12 with science subjects including Biology, subject to the latest AIIMS nursing prospectus. Check the current AIIMS B.Sc Nursing notification for age or date-of-birth rules; no unsourced age figure is published here. Attempt limits for AIIMS B.Sc Nursing, if any, must be confirmed from the current official notification. Final eligibility should be checked against the current official notice because year-of-passing, category, programme, domicile or other conditions can change.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-language-calculator",
+        "question": "Which languages and calculator rules apply to AIIMS B.Sc Nursing?",
+        "answer": "Language availability is not treated as universal in the stable AIIMS B.Sc Nursing profile. Follow the current official exam-day instructions for AIIMS B.Sc Nursing to confirm calculator or electronic-device rules.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      },
+      {
+        "id": "aiims-b-sc-nursing-preparation-resources",
+        "question": "Which official preparation resources should I use for AIIMS B.Sc Nursing?",
+        "answer": "For AIIMS B.Sc Nursing, the stable profile recommends: Check the official AIIMS B.Sc Nursing website for information bulletins, sample papers, answer keys or previous papers where provided.",
+        "sourceRefs": [
+          "official-aiims-b-sc-nursing"
+        ]
+      }
+    ],
+    "metaDescription": "AIIMS B.Sc Nursing: AIIMS B.Sc Nursing Entrance Examination (AIIMS B.Sc Nursing) is a Undergraduate nursing examination, admission or professional-selection...",
+    "decisionDossier": {
+      "stableProfile": "exam-profile-v2",
+      "currentCycle": null,
+      "currentCycleStatus": "not-yet-recorded",
+      "placeholderCount": 10,
+      "faqCount": 25,
+      "status": "source-limited-awaiting-cycle"
+    }
+  }
+}

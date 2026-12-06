@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "mode": "compact-registry-search",
+  "source": {
+    "name": "AISHE Higher Education Institution Directory",
+    "owner": "Department of Higher Education, Ministry of Education, Government of India",
+    "url": "https://dashboard.aishe.gov.in/hedirectory/",
+    "latestClosedSurvey": 2024,
+    "retrievedAt": "2026-07-09T10:46:46.283Z",
+    "semantics": "Live AISHE-registered directory entries; not a claim that every field was submitted or verified in a final survey report."
+  },
+  "searchIndex": {
+    "path": "/data/registry/aishe/search-index.json",
+    "records": 71841,
+    "schema": [
+      "aisheCode",
+      "name",
+      "state",
+      "district",
+      "categoryKey",
+      "institutionType",
+      "website",
+      "management",
+      "yearOfEstablishment",
+      "location",
+      "affiliatingUniversityCode",
+      "affiliatingUniversityName",
+      "shard"
+    ]
+  },
+  "counts": {
+    "universities": 1420,
+    "colleges": 53615,
+    "standalone": 16806,
+    "degreeLinked": 55035,
+    "total": 71841
+  },
+  "liveCountSummary": {
+    "universities": 1420,
+    "colleges": 52300,
+    "standalone": 16806,
+    "note": "The AISHE count-summary and list endpoints differed during retrieval; both values are retained instead of silently reconciling them."
+  },
+  "userSuppliedSnapshot": {
+    "label": "AISHE 2023-24 registration snapshot supplied for comparison",
+    "universities": 1289,
+    "colleges": 48246,
+    "standalone": 15221,
+    "degreeLinked": 49535,
+    "total": 64756
+  },
+  "discrepancies": [
+    "universities: live directory returned 1,420; supplied snapshot says 1,289",
+    "colleges: live directory returned 53,615; supplied snapshot says 48,246",
+    "standalone: live directory returned 16,806; supplied snapshot says 15,221",
+    "total: live directory returned 71,841; supplied snapshot says 64,756",
+    "degreeLinked: live directory returned 55,035; supplied snapshot says 49,535"
+  ],
+  "publicationControls": {
+    "registryOnly": true,
+    "generateEntityPages": true,
+    "includeInSitemaps": true,
+    "mergePolicy": "Exact curated matches may be suppressed from registry results; AISHE-only records never replace curated Scholyn records.",
+    "volatileClaims": "Available fields may be published without manual verification as a prerequisite; missing optional fields remain blank and time-sensitive details should be confirmed with the institution."
+  },
+  "performanceControls": {
+    "searchExecution": "Web Worker",
+    "blankQueryReturnsRecords": false,
+    "minimumQueryCharacters": 2,
+    "maximumReturnedResults": 100,
+    "fullStateShardsLoadedByVisitors": false
+  }
+}

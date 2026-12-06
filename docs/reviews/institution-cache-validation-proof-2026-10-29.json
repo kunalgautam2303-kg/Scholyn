@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-10-29T04:24:17.968Z",
+  "applicationCommit": "8eab0a131e28bd4c01da4a4a9cdf97040704b955",
+  "validationHead": "c02e426d0a40c42d862c75748468ce23ed14286e",
+  "productionBuildExitCode": 0,
+  "finalTestsExitCode": 0,
+  "tests": {
+    "passed": 734,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "targetedDirectoryTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "twoPassGeneration": {
+    "exitCode": 0,
+    "privateCopyOfIndex": true,
+    "realIndexByteIdentical": false,
+    "logicalStagingState": "Both real staged tree and working tree independently checked clean after the run, before documentation integration. Real-index byte metadata equality is not claimed.",
+    "logicalStagedTreePreserved": true,
+    "logicalWorkingTreePreserved": true
+  },
+  "artifact": {
+    "files": 8857,
+    "changedDuringVerification": [],
+    "changedFromPreviousRelease": [
+      "_site/assets/js/curated-institution-search.js",
+      "_site/data/free-hosting-optimization.json",
+      "_site/universities/index.html"
+    ],
+    "added": [],
+    "deleted": [],
+    "clientSha256": "e67c41ff4dc9aa30dd6339dd99edd4b4ca172900059b58b0ed3d483c9a958945",
+    "compactIndexSha256": "9c1c5d83566bf87c09cfd778de695a7af48b32f61686df840d7ab4c3ecd61be5",
+    "fileSetUnchanged": true,
+    "filesAfterVerification": 8857
+  },
+  "courses": {
+    "records": 229,
+    "supplementalProgrammeReviews": 173,
+    "previousNiftReviews": 3,
+    "frameworks": 43,
+    "courseDataSha256": "f85afeb27463821be0fafa14f1b08eb05fde78ea4312a338c1c8e46a2ab00930"
+  },
+  "browser": {
+    "state": "blocked by saved permission or managed policy",
+    "actualCasesPerformed": 0,
+    "approvedOrigins": [
+      "http://127.0.0.1:5512",
+      "http://127.0.0.1:5513"
+    ],
+    "userApprovalReceived": true,
+    "userReportedAccessSettingEnabled": true,
+    "denialPersistedAfterReportedChange": true,
+    "workaroundsUsed": false
+  },
+  "sourceAccess": {
+    "rechecked": 20,
+    "recoveredPortalWithDifferentEdition": 1,
+    "stillInaccessible": 19,
+    "confirmedMissing": 0
+  },
+  "remoteCI": "unverified",
+  "followupMerged": false,
+  "followupDeployed": false
+}

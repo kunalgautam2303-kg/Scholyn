@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "migration": {
+    "phase": "R8",
+    "domain": "study-abroad",
+    "sourceFile": "data/study-abroad.json",
+    "sourceRole": "visaDecisionRecords",
+    "targetPath": "content/study-abroad/visas/visa-decision-records.json",
+    "targetRole": "visa decision records",
+    "sourceAvailable": true,
+    "recordCount": 12
+  },
+  "records": [
+    {
+      "countryId": "usa",
+      "visaRoute": "F-1 academic student visa or M-1 vocational route",
+      "officialSequence": [
+        "Confirm the institution is SEVP-certified.",
+        "Receive Form I-20 from the school.",
+        "Complete SEVIS and DS-160 steps.",
+        "Schedule the visa interview from India and prepare financial evidence.",
+        "Carry passport, visa and Form I-20 for U.S. entry."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "usa-student-visa",
+        "usa-sevp-school-search",
+        "usa-study-in-the-states",
+        "uscis-students-employment",
+        "uscis-opt",
+        "uscis-stem-opt"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "united-kingdom",
+      "visaRoute": "Student visa",
+      "officialSequence": [
+        "Confirm the university is a licensed student sponsor.",
+        "Receive CAS from the sponsor.",
+        "Prepare funds, English evidence, ATAS or TB evidence where applicable.",
+        "Apply online from outside the UK no earlier than the official window.",
+        "Use the eVisa or permission record as instructed after approval."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "uk-student-visa",
+        "study-uk"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "canada",
+      "visaRoute": "Study permit",
+      "officialSequence": [
+        "Confirm the institution is a designated learning institution where required.",
+        "Collect letter of acceptance and financial evidence.",
+        "Check provincial attestation or current policy requirements before applying.",
+        "Apply through the official IRCC account and complete biometrics if required.",
+        "Maintain permit conditions and check PGWP rules before changing programme or school."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "canada-study-permit",
+        "educanada"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "australia",
+      "visaRoute": "Student visa subclass 500",
+      "officialSequence": [
+        "Confirm admission and provider evidence.",
+        "Prepare Confirmation of Enrolment, Genuine Student evidence, English, health cover and financial evidence.",
+        "Apply through the official immigration account.",
+        "Check visa grant conditions before working or changing study load.",
+        "Keep health cover and enrolment active."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "australia-student-visa",
+        "study-australia"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "germany",
+      "visaRoute": "Student visa or prospective student visa",
+      "officialSequence": [
+        "Confirm whether admission is final or still pending.",
+        "Use DAAD and German mission guidance for the correct student or prospective-student route.",
+        "Prepare admission evidence, financing proof, health insurance and accommodation plan.",
+        "Book the visa appointment early from India.",
+        "Complete city registration and residence steps after arrival where applicable."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "daad-visa",
+        "daad",
+        "daad-programmes"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "ireland",
+      "visaRoute": "Study visa or long-stay study permission",
+      "officialSequence": [
+        "Confirm whether the course is longer than 90 days.",
+        "Prepare enrolment letter and fee-payment evidence.",
+        "Apply through the official Irish visa route if a visa is required.",
+        "Register immigration permission after arrival for longer stays.",
+        "Keep course attendance and permission conditions current."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "ireland-study-visa",
+        "education-ireland"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "france",
+      "visaRoute": "Student long-stay visa route",
+      "officialSequence": [
+        "Secure admission or pre-enrolment evidence from the higher education institution.",
+        "Use France-Visas to check the correct category and required documents.",
+        "Prepare funding, accommodation, insurance and academic documents.",
+        "Follow the official application and service-provider process for India.",
+        "Complete validation or residence steps after arrival when required."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "france-visas-student",
+        "campus-france"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "new-zealand",
+      "visaRoute": "Fee Paying Student Visa",
+      "officialSequence": [
+        "Receive an offer from an approved education provider.",
+        "Prepare tuition-fee and living-cost evidence from official Immigration New Zealand rules.",
+        "Apply online and upload health, character and funds documents.",
+        "Allow for official processing-time guidance before booking travel.",
+        "Apply for further permission before the current visa expires if study continues."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "new-zealand-study-visa",
+        "new-zealand-student-fund-requirements",
+        "new-zealand-fees-processing-times",
+        "study-new-zealand"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "netherlands",
+      "visaRoute": "Student residence permit through recognised sponsor",
+      "officialSequence": [
+        "Choose a recognised educational institution.",
+        "The institution normally submits the residence-permit application to IND.",
+        "Provide proof of income for the required study period.",
+        "Check work, internship and orientation-year rules separately.",
+        "Collect the residence document and keep sponsor conditions valid."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "netherlands-ind-study",
+        "netherlands-study-residence-permit",
+        "netherlands-income-requirements-study",
+        "studyinnl"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "singapore",
+      "visaRoute": "Student's Pass",
+      "officialSequence": [
+        "Receive acceptance for full-time study at an eligible education institution.",
+        "Use the ICA Student Pass route for IHL or the appropriate school type.",
+        "Submit Student Pass application through the official system.",
+        "Use the in-principle approval for entry where applicable.",
+        "Complete formalities in Singapore and keep pass conditions valid."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "singapore-student-pass",
+        "singapore-ihl-students-pass"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "italy",
+      "visaRoute": "Study visa and post-arrival residence permit",
+      "officialSequence": [
+        "Use Universitaly or the institution route for pre-enrolment where required.",
+        "Check the student visa route through Study in Italy and the Italian mission in India.",
+        "Prepare admission, accommodation, health insurance and financial documents.",
+        "Apply for the study visa before travel.",
+        "Apply for the residence permit within the official post-arrival window for stays over three months."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "study-in-italy-visa",
+        "italy-stay-information",
+        "universitaly"
+      ],
+      "lastVerified": "2026-08-16"
+    },
+    {
+      "countryId": "uae",
+      "visaRoute": "Student residence visa through university or sponsor route",
+      "officialSequence": [
+        "Confirm admission to the UAE institution or branch campus.",
+        "Check whether the university, parent sponsor or eligible long-term route applies.",
+        "Prepare passport, admission evidence, medical fitness and Emirates ID steps where required.",
+        "Use official UAE government and institution instructions for fees and validity.",
+        "Renew or update residence status before expiry."
+      ],
+      "coreDocuments": [
+        "Passport and identity evidence",
+        "Admission, enrolment or offer evidence",
+        "Official visa form or account submission",
+        "Financial evidence for tuition and living costs",
+        "Academic records and English or entrance-test proof where required",
+        "Health insurance, medical, TB, character or biometrics evidence where required"
+      ],
+      "financialProofBoundary": "Use the current government immigration page for funds, acceptable evidence, currency, sponsor and holding-period rules.",
+      "feeBoundary": "Visa fees, service charges, healthcare surcharge, biometrics and priority fees are volatile; verify from the government or official application portal before payment.",
+      "workBoundary": "Work permissions depend on course level, institution, term dates and visa conditions; do not infer them from older student stories.",
+      "dependantsBoundary": "Dependants are restricted differently by country, level and funding type; verify from the government immigration page for the exact programme.",
+      "postStudyBoundary": "Post-study work or stay-back options are separate immigration routes and can change; check the government source before choosing a course for that reason.",
+      "indiaStudentNotes": [
+        "Check India-specific visa centre, biometric, interview, TB, document-upload and passport-return instructions.",
+        "Match the name, date of birth and passport number across application, offer, test score and financial documents.",
+        "Keep fee receipts, scholarship letters, loan sanction letters and sponsor affidavits traceable to official or bank-issued documents."
+      ],
+      "sourceIds": [
+        "uae-student-visa",
+        "uae-higher-education"
+      ],
+      "lastVerified": "2026-08-16"
+    }
+  ]
+}

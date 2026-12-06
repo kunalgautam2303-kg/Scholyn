@@ -1,0 +1,738 @@
+{
+  "meta": {
+    "status": "official-source-enrichment",
+    "category": "college-library-deep-official-source-enrichment-pack-22",
+    "family": "medicalCollegePriorityQueue",
+    "batch": 2021,
+    "lastReviewed": "2026-08-08",
+    "nextReviewAt": "2027-02-08",
+    "recordCount": 4,
+    "scope": "Deep official-source review for priority medical colleges, using institution-owned pages, institution-hosted NIRF files, government admission-authority fee PDFs, NMC approval letters and college-hosted fee/admission/contact pages."
+  },
+  "universities": [
+    {
+      "id": "maulana-azad-medical-college",
+      "name": "Maulana Azad Medical College",
+      "aliases": [
+        "MAMC Delhi",
+        "Maulana Azad Medical College Delhi"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "country": "India",
+      "officialWebsite": "https://mamc.delhi.gov.in/",
+      "officialWebsiteLabel": "Maulana Azad Medical College official website",
+      "officialWebsiteVerificationStatus": "verified-government-institution-domain",
+      "summary": "Maulana Azad Medical College is a Government of NCT of Delhi medical college affiliated to the University of Delhi. The official MAMC courses page lists undergraduate, postgraduate and post-doctoral medical courses, including 250 MBBS seats, 153 MD/MS seats, 23 diploma seats and 4 M.Ch seats. Official pages also publish undergraduate admission details, hostel charges, library and MRU facilities, scholarship notices and contact details.",
+      "affiliatingUniversity": "University of Delhi",
+      "sourceUrl": "https://mamc.delhi.gov.in/mamc/courses-offered",
+      "sourceLabel": "MAMC official courses offered page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including one year of internship",
+          "approvedIntake": "250 seats",
+          "eligibility": "As per Faculty of Medical Sciences, University of Delhi and the current official medical counselling route for the admission year.",
+          "entranceExams": [
+            "NEET UG / official medical counselling route as applicable"
+          ],
+          "sourceUrl": "https://mamc.delhi.gov.in/mamc/undergraduate-admission"
+        },
+        {
+          "name": "MD/MS postgraduate medical courses",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "153 seats",
+          "eligibility": "As per Faculty of Medical Sciences, University of Delhi and current official postgraduate medical counselling rules.",
+          "entranceExams": [
+            "NEET PG / official postgraduate medical counselling route as applicable"
+          ],
+          "sourceUrl": "https://mamc.delhi.gov.in/mamc/courses-offered"
+        },
+        {
+          "name": "Postgraduate diploma medical courses",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "As per University of Delhi/NMC norms",
+          "approvedIntake": "23 seats",
+          "sourceUrl": "https://mamc.delhi.gov.in/mamc/courses-offered"
+        },
+        {
+          "name": "Post-doctoral M.Ch courses",
+          "level": "Super Specialty",
+          "stream": "Medicine",
+          "duration": "As per University of Delhi/NMC norms",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://mamc.delhi.gov.in/mamc/courses-offered"
+        }
+      ],
+      "admissionsWebsite": "https://mamc.delhi.gov.in/mamc/undergraduate-admission",
+      "admissionsWebsiteLabel": "MAMC official undergraduate admission page",
+      "admissionProcess": "MAMC's official undergraduate page states that the college admits 250 MBBS students annually. It describes 15% All India Quota, 85% Delhi University Quota and 6 Government of India nominee seats, and says newly admitted students must deposit tuition fee and other charges within the dates prescribed in the University of Delhi admission letter. Applicants should verify the active counselling, document and fee instructions with MAMC, Faculty of Medical Sciences, University of Delhi and the current official medical counselling authority.",
+      "entranceExams": [
+        "NEET UG / official medical counselling route as applicable",
+        "NEET PG / official postgraduate medical counselling route as applicable"
+      ],
+      "feeSource": "https://mamc.delhi.gov.in/mamc/hostel-charge",
+      "admissionProfile": {
+        "selectionProcess": "Undergraduate admission through the official MAMC/University of Delhi medical admission route, with seat distribution as published by MAMC. Postgraduate and super-specialty admissions should be verified on the official MAMC and University of Delhi/FMSC pages for the active year.",
+        "eligibility": [
+          "MBBS: active medical counselling eligibility and document requirements as published by official authorities.",
+          "Students must complete fee/deposit steps within dates prescribed in the University of Delhi admission letter."
+        ],
+        "feeStructure": {
+          "title": "MAMC official fee and hostel-charge source",
+          "note": "Reviewed official pages publish fee-payment navigation and hostel-charge amounts. A current complete MBBS tuition-fee amount table was not found on the reviewed MAMC pages.",
+          "items": [
+            {
+              "program": "Online fee payment",
+              "amount": "Use MAMC official online fee-payment portal",
+              "frequency": "As generated for the student",
+              "note": "Official MAMC navigation links the online fee-payment service."
+            },
+            {
+              "program": "UG hostel security deposit",
+              "amount": "INR 5,000",
+              "frequency": "One time, refundable",
+              "note": "Published on the official hostel-charge page for MBBS/BDS students including interns."
+            },
+            {
+              "program": "UG hostel room rent - single seater",
+              "amount": "INR 50 per month",
+              "frequency": "Payable annually",
+              "note": "Published on the official hostel-charge page."
+            },
+            {
+              "program": "UG hostel room rent - double seater or more",
+              "amount": "INR 30 per month",
+              "frequency": "Payable annually",
+              "note": "Published on the official hostel-charge page."
+            },
+            {
+              "program": "Hostel welfare fund",
+              "amount": "INR 500 per month",
+              "frequency": "Payable annually",
+              "note": "Published on the official hostel-charge page."
+            }
+          ],
+          "sourceUrl": "https://mamc.delhi.gov.in/mamc/hostel-charge"
+        }
+      },
+      "scholarships": [
+        "MAMC official circular invites first-year MBBS students to apply for Maulana Azad Student Scholarship Scheme and Dr. S. L. Gera Scholarship Award.",
+        "The MAMC circular states an annual family-income condition of less than INR 2 lakh and says students already availing another scholarship are not eligible for those schemes."
+      ],
+      "facilities": [
+        "Official courses page lists departments across pre-clinical, para-clinical, clinical and special-centre areas.",
+        "Official MRU page lists available facilities for cell culture, GC-MS, immunoassay, genetic analysis, molecular biology, proteomics and POCT, plus equipment including flow cytometer, sequencer, PCR systems and centrifuges.",
+        "Official hostel page lists undergraduate and postgraduate hostels and states accommodation is provided subject to availability and hostel rules.",
+        "Official library page publishes central library resources and journal lists."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official MAMC hostel page lists undergraduate and postgraduate hostels; official hostel-charge page publishes undergraduates' hostel fee heads.",
+        "sourceUrl": "https://mamc.delhi.gov.in/mamc/hostel"
+      },
+      "placement": {
+        "summary": "MAMC official pages reviewed did not publish placement-rate, salary or graduate-outcome metrics. Medical internship and postgraduate/super-specialty progression should be checked through official academic and counselling sources; no third-party placement claims are used."
+      },
+      "contact": {
+        "address": "Maulana Azad Medical College, 2-Bahadur Shah Zafar Marg, New Delhi 110002",
+        "phone": "011-23239279; 011-23239271",
+        "email": "dirdcd[at]nic[dot]in",
+        "sourceUrl": "https://mamc.delhi.gov.in/mamc/contact-us-0"
+      },
+      "accreditation": [
+        "Official MAMC courses page states that courses are recognised by the Medical Council of India and affiliated to the University of Delhi.",
+        "Government of NCT of Delhi official domain hosts the MAMC institutional pages."
+      ],
+      "officialLinks": [
+        {
+          "name": "MAMC official courses offered page",
+          "url": "https://mamc.delhi.gov.in/mamc/courses-offered"
+        },
+        {
+          "name": "MAMC official undergraduate admission page",
+          "url": "https://mamc.delhi.gov.in/mamc/undergraduate-admission"
+        },
+        {
+          "name": "MAMC official hostel fee-charge page",
+          "url": "https://mamc.delhi.gov.in/mamc/hostel-charge"
+        },
+        {
+          "name": "MAMC official scholarship circular",
+          "url": "https://mamc.delhi.gov.in/sites/default/files/mamc/news_files/252-55.pdf"
+        },
+        {
+          "name": "MAMC official hostel page",
+          "url": "https://mamc.delhi.gov.in/mamc/hostel"
+        },
+        {
+          "name": "MAMC official facilities and equipment page",
+          "url": "https://mamc.delhi.gov.in/mamc/available-facilities-and-equipments"
+        },
+        {
+          "name": "MAMC official contact page",
+          "url": "https://mamc.delhi.gov.in/mamc/contact-us-0"
+        }
+      ],
+      "sourceLimitations": [
+        "A current complete MBBS tuition-fee amount table was not found on reviewed MAMC official pages.",
+        "Placement or graduate-outcome metrics were not found on reviewed official pages."
+      ],
+      "fieldNotes": {
+        "fees": "Hostel-charge amounts and official fee-payment navigation are published; complete MBBS tuition amount awaits a current official fee table.",
+        "placementsOrOutcomes": "Will be added when MAMC publishes official outcome metrics."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "medical-college-baroda",
+      "name": "Medical College, Baroda",
+      "aliases": [
+        "Government Medical College Vadodara",
+        "Baroda Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "country": "India",
+      "officialWebsite": "https://www.medicalcollegebaroda.edu.in/",
+      "officialWebsiteLabel": "Medical College Baroda official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-and-government-admission-fee-source",
+      "summary": "Medical College, Baroda is a government medical college in Vadodara affiliated to Maharaja Sayajirao University of Baroda. The official college site publishes admission, undergraduate, postgraduate, facility, library, hospital and NIRF pages. The Gujarat official UG medical admission fee PDF for 2025-26 lists Government Medical College Vadodara as recognised with 250 MBBS intake, 38 AIQ seats, 212 government-quota seats and government-quota fee of INR 25,000.",
+      "affiliatingUniversity": "The Maharaja Sayajirao University of Baroda",
+      "sourceUrl": "https://www.medicalcollegebaroda.edu.in/Admission.asp",
+      "sourceLabel": "Medical College Baroda official admission page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5 years / NMC undergraduate medical curriculum",
+          "approvedIntake": "250 seats",
+          "eligibility": "NEET UG and official Gujarat/All India medical counselling eligibility as applicable for the active admission year.",
+          "entranceExams": [
+            "NEET UG",
+            "Gujarat ACPUGMEC / official medical counselling"
+          ],
+          "sourceUrl": "https://medadmgujarat.ncode.in/web/UG2025/Medical%20Seat%20Intake_Fees%202025-26.pdf?v=1"
+        },
+        {
+          "name": "MD/MS postgraduate medical courses",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "228 seats in NIRF 2024-25 data",
+          "eligibility": "MBBS and official postgraduate medical counselling eligibility as applicable.",
+          "entranceExams": [
+            "NEET PG / official postgraduate medical counselling"
+          ],
+          "sourceUrl": "https://www.medicalcollegebaroda.edu.in/pdf/NIRF.pdf"
+        }
+      ],
+      "admissionsWebsite": "https://www.medicalcollegebaroda.edu.in/Admission.asp",
+      "admissionsWebsiteLabel": "Medical College Baroda official admission page",
+      "admissionProcess": "The official admission page lists undergraduate MBBS admission materials, postgraduate admission lists and notices. For the active UG cycle, the Gujarat admission-authority seat-intake/fee PDF lists Government Medical College Vadodara with 250 MBBS intake and government-quota fees; applicants should verify allotment, documents and deadlines through the current Gujarat ACPUGMEC/official counselling process.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG / official postgraduate medical counselling"
+      ],
+      "feeSource": "https://medadmgujarat.ncode.in/web/UG2025/Medical%20Seat%20Intake_Fees%202025-26.pdf?v=1",
+      "admissionProfile": {
+        "selectionProcess": "MBBS admission through the official Gujarat/All India medical counselling route. The Gujarat authority fee PDF lists the college, recognition status, intake, quota split and fee heads for 2025-26.",
+        "eligibility": [
+          "NEET UG and active counselling eligibility as applicable.",
+          "Postgraduate courses follow official postgraduate medical counselling requirements."
+        ],
+        "feeStructure": {
+          "title": "Gujarat official medical seat-intake and fee table 2025-26",
+          "items": [
+            {
+              "program": "MBBS government-quota fee",
+              "amount": "INR 25,000",
+              "frequency": "2025-26",
+              "note": "Official Gujarat admission fee table lists Government Medical College Vadodara with GQ fees 25000."
+            },
+            {
+              "program": "MBBS hostel fee",
+              "amount": "INR 10,000",
+              "frequency": "2025-26",
+              "note": "Official Gujarat admission fee table lists hostel fees 10000 for Government Medical College Vadodara."
+            },
+            {
+              "program": "MBBS university fees",
+              "amount": "INR 4,525",
+              "frequency": "2025-26",
+              "note": "Official Gujarat admission fee table lists university fees 4525."
+            }
+          ],
+          "sourceUrl": "https://medadmgujarat.ncode.in/web/UG2025/Medical%20Seat%20Intake_Fees%202025-26.pdf?v=1"
+        }
+      },
+      "scholarships": [
+        "Institution-hosted NIRF 2026 data reports 32 UG students receiving full tuition fee reimbursement from private bodies.",
+        "Institution-hosted NIRF 2026 data reports 361 PG students receiving full tuition fee reimbursement from State/Central Government sources."
+      ],
+      "facilities": [
+        "Official facilities page lists hostel capacity for undergraduate boys, undergraduate girls and postgraduate students, with messing and canteen arrangement available.",
+        "Official library page describes a central library established in 1949, a separate five-storey building, 5,236 square metres area and 24 departmental libraries.",
+        "Official library page states 24-hour reading rooms with central air-conditioning, lift, security, water cooler and separate washrooms on every floor.",
+        "Official hospital and department pages list clinical departments, duty rosters and hospital services."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official facilities page lists hostel capacity of 1,134 for undergraduate boys, 519 for undergraduate girls and 510 for postgraduate boys/girls together; current allotment and charges should be verified with the college.",
+        "sourceUrl": "https://www.medicalcollegebaroda.edu.in/Facilities.asp"
+      },
+      "placement": {
+        "summary": "Institution-hosted NIRF 2026 data reports UG 2023-24 outcomes as 246 students graduating in minimum stipulated time, 221 placed, median salary INR 12,09,600 and 25 selected for higher studies.",
+        "sourceUrl": "https://www.medicalcollegebaroda.edu.in/pdf/NIRF.pdf"
+      },
+      "contact": {
+        "address": "Medical College, Baroda, Anandpura, Vadodara 390001, Gujarat",
+        "phone": "+91 265 2421594",
+        "fax": "+91 265 2421056",
+        "sourceUrl": "https://www.medicalcollegebaroda.edu.in/"
+      },
+      "accreditation": [
+        "Official Gujarat UG medical admission fee PDF lists Government Medical College Vadodara as recognised.",
+        "Official college pages identify Maharaja Sayajirao University affiliation and NMC/MCI related information."
+      ],
+      "officialLinks": [
+        {
+          "name": "Medical College Baroda official admission page",
+          "url": "https://www.medicalcollegebaroda.edu.in/Admission.asp"
+        },
+        {
+          "name": "Gujarat official medical seat-intake and fee table 2025-26",
+          "url": "https://medadmgujarat.ncode.in/web/UG2025/Medical%20Seat%20Intake_Fees%202025-26.pdf?v=1"
+        },
+        {
+          "name": "Medical College Baroda NIRF 2026 PDF",
+          "url": "https://www.medicalcollegebaroda.edu.in/pdf/NIRF.pdf"
+        },
+        {
+          "name": "Medical College Baroda official facilities page",
+          "url": "https://www.medicalcollegebaroda.edu.in/Facilities.asp"
+        },
+        {
+          "name": "Medical College Baroda official library page",
+          "url": "https://www.medicalcollegebaroda.edu.in/Library.asp"
+        }
+      ],
+      "sourceLimitations": [
+        "Course-wise current PG seat matrix should be verified from the active NMC/Gujarat PG counselling source.",
+        "NIRF placement/higher-study figures are institution-submitted outcomes and should not be read as a recruiter guarantee."
+      ],
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "mkcg-medical-college-berhampur",
+      "name": "Maharaja Krushna Chandra Gajapati Medical College, Berhampur",
+      "aliases": [
+        "MKCG Medical College",
+        "MKCG Medical College Berhampur",
+        "M.K.C.G. Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Berhampur",
+      "state": "Odisha",
+      "country": "India",
+      "officialWebsite": "https://www.mkcgmch.org/",
+      "officialWebsiteLabel": "MKCG Medical College official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain-and-nmc-letter",
+      "summary": "M.K.C.G. Medical College, Berhampur is a Government of Odisha medical college. The official site publishes admissions, fee structure, academic infrastructure, undergraduate MBBS, postgraduate, super-specialty, hostel/student-rule and contact sections. The institution-hosted NMC approval letter confirms recognition for MBBS with sanctioned annual intake of 250 students, and the official fee PDF publishes revised MBBS/BDS and super-specialty admission fees.",
+      "affiliatingUniversity": "Berhampur University, Odisha",
+      "sourceUrl": "https://www.mkcgmch.org/",
+      "sourceLabel": "MKCG Medical College official website",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including internship",
+          "approvedIntake": "250 seats",
+          "eligibility": "NEET UG and Odisha/All India official medical counselling eligibility as applicable for the active admission year.",
+          "entranceExams": [
+            "NEET UG",
+            "Odisha / All India medical counselling"
+          ],
+          "sourceUrl": "https://www.mkcgmch.org/admin/MenuDocument/ULOR2023.pdf"
+        },
+        {
+          "name": "MD/MS postgraduate medical courses",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "eligibility": "MBBS and official postgraduate medical counselling eligibility as applicable.",
+          "entranceExams": [
+            "NEET PG / official postgraduate medical counselling"
+          ],
+          "sourceUrl": "https://www.mkcgmch.org/admissiondetails.php"
+        },
+        {
+          "name": "DM/M.Ch super-specialty medical courses",
+          "level": "Super Specialty",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "eligibility": "As per NMC and official super-specialty medical counselling requirements.",
+          "entranceExams": [
+            "NEET SS / official super-specialty counselling"
+          ],
+          "sourceUrl": "https://www.mkcgmch.org/admin/MenuDocument/Course_203.pdf"
+        }
+      ],
+      "admissionsWebsite": "https://www.mkcgmch.org/admissiondetails.php",
+      "admissionsWebsiteLabel": "MKCG official admission details page",
+      "admissionProcess": "The official MKCG site publishes admission details and links current admission documents for MBBS/BDS and PG/super-specialty courses. MBBS applicants should use the official Odisha/All India medical counselling route for the active cycle; the institution-hosted bond form states an MBBS/BDS service-bond amount of INR 25 lakh for government medical colleges of Odisha.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG / official postgraduate medical counselling",
+        "NEET SS / official super-specialty counselling"
+      ],
+      "feeSource": "https://www.mkcgmch.org/admin/MenuDocument/ContentInformation_15.pdf",
+      "admissionProfile": {
+        "selectionProcess": "Admissions follow official Odisha/All India medical counselling and institution admission-document requirements for the relevant course level.",
+        "eligibility": [
+          "MBBS: NEET UG and official medical counselling eligibility.",
+          "PG/super-specialty: official postgraduate/super-specialty medical counselling eligibility."
+        ],
+        "feeStructure": {
+          "title": "MKCG official Odisha government medical fee notification",
+          "items": [
+            {
+              "program": "MBBS/BDS admission fees - revised grand total",
+              "amount": "INR 37,950",
+              "frequency": "Admission fee notification",
+              "note": "Institution-hosted fee PDF lists revised total for government and non-government fee heads."
+            },
+            {
+              "program": "MBBS/BDS hostel fees - revised grand total",
+              "amount": "INR 14,000",
+              "frequency": "Hostel fee notification",
+              "note": "Institution-hosted fee PDF lists revised hostel grand total."
+            },
+            {
+              "program": "DM/M.Ch super-specialty admission fees - revised grand total",
+              "amount": "INR 67,800",
+              "frequency": "Admission fee notification",
+              "note": "Institution-hosted fee PDF lists revised super-specialty admission grand total."
+            },
+            {
+              "program": "MBBS/BDS service bond",
+              "amount": "INR 25,00,000",
+              "frequency": "At admission / bond condition",
+              "note": "Institution-hosted MBBS/BDS bond form states the bond amount for Odisha government medical colleges."
+            }
+          ],
+          "sourceUrl": "https://www.mkcgmch.org/admin/MenuDocument/ContentInformation_15.pdf"
+        }
+      },
+      "scholarships": [
+        "Official fee notification includes a Students' Aid Fund fee head for MBBS/BDS students.",
+        "Will be added when MKCG publishes current scholarship, stipend or fee-concession eligibility rules for students."
+      ],
+      "facilities": [
+        "Official site navigation publishes academic infrastructure, medical facilities for students and staff, central library information, digital library repository and department pages.",
+        "Official site navigation includes hostel rules for boarders and general student rules.",
+        "Official site lists non-clinical, para-clinical, clinical and super-specialty departments.",
+        "Official site publishes academic schedules, MBBS curriculum pages, postgraduate and undergraduate student sections."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "Official site includes rules for boarders of hostel and the fee PDF publishes MBBS/BDS hostel-fee heads. Current room allotment and hostel availability should be verified with the college.",
+        "sourceUrl": "https://www.mkcgmch.org/admin/MenuDocument/ContentInformation_15.pdf"
+      },
+      "placement": {
+        "summary": "No official placement report, salary package, recruiter list or graduate-outcome metric was found in the reviewed MKCG source set. Will be added when official internship, residency or graduate-outcome metrics are published."
+      },
+      "contact": {
+        "address": "MKCG College & Hospital, Dean and Principal, Berhampur, District Ganjam, Odisha 760004",
+        "phone": "(0680) 2292746",
+        "fax": "(0680) 2292809",
+        "sourceUrl": "https://www.mkcgmch.org/contact.php"
+      },
+      "accreditation": [
+        "Institution-hosted NMC approval letter confirms MBBS recognition/approval with sanctioned annual intake of 250 students.",
+        "Official site identifies MKCG as a Government of Odisha medical college and links Berhampur University."
+      ],
+      "officialLinks": [
+        {
+          "name": "MKCG official website",
+          "url": "https://www.mkcgmch.org/"
+        },
+        {
+          "name": "MKCG official admission details page",
+          "url": "https://www.mkcgmch.org/admissiondetails.php"
+        },
+        {
+          "name": "MKCG official fee structure PDF",
+          "url": "https://www.mkcgmch.org/admin/MenuDocument/ContentInformation_15.pdf"
+        },
+        {
+          "name": "MKCG official NMC MBBS recognition letter",
+          "url": "https://www.mkcgmch.org/admin/MenuDocument/ULOR2023.pdf"
+        },
+        {
+          "name": "MKCG official super-specialty student detail 2024",
+          "url": "https://www.mkcgmch.org/admin/MenuDocument/Course_203.pdf"
+        },
+        {
+          "name": "MKCG official contact page",
+          "url": "https://www.mkcgmch.org/contact.php"
+        }
+      ],
+      "sourceLimitations": [
+        "Several MKCG section links use form-post navigation; the valid fee and admission PDFs were used where available.",
+        "Placement/outcome metrics were not found in reviewed official pages."
+      ],
+      "fieldNotes": {
+        "placementsOrOutcomes": "Will be added when official internship, residency or graduate-outcome metrics are published."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    },
+    {
+      "id": "murshidabad-medical-college-and-hospital",
+      "name": "Murshidabad Medical College and Hospital",
+      "aliases": [
+        "MMCH Berhampore",
+        "Murshidabad Medical College"
+      ],
+      "type": "Medical College",
+      "category": "NMC Medical College",
+      "city": "Berhampore",
+      "state": "West Bengal",
+      "country": "India",
+      "officialWebsite": "https://www.msdmch.org/",
+      "officialWebsiteLabel": "Murshidabad Medical College and Hospital official website",
+      "officialWebsiteVerificationStatus": "verified-institution-domain",
+      "summary": "Murshidabad Medical College and Hospital publishes official course, fee-structure, admission-notice, contact, welfare, student-list and awardee pages. The official course pages list 125 MBBS seats, 24 PG seats across six MD/MS specialties, 79 paramedical seats and a GNM nursing school with 60 freshers. The official fee page publishes MBBS admission fee heads and total of INR 6,520.",
+      "affiliatingUniversity": "West Bengal University of Health Sciences",
+      "sourceUrl": "https://www.msdmch.org/courses",
+      "sourceLabel": "Murshidabad Medical College official courses page",
+      "sourceCategory": "institution_official",
+      "programs": [
+        {
+          "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "stream": "Medicine",
+          "duration": "5.5 years including internship",
+          "approvedIntake": "125 seats",
+          "eligibility": "NEET UG and official West Bengal/All India medical counselling eligibility as applicable for the active admission year.",
+          "entranceExams": [
+            "NEET UG",
+            "West Bengal / All India medical counselling"
+          ],
+          "sourceUrl": "https://www.msdmch.org/ug_courses.php"
+        },
+        {
+          "name": "MD Pathology",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "MD Physiology",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "MD Community Medicine",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "MD Biochemistry",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "MD Radio Diagnosis",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "MS Obstetrics and Gynaecology",
+          "level": "Postgraduate",
+          "stream": "Medicine",
+          "duration": "3 years",
+          "approvedIntake": "4 seats",
+          "sourceUrl": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "Paramedical diploma courses",
+          "level": "Diploma",
+          "stream": "Paramedical",
+          "duration": "As per course rules",
+          "approvedIntake": "79 seats",
+          "sourceUrl": "https://www.msdmch.org/paramedical_courses.php"
+        },
+        {
+          "name": "GNM Nursing",
+          "level": "Diploma",
+          "stream": "Nursing",
+          "duration": "As per nursing-school rules",
+          "approvedIntake": "60 freshers",
+          "sourceUrl": "https://www.msdmch.org/nursing_gnm_course.php"
+        }
+      ],
+      "admissionsWebsite": "https://www.msdmch.org/admissionnotice",
+      "admissionsWebsiteLabel": "Murshidabad Medical College official admission notice page",
+      "admissionProcess": "The official admission notice page publishes admission-contact numbers and links online admission-fee payment for new and old students. UG, PG, paramedical and GNM course details should be verified against the active West Bengal/All India counselling and college notices for the current cycle.",
+      "entranceExams": [
+        "NEET UG",
+        "NEET PG / official postgraduate medical counselling",
+        "Official nursing/paramedical admission process as applicable"
+      ],
+      "feeSource": "https://www.msdmch.org/feesstructure",
+      "admissionProfile": {
+        "selectionProcess": "Medical admissions follow official West Bengal/All India counselling and college admission-notice requirements for the relevant course level.",
+        "eligibility": [
+          "MBBS: NEET UG and active official counselling eligibility.",
+          "PG medical courses: official postgraduate counselling eligibility.",
+          "Paramedical and GNM courses: official state/college admission rules for the active year."
+        ],
+        "feeStructure": {
+          "title": "Murshidabad Medical College official MBBS fee structure",
+          "items": [
+            {
+              "program": "Caution money",
+              "amount": "INR 1,000",
+              "frequency": "At admission",
+              "note": "Official fee page states this is accepted in cash together with union fees."
+            },
+            {
+              "program": "Admission fees",
+              "amount": "INR 1,000",
+              "frequency": "At admission",
+              "note": "Official fee page groups this with tuition for bank draft."
+            },
+            {
+              "program": "Tuition fees",
+              "amount": "INR 4,500",
+              "frequency": "At admission as listed",
+              "note": "Official fee page says draft for tuition and admission fees totals INR 5,500."
+            },
+            {
+              "program": "Union fees",
+              "amount": "INR 20",
+              "frequency": "At admission",
+              "note": "Official fee page groups this with caution money for INR 1,020 cash payment."
+            },
+            {
+              "program": "Total admission fee",
+              "amount": "INR 6,520",
+              "frequency": "At admission",
+              "note": "Published as total on the official fee-structure page."
+            }
+          ],
+          "sourceUrl": "https://www.msdmch.org/feesstructure"
+        }
+      },
+      "scholarships": [
+        "Official awardee-students page lists MBBS, nursing and paramedical awardee notices.",
+        "Will be added when Murshidabad Medical College publishes current scholarship or fee-concession eligibility and award amounts."
+      ],
+      "facilities": [
+        "Official GNM page lists a nursing training school, skill-test lab, library, telephone/fax facility, Wi-Fi, residential hostel, mess and indoor/outdoor recreation.",
+        "Official paramedical page lists DMLT, DRD, DPT, D.OPT, DCCT, DOTT and ECG Technology courses.",
+        "Official welfare page lists RBSK, JSSK, JSY, Prevention of Blindness and Deafness, RSBY, PSP, RSK and dental health checkup programmes.",
+        "Official site links hospital services, departments, statutory information, student lists and awardee-student resources."
+      ],
+      "hostel": {
+        "available": true,
+        "details": "The official GNM nursing page lists residential hostel accommodation and student-run mess facilities for nursing students. MBBS hostel allocation and charges should be confirmed with the college.",
+        "sourceUrl": "https://www.msdmch.org/nursing_gnm_course.php"
+      },
+      "placement": {
+        "summary": "Official pages publish pass-out, awardee and student-list resources, but reviewed pages did not publish placement-rate, salary or recruiter metrics. Will be added when official graduate-outcome metrics are published."
+      },
+      "contact": {
+        "address": "Murshidabad Medical College and Hospital, Station Road, Berhampore 742101, Murshidabad, West Bengal",
+        "phone": "(03482) 274095",
+        "email": "principal.msdmch@gmail.com",
+        "helpline": "(03482) 274095",
+        "sourceUrl": "https://www.msdmch.org/contact"
+      },
+      "accreditation": [
+        "Official site identifies Murshidabad Medical College and Hospital as the institution source and publishes statutory/course information pages.",
+        "Affiliated to West Bengal University of Health Sciences for medical education records in the official source set."
+      ],
+      "officialLinks": [
+        {
+          "name": "Murshidabad official courses page",
+          "url": "https://www.msdmch.org/courses"
+        },
+        {
+          "name": "Murshidabad official UG courses page",
+          "url": "https://www.msdmch.org/ug_courses.php"
+        },
+        {
+          "name": "Murshidabad official PG courses page",
+          "url": "https://www.msdmch.org/pg_courses.php"
+        },
+        {
+          "name": "Murshidabad official fee structure page",
+          "url": "https://www.msdmch.org/feesstructure"
+        },
+        {
+          "name": "Murshidabad official admission notice page",
+          "url": "https://www.msdmch.org/admissionnotice"
+        },
+        {
+          "name": "Murshidabad official contact page",
+          "url": "https://www.msdmch.org/contact"
+        },
+        {
+          "name": "Murshidabad official GNM nursing course page",
+          "url": "https://www.msdmch.org/nursing_gnm_course.php"
+        },
+        {
+          "name": "Murshidabad official awardee students page",
+          "url": "https://www.msdmch.org/awardeestudents"
+        }
+      ],
+      "sourceLimitations": [
+        "No official placement metrics were found in the reviewed pages.",
+        "Scholarship/concession amount rules were not found beyond awardee-student resources."
+      ],
+      "fieldNotes": {
+        "placementsOrOutcomes": "Will be added when official graduate-outcome metrics are published."
+      },
+      "reviewStatus": "official-source-enriched",
+      "lastVerifiedAt": "2026-08-08",
+      "nextReviewAt": "2027-02-08"
+    }
+  ]
+}

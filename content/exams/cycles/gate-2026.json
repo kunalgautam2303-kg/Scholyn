@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "examId": "gate-for-pg",
+  "cycle": "GATE 2026",
+  "status": "result-declared",
+  "currentPhase": "GATE 2026 results were announced on 19 March 2026. Qualified candidates can download the scorecard through 31 December 2026; from 1 June to 31 December the official site charges ₹500 per test paper for scorecard download.",
+  "dates": {
+    "notification": {"value": "GATE 2026 Information Brochure", "status": "announced", "sourceRef": "gate-2026-brochure"},
+    "registrationOpen": {"value": "2025-08-28", "status": "announced", "sourceRef": "gate-2026-dates"},
+    "registrationClose": {"value": "Regular registration closed 2025-10-07; extended registration with late fee closed 2025-10-13", "status": "announced", "sourceRef": "gate-2026-dates"},
+    "correctionWindow": {"value": "2025-10-28 to 2025-11-10; an additional limited correction window was also published on 2025-11-18", "status": "announced", "sourceRef": "gate-2026-dates"},
+    "admitCard": {"value": "2026-01-13", "status": "announced", "sourceRef": "gate-2026-notifications"},
+    "examDates": [
+      {"value": "2026-02-07", "status": "announced", "sourceRef": "gate-2026-dates"},
+      {"value": "2026-02-08", "status": "announced", "sourceRef": "gate-2026-dates"},
+      {"value": "2026-02-14", "status": "announced", "sourceRef": "gate-2026-dates"},
+      {"value": "2026-02-15", "status": "announced", "sourceRef": "gate-2026-dates"}
+    ],
+    "answerKey": {"value": "Candidate responses/master question papers and keys released 2026-02-22; challenges available 2026-02-25 to 2026-02-28; master answer keys released 2026-03-18", "status": "announced", "sourceRef": "gate-2026-notifications"},
+    "result": {"value": "2026-03-19; scorecards released 2026-03-27", "status": "announced", "sourceRef": "gate-2026-notifications"},
+    "counselling": {"status": "not-applicable", "sourceRef": "gate-2026-home"}
+  },
+  "application": {
+    "officialApplyUrl": "https://goaps.iitg.ac.in/",
+    "fees": [
+      {"category": "Female/SC/ST/PwD — per test paper, regular period", "amount": "₹1,000"},
+      {"category": "Female/SC/ST/PwD — per test paper, extended period", "amount": "₹1,500"},
+      {"category": "All other candidates including foreign nationals — per test paper, regular period", "amount": "₹2,000"},
+      {"category": "All other candidates including foreign nationals — per test paper, extended period", "amount": "₹2,500"},
+      {"category": "Two-paper candidates", "amount": "Twice the applicable single-paper fee"}
+    ],
+    "documents": ["Personal and academic information required by GOAPS", "Photograph and signature", "Category/PwD documentation where applicable", "Eligibility/degree information"],
+    "uploadSpecifications": ["Use the file-format and size requirements published in the GATE 2026 Information Brochure/GOAPS portal."],
+    "correctionPolicy": "The GATE 2026 application rectification period ran from 28 October to 10 November 2025, with a further limited correction opportunity published for 18 November 2025.",
+    "helpline": ["+91 361 258 6500", "helpdesk.gate@iitg.ac.in"]
+  },
+  "currentPatternOverrides": {
+    "mode": "Computer Based Test",
+    "examDates": "7, 8, 14 and 15 February 2026",
+    "sessions": "Forenoon 09:30-12:30 and afternoon 14:30-17:30, according to the assigned paper/session."
+  },
+  "currentEligibilityOverrides": {
+    "academic": "A candidate should be studying in the third or higher year of an undergraduate degree programme or should have completed a government-approved degree in Engineering/Technology/Architecture/Science/Commerce/Arts/Humanities, subject to the detailed GATE 2026 eligibility table."
+  },
+  "examDay": {
+    "reporting": "Follow the reporting and gate-closing time printed on the GATE 2026 admit card.",
+    "documentsToCarry": ["GATE 2026 admit card", "Original valid photo identification specified by GATE"],
+    "prohibitedItems": [],
+    "dressCode": "Follow the GATE 2026 admit-card and centre instructions.",
+    "lateEntryRule": "Follow the entry cut-off specified on the GATE 2026 admit card.",
+    "scribeOrPwDArrangements": "Follow the PwD/scribe and compensatory-time provisions in the GATE 2026 Information Brochure."
+  },
+  "resultAndCounselling": {
+    "scoreOrRankExplanation": "GATE 2026 reports marks, qualifying status and a GATE score for eligible candidates. The score is used by participating postgraduate admission processes and may be used by recruiting organisations that independently announce GATE-based recruitment.",
+    "normalisation": "Multi-session papers use the normalisation method stated in the GATE 2026 scorecard and Information Brochure.",
+    "tieBreaking": "Admission and recruitment bodies apply their own programme/post rules after GATE; qualifying GATE alone does not guarantee admission, scholarship or employment.",
+    "scoreValidity": "The GATE 2026 scorecard is valid for three years from the result announcement date.",
+    "answerKeyChallenge": "GATE 2026 question/key challenges were accepted from 25 to 28 February 2026 through GOAPS.",
+    "counsellingOrNextStep": "There is no single GATE counselling authority. Candidates use their GATE score in the admission process of the target institute (including COAP/CCMT where applicable) or in a separately notified recruitment process.",
+    "counsellingRounds": []
+  },
+  "sources": [
+    {"id": "gate-2026-home", "name": "IIT Guwahati — GATE 2026 official website", "url": "https://gate2026.iitg.ac.in/", "sourceType": "official-exam-authority", "claimsSupported": ["Revised registration dates", "exam dates", "result date"]},
+    {"id": "gate-2026-dates", "name": "GATE 2026 Important Dates", "url": "https://gate2026.iitg.ac.in/important-dates.html", "sourceType": "official-exam-authority", "claimsSupported": ["Registration", "correction", "admit card", "exam dates", "result"]},
+    {"id": "gate-2026-notifications", "name": "GATE 2026 Notifications", "url": "https://gate2026.iitg.ac.in/notifications.html", "sourceType": "official-exam-authority", "claimsSupported": ["Answer-key process", "result and scorecard release"]},
+    {"id": "gate-2026-brochure", "name": "GATE 2026 official information / fee notice", "url": "https://gate2026.iitg.ac.in/doc/download/GATE2026_Newspaper_Advertisement.pdf", "sourceType": "official-exam-authority", "claimsSupported": ["Eligibility", "application fee structure", "test-paper policy"]},
+    {"id": "gate-2026-scorecard-faq", "name": "GATE 2026 Score Card FAQ", "url": "https://gate2026.iitg.ac.in/faqs.html", "sourceType": "official-exam-authority", "claimsSupported": ["Scorecard download period", "₹500 late scorecard fee", "three-year score validity"]}
+  ],
+  "lastVerifiedAt": "2026-08-23"
+}
