@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Scholyn
 
 Scholyn is a career, entrance-exam, course, college, university and counselling guidance platform for students, schools and school counsellors.
