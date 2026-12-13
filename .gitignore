@@ -20,6 +20,8 @@ reports/generated/
 data/**/*audit*.json
 !data/generated/courses/evidence-audit.json
 data/**/coverage-report.json
+# tracked on purpose: scripts/stage-generated-output.sh requires and stages this report
+!data/generated/institutions/coverage-report.json
 data/**/migration-report.json
 data/**/migration-conflicts.json
 
