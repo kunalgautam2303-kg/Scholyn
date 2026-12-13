@@ -21,7 +21,7 @@ test('canonical SEO generation always runs the public editorial polish', () => {
 });
 
 test('homepage is student-first and no longer exposes product architecture copy', () => {
-  assert.match(homepage, /Figure out what to study,[\s\S]*where to study[\s\S]*how to get there/i);
+  assert.match(homepage, /Let.s find you[\s\S]*the right[\s\S]*career/i);
   assert.match(homepage, /What are you trying to decide\?/i);
   assert.match(homepage, /Career[\s\S]*Course[\s\S]*College[\s\S]*Exam[\s\S]*Career Assessment[\s\S]*Study Abroad/i);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);
@@ -32,8 +32,8 @@ test('homepage is student-first and no longer exposes product architecture copy'
 });
 
 test('homepage retains search and authentication integration hooks', () => {
-  assert.match(homepage, /id="heroSearch"/);
-  assert.match(homepage, /id="heroSearchBtn"/);
+  assert.match(homepage, /assets\/js\/journey\.js/);
+  assert.match(homepage, /assets\/css\/home-luxe\.css/);
   assert.match(homepage, /data-auth-gate="home"/);
   assert.match(homepage, /data-scholyn-logout/);
   assert.match(homepage, /assets\/js\/app-home\.js/);

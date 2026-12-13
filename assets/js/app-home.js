@@ -856,7 +856,7 @@ if (expertGrid) {
    SECTION ANIMATION
 ========================================================== */
 
-const sections = document.querySelectorAll("section");
+const sections = document.querySelectorAll("section:not([data-hm])");
 
 const observer = new IntersectionObserver(
 
