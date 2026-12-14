@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
+import { existsSync as __existsSync } from 'node:fs';
+const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const sourceFile = 'data/archive/institution-batches/institution-overrides-architecture-colleges-batch-2006-deep-official-source-enrichment.json';
 const auditFile = 'data/college-deep-official-source-enrichment-pack-8-audit.json';
@@ -11,7 +13,7 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('Avani pack publishes official programme, admission and facility claims', async () => {
+test('Avani pack publishes official programme, admission and facility claims', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-8-audit.json') }, async () => {
   const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
   const [record] = document.universities;
 

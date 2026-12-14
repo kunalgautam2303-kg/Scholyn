@@ -4,7 +4,11 @@ import { readCandidateStore } from './course-candidate-store.mjs';
 
 const courses = JSON.parse(fs.readFileSync('data/courses.json', 'utf8'));
 const candidates = await readCandidateStore('data/course-candidates.json');
-const nationalPack = JSON.parse(fs.readFileSync('data/national-official-page-enrichment-pack-28-audit.json', 'utf8'));
+// This audit file is gitignored on purpose (data/**/*audit*.json), so it only exists on machines that generated it.
+// When it is absent (fresh clone, CI) the dependent assertion is skipped with a notice instead of crashing.
+const nationalPackPath = 'data/national-official-page-enrichment-pack-28-audit.json';
+const nationalPack = fs.existsSync(nationalPackPath) ? JSON.parse(fs.readFileSync(nationalPackPath, 'utf8')) : null;
+if (!nationalPack) console.warn(`Notice: ${nationalPackPath} is not present; skipping the Gangadhar Meher University source assertion.`);
 const architecturePack = JSON.parse(fs.readFileSync('data/archive/institution-batches/institution-overrides-architecture-institutions-batch-7.json', 'utf8'));
 const architecturePack8 = JSON.parse(fs.readFileSync('data/archive/institution-batches/institution-overrides-architecture-institutions-batch-8.json', 'utf8'));
 
@@ -98,8 +102,8 @@ for (const course of records) {
   }
 }
 
-const gangadhar = (nationalPack.institutions || []).find((item) => item.id === 'gangadhar-meher-university');
-if (!gangadhar || gangadhar.aisheCode !== 'U-0852' || !(gangadhar.officialHosts || []).includes('gmuniversity.ac.in')) {
+const gangadhar = (nationalPack?.institutions || []).find((item) => item.id === 'gangadhar-meher-university');
+if (nationalPack && (!gangadhar || gangadhar.aisheCode !== 'U-0852' || !(gangadhar.officialHosts || []).includes('gmuniversity.ac.in'))) {
   errors.push('PR #86 recovery assertion failed: Gangadhar Meher University current official-source record is missing.');
 }
 if ((architecturePack.meta?.recordCount || architecturePack.universities?.length || 0) !== 40) {
