@@ -342,12 +342,19 @@ function validIsoDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
 }
 
+// SCHOLYN_REFERENCE_DATE (YYYY-MM-DD) pins "today" so tests do not depend on the wall clock.
+// Unset in production, where the real date is used and overdue reviews are reported.
+function referenceDate() {
+  const pinned = process.env.SCHOLYN_REFERENCE_DATE;
+  return validIsoDate(pinned) ? new Date(`${pinned}T00:00:00Z`) : new Date();
+}
+
 function today() {
-  return new Date().toISOString().slice(0, 10);
+  return referenceDate().toISOString().slice(0, 10);
 }
 
 function daysUntil(value) {
-  return Math.ceil((Date.parse(`${value}T00:00:00Z`) - Date.now()) / 86400000);
+  return Math.ceil((Date.parse(`${value}T00:00:00Z`) - referenceDate().getTime()) / 86400000);
 }
 
 function hasValue(value) {

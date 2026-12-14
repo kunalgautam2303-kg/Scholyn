@@ -1,4 +1,9 @@
 import test from 'node:test';
+
+// These tests guard content quality, not review currency: pin the date to the day before the earliest
+// scheduled review (2026-11-21) so they do not fail just because the wall clock has moved on.
+// The production gate (seo:validate) does not set this and still reports overdue reviews.
+process.env.SCHOLYN_REFERENCE_DATE ||= '2026-11-20';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
