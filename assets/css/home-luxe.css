@@ -1992,3 +1992,8 @@ body[data-auth-gate="home"] [hidden] {
   letter-spacing: inherit;
 }
 .hm .hm-hero h1 .hm-rotating span { line-height: inherit; }
+
+/* Keep sticky journey attached to the viewport, not an overflow-created body scroll container. */
+body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
+.hm-journey.is-moving .hm-stick { --stage: var(--stage-height); }
+.hm .hm-slide h1, .hm .hm-slide h2 { font-synthesis: none; }
