@@ -43,7 +43,7 @@
     step = Math.min(280, Math.max(160, Math.round(innerHeight * .3)));
     root.style.setProperty("--plan-top", top + "px");
     root.style.setProperty("--plan-distance", (step * (panels.length - 1)) + "px");
-    staged = !reduce.matches && innerWidth >= 981 && innerHeight >= 700 && wrap.offsetHeight + top + 18 <= innerHeight;
+    staged = !reduce.matches && innerWidth >= 981 && innerHeight >= 500 && wrap.offsetHeight + top + 18 <= innerHeight;
     root.classList.toggle("is-scroll-stage", staged);
     if (staged) onScroll();
   }
