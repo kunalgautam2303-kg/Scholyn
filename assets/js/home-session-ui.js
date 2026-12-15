@@ -19,14 +19,9 @@
   });
   applyHomeSession(window.ScholynVerifiedSession);
   if (window.SCHOLYN_PAGES_PREVIEW) {
-    document.title = "Preview · " + document.title;
     document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]').forEach((meta) => {
       meta.content = "noindex,nofollow";
     });
-    const label = document.createElement("span");
-    label.className = "preview-label";
-    label.textContent = "Preview";
-    document.querySelector(".scholyn-public-brand").append(label);
     const dialog = document.getElementById("preview-info");
     const base = new URL("./", location.href).href;
     for (const link of document.querySelectorAll("a[href]")) {

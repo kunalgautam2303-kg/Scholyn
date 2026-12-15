@@ -7,7 +7,7 @@
   const slides = [...root.querySelectorAll(".hm-slide")];
   const last = slides.length - 1;
   const controls = find(".hm-controls");
-  const watch = find("#watch");
+  const heroFocus = find(".hm-hero .explore-link");
   const play = find("#play");
   const previous = find("#previous");
   const next = find("#next");
@@ -57,8 +57,7 @@
   let playing = false,
     tween = null,
     dwell;
-  let watching = true;
-  const position = () => (!watching ? 0 : Math.max(0, Math.min(last, (scrollY - start) / step)));
+  const position = () => Math.max(0, Math.min(last, (scrollY - start) / step));
   const scroll = (value) => scrollTo({ top: start + value * step, behavior: "instant" });
   function stop() {
     playing = false;
@@ -66,7 +65,7 @@
     clearTimeout(dwell);
     play.textContent = active === last ? "Replay" : "Play";
     if (active === 0 && !controls.hidden) {
-      if (controls.contains(document.activeElement)) watch.focus({ preventScroll: true });
+      if (controls.contains(document.activeElement)) heroFocus.focus({ preventScroll: true });
       controls.hidden = true;
     }
   }
@@ -106,7 +105,7 @@
       (stops.hidden && stops.contains(document.activeElement)) ||
       (controls.hidden && controls.contains(document.activeElement))
     ) {
-      (controls.hidden ? watch : play).focus({ preventScroll: true });
+      (controls.hidden ? heroFocus : play).focus({ preventScroll: true });
     }
   }
   // The bus and the road share an exact straight, circular bend and vertical exit.
@@ -255,7 +254,7 @@
   }
   function layout() {
     const old = enabled ? position() : 0;
-    const inside = watching && enabled && scrollY > start && scrollY <= start + last * step;
+    const inside = enabled && scrollY > start && scrollY <= start + last * step;
     const reading =
       !enabled && root.dataset.ready && scrollY > 0
         ? slides.findIndex((slide) => slide.getBoundingClientRect().bottom > header.offsetHeight)
@@ -263,17 +262,16 @@
     const top = header.offsetHeight;
     width = root.clientWidth;
     height = innerHeight - top;
-    step = Math.max(360, Math.round(height * 0.72));
-    start = root.offsetTop - top;
-    const motion = !reduce.matches && height >= (width <= 620 ? 500 : 530);
+    step = Math.max(480, Math.round(height * 0.95));
+    start = root.getBoundingClientRect().top + scrollY - top;
+    const motion = !reduce.matches && height >= 380;
     stop();
     enabled = motion;
     document.documentElement.style.setProperty("--top", top + "px");
     root.style.setProperty("--stage-height", height + "px");
     root.style.setProperty("--distance", last * step + "px");
     root.classList.toggle("is-moving", enabled);
-    root.classList.toggle("is-open", watching);
-    watch.querySelector("span").textContent = enabled ? "Watch the journey" : "View the journey";
+    root.classList.toggle("is-open", enabled);
     if (!enabled) {
       controls.hidden = true;
       stops.hidden = true;
@@ -300,18 +298,6 @@
     render(position());
     queue();
   }
-  watch.addEventListener("click", (event) => {
-    if (!enabled) return;
-    event.preventDefault();
-    if (!watching) {
-      watching = true;
-      root.classList.add("is-open");
-      scroll(0);
-    }
-    toggle();
-    controls.hidden = false;
-    play.focus({ preventScroll: true });
-  });
   controls.querySelector("a").addEventListener("click", (event) => {
     event.preventDefault();
     stop();
@@ -334,7 +320,7 @@
     stop();
     go(Math.min(last, active + 1));
   });
-  document.querySelectorAll("a:not(#watch)").forEach((link) => link.addEventListener("click", stop));
+  document.querySelectorAll("a").forEach((link) => link.addEventListener("click", stop));
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
   });

@@ -345,10 +345,7 @@ body[data-auth-gate="home"] [hidden] {
 .hm-chapters .hm-slide {
   border-top: 1px solid var(--line);
 }
-.hm-journey.is-moving:not(.is-open) {
-  height: var(--stage-height);
-}
-.hm-journey.is-moving.is-open {
+.hm-journey.is-moving {
   height: calc(var(--stage-height) + var(--distance));
 }
 .is-moving .hm-stick {
@@ -1997,3 +1994,8 @@ body[data-auth-gate="home"] [hidden] {
 body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 .hm-journey.is-moving .hm-stick { --stage: var(--stage-height); }
 .hm .hm-slide h1, .hm .hm-slide h2 { font-synthesis: none; }
+
+/* Natural scroll is the journey input. The cue is not an activation control. */
+.hm-scroll-hint { display:inline-flex; align-items:center; gap:.45em; color:var(--ink3); font:500 clamp(12px,1vw,16px) var(--sans); min-height:44px; }
+.hm-scroll-hint span { color:var(--gold-deep); font-size:1.2em; }
+@media (max-width:360px) { .hm-slide.hm-hero .hm-actions { flex-wrap:wrap; gap:0 12px; } }

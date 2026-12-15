@@ -35,16 +35,19 @@ try {
     assert.equal(await page.locator('.hm-slide').count(),8);
     assert.equal(await page.locator('.hm-rotating span').count(),5);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
-    assert.equal(await page.locator('#watch').count(),1);
+    assert.equal(await page.locator('#watch, .preview-label').count(),0);
     assert.equal(await page.locator('.is-open.hm-journey').count(),1);
     assert.ok((await page.locator('#questions').boundingBox()).y > 1100);
-    await scene(page,1,1500);
-    assert.equal(await stage(page),1,'ordinary scrolling must advance the journey');
+    const step=await page.locator('.hm-journey').evaluate(el=>parseFloat(el.style.getPropertyValue('--distance'))/7);
+    await page.mouse.wheel(0,step);
+    await page.waitForTimeout(2000);
+    assert.equal(await stage(page),1,'ordinary wheel scrolling must advance the journey without any button');
     const sticky=await page.locator('.hm-stick').boundingBox();
     const header=await page.locator('.scholyn-public-header').boundingBox();
     assert.ok(Math.abs(sticky.y-header.height)<3,'journey must stay pinned to viewport');
     await scene(page,0,1500);
-    await page.locator('#watch').click();
+    await scene(page,1,1500);
+    await page.locator('#play').click();
     assert.equal(await page.locator('#play').innerText(), 'Pause');
     await page.locator('.hm-controls a').click();
     assert.equal(await page.locator('.is-open.hm-journey').count(),1);
@@ -112,7 +115,9 @@ try {
     }
     const page=await browser.newPage({viewport:{width:1366,height:850}});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
-    await page.locator('#watch').click();
+    await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
+    await scene(page,1,1800);
+    await page.locator('#play').click();
     await page.waitForTimeout(800);
     assert.equal(await page.locator('#play').innerText(),'Pause');
     await page.locator('#play').click();
