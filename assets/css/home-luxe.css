@@ -692,6 +692,8 @@ body[data-auth-gate="home"] [hidden] {
 }
 .atlas,
 .airport,
+.cloud-pass,
+.flight-sky,
 .mist {
   inset: 0;
   overflow: hidden;
@@ -794,6 +796,46 @@ body[data-auth-gate="home"] [hidden] {
     radial-gradient(circle closest-side, #fff9db 55%, #ffeeb785 72%, transparent) right center/4% 10%
       repeat-y,
     linear-gradient(#fff9db 56%, transparent 56%) center/1.3% 10% repeat-y;
+}
+/* The aircraft passes between a distant horizon and a closer bank of clouds. */
+.flight-sky {
+  background:
+    url(../images/journey/cloud.svg) 9% 24% / 24% auto no-repeat,
+    url(../images/journey/cloud.svg) 92% 13% / 16% auto no-repeat,
+    radial-gradient(circle at 71% 43%, #fff6ca 0 6%, #ffe2a1 6.2%, transparent 33%),
+    linear-gradient(#93bbd2, #f6d6a3 47%, #f5ba6e);
+}
+.cloud-bank {
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 64%;
+  background: url(../images/journey/cloud-bank.svg) center / 100% 100% no-repeat;
+}
+.cloud-pass .cloud-bank {
+  left: -24%;
+  width: 148%;
+  height: 75%;
+  scale: -1 1;
+}
+@media (max-width: 760px) {
+  .flight-sky {
+    background-size:
+      38% auto,
+      27% auto,
+      auto,
+      auto;
+  }
+  .cloud-bank {
+    height: 52%;
+    width: 162%;
+    left: -31%;
+  }
+  .cloud-pass .cloud-bank {
+    width: 195%;
+    left: -56%;
+    height: 68%;
+  }
 }
 .plane {
   left: var(--axis);

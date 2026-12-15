@@ -26,6 +26,10 @@
   const runway = find(".runway");
   const lights = find(".lights");
   const mist = find(".mist");
+  const sky = find(".flight-sky");
+  const horizon = find(".flight-sky .cloud-bank");
+  const clouds = find(".cloud-pass");
+  const foreground = find(".cloud-pass .cloud-bank");
   const graduate = find(".graduate");
   const cap = find(".cap");
   const trees = find(".grove");
@@ -69,7 +73,8 @@
     if (!enabled) return;
     const from = position();
     const scenic = Math.min(from, to) < 2 || Math.max(from, to) > 5;
-    const duration = (scenic ? 1800 : 1000) + 180 * Math.abs(to - from);
+    const duration =
+      Math.min(from, to) >= 6 ? 3500 : (scenic ? 1800 : 1000) + 180 * Math.abs(to - from);
     tween = { from, to, began: performance.now(), duration };
     queue();
   }
@@ -166,11 +171,23 @@
     graduate.style.opacity = arrival;
     cap.style.opacity = arrival;
     const toss = clamp((p - 6.65) / 0.35);
-    cap.style.transform = `translate(${toss * 55}%,${-Math.sin(Math.PI * toss) * 94 - 32 * toss}%) rotate(${toss * 30}deg)`;
+    cap.style.transform = `translate(${toss * 37}%,${-Math.sin(Math.PI * toss) * 74 - 55 * toss}%) rotate(${toss * 21}deg)`;
+  }
+  function fly(p) {
+    const climb = ease((p - 6) / 0.4);
+    const through = ease((p - 6.34) / 0.28);
+    const reveal = ease((p - 6.52) / 0.3);
+    const advance = ease((p - 6.03) / 0.48);
+    sky.style.opacity = ease((p - 6.03) / 0.22);
+    horizon.style.transform = `translate(${6 * (1 - climb)}%,${(1 - climb) * 65}%)`;
+    const center = (axis - width / 2) * climb;
+    const altitude = height * (0.8 * (1 - ease((p - 5.42) / 0.58)) - 0.19 * climb - 0.65 * through);
+    plane.style.transform = `translate(${-center}px,${altitude}px) scale(${1 + climb * 0.33 + through * 0.26})`;
+    foreground.style.transform = `translate(${(advance + reveal) * 5}%,${100 - 100 * advance + 75 * reveal}%)`;
   }
   function render(p) {
     // Time the chapter changes around the zoom, the bend and the cloud cover.
-    const index = p < 0.37 ? 0 : p < 1.69 ? 1 : Math.round(p);
+    const index = p < 0.37 ? 0 : p < 1.69 ? 1 : p > 6 && p < 6.65 ? 6 : Math.round(p);
     select(index);
     const delta = p - index;
     const current = slides[index];
@@ -182,26 +199,29 @@
       stops.style.opacity = showStops;
       stops.style.visibility = showStops < 0.05 ? "hidden" : "";
       fade = showStops * (1 - 0.54 * ease((Math.abs(delta) - 0.31) / 0.19));
-    } else if (index === 6) fade = ease((p - 5.5) / 0.29) * (1 - ease((p - 6.04) / 0.26));
-    else fade = ease((p - 6.55) / 0.27);
+    } else if (index === 6) fade = ease((p - 5.5) / 0.29) * (1 - ease((p - 6.01) / 0.17));
+    else fade = ease((p - 6.65) / 0.19);
     current.style.opacity = fade;
     current.style.visibility = fade < 0.05 ? "hidden" : "";
     current.style.transform = `translateY(${-delta * 28}px)`;
-    const arrival = ease((p - 6.33) / 0.28);
+    const arrival = ease((p - 6.49) / 0.21);
     const boarding = ease((p - 5.18) / 0.37);
-    atlas.style.opacity = ease((p - 0.37) / 0.25) * (1 - arrival);
+    // Retire the road once the runway covers it so it cannot bleed through the sky.
+    atlas.style.opacity = p >= 5.6 ? 0 : ease((p - 0.37) / 0.25);
     if (p < 0.65 || p > 6.3) landscape(p);
     if (p > 0.35 && p < 5.6) drive(p);
     airport.style.opacity = boarding * (1 - arrival);
-    if (p > 5 && p < 6.7) {
+    clouds.style.opacity = ease((p - 6.04) / 0.15) * (1 - ease((p - 6.56) / 0.26));
+    if (p > 5 && p < 6.83) {
       runway.style.transform = `scaleX(${0.58 + boarding * 0.42})`;
       lights.style.transform = `translateY(${(((p - 5) * 0.7) % 0.1) * 100}%)`;
-      const lift = ease((p - 6) / 0.56);
-      plane.style.transform = `translateY(${height * (0.8 * (1 - ease((p - 5.42) / 0.58)) - 0.8 * lift)}px) scale(${1 + lift * 0.65})`;
+      fly(p);
     }
-    const veil = ease((p - 0.33) / 0.15) * (1 - ease((p - 0.48) / 0.16));
-    mist.style.opacity = 0.76 * veil + ease((p - 6.12) / 0.28) * (1 - ease((p - 6.43) / 0.29));
+    mist.style.opacity = 0.76 * ease((p - 0.33) / 0.15) * (1 - ease((p - 0.48) / 0.16));
   }
+  // A fast swipe can cross the entire flight in one frame. Limit only the
+  // artwork's forward speed while the scene is pinned. Never intercept scroll.
+  let lastTime = 0;
   function tick(time) {
     frame = 0;
     if (!enabled) return;
@@ -216,10 +236,22 @@
       }
     }
     if (entrance < 1) entrance = ease((time - introStart) / 1450);
-    const p = position();
+    const target = position();
+    let p = target;
+    if (
+      !tween &&
+      target > 6 &&
+      lastPosition >= 5.5 &&
+      lastPosition < target &&
+      scrollY <= start + last * step + height * 0.2
+    ) {
+      const elapsed = Math.min(40, Math.max(1, time - lastTime));
+      p = Math.min(target, Math.max(6, lastPosition) + elapsed / 940);
+    }
+    lastTime = time;
     if (p !== lastPosition || entrance < 1 || lastPosition === undefined) render(p);
     lastPosition = entrance < 1 ? undefined : p;
-    if (tween || entrance < 1) queue();
+    if (tween || entrance < 1 || p !== target) queue();
   }
   function queue() {
     if (enabled && !frame) frame = requestAnimationFrame(tick);
