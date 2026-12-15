@@ -1835,13 +1835,7 @@ body[data-auth-gate="home"] [hidden] {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.hm-hero .hm-rotating.paused span {
-  animation: none;
-  opacity: 0;
-}
-.hm-hero .hm-rotating.paused span:first-child {
-  opacity: 1;
-}
+
 .motion-toggle {
   position: absolute;
   right: 2.4vw;
@@ -1999,3 +1993,9 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 .hm-scroll-hint { display:inline-flex; align-items:center; gap:.45em; color:var(--ink3); font:500 clamp(12px,1vw,16px) var(--sans); min-height:44px; }
 .hm-scroll-hint span { color:var(--gold-deep); font-size:1.2em; }
 @media (max-width:360px) { .hm-slide.hm-hero .hm-actions { flex-wrap:wrap; gap:0 12px; } }
+
+/* Stable headline width: hidden words measure the widest natural word. */
+.hm .hm-hero h1 .hm-rotating { display:inline-grid; vertical-align:baseline; white-space:nowrap; text-align:left; }
+.hm-rotating .hm-word-measure,.hm-rotating .hm-word-live { grid-area:1/1; }
+.hm-rotating .hm-word-measure { visibility:hidden; pointer-events:none; }
+.hm-rotating .hm-word-live { contain:inline-size; min-width:0; justify-self:stretch; }

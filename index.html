@@ -25,19 +25,9 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/public-editorial.css">
 <link rel="stylesheet" href="assets/css/scholyn-luxe.css?v=819a088a1912">
-<link rel="stylesheet" href="assets/css/home-luxe.css?v=scroll20261215b">
+<link rel="stylesheet" href="assets/css/home-luxe.css?v=scramble20261215">
 
-<style>
-.hm-hero .hm-rotating{display:inline-grid;vertical-align:baseline;text-align:left;white-space:nowrap}
-.hm-rotating span{grid-area:1/1;opacity:0;animation:hm-word-cycle 12.5s linear infinite}
-.hm-rotating span:nth-child(1){animation-delay:0s}
-.hm-rotating span:nth-child(2){animation-delay:-10s}
-.hm-rotating span:nth-child(3){animation-delay:-7.5s}
-.hm-rotating span:nth-child(4){animation-delay:-5s}
-.hm-rotating span:nth-child(5){animation-delay:-2.5s}
-@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}18%,98%{opacity:0;transform:translateY(-.12em)}98.01%{opacity:0;transform:translateY(.12em)}100%{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.hm-rotating span{animation:none;opacity:0}.hm-rotating span:first-child{opacity:1}}
-</style></head>
+</head>
 <body data-auth-gate="home">
 <a class="hm-skip" href="#questions">Skip to exploration tools</a>
 <header class="scholyn-public-header" data-scholyn-public-shell="header"><div class="scholyn-public-shell scholyn-public-nav"><a class="scholyn-public-brand" href="./" aria-current="page"><img src="assets/images/logo.png" alt="" width="44" height="44"><strong>Scholyn</strong><small>Career and<br>education guidance</small></a><nav class="scholyn-public-links" aria-label="Primary navigation"><a href="#questions">Explore</a><a href="./pathways/">Planning tools</a><a href="assessment/index.html">Assessment</a><a href="./study-abroad/">Study abroad</a><a href="./schools/">For schools</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
@@ -90,7 +80,7 @@
   </div>
   <div class="hm-slide hm-hero">
     <span class="hm-eyebrow">Career guidance for Classes 9–12</span>
-    <h1 aria-label="Let's find you the right career, course, college, exam or country">Let's find you<br> the right <em class="hm-rotating" aria-hidden="true"><span>career</span><span>course</span><span>college</span><span>exam</span><span>country</span></em></h1>
+    <h1 aria-label="Let's find you the right career, course, college, exam or country">Let's find you<br> the right <em class="hm-rotating" aria-hidden="true"><span class="hm-word-live">career</span><span class="hm-word-measure">career</span><span class="hm-word-measure">course</span><span class="hm-word-measure">college</span><span class="hm-word-measure">exam</span><span class="hm-word-measure">country</span></em></h1>
     <p>Find careers, courses and exams that fit your subjects and interests.</p>
     <form class="finder" role="search" action="./discover/" method="get">
       <label class="visually-hidden" for="journey-query">Search careers, courses, exams, colleges, universities and counsellor guides</label>
@@ -208,7 +198,8 @@
 <script src="assets/js/logout-persistence.js"></script>
 <script defer src="assets/js/home-session-ui.js?v=scroll20261215b"></script>
 <script src="assets/js/app-home.js?v=945df138ba7d"></script>
-<script src="assets/js/home-discovery.js?v=fdfae9730757"></script>
+<script src="assets/js/home-discovery.js?v=scramble20261215"></script>
+<script src="assets/js/headline-scramble.js?v=1"></script>
 <script src="assets/js/journey.js?v=scroll20261215b"></script>
 <dialog id="preview-info" aria-labelledby="preview-title">
   <h2 id="preview-title">Continue on Scholyn</h2>

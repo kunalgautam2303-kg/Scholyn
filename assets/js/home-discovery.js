@@ -1,14 +1,7 @@
 (() => {
   const input = document.getElementById("journey-query");
   const list = document.getElementById("suggestions");
-  const toggle = document.querySelector(".motion-toggle");
-  const title = document.querySelector(".hm-rotating");
-  toggle.hidden = false;
-  toggle.onclick = () => {
-    const paused = title.classList.toggle("paused");
-    toggle.setAttribute("aria-pressed", String(paused));
-    toggle.textContent = paused ? "▶" : "Ⅱ";
-  };
+  if (!input || !list) return;
   let data;
   async function suggest() {
     if (!input.value.trim()) {
