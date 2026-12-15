@@ -29,9 +29,13 @@
 
 <style>
 .hm-hero .hm-rotating{display:inline-grid;vertical-align:baseline;text-align:left;white-space:nowrap}
-.hm-rotating span{grid-area:1/1;opacity:0;animation:hm-word-cycle 12.5s infinite;animation-delay:calc(var(--word-index,0)*2.5s)}
-.hm-rotating span:nth-child(2){--word-index:1}.hm-rotating span:nth-child(3){--word-index:2}.hm-rotating span:nth-child(4){--word-index:3}.hm-rotating span:nth-child(5){--word-index:4}
-@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}19%{opacity:0;transform:translateY(-.15em)}20%,96%{opacity:0;transform:translateY(.15em)}100%{opacity:1;transform:translateY(0)}}
+.hm-rotating span{grid-area:1/1;opacity:0;animation:hm-word-cycle 12.5s linear infinite}
+.hm-rotating span:nth-child(1){animation-delay:0s}
+.hm-rotating span:nth-child(2){animation-delay:-10s}
+.hm-rotating span:nth-child(3){animation-delay:-7.5s}
+.hm-rotating span:nth-child(4){animation-delay:-5s}
+.hm-rotating span:nth-child(5){animation-delay:-2.5s}
+@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}20%{opacity:0;transform:translateY(-.15em)}96%{opacity:0;transform:translateY(.15em)}100%{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.hm-rotating span{animation:none;opacity:0}.hm-rotating span:first-child{opacity:1}}
 </style></head>
 <body data-auth-gate="home">
@@ -57,7 +61,7 @@
       <img class="wheel rear" src="assets/images/journey/wheel.svg" alt="">
       <img class="wheel front" src="assets/images/journey/wheel.svg" alt="">
     </div>
-    <img class="graduate" src="assets/images/journey/graduate.svg?v=8b385fabc522" alt="">
+    <img class="graduate" src="assets/images/journey/graduate.svg?v=face2" alt="">
     <img class="cap" src="assets/images/journey/graduation.svg" alt="">
     <img class="leaves left" src="assets/images/journey/leaves.svg" alt="">
     <img class="leaves right" src="assets/images/journey/leaves.svg" alt="">
