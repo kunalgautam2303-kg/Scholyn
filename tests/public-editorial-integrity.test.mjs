@@ -21,7 +21,9 @@ test('canonical SEO generation always runs the public editorial polish', () => {
 });
 
 test('homepage is student-first and no longer exposes product architecture copy', () => {
-  assert.match(homepage, /Shape Your Educational[\s\S]*Journey with[\s\S]*Clarity/i);
+  assert.match(homepage, /<h1 aria-label="Let's find you the right career, course, college, exam or country">/);
+  const words = homepage.match(/<em class="hm-rotating" aria-hidden="true">(.*?)<\/em>/)[1];
+  assert.deepEqual([...words.matchAll(/<span>(.*?)<\/span>/g)].map(m => m[1]), ['career','course','college','exam','country']);
   assert.match(homepage, /What are you trying to decide\?/i);
   assert.match(homepage, /Career[\s\S]*Course[\s\S]*College[\s\S]*Exam[\s\S]*Career Assessment[\s\S]*Study Abroad/i);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);

@@ -345,7 +345,10 @@ body[data-auth-gate="home"] [hidden] {
 .hm-chapters .hm-slide {
   border-top: 1px solid var(--line);
 }
-.hm-journey.is-moving {
+.hm-journey.is-moving:not(.is-open) {
+  height: var(--stage-height);
+}
+.hm-journey.is-moving.is-open {
   height: calc(var(--stage-height) + var(--distance));
 }
 .is-moving .hm-stick {
@@ -1724,4 +1727,34 @@ body[data-auth-gate="home"] [hidden] {
 /* Keep the signature bus slightly smaller without changing its ground line. */
 @media (min-width: 761px) and (min-height: 531px) {
   .hm-journey .bus { width: min(26.5vw, 47svh); }
+}
+
+/* Reveal headings and cards on the way into view. No hidden content without support. */
+@keyframes scholyn-rise {
+  from { opacity: .35; translate: 0 2rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes scholyn-ink {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hm :is(.hm-q, .hm-help > a, .hm-school, .hm-tl > div) {
+      animation: scholyn-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    .hm :is(.hm-head, .hm-trust, .hm-support-head) h2 {
+      background: linear-gradient(100deg, #11142d 40%, #875d17 50%, #87785f 55%) 100% 0 / 260% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: scholyn-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+@media (forced-colors:active), print {
+  .hm h2 {color:CanvasText!important; background:none!important}
 }

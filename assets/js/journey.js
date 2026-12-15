@@ -57,7 +57,8 @@
   let playing = false,
     tween = null,
     dwell;
-  const position = () => Math.max(0, Math.min(last, (scrollY - start) / step));
+  let watching = false;
+  const position = () => !watching ? 0 : Math.max(0, Math.min(last, (scrollY - start) / step));
   const scroll = (value) => scrollTo({ top: start + value * step, behavior: "instant" });
   function stop() {
     playing = false;
@@ -254,7 +255,7 @@
   }
   function layout() {
     const old = enabled ? position() : 0;
-    const inside = enabled && scrollY > start && scrollY <= start + last * step;
+    const inside = watching && enabled && scrollY > start && scrollY <= start + last * step;
     const reading =
       !enabled && root.dataset.ready && scrollY > 0
         ? slides.findIndex((slide) => slide.getBoundingClientRect().bottom > header.offsetHeight)
@@ -271,7 +272,8 @@
     root.style.setProperty("--stage-height", height + "px");
     root.style.setProperty("--distance", last * step + "px");
     root.classList.toggle("is-moving", enabled);
-    watch.querySelector("span").textContent = enabled ? "Watch How It Works" : "View the journey";
+    root.classList.toggle("is-open", watching);
+    watch.querySelector("span").textContent = enabled ? "Watch the journey" : "View the journey";
     if (!enabled) {
       controls.hidden = true;
       stops.hidden = true;
@@ -301,9 +303,24 @@
   watch.addEventListener("click", (event) => {
     if (!enabled) return;
     event.preventDefault();
+    if (!watching) {
+      watching = true;
+      root.classList.add("is-open");
+      scroll(0);
+    }
     toggle();
     controls.hidden = false;
     play.focus({ preventScroll: true });
+  });
+  controls.querySelector("a").addEventListener("click", (event) => {
+    event.preventDefault();
+    watching = false;
+    root.classList.remove("is-open");
+    stop();
+    render(0);
+    const options = document.getElementById("questions");
+    options.focus({ preventScroll: true });
+    options.scrollIntoView({ behavior: "instant" });
   });
   shortcuts.forEach((button, i) =>
     button.addEventListener("click", () => {

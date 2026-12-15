@@ -25,9 +25,19 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/public-editorial.css">
 <link rel="stylesheet" href="assets/css/scholyn-luxe.css?v=d0dbfa01c126">
-<link rel="stylesheet" href="assets/css/home-luxe.css?v=e227536a46e5">
+<link rel="stylesheet" href="assets/css/home-luxe.css?v=063159dd13d7">
 
-</head>
+<style>
+.hm-hero .hm-rotating{display:inline-grid;vertical-align:baseline;text-align:left;white-space:nowrap}
+.hm-rotating span{grid-area:1/1;opacity:0;animation:hm-word-cycle 12.5s linear infinite}
+.hm-rotating span:nth-child(1){animation-delay:0s}
+.hm-rotating span:nth-child(2){animation-delay:-10s}
+.hm-rotating span:nth-child(3){animation-delay:-7.5s}
+.hm-rotating span:nth-child(4){animation-delay:-5s}
+.hm-rotating span:nth-child(5){animation-delay:-2.5s}
+@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}20%{opacity:0;transform:translateY(-.15em)}96%{opacity:0;transform:translateY(.15em)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hm-rotating span{animation:none;opacity:0}.hm-rotating span:first-child{opacity:1}}
+</style></head>
 <body data-auth-gate="home">
 <a class="hm-skip" href="#questions">Skip to exploration tools</a>
 <header class="scholyn-public-header" data-scholyn-public-shell="header"><div class="scholyn-public-shell scholyn-public-nav"><a class="scholyn-public-brand" href="./" aria-current="page"><img src="assets/images/logo.png" alt="" width="44" height="44"><strong>Scholyn</strong><small>Career and<br>education guidance</small></a><nav class="scholyn-public-links" aria-label="Primary navigation"><a href="./careers/">Careers</a><a href="./courses/">Courses</a><a href="./universities/">Colleges</a><a href="./exams/">Exams</a><a href="./study-abroad/">Study Abroad</a><a href="./faq/">FAQs</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
@@ -51,7 +61,7 @@
       <img class="wheel rear" src="assets/images/journey/wheel.svg" alt="">
       <img class="wheel front" src="assets/images/journey/wheel.svg" alt="">
     </div>
-    <img class="graduate" src="assets/images/journey/graduate.svg?v=8b385fabc522" alt="">
+    <img class="graduate" src="assets/images/journey/graduate.svg?v=7d749fd391b6" alt="">
     <img class="cap" src="assets/images/journey/graduation.svg" alt="">
     <img class="leaves left" src="assets/images/journey/leaves.svg" alt="">
     <img class="leaves right" src="assets/images/journey/leaves.svg" alt="">
@@ -80,7 +90,7 @@
   </div>
   <div class="hm-slide hm-hero">
     <span class="hm-eyebrow">For students figuring out what comes next</span>
-    <h1>Shape Your Educational<br> Journey with <em>Clarity<svg viewBox="0 0 200 20" aria-hidden="true"><path d="M0 19Q85-9 199 10Q87 0 0 19" fill="#d59a22"/></svg></em></h1>
+    <h1 aria-label="Let's find you the right career, course, college, exam or country">Let's find you<br> the right <em class="hm-rotating" aria-hidden="true"><span>career</span><span>course</span><span>college</span><span>exam</span><span>country</span></em></h1>
     <p>Careers, courses, colleges and entrance exams, all on one map.<br> Start anywhere, even if you have no idea where you’re going yet.</p>
     <div class="hm-actions">
       <a class="hm-pill gold" href="#questions">Explore Your Options <span class="ar" aria-hidden="true">→</span></a>
@@ -149,6 +159,19 @@
 <div class="hm-topics" aria-hidden="true"><div>Careers <i>✦</i> Courses <i>✦</i> Colleges <i>✦</i> Exams <i>✦</i> Study abroad <i>✦</i> Assessment <i>✦</i> Scholarships</div></div>
 <section data-hm class="hm-sec" id="questions" tabindex="-1"><div class="hm-wrap">
 <div class="hm-head"><div><span class="hm-eyebrow">What are you trying to decide?</span><h2>Start with the question you actually have.</h2></div><p>Choose one place to begin. You can move between these whenever your question changes.</p></div>
+<div class="hm-start" style="margin:0 0 32px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--paper)">
+<h3>Find your next step</h3>
+<form action="./careers/" method="get" role="search" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0">
+<label for="journey-query">Search careers</label>
+<input id="journey-query" name="search" type="search" required maxlength="120" placeholder="e.g. architecture" style="flex:1 1 180px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit">
+<button class="hm-pill gold" type="submit">Search careers</button>
+</form>
+<nav aria-label="Choose your education stage" style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="hm-pill ghost" href="careers/guide.html?guide=choose-after-class-10">Classes 9–10</a>
+<a class="hm-pill ghost" href="./exams/">Classes 11–12</a>
+<a class="hm-pill ghost" href="./courses/">After Class 12</a>
+<a class="hm-pill ghost" href="./study-abroad/">Study abroad</a>
+</nav></div>
 <div class="hm-bento">
 <a class="hm-q c1" style="--t:#3B3FA8" href="./careers/"><div class="k"><span>Career</span><span class="n">01</span></div><div><h3>What could I become?</h3><p>Understand the work, required subjects, education route, skills, salary context and future outlook.</p><div class="go">Explore careers <span class="ar">→</span></div></div></a>
 <a class="hm-q c2" style="--t:#126752" href="./courses/"><div class="k"><span>Course</span><span class="n">02</span></div><div><h3>What should I study?</h3><p>Eligibility, duration, entrance routes and the careers connected to each option.</p><div class="go">Explore courses <span class="ar">→</span></div></div></a>
@@ -190,7 +213,7 @@
 <script src="assets/js/logout-persistence.js"></script>
 <script defer src="assets/js/home-session-ui.js?v=ff6abc712a9e"></script>
 <script src="assets/js/app-home.js?v=945df138ba7d"></script>
-<script src="assets/js/journey.js?v=c471d1e58009"></script>
+<script src="assets/js/journey.js?v=659386e3d1bb"></script>
 <dialog id="preview-info" aria-labelledby="preview-title">
   <h2 id="preview-title">Continue on Scholyn</h2>
   <p>This preview keeps your account disconnected. Sign in on scholyn.in to use this feature.</p>
