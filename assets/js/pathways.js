@@ -154,10 +154,61 @@
       say("Next meeting", "अगली बैठक") + " · " + ($("meeting").value || say("To arrange", "समय तय करना है")),
     );
   }
-  $("plan").oninput = update;
+  // Only published slugs are accepted. Family inputs never travel in the URL.
+  let requested = new URLSearchParams(location.search).get("course");
+  const routeSelectors = cards.map((card) => card.querySelector(".course"));
+  async function loadCourses() {
+    const message = $("catalogue");
+    message.textContent = "Loading course choices…";
+    try {
+      const response = await fetch("../assets/discovery.json");
+      if (!response.ok) throw Error();
+      const today = new Date().toISOString().slice(0, 10);
+      const options = (await response.json()).filter(
+        ([kind, , path, , due]) => kind === "Course" && /^courses\/[a-z0-9-]+\/$/.test(path) && due >= today,
+      );
+      options.sort((a, b) => a[1].localeCompare(b[1], "en"));
+      const selected = options.find((row) => row[2] === "courses/" + requested + "/");
+      for (const select of [$("programme"), ...routeSelectors]) {
+        const group = document.createElement("optgroup");
+        group.label = "Course guides";
+        for (const [, name] of options) group.append(new Option(name, name));
+        select.append(group);
+      }
+      if (requested && selected) {
+        $("programme").value = selected[1];
+        routeSelectors[0].value = selected[1];
+        $("institution").selectedIndex = 1;
+      }
+      message.textContent =
+        requested && !selected
+          ? "This course needs review. Choose another option."
+          : options.length + " published course guides, plus example study routes.";
+      update();
+    } catch {
+      message.textContent = "The course list is unavailable. Example routes are still available.";
+    }
+  }
+  resetDefaults();
+  if (requested) {
+    $("programme").selectedIndex = 3;
+    $("institution").selectedIndex = 1;
+    routeSelectors[0].value = "";
+    cards[1].querySelector("[name=backup]").checked = false;
+    routeSelectors[1].value = "";
+  }
+  $("plan").oninput = (event) => {
+    requested = null;
+    if (event.target.matches(".course")) {
+      const group = event.target.closest(".choice");
+      group.querySelectorAll('input[type="number"]').forEach((field) => (field.value = ""));
+    }
+    update();
+  };
   $("plan").onsubmit = (e) => e.preventDefault();
   $("plan").onreset = () =>
     setTimeout(() => {
+      requested = null;
       resetDefaults();
       update();
     }, 0);
@@ -165,6 +216,6 @@
     update();
     window.print();
   };
-  resetDefaults();
   update();
+  loadCourses();
 })();

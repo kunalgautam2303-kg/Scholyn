@@ -82,10 +82,11 @@
     document.title = title + " | Scholyn";
     const nav = make("nav", "");
     nav.setAttribute("aria-label", "Next steps");
+    const planner = kind === "Course" ? "../pathways/?course=" + path.split("/")[1] : "../pathways/";
     nav.append(
-      link("Check subjects", "../pathways/"),
-      link("Compare costs", "../pathways/#compare"),
-      link("Prepare family brief", "../pathways/#brief"),
+      link("Check subjects", planner),
+      link("Compare costs", planner + "#compare"),
+      link("Prepare family brief", planner + "#brief"),
     );
     guide.append(nav);
     if (["College", "University", "Institute"].includes(kind))
