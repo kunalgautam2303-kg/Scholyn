@@ -34,6 +34,9 @@ try {
     await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
     assert.equal(await page.locator('.hm-slide').count(),8);
     assert.equal(await page.locator('.hm-word-measure').count(),5);
+    assert.equal(await page.locator('#next-steps .hm-next-item').count(),4);
+    assert.deepEqual(await page.locator('#next-steps .hm-next-item').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['assessment/index.html','./study-abroad/','careers/guides.html','./faq/']);
+    assert.equal(await page.locator('.hm-next-intro').evaluate(el=>getComputedStyle(el).position),'sticky');
     assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
     assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
     assert.equal(await page.locator('#questions .hm-q').count(),6);
