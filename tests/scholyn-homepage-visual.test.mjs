@@ -14,10 +14,7 @@ const check = async (name, run) => {
   catch (e) { failed++; console.error('FAIL', name, e.stack||String(e)); results.push({name,status:'fail',message:String(e)}); }
 };
 const scene = async (page,p,wait=1100) => {
-  if (!await page.locator('.hm-journey.is-open').count()) {
-    await page.locator('#watch').click();
-    await page.locator('#play').click();
-  }
+  assert.equal(await page.locator('.hm-journey.is-open').count(),1,'scroll journey must be enabled without clicking Watch');
   await page.evaluate((p)=>{
     const r=document.querySelector('.hm-journey');
     const s=Number.parseFloat(r.style.getPropertyValue('--distance'))/7;
@@ -36,15 +33,29 @@ try {
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
     assert.equal(await page.locator('.hm-slide').count(),8);
-    assert.equal(await page.locator('.hm-rotating span').count(),5);
+    assert.equal(await page.locator('.hm-word-measure').count(),5);
+    assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
+    assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
+    assert.equal(await page.locator('#questions .hm-q').count(),6);
+    assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./pathways/#subjects','./pathways/#compare','./pathways/#aid','./pathways/#brief']);
+    assert.equal(await page.locator('.hm-word-live').count(),1);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
-    assert.equal(await page.locator('#watch').count(),1);
-    assert.equal(await page.locator('.is-open.hm-journey').count(),0);
-    assert.ok((await page.locator('#questions').boundingBox()).y < 1100);
-    await page.locator('#watch').click();
+    assert.equal(await page.locator('#watch, .preview-label').count(),0);
+    assert.equal(await page.locator('.is-open.hm-journey').count(),1);
+    assert.ok((await page.locator('#questions').boundingBox()).y > 1100);
+    const step=await page.locator('.hm-journey').evaluate(el=>parseFloat(el.style.getPropertyValue('--distance'))/7);
+    await page.mouse.wheel(0,step);
+    await page.waitForTimeout(2000);
+    assert.equal(await stage(page),1,'ordinary wheel scrolling must advance the journey without any button');
+    const sticky=await page.locator('.hm-stick').boundingBox();
+    const header=await page.locator('.scholyn-public-header').boundingBox();
+    assert.ok(Math.abs(sticky.y-header.height)<3,'journey must stay pinned to viewport');
+    await scene(page,0,1500);
+    await scene(page,1,1500);
+    await page.locator('#play').click();
     assert.equal(await page.locator('#play').innerText(), 'Pause');
     await page.locator('.hm-controls a').click();
-    assert.equal(await page.locator('.is-open.hm-journey').count(),0);
+    assert.equal(await page.locator('.is-open.hm-journey').count(),1);
     assert.equal(await page.locator('.stops button').count(),4);
     assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),true);
     await page.close();
@@ -55,11 +66,17 @@ try {
     await page.waitForTimeout(650);
     const unloaded=await page.locator('.hm-art img').evaluateAll(a=>a.filter(x=>!x.complete || x.naturalWidth===0).map(x=>x.getAttribute('src')));
     assert.deepEqual(unloaded,[]);
-    const anim=await page.locator('.hm-rotating span').first().evaluate(el=>getComputedStyle(el).animationName);
-    assert.notEqual(anim,'none');
+    const live=page.locator('.hm-word-live');
+    const initial=await live.textContent();
+    const initialWidth=(await page.locator('.hm-rotating').boundingBox()).width;
+    await page.waitForFunction(()=>/[_/!?+\\-]/.test(document.querySelector('.hm-word-live').textContent),{},{timeout:5000});
+    await page.waitForFunction(initial=>{const s=document.querySelector('.hm-word-live').textContent;return s!==initial&&['career','course','college','exam','country'].includes(s);},initial,{timeout:5000});
+    assert.ok(Math.abs((await page.locator('.hm-rotating').boundingBox()).width-initialWidth)<1);
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForTimeout(400);
-    assert.equal(await page.locator('.hm-rotating span').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+    await page.waitForTimeout(100);
+    const still=await live.textContent();
+    await page.waitForTimeout(3300);
+    assert.equal(await live.textContent(),still);
     assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),false);
     await page.close();
   });
@@ -109,7 +126,9 @@ try {
     }
     const page=await browser.newPage({viewport:{width:1366,height:850}});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
-    await page.locator('#watch').click();
+    await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
+    await scene(page,1,1800);
+    await page.locator('#play').click();
     await page.waitForTimeout(800);
     assert.equal(await page.locator('#play').innerText(),'Pause');
     await page.locator('#play').click();
