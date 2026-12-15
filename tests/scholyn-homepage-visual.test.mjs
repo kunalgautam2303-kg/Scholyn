@@ -140,6 +140,45 @@ try {
     assert.notEqual(await page.locator('#play').innerText(),'Pause');
     await page.close();
   });
+  await check('Planning motion: moving topics, native scroll, arrows and keyboard',async()=>{
+    const page=await browser.newPage({viewport:{width:1440,height:900}});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.querySelector('#stats')?.classList.contains('is-enhanced'));
+    await page.evaluate(()=>document.fonts.ready);
+    const track=page.locator('.hm-topic-track');
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'hm-topic-loop');
+    const a=await track.evaluate(el=>getComputedStyle(el).transform);
+    await page.waitForTimeout(300);
+    assert.notEqual(await track.evaluate(el=>getComputedStyle(el).transform),a);
+    await page.locator('.hm-topic-pause').click();
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await page.locator('.hm-topic-pause').click();
+    const root=page.locator('#stats');
+    await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
+    const scrollStage=async(i)=>{await page.evaluate(i=>{
+      const el=document.querySelector('#stats'),s=getComputedStyle(el);
+      const start=el.getBoundingClientRect().top+scrollY+parseFloat(s.paddingTop)-parseFloat(el.style.getPropertyValue('--plan-top'));
+      const step=parseFloat(el.style.getPropertyValue('--plan-distance'))/3;
+      scrollTo({top:start+i*step,behavior:'instant'});
+    },i);await page.waitForFunction(i=>document.querySelector('#stats').dataset.planActive===String(i),i);};
+    await page.mouse.move(0,0);
+    await scrollStage(0);
+    await scrollStage(2);
+    await page.waitForTimeout(650);
+    assert.equal(await root.locator('.is-active').count(),1);
+    assert.ok((await root.locator('.is-active').boundingBox()).width>(await root.locator('.hm-plan-panel:not(.is-active)').first().boundingBox()).width);
+    await page.locator('[data-plan-next]').click();
+    await page.waitForFunction(()=>document.querySelector('#stats').dataset.planActive==='3');
+    await page.locator('[data-plan-prev]').click();
+    await page.waitForFunction(()=>document.querySelector('#stats').dataset.planActive==='2');
+    await page.locator('[data-plan-prev]').focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForFunction(()=>document.querySelector('#stats').dataset.planActive==='1');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>!document.querySelector('#stats').classList.contains('is-scroll-stage'));
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
+    await page.close();
+  });
   await check('Student and school preview: search, verification fallback, brief and withdrawal',async()=>{
     const page=await browser.newPage({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
