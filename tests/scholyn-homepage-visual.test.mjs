@@ -14,10 +14,7 @@ const check = async (name, run) => {
   catch (e) { failed++; console.error('FAIL', name, e.stack||String(e)); results.push({name,status:'fail',message:String(e)}); }
 };
 const scene = async (page,p,wait=1100) => {
-  if (!await page.locator('.hm-journey.is-open').count()) {
-    await page.locator('#watch').click();
-    await page.locator('#play').click();
-  }
+  assert.equal(await page.locator('.hm-journey.is-open').count(),1,'scroll journey must be enabled without clicking Watch');
   await page.evaluate((p)=>{
     const r=document.querySelector('.hm-journey');
     const s=Number.parseFloat(r.style.getPropertyValue('--distance'))/7;
@@ -39,12 +36,18 @@ try {
     assert.equal(await page.locator('.hm-rotating span').count(),5);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
     assert.equal(await page.locator('#watch').count(),1);
-    assert.equal(await page.locator('.is-open.hm-journey').count(),0);
-    assert.ok((await page.locator('#questions').boundingBox()).y < 1100);
+    assert.equal(await page.locator('.is-open.hm-journey').count(),1);
+    assert.ok((await page.locator('#questions').boundingBox()).y > 1100);
+    await scene(page,1,1500);
+    assert.equal(await stage(page),1,'ordinary scrolling must advance the journey');
+    const sticky=await page.locator('.hm-stick').boundingBox();
+    const header=await page.locator('.scholyn-public-header').boundingBox();
+    assert.ok(Math.abs(sticky.y-header.height)<3,'journey must stay pinned to viewport');
+    await scene(page,0,1500);
     await page.locator('#watch').click();
     assert.equal(await page.locator('#play').innerText(), 'Pause');
     await page.locator('.hm-controls a').click();
-    assert.equal(await page.locator('.is-open.hm-journey').count(),0);
+    assert.equal(await page.locator('.is-open.hm-journey').count(),1);
     assert.equal(await page.locator('.stops button').count(),4);
     assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),true);
     await page.close();
