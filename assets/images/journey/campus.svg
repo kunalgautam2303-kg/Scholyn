@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280">
+ <defs>
+  <linearGradient id="walls" x2="0" y2="1"><stop stop-color="#c7945b"/><stop offset="1" stop-color="#f1dbc0"/></linearGradient>
+  <linearGradient id="marble"><stop stop-color="#fff6dd"/><stop offset=".54" stop-color="#f8e6ca"/><stop offset="1" stop-color="#c89666"/></linearGradient>
+  <path id="pillar" d="M-3 0h24v6h-3l-2 4 2 73 3 4v5H-3v-5l3-4 2-73-2-4h-3Z" fill="url(#marble)"/>
+  <g id="windows" stroke="#fff4db" fill="#ba926d" stroke-width="2"><path d="M0 0h11v22H0zm0 35h11v22H0Z"/><path d="M5 0v21m-5-12h11M5 35v21m-5-12h11" stroke-width="1"/></g>
+  <g id="wing">
+   <path fill="url(#walls)" d="M9 176h138v88H9Z"/>
+   <path fill="#b68962" stroke="#fff3da" stroke-width="3" d="M0 176l35-23h112v23Z"/>
+   <path stroke="#ffefd4" d="M8 180h124m-124 40h130M5 255h130" stroke-width="3"/>
+   <use href="#windows" x="24" y="190"/><use href="#windows" x="52" y="190"/><use href="#windows" x="80" y="190"/><use href="#windows" x="108" y="190"/>
+  </g>
+ </defs>
+ <path stroke="#ac7737" stroke-width="2" d="M220 66V5"/><circle cx="220" cy="4" r="3" fill="#a8762b"/>
+ <path fill="#e5a51d" d="M222 8q20-5 47 3l-7 12 6 12q-32-11-46-5Z"/>
+ <path fill="#674624" d="M233 14l8 6 9-6-1 8-8 3-8-4Zm8 4-3-4 3-4 3 4Z"/>
+ <g opacity=".76">
+  <use href="#wing"/><use href="#wing" transform="translate(440) scale(-1 1)"/>
+  <path fill="url(#walls)" d="M191 84h58v55h-58Z"/>
+  <path stroke="#fff1d3" stroke-width="3" fill="#b88350" d="M186 84l34-25 34 25Z"/>
+  <circle cx="220" cy="102" r="9" stroke="#fff6df" stroke-width="3" fill="#d3ad85"/>
+  <path stroke="#fff6df" d="M220 96v6l5 2"/>
+  <path fill="#ac7d55" d="M104 151l49-32h137l41 32Z"/>
+  <path fill="url(#walls)" d="M118 151h204v112H118Z"/>
+  <path fill="#986d50" d="M207 256v-39a13 13 0 1 1 26 0v39m-89-7v-63h44v63m64 0v-63h44v63Z"/>
+  <path fill="#dbb387" stroke="#fff2d8" stroke-width="4" d="M111 153l109-44 109 44v9H111Z"/>
+  <path fill="none" stroke="#fff1d4" stroke-width="3" d="m151 149 69-28 69 28Z"/>
+  <circle cx="220" cy="137" r="6" fill="#fff4d9"/>
+  <g transform="translate(123 163)"><use href="#pillar"/><use href="#pillar" x="33"/><use href="#pillar" x="66"/><use href="#pillar" x="110"/><use href="#pillar" x="143"/><use href="#pillar" x="176"/></g>
+  <path fill="#fff3df" d="M117 255h206v5h10v6h9v6H98v-6h9v-6h10Z"/>
+  <path stroke="#d7b48d" d="M116 260h207m-216 6h226"/>
+ </g>
+</svg>

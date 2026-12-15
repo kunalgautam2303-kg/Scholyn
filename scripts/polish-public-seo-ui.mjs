@@ -72,6 +72,10 @@ function polishPage(input, page) {
     html = html.replace(/<\/body>/i, `${publicFooter(type)}\n</body>`);
   }
 
+  // Public hubs also run under a project subdirectory on GitHub Pages.
+  if (['courses/index.html', 'exams/index.html'].includes(page.outputFile)) {
+    html = html.replace(/(href|src)="\/(?!\/)/g, '$1="../');
+  }
   return html;
 }
 

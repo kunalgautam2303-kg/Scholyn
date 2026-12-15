@@ -21,7 +21,7 @@ test('canonical SEO generation always runs the public editorial polish', () => {
 });
 
 test('homepage is student-first and no longer exposes product architecture copy', () => {
-  assert.match(homepage, /Let.s find you[\s\S]*the right[\s\S]*career/i);
+  assert.match(homepage, /Shape Your Educational[\s\S]*Journey with[\s\S]*Clarity/i);
   assert.match(homepage, /What are you trying to decide\?/i);
   assert.match(homepage, /Career[\s\S]*Course[\s\S]*College[\s\S]*Exam[\s\S]*Career Assessment[\s\S]*Study Abroad/i);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);
@@ -65,4 +65,26 @@ test('public design system avoids the former generic SaaS treatment', () => {
   assert.doesNotMatch(homeCss, /radial-gradient/);
   assert.doesNotMatch(homeCss, /linear-gradient/);
   assert.doesNotMatch(homeCss, /backdrop-filter/);
+});
+
+test('all eight journey scenes and their destinations survive without scripting', () => {
+  const story = homepage.split('id="journey"')[1].split('</section>')[0];
+  assert.equal(story.match(/class="hm-slide\b/g)?.length, 8);
+  for (const href of ['#questions', '#discover', './careers/', 'careers/guide.html?guide=choose-after-class-10',
+    './exams/', './courses/', './universities/', './study-abroad/', './auth/register-student.html']) {
+    assert.ok(story.includes('href="' + href + '"'), href);
+  }
+  assert.equal(homepage.match(/src="assets\/js\/journey\.js/g)?.length, 1);
+  assert.equal(homepage, read('src/pages/public/home/index.source.html'));
+});
+
+test('homepage resources resolve within the project path and the version tags match source bytes', async () => {
+  const { createHash } = await import('node:crypto');
+  const base = 'https://example.github.io/Scholyn/';
+  for (const [, url] of homepage.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^https?:/.test(url)) continue;
+    assert.ok(new URL(url, base).href.startsWith(base), url);
+    const [file, version] = url.split('?v=');
+    if (version) assert.equal(version, createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12), file);
+  }
 });

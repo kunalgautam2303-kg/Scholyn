@@ -1,7 +1,11 @@
 /* Scholyn Study Abroad Decision System */
 "use strict";
 
-const SA_DECISION_DATA_URL = "/data/study-abroad-decision-system.json";
+const decisionDataRoot = document.currentScript?.src
+  ? new URL("../../data/", document.currentScript.src).href
+  : "/data/";
+
+const SA_DECISION_DATA_URL = decisionDataRoot + "study-abroad-decision-system.json";
 const SA_SHORTLIST_KEY = "scholynStudyAbroadShortlist.v1";
 const SA_APPLICATION_KEY = "scholynStudyAbroadApplications.v1";
 
@@ -39,7 +43,7 @@ async function waitForStudyAbroadData() {
     } catch {}
     await sleep(50);
   }
-  return fetchJson("/data/study-abroad.json", null);
+  return fetchJson(decisionDataRoot + "study-abroad.json", null);
 }
 
 function sleep(ms) {

@@ -79,7 +79,7 @@ test('the generated Exam hub accepts and filters homepage query parameters', () 
   const client = read('assets/js/exam-guide-hub.js');
   assert.match(html, /id="examGuideSearch"/);
   assert.match(html, /id="examGuideCount"/);
-  assert.match(html, /src="\/assets\/js\/exam-guide-hub\.js"/);
+  assert.match(html, /src="\.\.\/assets\/js\/exam-guide-hub\.js"/);
   assert.match(html, /\.seo-list-card\[hidden\],\.course-domain-section\[hidden\]\{display:none!important\}/);
   assert.match(client, /URLSearchParams\(location\.search\)\.get\('search'\)/);
   assert.match(client, /card\.hidden = Boolean\(query\)/);

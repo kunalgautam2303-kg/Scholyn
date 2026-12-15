@@ -1,4 +1,6 @@
-window.SCHOLYN_FIREBASE_CONFIG = {
+// Never initialise a production client on a project Pages origin.
+window.SCHOLYN_PAGES_PREVIEW = window.location?.hostname?.endsWith(".github.io") === true;
+window.SCHOLYN_FIREBASE_CONFIG = window.SCHOLYN_PAGES_PREVIEW ? null : {
     apiKey: "AIzaSyCVzZqCluhd2okliZVQdCIYcKbeSNde1EQ",
     authDomain: "scholyn-49ea2.firebaseapp.com",
     projectId: "scholyn-49ea2",

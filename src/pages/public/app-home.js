@@ -191,6 +191,7 @@ if (heroSearch) {
 
 async function initializeHomeSearchSuggestions() {
 
+    if (!globalSearch && !heroSearch && !mobileSearch) return;
     homeSearchIndex = await loadHomeSearchIndex();
 
     [globalSearch, heroSearch, mobileSearch].forEach(input => {
@@ -541,7 +542,7 @@ if (backToTop) {
 
             top: 0,
 
-            behavior: "smooth"
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
 
         });
 
