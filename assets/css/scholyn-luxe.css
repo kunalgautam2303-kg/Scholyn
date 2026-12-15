@@ -4,38 +4,38 @@
 @font-face{font-family:Inter;src:url("../fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   /* Surfaces */
-  --lx-ivory:#FAF6EE;
-  --lx-paper:#FFFDF7;
-  --lx-sand:#F2EBDA;
+  --lx-ivory:#f3f7fc;
+  --lx-paper:#ffffff;
+  --lx-sand:#e8f0fc;
   --lx-line:rgba(18,19,28,.12);
   --lx-line-soft:rgba(18,19,28,.07);
   /* Ink */
-  --lx-ink:#11142D;
-  --lx-ink-2:#3A3B48;
-  --lx-ink-3:#5E5F6B;
+  --lx-ink:#10244a;
+  --lx-ink-2:#344663;
+  --lx-ink-3:#526581;
   /* Gold */
-  --lx-gold:#B8892F;
-  --lx-gold-deep:#8A5F12;
-  --lx-gold-bright:#E2B14E;
-  --lx-gold-wash:#F6EBD0;
-  --lx-gold-grad:linear-gradient(135deg,#8A5F12 0%,#C99A3B 45%,#E8C06A 100%);
+  --lx-gold:#356de8;
+  --lx-gold-deep:#2154bf;
+  --lx-gold-bright:#a8c8ff;
+  --lx-gold-wash:#e5efff;
+  --lx-gold-grad:linear-gradient(135deg,#2154bf 0%,#4c84f7 45%,#a8c8ff 100%);
   /* Jewel tones (category coding) */
   --lx-emerald:#0F7B63;
   --lx-indigo:#3B3FA8;
   --lx-rose:#B8325A;
   --lx-sky:#2D6FB5;
   /* Type */
-  --lx-display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --lx-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --lx-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   /* Elevation */
   --lx-shadow-1:0 1px 2px rgba(18,19,28,.05),0 2px 8px rgba(18,19,28,.04);
-  --lx-shadow-2:0 2px 4px rgba(18,19,28,.04),0 12px 32px rgba(60,44,12,.09);
-  --lx-shadow-3:0 4px 8px rgba(18,19,28,.05),0 28px 64px rgba(60,44,12,.16);
+  --lx-shadow-2:0 2px 4px rgba(18,19,28,.04),0 12px 32px rgba(35,73,133,.09);
+  --lx-shadow-3:0 4px 8px rgba(18,19,28,.05),0 28px 64px rgba(35,73,133,.16);
   --lx-ease:cubic-bezier(.2,.8,.2,1);
 
   /* ---- Re-point legacy tokens (variables.css) ---- */
   --primary:var(--lx-gold-deep);
-  --primary-dark:#6B4A0E;
+  --primary-dark:#184398;
   --primary-light:var(--lx-gold-wash);
   --secondary:var(--lx-ink);
   --accent:var(--lx-gold);
@@ -62,7 +62,7 @@
   --public-line:var(--lx-line);
   --public-soft:var(--lx-ivory);
   --public-blue:var(--lx-gold-deep);
-  --public-blue-dark:#6B4A0E;
+  --public-blue-dark:#184398;
   --public-warm:var(--lx-gold-deep);
   --public-radius:16px;
   --public-shadow:var(--lx-shadow-2);
@@ -75,7 +75,7 @@ body{
   background-image:none!important;
   color:var(--lx-ink);
   font-family:var(--lx-sans);
-  font-feature-settings:"ss01","cv11";
+  font-feature-settings:normal;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
@@ -83,19 +83,19 @@ h1,h2,h3,.section-title{
   font-family:var(--lx-display);
   font-weight:400;
   letter-spacing:-.022em;
-  font-variation-settings:"opsz" 96;
+  font-variation-settings:normal;
   color:var(--lx-ink);
 }
-h1 em,h2 em,h3 em{font-style:italic;font-weight:300;color:var(--lx-gold-deep)}
+h1 em,h2 em,h3 em{font-style:normal;font-weight:600;color:var(--lx-gold-deep)}
 h4,h5,h6{font-family:var(--lx-sans);color:var(--lx-ink)}
 a{color:var(--lx-gold-deep)}
-a:hover{color:#6B4A0E}
+a:hover{color:#184398}
 ::selection{background:var(--lx-gold-bright);color:var(--lx-ink)}
 :focus-visible{outline:2px solid var(--lx-gold-deep);outline-offset:3px;border-radius:6px}
 
 /* ---------- Shared header ---------- */
 .scholyn-public-header{
-  background:rgba(250,246,236,.82)!important;
+  background:rgba(243,247,252,.82)!important;
   backdrop-filter:saturate(1.4) blur(18px);
   -webkit-backdrop-filter:saturate(1.4) blur(18px);
   border-bottom:1px solid var(--lx-line)!important;
@@ -128,7 +128,7 @@ a:hover{color:#6B4A0E}
 
 /* ---------- Shared footer ---------- */
 .scholyn-public-footer{
-  margin-top:96px;border:0;background:var(--lx-ink);color:#CFCAB8;position:relative;overflow:hidden;
+  margin-top:96px;border:0;background:var(--lx-ink);color:#d2def3;position:relative;overflow:hidden;
 }
 .scholyn-public-footer::before{
   content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--lx-gold-grad);
@@ -137,10 +137,10 @@ a:hover{color:#6B4A0E}
 .scholyn-public-footer-grid{gap:48px}
 .scholyn-public-footer h3{font-family:var(--lx-display);font-weight:400;font-size:30px;color:var(--lx-ivory);margin:0 0 14px}
 .scholyn-public-footer h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lx-gold-bright);margin:0 0 16px;font-weight:600}
-.scholyn-public-footer p{color:#A8A391;line-height:1.7;font-size:14.5px;max-width:34ch}
-.scholyn-public-footer a{color:#E6E1CF;text-decoration:none;display:block;padding:5px 0;font-size:14.5px;transition:color .2s,transform .3s var(--lx-ease)}
+.scholyn-public-footer p{color:#b8c9e3;line-height:1.7;font-size:14.5px;max-width:34ch}
+.scholyn-public-footer a{color:#e5eeff;text-decoration:none;display:block;padding:5px 0;font-size:14.5px;transition:color .2s,transform .3s var(--lx-ease)}
 .scholyn-public-footer a:hover{color:var(--lx-gold-bright);transform:translateX(4px)}
-.scholyn-public-footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#8F8A78;line-height:1.7}
+.scholyn-public-footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#b1c4e3;line-height:1.7}
 
 /* ---------- Buttons ---------- */
 .btn-primary,button.btn-primary,a.btn-primary{
@@ -161,12 +161,12 @@ a:hover{color:#6B4A0E}
   transition:transform .45s var(--lx-ease),box-shadow .45s var(--lx-ease),border-color .3s;
 }
 .career-card:hover,.help-item:hover,.faq-card:hover,.exam-card:hover,.course-card:hover,.university-card:hover,.institution-card:hover{
-  transform:translateY(-6px);box-shadow:var(--lx-shadow-3);border-color:rgba(184,137,47,.45);
+  transform:translateY(-6px);box-shadow:var(--lx-shadow-3);border-color:rgba(53,109,232,.45);
 }
 input[type=text],input[type=search],input[type=email],input[type=password],input[type=tel],select,textarea{
   font-family:var(--lx-sans);border-radius:14px;border:1.5px solid var(--lx-line);background:var(--lx-paper);color:var(--lx-ink);
 }
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lx-gold-deep);box-shadow:0 0 0 4px rgba(184,137,47,.18)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lx-gold-deep);box-shadow:0 0 0 4px rgba(53,109,232,.18)}
 .back-to-top{background:var(--lx-ink)!important;color:var(--lx-ivory)!important;border-radius:50%!important;box-shadow:var(--lx-shadow-2)}
 
 /* ---------- Motion utilities ---------- */
@@ -189,27 +189,33 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lx-gold-
 
 /* Compact authenticated and professional surfaces share the public palette. */
 body:is(.role-body,.suite-body,.faq-page,.study-abroad-page),body:has(>.auth-page){background:var(--lx-ivory);font-family:var(--lx-sans);color:var(--lx-ink)}
-body :is(.role-sidebar,.suite-sidebar,.role-card,.suite-card,.role-panel,.suite-panel,.suite-stat,.student360-card,.module-card,.faq-sidebar,.auth-container){background:var(--lx-paper);border-color:#e1d7c4;box-shadow:var(--lx-shadow-1);color:var(--lx-ink);overflow-wrap:anywhere}
+body :is(.role-sidebar,.suite-sidebar,.role-card,.suite-card,.role-panel,.suite-panel,.suite-stat,.student360-card,.module-card,.faq-sidebar,.auth-container){background:var(--lx-paper);border-color:#d6e1f0;box-shadow:var(--lx-shadow-1);color:var(--lx-ink);overflow-wrap:anywhere}
 body :is(.role-topbar,.role-card,.role-panel,.suite-topbar,.suite-card,.suite-panel,.auth-heading,.faq-hero,.counselor-hero,.module-card,.sa-hero) :is(h1,h2,h3){font-family:var(--lx-display);font-weight:500;letter-spacing:-.028em;color:var(--lx-ink)}
 body .role-content .role-card p,body .role-hero .role-panel p,body .role-card .code-box :is(strong,span),body .role-body .role-panel p{color:#48465a}
-body :is(.role-badge,.suite-badge,.role-card .code-box,.module-label,.login-shell-note){background:#f9edd4;color:#694307;border-color:#e8d2a1}
+body :is(.role-badge,.suite-badge,.role-card .code-box,.module-label,.login-shell-note){background:#e7f0ff;color:#204d9f;border-color:#c5d8f8}
 body :is(.role-nav,.suite-nav) a:is(.active,:hover),body .auth-left .primary-btn,body .role-avatar{background:#14172f;color:white}
 .role-planning{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
-.role-planning a,.role-counts{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:24px;background:#ffe0a0;color:#31230d;font:600 .91rem/1.45 var(--lx-sans)}
-.role-planning a:hover{background:#f5c45f}
+.role-planning a,.role-counts{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:24px;background:#c3dcff;color:#10244a;font:600 .91rem/1.45 var(--lx-sans)}
+.role-planning a:hover{background:#a5c5ff}
 body .role-sidebar{overflow-y:auto}
-body .auth-page .auth-right{background:#161933;color:#fffaf0}
-body .auth-right .welcome-card :is(h2,p,span){color:#fffaf0}
-body .auth-left a,body .student360-wide a{color:#714909;text-decoration:underline;text-underline-offset:3px}
+body .auth-page .auth-right{background:#161933;color:#f1f6ff}
+body .auth-right .welcome-card :is(h2,p,span){color:#f1f6ff}
+body .auth-left a,body .student360-wide a{color:#244f9f;text-decoration:underline;text-underline-offset:3px}
 body .auth-left :disabled{opacity:.65;cursor:not-allowed}
-body :is(.role-shell,.suite-shell,.auth-page,.module-card) :focus-visible{outline:3px solid #976519;outline-offset:3px}
+body :is(.role-shell,.suite-shell,.auth-page,.module-card) :focus-visible{outline:3px solid #2254b6;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto}}
 body .auth-page .welcome-card{background:#252942;border-color:#444964}
-body .auth-page .welcome-card .benefit{background:#fffaf0}
+body .auth-page .welcome-card .benefit{background:#f1f6ff}
 body .auth-right .welcome-card .benefit :is(h3,p,span),body .auth-divider span{color:#252842}
 body .auth-page .benefit h3{font:600 1rem/1.4 var(--lx-sans)}
 body .auth-left .login-shell-note{display:block}
 body .seo-page :is(.seo-muted,.seo-breadcrumbs,.seo-breadcrumbs span,.seo-muted time){color:#514e5c}
-body .seo-page .seo-breadcrumbs a,body .seo-page .seo-source a{color:#674611;text-decoration:underline;text-underline-offset:3px}
-body .seo-page .seo-direct{background:#fff7e6;border-left-color:#c9942e}
+body .seo-page .seo-breadcrumbs a,body .seo-page .seo-source a{color:#204d9f;text-decoration:underline;text-underline-offset:3px}
+body .seo-page .seo-direct{background:#edf4ff;border-left-color:#356de8}
 body .seo-page h1{font-weight:500}
+
+/* Option 1: Modern blue minimal — shared typography and accessible accents. */
+h1,h2,h3,.section-title{font-family:var(--lx-display);font-weight:600;font-variation-settings:normal;letter-spacing:-.025em;}
+.scholyn-public-brand strong{font-weight:650;}
+.btn-primary,button.btn-primary,a.btn-primary{background:var(--lx-gold-deep)!important;color:#fff!important;}
+body .seo-page :is(h1,h2,h3){font-family:var(--lx-display);font-variation-settings:normal;}
