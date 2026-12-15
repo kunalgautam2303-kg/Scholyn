@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const root = document.querySelector(".hm-journey");
-  if (!root || root.dataset.ready || !("inert" in HTMLElement.prototype)) return;
+  if (!root || root.dataset.ready) return;
   const find = (selector) => root.querySelector(selector);
   const slides = [...root.querySelectorAll(".hm-slide")];
   const last = slides.length - 1;
@@ -151,7 +151,7 @@
     gates.style.opacity = ease((p - 1.65) / 0.26);
   }
   function landscape(p) {
-    const final = p > 6;
+    const final = p >= 6.3;
     const approach = ease(p / 0.5);
     const zoom = final ? 0 : ease((p - 0.25) / 0.35);
     const scale = final ? Math.min(1, (0.32 * width) / busWidth) : 1 + zoom * (compact ? 0.6 : 1.35);
@@ -176,8 +176,8 @@
   function fly(p) {
     const climb = ease((p - 6) / 0.4);
     const through = ease((p - 6.34) / 0.28);
-    const reveal = ease((p - 6.52) / 0.3);
-    const advance = ease((p - 6.03) / 0.48);
+    const reveal = ease((p - 6.68) / 0.28);
+    const advance = ease((p - 6.03) / 0.29);
     sky.style.opacity = ease((p - 6.03) / 0.22);
     horizon.style.transform = `translate(${6 * (1 - climb)}%,${(1 - climb) * 65}%)`;
     const center = (axis - width / 2) * climb;
@@ -187,7 +187,7 @@
   }
   function render(p) {
     // Time the chapter changes around the zoom, the bend and the cloud cover.
-    const index = p < 0.37 ? 0 : p < 1.69 ? 1 : p > 6 && p < 6.65 ? 6 : Math.round(p);
+    const index = p < 0.37 ? 0 : p < 1.69 ? 1 : p >= 6 && p < 6.72 ? 6 : Math.round(p);
     select(index);
     const delta = p - index;
     const current = slides[index];
@@ -204,17 +204,17 @@
     current.style.opacity = fade;
     current.style.visibility = fade < 0.05 ? "hidden" : "";
     current.style.transform = `translateY(${-delta * 28}px)`;
-    const arrival = ease((p - 6.49) / 0.21);
+    const arrival = ease((p - 6.64) / 0.23);
     const boarding = ease((p - 5.18) / 0.37);
     // Retire the road once the runway covers it so it cannot bleed through the sky.
     atlas.style.opacity = p >= 5.6 ? 0 : ease((p - 0.37) / 0.25);
-    if (p < 0.65 || p > 6.3) landscape(p);
-    if (p > 0.35 && p < 5.6) drive(p);
+    landscape(p);
+    drive(p);
     airport.style.opacity = boarding * (1 - arrival);
-    clouds.style.opacity = ease((p - 6.04) / 0.15) * (1 - ease((p - 6.56) / 0.26));
-    if (p > 5 && p < 6.83) {
+    clouds.style.opacity = ease((p - 6.04) / 0.15) * (1 - ease((p - 6.72) / 0.25));
+    {
       runway.style.transform = `scaleX(${0.58 + boarding * 0.42})`;
-      lights.style.transform = `translateY(${(((p - 5) * 0.7) % 0.1) * 100}%)`;
+      lights.style.transform = `translateY(${(((Math.max(0, p - 5)) * 0.7) % 0.1) * 100}%)`;
       fly(p);
     }
     mist.style.opacity = 0.76 * ease((p - 0.33) / 0.15) * (1 - ease((p - 0.48) / 0.16));
@@ -238,15 +238,11 @@
     if (entrance < 1) entrance = ease((time - introStart) / 1450);
     const target = position();
     let p = target;
-    if (
-      !tween &&
-      target > 6 &&
-      lastPosition >= 5.5 &&
-      lastPosition < target &&
-      scrollY <= start + last * step + height * 0.2
-    ) {
+    if (!tween && Number.isFinite(lastPosition) && scrollY <= start + last * step + height * 0.2) {
       const elapsed = Math.min(40, Math.max(1, time - lastTime));
-      p = Math.min(target, Math.max(6, lastPosition) + elapsed / 940);
+      const delta = target - lastPosition;
+      const limit = elapsed / (lastPosition >= 5.8 && lastPosition < 7 ? 1250 : 420);
+      p = lastPosition + Math.sign(delta) * Math.min(Math.abs(delta), limit);
     }
     lastTime = time;
     if (p !== lastPosition || entrance < 1 || lastPosition === undefined) render(p);
