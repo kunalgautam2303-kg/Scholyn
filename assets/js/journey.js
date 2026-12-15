@@ -57,7 +57,7 @@
   let playing = false,
     tween = null,
     dwell;
-  let watching = false;
+  let watching = true;
   const position = () => (!watching ? 0 : Math.max(0, Math.min(last, (scrollY - start) / step)));
   const scroll = (value) => scrollTo({ top: start + value * step, behavior: "instant" });
   function stop() {
@@ -314,10 +314,7 @@
   });
   controls.querySelector("a").addEventListener("click", (event) => {
     event.preventDefault();
-    watching = false;
-    root.classList.remove("is-open");
     stop();
-    render(0);
     const options = document.getElementById("questions");
     options.focus({ preventScroll: true });
     options.scrollIntoView({ behavior: "instant" });
