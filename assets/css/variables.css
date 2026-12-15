@@ -1,27 +1,29 @@
+/* Inter is bundled locally; this foundation also covers generated profiles. */
+@font-face{font-family:Inter;src:url("../fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* ==========================================================
    Scholyn
    Design System Variables v3.0
 ========================================================== */
 
 :root{
-    --primary:#2457E6;
-    --primary-dark:#173EA8;
-    --primary-light:#EAF1FF;
-    --secondary:#0B1220;
-    --accent:#D97706;
+    --primary:#2154bf;
+    --primary-dark:#184398;
+    --primary-light:#e5efff;
+    --secondary:#10244a;
+    --accent:#356de8;
     --success:#059669;
     --warning:#D97706;
     --danger:#DC2626;
     --info:#0284C7;
-    --background:#F6F8FC;
+    --background:#f3f7fc;
     --surface:#FFFFFF;
     --surface-light:#F8FAFC;
     --surface-dark:#E2E8F0;
-    --text:#0B1220;
-    --text-secondary:#334155;
-    --text-light:#64748B;
+    --text:#10244a;
+    --text-secondary:#344663;
+    --text-light:#526581;
     --text-white:#FFFFFF;
-    --border:#DDE6F3;
+    --border:#d7e3f2;
     --border-light:#EEF3FA;
     --radius-xs:7px;
     --radius-sm:11px;
@@ -34,7 +36,7 @@
     --shadow-md:0 12px 30px rgba(15,23,42,.08);
     --shadow-lg:0 22px 50px rgba(15,23,42,.12);
     --shadow-xl:0 34px 80px rgba(15,23,42,.16);
-    --font-family:'Poppins',sans-serif;
+    --font-family:var(--font-family, Inter, system-ui, sans-serif);
     --fs-xs:.72rem;
     --fs-sm:.84rem;
     --fs-base:.94rem;
