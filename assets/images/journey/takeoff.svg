@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="body">
+      <stop stop-color="#c3b49a"/><stop offset=".3" stop-color="#fffdf5"/><stop offset=".5" stop-color="#fff"/><stop offset=".85" stop-color="#ebe1cc"/><stop offset="1" stop-color="#b3a287"/>
+    </linearGradient>
+    <linearGradient id="wing" x2="0" y2="1">
+      <stop stop-color="#d9d1c2"/><stop offset=".36" stop-color="#fffdfa"/><stop offset=".85" stop-color="#fff6df"/><stop offset="1" stop-color="#bdb9b5"/>
+    </linearGradient>
+    <g id="port">
+      <rect x="83" y="101" width="23" height="55" rx="10" fill="url(#body)"/>
+      <path d="M83 111h23" stroke="#c1850f" stroke-width="7"/>
+      <path d="M149 83 9 172l-6 21 137-31 15 22Z" fill="url(#wing)"/>
+      <path d="m10 188 129-34m-37-31 1 40m-35-18v25" fill="none" stroke="#ded5c8" stroke-width="2"/>
+      <path d="m16 168-7 4-6 21 8-2Z" fill="#e6af32"/>
+      <path d="m157 239-49 42v13l50-14Z" fill="url(#wing)"/>
+    </g>
+  </defs>
+  <use href="#port"/><use href="#port" transform="translate(320 0) scale(-1 1)"/>
+  <path fill="url(#body)" d="M160 5q-19 11-19 52v140q0 58 19 109 19-51 19-109V57q0-41-19-52"/>
+  <path fill="#242433" d="M145 47q15-21 30 0l-2-11q-13-16-26 0Z"/>
+  <path d="M146 56v46m28-46v46m-28 64v42m28-42v42" stroke="#8c7b69" stroke-width="2" stroke-dasharray="3 4"/>
+  <path d="M160 212q-8 63 0 101 8-38 0-101" fill="#b47a13"/>
+  <path d="M160 229v81" stroke="#ffe392" stroke-width="2"/>
+</svg>

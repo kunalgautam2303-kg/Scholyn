@@ -16,14 +16,24 @@
   const bus = find(".bus");
   const wheels = [...root.querySelectorAll(".wheel")];
   const plane = find(".plane");
-  const campus = find(".campus");
+  const stops = find(".stops");
+  const shortcuts = [...stops.querySelectorAll("button")];
+  const atlas = find(".atlas");
+  const coach = find(".coach");
+  const route = find(".route-map");
+  const gates = find(".checkpoints");
+  const airport = find(".airport");
+  const runway = find(".runway");
+  const lights = find(".lights");
+  const mist = find(".mist");
+  const graduate = find(".graduate");
   const cap = find(".cap");
   const trees = find(".grove");
   const hills = find(".hills");
   const stripes = find(".markings");
   const west = find(".west");
   const east = find(".east");
-  const sun = find(".sun");
+
   const clamp = (n) => Math.min(1, Math.max(0, n));
   function ease(x) {
     const t = clamp(x);
@@ -58,7 +68,9 @@
   function go(to) {
     if (!enabled) return;
     const from = position();
-    tween = { from, to, began: performance.now(), duration: 920 + 135 * Math.abs(to - from) };
+    const scenic = Math.min(from, to) < 2 || Math.max(from, to) > 5;
+    const duration = (scenic ? 1800 : 1000) + 180 * Math.abs(to - from);
+    tween = { from, to, began: performance.now(), duration };
     queue();
   }
   function toggle() {
@@ -74,54 +86,121 @@
     slides.forEach((slide, i) => {
       slide.inert = index !== i;
     });
+    stops.hidden = index < 2 || index > 5;
+    shortcuts.forEach((button, i) => {
+      if (i + 2 === index) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
     controls.hidden = index === 0 && !playing;
     next.disabled = index === last;
     previous.disabled = index === 0;
     if (!playing) play.textContent = index === last ? "Replay" : "Play";
-    if (returnFocus || (controls.hidden && controls.contains(document.activeElement))) {
+    if (
+      returnFocus ||
+      (stops.hidden && stops.contains(document.activeElement)) ||
+      (controls.hidden && controls.contains(document.activeElement))
+    ) {
       (controls.hidden ? watch : play).focus({ preventScroll: true });
     }
   }
+  // The bus and the road share an exact straight, circular bend and vertical exit.
+  // Only measure on layout. The wheelbase and roof are independent of device pixel ratio.
+  let axis, lane, bend, level, straight, arc, lead, spacing, compact, busWidth;
+  function traceRoad() {
+    compact = width <= 760;
+    lane = coach.offsetHeight;
+    axis = gates.offsetLeft;
+    level = height * (compact ? 0.17 : 0.285);
+    bend = Math.min(width * (compact ? 0.29 : 0.145), height * 0.245);
+    straight = axis - bend;
+    arc = (Math.PI * bend) / 2;
+    lead = height * 0.59;
+    spacing = height * 0.78;
+    const d = `M-10 ${level} H${straight} a${bend} ${bend} 0 0 1 ${bend} ${bend} V${height * 2.4}`;
+    route.querySelectorAll("path").forEach((line, i) => {
+      line.setAttribute("d", d);
+      line.setAttribute("stroke-width", [lane, lane * 0.89, Math.max(1.6, lane * 0.012)][i]);
+      if (i === 2) line.setAttribute("stroke-dasharray", lane * 0.14 + " " + lane * 0.12);
+    });
+    [...gates.children].forEach(
+      (gate, i) => (gate.style.top = lead + lane * 0.33 + i * spacing + "px"),
+    );
+  }
+  function drive(p) {
+    // At the first title, hold short of the bend. After it, the camera tracks the coach.
+    const approach = straight * 0.72;
+    const end = straight + arc + lead - level - bend;
+    const travelled =
+      p < 1
+        ? -lane + (approach + lane) * clamp((p - 0.62) / 0.38)
+        : approach + (end - approach) * clamp((p - 1) / 0.65);
+    const angle = (clamp((travelled - straight) / arc) * Math.PI) / 2;
+    const x = Math.min(straight, travelled) + bend * Math.sin(angle);
+    const y = level + bend * (1 - Math.cos(angle)) + Math.max(0, travelled - straight - arc);
+    coach.style.transform = `translate(${x}px,${y}px) rotate(${angle - Math.PI / 2}rad)`;
+    const pan = Math.max(0, p - 1.65) * spacing;
+    // Loop a single dash once the curved section has scrolled out of view.
+    const offset = pan < height ? pan : height + ((pan - height) % (lane * 0.26));
+    route.style.transform = `translateY(${-offset}px)`;
+    gates.style.transform = `translateY(${(2 - p) * spacing}px)`;
+    gates.style.opacity = ease((p - 1.65) / 0.26);
+  }
+  function landscape(p) {
+    const final = p > 6;
+    const approach = ease(p / 0.5);
+    const zoom = final ? 0 : ease((p - 0.25) / 0.35);
+    const scale = final ? Math.min(1, (0.32 * width) / busWidth) : 1 + zoom * (compact ? 0.6 : 1.35);
+    const offset = final
+      ? width * (-0.27 - 0.65 * (1 - ease((p - 6.48) / 0.46)))
+      : width * ((entrance - 1) * 0.68 - (compact ? 0.145 : 0.224) * (1 - approach));
+    const distance = width * (final ? 0 : 0.11 * approach);
+    stripes.style.transform = "translateX(" + -(distance % (width * 0.08)) + "px)";
+    bus.style.transform = `translateX(${offset}px) scale(${scale})`;
+    const spin = "rotate(" + (offset + distance) / (final ? radius * scale : radius) + "rad)";
+    wheels.forEach((wheel) => (wheel.style.transform = spin));
+    trees.style.transform = "translateX(" + -5 * approach + "%)";
+    hills.style.transform = "translateX(" + -1.6 * approach + "%)";
+    west.style.transform = "translateX(" + approach * 25 + "%)";
+    east.style.transform = "translateX(" + -approach * 20 + "%)";
+    const arrival = ease((p - 6.42) / 0.32);
+    graduate.style.opacity = arrival;
+    cap.style.opacity = arrival;
+    const toss = clamp((p - 6.65) / 0.35);
+    cap.style.transform = `translate(${toss * 55}%,${-Math.sin(Math.PI * toss) * 94 - 32 * toss}%) rotate(${toss * 30}deg)`;
+  }
   function render(p) {
-    const index = Math.round(p);
+    // Time the chapter changes around the zoom, the bend and the cloud cover.
+    const index = p < 0.37 ? 0 : p < 1.69 ? 1 : Math.round(p);
     select(index);
     const delta = p - index;
     const current = slides[index];
-    // A stopped scroll must always leave a readable chapter.
-    current.style.opacity = 1 - 0.23 * ease((Math.abs(delta) - 0.25) * 4);
-    current.style.transform = "translateY(" + -delta * 26 + "px)";
-
-    const takeoff = ease((p - 5) / 1.3);
-    const arrival = ease((p - 6.25) / 0.7);
-    const approach = ease((p - 4) / 0.96) - ease((p - 5) / 0.8);
-    // Tread travel = screen displacement minus the displacement of the road.
-    const travel = width < 650 ? 0.022 : 0.038;
-    const offset = width * ((entrance - 1) * 0.88 + travel * p + 0.84 * ease((p - 5) / 0.83));
-    const distance = width * 0.56 * p;
-    stripes.style.transform = "translateX(" + -(distance % (width * 0.08)) + "px)";
-    bus.style.transform = "translateX(" + offset + "px)";
-    const spin = "rotate(" + (offset + distance) / radius + "rad)";
-    wheels.forEach((wheel) => {
-      wheel.style.transform = spin;
-    });
-    trees.style.transform = "translateX(" + -8.7 * p + "%)";
-    hills.style.transform = "translateX(" + -2.3 * p + "%)";
-    campus.style.transform =
-      "translateX(" + (-3 * p - 35 * approach) + "%) scale(" + (1 + 0.31 * approach) + ")";
-    west.style.transform = "translateX(" + p * 5 + "%)";
-    east.style.transform = "translateX(" + -p * 4 + "%)";
-    sun.style.transform = "translateY(" + -p * 6 + "%)";
-    plane.style.opacity = ease((p - 5.18) * 4) * (1 - arrival);
-    plane.style.transform =
-      "translate(" +
-      width * (-0.38 + (width < 650 ? 0.76 : 0.93) * takeoff + 0.76 * arrival) +
-      "px," +
-      -height * (0.11 * takeoff + 0.09 * arrival) +
-      "px) rotate(" +
-      (-13 * takeoff + 10 * arrival) +
-      "deg)";
-    cap.style.opacity = arrival;
-    cap.style.transform = "translateY(" + (1 - arrival) * 40 + "%)";
+    let fade;
+    if (index === 0) fade = 1 - ease((p - 0.12) / 0.24);
+    else if (index === 1) fade = ease((p - 0.56) / 0.23) * (1 - ease((p - 1.31) / 0.28));
+    else if (index <= 5) {
+      const showStops = ease((p - 1.69) / 0.21) * (1 - ease((p - 5.1) / 0.33));
+      stops.style.opacity = showStops;
+      stops.style.visibility = showStops < 0.05 ? "hidden" : "";
+      fade = showStops * (1 - 0.54 * ease((Math.abs(delta) - 0.31) / 0.19));
+    } else if (index === 6) fade = ease((p - 5.5) / 0.29) * (1 - ease((p - 6.04) / 0.26));
+    else fade = ease((p - 6.55) / 0.27);
+    current.style.opacity = fade;
+    current.style.visibility = fade < 0.05 ? "hidden" : "";
+    current.style.transform = `translateY(${-delta * 28}px)`;
+    const arrival = ease((p - 6.33) / 0.28);
+    const boarding = ease((p - 5.18) / 0.37);
+    atlas.style.opacity = ease((p - 0.37) / 0.25) * (1 - arrival);
+    if (p < 0.65 || p > 6.3) landscape(p);
+    if (p > 0.35 && p < 5.6) drive(p);
+    airport.style.opacity = boarding * (1 - arrival);
+    if (p > 5 && p < 6.7) {
+      runway.style.transform = `scaleX(${0.58 + boarding * 0.42})`;
+      lights.style.transform = `translateY(${(((p - 5) * 0.7) % 0.1) * 100}%)`;
+      const lift = ease((p - 6) / 0.56);
+      plane.style.transform = `translateY(${height * (0.8 * (1 - ease((p - 5.42) / 0.58)) - 0.8 * lift)}px) scale(${1 + lift * 0.65})`;
+    }
+    const veil = ease((p - 0.33) / 0.15) * (1 - ease((p - 0.48) / 0.16));
+    mist.style.opacity = 0.76 * veil + ease((p - 6.12) / 0.28) * (1 - ease((p - 6.43) / 0.29));
   }
   function tick(time) {
     frame = 0;
@@ -133,7 +212,7 @@
         const destination = tween.to;
         tween = null;
         if (playing && destination === last) stop();
-        if (playing) dwell = setTimeout(() => go(destination + 1), 3900);
+        if (playing) dwell = setTimeout(() => go(destination + 1), 2600);
       }
     }
     if (entrance < 1) entrance = ease((time - introStart) / 1450);
@@ -167,6 +246,7 @@
     watch.querySelector("span").textContent = enabled ? "Watch How It Works" : "View the journey";
     if (!enabled) {
       controls.hidden = true;
+      stops.hidden = true;
       active = -1;
       entrance = 1;
       slides.forEach((slide) => {
@@ -177,7 +257,9 @@
       if (inside) slides[Math.round(old)].scrollIntoView({ behavior: "instant" });
       return;
     }
-    radius = (bus.getBoundingClientRect().width * 35) / 600;
+    busWidth = bus.offsetWidth;
+    radius = (busWidth * 35) / 600;
+    traceRoad();
     if (inside) scroll(old);
     else if (reading >= 0) scroll(reading);
     if (!root.dataset.ready && scrollY < 2) {
@@ -195,6 +277,12 @@
     controls.hidden = false;
     play.focus({ preventScroll: true });
   });
+  shortcuts.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      stop();
+      go(i + 2);
+    }),
+  );
   play.addEventListener("click", toggle);
   previous.addEventListener("click", () => {
     stop();
@@ -242,9 +330,12 @@
   reduce.addEventListener("change", layout);
   if ("IntersectionObserver" in window) {
     const back = document.getElementById("backToTop");
-    new IntersectionObserver(([entry]) => {
-      back.classList.toggle("over-story", entry.intersectionRatio >= 0.04);
-    }, { threshold: 0.04 }).observe(root);
+    new IntersectionObserver(
+      ([entry]) => {
+        back.classList.toggle("over-story", entry.intersectionRatio >= 0.04);
+      },
+      { threshold: 0.04 },
+    ).observe(root);
   }
   layout();
   root.dataset.ready = "true";

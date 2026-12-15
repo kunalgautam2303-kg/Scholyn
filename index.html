@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/public-editorial.css">
 <link rel="stylesheet" href="assets/css/scholyn-luxe.css?v=d0dbfa01c126">
-<link rel="stylesheet" href="assets/css/home-luxe.css?v=5624b62c88c1">
+<link rel="stylesheet" href="assets/css/home-luxe.css?v=9c632440e943">
 
 </head>
 <body data-auth-gate="home">
@@ -45,15 +45,32 @@
     <div class="grove"></div>
     <div class="verge"></div>
     <div class="road"><div class="markings"></div></div>
-    <img class="plane" src="assets/images/journey/plane.svg" alt="">
+
     <div class="bus">
       <img src="assets/images/journey/bus.svg" alt="">
       <img class="wheel rear" src="assets/images/journey/wheel.svg" alt="">
       <img class="wheel front" src="assets/images/journey/wheel.svg" alt="">
     </div>
+    <img class="graduate" src="assets/images/journey/graduate.svg" alt="">
     <img class="cap" src="assets/images/journey/graduation.svg" alt="">
     <img class="leaves left" src="assets/images/journey/leaves.svg" alt="">
     <img class="leaves right" src="assets/images/journey/leaves.svg" alt="">
+    <div class="atlas">
+      <svg class="route-map" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none">
+          <path stroke="#17192b"/>
+          <path stroke="#303144"/>
+          <path stroke="#eac06f"/>
+        </g>
+      </svg>
+      <div class="checkpoints"><i></i><i></i><i></i><i></i></div>
+      <div class="coach"><img src="assets/images/journey/bus-roof.svg" alt=""></div>
+    </div>
+    <div class="airport">
+      <div class="runway"><div class="lights"></div></div>
+      <img class="plane" src="assets/images/journey/takeoff.svg" alt="">
+    </div>
+    <div class="mist"></div>
   </div>
   <div class="hm-slide hm-hero">
     <span class="hm-eyebrow">For students figuring out what comes next</span>
@@ -66,48 +83,54 @@
   </div>
   <div class="hm-chapters">
     <div class="hm-slide" id="discover">
-      <span class="hm-eyebrow">01 / 07 · Discover possibilities</span>
-      <h2>What would you like to do?</h2>
-      <p>Start with a subject you enjoy. Compare the work people do each day and the skills they use.</p>
+      <span class="hm-eyebrow">Chapter one · Discover</span>
+      <h2>Every great plan starts with a road.</h2>
+      <p>Explore four decisions that shape your path from school to college.</p>
       <a class="hm-pill gold" href="./careers/">Explore careers <span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="hm-slide" id="streams">
-      <span class="hm-eyebrow">02 / 07 · Classes 9–10</span>
+      <span class="hm-eyebrow">Classes 9–10</span>
       <h2>Choose your stream</h2>
       <p>Compare Science, Commerce, Arts and Humanities, and vocational pathways. Check which subjects your preferred courses require.</p>
       <a class="hm-pill gold" href="careers/guide.html?guide=choose-after-class-10">Read the Class 10 guide <span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="hm-slide" id="entrance">
-      <span class="hm-eyebrow">03 / 07 · Classes 11–12</span>
+      <span class="hm-eyebrow">Classes 11–12</span>
       <h2>Plan for entrance exams</h2>
       <p>Which exams do your target courses accept? Check eligibility and application dates for JEE, NEET, CUET or CLAT.</p>
       <a class="hm-pill gold" href="./exams/">Explore exams <span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="hm-slide" id="programme">
-      <span class="hm-eyebrow">04 / 07 · Course selection</span>
+      <span class="hm-eyebrow">After Class 12</span>
       <h2>Find a course that fits</h2>
       <p>Compare what you’ll study, how long it takes and which careers each qualification can lead to.</p>
       <a class="hm-pill gold" href="./courses/">Compare courses <span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="hm-slide" id="college">
-      <span class="hm-eyebrow">05 / 07 · College selection</span>
+      <span class="hm-eyebrow">College selection</span>
       <h2>Build your college shortlist</h2>
       <p>Check programme availability, fees, location and admissions on each university’s official website.</p>
       <a class="hm-pill gold" href="./universities/">Find colleges <span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="hm-slide" id="abroad">
-      <span class="hm-eyebrow">06 / 07 · Study abroad</span>
-      <h2>Where could you study?</h2>
+      <span class="hm-eyebrow">Chapter two · Study abroad</span>
+      <h2>Sometimes the journey goes further.</h2>
       <p>Compare destinations, scholarships and living costs. Check language tests and visa requirements before you apply.</p>
       <a class="hm-pill gold" href="./study-abroad/">Explore study abroad <span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="hm-slide" id="future">
-      <span class="hm-eyebrow">07 / 07 · Graduation</span>
-      <h2>Your future starts here</h2>
+      <span class="hm-eyebrow">Your future starts here</span>
+      <h2>Ready when you are.</h2>
       <p>Choose one small step today. Save your ideas and come back as your plans take shape.</p>
       <a class="hm-pill gold" href="./auth/register-student.html" data-guest>Create your free account <span class="ar" aria-hidden="true">→</span></a>
       <a class="hm-pill gold" data-session-dashboard hidden>Dashboard</a>
     </div>
+  </div>
+  <div class="stops" role="group" aria-label="Jump to a decision" hidden>
+    <button type="button" aria-controls="streams"><b>1</b><span>Choose your stream</span></button>
+    <button type="button" aria-controls="entrance"><b>2</b><span>Plan your exams</span></button>
+    <button type="button" aria-controls="programme"><b>3</b><span>Pick your course</span></button>
+    <button type="button" aria-controls="college"><b>4</b><span>Shortlist colleges</span></button>
   </div>
   <div class="hm-controls" role="group" aria-label="Journey controls" hidden>
     <button type="button" id="previous" aria-label="Previous stage">←</button>
@@ -117,6 +140,7 @@
   </div>
 </div>
 </section>
+<div class="hm-topics" aria-hidden="true"><div>Careers <i>✦</i> Courses <i>✦</i> Colleges <i>✦</i> Exams <i>✦</i> Study abroad <i>✦</i> Assessment <i>✦</i> Scholarships</div></div>
 <section data-hm class="hm-sec" id="questions" tabindex="-1"><div class="hm-wrap">
 <div class="hm-head"><div><span class="hm-eyebrow">What are you trying to decide?</span><h2>Start with the question you actually have.</h2></div><p>Choose one place to begin. You can move between these whenever your question changes.</p></div>
 <div class="hm-bento">
@@ -160,7 +184,7 @@
 <script src="assets/js/logout-persistence.js"></script>
 <script defer src="assets/js/home-session-ui.js?v=ff6abc712a9e"></script>
 <script src="assets/js/app-home.js?v=945df138ba7d"></script>
-<script src="assets/js/journey.js?v=1f89f0ae0c77"></script>
+<script src="assets/js/journey.js?v=a2fad90f520d"></script>
 <dialog id="preview-info" aria-labelledby="preview-title">
   <h2 id="preview-title">Continue on Scholyn</h2>
   <p>This preview keeps your account disconnected. Sign in on scholyn.in to use this feature.</p>

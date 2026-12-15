@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+ <defs>
+  <linearGradient id="silk"><stop stop-color="#14152e"/><stop offset=".33" stop-color="#38394e"/><stop offset=".8" stop-color="#222435"/><stop offset="1" stop-color="#101326"/></linearGradient>
+  <g id="sleeve">
+   <path d="m33 42-7-9-3-15q2-5 5 0l3 8-1-17q3-5 5 0l2 10 2-12q3-4 4 1v13l4-6q6-2 2 8l-3 14Z" fill="#a65b31"/>
+   <path d="M29 40 51 30l33 57-14 50-29-32Z" fill="url(#silk)"/>
+   <path d="m34 52 23-11" stroke="#efb333" stroke-width="5"/>
+   <path d="M38 56q14 34 27 43l-21 5Z" fill="#11142d"/>
+  </g>
+ </defs>
+ <ellipse cx="100" cy="295" rx="90" ry="4.5" opacity=".24"/>
+ <path d="M74 265v24l-11 3q-4 4 2 5h25l7-32m29 0v24l11 3q4 4-2 5h-25l-7-32" fill="#141528"/>
+ <use href="#sleeve"/><use href="#sleeve" transform="translate(200 0) scale(-1 1)"/>
+ <path d="M88 53h24v26l-12 11-12-11Z" fill="#8e482e"/>
+ <path d="M64 80 88 68l12 15 12-15 24 12 15 195q-51 13-102 0Z" fill="url(#silk)"/>
+ <path d="m74 132 4 145-15-1Zm27 11 9 137H94Zm25-10 13 144-15 1Z" fill="#11142d" opacity=".58"/>
+ <path d="m75 76 13-8 12 15 12-15 13 8-25 27Z" fill="#fff9dc"/>
+ <path d="m72 77 11-6 3 125-14 8Zm56 0-11-6-3 125 14 8Z" fill="#efb333"/>
+ <path d="M74 191h11m31 0h11" stroke="#ffda77" stroke-width="4"/>
+ <rect x="79" y="24" width="42" height="40" rx="18" fill="#a45a35"/>
+ <path fill="#1c1623" d="M78 45q-5-26 16-28 21-5 28 14l-2 13-7-4-3 14-19 2-7-13Z"/>
+</svg>

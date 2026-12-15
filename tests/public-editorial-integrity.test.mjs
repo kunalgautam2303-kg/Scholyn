@@ -88,3 +88,14 @@ test('homepage resources resolve within the project path and the version tags ma
     if (version) assert.equal(version, createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12), file);
   }
 });
+
+test('the four road stops follow the order of the journey and point to distinct chapters', () => {
+  const story = homepage.split('id="journey"')[1].split('</section>')[0];
+  const chapters = [...story.matchAll(/class="hm-slide" id="([^"]+)"/g)].map(match => match[1]);
+  const targets = [...story.matchAll(/<button[^>]+aria-controls="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(chapters, ['discover', 'streams', 'entrance', 'programme', 'college', 'abroad', 'future']);
+  assert.deepEqual(targets, chapters.slice(1, 5));
+  assert.match(story, /class="stops"[^>]* hidden>/);
+  const gates = story.match(/class="checkpoints">([\s\S]*?)<\/div>/)?.[1];
+  assert.equal(gates?.match(/<i>/g)?.length, targets.length);
+});
