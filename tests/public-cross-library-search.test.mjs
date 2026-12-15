@@ -99,3 +99,23 @@ test('production release cache-busts the homepage client, search index, and Exam
   assert.match(validator, /publicIndexHash/);
   assert.match(validator, /examScriptHash/);
 });
+
+
+test('public skill previews remain separate from approved entity search and route correctly', async () => {
+ const source=read('assets/js/app-home.js');
+ assert.equal(source,read('src/pages/public/app-home.js'));
+ const raw=source.slice(source.indexOf('const skillPreviewItems = ')+'const skillPreviewItems = '.length,source.indexOf('.map(item => ({...item, searchableText:')));
+ const records=JSON.parse(raw.trim());
+ const page=read('skills/index.html');
+ assert.equal(records.length,25);
+ assert.ok(records.every(x=>x.kind==='Skill preview'&&/^\/skills\/(?:#[a-z0-9-]+)?$/.test(x.href)));
+ for(const x of records.filter(x=>x.href.includes('#')))assert.ok(page.includes('id="'+x.href.split('#')[1]+'"'));
+ const from=source.indexOf('async function performSearch(keyword) {');
+ const to=source.indexOf('function isStudyAbroadQuery(query)',from);
+ const destination={location:{href:''}};
+ const search=new Function('homeSearchIndex','loadHomeSearchIndex','isStudyAbroadQuery','findInstitutionSearchMatch','window',source.slice(from,to)+'\nreturn performSearch;')(records,async()=>records,()=>false,()=>null,destination);
+ await search('Python basics');assert.equal(destination.location.href,'/skills/#python-basics');
+ await search('skills');assert.equal(destination.location.href,'/skills/');
+ await search('Python');assert.equal(destination.location.href,'/skills/?q=Python');
+ assert.match(read('assets/js/skills-explorer.js'),/URLSearchParams\(location.search\).get\('q'\)/);
+});

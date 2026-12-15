@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import { writeTextWithRetry } from './write-file-retry.mjs';
 import path from 'node:path';
+import { addSkillsNavigation } from './skills-roadmap-links.mjs';
 
 // Presentation-only post-processing: source evidence and publication gates remain unchanged.
 const root = process.cwd();
@@ -72,7 +73,7 @@ function polishPage(input, page) {
     html = html.replace(/<\/body>/i, `${publicFooter(type)}\n</body>`);
   }
 
-  return html;
+  return addSkillsNavigation(html);
 }
 
 function polishCourseHub(html) {
