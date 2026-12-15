@@ -1720,3 +1720,8 @@ body[data-auth-gate="home"] [hidden] {
     width: 33%;
   }
 }
+
+/* Keep the signature bus slightly smaller without changing its ground line. */
+@media (min-width: 761px) and (min-height: 531px) {
+  .hm-journey .bus { width: min(26.5vw, 47svh); }
+}
