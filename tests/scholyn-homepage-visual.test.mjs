@@ -34,6 +34,10 @@ try {
     await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
     assert.equal(await page.locator('.hm-slide').count(),8);
     assert.equal(await page.locator('.hm-word-measure').count(),5);
+    assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
+    assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
+    assert.equal(await page.locator('#questions .hm-q').count(),6);
+    assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./pathways/#subjects','./pathways/#compare','./pathways/#aid','./pathways/#brief']);
     assert.equal(await page.locator('.hm-word-live').count(),1);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
     assert.equal(await page.locator('#watch, .preview-label').count(),0);

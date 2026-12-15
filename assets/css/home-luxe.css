@@ -1999,3 +1999,51 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 .hm-rotating .hm-word-measure,.hm-rotating .hm-word-live { grid-area:1/1; }
 .hm-rotating .hm-word-measure { visibility:hidden; pointer-events:none; }
 .hm-rotating .hm-word-live { contain:inline-size; min-width:0; justify-self:stretch; }
+
+/* Student exploration remains separate from educator resources. */
+.hm-bento .hm-q.hm-q-abroad { background:var(--paper); color:var(--ink); border-color:var(--line); --t:#74510f; }
+.hm-bento .hm-q.hm-q-abroad h3 { color:var(--ink); }
+.hm-bento .hm-q.hm-q-abroad p { color:var(--ink2); opacity:1; }
+.hm-bento .hm-q.hm-q-abroad :is(.k,.go) { color:var(--gold-deep); }
+.hm-school-actions { display:flex; flex-direction:column; align-items:flex-start; gap:12px; position:relative; z-index:1; }
+.hm-school-actions .hm-pill.ghost { color:var(--ivory); border-color:rgba(255,255,255,.45); }
+.hm-school-actions .hm-pill.ghost:hover { background:var(--ivory); color:var(--ink); }
+/* Reference-inspired expanding planning panels; all tools are ordinary links. */
+.hm-planning { background:var(--ink); color:var(--ivory); padding:clamp(48px,6vw,92px) 0; }
+.hm-planning-intro { display:grid; grid-template-columns:minmax(130px,1fr) minmax(0,4fr); align-items:start; gap:clamp(18px,4vw,58px); margin-bottom:38px; }
+.hm-planning-intro .hm-eyebrow { color:var(--gold-b); padding-top:12px; }
+.hm-planning-intro h2 { color:var(--ivory); font-size:clamp(32px,4vw,58px); font-variation-settings:normal; line-height:1.1; }
+.hm-planning-intro p { color:#d0cbd0; max-width:65ch; margin:14px 0 0; }
+.hm-plan-accordion { display:flex; border-block:1px solid #ffffff32; }
+.hm-plan-panel { display:flex; gap:0; min-width:0; min-height:260px; flex:1 1 0; border-inline-start:1px solid #ffffff32; padding:24px 16px; color:var(--ivory); background:transparent; text-decoration:none; transition:flex .55s var(--ease),background-color .35s; }
+.hm-plan-panel:last-child { border-inline-end:1px solid #ffffff32; }
+.hm-plan-marker { display:flex; flex-direction:column; flex:0 0 106px; gap:24px; color:var(--gold-b); }
+.hm-plan-marker>span:first-child { font:600 12px/1.4 var(--sans); text-transform:uppercase; letter-spacing:.08em; }
+.hm-plan-number { margin-top:auto; font:500 13px var(--sans); letter-spacing:.12em; color:#d0cbd0; }
+.hm-plan-detail { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.hm-plan-detail h3 { color:var(--ivory); font-size:clamp(24px,2.1vw,34px); font-variation-settings:normal; line-height:1.15; }
+.hm-plan-detail p { margin:0; color:#d0cbd0; font-size:14px; line-height:1.6; }
+.hm-plan-go { color:var(--gold-b); margin-top:auto; font:600 13px/1.5 var(--sans); }
+.hm-plan-panel:focus-visible { outline:2px solid var(--gold-b); outline-offset:-4px; border-radius:0; }
+@media(min-width:981px) and (hover:hover) and (pointer:fine) {
+  .hm-plan-panel { flex:1 1 0; }
+  .hm-plan-panel:first-child, .hm-plan-panel:is(:hover,:focus-visible) { flex:3.3 1 0; background:#ffffff08; }
+  .hm-plan-accordion:has(.hm-plan-panel:is(:hover,:focus-visible)) .hm-plan-panel:not(:hover):not(:focus-visible) { flex:1 1 0; background:transparent; }
+  .hm-plan-detail { opacity:0; overflow:hidden; transition:opacity .18s; }
+  .hm-plan-panel:first-child .hm-plan-detail, .hm-plan-panel:is(:hover,:focus-visible) .hm-plan-detail { opacity:1; transition:opacity .25s .18s; }
+  .hm-plan-accordion:has(.hm-plan-panel:is(:hover,:focus-visible)) .hm-plan-panel:not(:hover):not(:focus-visible) .hm-plan-detail { opacity:0; transition:opacity .12s; }
+  .hm-plan-detail h3,.hm-plan-detail p,.hm-plan-go { min-width:165px; }
+}
+@media(max-width:980px), (hover:none), (pointer:coarse) {
+  .hm-planning-intro { grid-template-columns:1fr; gap:10px; }
+  .hm-plan-accordion { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hm-plan-panel { border:1px solid #ffffff32; min-height:220px; gap:18px; }
+}
+@media(max-width:620px) {
+  .hm-plan-accordion { grid-template-columns:1fr; }
+  .hm-plan-panel { min-height:190px; padding:20px 16px; }
+  .hm-plan-marker { flex-basis:86px; gap:15px; }
+  .hm-plan-detail h3 { font-size:25px; }
+  .hm-school-actions { align-items:stretch; }
+}
+@media(prefers-reduced-motion:reduce) { .hm-plan-panel,.hm-plan-detail { transition:none!important; } }
