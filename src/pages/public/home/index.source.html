@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/public-editorial.css">
 <link rel="stylesheet" href="assets/css/scholyn-luxe.css?v=d0dbfa01c126">
-<link rel="stylesheet" href="assets/css/home-luxe.css?v=063159dd13d7">
+<link rel="stylesheet" href="assets/css/home-luxe.css?v=67038ee87926">
 
 <style>
 .hm-hero .hm-rotating{display:inline-grid;vertical-align:baseline;text-align:left;white-space:nowrap}
@@ -35,13 +35,13 @@
 .hm-rotating span:nth-child(3){animation-delay:-7.5s}
 .hm-rotating span:nth-child(4){animation-delay:-5s}
 .hm-rotating span:nth-child(5){animation-delay:-2.5s}
-@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}20%{opacity:0;transform:translateY(-.15em)}96%{opacity:0;transform:translateY(.15em)}100%{opacity:1;transform:translateY(0)}}
+@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}18%,98%{opacity:0;transform:translateY(-.12em)}98.01%{opacity:0;transform:translateY(.12em)}100%{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.hm-rotating span{animation:none;opacity:0}.hm-rotating span:first-child{opacity:1}}
 </style></head>
 <body data-auth-gate="home">
 <a class="hm-skip" href="#questions">Skip to exploration tools</a>
-<header class="scholyn-public-header" data-scholyn-public-shell="header"><div class="scholyn-public-shell scholyn-public-nav"><a class="scholyn-public-brand" href="./" aria-current="page"><img src="assets/images/logo.png" alt="" width="44" height="44"><strong>Scholyn</strong><small>Career and<br>education guidance</small></a><nav class="scholyn-public-links" aria-label="Primary navigation"><a href="./careers/">Careers</a><a href="./courses/">Courses</a><a href="./universities/">Colleges</a><a href="./exams/">Exams</a><a href="./study-abroad/">Study Abroad</a><a href="./faq/">FAQs</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
-<a data-session-dashboard hidden>Dashboard</a><button type="button" class="btn-outline" data-scholyn-logout hidden>Logout</button></nav><details class="scholyn-public-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="./careers/">Careers</a><a href="./courses/">Courses</a><a href="./universities/">Colleges</a><a href="./exams/">Exams</a><a href="./study-abroad/">Study Abroad</a><a href="./faq/">FAQs</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
+<header class="scholyn-public-header" data-scholyn-public-shell="header"><div class="scholyn-public-shell scholyn-public-nav"><a class="scholyn-public-brand" href="./" aria-current="page"><img src="assets/images/logo.png" alt="" width="44" height="44"><strong>Scholyn</strong><small>Career and<br>education guidance</small></a><nav class="scholyn-public-links" aria-label="Primary navigation"><a href="#questions">Explore</a><a href="./pathways/">Planning tools</a><a href="assessment/index.html">Assessment</a><a href="./study-abroad/">Study abroad</a><a href="./schools/">For schools</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
+<a data-session-dashboard hidden>Dashboard</a><button type="button" class="btn-outline" data-scholyn-logout hidden>Logout</button></nav><a href="./schools/" class="mobile-school">For schools</a><details class="scholyn-public-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#questions">Explore</a><a href="./pathways/">Planning tools</a><a href="assessment/index.html">Assessment</a><a href="./study-abroad/">Study abroad</a><a href="./schools/">For schools</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
 <a data-session-dashboard hidden>Dashboard</a><button type="button" class="btn-outline" data-scholyn-logout hidden>Logout</button></nav></details></div></header>
 <main id="top" class="hm">
 <section data-hm class="hm-journey" id="journey" aria-label="Your educational journey">
@@ -89,13 +89,21 @@
     <div class="mist"></div>
   </div>
   <div class="hm-slide hm-hero">
-    <span class="hm-eyebrow">For students figuring out what comes next</span>
+    <span class="hm-eyebrow">Career guidance for Classes 9–12</span>
     <h1 aria-label="Let's find you the right career, course, college, exam or country">Let's find you<br> the right <em class="hm-rotating" aria-hidden="true"><span>career</span><span>course</span><span>college</span><span>exam</span><span>country</span></em></h1>
-    <p>Careers, courses, colleges and entrance exams, all on one map.<br> Start anywhere, even if you have no idea where you’re going yet.</p>
+    <p>Find careers, courses and exams that fit your subjects and interests.</p>
+    <form class="finder" role="search" action="./discover/" method="get">
+      <label class="visually-hidden" for="journey-query">Search careers, courses, exams, colleges, universities and counsellor guides</label>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="journey-query" name="q" type="search" maxlength="100" list="suggestions" autocomplete="off" placeholder="Try architecture">
+      <datalist id="suggestions"></datalist>
+      <button class="hm-pill gold" type="submit">Search</button>
+    </form>
     <div class="hm-actions">
-      <a class="hm-pill gold" href="#questions">Explore Your Options <span class="ar" aria-hidden="true">→</span></a>
-      <a class="hm-pill ghost" href="#discover" id="watch"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M8 5.5 15 10 8 14.5Z" fill="#faf6ee"/></svg><span>View the journey</span></a>
+      <a class="explore-link" href="#questions">Explore all libraries <span class="ar" aria-hidden="true">→</span></a>
+      <a class="explore-link" href="#discover" id="watch"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M8 5.5 15 10 8 14.5Z" fill="#faf6ee"/></svg><span>View the journey</span></a>
     </div>
+    <button class="motion-toggle" aria-label="Pause rotating headline" aria-pressed="false" hidden>Ⅱ</button>
   </div>
   <div class="hm-chapters">
     <div class="hm-slide" id="discover">
@@ -158,36 +166,21 @@
 </section>
 <div class="hm-topics" aria-hidden="true"><div>Careers <i>✦</i> Courses <i>✦</i> Colleges <i>✦</i> Exams <i>✦</i> Study abroad <i>✦</i> Assessment <i>✦</i> Scholarships</div></div>
 <section data-hm class="hm-sec" id="questions" tabindex="-1"><div class="hm-wrap">
-<div class="hm-head"><div><span class="hm-eyebrow">What are you trying to decide?</span><h2>Start with the question you actually have.</h2></div><p>Choose one place to begin. You can move between these whenever your question changes.</p></div>
-<div class="hm-start" style="margin:0 0 32px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--paper)">
-<h3>Find your next step</h3>
-<form action="./careers/" method="get" role="search" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0">
-<label for="journey-query">Search careers</label>
-<input id="journey-query" name="search" type="search" required maxlength="120" placeholder="e.g. architecture" style="flex:1 1 180px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit">
-<button class="hm-pill gold" type="submit">Search careers</button>
-</form>
-<nav aria-label="Choose your education stage" style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="hm-pill ghost" href="careers/guide.html?guide=choose-after-class-10">Classes 9–10</a>
-<a class="hm-pill ghost" href="./exams/">Classes 11–12</a>
-<a class="hm-pill ghost" href="./courses/">After Class 12</a>
-<a class="hm-pill ghost" href="./study-abroad/">Study abroad</a>
-</nav></div>
+<div class="hm-head"><div><span class="hm-eyebrow">What are you trying to decide?</span><h2>Six places to start.</h2></div><p>Follow a question from a career to a course, an exam or a place to study.</p></div>
 <div class="hm-bento">
-<a class="hm-q c1" style="--t:#3B3FA8" href="./careers/"><div class="k"><span>Career</span><span class="n">01</span></div><div><h3>What could I become?</h3><p>Understand the work, required subjects, education route, skills, salary context and future outlook.</p><div class="go">Explore careers <span class="ar">→</span></div></div></a>
-<a class="hm-q c2" style="--t:#126752" href="./courses/"><div class="k"><span>Course</span><span class="n">02</span></div><div><h3>What should I study?</h3><p>Eligibility, duration, entrance routes and the careers connected to each option.</p><div class="go">Explore courses <span class="ar">→</span></div></div></a>
-<a class="hm-q c3" style="--t:#235d99" href="./universities/"><div class="k"><span>College</span><span class="n">03</span></div><div><h3>Where could I study?</h3><p>Search colleges, then verify programmes, fees and admissions from official sources.</p><div class="go">Explore colleges <span class="ar">→</span></div></div></a>
-<a class="hm-q c4" style="--t:#B8325A" href="./exams/"><div class="k"><span>Exam</span><span class="n">04</span></div><div><h3>How do I get there?</h3><p>Entrance and recruitment exams: eligibility, pattern, preparation and the pathways they unlock.</p><div class="go">Explore exams <span class="ar">→</span></div></div></a>
-<a class="hm-q c5" style="--t:#865b0c" href="assessment/index.html"><div class="k"><span>Career assessment</span><span class="n">05</span></div><div><h3>Not sure where to start?</h3><p>Answer guided questions about interests and preferences to narrow broad directions.</p><div class="go">Start assessment <span class="ar">→</span></div></div></a>
-<a class="hm-q c6" style="--t:#E2B14E" href="./study-abroad/"><div class="k"><span>Study abroad</span><span class="n">06</span></div><div><h3>Could I study outside India?</h3><p>Explore countries, universities, scholarships, tests, costs, visa planning and application routes.</p><div class="go">Explore study abroad <span class="ar">→</span></div></div></a>
+<a class="hm-q c1" href="./discover/?type=Career"><div class="k"><span>Careers</span><span class="n">01</span></div><div><h3>What could I become?</h3><p>Explore daily work, skills and routes into a career.</p><div class="go">Explore careers <span class="ar">→</span></div></div></a>
+<a class="hm-q c2" href="./discover/?type=Course"><div class="k"><span>Courses</span><span class="n">02</span></div><div><h3>What could I study?</h3><p>Compare programmes, subjects and study routes.</p><div class="go">Explore courses <span class="ar">→</span></div></div></a>
+<a class="hm-q c3" href="./discover/?type=Exam"><div class="k"><span>Exams</span><span class="n">03</span></div><div><h3>What should I prepare for?</h3><p>Find entrance exams and check the official notice.</p><div class="go">Explore exams <span class="ar">→</span></div></div></a>
+<a class="hm-q c4" href="./discover/?type=College"><div class="k"><span>Colleges</span><span class="n">04</span></div><div><h3>Where could I study?</h3><p>Look for a campus and check its affiliation.</p><div class="go">Explore colleges <span class="ar">→</span></div></div></a>
+<a class="hm-q c5" href="./discover/?type=University"><div class="k"><span>Universities</span><span class="n">05</span></div><div><h3>Who awards the degree?</h3><p>Check institutions and the programmes they list.</p><div class="go">Explore universities <span class="ar">→</span></div></div></a>
+<a class="hm-q c6" href="./discover/?type=Guide"><div class="k"><span>Counsellor guides</span><span class="n">06</span></div><div><h3>How can I guide a student?</h3><p>Prepare a session, discuss a shortlist and involve the family.</p><div class="go">Explore counsellor guides <span class="ar">→</span></div></div></a>
 </div></div></section>
-
-<section data-hm class="hm-stats" id="stats"><div class="hm-wrap hm-sgrid">
-<div class="hm-stat" data-i="i."><b data-n="300" data-s="+">300+</b><span>careers explained in depth</span></div>
-<div class="hm-stat" data-i="ii."><b data-n="230" data-s="+">230+</b><span>course guides</span></div>
-<div class="hm-stat" data-i="iii."><b data-n="150" data-s="+">150+</b><span>entrance &amp; recruitment exams</span></div>
-<div class="hm-stat" data-i="iv."><b data-n="12" data-s="">12</b><span>study-abroad countries covered</span></div>
-</div></section>
-
+<section data-hm class="hm-support" id="stats" aria-labelledby="tools-title"><div class="hm-wrap"><div class="hm-support-head"><span class="hm-eyebrow">Planning tools</span><h2 id="tools-title">Make a plan you can take home.</h2></div>
+<div class="hm-help"><a href="./pathways/#subjects"><span><strong>Check my subjects</strong><small>Try a published B.Arch requirement and see what still needs checking.</small></span><span class="hm-pill ghost">→</span></a>
+<a href="./pathways/#compare"><span><strong>Compare options</strong><small>Shortlist up to three options and choose a backup.</small></span><span class="hm-pill ghost">→</span></a>
+<a href="./pathways/#aid"><span><strong>Fees &amp; scholarships</strong><small>Estimate tuition and living costs, then look for funding.</small></span><span class="hm-pill ghost">→</span></a>
+<a href="./pathways/#brief"><span><strong>Prepare a family brief</strong><small>Print a summary in English or Hindi. No sign-in needed.</small></span><span class="hm-pill ghost">→</span></a>
+</div></div></section>
 <section data-hm class="hm-sec" id="trust"><div class="hm-wrap hm-trust">
 <div class="hm-rv"><span class="hm-eyebrow">How Scholyn builds trust</span><h2>Useful guidance should show where it comes from.</h2></div>
 <div class="hm-tl">
@@ -199,12 +192,14 @@
 <section data-hm class="hm-src" aria-labelledby="srcT"><div class="hm-wrap"><div><span class="hm-eyebrow" id="srcT">Sources</span><p class="cap">Examples of the official authorities Scholyn pages point you back to.</p></div>
 <ul><li><b>NTA</b><small>National Testing Agency</small></li><li><b>UGC</b><small>University Grants Commission</small></li><li><b>AICTE</b><small>All India Council for Technical Education</small></li><li><b>NCERT</b><small>National Council of Educational Research and Training</small></li><li><b>AISHE</b><small>All India Survey on Higher Education</small></li><li><b>NMC</b><small>National Medical Commission</small></li></ul></div></section>
 <section data-hm class="hm-support" aria-labelledby="support-title"><div class="hm-wrap"><div class="hm-support-head"><span class="hm-eyebrow">Your next step</span><h2 id="support-title">Make your next decision with confidence.</h2></div>
-<div class="hm-help"><a href="careers/guides.html"><span><strong>Career Planning Tools</strong><small>Plan after Class 10 or 12, compare options and work backwards from your next decision.</small></span><span class="hm-pill ghost">→</span></a><a href="./faq/"><span><strong>Student FAQ Hub</strong><small>Straightforward answers on streams, careers, courses, colleges, exams and applications.</small></span><span class="hm-pill ghost">→</span></a></div>
+<div class="hm-help"><a href="assessment/index.html"><span><strong>Not sure where to start?</strong><small>Use the career assessment to explore interests and preferences.</small></span><span class="hm-pill ghost">→</span></a>
+<a href="./study-abroad/"><span><strong>Could I study outside India?</strong><small>Explore destinations, scholarships, tests and costs.</small></span><span class="hm-pill ghost">→</span></a>
+<a href="careers/guides.html"><span><strong>Career Planning Tools</strong><small>Plan after Class 10 or 12, compare options and work backwards from your next decision.</small></span><span class="hm-pill ghost">→</span></a><a href="./faq/"><span><strong>Student FAQ Hub</strong><small>Straightforward answers on streams, careers, courses, colleges, exams and applications.</small></span><span class="hm-pill ghost">→</span></a></div>
 </div></section>
 
-<section data-hm class="hm-school-section"><div class="hm-wrap"><div class="hm-school"><div><span class="hm-eyebrow">For schools &amp; counsellors</span><h2>Bring career guidance into the classroom.</h2><p>Use student interests and saved options to start a conversation with a school counsellor.</p></div><a class="hm-pill gold" href="counselor-academy/index.html">Career Counselor Workspace <span class="ar">→</span></a></div></div></section>
+<section data-hm class="hm-school-section"><div class="hm-wrap"><div class="hm-school"><div><span class="hm-eyebrow">For schools &amp; counsellors</span><h2>Bring career guidance into the classroom.</h2><p>Use student interests and saved options to start a conversation with a school counsellor.</p></div><a class="hm-pill gold" href="./schools/">Try the school demo <span class="ar">→</span></a></div></div></section>
 </main>
-<footer class="scholyn-public-footer" id="footer" data-scholyn-public-shell="footer"><div class="scholyn-public-shell"><div class="scholyn-public-footer-grid"><div><h3>Scholyn</h3><p>Career and education guidance for students exploring what to study, where to study and how to move forward.</p></div><div><h4>Explore</h4><a href="./careers/">Careers</a><a href="./courses/">Courses</a><a href="./universities/">Colleges & universities</a></div><div><h4>Plan</h4><a href="./exams/">Entrance exams</a><a href="./study-abroad/">Study abroad</a><a href="./career-assessment/">Career assessment</a></div><div><h4>Account</h4><a data-session-dashboard hidden>Dashboard</a><a data-guest href="./auth/login.html">Sign in</a><a data-guest href="./auth/register-student.html">Create student account</a><a href="./faq/">Student FAQs</a></div></div><div class="scholyn-public-footer-bottom">© 2026 Scholyn. Verify current admission, fee, exam and regulatory details with the responsible official authority.</div></div></footer>
+<footer class="scholyn-public-footer" id="footer" data-scholyn-public-shell="footer"><div class="scholyn-public-shell"><div class="scholyn-public-footer-grid"><div><h3>Scholyn</h3><p>Career and education guidance for students exploring what to study, where to study and how to move forward.</p></div><div><h4>Explore</h4><a href="./careers/">Careers</a><a href="./courses/">Courses</a><a href="./universities/">Colleges & universities</a></div><div><h4>Plan</h4><a href="./exams/">Entrance exams</a><a href="./study-abroad/">Study abroad</a><a href="./career-assessment/">Career assessment</a><a href="counselor-academy/index.html">Career Counselor Workspace</a></div><div><h4>Account</h4><a data-session-dashboard hidden>Dashboard</a><a data-guest href="./auth/login.html">Sign in</a><a data-guest href="./auth/register-student.html">Create student account</a><a href="./faq/">Student FAQs</a></div></div><div class="scholyn-public-footer-bottom">© 2026 Scholyn. Verify current admission, fee, exam and regulatory details with the responsible official authority.</div></div></footer>
 <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="assets/js/firebase-config.js?v=007613517265"></script>
 <script type="module" src="assets/js/auth-persistence.js?v=d449fa78a53a"></script>
@@ -213,7 +208,8 @@
 <script src="assets/js/logout-persistence.js"></script>
 <script defer src="assets/js/home-session-ui.js?v=ff6abc712a9e"></script>
 <script src="assets/js/app-home.js?v=945df138ba7d"></script>
-<script src="assets/js/journey.js?v=659386e3d1bb"></script>
+<script src="assets/js/home-discovery.js?v=fdfae9730757"></script>
+<script src="assets/js/journey.js?v=69ea9da7c1a9"></script>
 <dialog id="preview-info" aria-labelledby="preview-title">
   <h2 id="preview-title">Continue on Scholyn</h2>
   <p>This preview keeps your account disconnected. Sign in on scholyn.in to use this feature.</p>

@@ -58,7 +58,7 @@
     tween = null,
     dwell;
   let watching = false;
-  const position = () => !watching ? 0 : Math.max(0, Math.min(last, (scrollY - start) / step));
+  const position = () => (!watching ? 0 : Math.max(0, Math.min(last, (scrollY - start) / step)));
   const scroll = (value) => scrollTo({ top: start + value * step, behavior: "instant" });
   function stop() {
     playing = false;
@@ -215,7 +215,7 @@
     clouds.style.opacity = ease((p - 6.04) / 0.15) * (1 - ease((p - 6.72) / 0.25));
     {
       runway.style.transform = `scaleX(${0.58 + boarding * 0.42})`;
-      lights.style.transform = `translateY(${(((Math.max(0, p - 5)) * 0.7) % 0.1) * 100}%)`;
+      lights.style.transform = `translateY(${((Math.max(0, p - 5) * 0.7) % 0.1) * 100}%)`;
       fly(p);
     }
     mist.style.opacity = 0.76 * ease((p - 0.33) / 0.15) * (1 - ease((p - 0.48) / 0.16));
