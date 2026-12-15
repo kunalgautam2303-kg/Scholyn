@@ -34,6 +34,9 @@ try {
     await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
     assert.equal(await page.locator('.hm-slide').count(),8);
     assert.equal(await page.locator('.hm-word-measure').count(),5);
+    assert.match(await page.locator('.hm-hero h1').evaluate(el=>getComputedStyle(el).fontFamily),/Inter/);
+    assert.equal(await page.locator('.hm').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 252)');
+    assert.equal(await page.locator('.hm-word-live').evaluate(el=>getComputedStyle(el).color),'rgb(33, 84, 191)');
     assert.equal(await page.locator('#next-steps .hm-next-item').count(),4);
     assert.equal(await page.locator('#trust, .hm-src').count(),0,'Removed homepage sections must not return');
     assert.equal(await page.getByText('How Scholyn builds trust',{exact:true}).count(),0);
