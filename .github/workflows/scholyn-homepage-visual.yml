@@ -9,7 +9,7 @@ permissions:
 jobs:
   homepage-animation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - name: Checkout development branch
         uses: actions/checkout@v4
@@ -32,10 +32,15 @@ jobs:
           exit 1
       - name: Run five browser QA rounds
         run: node tests/scholyn-homepage-visual.test.mjs
+      - name: Audit all tracked page styles and representative browser routes
+        if: always()
+        run: node tests/scholyn-site-theme.test.mjs
       - name: Upload screenshots and results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: scholyn-journey-visual-qa
-          path: artifacts/homepage/
+          path: |
+            artifacts/homepage/
+            artifacts/site-theme/
           if-no-files-found: warn
