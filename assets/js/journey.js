@@ -8,6 +8,10 @@ var IV="#FAF6EC",INK="#12131C",INK2="#1E2030",GOLD="#E2B14E",GOLD2="#C99A3B",SAN
 var cv=$("cv");
 if(!cv||!cv.getContext)return;
 var ctx=cv.getContext("2d"),W=0,H=0,dpr=1;
+var main=cv.closest(".hm");
+if(!ctx||!main||reduce||typeof IntersectionObserver!=="function")return;
+if(main.classList.contains("hm-animated"))return;
+main.classList.add("hm-animated");
 var hdr=document.querySelector(".scholyn-public-header"),topH=76;
 function setTop(){topH=hdr?hdr.offsetHeight:76;document.documentElement.style.setProperty("--hm-top",topH+"px")}
 setTop();
@@ -140,7 +144,7 @@ function frame(now){
 function kick(){if(!raf)raf=requestAnimationFrame(frame)}
 var ov={hero:$("ovHero"),B:$("ovB"),CL:$("ovCL"),CR:$("ovCR"),D:$("ovD"),E:$("ovE"),cue:$("cue")};
 function bump(p,a,b,f){f=f||.03;return Math.min(seg(p,a,a+f),1-seg(p,b-f,b))}
-function show(el,o,tf){el.style.opacity=o;el.style.transform=tf||"";el.classList.toggle("on",o>.6)}
+function show(el,o,tf){el.style.opacity=o;el.style.transform=tf||"";el.classList.toggle("on",o>.6);el.inert=o<=.6}
 var MS=[["Class 9–10","Choose your stream with confidence","What Science, Commerce and Arts each lead to, explained simply.","Read the stream guide","#3B3FA8","careers/guides.html"],["Class 11–12","Plan your entrance exams early","JEE, NEET, CUET, CLAT and more, matched to the careers you like.","Explore exams","#0F7B63","/exams/"],["After Class 12","Pick the course that fits you","Eligibility, duration and where each course can take you.","Explore courses","#B8325A","/courses/"],["College","Shortlist colleges with confidence","Programmes, fees and admissions, checked at the source.","Explore colleges","#2D6FB5","/universities/"]];
 var lastMi=-1,mob=function(){return innerWidth<=960};
 function overlays(p){
@@ -156,12 +160,13 @@ function overlays(p){
 }
 var words=["career","course","college","exam","country"],wi=0,sw=$("sw"),chars="!<>-_/[]{}=+*^?#",mctx=document.createElement("canvas").getContext("2d");
 function mw(w){mctx.font="italic 300 100px Fraunces,serif";return mctx.measureText(w).width/100+.04}
-function paint(a){sw.innerHTML=a.map(function(x){return "<span style='opacity:"+(x.d?.4:1)+"'>"+x.c+"</span>"}).join("")}
+function paint(a){sw.replaceChildren(...a.map(function(x){var span=document.createElement("span");span.style.opacity=x.d?".4":"1";span.textContent=x.c;return span}))}
 function fit(){sw.style.width=mw(words[wi])+"em"}
 paint(words[0].split("").map(function(c){return{c:c,d:0}}));fit();
 function scramble(){var from=words[wi];wi=(wi+1)%words.length;var to=words[wi];fit();var len=Math.max(from.length,to.length),q=[],f=0;for(var i=0;i<len;i++){var s=Math.floor(Math.random()*24);q.push({f:from[i]||"",t:to[i]||"",s:s,e:s+8+Math.floor(Math.random()*24),c:""})}
  (function step(){var done=0,out=[];q.forEach(function(it){if(f>=it.e){done++;if(it.t)out.push({c:it.t,d:0})}else if(f>=it.s){if(!it.c||Math.random()<.28)it.c=chars[Math.floor(Math.random()*chars.length)];out.push({c:it.c,d:1})}else if(it.f)out.push({c:it.f,d:0})});paint(out);if(done===len)setTimeout(scramble,2000);else{f++;requestAnimationFrame(step)}})()}
 if(!reduce)setTimeout(scramble,2000);
+main.classList.add("hm-motion");
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".hm-rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*.08+"s";io.observe(el)});
 var counted=false,so=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!counted){counted=true;var t0=performance.now();var nums=[].slice.call(document.querySelectorAll("[data-n]"));(function tick(n){var t=cl((n-t0)/1600),e=1-Math.pow(1-t,3);nums.forEach(function(b){b.textContent=Math.round(b.dataset.n*e)+b.dataset.s});if(t<1)requestAnimationFrame(tick)})(t0)}},{threshold:.4});so.observe($("stats"));
