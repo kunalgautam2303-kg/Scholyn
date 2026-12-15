@@ -2,7 +2,7 @@ name: Scholyn homepage five-round visual QA
 on:
   push:
     branches:
-      - improve/homepage-quality
+      - development
   workflow_dispatch:
 permissions:
   contents: read
