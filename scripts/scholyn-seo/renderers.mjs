@@ -86,6 +86,12 @@ export function renderEntityPage(type, entity, allCollections) {
         <header>
           <p class="seo-muted">${type === 'careers' ? 'Career profile' : escapeHtml(toDisplayTitle(type)) + ' Guide'}</p>
           <h1>${escapeHtml(title)}</h1>
+          <nav class="route-actions" aria-label="Planning tools">
+            <a href="/discover/">Search all libraries</a>
+            <a href="/pathways/">Check subjects</a>
+            <a href="/pathways/#compare">Compare costs</a>
+            <a href="/schools/">For schools</a>
+          </nav>
           ${lastReviewed ? `<p class="seo-muted">${reviewLabel}: <time datetime="${escapeHtml(lastReviewed)}">${escapeHtml(lastReviewed)}</time></p>` : institutionPage ? '<p class="seo-muted">Basic public profile</p>' : ''}
         </header>
         ${body}

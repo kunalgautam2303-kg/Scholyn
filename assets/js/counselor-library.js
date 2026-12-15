@@ -27,6 +27,7 @@ async function initCounselorLibrary() {
         </article>
     `).join("");
 
+    if (/^#module-[IVX]+$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     refsHost.innerHTML = (links.sections || []).map(section => `
         <div class="reference-box">
             <h3>${escapeHtml(section.title)}</h3>

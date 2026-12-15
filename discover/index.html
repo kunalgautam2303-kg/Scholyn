@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Explore your options | Scholyn</title>
+    <meta
+      name="description"
+      content="Try a subject, a career or a city. Start with “architecture” to see the route from school subjects to an entrance exam."
+    />
+    <link rel="icon" href="../assets/images/logo.png" />
+    <link rel="stylesheet" href="../assets/css/scholyn-luxe.css" />
+    <link rel="stylesheet" href="../assets/css/guidance.css" />
+    <script defer src="../assets/js/discover.js"></script>
+  </head>
+  <body class="guidance">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="../"
+          ><img src="../assets/images/logo.png" width="36" height="36" alt="" />Scholyn</a
+        >
+        <a href="../discover/">Explore</a><a href="../pathways/">Plan</a><a href="../schools/">For schools</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <small>Six libraries · one search</small>
+        <h1>Explore your options</h1>
+        <p>
+          Try a subject, a career or a city. Start with “architecture” to see the route from school subjects
+          to an entrance exam.
+        </p>
+      </div>
+      <noscript
+        >Interactive tools need JavaScript. <a href="../careers/">Browse careers</a> or
+        <a href="../counselor-library/">read the counsellor library</a>.</noscript
+      >
+
+      <form id="search" role="search">
+        <label for="query">Search the libraries</label>
+        <div class="row">
+          <input
+            id="query"
+            name="q"
+            type="search"
+            maxlength="100"
+            placeholder="Career, course, exam or institution"
+          /><button>Search</button>
+        </div>
+        <details id="filters" open>
+          <summary>Filter by library</summary>
+          <div class="row" id="choices"></div>
+        </details>
+      </form>
+      <p role="status" id="status">Loading libraries…</p>
+      <div id="list"></div>
+      <button id="more" hidden>Show more</button>
+      <article id="guide" hidden tabindex="-1"></article>
+    </main>
+    <footer>
+      <nav aria-label="More options">
+        <a href="../">Home</a><a href="../study-abroad/">Study abroad</a><a href="../faq/">FAQs</a
+        ><a href="../counselor-library/">Counsellor guides</a>
+      </nav>
+      <p>Scholyn · Preview · Check current requirements with the institution before applying.</p>
+    </footer>
+  </body>
+</html>

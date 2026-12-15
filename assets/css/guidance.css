@@ -1,0 +1,356 @@
+* {
+  box-sizing: border-box;
+}
+body.guidance {
+  margin: 0;
+  font:
+    1rem/1.6 Inter,
+    system-ui,
+    sans-serif;
+  background: var(--lx-ivory);
+  color: var(--lx-ink);
+  overflow-wrap: anywhere;
+}
+.guidance [hidden] {
+  display: none !important;
+}
+.guidance :is(main, footer, header nav) {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+.guidance header {
+  border-bottom: 1px solid var(--lx-line);
+  background: #fffcf5;
+}
+.guidance nav,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.guidance nav {
+  padding: 15px 0;
+  gap: clamp(14px, 3vw, 44px);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.guidance .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    500 1.68rem Fraunces,
+    Georgia,
+    serif;
+  margin-right: auto;
+  color: var(--lx-ink);
+}
+.guidance a {
+  color: #75500e;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+.guidance nav a {
+  text-decoration: none;
+  color: inherit;
+}
+.guidance a:hover {
+  text-decoration: underline;
+}
+.guidance :focus-visible {
+  outline: 3px solid #804d00;
+  outline-offset: 3px;
+}
+.skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.intro {
+  padding: clamp(40px, 6vw, 85px) 0 30px;
+  background: url(../images/journey/campus.svg) right bottom / 24% auto no-repeat;
+}
+.intro > * {
+  max-width: 72%;
+}
+.guidance small,
+.tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #79510c;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance :is(h1, h2, h3) {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 12px 0;
+}
+.guidance h1 {
+  font-size: clamp(2.55rem, 5.4vw, 5rem);
+}
+.guidance h2 {
+  font-size: clamp(1.85rem, 3.3vw, 3.2rem);
+}
+.guidance h3 {
+  font-size: clamp(1.4rem, 2vw, 1.95rem);
+}
+.guidance p {
+  margin: 10px 0 18px;
+  color: #454458;
+  max-width: 70ch;
+}
+.intro p {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+.guidance section,
+.guidance article,
+.panel,
+#search {
+  border: 1px solid #e5d9c5;
+  background: #fffdf8;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 24px;
+  margin: 18px 0 30px;
+  scroll-margin-top: 20px;
+}
+.guidance :is(input, select, button, .action) {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #9e927a;
+  border-radius: 12px;
+  font: inherit;
+  padding: 10px 14px;
+  color: inherit;
+  background: white;
+}
+.guidance :is(button, .action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #d6bb87;
+  background: #fff9ed;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 28px;
+  line-height: 1.22;
+}
+.guidance :is(button:hover, .action:hover, [aria-pressed="true"]) {
+  background: #15182f;
+  color: white;
+  text-decoration: none;
+}
+.guidance :is(.gold, #search button[type="submit"], .action) {
+  background: linear-gradient(160deg, #ffd972, #f3b02e);
+  border-color: transparent;
+  color: #15182f;
+}
+.guidance label,
+.guidance summary,
+.guidance legend {
+  font-weight: 600;
+  display: block;
+  margin: 10px 0 6px;
+}
+.guidance summary {
+  cursor: pointer;
+  display: list-item;
+}
+.guidance fieldset {
+  border: none;
+  padding: 0;
+  margin: 18px 0;
+  min-width: 0;
+}
+.guidance label :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.guidance input:is([type="checkbox"], [type="radio"]) {
+  display: inline;
+  width: 20px;
+  min-height: 20px;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+  accent-color: #704408;
+}
+.guidance :is(.columns, .results, .metrics) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+}
+.guidance .columns > * {
+  min-width: 0;
+}
+.results {
+  margin: 16px 0 42px;
+}
+.results a,
+.metric,
+.choice {
+  background: #fffdf8;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #dfd4c0;
+}
+.results a {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  font:
+    500 1.35rem/1.25 Fraunces,
+    Georgia,
+    serif;
+  color: #15182f;
+  gap: 10px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.results a:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lx-shadow-2);
+}
+.results span,
+.helper {
+  font:
+    400 0.9rem/1.55 Inter,
+    sans-serif;
+  color: #575468;
+}
+.results small {
+  font-family: Inter, sans-serif;
+}
+#query {
+  flex: 1;
+  width: 100%;
+}
+#choices {
+  gap: 6px;
+}
+#choices button {
+  font-size: 0.88rem;
+}
+#guide p {
+  max-width: 78ch;
+}
+#guide h2 {
+  margin-top: 34px;
+  font-size: 1.7rem;
+}
+.guidance .notice {
+  border-left: 4px solid #ce9732;
+  background: #fbefd6;
+  border-radius: 0 14px 14px 0;
+  padding: 15px 20px;
+  margin-block: 18px;
+}
+.metric strong {
+  display: block;
+  font:
+    500 2.3rem Fraunces,
+    Georgia,
+    serif;
+}
+.guidance .actions {
+  margin-top: 22px;
+}
+.guidance footer {
+  border-top: 1px solid #ddd1bc;
+  margin: 60px auto 25px;
+  font-size: 0.9rem;
+}
+.guidance hr {
+  border: 0;
+  border-top: 1px solid #e5d9c5;
+  margin: 24px 0;
+}
+@media (max-width: 680px) {
+  .intro {
+    background: none;
+    padding: 36px 0 8px;
+  }
+  .intro > * {
+    max-width: 100%;
+  }
+  .guidance header nav {
+    gap: 12px;
+    font-size: 0.82rem;
+  }
+  .guidance .brand {
+    font-size: 1.25rem;
+    gap: 4px;
+  }
+  .brand img {
+    width: 25px;
+    height: auto;
+  }
+  #query {
+    padding: 10px;
+    width: 10em;
+  }
+  .row {
+    gap: 8px;
+  }
+}
+@media (max-width: 375px) {
+  .brand img {
+    display: none;
+  }
+  .guidance header nav {
+    font-size: 0.77rem;
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle {
+    from {
+      opacity: 0.4;
+      transform: translateY(14px);
+    }
+  }
+  .intro h1,
+  .results a,
+  .metric {
+    animation: settle 0.42s ease-out backwards;
+  }
+  :is(.results a, .metric):nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  :is(.results a, .metric):nth-child(3) {
+    animation-delay: 0.12s;
+  }
+}
+@media print {
+  body.guidance {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  .guidance :is(header, footer, button, .skip, nav, main > *:not(.printable)) {
+    display: none !important;
+  }
+  .guidance .printable {
+    display: block !important;
+    border: 0;
+    padding: 0;
+  }
+  .guidance main {
+    width: 100%;
+  }
+  .guidance .printable > * {
+    break-inside: avoid;
+  }
+}

@@ -208,3 +208,13 @@ body .section-title span,body .hero-badge,body .psy-badge,body .badge{border-rad
 .course-evidence-gaps summary{cursor:pointer;font-weight:600}.course-evidence-gaps li{line-height:1.7;margin-block:8px}
 @media(max-width:1000px){.course-library-toolbar{grid-template-columns:1fr 1fr}.course-library-page .seo-list-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){.course-library-toolbar{grid-template-columns:1fr}.course-library-page .seo-list-grid{grid-template-columns:1fr!important}.course-library-tools{padding:18px}.course-quick-facts{gap:16px}.course-library-page>header h1,.course-guide-page h1{font-size:28px!important}}
+
+/* Shared planning actions on generated career, course and exam guides. */
+.seo-page .route-actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.seo-page .route-actions a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #ccb482;background:#fffcf4;color:#51360c;padding:8px 16px;border-radius:26px;font:600 .9rem/1.35 Inter,system-ui,sans-serif;text-decoration:none}
+.seo-page .route-actions a:is(:hover,:focus-visible){background:#ffce63;color:#11142d}
+body .seo-page .seo-direct{border-left:4px solid #d4a13d;background:#fff9e9;color:#11142d}
+body .seo-page .seo-grid{grid-template-columns:minmax(0,1fr) minmax(240px,28%);overflow-wrap:anywhere}
+body .seo-page .seo-grid>*{min-width:0}
+@media(max-width:860px){body .seo-page .seo-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.scholyn-public-header,.scholyn-public-footer,.route-actions,.seo-grid aside{display:none!important}body .seo-page .seo-grid{display:block}}

@@ -76,6 +76,9 @@ function polishPage(input, page) {
   if (['courses/index.html', 'exams/index.html'].includes(page.outputFile)) {
     html = html.replace(/(href|src)="\/(?!\/)/g, '$1="../');
   }
+  if (page.kind === 'entity' && !html.includes('scholyn-luxe.css')) {
+    html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/css/scholyn-luxe.css">\n</head>');
+  }
   return html;
 }
 
