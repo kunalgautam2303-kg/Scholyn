@@ -27,7 +27,13 @@
 <link rel="stylesheet" href="assets/css/scholyn-luxe.css?v=d0dbfa01c126">
 <link rel="stylesheet" href="assets/css/home-luxe.css?v=e227536a46e5">
 
-</head>
+<style>
+.hm-hero .hm-rotating{display:inline-grid;vertical-align:baseline;text-align:left;white-space:nowrap}
+.hm-rotating span{grid-area:1/1;opacity:0;animation:hm-word-cycle 12.5s infinite;animation-delay:calc(var(--word-index,0)*2.5s)}
+.hm-rotating span:nth-child(2){--word-index:1}.hm-rotating span:nth-child(3){--word-index:2}.hm-rotating span:nth-child(4){--word-index:3}.hm-rotating span:nth-child(5){--word-index:4}
+@keyframes hm-word-cycle{0%,16%{opacity:1;transform:translateY(0)}19%{opacity:0;transform:translateY(-.15em)}20%,96%{opacity:0;transform:translateY(.15em)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hm-rotating span{animation:none;opacity:0}.hm-rotating span:first-child{opacity:1}}
+</style></head>
 <body data-auth-gate="home">
 <a class="hm-skip" href="#questions">Skip to exploration tools</a>
 <header class="scholyn-public-header" data-scholyn-public-shell="header"><div class="scholyn-public-shell scholyn-public-nav"><a class="scholyn-public-brand" href="./" aria-current="page"><img src="assets/images/logo.png" alt="" width="44" height="44"><strong>Scholyn</strong><small>Career and<br>education guidance</small></a><nav class="scholyn-public-links" aria-label="Primary navigation"><a href="./careers/">Careers</a><a href="./courses/">Courses</a><a href="./universities/">Colleges</a><a href="./exams/">Exams</a><a href="./study-abroad/">Study Abroad</a><a href="./faq/">FAQs</a><a href="./auth/login.html" class="scholyn-public-signin"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#ffc748" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="6" r="4"/><path d="M2 18q0-6 8-6t8 6Z"/></svg>Sign In</a>
@@ -80,7 +86,7 @@
   </div>
   <div class="hm-slide hm-hero">
     <span class="hm-eyebrow">For students figuring out what comes next</span>
-    <h1>Shape Your Educational<br> Journey with <em>Clarity<svg viewBox="0 0 200 20" aria-hidden="true"><path d="M0 19Q85-9 199 10Q87 0 0 19" fill="#d59a22"/></svg></em></h1>
+    <h1 aria-label="Let's find you the right career, course, college, exam or country">Let's find you<br> the right <em class="hm-rotating" aria-hidden="true"><span>career</span><span>course</span><span>college</span><span>exam</span><span>country</span></em></h1>
     <p>Careers, courses, colleges and entrance exams, all on one map.<br> Start anywhere, even if you have no idea where you’re going yet.</p>
     <div class="hm-actions">
       <a class="hm-pill gold" href="#questions">Explore Your Options <span class="ar" aria-hidden="true">→</span></a>
