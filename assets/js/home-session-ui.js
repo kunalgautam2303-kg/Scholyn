@@ -3,6 +3,7 @@
 (() => {
   function applyHomeSession(session) {
     const signedIn = Boolean(session?.uid && session?.role);
+    document.querySelectorAll("header .scholyn-public-signin").forEach(link => { link.hidden = signedIn; });
     document.querySelectorAll("[data-scholyn-logout]").forEach(button => {
       button.hidden = !signedIn;
     });
