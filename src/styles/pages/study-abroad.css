@@ -1,11 +1,11 @@
 /* Scholyn Study Abroad Library */
 
 :root {
-  --sa-ink: #0f172a;
+  --sa-ink: #10244a;
   --sa-muted: #475569;
-  --sa-soft: #f6f8fc;
+  --sa-soft: #f3f7fc;
   --sa-line: #dbe5f2;
-  --sa-blue: #2457e6;
+  --sa-blue: #2154bf;
   --sa-green: #047857;
   --sa-amber: #b45309;
   --sa-cyan: #0369a1;
@@ -77,7 +77,7 @@ body.study-abroad-page {
   min-height: 36px;
   padding: 0 12px;
   border-radius: 999px;
-  color: #334155;
+  color: #344663;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -85,7 +85,7 @@ body.study-abroad-page {
 
 .sa-links a:hover,
 .sa-links a.active {
-  background: #eaf1ff;
+  background: #e5efff;
   color: var(--sa-blue);
 }
 
@@ -94,7 +94,7 @@ body.study-abroad-page {
   overflow: hidden;
   border-bottom: 1px solid var(--sa-line);
   background:
-    linear-gradient(135deg, rgba(36, 87, 230, 0.10), rgba(4, 120, 87, 0.08)),
+    linear-gradient(135deg, rgba(33,84,191, 0.10), rgba(4, 120, 87, 0.08)),
     #ffffff;
 }
 
@@ -114,7 +114,7 @@ body.study-abroad-page {
   max-width: 100%;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #eaf1ff;
+  background: #e5efff;
   color: var(--sa-blue);
   font-size: 11px;
   font-weight: 800;
@@ -230,7 +230,7 @@ body.study-abroad-page {
   border: 1px solid #e5edf8;
   border-radius: 8px;
   background: #f8fbff;
-  color: #334155;
+  color: #344663;
   font-size: 13px;
   font-weight: 700;
 }
@@ -242,7 +242,7 @@ body.study-abroad-page {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #eaf1ff;
+  background: #e5efff;
   color: var(--sa-blue);
 }
 
@@ -292,7 +292,7 @@ body.study-abroad-page {
 
 .sa-band {
   padding: 26px 0;
-  background: #0f172a;
+  background: #10244a;
   color: #ffffff;
 }
 
@@ -373,7 +373,7 @@ body.study-abroad-page {
 
 .sa-country-link-grid a:hover {
   border-color: #bfcef4;
-  background: #eaf1ff;
+  background: #e5efff;
 }
 
 .sa-country-link-grid strong {
@@ -429,7 +429,7 @@ body.study-abroad-page {
 
 .sa-card-meta,
 .sa-result-meta {
-  color: #334155;
+  color: #344663;
   font-size: 13px;
   font-weight: 800;
   line-height: 1.5;
@@ -471,7 +471,7 @@ body.study-abroad-page {
 }
 
 .sa-tag.sa-blue {
-  background: #eaf1ff;
+  background: #e5efff;
   color: var(--sa-blue);
 }
 
@@ -496,7 +496,7 @@ body.study-abroad-page {
   border: 1px solid var(--sa-line);
   border-radius: 999px;
   background: #ffffff;
-  color: #334155;
+  color: #344663;
   cursor: pointer;
   font: inherit;
   font-size: 13px;
@@ -511,7 +511,7 @@ body.study-abroad-page {
 .sa-chip:hover,
 .sa-chip.active {
   border-color: #bfcef4;
-  background: #eaf1ff;
+  background: #e5efff;
   color: var(--sa-blue);
 }
 
@@ -625,7 +625,7 @@ body.study-abroad-page {
 }
 
 .sa-facts dt {
-  color: #64748b;
+  color: #526581;
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
@@ -649,7 +649,7 @@ body.study-abroad-page {
   min-height: 28px;
   padding: 0 10px;
   border-radius: 999px;
-  background: #eaf1ff;
+  background: #e5efff;
   color: var(--sa-blue);
   font-size: 12px;
   font-weight: 800;
@@ -675,7 +675,7 @@ body.study-abroad-page {
 }
 
 .sa-city-facts dt {
-  color: #64748b;
+  color: #526581;
   font-size: 11px;
   font-weight: 900;
   text-transform: uppercase;
@@ -683,7 +683,7 @@ body.study-abroad-page {
 
 .sa-city-facts dd {
   margin: 0;
-  color: #334155;
+  color: #344663;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.55;
