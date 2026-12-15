@@ -35,6 +35,8 @@ try {
     assert.equal(await page.locator('.hm-slide').count(),8);
     assert.equal(await page.locator('.hm-word-measure').count(),5);
     assert.equal(await page.locator('#next-steps .hm-next-item').count(),4);
+    assert.equal(await page.locator('#trust, .hm-src').count(),0,'Removed homepage sections must not return');
+    assert.equal(await page.getByText('How Scholyn builds trust',{exact:true}).count(),0);
     assert.deepEqual(await page.locator('#next-steps .hm-next-item').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['assessment/index.html','./study-abroad/','careers/guides.html','./faq/']);
     assert.equal(await page.locator('.hm-next-intro').evaluate(el=>getComputedStyle(el).position),'sticky');
     assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
