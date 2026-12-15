@@ -20,7 +20,7 @@ body.guidance {
 }
 .guidance header {
   border-bottom: 1px solid var(--lx-line);
-  background: #fffcf5;
+  background: #f3f7fc;
 }
 .guidance nav,
 .row,
@@ -48,7 +48,7 @@ body.guidance {
   color: var(--lx-ink);
 }
 .guidance a {
-  color: #75500e;
+  color: #2154bf;
   text-underline-offset: 4px;
   font-weight: 600;
 }
@@ -60,7 +60,7 @@ body.guidance {
   text-decoration: underline;
 }
 .guidance :focus-visible {
-  outline: 3px solid #804d00;
+  outline: 3px solid #184398;
   outline-offset: 3px;
 }
 .skip:not(:focus) {
@@ -81,12 +81,12 @@ body.guidance {
 .tag {
   font-size: 0.76rem;
   font-weight: 700;
-  color: #79510c;
+  color: #2154bf;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 .guidance :is(h1, h2, h3) {
-  font-family: Fraunces, Georgia, serif;
+  font-family:var(--font-family, Inter, system-ui, sans-serif);
   font-weight: 450;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -104,7 +104,7 @@ body.guidance {
 }
 .guidance p {
   margin: 10px 0 18px;
-  color: #454458;
+  color: #344663;
   max-width: 70ch;
 }
 .intro p {
@@ -114,8 +114,8 @@ body.guidance {
 .guidance article,
 .panel,
 #search {
-  border: 1px solid #e5d9c5;
-  background: #fffdf8;
+  border: 1px solid #d7e3f2;
+  background: #ffffff;
   padding: clamp(18px, 3vw, 36px);
   border-radius: 24px;
   margin: 18px 0 30px;
@@ -125,7 +125,7 @@ body.guidance {
   max-width: 100%;
   min-width: 0;
   min-height: 46px;
-  border: 1px solid #9e927a;
+  border: 1px solid #526581;
   border-radius: 12px;
   font: inherit;
   padding: 10px 14px;
@@ -138,22 +138,22 @@ body.guidance {
   justify-content: center;
   text-align: center;
   text-decoration: none;
-  border: 1px solid #d6bb87;
-  background: #fff9ed;
+  border: 1px solid #b4c9ea;
+  background: #edf4ff;
   cursor: pointer;
   font-weight: 600;
   border-radius: 28px;
   line-height: 1.22;
 }
 .guidance :is(button:hover, .action:hover, [aria-pressed="true"]) {
-  background: #15182f;
+  background: #10244a;
   color: white;
   text-decoration: none;
 }
 .guidance :is(.gold, #search button[type="submit"], .action) {
-  background: linear-gradient(160deg, #ffd972, #f3b02e);
+  background: linear-gradient(160deg, #d4e5ff, #a9caff);
   border-color: transparent;
-  color: #15182f;
+  color: #10244a;
 }
 .guidance label,
 .guidance summary,
@@ -184,7 +184,7 @@ body.guidance {
   min-height: 20px;
   margin: 0 8px 0 0;
   vertical-align: middle;
-  accent-color: #704408;
+  accent-color: #184398;
 }
 .guidance :is(.columns, .results, .metrics) {
   display: grid;
@@ -200,10 +200,10 @@ body.guidance {
 .results a,
 .metric,
 .choice {
-  background: #fffdf8;
+  background: #ffffff;
   padding: 22px;
   border-radius: 18px;
-  border: 1px solid #dfd4c0;
+  border: 1px solid #d7e3f2;
 }
 .results a {
   display: flex;
@@ -213,7 +213,7 @@ body.guidance {
     500 1.35rem/1.25 Fraunces,
     Georgia,
     serif;
-  color: #15182f;
+  color: #10244a;
   gap: 10px;
   transition:
     transform 0.25s,
@@ -228,7 +228,7 @@ body.guidance {
   font:
     400 0.9rem/1.55 Inter,
     sans-serif;
-  color: #575468;
+  color: #526581;
 }
 .results small {
   font-family: Inter, sans-serif;
@@ -251,8 +251,8 @@ body.guidance {
   font-size: 1.7rem;
 }
 .guidance .notice {
-  border-left: 4px solid #ce9732;
-  background: #fbefd6;
+  border-left: 4px solid #356de8;
+  background: #e5efff;
   border-radius: 0 14px 14px 0;
   padding: 15px 20px;
   margin-block: 18px;
@@ -274,7 +274,7 @@ body.guidance {
 }
 .guidance hr {
   border: 0;
-  border-top: 1px solid #e5d9c5;
+  border-top: 1px solid #d7e3f2;
   margin: 24px 0;
 }
 @media (max-width: 680px) {
@@ -354,3 +354,5 @@ body.guidance {
     break-inside: avoid;
   }
 }
+
+.guidance :is(h1,h2,h3){font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;font-variation-settings:normal;}
