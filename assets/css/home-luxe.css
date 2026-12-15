@@ -1975,3 +1975,20 @@ body[data-auth-gate="home"] [hidden] {
     display: none;
   }
 }
+
+/* Editorial typography: stable glyph shapes and unclipped rotating baseline. */
+.hm h1,.hm h2,.hm h3,.hm .hm-slide h1,.hm .hm-slide h2 {
+  font-optical-sizing: auto;
+  font-variation-settings: normal;
+  font-kerning: normal;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+.hm .hm-hero h1 .hm-rotating {
+  line-height: inherit;
+  padding-inline: .035em;
+  overflow: visible;
+  font-variation-settings: normal;
+  letter-spacing: inherit;
+}
+.hm .hm-hero h1 .hm-rotating span { line-height: inherit; }
