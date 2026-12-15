@@ -1,0 +1,114 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const BASE = process.env.SCHOLYN_TEST_URL || 'http://127.0.0.1:4173/';
+const OUT = process.env.SCHOLYN_SCREENSHOTS || 'artifacts/homepage';
+fs.mkdirSync(OUT, {recursive:true});
+const browser = await chromium.launch({headless:true, args:['--no-sandbox']});
+const results=[];
+let failed=0;
+const check = async (name, run) => {
+  try { await run(); console.log('PASS', name); results.push({name,status:'pass'}); }
+  catch (e) { failed++; console.error('FAIL', name, e.stack||String(e)); results.push({name,status:'fail',message:String(e)}); }
+};
+const scene = async (page,p,wait=1100) => {
+  await page.evaluate((p)=>{
+    const r=document.querySelector('.hm-journey');
+    const s=Number.parseFloat(r.style.getPropertyValue('--distance'))/7;
+    const start=r.offsetTop - document.querySelector('.scholyn-public-header').offsetHeight;
+    window.scrollTo({top:start+p*s,behavior:'instant'});
+  },p);
+  await page.waitForTimeout(wait);
+};
+const value = (page, selector, property='opacity') =>
+  page.locator(selector).evaluate((el,property)=>getComputedStyle(el)[property],property);
+const stage = async (page,n) =>
+  page.locator('.hm-slide').evaluateAll((els)=>els.findIndex(el=>!el.inert));
+try {
+  await check('Round 1: source markup, scene order and navigation',async()=>{
+    const page=await browser.newPage({viewport:{width:1440,height:900}});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.querySelector('.hm-journey')?.dataset.ready==='true');
+    assert.equal(await page.locator('.hm-slide').count(),8);
+    assert.equal(await page.locator('.hm-rotating span').count(),5);
+    assert.match(await page.locator('h1').innerText(),/Let's find you/);
+    assert.equal(await page.locator('#watch').count(),1);
+    assert.equal(await page.locator('.stops button').count(),4);
+    assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),true);
+    await page.close();
+  });
+  await check('Round 2: assets, text rotation and reduced motion',async()=>{
+    const page=await browser.newPage({viewport:{width:1366,height:768}});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.waitForTimeout(650);
+    const unloaded=await page.locator('.hm-art img').evaluateAll(a=>a.filter(x=>!x.complete || x.naturalWidth===0).map(x=>x.getAttribute('src')));
+    assert.deepEqual(unloaded,[]);
+    const anim=await page.locator('.hm-rotating span').first().evaluate(el=>getComputedStyle(el).animationName);
+    assert.notEqual(anim,'none');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator('.hm-rotating span').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+    assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),false);
+    await page.close();
+  });
+  await check('Round 3: desktop bus, road and checkpoint progression',async()=>{
+    const page=await browser.newPage({viewport:{width:1440,height:900}});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.waitForTimeout(1800);
+    for(const [p,name] of [[0,'hero'],[1,'bend'],[2,'stream'],[3,'exam'],[4,'course'],[5,'college']]){
+      await scene(page,p,1400);
+      await page.screenshot({path:path.join(OUT,'desktop-'+name+'.png')});
+      assert.equal(await stage(page),p===0?0:p===1?1:p);
+    }
+    assert.equal(await page.locator('.stops').isHidden(),false);
+    await page.close();
+  });
+  await check('Round 4: airplane, clouds, graduation and reverse scrolling',async()=>{
+    const page=await browser.newPage({viewport:{width:1440,height:900}});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.waitForTimeout(1300);
+    for(const [p,name] of [[5.7,'takeoff'],[6.18,'plane'],[6.48,'clouds'],[6.9,'graduate'],[7,'finish']]){
+      await scene(page,p,1800);
+      await page.screenshot({path:path.join(OUT,'desktop-'+name+'.png')});
+    }
+    assert.equal(await stage(page),7);
+    assert.ok(Number(await value(page,'.graduate'))>0.85,'graduate should be visible');
+    assert.ok(Number(await value(page,'.cloud-pass'))<0.08,'cloud pass should clear at the end');
+    await scene(page,3,3600);
+    assert.equal(await stage(page),3,'reverse scrolling must return to exams');
+    await page.screenshot({path:path.join(OUT,'desktop-reverse.png')});
+    await page.close();
+  });
+  await check('Round 5: mobile and tablet responsiveness and control interaction',async()=>{
+    for(const [label,width,height] of [['mobile',390,844],['tablet',820,1024]]){
+      const page=await browser.newPage({viewport:{width,height},isMobile:label==='mobile',deviceScaleFactor:1,hasTouch:label==='mobile'});
+      await page.goto(BASE,{waitUntil:'domcontentloaded'});
+      await page.waitForTimeout(1600);
+      assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),true);
+      await page.screenshot({path:path.join(OUT,label+'-hero.png')});
+      await scene(page,3,2900);
+      assert.equal(await stage(page),3);
+      await page.screenshot({path:path.join(OUT,label+'-exam.png')});
+      await scene(page,7,4500);
+      assert.equal(await stage(page),7);
+      assert.ok(Number(await value(page,'.graduate'))>0.85);
+      await page.screenshot({path:path.join(OUT,label+'-graduate.png')});
+      await page.close();
+    }
+    const page=await browser.newPage({viewport:{width:1366,height:850}});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.locator('#watch').click();
+    await page.waitForTimeout(800);
+    assert.equal(await page.locator('#play').innerText(),'Pause');
+    await page.locator('#play').click();
+    assert.notEqual(await page.locator('#play').innerText(),'Pause');
+    await page.close();
+  });
+}finally{
+  fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify({failed,results},null,2));
+  await browser.close();
+}
+console.log('VISUAL_QA_RESULTS',JSON.stringify({failed,results}));
+if(failed)process.exitCode=1;
