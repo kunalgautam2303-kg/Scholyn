@@ -60,10 +60,10 @@ function renderShell(root, role, session, profile) {
         <nav class="role-nav">${nav(role)}</nav>
         <button class="role-logout" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</button>
       </aside>
-      <main class="role-main">
+      <div class="role-main">
         <header class="role-topbar"><div><h1>${title(role)}</h1><p>${subtitle(role, profile)}</p></div><div class="role-user"><div class="role-avatar">${initials(profile.displayName || session.displayName || profile.name || profile.schoolName)}</div><div><strong>${esc(profile.displayName || session.displayName || profile.name || profile.schoolName || "Scholyn User")}</strong><p>${esc(session.email || profile.email || "")}</p></div></div></header>
-        <section class="role-content">${renderByRole(role, session, profile)}</section>
-      </main>
+        <section class="role-content">${planningLinks(role)}${renderByRole(role, session, profile)}</section>
+      </div>
     </div>`;
 
   document.getElementById("logoutBtn")?.addEventListener("click", async () => {
@@ -72,6 +72,15 @@ function renderShell(root, role, session, profile) {
     location.href = "../auth/login.html";
   });
   bindCopy();
+}
+
+function planningLinks(role) {
+  const links = {
+    student: [["discover/", "Explore options"], ["pathways/", "Check my subjects"], ["pathways/#compare", "Compare costs and print"]],
+    counselor: [["counselor-library/", "Session guides"], ["pathways/", "Check a route"], ["pathways/#brief", "English / हिन्दी brief"]],
+    school: [["schools/#report", "Sample report"], ["schools/#pilot", "Pilot worksheet"], ["counselor-library/", "Staff learning"]]
+  };
+  return `<nav class="role-planning" aria-label="Public planning tools">${(links[role] || []).map(([path, title]) => `<a href="../${path}">${title}</a>`).join("")}</nav>`;
 }
 
 function renderByRole(role, session, profile) {
@@ -216,6 +225,7 @@ function renderMembershipManager(root, memberships, profile, backend) {
 
   root.innerHTML = `
     <h2>Student & Counselor Approvals</h2>
+    <p class="role-counts">${pending.length} awaiting review · ${active.length} active · ${historical.length} closed</p>
     <p>Approving a request assigns one seat from your current subscription. Students cannot approve themselves. Older “verified” memberships are shown here for one-time seat approval.</p>
     <div style="display:grid;gap:12px;margin-top:16px">
       ${pending.length ? pending.map(item => membershipCard(item, "pending")).join("") : `<p style="margin:0">No pending membership requests.</p>`}

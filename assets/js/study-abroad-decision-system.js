@@ -337,8 +337,8 @@ function renderDecisionScholarships(root, base, decision) {
     <section class="sa-section"><div class="sa-shell">
       <div class="sa-filter-bar">
         <input id="decisionScholarshipSearch" type="search" placeholder="Search scholarship, provider or country">
-        <select id="decisionScholarshipCountry"><option value="">All countries</option>${base.countries.map(country => `<option value="${attr(country.id)}">${escapeHTML(country.name)}</option>`).join("")}</select>
-        <select id="decisionScholarshipLevel"><option value="">All levels</option>${unique(routes.flatMap(item => item.levels || item.level || [])).sort().map(optionTag).join("")}</select>
+        <select id="decisionScholarshipCountry" aria-label="Scholarship country"><option value="">All countries</option>${base.countries.map(country => `<option value="${attr(country.id)}">${escapeHTML(country.name)}</option>`).join("")}</select>
+        <select id="decisionScholarshipLevel" aria-label="Scholarship study level"><option value="">All levels</option>${unique(routes.flatMap(item => item.levels || item.level || [])).sort().map(optionTag).join("")}</select>
       </div>
       <div class="sa-alert">A match means the route is relevant to your destination/level—not that you qualify or will receive funding. Open the official provider before using any scholarship in your budget.</div>
       <div id="decisionScholarshipMeta" class="sa-result-meta"></div>

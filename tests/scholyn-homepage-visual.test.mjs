@@ -116,6 +116,37 @@ try {
     assert.notEqual(await page.locator('#play').innerText(),'Pause');
     await page.close();
   });
+  await check('Student and school preview: search, verification fallback, brief and withdrawal',async()=>{
+    const page=await browser.newPage({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
+    await page.goto(BASE,{waitUntil:'domcontentloaded'});
+    await page.fill('#journey-query','architecture');
+    await page.press('#journey-query','Enter');
+    await page.locator('#list a').first().waitFor();
+    assert.ok(await page.locator('#list a').count()>0);
+    await page.goto(new URL('pathways/',BASE).href);
+    await page.selectOption('#year','2027');
+    assert.match(await page.innerText('#result'),/Needs verification/);
+    await page.locator('.fees').first().fill('10000');
+    await page.locator('.living').first().fill('7000');
+    await page.locator('.years').first().fill('5');
+    await page.selectOption('#language','hi');
+    assert.match(await page.innerText('#brief'),/85,000/);
+    assert.match(await page.innerText('#brief'),/खर्च/);
+    await page.goto(new URL('schools/',BASE).href);
+    assert.ok(await page.isDisabled('#attendance'));
+    await page.check('#permission');
+    await page.selectOption('#attendance','Attended');
+    await page.check('#briefReady');
+    await page.click('#session button[type=submit]');
+    assert.match(await page.innerText('#saved'),/Review/);
+    await page.check('#source');
+    await page.click('#session button[type=submit]');
+    assert.match(await page.innerText('#saved'),/recorded/);
+    await page.uncheck('#permission');
+    assert.ok(await page.isDisabled('#attendance'));
+    assert.match(await page.innerText('#saved'),/withdrawn/);
+    await page.close();
+  });
 }finally{
   fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify({failed,results},null,2));
   await browser.close();

@@ -139,7 +139,7 @@ function publicHeader(type) {
   const institutionLink = type === 'courses' ? '<a href="/institutions/">Government Colleges</a>' : '';
   return `<header class="scholyn-public-header" data-scholyn-public-shell="header">
   <div class="scholyn-public-shell scholyn-public-nav">
-    <a class="scholyn-public-brand" href="/"><img src="/assets/images/logo.png" alt="Scholyn"><span><strong>Scholyn</strong><small>Career and education guidance</small></span></a>
+    <a class="scholyn-public-brand" href="/"><img src="/assets/images/logo.png" alt=""><span><strong>Scholyn</strong><small>Career and education guidance</small></span></a>
     <nav class="scholyn-public-links" aria-label="Primary navigation">
       ${link('/careers/', 'Careers', 'careers')}
       ${link('/courses/', 'Courses', 'courses')}${institutionLink ? `\n      ${institutionLink}` : ''}
