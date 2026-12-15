@@ -140,6 +140,52 @@ try {
     assert.notEqual(await page.locator('#play').innerText(),'Pause');
     await page.close();
   });
+  await check('Next steps: stationary introduction and rising resources on native scroll',async()=>{
+    const page=await browser.newPage({viewport:{width:1365,height:533}});
+    try {
+      await page.goto(BASE,{waitUntil:'domcontentloaded'});
+      await page.evaluate(()=>document.fonts.ready);
+      const intro=page.locator('.hm-next-intro'), list=page.locator('.hm-next-list');
+      const first=page.locator('.hm-next-item').first(), last=page.locator('.hm-next-item').last();
+      const measure=()=>page.evaluate(()=>{
+        const el=document.querySelector('.hm-next-intro'),list=document.querySelector('.hm-next-list');
+        const first=list.querySelector('.hm-next-item'),last=list.lastElementChild;
+        return {intro:el.getBoundingClientRect().top,list:list.getBoundingClientRect().top,
+          first:first.getBoundingClientRect().top,last:last.getBoundingClientRect().top,
+          firstHeight:first.getBoundingClientRect().height,scroll:scrollY};
+      });
+      await page.evaluate(()=>{
+        const el=document.querySelector('.hm-next-layout'), intro=document.querySelector('.hm-next-intro');
+        const y=el.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(intro).top)+40;
+        scrollTo({top:y,behavior:'instant'});
+      });
+      await page.waitForTimeout(300);
+      const a=await measure();
+      assert.ok(a.firstHeight>=205,'resources must have breathing room and meaningful scroll travel');
+      assert.ok(a.last-a.first>533,'not all four resources should fit in the same screen');
+      await page.mouse.move(10,200);
+      await page.mouse.wheel(0,180);
+      await page.waitForTimeout(400);
+      const b=await measure();
+      assert.ok(Math.abs(b.intro-a.intro)<3,'heading must stay fixed while scrolling');
+      assert.ok(b.list<a.list-140,'right content must actually rise with scrolling');
+      await page.mouse.wheel(0,-120);
+      await page.waitForTimeout(400);
+      const c=await measure();
+      assert.ok(Math.abs(c.intro-a.intro)<3,'heading must stay fixed on reverse scroll');
+      assert.ok(c.list>b.list+80,'right content must move back down on reverse scroll');
+      await page.screenshot({path:path.join(OUT,'next-steps-desktop.png')});
+      await page.setViewportSize({width:390,height:844});
+      assert.equal(await intro.evaluate(el=>getComputedStyle(el).position),'static');
+      assert.equal(await list.locator('a').count(),4);
+      await last.scrollIntoViewIfNeeded();
+      assert.ok(await last.isVisible());
+      await page.setViewportSize({width:1365,height:533});
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.equal(await intro.evaluate(el=>getComputedStyle(el).position),'static');
+      assert.equal(await first.evaluate(el=>getComputedStyle(el).animationName),'none');
+    } finally { await page.close(); }
+  });
   await check('Planning motion: moving topics, native scroll, arrows and keyboard',async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
