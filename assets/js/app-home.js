@@ -142,7 +142,7 @@ async function performSearch(keyword) {
     }
 
     const matchingKinds = [...new Set(searchCatalogue
-        .filter(item => (item.kind === "Career" || item.kind === "Course" || item.kind === "Exam") &&
+        .filter(item => (item.kind === "Career" || item.kind === "Course" || item.kind === "Exam" || item.kind === "Skill preview") &&
             normalizeHomepageQuery(item.name).includes(normalized))
         .map(item => item.kind))];
     const courseQuery = matchingKinds.length === 1 && matchingKinds[0] === "Course" ||
@@ -155,6 +155,11 @@ async function performSearch(keyword) {
     }
     if (examQuery) {
         window.location.href = `/exams/?search=${encodeURIComponent(query)}`;
+        return;
+    }
+
+    if (matchingKinds.length === 1 && matchingKinds[0] === "Skill preview") {
+        window.location.href = `/skills/?q=${encodeURIComponent(query)}`;
         return;
     }
 
@@ -226,6 +231,188 @@ async function initializeHomeSearchSuggestions() {
     });
 
 }
+
+// Separate public preview inventory; never added to the SEO-approved entity index.
+const skillPreviewItems = [
+  {
+    "name": "Skills Explorer",
+    "kind": "Skill preview",
+    "href": "/skills/",
+    "domainName": "Introductory practice activities",
+    "aliases": [
+      "skills",
+      "skill discovery"
+    ]
+  },
+  {
+    "name": "Python basics",
+    "kind": "Skill preview",
+    "href": "/skills/#python-basics",
+    "domainName": "Technology & AI",
+    "aliases": []
+  },
+  {
+    "name": "Web development basics",
+    "kind": "Skill preview",
+    "href": "/skills/#web-basics",
+    "domainName": "Technology & AI",
+    "aliases": []
+  },
+  {
+    "name": "Data literacy",
+    "kind": "Skill preview",
+    "href": "/skills/#data-literacy",
+    "domainName": "Technology & AI",
+    "aliases": []
+  },
+  {
+    "name": "AI literacy",
+    "kind": "Skill preview",
+    "href": "/skills/#ai-literacy",
+    "domainName": "Technology & AI",
+    "aliases": []
+  },
+  {
+    "name": "Personal budgeting",
+    "kind": "Skill preview",
+    "href": "/skills/#budgeting",
+    "domainName": "Business & Finance",
+    "aliases": []
+  },
+  {
+    "name": "Spreadsheet basics",
+    "kind": "Skill preview",
+    "href": "/skills/#spreadsheet-basics",
+    "domainName": "Business & Finance",
+    "aliases": []
+  },
+  {
+    "name": "Marketing basics",
+    "kind": "Skill preview",
+    "href": "/skills/#marketing-basics",
+    "domainName": "Business & Finance",
+    "aliases": []
+  },
+  {
+    "name": "Entrepreneurship basics",
+    "kind": "Skill preview",
+    "href": "/skills/#entrepreneurship",
+    "domainName": "Business & Finance",
+    "aliases": []
+  },
+  {
+    "name": "Visual design",
+    "kind": "Skill preview",
+    "href": "/skills/#visual-design",
+    "domainName": "Design & Creativity",
+    "aliases": []
+  },
+  {
+    "name": "Layout and typography",
+    "kind": "Skill preview",
+    "href": "/skills/#layout-design",
+    "domainName": "Design & Creativity",
+    "aliases": []
+  },
+  {
+    "name": "Digital illustration",
+    "kind": "Skill preview",
+    "href": "/skills/#digital-illustration",
+    "domainName": "Design & Creativity",
+    "aliases": []
+  },
+  {
+    "name": "Design research",
+    "kind": "Skill preview",
+    "href": "/skills/#design-research",
+    "domainName": "Design & Creativity",
+    "aliases": []
+  },
+  {
+    "name": "English writing",
+    "kind": "Skill preview",
+    "href": "/skills/#english-writing",
+    "domainName": "Communication",
+    "aliases": []
+  },
+  {
+    "name": "Public speaking",
+    "kind": "Skill preview",
+    "href": "/skills/#public-speaking",
+    "domainName": "Communication",
+    "aliases": []
+  },
+  {
+    "name": "Active listening",
+    "kind": "Skill preview",
+    "href": "/skills/#active-listening",
+    "domainName": "Communication",
+    "aliases": []
+  },
+  {
+    "name": "Media literacy",
+    "kind": "Skill preview",
+    "href": "/skills/#media-literacy",
+    "domainName": "Communication",
+    "aliases": []
+  },
+  {
+    "name": "Scientific method",
+    "kind": "Skill preview",
+    "href": "/skills/#scientific-method",
+    "domainName": "Science & Research",
+    "aliases": []
+  },
+  {
+    "name": "Statistics basics",
+    "kind": "Skill preview",
+    "href": "/skills/#statistics-basics",
+    "domainName": "Science & Research",
+    "aliases": []
+  },
+  {
+    "name": "Environmental literacy",
+    "kind": "Skill preview",
+    "href": "/skills/#environmental-literacy",
+    "domainName": "Science & Research",
+    "aliases": []
+  },
+  {
+    "name": "Research literacy",
+    "kind": "Skill preview",
+    "href": "/skills/#research-literacy",
+    "domainName": "Science & Research",
+    "aliases": []
+  },
+  {
+    "name": "Electrical fundamentals",
+    "kind": "Skill preview",
+    "href": "/skills/#electrical-literacy",
+    "domainName": "Career & Practical Skills",
+    "aliases": []
+  },
+  {
+    "name": "Automotive fundamentals",
+    "kind": "Skill preview",
+    "href": "/skills/#automotive-literacy",
+    "domainName": "Career & Practical Skills",
+    "aliases": []
+  },
+  {
+    "name": "Agriculture fundamentals",
+    "kind": "Skill preview",
+    "href": "/skills/#agriculture-literacy",
+    "domainName": "Career & Practical Skills",
+    "aliases": []
+  },
+  {
+    "name": "Hospitality basics",
+    "kind": "Skill preview",
+    "href": "/skills/#hospitality-basics",
+    "domainName": "Career & Practical Skills",
+    "aliases": []
+  }
+].map(item => ({...item, searchableText: [item.name,item.domainName,...item.aliases].join(" ")}));
 
 async function loadHomeSearchIndex() {
 
@@ -344,7 +531,7 @@ async function loadHomeSearchIndex() {
             }
         ];
 
-        return [...studyAbroadItems, ...publicItems, ...universityItems];
+        return [...studyAbroadItems, ...publicItems, ...universityItems, ...skillPreviewItems];
 
     }
 
@@ -352,7 +539,7 @@ async function loadHomeSearchIndex() {
 
         console.error(error);
 
-        return [];
+        return skillPreviewItems;
 
     }
 
