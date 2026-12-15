@@ -3,9 +3,9 @@
 .sa-decision-results { display: grid; gap: 28px; margin-top: 24px; }
 .sa-search-group { display: grid; gap: 14px; }
 .sa-search-group h3 { display: flex; align-items: center; gap: 10px; margin: 0; }
-.sa-search-group h3 span { display: inline-flex; min-width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; background: #eaf1ff; color: var(--sa-blue); font-size: 12px; }
+.sa-search-group h3 span { display: inline-flex; min-width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; background: #e5efff; color: var(--sa-blue); font-size: 12px; }
 .sa-chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
-.sa-chip { display: inline-flex; padding: 5px 9px; border: 1px solid var(--sa-line); border-radius: 999px; background: #f8fbff; color: #334155; font-size: 11px; font-weight: 700; }
+.sa-chip { display: inline-flex; padding: 5px 9px; border: 1px solid var(--sa-line); border-radius: 999px; background: #f8fbff; color: #344663; font-size: 11px; font-weight: 700; }
 .sa-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
 .sa-evidence-grid { display: grid; grid-template-columns: minmax(120px,.7fr) minmax(0,1.3fr); gap: 8px 14px; margin: 16px 0; padding: 14px; border: 1px solid var(--sa-line); border-radius: 8px; background: #fbfdff; font-size: 12px; }
 .sa-evidence-grid span { color: var(--sa-muted); }
