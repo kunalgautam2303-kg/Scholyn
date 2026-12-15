@@ -174,6 +174,11 @@ try {
     await page.locator('[data-plan-prev]').focus();
     await page.keyboard.press('ArrowLeft');
     await page.waitForFunction(()=>document.querySelector('#stats').dataset.planActive==='1');
+    await page.setViewportSize({width:1365,height:617});
+    await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
+    await scrollStage(3);
+    assert.equal(await page.locator('[data-plan-next]').isDisabled(),true);
+    await page.screenshot({path:path.join(OUT,'planning-short-desktop.png')});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>!document.querySelector('#stats').classList.contains('is-scroll-stage'));
     assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
