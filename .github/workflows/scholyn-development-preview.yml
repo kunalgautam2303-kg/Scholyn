@@ -1,0 +1,58 @@
+name: Scholyn development preview
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scholyn-development-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test preview URL rewriting
+        run: node --test tests/development-preview.test.mjs
+      - name: Generate public institution pages (no deployment)
+        run: npm run phase1:build && npm run phase1:polish
+      - name: Build isolated website from exact development commit
+        run: node tools/build/build-github-pages-preview.mjs --with-institutions
+      - name: Check preview application scripts
+        run: find artifacts/github-pages/assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Upload preview artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifacts/github-pages
+  deploy:
+    if: github.ref == 'refs/heads/development'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages only
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify the published commit on GitHub Pages
+        env:
+          PREVIEW_URL: https://kunalgautam2303-kg.github.io/Scholyn/
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --max-time 15 "${PREVIEW_URL}preview-manifest.json?commit=${GITHUB_SHA}&attempt=${attempt}" | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and .branch == "development" and .firebase == "disabled"'; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'The deployed preview revision could not be verified.' >&2
+          exit 1
