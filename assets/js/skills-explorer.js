@@ -210,14 +210,18 @@
     }
     section("Careers to explore","These are ideas to investigate. Check each role’s entry requirements separately.",
       ...s.careers.map(slug=>slugLink("careers",slug)));
-    const roles=s.careers.map(id=>occupations?.[id]).filter(Boolean);
+    const roles=s.careers.filter(id=>occupations?.[id] && career(id));
     if(roles.length) {
-      const codes=el("details");
+      const codes=el("details","","occupation-codes");
       codes.append(el("summary","Indian occupation codes"));
-      codes.append(el("p","These examples from NCO 2015 describe related occupations. The codes do not certify skills or determine eligibility."));
-      for(const role of roles){
-        const row=el("p");
-        row.append(link(role.name+" · "+role.code+" ↗",role.url));
+      codes.append(el("p","Find related work in India’s National Classification of Occupations (2015). A family groups several jobs. These comparisons do not establish eligibility or an exact job classification."));
+      for(const id of roles){
+        const role=occupations[id];
+        const row=el("div");
+        row.append(el("strong",career(id)));
+        if(role.scope) row.append(el("p",role.scope+"."));
+        const label=role.kind==="family"?"Related family":"Related occupation";
+        row.append(link(label+" "+role.code+" · "+role.name+" ↗",role.url));
         codes.append(row);
       }
       root.append(codes);

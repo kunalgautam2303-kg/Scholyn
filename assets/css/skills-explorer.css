@@ -96,3 +96,9 @@
 .skills [data-compare] { margin-top:16px; }
 .skills [data-compare]:disabled { opacity:.55; cursor:not-allowed; }
 .skills #detail .practice h2 { margin-top:10px; }
+
+.occupation-codes { margin-block:18px; padding:20px; border:1px solid #cbdaf0; border-radius:18px; background:white; overflow-wrap:anywhere; }
+.occupation-codes summary { cursor:pointer; font-weight:650; color:#163d88; }
+.occupation-codes > div { display:grid; gap:4px; padding:14px 0; border-top:1px solid #dce5f1; }
+.occupation-codes > div p { margin:0; }
+.occupation-codes > div a { color:#174aa3; line-height:1.6; }

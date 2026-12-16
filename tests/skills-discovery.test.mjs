@@ -42,7 +42,18 @@ test("resource identity, course cost separation and editorial review",()=>{
   }
   const queue=pendingReviews(model,registry,"2026-12-16");
   const coded=skills.flatMap(s=>s.careers).filter(role=>model.occupations[role]);
-  assert.ok(coded.length>=40);
+  assert.equal(coded.length,120);
+  const groups=coded.filter(k=>model.occupations[k].kind==="family");
+  assert.equal(groups.length,50);
+  const pending=queue.filter(item=>item.reason==="family_reference");
+  assert.equal(pending.length,groups.length);
+  assert.ok(pending.every(item=>item.nco===null && item.family.length===4));
+  const badGroup=structuredClone(model);
+  badGroup.occupations[groups[0]].kind="occupation";
+  assert.throws(()=>pendingReviews(badGroup,registry,"2026-12-16"),/Invalid NCO/);
+  const gapInReference=structuredClone(model);
+  delete gapInReference.occupations.economist;
+  assert.ok(pendingReviews(gapInReference,registry,"2026-12-16").some(r=>r.reason==="india_mapping_review" && r.career==="economist"));
   assert.equal(queue.filter(r=>r.reason==="india_mapping_review").length,120-coded.length);
   const invalid=structuredClone(model);
   invalid.occupations.economist.code="123";

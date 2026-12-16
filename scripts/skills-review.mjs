@@ -31,7 +31,9 @@ export function pendingReviews(library, registry, today) {
     }
   }
   for (const role of Object.values(library.occupations || {})) {
-    if (!/^\d{4}\.\d{4}$/.test(role.code) || !role.name ||
+    const occupation=role.kind==="occupation" && /^\d{4}\.\d{4}$/.test(role.code);
+    const family=role.kind==="family" && /^\d{4}$/.test(role.code) && role.scope?.trim();
+    if (!(occupation || family) || !role.name || !Number.isFinite(Date.parse(role.checked)) ||
         !/^https:\/\/(www\.)?dge\.gov\.in\/.+\.pdf#page=\d+$/.test(role.url))
       throw Error("Invalid NCO reference for "+role.name);
   }
@@ -46,7 +48,12 @@ export function pendingReviews(library, registry, today) {
     // A related module is not a licence or an occupational classification.
     for (const career of s.careers) {
       const role=library.occupations?.[career];
-      if(role && Date.parse(today)-Date.parse(role.checked)<365*86400000) continue;
+      if(role && role.checked<=today && Date.parse(today)-Date.parse(role.checked)<365*86400000) {
+        // Keep a family-level reference distinct from a specific occupation.
+        if(role.kind==="family") queue.push({skill:s.id,career,reason:"family_reference",
+          status:"related_family",family:role.code,nco:null,sourceUrl:role.url,checked:role.checked});
+        continue;
+      }
       const related=ref && ref.validUntil>=today && ref.career===career;
       queue.push({skill:s.id,career,reason:"india_mapping_review",status:related?"related_training":"suggestion",
         nco:null,training:related?ref:null});

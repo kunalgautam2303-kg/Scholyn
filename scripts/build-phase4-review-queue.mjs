@@ -18,8 +18,8 @@ for (const item of pendingReviews(skills, policies, dateOnly(referenceDate.toISO
   queue.push({
     id: 'skills:' + key, domain: 'skills', type: item.reason, key,
     title: resource?.title || item.skill + ' / ' + (item.career || 'qualification'),
-    sourceUrl: item.url || '', lastVerified: resource?.checked || null,
-    nextReview: item.due || null, reviewDue: true, priority: 'P1',
+    sourceUrl: item.url || item.sourceUrl || '', lastVerified: resource?.checked || item.checked || null,
+    nextReview: item.due || null, reviewDue: true, priority: item.reason === 'family_reference' ? 'P2' : 'P1',
     action: item.skill ? 'check-indian-standards' : 'check-provider',
     reason: item.unknown?.length ? item.unknown.join(', ') : item.reason,
     publicationDecision: 'preview-only'
