@@ -13,8 +13,14 @@ export function pendingReviews(library, registry, today) {
       (source.id === "nta" && hostname === "neet.nta.nic.in");
     if (protocol !== "https:" || !allowed) throw Error("Source mismatch for " + resource.title);
     const unknown = resource.kind === "course"
-      ? ["duration","level","certificate","exam","subscription","availability","eligibility"].filter(field=>resource[field]==null)
+      ? ["duration","level","learning","credential","terms","certificate","exam","subscription","availability","eligibility"].filter(field=>resource[field]==null)
       : [];
+    if (resource.terms && (new URL(resource.terms).origin !== new URL(resource.url).origin))
+      throw Error("Credential source mismatch for " + resource.title);
+    if(resource.upgradePrice && !/^https:\/\/www\.edx\.org\/learn\//.test(resource.priceSource))
+      throw Error("Missing price evidence for "+resource.title);
+    if (resource.kind==="course" && resource.source==="cs50" && !resource.upgradePrice)
+      queue.push({source:resource.source,url:resource.url,unknown:["upgradePrice"],reason:"optional_price"});
     const interval = resource.kind === "course" ? Math.min(7,source.reviewIntervalDays) : source.reviewIntervalDays;
     const due = resource.checked ? new Date(Date.parse(resource.checked)+interval*86400000).toISOString().slice(0,10) : null;
     if (resource.closesOn && resource.closesOn < today && !["closed","archived"].includes(resource.status)) {
@@ -24,8 +30,28 @@ export function pendingReviews(library, registry, today) {
         reason:!due ? "unverified_link" : due <= today ? "review_due" : "missing_fields"});
     }
   }
-  for (const s of library.skills) for (const career of s.careers)
-    queue.push({skill:s.id,career,reason:"india_mapping_review",status:"suggestion",nco:null,nos:null,nsqf:null});
+  for (const role of Object.values(library.occupations || {})) {
+    if (!/^\d{4}\.\d{4}$/.test(role.code) || !role.name ||
+        !/^https:\/\/(www\.)?dge\.gov\.in\/.+\.pdf#page=\d+$/.test(role.url))
+      throw Error("Invalid NCO reference for "+role.name);
+  }
+  for (const s of library.skills) {
+    const ref=s.qualification;
+    if(ref && (!/^https:\/\/(www\.)?nqr\.gov\.in\/qualifications\/\d+$/.test(ref.url) ||
+        !ref.code || !ref.topic || !Number.isFinite(ref.nsqf) || ref.nsqf<1 || ref.nsqf>8 ||
+        !Number.isFinite(Date.parse(ref.validUntil)) || !(ref.checked <= ref.validUntil) ||
+        (ref.career && !s.careers.includes(ref.career)))) throw Error("Invalid qualification for "+s.id);
+    if(!ref || ref.validUntil<today)
+      queue.push({skill:s.id,reason:"qualification_review",due:ref?.validUntil});
+    // A related module is not a licence or an occupational classification.
+    for (const career of s.careers) {
+      const role=library.occupations?.[career];
+      if(role && Date.parse(today)-Date.parse(role.checked)<365*86400000) continue;
+      const related=ref && ref.validUntil>=today && ref.career===career;
+      queue.push({skill:s.id,career,reason:"india_mapping_review",status:related?"related_training":"suggestion",
+        nco:null,training:related?ref:null});
+    }
+  }
   return queue;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

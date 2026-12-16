@@ -28,8 +28,8 @@ test('homepage is student-first and no longer exposes product architecture copy'
   assert.match(homepage, /<form class="finder" role="search" action="\.\/discover\/"/);
   assert.deepEqual([...homepage.matchAll(/class="hm-q c[1-6]" href=".*?type=(\w+)"/g)].map(m => m[1]),
     ['Career', 'Course', 'Exam', 'Institution']);
-  assert.ok(homepage.includes('class="hm-q c5" href="./skills/"'));
-  assert.match(homepage, /hm-q-abroad" href="\.\/study-abroad\//);
+  assert.ok(homepage.includes('class="all-skills" href="./skills/"'));
+  assert.match(homepage, /hm-feature hm-global" href="\.\/study-abroad\//);
   assert.match(homepage.split('id="counsellors"')[1], /type=Guide/);
   assert.match(homepage, /href="assessment\/index.html"/);
   assert.match(homepage, /href="\.\/study-abroad\/"/);

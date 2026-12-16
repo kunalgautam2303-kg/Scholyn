@@ -13,14 +13,14 @@ const queue = [];
 const skills = JSON.parse(await fs.readFile('assets/skills.json', 'utf8'));
 const policies = JSON.parse(await fs.readFile('data/staging/skills-source-registry-draft.json', 'utf8'));
 for (const item of pendingReviews(skills, policies, dateOnly(referenceDate.toISOString()))) {
-  const key = item.url || item.skill + '/' + item.career;
+  const key = item.url ? item.url + ':' + item.reason : item.skill + '/' + (item.career || 'qualification');
   const resource = skills.resources.find(r => r.url === item.url);
   queue.push({
     id: 'skills:' + key, domain: 'skills', type: item.reason, key,
-    title: resource?.title || item.skill + ' / ' + item.career,
+    title: resource?.title || item.skill + ' / ' + (item.career || 'qualification'),
     sourceUrl: item.url || '', lastVerified: resource?.checked || null,
     nextReview: item.due || null, reviewDue: true, priority: 'P1',
-    action: item.reason === 'india_mapping_review' ? 'check-indian-standards' : 'check-provider',
+    action: item.skill ? 'check-indian-standards' : 'check-provider',
     reason: item.unknown?.length ? item.unknown.join(', ') : item.reason,
     publicationDecision: 'preview-only'
   });

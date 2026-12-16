@@ -2,17 +2,35 @@
 (() => {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const topics = document.querySelector(".hm-topics");
-  const pause = topics?.querySelector(".hm-topic-pause");
-  if (pause) {
-    pause.hidden = reduce.matches;
-    pause.addEventListener("click", () => {
-      const paused = topics.classList.toggle("is-paused");
-      pause.textContent = paused ? "▶" : "Ⅱ";
-      pause.setAttribute("aria-label", paused ? "Resume moving topics" : "Pause moving topics");
-      pause.setAttribute("aria-pressed", String(paused));
-    });
-    reduce.addEventListener("change", () => { pause.hidden = reduce.matches; });
+  const stage = document.getElementById("student-stage");
+  const advice = document.getElementById("stage-advice");
+  const choices = [
+    ["Compare streams and subject choices", "./pathways/#subjects"],
+    ["Explore careers and the subjects they need", "./discover/?type=Career"],
+    ["Compare courses and admission routes", "./discover/?type=Course"],
+    ["Build a skill for your next role", "./skills/?stage=18"]
+  ];
+  function advise(){
+    const choice=choices[stage.selectedIndex-1];
+    advice.replaceChildren();
+    if(choice) {
+      const link=document.createElement("a");
+      link.href=choice[1];
+      link.textContent=choice[0]+" →";
+      advice.append(link);
+    }
+  }
+  stage.addEventListener("change",advise);
+  advise();
+  const nextSteps=document.getElementById("next-steps");
+  if("IntersectionObserver" in window && !reduce.matches){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        nextSteps.classList.add("arrived");
+        observer.disconnect();
+      }
+    },{threshold:0.12});
+    observer.observe(nextSteps);
   }
   const root = document.getElementById("stats");
   const wrap = root?.querySelector(".hm-wrap");

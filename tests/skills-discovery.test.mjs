@@ -41,8 +41,27 @@ test("resource identity, course cost separation and editorial review",()=>{
     if (r.kind==="course") for(const k of ["learning","certificate","exam","subscription","checked"]) assert.ok(Object.hasOwn(r,k));
   }
   const queue=pendingReviews(model,registry,"2026-12-16");
-  assert.equal(queue.filter(r=>r.reason==="india_mapping_review").length,120);
-  assert.equal(queue.filter(r=>r.reason==="missing_fields").length,60);
+  const coded=skills.flatMap(s=>s.careers).filter(role=>model.occupations[role]);
+  assert.ok(coded.length>=40);
+  assert.equal(queue.filter(r=>r.reason==="india_mapping_review").length,120-coded.length);
+  const invalid=structuredClone(model);
+  invalid.occupations.economist.code="123";
+  assert.throws(()=>pendingReviews(invalid,registry,"2026-12-16"),/Invalid NCO/);
+  assert.equal(queue.filter(r=>r.reason==="missing_fields").length,0);
+  assert.equal(queue.filter(r=>r.reason==="optional_price").length,0);
+  assert.equal(resources.filter(r=>r.priceSource && /^US\$\d+$/.test(r.upgradePrice)).length,9);
+  assert.equal(resources.filter(r=>r.credential==="statement").length,51);
+  for(const r of resources.filter(r=>r.source==="cs50")) assert.equal(r.terms,r.url+"faqs/");
+  for (const s of skills) {
+    assert.ok(s.qualification.validUntil>"2026-12-16");
+    assert.match(s.qualification.url,/nqr\.gov\.in\/qualifications\/\d+$/);
+  }
+  const gap=structuredClone(model);
+  gap.resources[0].exam=null;
+  gap.skills[0].qualification.validUntil="2026-12-19";
+  const followup=pendingReviews(gap,registry,"2026-12-20");
+  assert.ok(followup.some(x=>x.reason==="missing_fields"&&x.unknown.includes("exam")));
+  assert.ok(followup.some(x=>x.reason==="qualification_review"&&x.skill===skills[0].id));
   const broken=structuredClone(model);
   broken.resources[0].url="https://example.org/";
   assert.throws(()=>pendingReviews(broken,registry,"2026-12-16"),/mismatch/);

@@ -10,12 +10,12 @@
     if (!res.ok) throw Error(path);
     return res.json();
   };
-  const [{skills, categories, resources:library}, rows] = await Promise.all([get("skills"), get("discovery")]);
+  const [{skills, categories, occupations, resources:library}, rows] = await Promise.all([get("skills"), get("discovery")]);
   const now = new Date().toISOString().slice(0,10);
   // An expired enrolment must not be offered as a current opportunity.
   const resources=library.filter(r=>r.status!=="archived" && r.status!=="closed" && (!r.closesOn || r.closesOn>=now))
     .map(r=>r.kind==="course" && (!r.checked || Date.parse(now)-Date.parse(r.checked)>=7*86400000)
-      ? {...r,learning:null,availability:null,subscription:null,certificate:null,exam:null,completion:null} : r);
+      ? {...r,learning:null,availability:null,subscription:null,certificate:null,exam:null,credential:null,upgradePrice:null,eligibility:null} : r);
   const guides = new Map(rows.filter(r => !r[4] || r[4] >= now).map(r => [r[2],r[1]]));
   const find = id => skills.find(s => s.id === id);
   const category = id => categories.find(c => c.id === id)?.name;
@@ -137,7 +137,7 @@
         ($("comparison").querySelector("button") || $("results").querySelector("[data-compare]") || $("q")).focus();
       };
       col.append(external(item),el("p",provider(item)),el("p",[item.level||"Level not confirmed",item.duration||"Duration not confirmed"].join(" · ")),
-        el("p",item.learning||"Cost not confirmed"),el("p",item.completion||item.certificate||"Certificate not confirmed"),remove);
+        el("p",item.learning||"Cost not confirmed"),el("p",item.certificate||"Certificate not confirmed"),...(item.upgradePrice?[el("p","Optional edX purchase · "+item.upgradePrice)]:[]),remove);
       grid.append(col);
     }
     box.append(grid);
@@ -159,10 +159,14 @@
     const card=el("article","","course-card");
     const details=el("details");
     details.append(el("summary","Costs and credentials"));
-    for(const [key,label] of Object.entries({learning:"Learning",certificate:"Certificate",exam:"Exam",subscription:"Subscription required",availability:"Course access",eligibility:"Eligibility"}))
+    for(const [key,label] of Object.entries({learning:"Learning",certificate:"Completion record",exam:"Exam",subscription:"Subscription required",availability:"Course access",eligibility:"Eligibility"}))
       details.append(el("p",label + " · " + (r[key] || "Not confirmed")));
-    if(r.source==="cs50" && r.certificate) details.append(link("CS50 certificate conditions","https://cs50.harvard.edu/python/faqs/"));
-    if (r.completion) details.append(el("p","Completion record · "+r.completion));
+    if(r.source==="cs50"){
+      details.append(el("p","Optional edX purchase · "+(r.upgradePrice || "Price due for review")+
+        ". Local prices, taxes and discounts may vary."));
+      if(r.priceSource) details.append(link("Check the price on edX ↗",r.priceSource));
+    }
+    if(r.terms) details.append(link("Provider requirements ↗",r.terms));
     details.append(el("p","Source checked · "+r.checked));
     const choice=el("button","Compare");
     choice.dataset.compare=resources.indexOf(r);
@@ -206,6 +210,18 @@
     }
     section("Careers to explore","These are ideas to investigate. Check each role’s entry requirements separately.",
       ...s.careers.map(slug=>slugLink("careers",slug)));
+    const roles=s.careers.map(id=>occupations?.[id]).filter(Boolean);
+    if(roles.length) {
+      const codes=el("details");
+      codes.append(el("summary","Indian occupation codes"));
+      codes.append(el("p","These examples from NCO 2015 describe related occupations. The codes do not certify skills or determine eligibility."));
+      for(const role of roles){
+        const row=el("p");
+        row.append(link(role.name+" · "+role.code+" ↗",role.url));
+        codes.append(row);
+      }
+      root.append(codes);
+    }
     const learning=related(s);
     const starter=learning.find(r=>isCourse(r)&&r.level==="Introductory") || learning.find(isCourse);
     if(starter){
@@ -215,8 +231,15 @@
     }
     section("Learn more","Explore the topic with these providers. Confirm current prices and certificate terms before enrolling.",
       ...(starter?[link("Compare online courses","?view=courses&for="+s.id)]:[]),...learning.filter(r=>!isCourse(r)).map(external));
-    section("Study routes in India","Explore a related programme and an exam in this field. Confirm the exact admission route with the institution. Qualification mapping is pending review.",
+    section("Study routes in India","Explore a related programme and an exam in this field. Confirm the exact admission route with the institution.",
       slugLink("courses",s.program),slugLink("exams",s.exam),link("Check Indian qualifications","https://kaushalverse.ncvet.gov.in/homepage/repository"));
+    const ref=s.qualification;
+    if(ref && ref.validUntil>=now){
+      section("Related Indian qualification",ref.topic+" · NSQF level "+ref.nsqf+" · "+ref.code+
+        ". This level belongs to the registered training. The practice activity awards no qualification or job eligibility."+
+        " Checked "+ref.checked+". Listed through "+ref.validUntil+".",
+        link("National Qualifications Register ↗",ref.url));
+    }
     section("Related skills","Try another activity in "+category(s.category)+".",
       ...skills.filter(x=>x.category===s.category&&x!==s).map(x=>link(x.title,skillURL(x.id))));
     root.append(el("p","Learning links open on the provider’s website. Check whether exams or certificates cost extra."));
@@ -253,7 +276,7 @@
     $("advanced").append(wrap);
   };
   const unique = list=>[...new Set(list.filter(Boolean))].sort();
-  const credential = [["yes","Certificate option"],["unknown","Not confirmed"]];
+  const credential = [["yes","Certificate option"],["statement","Statement of participation"],["unknown","Not confirmed"]];
   if(courses){
     facet("for","Skill",skills.map(s=>[s.id,s.title]));
     facet("provider","Provider",["Harvard CS50","OpenLearn"]);
@@ -304,7 +327,7 @@
     const match=(key,value)=>!get(key)||get(key)===value;
     const words=get("q").toLowerCase().trim().split(/\s+/);
     const search=values=>words.every(word=>values.join(" ").toLowerCase().includes(word));
-    const fits=r=>isCourse(r)&&match("access", r.learning==="Free access"?"free":"unknown") && match("credential",r.certificate?"yes":"unknown");
+    const fits=r=>isCourse(r)&&match("access", r.learning==="Free access"?"free":"unknown") && match("credential",r.credential==="certificate"?"yes":r.credential||"unknown");
     const cat=s=>match("category",s.category);
     for(const b of $("categories").children) b.setAttribute("aria-pressed",get("category")===b.value);
     $("saved").setAttribute("aria-pressed",params.has("saved"));

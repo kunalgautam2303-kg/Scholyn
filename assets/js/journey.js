@@ -262,7 +262,7 @@
     const top = header.offsetHeight;
     width = root.clientWidth;
     height = innerHeight - top;
-    step = Math.max(480, Math.round(height * 0.95));
+    step = Math.max(320, Math.round(height * (width <= 760 ? 0.57 : 0.69)));
     start = root.getBoundingClientRect().top + scrollY - top;
     const motion = !reduce.matches && height >= 380;
     stop();

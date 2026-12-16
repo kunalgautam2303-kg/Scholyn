@@ -9,6 +9,7 @@ import { buildPublicSearchIndex } from "./scholyn-seo/public-search-index.mjs";
 const records = await loadCollections();
 const approved = {};
 const dates = new Map();
+const research = new Set(JSON.parse(fs.readFileSync("assets/course-sources.json","utf8")).reviews.map(r=>r.courseId));
 const queue = ["Course ID,Review due,Owner,Action"];
 const rows = [];
 for (const type of ["careers", "courses", "exams", "universities"]) {
@@ -25,7 +26,7 @@ for (const type of ["careers", "courses", "exams", "universities"]) {
             slug,
             record.nextReviewAt,
             "Content lead",
-            "Check primary sources and obtain editorial signoff",
+            research.has(slug) ? "Resolve listed gaps in course-sources and obtain editorial signoff" : "Check primary sources and obtain editorial signoff",
           ].join(","),
         );
       }

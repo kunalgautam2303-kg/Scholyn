@@ -57,7 +57,7 @@
       options.append(link("Full institution directory", "../universities/"));
       options.append(link("AISHE directory", "https://aishe.gov.in/"), link("UGC recognition", "https://www.ugc.gov.in/"), link("AICTE approvals", "https://www.aicte-india.org/"));
     }
-    if (filter === "Course") options.append(link("Academic programs","?type=Course"),link("Online / Short Courses","../skills/?view=courses"));
+    if (filter === "Course") options.append(link("Academic programs","?type=Course"),link("Online / Short Courses","../skills/?view=courses"),link("Check official course sources","../course-sources/"+(q?address({q}):"")));
     if (filter === "Exam") {
       context.append(make("h2", "Official preparation resources"));
       for (const r of resources.filter(r => r.kind === "exam")) options.append(link(r.title,r.url));

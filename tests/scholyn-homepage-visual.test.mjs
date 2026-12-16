@@ -37,16 +37,16 @@ try {
     assert.match(await page.locator('.hm-hero h1').evaluate(el=>getComputedStyle(el).fontFamily),/Inter/);
     assert.equal(await page.locator('.hm').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 252)');
     assert.equal(await page.locator('.hm-word-live').evaluate(el=>getComputedStyle(el).color),'rgb(33, 84, 191)');
-    assert.equal(await page.locator('#next-steps .hm-next-item').count(),4);
+    assert.equal(await page.locator('#next-steps .hm-next-item').count(),3);
     assert.equal(await page.locator('#trust, .hm-src').count(),0,'Removed homepage sections must not return');
     assert.equal(await page.getByText('How Scholyn builds trust',{exact:true}).count(),0);
-    assert.deepEqual(await page.locator('#next-steps .hm-next-item').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['assessment/index.html','./study-abroad/','careers/guides.html','./faq/']);
-    assert.equal(await page.locator('.hm-next-intro').evaluate(el=>getComputedStyle(el).position),'sticky');
+    assert.deepEqual(await page.locator('#next-steps .hm-next-item').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['assessment/index.html','./pathways/','./faq/']);
+    assert.equal(await page.locator('.hm-next-intro').evaluate(el=>getComputedStyle(el).position),'static');
     assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
     assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
-    assert.equal(await page.locator('#questions .hm-q').count(),6);
+    assert.equal(await page.locator('#questions .hm-q').count(),4);
     assert.deepEqual(await page.locator('#questions .hm-q').evaluateAll(cards=>cards.map(a=>a.getAttribute('href'))),
-      ['./discover/?type=Career','./discover/?type=Course','./discover/?type=Exam','./discover/?type=Institution','./skills/','./study-abroad/']);
+      ['./discover/?type=Career','./discover/?type=Course','./discover/?type=Exam','./discover/?type=Institution']);
     assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./skills/?category=technology-ai', './skills/?category=business-finance', './skills/?category=design-creativity', './skills/?category=communication', './skills/?category=science-research', './skills/?category=career-practical']);
     assert.equal(await page.locator('.hm-word-live').count(),1);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
@@ -150,65 +150,37 @@ try {
     assert.notEqual(await page.locator('#play').innerText(),'Pause');
     await page.close();
   });
-  await check('Next steps: stationary introduction and rising resources on native scroll',async()=>{
-    const page=await browser.newPage({viewport:{width:1365,height:533}});
+  await check('Compact next steps, responsive paths and stage suggestions',async()=>{
+    const page=await browser.newPage({viewport:{width:1440,height:900}});
     try {
       await page.goto(BASE,{waitUntil:'domcontentloaded'});
       await page.evaluate(()=>document.fonts.ready);
-      const intro=page.locator('.hm-next-intro'), list=page.locator('.hm-next-list');
-      const first=page.locator('.hm-next-item').first(), last=page.locator('.hm-next-item').last();
-      const measure=()=>page.evaluate(()=>{
-        const el=document.querySelector('.hm-next-intro'),list=document.querySelector('.hm-next-list');
-        const first=list.querySelector('.hm-next-item'),last=list.lastElementChild;
-        return {intro:el.getBoundingClientRect().top,list:list.getBoundingClientRect().top,
-          first:first.getBoundingClientRect().top,last:last.getBoundingClientRect().top,
-          firstHeight:first.getBoundingClientRect().height,scroll:scrollY};
-      });
-      await page.evaluate(()=>{
-        const el=document.querySelector('.hm-next-layout'), intro=document.querySelector('.hm-next-intro');
-        const y=el.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(intro).top)+40;
-        scrollTo({top:y,behavior:'instant'});
-      });
-      await page.waitForTimeout(300);
-      const a=await measure();
-      assert.ok(a.firstHeight>=205,'resources must have breathing room and meaningful scroll travel');
-      assert.ok(a.last-a.first>533,'not all four resources should fit in the same screen');
-      await page.mouse.move(10,200);
-      await page.mouse.wheel(0,180);
-      await page.waitForTimeout(400);
-      const b=await measure();
-      assert.ok(Math.abs(b.intro-a.intro)<3,'heading must stay fixed while scrolling');
-      assert.ok(b.list<a.list-140,'right content must actually rise with scrolling');
-      await page.mouse.wheel(0,-120);
-      await page.waitForTimeout(400);
-      const c=await measure();
-      assert.ok(Math.abs(c.intro-a.intro)<3,'heading must stay fixed on reverse scroll');
-      assert.ok(c.list>b.list+80,'right content must move back down on reverse scroll');
+      const section=page.locator('#next-steps');
+      await section.scrollIntoViewIfNeeded();
+      await page.waitForSelector('#next-steps.arrived');
+      assert.deepEqual(await section.locator('.hm-next-item').evaluateAll(items=>items.map(i=>getComputedStyle(i).animationDelay)),['0s','0.1s','0.2s']);
+      for(const [i,target] of ['./pathways/#subjects','./discover/?type=Career','./discover/?type=Course','./skills/?stage=18'].entries()){
+        await page.selectOption('#student-stage',{index:i+1});
+        assert.equal(await page.locator('#stage-advice a').getAttribute('href'),target);
+      }
+      const {height}=await section.boundingBox();
+      assert.ok(height>=360 && height<=480, 'Desktop next steps height '+height);
       await page.screenshot({path:path.join(OUT,'next-steps-desktop.png')});
-      await page.setViewportSize({width:390,height:844});
-      assert.equal(await intro.evaluate(el=>getComputedStyle(el).position),'static');
-      assert.equal(await list.locator('a').count(),4);
-      await last.scrollIntoViewIfNeeded();
-      assert.ok(await last.isVisible());
-      await page.setViewportSize({width:1365,height:533});
-      await page.emulateMedia({reducedMotion:'reduce'});
-      assert.equal(await intro.evaluate(el=>getComputedStyle(el).position),'static');
-      assert.equal(await first.evaluate(el=>getComputedStyle(el).animationName),'none');
+      assert.deepEqual(await page.locator('.hm-services a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['./study-abroad/','#next-steps']);
+      for(const [width,columns] of [[1440,4],[768,2],[375,1]]){
+        await page.setViewportSize({width,height:850});
+        const cards=await page.locator('.hm-q').evaluateAll(items=>items.map(i=>i.getBoundingClientRect().top));
+        assert.equal(cards.filter(y=>y===cards[0]).length,columns);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
     } finally { await page.close(); }
   });
-  await check('Planning motion: moving topics, native scroll, arrows and keyboard',async()=>{
+  await check('Planning motion: static shortcuts, native scroll, arrows and keyboard',async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>document.querySelector('#stats')?.classList.contains('is-enhanced'));
     await page.evaluate(()=>document.fonts.ready);
-    const track=page.locator('.hm-topic-track');
-    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'hm-topic-loop');
-    const a=await track.evaluate(el=>getComputedStyle(el).transform);
-    await page.waitForTimeout(300);
-    assert.notEqual(await track.evaluate(el=>getComputedStyle(el).transform),a);
-    await page.locator('.hm-topic-pause').click();
-    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
-    await page.locator('.hm-topic-pause').click();
+    assert.equal(await page.locator('.hm-shortcuts a').count(),6);
     const root=page.locator('#stats');
     assert.equal(await root.locator('.hm-plan-panel').count(),6);
     await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
@@ -238,7 +210,7 @@ try {
     await page.screenshot({path:path.join(OUT,'planning-short-desktop.png')});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>!document.querySelector('#stats').classList.contains('is-scroll-stage'));
-    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
+    assert.equal(await page.locator('.hm-next-item').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.close();
   });
   await check('Institution filters, skill discovery, saved activities and course comparison',async()=>{
@@ -253,7 +225,7 @@ try {
         assert.ok(labels.length && labels.every(label=>label.startsWith(kind)));
       }
       await page.goto(BASE);
-      await page.locator('.hm-q.c5').click();
+      await page.locator('.all-skills').click();
       await page.locator('.skill-card').first().waitFor();
       assert.equal(await page.locator('.skill-card').count(),24);
       await page.fill('#q','Python');
