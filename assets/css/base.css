@@ -16,7 +16,7 @@ img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:non
 @media(max-width:768px){:root{--section-space:38px;--fs-4xl:2.35rem;--fs-3xl:1.8rem}.container{width:min(100% - 28px,var(--container))}body{font-size:.9rem}}
 /* Shared foundation for existing static and generated education pages. */
 body:not([data-auth-gate="home"]) :is(.seo-page,.career-hero,.sa-hero,.faq-hero,.role-shell,.suite-shell,.auth-page) :is(h1,h2,h3){font-family:var(--font-family)!important;font-variation-settings:normal;letter-spacing:-.025em;}
-body .seo-page{font-family:var(--font-family)!important;}
+body .seo-page,body .review-page{font-family:var(--font-family)!important;}
 body:not([data-auth-gate="home"]) .seo-page :is(h1,h2,h3){font-weight:600;}
 
 /* Keep generated profile grids and long source URLs within the viewport. */

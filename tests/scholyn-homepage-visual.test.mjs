@@ -113,7 +113,12 @@ try {
     assert.equal(await stage(page),7);
     assert.ok(Number(await value(page,'.graduate'))>0.85,'graduate should be visible');
     assert.ok(Number(await value(page,'.cloud-pass'))<0.08,'cloud pass should clear at the end');
-    await scene(page,3,3600);
+    await scene(page,3,0);
+    // Wait for the reverse transition to settle even on a busy CI runner.
+    await page.waitForFunction(()=>{
+      const exams=document.querySelector('.hm-slide#entrance');
+      return exams && !exams.inert && Number(getComputedStyle(exams).opacity)>.9;
+    },null,{timeout:10000});
     assert.equal(await stage(page),3,'reverse scrolling must return to exams');
     await page.screenshot({path:path.join(OUT,'desktop-reverse.png')});
     await page.close();
