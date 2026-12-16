@@ -44,3 +44,25 @@ test('canonical generation owns institution queues and derived output instead of
   assert.match(packageJson.scripts.generate, /seo:sitemaps/);
   assert.match(packageJson.scripts['data:aishe:queue'], /build-aishe-enrichment-queue\.mjs/);
 });
+
+test("development preview guards both jobs and checks the deployed revision", () => {
+  const workflow = read(".github/workflows/scholyn-development-preview.yml");
+  assert.match(workflow, /branches: \[development\]/);
+  assert.equal(workflow.match(/if: github.ref == 'refs\/heads\/development'/g)?.length, 2);
+  assert.match(workflow, /check-github-pages-links\.py/);
+  assert.match(workflow, /\.commit == \$sha and \.branch == "development" and \.firebase == "disabled"/);
+  assert.doesNotMatch(workflow, /firebase deploy|contents: write/);
+});
+
+test("isolated QA covers the Windows file writer and loopback Firebase services", () => {
+  const workflow = read(".github/workflows/scholyn-isolated-checks.yml");
+  const config = JSON.parse(read("firebase.emulators.json"));
+  assert.match(workflow, /windows-latest[\s\S]+node --test tests\/write-file-retry\.test\.mjs/);
+  assert.match(workflow, /emulators:exec\s+--project demo-scholyn --config firebase\.emulators\.json/);
+  assert.match(workflow, /--only auth,firestore/);
+  assert.doesNotMatch(workflow, /firebase deploy|contents: write/);
+  assert.equal(config.firestore.rules, "firestore.rules");
+  for (const service of ["auth", "firestore"]) {
+    assert.equal(config.emulators[service].host, "127.0.0.1");
+  }
+});

@@ -9,7 +9,7 @@ import { buildPublicSearchIndex } from "./scholyn-seo/public-search-index.mjs";
 const records = await loadCollections();
 const approved = {};
 const dates = new Map();
-const research = new Set(JSON.parse(fs.readFileSync("assets/course-sources.json","utf8")).reviews.map(r=>r.courseId));
+const research = new Map(JSON.parse(fs.readFileSync("assets/course-sources.json","utf8")).reviews.map(r=>[r.courseId, r]));
 const queue = ["Course ID,Review due,Owner,Action"];
 const rows = [];
 for (const type of ["careers", "courses", "exams", "universities"]) {
@@ -21,12 +21,16 @@ for (const type of ["careers", "courses", "exams", "universities"]) {
       if (type === "courses") {
         if (errors.some((e) => !e.startsWith("Freshness review is overdue")))
           throw Error(slug + " " + errors.join(", "));
+        const review = research.get(slug);
+        const action = review
+          ? (review.evidence.access === "recheck" ? "Recheck source access. " : "") + review.check + " Obtain editorial signoff."
+          : "Check primary sources and obtain editorial signoff.";
         queue.push(
           [
             slug,
             record.nextReviewAt,
             "Content lead",
-            research.has(slug) ? "Resolve listed gaps in course-sources and obtain editorial signoff" : "Check primary sources and obtain editorial signoff",
+            /[,"\n\r]/.test(action) ? '"' + action.replaceAll('"', '""') + '"' : action,
           ].join(","),
         );
       }

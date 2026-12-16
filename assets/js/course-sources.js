@@ -1,6 +1,7 @@
 (async () => {
   "use strict";
   const search = document.getElementById("lookup");
+  const topic = document.getElementById("topic");
   const list = document.getElementById("evidence");
   const summary = document.getElementById("summary");
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
@@ -14,12 +15,17 @@
     });
     const params = new URLSearchParams(location.search);
     search.value = (params.get("q") || "").slice(0, 100);
+    topic.value = params.get("topic") || "";
+    if (topic.selectedIndex < 0) topic.value = "";
     function render() {
       const words = search.value.trim().split(/\s+/).map(normal);
       list.replaceChildren();
       for (const row of reviews) {
+        const {label, url, text, access} = row.evidence;
+        if (topic.value === "recheck" ? access !== "recheck" : topic.value && row.topic !== topic.value) continue;
         const sources = row.sources.map(key => authorities[key]);
-        const terms = normal([row.title, row.courseId, row.finding, ...sources.map(s => s[0])].join(" "));
+        sources.push([label, url]);
+        const terms = normal([row.title, row.courseId, row.finding, text, row.check, ...sources.map(s => s[0])].join(" "));
         if (!words.every(word => terms.includes(word))) continue;
         const card = document.createElement("article");
         const heading = make("h2",row.title);
@@ -30,16 +36,31 @@
         const links = document.createElement("nav");
         links.setAttribute("aria-label",row.title+" sources");
         for(const [name,url] of sources) links.append(Object.assign(make("a",name+" ↗"),{href:url}));
-        card.append(heading,make("p",row.finding),check,links);
+        if (row.topic === "discrepancy") card.append(make("small","Official sources differ"));
+        card.append(heading, make("p",row.finding), make("p",text), check, links);
+        if (access === "recheck") {
+          card.append(make("p", "Our automated check could not open " + label +
+            ". If the link fails, request the document from the institution."));
+        }
         list.append(card);
       }
       const count = list.childElementCount;
       summary.textContent = count ? count+" of "+reviews.length+" programmes · Sources checked "+checkedOn :
-        "No matching sources. Try a shorter course name or clear the search.";
+        "No matching sources. Try a shorter course name or clear the filters.";
     }
-    search.addEventListener("input", () => {
-      history.replaceState(null, "", search.value ? "?"+new URLSearchParams({q:search.value}) : location.pathname);
+    function update() {
+      const query = new URLSearchParams();
+      if (search.value) query.set("q", search.value);
+      if (topic.value) query.set("topic", topic.value);
+      history.replaceState(null, "", location.pathname + (query.size ? "?" + query : ""));
       render();
+    }
+    search.addEventListener("input", update);
+    topic.addEventListener("change", update);
+    document.getElementById("clear").addEventListener("click", () => {
+      search.value = topic.value = "";
+      update();
+      search.focus();
     });
     render();
   } catch {

@@ -24,3 +24,25 @@ test("Research covers the held courses without releasing unapproved guides",()=>
       })});
   }
 });
+
+test("Programme notes link to distinct sources and retain specific signoff tasks", () => {
+  const read = path => fs.readFileSync(new URL("../"+path, import.meta.url), "utf8");
+  const {reviews, authorities} = JSON.parse(read("assets/course-sources.json"));
+  const queue = read("docs/course-review-queue.csv").trim().split(/\r?\n/).slice(1);
+  const html = read("course-sources/index.html");
+  for (const row of reviews) {
+    const {label, url, text, access} = row.evidence;
+    const link = new URL(url);
+    assert.equal(link.protocol, "https:");
+    assert.ok(!link.username && !link.password && !/X-Amz-|token=|signature=/i.test(url));
+    assert.ok(!row.sources.some(key => authorities[key][1] === url));
+    assert.ok(label.length > 5 && text.length > 50);
+    assert.ok(["checked", "recheck"].includes(access));
+    assert.ok(html.includes('value="' + row.topic + '"'));
+    const task = queue.find(line => line.startsWith(row.courseId + ","));
+    if (task) {
+      assert.ok(task.includes(row.check) && task.includes("Obtain editorial signoff."));
+      assert.equal(task.includes("Recheck source access."), access === "recheck");
+    }
+  }
+});

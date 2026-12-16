@@ -23,9 +23,21 @@
       <h1>Check the source</h1>
       <p>Find the official notice for a course and see what to ask the college. Full guides for these programmes are under review.</p>
     </div>
-    <div role="search">
-      <label for="lookup">Find a course or authority</label>
-      <input type="search" id="lookup" maxlength="100" placeholder="Try BCA, nursing or AICTE">
+    <div role="search" class="row">
+      <label>Find a course or authority
+        <input type="search" id="lookup" maxlength="100" placeholder="Try BCA, nursing or AICTE">
+      </label>
+      <label>What to check
+        <select id="topic">
+          <option value="">All topics</option>
+          <option value="admission">Admissions and seats</option>
+          <option value="training">Coursework and training</option>
+          <option value="title">Degree titles</option>
+          <option value="discrepancy">Conflicting details</option>
+          <option value="recheck">Source access to recheck</option>
+        </select>
+      </label>
+      <button id="clear" type="button">Clear filters</button>
     </div>
     <p id="summary" role="status">Loading course sources…</p>
     <div id="evidence"></div>
