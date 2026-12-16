@@ -29,7 +29,7 @@ for(const file of publicHtml){
   else report.missingTheme.push(file);
   if(css.some(u=>u.startsWith('/')))report.rootRelativeAssets.push(file);
 }
-const routes=['index.html','careers/index.html','careers/actor/index.html','courses/index.html','courses/b-a-hons-economics/index.html','universities/index.html','universities/acsr-government-medical-college-nellore/index.html','exams/index.html','exams/afcat/index.html','questions/career-in-ai-data-science/index.html','compare/index.html','compare/afcat-vs-cds/index.html','study-abroad/index.html','study-abroad/application-planner/index.html','assessment/index.html','career-assessment/index.html','discover/index.html','pathways/index.html','planning/index.html','schools/index.html','faq/index.html','counselor-academy/index.html','counselor-library/index.html','experts/index.html','explore/index.html','auth/login.html','auth/register-student.html','auth/register-school.html','auth/register-counselor.html','auth/forgot-password.html','auth/role-selection.html','auth/welcome.html','auth/account.html','dashboard/dashboard.html','dashboard/profile.html','dashboard/settings.html','admin/dashboard.html','student/dashboard.html','school/dashboard.html','counselor/dashboard.html','university/dashboard.html','campus/index.html','saved/index.html','school-connect/index.html','university-connect/index.html'];
+const routes=['skills/index.html','index.html','careers/index.html','careers/actor/index.html','courses/index.html','courses/b-a-hons-economics/index.html','universities/index.html','universities/acsr-government-medical-college-nellore/index.html','exams/index.html','exams/afcat/index.html','questions/career-in-ai-data-science/index.html','compare/index.html','compare/afcat-vs-cds/index.html','study-abroad/index.html','study-abroad/application-planner/index.html','assessment/index.html','career-assessment/index.html','discover/index.html','pathways/index.html','planning/index.html','schools/index.html','faq/index.html','counselor-academy/index.html','counselor-library/index.html','experts/index.html','explore/index.html','auth/login.html','auth/register-student.html','auth/register-school.html','auth/register-counselor.html','auth/forgot-password.html','auth/role-selection.html','auth/welcome.html','auth/account.html','dashboard/dashboard.html','dashboard/profile.html','dashboard/settings.html','admin/dashboard.html','student/dashboard.html','school/dashboard.html','counselor/dashboard.html','university/dashboard.html','campus/index.html','saved/index.html','school-connect/index.html','university-connect/index.html'];
 const BASE=process.env.SCHOLYN_TEST_URL||'http://127.0.0.1:4173/';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try {
@@ -41,7 +41,22 @@ try {
    if(!publicHtml.includes(file)){report.errors.push({file,reason:'route not tracked'});continue;}
    const page=await context.newPage();
    try {
-    const response=await page.goto(new URL(file,BASE).href,{waitUntil:'domcontentloaded',timeout:15000});
+    // Follow the known legacy routes and wait for the signed-out landing page before measuring fonts.
+    const legacy = {
+      'admin/dashboard.html':'dashboard/dashboard.html', 'dashboard/profile.html':'dashboard/dashboard.html',
+      'dashboard/settings.html':'dashboard/dashboard.html', 'saved/index.html':'student/dashboard.html',
+      'university/dashboard.html':'index.html', 'school-connect/index.html':'index.html',
+      'campus/index.html':'university-connect/index.html'
+    };
+    const target=legacy[file] || file;
+    const protectedRoute=/data-auth-gate=["']protected["']/.test(read(target)) || target==='university-connect/index.html';
+    const expected=new URL(protectedRoute ? 'auth/login.html' : target,BASE);
+    const responses=[];
+    page.on('response',r=>{if(r.request().resourceType()==='document') responses.push(r);});
+    const response=await page.goto(new URL(file,BASE).href,{waitUntil:'commit',timeout:15000});
+    await page.waitForURL(u=>u.origin===expected.origin && u.pathname===expected.pathname,{waitUntil:'load',timeout:15000});
+    if(protectedRoute) assert.equal(new URL(page.url()).searchParams.get('next'),new URL(target,BASE).href);
+    assert.ok(responses.every(r=>r.ok() || (r.status()>=300 && r.status()<400)), 'Failed navigation on '+file);
     await page.evaluate(()=>document.fonts.ready);
     const metrics=await page.evaluate(()=>{
       const body=getComputedStyle(document.body),h=document.querySelector('main h1, h1'),s=getComputedStyle(document.documentElement);

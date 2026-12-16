@@ -50,7 +50,8 @@
   function onScroll() {
     if (!staged) return;
     const p = (scrollY - start()) / step;
-    if (p >= -.05 && p <= panels.length - 1 + .2) select(Math.round(p));
+    const target = clamp(Math.round(p));
+    if (target !== active) select(target);
   }
   function queue() {
     if (!frame) frame = requestAnimationFrame(() => { frame = 0; onScroll(); });
@@ -66,6 +67,7 @@
     if (!["ArrowLeft","ArrowRight"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     go(active + (e.key === "ArrowRight" ? 1 : -1));
+    if (panels.includes(e.target)) panels[active].focus({preventScroll:true});
     // Keep focus within the controls when an arrow becomes disabled.
     if (e.target === prev && prev.disabled) next.focus({preventScroll:true});
     if (e.target === next && next.disabled) prev.focus({preventScroll:true});

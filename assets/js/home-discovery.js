@@ -9,7 +9,12 @@
       return;
     }
     try {
-      data ??= fetch("assets/discovery.json").then((r) => r.json());
+      data ??= Promise.all([
+        fetch("assets/discovery.json").then(r => r.json()),
+        fetch("assets/skills.json").then(r => r.json()).catch(() => ({skills:[]}))
+      ]).then(([rows, {skills}]) => [
+        ...skills.map(s => ["Skill",s.title,s.id,s.topic + " " + s.task]), ...rows
+      ]);
       const catalogue = await data;
       const query = input.value.toLowerCase().trim();
       const today = new Date().toISOString().slice(0, 10);

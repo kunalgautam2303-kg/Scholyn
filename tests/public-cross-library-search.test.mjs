@@ -37,7 +37,9 @@ test('generated search inventory is exactly the canonical published Career/Cours
   const expected = (manifest.pages || []).filter(page => page.kind === 'entity' &&
     ['careers', 'courses', 'exams'].includes(page.type)).map(page => page.pathname).sort();
   const actual = (index.records || []).map(item => item.href).sort();
-  assert.ok(actual.length >= 700, 'Expected the large verified public catalogue');
+  const held = read('docs/course-review-queue.csv').trim().split(/\r?\n/).slice(1).map(row=>row.split(',')[0]);
+  assert.equal(actual.length + held.length, 376 + 229 + 121, 'Each canonical guide must be published or explicitly held');
+  for (const id of held) assert.ok(!actual.includes('/courses/'+id+'/'));
   assert.deepEqual(actual, expected, 'Search must not contain private, draft or missing entity pages');
   assert.equal(new Set(actual).size, actual.length, 'No duplicate paths');
   assert.ok(actual.some(url => url === '/careers/graphic-designer/'));

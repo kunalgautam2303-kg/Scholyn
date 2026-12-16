@@ -45,7 +45,9 @@ try {
     assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
     assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
     assert.equal(await page.locator('#questions .hm-q').count(),6);
-    assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./pathways/#subjects','./pathways/#compare','./pathways/#aid','./pathways/#brief']);
+    assert.deepEqual(await page.locator('#questions .hm-q').evaluateAll(cards=>cards.map(a=>a.getAttribute('href'))),
+      ['./discover/?type=Career','./discover/?type=Course','./discover/?type=Exam','./discover/?type=Institution','./skills/','./study-abroad/']);
+    assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./skills/?category=technology-ai', './skills/?category=business-finance', './skills/?category=design-creativity', './skills/?category=communication', './skills/?category=science-research', './skills/?category=career-practical']);
     assert.equal(await page.locator('.hm-word-live').count(),1);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
     assert.equal(await page.locator('#watch, .preview-label').count(),0);
@@ -203,11 +205,12 @@ try {
     assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
     await page.locator('.hm-topic-pause').click();
     const root=page.locator('#stats');
+    assert.equal(await root.locator('.hm-plan-panel').count(),6);
     await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
     const scrollStage=async(i)=>{await page.evaluate(i=>{
       const el=document.querySelector('#stats'),s=getComputedStyle(el);
       const start=el.getBoundingClientRect().top+scrollY+parseFloat(s.paddingTop)-parseFloat(el.style.getPropertyValue('--plan-top'));
-      const step=parseFloat(el.style.getPropertyValue('--plan-distance'))/3;
+      const step=parseFloat(el.style.getPropertyValue('--plan-distance'))/5;
       scrollTo({top:start+i*step,behavior:'instant'});
     },i);await page.waitForFunction(i=>document.querySelector('#stats').dataset.planActive===String(i),i);};
     await page.mouse.move(0,0);
@@ -225,13 +228,43 @@ try {
     await page.waitForFunction(()=>document.querySelector('#stats').dataset.planActive==='1');
     await page.setViewportSize({width:1365,height:617});
     await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
-    await scrollStage(3);
+    await scrollStage(5);
     assert.equal(await page.locator('[data-plan-next]').isDisabled(),true);
     await page.screenshot({path:path.join(OUT,'planning-short-desktop.png')});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>!document.querySelector('#stats').classList.contains('is-scroll-stage'));
     assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.close();
+  });
+  await check('Institution filters, skill discovery, saved activities and course comparison',async()=>{
+    const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+    try {
+      await page.goto(BASE);
+      await page.locator('.hm-q.c4').click();
+      await page.locator('.results a').first().waitFor();
+      for (const kind of ['College','University','Institute']) {
+        await page.selectOption('#institution-kind',kind);
+        const labels=await page.locator('.results small').allTextContents();
+        assert.ok(labels.length && labels.every(label=>label.startsWith(kind)));
+      }
+      await page.goto(BASE);
+      await page.locator('.hm-q.c5').click();
+      await page.locator('.skill-card').first().waitFor();
+      assert.equal(await page.locator('.skill-card').count(),24);
+      await page.fill('#q','Python');
+      await page.locator('.save').first().click();
+      await page.reload();
+      await page.click('#saved');
+      assert.equal(await page.locator('.skill-card').count(),1);
+      await page.locator('.skill-card h2 a').click();
+      await page.click('.practice button');
+      assert.equal(await page.locator('.practice p').getAttribute('lang'),'hi');
+      await page.getByText('Compare online courses',{exact:true}).click();
+      await page.locator('[data-compare]').first().click();
+      await page.locator('[data-compare]').nth(1).click();
+      assert.equal(await page.locator('.compare-grid > div').count(),2);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    } finally { await page.close(); }
   });
   await check('Student and school preview: search, verification fallback, brief and withdrawal',async()=>{
     const page=await browser.newPage({viewport:{width:375,height:812},hasTouch:true,isMobile:true});

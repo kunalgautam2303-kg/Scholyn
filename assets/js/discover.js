@@ -2,11 +2,11 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const kinds = {
+    Skill: "Skills",
     Career: "Careers",
     Course: "Courses",
     Exam: "Exams",
-    College: "Colleges",
-    University: "Universities & institutes",
+    Institution: "Colleges & Universities",
     Guide: "Counsellor guides",
   };
   const norm = (s) => s.toLowerCase().replace(/[.\-]/g, "").trim();
@@ -21,6 +21,14 @@
   let rows = [],
     limit = 6;
   let filter = Object.hasOwn(kinds, params.get("type")) ? params.get("type") : "";
+  const institutions = ["College", "University", "Institute"];
+  let subtype = [params.get("kind"),params.get("type")].find(key=>institutions.includes(key)) || "";
+  if (subtype) filter = "Institution";
+  const institutionKind = $("institution-kind");
+  institutionKind.value = subtype;
+  institutionKind.onchange = () => { subtype = institutionKind.value; update(); };
+  const searchState = () => ({ q:query.value.trim(), type:filter, ...(filter==="Institution" && subtype ? {kind:subtype} : {}) });
+  let skills = [], resources = [];
   query.value = (params.get("q") || "").slice(0, 100);
   function render() {
     const q = query.value.trim(),
@@ -29,11 +37,38 @@
     let count = 0,
       more = false;
     list.replaceChildren();
+    const context = $("context");
+    context.replaceChildren();
+    $("institution-options").hidden = filter !== "Institution";
+    const heading = document.querySelector(".intro h1");
+    heading.textContent = kinds[filter] || "Explore your options";
+    document.title = heading.textContent + " | Scholyn";
+    document.querySelector(".intro p").textContent = ({
+      Institution:"Search by name, city or state. Check the campus, affiliation and degree-awarding body before you apply.",
+      Exam:"Find an entrance exam and check the latest dates with the exam authority.",
+      Course:"Explore academic programmes or choose a short course to learn a new skill.",
+      Career:"Explore the work, study routes and skills behind each career.",
+      Skill:"Try practical activities and find related courses and careers.",
+      Guide:"Read advice on choosing subjects, courses and careers."
+    })[filter] || "Start with a skill, subject, career or city to see related options.";
+    const options = make("nav");
+    options.setAttribute("aria-label", "Related options");
+    if (filter === "Institution") {
+      options.append(link("Full institution directory", "../universities/"));
+      options.append(link("AISHE directory", "https://aishe.gov.in/"), link("UGC recognition", "https://www.ugc.gov.in/"), link("AICTE approvals", "https://www.aicte-india.org/"));
+    }
+    if (filter === "Course") options.append(link("Academic programs","?type=Course"),link("Online / Short Courses","../skills/?view=courses"));
+    if (filter === "Exam") {
+      context.append(make("h2", "Official preparation resources"));
+      for (const r of resources.filter(r => r.kind === "exam")) options.append(link(r.title,r.url));
+    }
+    if (filter === "Skill" || filter === "Career") options.append(link("Browse skills and practice activities","../skills/"));
+    if (options.childElementCount) context.append(options);
     for (const [key, label] of Object.entries(kinds)) {
       if (filter && filter !== key) continue;
       const matches = rows.filter(
         ([kind, title, , terms]) =>
-          (kind === key || (key === "University" && kind === "Institute")) &&
+          (kind === key || (key === "Institution" && institutions.includes(kind) && (!subtype || kind === subtype))) &&
           words.every((term) => norm(title + " " + terms).includes(term)),
       );
       if (!matches.length) continue;
@@ -52,7 +87,7 @@
       list.append(make("h2", label + " · " + matches.length), grid);
       for (const [kind, title, path, terms] of matches.slice(0, limit)) {
         const destination =
-          kind === "Guide" || path === "pathways/" ? "../" + path : address({ q, type: filter, read: path });
+          kind === "Skill" || kind === "Guide" || path === "pathways/" ? "../" + path : address({ ...searchState(), read: path });
         const a = link("", destination);
         a.append(make("small", kind + " ↗"), make("strong", title));
         if (kind === "College" || kind === "University" || kind === "Institute")
@@ -69,7 +104,7 @@
   }
   function update() {
     limit = 6;
-    history.replaceState(null, "", address({ q: query.value.trim(), type: filter }));
+    history.replaceState(null, "", address(searchState()));
     render();
   }
   async function read(row) {
@@ -77,7 +112,7 @@
     $("search").hidden = true;
     document.querySelector(".intro").hidden = true;
     guide.hidden = false;
-    const back = link("← Search results", address({ q: query.value, type: filter }));
+    const back = link("← Search results", address(searchState()));
     guide.append(back, make("p", kind, "tag"), make("h1", title));
     document.title = title + " | Scholyn";
     const nav = make("nav", "");
@@ -89,7 +124,30 @@
       link("Prepare family brief", planner + "#brief"),
     );
     guide.append(nav);
-    if (["College", "University", "Institute"].includes(kind))
+    const linked = skills.filter(s => s.careers.some(id => path === "careers/" + id + "/")
+      || path === "courses/" + s.program + "/" || path === "exams/" + s.exam + "/");
+    if (linked.length) {
+      const box = make("div","","notice");
+      box.append(make("strong","Related skills and study options"),make("p","Explore these suggestions and check the current entry requirements for each programme."));
+      const links = make("nav");
+      links.setAttribute("aria-label","Skills and routes");
+      for (const s of linked) links.append(link(s.title,"../skills/?skill="+s.id));
+      const paths = new Set(linked.flatMap(s => ["courses/"+s.program+"/","exams/"+s.exam+"/"]));
+      for (const [,label,route] of rows) if (route !== path && paths.has(route)) links.append(link(label,address({read:route})));
+      box.append(links);
+      guide.append(box);
+    }
+    if (kind === "Exam") {
+      const official = make("nav");
+      official.setAttribute("aria-label","Official exam preparation");
+      for(const r of resources.filter(r=>r.kind==="exam")) {
+        if ((r.source==="upsc" && /upsc|civil-services|cds|nda/.test(path)) ||
+            (r.source==="ssc" && path.includes("ssc-")) ||
+            (r.source==="nta" && (r.url.includes("neet.") ? path.includes("neet-ug") : /jee-main|cuet|neet-ug/.test(path)))) official.append(link(r.title,r.url));
+      }
+      guide.append(official);
+    }
+    if (institutions.includes(kind))
       guide.append(
         make(
           "p",
@@ -163,14 +221,20 @@
         (kind === "Guide" || due >= today || (!due && path.startsWith("universities/"))),
     );
     if (!rows.length) throw Error();
+    const library = await fetch("../assets/skills.json").then(r => r.json()).catch(() => null);
+    if (library) {
+      ({skills, resources} = library);
+      for (const s of skills) rows.push(["Skill",s.title,"skills/?skill="+s.id,s.topic+" "+s.task+" "+s.careers.join(" ")]);
+    }
     const row = rows.find((r) => r[2] === params.get("read"));
-    if (row && !row[2].includes("#") && row[2] !== "pathways/") return read(row);
+    if (row && row[0] !== "Skill" && !row[2].includes("#") && row[2] !== "pathways/") return read(row);
     for (const [key, label] of Object.entries({ "": "All", ...kinds })) {
       const button = make("button", label);
       button.type = "button";
       button.value = key;
       button.onclick = () => {
         filter = key;
+        if (filter !== "Institution") subtype = institutionKind.value = "";
         update();
       };
       $("choices").append(button);

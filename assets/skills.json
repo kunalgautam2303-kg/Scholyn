@@ -1,0 +1,2183 @@
+{
+  "categories": [
+    {
+      "id": "technology-ai",
+      "name": "Technology & AI"
+    },
+    {
+      "id": "business-finance",
+      "name": "Business & Finance"
+    },
+    {
+      "id": "design-creativity",
+      "name": "Design & Creativity"
+    },
+    {
+      "id": "communication",
+      "name": "Communication"
+    },
+    {
+      "id": "science-research",
+      "name": "Science & Research"
+    },
+    {
+      "id": "career-practical",
+      "name": "Career & Practical Skills"
+    }
+  ],
+  "skills": [
+    {
+      "id": "python-basics",
+      "title": "Python basics",
+      "category": "technology-ai",
+      "topic": "Programming",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Program a simple calculator",
+      "about": "Break a problem into steps a computer can repeat. A few lines of code can save an afternoon of sorting results.",
+      "practice": "Write a calculator that adds, subtracts, multiplies and divides. What should it say when someone divides by zero?",
+      "hindi": "दो संख्याओं का कैलकुलेटर बनाएँ। शून्य से भाग देने पर एक संदेश दिखाएँ।",
+      "careers": [
+        "software-developer",
+        "data-scientist",
+        "statistical-programmer",
+        "machine-learning-engineer",
+        "software-engineer"
+      ],
+      "program": "btech-in-computer-science-and-engineering",
+      "exam": "jee-main"
+    },
+    {
+      "id": "web-basics",
+      "title": "Web development basics",
+      "category": "technology-ai",
+      "topic": "Web",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Build a page about a hobby",
+      "about": "Use HTML to organise words and links, then CSS to make them easy to read on any screen.",
+      "practice": "Make a page about a hobby with a heading, a short list and a link. Navigate it using only the Tab and Enter keys.",
+      "hindi": "अपने शौक पर एक पेज बनाएँ और सिर्फ़ कीबोर्ड से उसकी लिंक खोलें।",
+      "careers": [
+        "web-designer",
+        "ui-designer",
+        "software-engineer",
+        "software-developer",
+        "interaction-designer"
+      ],
+      "program": "btech-in-computer-science-and-design",
+      "exam": "jee-main"
+    },
+    {
+      "id": "data-literacy",
+      "title": "Data literacy",
+      "category": "technology-ai",
+      "topic": "Data",
+      "practical": false,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Tell a story with a chart",
+      "about": "Find patterns in tables and explain what a number measures. A clear chart can help a team decide what to change.",
+      "practice": "Chart the number of books borrowed on five imaginary school days. Label both axes and write one sentence about the busiest day.",
+      "hindi": "पाँच काल्पनिक दिनों में उधार ली गई किताबों का चार्ट बनाकर सबसे व्यस्त दिन बताएँ।",
+      "careers": [
+        "data-analyst",
+        "business-analyst",
+        "market-research-analyst",
+        "economist",
+        "sports-analyst"
+      ],
+      "program": "b-a-hons-economics",
+      "exam": "cuet"
+    },
+    {
+      "id": "ai-literacy",
+      "title": "AI literacy",
+      "category": "technology-ai",
+      "topic": "AI",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Check an AI answer",
+      "about": "Separate a useful suggestion from an unsupported claim. This matters when a fluent answer hides a mistake.",
+      "practice": "Choose two AI explanations of an event in history. Check one date against a museum archive and note what remains uncertain.",
+      "hindi": "किसी ऐतिहासिक घटना पर एआई के दो जवाब पढ़ें और एक तारीख़ संग्रहालय के रिकॉर्ड से जाँचें।",
+      "careers": [
+        "artificial-intelligence-engineer",
+        "data-scientist",
+        "machine-learning-engineer",
+        "product-manager",
+        "software-developer"
+      ],
+      "program": "btech-in-artificial-intelligence-and-data-science",
+      "exam": "jee-main"
+    },
+    {
+      "id": "budgeting",
+      "title": "Personal budgeting",
+      "category": "business-finance",
+      "topic": "Finance",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 9,
+      "task": "Plan a month of spending",
+      "about": "Separate recurring expenses from flexible ones so you can see the trade-offs before making a choice.",
+      "practice": "Give a fictional student ₹2,000 for travel, meals and books. Now raise the travel cost by ₹200 and rebalance the plan.",
+      "hindi": "एक छात्र का ₹2,000 का काल्पनिक बजट बनाएँ। यात्रा खर्च ₹200 बढ़ने पर इसे फिर से बाँटें।",
+      "careers": [
+        "financial-planner",
+        "financial-analyst",
+        "cost-accountant",
+        "entrepreneur",
+        "event-manager"
+      ],
+      "program": "bachelor-of-commerce-b-com",
+      "exam": "cuet"
+    },
+    {
+      "id": "spreadsheet-basics",
+      "title": "Spreadsheet basics",
+      "category": "business-finance",
+      "topic": "Office",
+      "practical": true,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Make a working expense sheet",
+      "about": "Use cells, formulas and sorting to turn a list into a report that updates when the numbers change.",
+      "practice": "List five supplies for a school fair. Multiply quantity by price, total the column and check what changes when you double one quantity.",
+      "hindi": "मेले की पाँच चीज़ों की मात्रा और दाम लिखें। फ़ॉर्मूले से कुल निकालें और एक मात्रा दोगुनी करें।",
+      "careers": [
+        "business-analyst",
+        "data-analyst",
+        "operations-manager",
+        "financial-analyst",
+        "logistics-coordinator"
+      ],
+      "program": "bachelor-of-commerce-honours",
+      "exam": "cuet"
+    },
+    {
+      "id": "marketing-basics",
+      "title": "Marketing basics",
+      "category": "business-finance",
+      "topic": "Marketing",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 9,
+      "task": "Write two versions of a campaign",
+      "about": "Match a message to the people you want to reach. Teams use this when planning events or launching products.",
+      "practice": "Write two invitations to a school exhibition, one for parents and one for classmates. Underline the words you changed.",
+      "hindi": "स्कूल प्रदर्शनी के लिए माता-पिता और दोस्तों को अलग निमंत्रण लिखें और फ़र्क बताएँ।",
+      "careers": [
+        "marketing-manager",
+        "brand-manager",
+        "digital-marketing-manager",
+        "advertising-executive",
+        "copywriter"
+      ],
+      "program": "bachelor-of-business-administration-bba",
+      "exam": "cuet"
+    },
+    {
+      "id": "entrepreneurship",
+      "title": "Entrepreneurship basics",
+      "category": "business-finance",
+      "topic": "Business",
+      "practical": false,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Test a business idea",
+      "about": "Identify a problem someone would pay to solve and test it before spending money on a product.",
+      "practice": "Sketch a school stationery exchange. Write who would use it, one cost and one question that could change your plan.",
+      "hindi": "स्कूल में स्टेशनरी अदला-बदली की योजना बनाएँ। एक खर्च और एक ज़रूरी सवाल लिखें।",
+      "careers": [
+        "entrepreneur",
+        "startup-founder",
+        "social-entrepreneur",
+        "family-business-manager",
+        "hospitality-entrepreneur"
+      ],
+      "program": "bachelor-of-management-studies-bms",
+      "exam": "cuet"
+    },
+    {
+      "id": "visual-design",
+      "title": "Visual design",
+      "category": "design-creativity",
+      "topic": "Design",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Design a poster that reads at a glance",
+      "about": "Use contrast, scale and space to guide the eye. A clear hierarchy helps someone spot the details that matter.",
+      "practice": "Design a concert poster in two colours. Show it for five seconds and ask which detail stood out first.",
+      "hindi": "दो रंगों में संगीत कार्यक्रम का पोस्टर बनाएँ। पाँच सेकंड दिखाकर पूछें कि सबसे पहले क्या दिखा।",
+      "careers": [
+        "graphic-designer",
+        "art-director",
+        "communication-designer",
+        "ui-designer",
+        "web-designer"
+      ],
+      "program": "bachelor-of-design-b-des",
+      "exam": "uceed"
+    },
+    {
+      "id": "layout-design",
+      "title": "Layout and typography",
+      "category": "design-creativity",
+      "topic": "Design",
+      "practical": true,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Lay out a one-page newsletter",
+      "about": "Combine type, margins and alignment to make a page easy to scan in print or on a phone.",
+      "practice": "Arrange a headline, two stories and a caption on one page. Limit yourself to two type sizes, then check the reading order.",
+      "hindi": "एक पन्ने पर शीर्षक, दो ख़बरें और एक कैप्शन सजाएँ। अक्षरों के सिर्फ़ दो आकार रखें।",
+      "careers": [
+        "graphic-designer",
+        "graphic-production-operator",
+        "communication-designer",
+        "art-director",
+        "web-designer"
+      ],
+      "program": "b-des-fashion-communication",
+      "exam": "nift-entrance"
+    },
+    {
+      "id": "digital-illustration",
+      "title": "Digital illustration",
+      "category": "design-creativity",
+      "topic": "Art",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Draw a family of icons",
+      "about": "Build a consistent visual language from simple shapes. Illustrators use it for apps, signs and stories.",
+      "practice": "Draw a library, a bus stop and a café using the same grid and line weight. Test if someone can name them without captions.",
+      "hindi": "एक जैसे ग्रिड पर पुस्तकालय, बस स्टॉप और कैफ़े के चिह्न बनाएँ। बिना नाम के पहचान जाँचें।",
+      "careers": [
+        "illustrator",
+        "animator",
+        "animation-designer",
+        "graphic-designer",
+        "game-designer"
+      ],
+      "program": "bachelor-of-design-b-des",
+      "exam": "nid-dat"
+    },
+    {
+      "id": "design-research",
+      "title": "Design research",
+      "category": "design-creativity",
+      "topic": "Research",
+      "practical": false,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Compare two page layouts",
+      "about": "Observe where people hesitate when using a product. Their behaviour can reveal problems a designer missed.",
+      "practice": "Count the steps needed to find a timetable on two school websites. Sketch a shorter path and explain your choice.",
+      "hindi": "दो स्कूल वेबसाइट पर समय सारणी खोजने के चरण गिनें और एक छोटा रास्ता सुझाएँ।",
+      "careers": [
+        "ux-researcher",
+        "ux-designer",
+        "design-researcher",
+        "product-designer",
+        "service-designer"
+      ],
+      "program": "bachelor-of-design-b-des",
+      "exam": "uceed"
+    },
+    {
+      "id": "english-writing",
+      "title": "English writing",
+      "category": "communication",
+      "topic": "Language",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Rewrite a confusing notice",
+      "about": "Choose words that make the intended action clear. Readers should know what to do and when.",
+      "practice": "Rewrite “A meeting will be conducted in due course” as a notice with an invented date, place and purpose. Keep it under 25 words.",
+      "hindi": "बैठक की तारीख़, जगह और उद्देश्य बताते हुए अंग्रेज़ी में 25 शब्दों से छोटा नोटिस लिखें।",
+      "careers": [
+        "copywriter",
+        "journalist",
+        "language-content-writer",
+        "corporate-communication-manager",
+        "instructional-designer"
+      ],
+      "program": "b-a-hons-english",
+      "exam": "cuet"
+    },
+    {
+      "id": "public-speaking",
+      "title": "Public speaking",
+      "category": "communication",
+      "topic": "Speaking",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Give a 90-second talk",
+      "about": "Structure an idea so a listener can follow it without notes. This helps with pitches, interviews and classroom presentations.",
+      "practice": "Explain a favourite topic in 90 seconds. Start with a question, give one example and finish with a takeaway. Repeat without filler words.",
+      "hindi": "90 सेकंड में अपनी पसंद का विषय समझाएँ। एक सवाल, एक उदाहरण और एक निष्कर्ष रखें।",
+      "careers": [
+        "news-anchor",
+        "school-teacher",
+        "science-communicator",
+        "public-relations-officer",
+        "tour-manager"
+      ],
+      "program": "b-a-hons-english",
+      "exam": "cuet"
+    },
+    {
+      "id": "active-listening",
+      "title": "Active listening",
+      "category": "communication",
+      "topic": "Interpersonal",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Listen for the missing detail",
+      "about": "Restate another person’s point before you suggest an answer. This helps teams avoid solving the wrong problem.",
+      "practice": "Imagine a guest says their room is too noisy to study. Write a reply that summarises the concern and asks one open question.",
+      "hindi": "एक अतिथि के कमरे में शोर है। उनकी परेशानी अपने शब्दों में दोहराएँ और एक खुला सवाल पूछें।",
+      "careers": [
+        "career-counselor",
+        "guest-relations-manager",
+        "human-resource-manager",
+        "school-counsellor",
+        "ux-researcher"
+      ],
+      "program": "b-a-hons-psychology",
+      "exam": "cuet"
+    },
+    {
+      "id": "media-literacy",
+      "title": "Media literacy",
+      "category": "communication",
+      "topic": "Humanities",
+      "practical": false,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Trace a headline to its source",
+      "about": "Distinguish a reported fact from a writer’s interpretation. It helps you judge what to share.",
+      "practice": "Compare two headlines about the same event. Mark the factual claims, find the original announcement and rewrite one headline neutrally.",
+      "hindi": "एक घटना की दो सुर्खियाँ पढ़ें। मूल घोषणा जाँचें और एक निष्पक्ष सुर्खी लिखें।",
+      "careers": [
+        "journalist",
+        "documentary-filmmaker",
+        "social-media-manager",
+        "news-anchor",
+        "digital-content-creator"
+      ],
+      "program": "b-a-hons-english",
+      "exam": "cuet"
+    },
+    {
+      "id": "scientific-method",
+      "title": "Scientific method",
+      "category": "science-research",
+      "topic": "Research",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Plan a fair experiment",
+      "about": "Turn a question into a prediction you can test. Changing one thing at a time makes the result easier to interpret.",
+      "practice": "Plan a test of how paper shape affects falling time. List what you would change, what to keep constant and what to measure.",
+      "hindi": "कागज़ के आकार और गिरने के समय पर प्रयोग की योजना बनाएँ। क्या बदलेंगे और क्या स्थिर रखेंगे?",
+      "careers": [
+        "lab-research-scientist",
+        "biologist",
+        "chemist",
+        "physicist",
+        "research-assistant"
+      ],
+      "program": "b-tech-biotechnology",
+      "exam": "iiser-aptitude-test"
+    },
+    {
+      "id": "statistics-basics",
+      "title": "Statistics basics",
+      "category": "science-research",
+      "topic": "Math",
+      "practical": false,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Find the number that tells the story",
+      "about": "Summarise a group of observations. Choosing between the mean and median can change how you describe a typical day.",
+      "practice": "For travel times of 10, 11, 12, 13 and 54 minutes, find the mean and median. Which better describes most journeys? Why?",
+      "hindi": "10, 11, 12, 13 और 54 मिनट का औसत और माध्यिका निकालें। आम यात्रा को कौन बेहतर दिखाता है?",
+      "careers": [
+        "statistician",
+        "biostatistician",
+        "research-statistician",
+        "actuary",
+        "data-analyst"
+      ],
+      "program": "b-a-hons-economics",
+      "exam": "isi-admission-test"
+    },
+    {
+      "id": "environmental-literacy",
+      "title": "Environmental literacy",
+      "category": "science-research",
+      "topic": "Environment",
+      "practical": false,
+      "level": "Beginner",
+      "stage": 6,
+      "task": "Map water use at school",
+      "about": "Connect everyday choices to the resources they consume. Observing a pattern is a first step towards reducing waste.",
+      "practice": "Draw a map of three places water is used at an imaginary school. Mark where you would measure use before proposing a change.",
+      "hindi": "काल्पनिक स्कूल में पानी के उपयोग की तीन जगहें बनाएँ। बताएँ कि कहाँ मापना शुरू करेंगे।",
+      "careers": [
+        "environmental-scientist",
+        "environmental-engineer",
+        "sustainability-analyst",
+        "conservation-scientist",
+        "ecologist"
+      ],
+      "program": "btech-in-environmental-engineering",
+      "exam": "jee-main"
+    },
+    {
+      "id": "research-literacy",
+      "title": "Research literacy",
+      "category": "science-research",
+      "topic": "Research",
+      "practical": false,
+      "level": "Intermediate",
+      "stage": 9,
+      "task": "Separate evidence from opinion",
+      "about": "Judge whether a source supports the claim being made. This helps when writing essays or reviewing studies.",
+      "practice": "Find a short news story about a survey. Identify the sample, one opinion and one question the survey cannot answer.",
+      "hindi": "सर्वे की ख़बर में नमूना, एक राय और एक ऐसा सवाल पहचानें जिसका जवाब सर्वे नहीं देता।",
+      "careers": [
+        "research-assistant",
+        "journalist",
+        "policy-analyst",
+        "market-research-analyst",
+        "research-psychologist"
+      ],
+      "program": "b-a-hons-sociology",
+      "exam": "cuet"
+    },
+    {
+      "id": "electrical-literacy",
+      "title": "Electrical fundamentals",
+      "category": "career-practical",
+      "topic": "Electrical",
+      "practical": true,
+      "level": "Beginner",
+      "stage": 9,
+      "task": "Read a circuit diagram",
+      "about": "Recognise the symbols people use to describe how a circuit is connected. Technicians use these drawings to communicate a design.",
+      "practice": "On a printed diagram, circle the cell, switch and lamp. Draw a dotted path between them. Use paper only and leave all equipment disconnected.",
+      "hindi": "कागज़ पर बने चित्र में सेल, स्विच और बल्ब पहचानें। किसी असली उपकरण का प्रयोग न करें।",
+      "careers": [
+        "electrician",
+        "electrical-engineer",
+        "electronics-engineer",
+        "solar-panel-technician",
+        "instrumentation-engineer"
+      ],
+      "program": "btech-in-electrical-engineering",
+      "exam": "jee-main"
+    },
+    {
+      "id": "automotive-literacy",
+      "title": "Automotive fundamentals",
+      "category": "career-practical",
+      "topic": "Automotive",
+      "practical": true,
+      "level": "Beginner",
+      "stage": 9,
+      "task": "Map a vehicle’s main systems",
+      "about": "Read a diagram to see how the parts of a vehicle form larger systems. A shared vocabulary helps explain observations.",
+      "practice": "On a printed picture of a car, label the wheels, body and steering wheel. Group the labels by function without touching a vehicle.",
+      "hindi": "कार की तस्वीर में पहिए, बॉडी और स्टीयरिंग पहचानें। केवल चित्र का प्रयोग करें।",
+      "careers": [
+        "automotive-technician",
+        "automobile-engineer",
+        "mechanical-engineer",
+        "mechatronics-engineer",
+        "transportation-designer"
+      ],
+      "program": "btech-in-mechanical-engineering",
+      "exam": "jee-main"
+    },
+    {
+      "id": "agriculture-literacy",
+      "title": "Agriculture fundamentals",
+      "category": "career-practical",
+      "topic": "Agriculture",
+      "practical": true,
+      "level": "Beginner",
+      "stage": 9,
+      "task": "Compare two growing seasons",
+      "about": "Relate crop choices to soil, rainfall and timing. A simple calendar can show why one plan may suit a season better.",
+      "practice": "Imagine one crop needs four rainy months and another needs two. Mark both on a calendar with three rainy months. What information is missing?",
+      "hindi": "एक फसल को चार और दूसरी को दो महीने बारिश चाहिए। तीन बरसाती महीनों वाले कैलेंडर पर दोनों दिखाएँ।",
+      "careers": [
+        "agronomist",
+        "agricultural-scientist",
+        "agricultural-engineer",
+        "horticulturist",
+        "soil-scientist"
+      ],
+      "program": "b-sc-hons-agriculture",
+      "exam": "icar-aieea"
+    },
+    {
+      "id": "hospitality-basics",
+      "title": "Hospitality basics",
+      "category": "career-practical",
+      "topic": "Hospitality",
+      "practical": true,
+      "level": "Beginner",
+      "stage": 9,
+      "task": "Plan a welcoming check-in",
+      "about": "Organise a guest’s first few minutes so they know what happens next. Clear handovers matter when a team changes shifts.",
+      "practice": "Create a five-step check-in for a fictional guest arriving early. Include a welcome, a waiting option and a handover note. Use no personal details.",
+      "hindi": "जल्दी आए मेहमान के लिए स्वागत, प्रतीक्षा का विकल्प और अगली शिफ़्ट का नोट मिलाकर पाँच चरण लिखें।",
+      "careers": [
+        "hotel-manager",
+        "guest-relations-manager",
+        "front-office-manager",
+        "resort-manager",
+        "food-beverage-manager"
+      ],
+      "program": "b-sc-in-hospitality-and-hotel-administration-generic",
+      "exam": "nchm-jee"
+    }
+  ],
+  "resources": [
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/starting-maths-patterns-and-formulas/content-section-0",
+      "title": "Patterns and formulas",
+      "skills": [
+        "data-literacy",
+        "statistics-basics"
+      ],
+      "duration": "5 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/personal-finance/managing-my-money-young-adults/content-section-0",
+      "title": "Money management for young adults",
+      "skills": [
+        "budgeting"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-0",
+      "title": "Charts in Excel",
+      "skills": [
+        "data-literacy",
+        "spreadsheet-basics"
+      ],
+      "duration": "6 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/content-section-0",
+      "title": "Bookkeeping fundamentals",
+      "skills": [
+        "budgeting",
+        "spreadsheet-basics"
+      ],
+      "duration": "8 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/marketing-the-21st-century/content-section-0",
+      "title": "Modern marketing",
+      "skills": [
+        "marketing-basics"
+      ],
+      "duration": "6 hours",
+      "level": "Advanced",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/design-innovation/design/content-section-0",
+      "title": "Principles of design",
+      "skills": [
+        "visual-design",
+        "layout-design",
+        "digital-illustration"
+      ],
+      "duration": "28 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/education-development/english-skills-learning/content-section-overview",
+      "title": "English for study",
+      "skills": [
+        "english-writing"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/health-sports-psychology/communication-and-working-relationships-sport-and-fitness/content-section-overview",
+      "title": "Communication in sports teams",
+      "skills": [
+        "public-speaking",
+        "active-listening"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-0",
+      "title": "Workplace communication",
+      "skills": [
+        "public-speaking",
+        "active-listening",
+        "hospitality-basics"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/history-the-arts/english-language/exploring-the-english-language/content-section-0",
+      "title": "How English works",
+      "skills": [
+        "english-writing",
+        "public-speaking"
+      ],
+      "duration": "9 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/education-development/education/developing-good-academic-practice/content-section-0",
+      "title": "Academic practice and sources",
+      "skills": [
+        "research-literacy",
+        "media-literacy"
+      ],
+      "duration": "5 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/organisations-environmental-management-and-innovation/content-section-0",
+      "title": "Environmental management at work",
+      "skills": [
+        "environmental-literacy",
+        "entrepreneurship"
+      ],
+      "duration": "12 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/health-sports-psychology/getting-started-jamovi/content-section-0",
+      "title": "Statistics with Jamovi",
+      "skills": [
+        "statistics-basics"
+      ],
+      "duration": "8 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/introducing-engineering/content-section-0",
+      "title": "First steps in engineering",
+      "skills": [
+        "electrical-literacy",
+        "automotive-literacy"
+      ],
+      "duration": "15 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/energy-buildings/content-section-0",
+      "title": "How buildings use energy",
+      "skills": [
+        "environmental-literacy",
+        "electrical-literacy"
+      ],
+      "duration": "10 hours",
+      "level": "Advanced",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/eating-the-environment/content-section-0",
+      "title": "Food and the environment",
+      "skills": [
+        "environmental-literacy",
+        "agriculture-literacy"
+      ],
+      "duration": "8 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/openlearn/digital-computing/digital-skills-succeeding-digital-world/content-section-overview",
+      "title": "Everyday digital skills",
+      "skills": [
+        "web-basics",
+        "media-literacy"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/design-innovation/design-thinking/content-section-0",
+      "title": "Thinking like a designer",
+      "skills": [
+        "visual-design",
+        "design-research"
+      ],
+      "duration": "10 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/history-the-arts/creative-writing/start-writing-fiction/content-section-0",
+      "title": "Fiction writing",
+      "skills": [
+        "english-writing"
+      ],
+      "duration": "12 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/history-the-arts/creative-writing/writing-what-you-know/content-section-0",
+      "title": "Writing from experience",
+      "skills": [
+        "english-writing"
+      ],
+      "duration": "8 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/society-politics-law/sociology/reading-visual-images/content-section-0",
+      "title": "Reading images critically",
+      "skills": [
+        "visual-design",
+        "layout-design",
+        "digital-illustration",
+        "media-literacy"
+      ],
+      "duration": "8 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/languages/everyday-english-1/content-section-overview",
+      "title": "Everyday English, part one",
+      "skills": [
+        "english-writing",
+        "active-listening"
+      ],
+      "duration": "48 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/languages/everyday-english-2/content-section-overview",
+      "title": "Everyday English, part two",
+      "skills": [
+        "english-writing",
+        "public-speaking"
+      ],
+      "duration": "48 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/digital-computing/an-introduction-computers-and-computer-systems/content-section-overview",
+      "title": "How computers work",
+      "skills": [
+        "python-basics",
+        "electrical-literacy"
+      ],
+      "duration": "16 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/content-section-0",
+      "title": "Staying safe online",
+      "skills": [
+        "media-literacy",
+        "web-basics"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/education-development/ai-matters/content-section-0",
+      "title": "An introduction to AI",
+      "skills": [
+        "ai-literacy"
+      ],
+      "duration": "6 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/society-politics-law/sociology/getting-started-spss/content-section-0",
+      "title": "First steps with SPSS",
+      "skills": [
+        "statistics-basics",
+        "data-literacy"
+      ],
+      "duration": "3 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/prices-location-and-spread/content-section-0",
+      "title": "Using statistics to compare prices",
+      "skills": [
+        "statistics-basics",
+        "budgeting"
+      ],
+      "duration": "18 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/exploring-data-graphs-and-numerical-summaries/content-section-0",
+      "title": "Graphs and numerical summaries",
+      "skills": [
+        "data-literacy",
+        "statistics-basics"
+      ],
+      "duration": "20 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/society-politics-law/understanding-economic-inequality/content-section-0",
+      "title": "Exploring economic inequality",
+      "skills": [
+        "research-literacy",
+        "data-literacy"
+      ],
+      "duration": "6 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/succeed-maths-part-1/content-section-0",
+      "title": "Maths foundations",
+      "skills": [
+        "statistics-basics",
+        "spreadsheet-basics"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/leadership-management/understanding-management-im-managing-thank-you/content-section-0",
+      "title": "Managing a team",
+      "skills": [
+        "entrepreneurship",
+        "hospitality-basics"
+      ],
+      "duration": "5 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/understanding-your-customers/content-section-0",
+      "title": "Understanding customers",
+      "skills": [
+        "marketing-basics",
+        "design-research",
+        "hospitality-basics"
+      ],
+      "duration": "8 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/leadership-management/working-groups-and-teams/content-section-0",
+      "title": "Teamwork in practice",
+      "skills": [
+        "active-listening",
+        "hospitality-basics"
+      ],
+      "duration": "8 hours",
+      "level": "Advanced",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/education-development/learning/leadership-and-followership/content-section-0",
+      "title": "Leading and following",
+      "skills": [
+        "public-speaking",
+        "active-listening"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/exploring-career-mentoring-and-coaching/content-section-overview",
+      "title": "Mentoring conversations",
+      "skills": [
+        "active-listening"
+      ],
+      "duration": "24 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/introduction-ecosystems/content-section-overview",
+      "title": "How ecosystems work",
+      "skills": [
+        "environmental-literacy",
+        "agriculture-literacy"
+      ],
+      "duration": "12 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/an-introduction-energy-resources/content-section-0",
+      "title": "Sources of energy",
+      "skills": [
+        "electrical-literacy",
+        "environmental-literacy"
+      ],
+      "duration": "8 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/introduction-active-galaxies/content-section-0",
+      "title": "Studying active galaxies",
+      "skills": [
+        "scientific-method"
+      ],
+      "duration": "20 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/environmental-studies/the-frozen-planet/content-section-0",
+      "title": "Studying the polar regions",
+      "skills": [
+        "environmental-literacy",
+        "scientific-method"
+      ],
+      "duration": "7 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/microbes-friend-or-foe/content-section-0",
+      "title": "The roles of microbes",
+      "skills": [
+        "scientific-method",
+        "agriculture-literacy"
+      ],
+      "duration": "2 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/environmental-studies/climate-change-and-renewable-energy/content-section-0",
+      "title": "Clean energy and climate",
+      "skills": [
+        "electrical-literacy",
+        "environmental-literacy"
+      ],
+      "duration": "8 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/engineering-technology/engineering-the-challenge-temperature/content-section-0",
+      "title": "Temperature in engineering",
+      "skills": [
+        "automotive-literacy",
+        "scientific-method"
+      ],
+      "duration": "40 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/environmental-studies/introducing-the-environment-ecology-and-ecosystems/content-section-0",
+      "title": "Ecology and ecosystems",
+      "skills": [
+        "agriculture-literacy",
+        "environmental-literacy"
+      ],
+      "duration": "5 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/nature-environment/environmental-studies/environment-treading-lightly-on-the-earth/content-section-0",
+      "title": "Reducing environmental impact",
+      "skills": [
+        "environmental-literacy"
+      ],
+      "duration": "15 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/business-communication-writing-swot-analysis/content-section-0",
+      "title": "Writing a SWOT analysis",
+      "skills": [
+        "marketing-basics",
+        "entrepreneurship",
+        "english-writing"
+      ],
+      "duration": "8 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/chemistry/what-metal/content-section-0",
+      "title": "Properties of metals",
+      "skills": [
+        "automotive-literacy",
+        "scientific-method"
+      ],
+      "duration": "3 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/money-business/leadership-management/making-decisions/content-section-0",
+      "title": "Management decisions",
+      "skills": [
+        "entrepreneurship",
+        "hospitality-basics"
+      ],
+      "duration": "4 hours",
+      "level": "Advanced",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/society-politics-law/introducing-research-law-and-beyond/content-section-0",
+      "title": "Research methods in law",
+      "skills": [
+        "research-literacy"
+      ],
+      "duration": "10 hours",
+      "level": "Advanced",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/education-development/learning-how-learn/content-section-0",
+      "title": "How to approach learning",
+      "skills": [
+        "research-literacy"
+      ],
+      "duration": "6 hours",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/python/",
+      "title": "Programming with Python",
+      "skills": [
+        "python-basics"
+      ],
+      "duration": "10 weeks",
+      "level": "Introductory",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": "Free CS50 option",
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/ai/",
+      "title": "AI with Python",
+      "skills": [
+        "ai-literacy",
+        "python-basics"
+      ],
+      "duration": "7 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/web/",
+      "title": "Building web apps with Python and JavaScript",
+      "skills": [
+        "web-basics",
+        "python-basics"
+      ],
+      "duration": "9 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/x/",
+      "title": "Computer science foundations",
+      "skills": [
+        "python-basics",
+        "web-basics"
+      ],
+      "duration": "11 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/sql/",
+      "title": "Databases and SQL",
+      "skills": [
+        "data-literacy"
+      ],
+      "duration": "7 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/scratch/",
+      "title": "Creative coding with Scratch",
+      "skills": [
+        "python-basics",
+        "digital-illustration"
+      ],
+      "duration": "9 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/business/",
+      "title": "Computer science for business",
+      "skills": [
+        "entrepreneurship"
+      ],
+      "duration": "9 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/an-introduction-electronics/content-section-0",
+      "title": "An introduction to electronics",
+      "skills": [
+        "electrical-literacy"
+      ],
+      "duration": "10 hours",
+      "level": "Intermediate",
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No paid subscription for course materials",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course",
+      "completion": "Statement of Participation"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/cybersecurity/",
+      "title": "Cybersecurity fundamentals",
+      "skills": [
+        "media-literacy",
+        "web-basics"
+      ],
+      "duration": "5 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "cs50",
+      "url": "https://cs50.harvard.edu/r/",
+      "title": "Programming with R",
+      "skills": [
+        "data-literacy",
+        "statistics-basics"
+      ],
+      "duration": "7 weeks",
+      "level": null,
+      "language": "English",
+      "learning": "Free access",
+      "certificate": null,
+      "exam": null,
+      "subscription": "No",
+      "availability": "Course materials available",
+      "checked": "2026-12-16",
+      "kind": "course"
+    },
+    {
+      "source": "mdn",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "title": "Learn web development",
+      "kind": "guide",
+      "skills": [
+        "web-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "python",
+      "url": "https://docs.python.org/3/tutorial/",
+      "title": "The Python tutorial",
+      "kind": "guide",
+      "skills": [
+        "python-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "githubskills",
+      "url": "https://skills.github.com/",
+      "title": "GitHub Skills",
+      "kind": "guide",
+      "skills": [
+        "python-basics",
+        "web-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "fcc",
+      "url": "https://www.freecodecamp.org/",
+      "title": "freeCodeCamp",
+      "kind": "guide",
+      "skills": [
+        "python-basics",
+        "web-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "kaggle",
+      "url": "https://www.kaggle.com/learn",
+      "title": "Kaggle Learn",
+      "kind": "guide",
+      "skills": [
+        "data-literacy",
+        "statistics-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "mslearn",
+      "url": "https://learn.microsoft.com/training/",
+      "title": "Microsoft Learn",
+      "kind": "guide",
+      "skills": [
+        "data-literacy",
+        "ai-literacy",
+        "spreadsheet-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "ibm",
+      "url": "https://skillsbuild.org/",
+      "title": "IBM SkillsBuild",
+      "kind": "guide",
+      "skills": [
+        "ai-literacy",
+        "active-listening"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "fsp",
+      "url": "https://www.futureskillsprime.in/",
+      "title": "FutureSkills Prime",
+      "kind": "guide",
+      "skills": [
+        "python-basics",
+        "ai-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "ncfe",
+      "url": "https://ncfe.org.in/",
+      "title": "National Centre for Financial Education",
+      "kind": "guide",
+      "skills": [
+        "budgeting"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "rbi",
+      "url": "https://www.rbi.org.in/financialeducation/",
+      "title": "RBI financial education",
+      "kind": "guide",
+      "skills": [
+        "budgeting"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "sebi",
+      "url": "https://investor.sebi.gov.in/",
+      "title": "SEBI Investor",
+      "kind": "guide",
+      "skills": [
+        "budgeting"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "infosys",
+      "url": "https://infyspringboard.onwingspan.com/",
+      "title": "Infosys Springboard",
+      "kind": "guide",
+      "skills": [
+        "spreadsheet-basics",
+        "public-speaking",
+        "active-listening"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "skillshop",
+      "url": "https://skillshop.withgoogle.com/",
+      "title": "Google Skillshop",
+      "kind": "guide",
+      "skills": [
+        "marketing-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "hubspot",
+      "url": "https://academy.hubspot.com/",
+      "title": "HubSpot Academy",
+      "kind": "guide",
+      "skills": [
+        "marketing-basics",
+        "entrepreneurship"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "startupindia",
+      "url": "https://www.startupindia.gov.in/",
+      "title": "Startup India",
+      "kind": "guide",
+      "skills": [
+        "entrepreneurship"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "wipo",
+      "url": "https://www.wipo.int/en/web/wipo-academy",
+      "title": "WIPO Academy",
+      "kind": "guide",
+      "skills": [
+        "entrepreneurship",
+        "digital-illustration"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "canva",
+      "url": "https://www.canva.com/design-school/",
+      "title": "Canva Design School",
+      "kind": "guide",
+      "skills": [
+        "visual-design",
+        "layout-design"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "adobe",
+      "url": "https://www.adobe.com/learn",
+      "title": "Adobe Learn",
+      "kind": "guide",
+      "skills": [
+        "visual-design",
+        "layout-design",
+        "digital-illustration"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "nptel",
+      "url": "https://nptel.ac.in/courses",
+      "title": "NPTEL courses",
+      "kind": "guide",
+      "skills": [
+        "design-research",
+        "statistics-basics",
+        "environmental-literacy",
+        "electrical-literacy",
+        "automotive-literacy",
+        "agriculture-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "openlearn",
+      "url": "https://www.open.edu/openlearn/",
+      "title": "OpenLearn",
+      "kind": "guide",
+      "skills": [
+        "design-research",
+        "english-writing",
+        "public-speaking",
+        "active-listening",
+        "research-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "britishcouncil",
+      "url": "https://learnenglish.britishcouncil.org/",
+      "title": "British Council LearnEnglish",
+      "kind": "guide",
+      "skills": [
+        "english-writing",
+        "public-speaking",
+        "active-listening"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "cambridge",
+      "url": "https://www.cambridgeenglish.org/",
+      "title": "Cambridge English",
+      "kind": "guide",
+      "skills": [
+        "english-writing",
+        "public-speaking"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "diksha",
+      "url": "https://diksha.gov.in/",
+      "title": "DIKSHA",
+      "kind": "guide",
+      "skills": [
+        "media-literacy",
+        "scientific-method"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "vlab",
+      "url": "https://www.vlab.co.in/",
+      "title": "Virtual Labs",
+      "kind": "guide",
+      "skills": [
+        "scientific-method",
+        "electrical-literacy",
+        "automotive-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "openstax",
+      "url": "https://openstax.org/",
+      "title": "OpenStax",
+      "kind": "guide",
+      "skills": [
+        "scientific-method",
+        "statistics-basics",
+        "research-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "khan",
+      "url": "https://www.khanacademy.org/",
+      "title": "Khan Academy",
+      "kind": "guide",
+      "skills": [
+        "statistics-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "swayam",
+      "url": "https://swayam.gov.in/",
+      "title": "SWAYAM",
+      "kind": "guide",
+      "skills": [
+        "environmental-literacy",
+        "research-literacy",
+        "agriculture-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "mitocw",
+      "url": "https://ocw.mit.edu/courses/sts-003-the-rise-of-modern-science-fall-2010/pages/assignments/assn1/guidelines/",
+      "title": "MIT guide to writing papers",
+      "kind": "guide",
+      "skills": [
+        "research-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "sid",
+      "url": "https://www.skillindiadigital.gov.in/",
+      "title": "Skill India Digital Hub",
+      "kind": "guide",
+      "skills": [
+        "electrical-literacy",
+        "automotive-literacy",
+        "agriculture-literacy",
+        "hospitality-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "nsdc",
+      "url": "https://www.nsdcindia.org/national-occupational-standards-and-model-curriculum",
+      "title": "NSDC occupational standards",
+      "kind": "guide",
+      "skills": [
+        "electrical-literacy",
+        "automotive-literacy",
+        "agriculture-literacy",
+        "hospitality-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "nqr",
+      "url": "https://kaushalverse.ncvet.gov.in/homepage/repository",
+      "title": "KaushalVerse qualification repository",
+      "kind": "guide",
+      "skills": [
+        "electrical-literacy",
+        "automotive-literacy",
+        "agriculture-literacy",
+        "hospitality-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "ncs",
+      "url": "https://www.ncs.gov.in/",
+      "title": "National Career Service",
+      "kind": "guide",
+      "skills": [
+        "electrical-literacy",
+        "automotive-literacy",
+        "agriculture-literacy",
+        "hospitality-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "ndli",
+      "url": "https://ndl.iitkgp.ac.in/",
+      "title": "National Digital Library of India",
+      "kind": "guide",
+      "skills": [
+        "media-literacy",
+        "research-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "mitocw",
+      "url": "https://ocw.mit.edu/",
+      "title": "MIT OpenCourseWare",
+      "kind": "guide",
+      "skills": [
+        "design-research",
+        "scientific-method",
+        "electrical-literacy"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "googleskills",
+      "url": "https://www.skills.google/",
+      "title": "Google Skills",
+      "kind": "guide",
+      "skills": [
+        "ai-literacy",
+        "marketing-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "cisco",
+      "url": "https://www.netacad.com/",
+      "title": "Cisco Networking Academy",
+      "kind": "guide",
+      "skills": [
+        "python-basics",
+        "web-basics"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "upsc",
+      "url": "https://upsc.gov.in/examinations/previous-question-papers",
+      "title": "UPSC previous question papers",
+      "kind": "exam",
+      "skills": [],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "nta",
+      "url": "https://neet.nta.nic.in/documents/",
+      "title": "NEET UG documents",
+      "kind": "exam",
+      "skills": [],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "nta",
+      "url": "https://nta.ac.in/Quiz",
+      "title": "NTA mock tests",
+      "kind": "exam",
+      "skills": [],
+      "checked": "2026-12-16"
+    },
+    {
+      "source": "ssc",
+      "url": "https://ssc.gov.in/",
+      "title": "SSC notices and exam resources",
+      "kind": "exam",
+      "skills": [],
+      "checked": "2026-12-16"
+    }
+  ]
+}

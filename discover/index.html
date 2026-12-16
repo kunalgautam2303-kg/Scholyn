@@ -21,12 +21,12 @@
         <a class="brand" href="../"
           ><img src="../assets/images/logo.png" width="36" height="36" alt="" />Scholyn</a
         >
-        <a href="../discover/">Explore</a><a href="../pathways/">Plan</a><a href="../schools/">For schools</a>
+        <a href="../skills/">Skills</a><a href="../pathways/">Plan</a><a href="../schools/">For schools</a>
       </nav>
     </header>
     <main id="main">
       <div class="intro">
-        <small>Six libraries · one search</small>
+        <small>Search Scholyn</small>
         <h1>Explore your options</h1>
         <p>
           Try a subject, a career or a city. Start with “architecture” to see the route from school subjects
@@ -38,6 +38,7 @@
         <a href="../counselor-library/">read the counsellor library</a>.</noscript
       >
 
+      <div id="context"></div>
       <form id="search" role="search">
         <label for="query">Search the libraries</label>
         <div class="row">
@@ -46,8 +47,17 @@
             name="q"
             type="search"
             maxlength="100"
-            placeholder="Career, course, exam or institution"
+            placeholder="Skill, career, course or institution"
           /><button>Search</button>
+        </div>
+        <div id="institution-options" hidden>
+          <label for="institution-kind">Institution type</label>
+          <select id="institution-kind">
+            <option value="">All institutions</option>
+            <option value="College">Colleges</option>
+            <option value="University">Universities</option>
+            <option value="Institute">Institutes</option>
+          </select>
         </div>
         <details id="filters" open>
           <summary>Filter by library</summary>
