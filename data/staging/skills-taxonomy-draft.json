@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "categories": [
+    {
+      "id": "technology-ai",
+      "name": "Technology & AI"
+    },
+    {
+      "id": "business-finance",
+      "name": "Business & Finance"
+    },
+    {
+      "id": "design-creativity",
+      "name": "Design & Creativity"
+    },
+    {
+      "id": "communication",
+      "name": "Communication"
+    },
+    {
+      "id": "science-research",
+      "name": "Science & Research"
+    },
+    {
+      "id": "career-practical",
+      "name": "Career & Practical Skills"
+    }
+  ],
+  "skills": [
+    {
+      "id": "python-basics",
+      "name": "Python basics",
+      "categoryId": "technology-ai",
+      "subcategory": "Programming",
+      "vocational": false,
+      "candidateSourceIds": [
+        "python",
+        "fcc"
+      ],
+      "practiceIdea": "Write a program that adds two numbers.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "web-basics",
+      "name": "Web development basics",
+      "categoryId": "technology-ai",
+      "subcategory": "Web",
+      "vocational": false,
+      "candidateSourceIds": [
+        "mdn",
+        "fcc"
+      ],
+      "practiceIdea": "Create a local HTML page about a hobby.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "data-literacy",
+      "name": "Data literacy",
+      "categoryId": "technology-ai",
+      "subcategory": "Data",
+      "vocational": false,
+      "candidateSourceIds": [
+        "kaggle",
+        "mslearn"
+      ],
+      "practiceIdea": "Chart a fictional dataset.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "ai-literacy",
+      "name": "AI literacy",
+      "categoryId": "technology-ai",
+      "subcategory": "AI",
+      "vocational": false,
+      "candidateSourceIds": [
+        "ibm",
+        "fsp"
+      ],
+      "practiceIdea": "Compare two AI answers against a trusted reference.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "budgeting",
+      "name": "Personal budgeting",
+      "categoryId": "business-finance",
+      "subcategory": "Finance",
+      "vocational": false,
+      "candidateSourceIds": [
+        "rbi",
+        "ncfe"
+      ],
+      "practiceIdea": "Create a fictional monthly budget.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "spreadsheet-basics",
+      "name": "Spreadsheet basics",
+      "categoryId": "business-finance",
+      "subcategory": "Office",
+      "vocational": true,
+      "candidateSourceIds": [
+        "mslearn",
+        "infosys"
+      ],
+      "practiceIdea": "Build a fictional expense table.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "marketing-basics",
+      "name": "Marketing basics",
+      "categoryId": "business-finance",
+      "subcategory": "Marketing",
+      "vocational": false,
+      "candidateSourceIds": [
+        "hubspot",
+        "skillshop"
+      ],
+      "practiceIdea": "Draft a poster for a fictional event.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "entrepreneurship",
+      "name": "Entrepreneurship basics",
+      "categoryId": "business-finance",
+      "subcategory": "Business",
+      "vocational": false,
+      "candidateSourceIds": [
+        "startupindia",
+        "wipo"
+      ],
+      "practiceIdea": "Sketch a business idea and its audience.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "visual-design",
+      "name": "Visual design",
+      "categoryId": "design-creativity",
+      "subcategory": "Design",
+      "vocational": false,
+      "candidateSourceIds": [
+        "canva",
+        "adobe"
+      ],
+      "practiceIdea": "Make a simple poster using two fonts.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "layout-design",
+      "name": "Layout and typography",
+      "categoryId": "design-creativity",
+      "subcategory": "Design",
+      "vocational": true,
+      "candidateSourceIds": [
+        "canva",
+        "adobe"
+      ],
+      "practiceIdea": "Arrange a one-page fictional newsletter.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "digital-illustration",
+      "name": "Digital illustration",
+      "categoryId": "design-creativity",
+      "subcategory": "Art",
+      "vocational": false,
+      "candidateSourceIds": [
+        "adobe",
+        "canva"
+      ],
+      "practiceIdea": "Draw an original icon set.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "design-research",
+      "name": "Design research",
+      "categoryId": "design-creativity",
+      "subcategory": "Research",
+      "vocational": false,
+      "candidateSourceIds": [
+        "nptel",
+        "openlearn"
+      ],
+      "practiceIdea": "Compare two public information page layouts.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "english-writing",
+      "name": "English writing",
+      "categoryId": "communication",
+      "subcategory": "Language",
+      "vocational": false,
+      "candidateSourceIds": [
+        "britishcouncil",
+        "cambridge"
+      ],
+      "practiceIdea": "Rewrite a fictional notice for clarity.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "public-speaking",
+      "name": "Public speaking",
+      "categoryId": "communication",
+      "subcategory": "Speaking",
+      "vocational": false,
+      "candidateSourceIds": [
+        "openlearn",
+        "infosys"
+      ],
+      "practiceIdea": "Record a 90-second explanation.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "active-listening",
+      "name": "Active listening",
+      "categoryId": "communication",
+      "subcategory": "Interpersonal",
+      "vocational": false,
+      "candidateSourceIds": [
+        "openlearn",
+        "infosys"
+      ],
+      "practiceIdea": "Summarize a fictional conversation.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "media-literacy",
+      "name": "Media literacy",
+      "categoryId": "communication",
+      "subcategory": "Humanities",
+      "vocational": false,
+      "candidateSourceIds": [
+        "diksha",
+        "openlearn"
+      ],
+      "practiceIdea": "Compare claims in sample headlines.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "scientific-method",
+      "name": "Scientific method",
+      "categoryId": "science-research",
+      "subcategory": "Research",
+      "vocational": false,
+      "candidateSourceIds": [
+        "vlab",
+        "openstax"
+      ],
+      "practiceIdea": "Plan a paper-only experiment.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "statistics-basics",
+      "name": "Statistics basics",
+      "categoryId": "science-research",
+      "subcategory": "Math",
+      "vocational": false,
+      "candidateSourceIds": [
+        "khan",
+        "nptel"
+      ],
+      "practiceIdea": "Calculate mean and median from fictional data.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "environmental-literacy",
+      "name": "Environmental literacy",
+      "categoryId": "science-research",
+      "subcategory": "Environment",
+      "vocational": false,
+      "candidateSourceIds": [
+        "swayam",
+        "nptel"
+      ],
+      "practiceIdea": "Create a water-use observation chart.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "research-literacy",
+      "name": "Research literacy",
+      "categoryId": "science-research",
+      "subcategory": "Research",
+      "vocational": false,
+      "candidateSourceIds": [
+        "epgp",
+        "openlearn"
+      ],
+      "practiceIdea": "Distinguish evidence from opinion.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "electrical-literacy",
+      "name": "Electrical fundamentals",
+      "categoryId": "career-practical",
+      "subcategory": "Electrical",
+      "vocational": true,
+      "candidateSourceIds": [
+        "sid",
+        "nsdc"
+      ],
+      "practiceIdea": "Identify symbols on a printed circuit diagram; no live wiring.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "automotive-literacy",
+      "name": "Automotive fundamentals",
+      "categoryId": "career-practical",
+      "subcategory": "Automotive",
+      "vocational": true,
+      "candidateSourceIds": [
+        "sid",
+        "nsdc"
+      ],
+      "practiceIdea": "Label a vehicle diagram without working on a vehicle.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "agriculture-literacy",
+      "name": "Agriculture fundamentals",
+      "categoryId": "career-practical",
+      "subcategory": "Agriculture",
+      "vocational": true,
+      "candidateSourceIds": [
+        "sid",
+        "nptel"
+      ],
+      "practiceIdea": "Compare seasonal crop needs using a fictional farm plan.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    },
+    {
+      "id": "hospitality-basics",
+      "name": "Hospitality basics",
+      "categoryId": "career-practical",
+      "subcategory": "Hospitality",
+      "vocational": true,
+      "candidateSourceIds": [
+        "sid",
+        "nsdc"
+      ],
+      "practiceIdea": "Draft a fictional guest check-in checklist.",
+      "publicationStatus": "pending_review",
+      "indiaValidation": "not_confirmed",
+      "evidence": []
+    }
+  ]
+}
