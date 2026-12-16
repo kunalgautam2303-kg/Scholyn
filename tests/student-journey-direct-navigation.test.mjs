@@ -34,14 +34,18 @@ test('every public career card opens its own named profile', () => {
   }
 });
 
-test('all 229 approved course profile paths and 226 discovery cards remain present', () => {
+test('all 229 approved course profile paths and every current discovery card remain present', () => {
   const courses = JSON.parse(read('data/courses.json')).courses || [];
   assert.equal(courses.length, 229);
   for (const course of courses) {
     const slug = course.slug || course.id;
     assert.ok(slug && fs.existsSync(path.join(rootPath, 'courses', slug, 'index.html')), 'Missing course: ' + slug);
   }
-  assert.equal((read('courses/index.html').match(/data-course-title=/g) || []).length, 226);
+  const html=read('courses/index.html');
+  const held = read('docs/course-review-queue.csv').trim().split(/\r?\n/).slice(1).map(row=>row.split(',')[0]);
+  // Three duplicate B.Tech titles already have a single card per programme.
+  assert.equal((html.match(/data-course-title=/g) || []).length + held.length, 226);
+  for (const id of held) assert.ok(!html.includes('/courses/'+id+'/'));
 });
 
 test('all 150 public exam detail paths remain present', () => {

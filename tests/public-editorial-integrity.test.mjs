@@ -23,11 +23,13 @@ test('canonical SEO generation always runs the public editorial polish', () => {
 test('homepage is student-first and no longer exposes product architecture copy', () => {
   assert.match(homepage, /<h1 aria-label="Let's find you the right career, course, college, exam or country">/);
   const words = homepage.match(/<em class="hm-rotating" aria-hidden="true">(.*?)<\/em>/)[1];
-  assert.deepEqual([...words.matchAll(/<span>(.*?)<\/span>/g)].map(m => m[1]), ['career','course','college','exam','country']);
+  assert.deepEqual([...words.matchAll(/<span class="hm-word-measure">(.*?)<\/span>/g)].map(m => m[1]), ['career','course','college','exam','country']);
   assert.match(homepage, /What are you trying to decide\?/i);
   assert.match(homepage, /<form class="finder" role="search" action="\.\/discover\/"/);
   assert.deepEqual([...homepage.matchAll(/class="hm-q c[1-6]" href=".*?type=(\w+)"/g)].map(m => m[1]),
-    ['Career', 'Course', 'Exam', 'College', 'University', 'Guide']);
+    ['Career', 'Course', 'Exam', 'College', 'University']);
+  assert.match(homepage, /hm-q-abroad" href="\.\/study-abroad\//);
+  assert.match(homepage.split('id="counsellors"')[1], /type=Guide/);
   assert.match(homepage, /href="assessment\/index.html"/);
   assert.match(homepage, /href="\.\/study-abroad\/"/);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);
@@ -67,7 +69,7 @@ test('generated public pages remove visible machine-generation fingerprints', ()
 test('public design system avoids the former generic SaaS treatment', () => {
   assert.match(editorialCss, /border-radius:9px/);
   assert.match(editorialCss, /box-shadow:none/);
-  assert.match(homeCss, /font-family:Georgia/);
+  assert.match(homeCss, /font-family:var\(--font-family, Inter/);
   assert.doesNotMatch(homeCss, /radial-gradient/);
   assert.doesNotMatch(homeCss, /linear-gradient/);
   assert.doesNotMatch(homeCss, /backdrop-filter/);
@@ -76,7 +78,8 @@ test('public design system avoids the former generic SaaS treatment', () => {
 test('all eight journey scenes and their destinations survive without scripting', () => {
   const story = homepage.split('id="journey"')[1].split('</section>')[0];
   assert.equal(story.match(/class="hm-slide\b/g)?.length, 8);
-  for (const href of ['#questions', '#discover', './careers/', 'careers/guide.html?guide=choose-after-class-10',
+  assert.match(story, /class="hm-slide" id="discover"/);
+  for (const href of ['#questions', './careers/', 'careers/guide.html?guide=choose-after-class-10',
     './exams/', './courses/', './universities/', './study-abroad/', './auth/register-student.html']) {
     assert.ok(story.includes('href="' + href + '"'), href);
   }

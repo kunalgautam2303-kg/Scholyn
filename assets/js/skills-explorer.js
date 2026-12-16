@@ -103,10 +103,10 @@
     if(r.certificate) details.append(link("CS50 certificate conditions","https://cs50.harvard.edu/python/faqs/"));
     const visit=external(r);
     visit.textContent="View on " + provider(r);
-    const subject=find(r.skills.find(id=>id===params.get("for"))||r.skills[0]);
+    const subject=find(r.skills.find(id => id===params.get("for") || find(id).category===params.get("category")) || r.skills[0]);
     card.append(el("small",provider(r)),el("h2",r.title),link(subject.title,"?skill="+subject.id),
       el("p",["Online",r.language,r.duration||"Duration not confirmed",r.level||"Level not confirmed"].join(" · ")),
-      el("strong","Free learning access"),details,visit);
+      el("strong",r.learning === "Free access" ? "Free learning access" : "Learning cost not confirmed"),details,visit);
     return card;
   }
   function detail(s) {
@@ -150,6 +150,8 @@
   $("loading").hidden=true;
   if(params.has("skill") && find(params.get("skill"))) return detail(find(params.get("skill")));
   params.delete("skill");
+  if (!courses) params.delete("for");
+  if (courses) params.delete("saved");
   $("browser").hidden=false;
   $(courses?"navcourses":"navskills").setAttribute("aria-current","page");
   if(courses) {
@@ -228,7 +230,7 @@
     const match=(key,value)=>!get(key)||get(key)===value;
     const words=get("q").toLowerCase().trim().split(/\s+/);
     const search=values=>words.every(word=>values.join(" ").toLowerCase().includes(word));
-    const fits=r=>match("access", r.learning?"free":"unknown") && match("credential",r.certificate?"yes":"unknown");
+    const fits=r=>match("access", r.learning==="Free access"?"free":"unknown") && match("credential",r.certificate?"yes":"unknown");
     const cat=s=>match("category",s.category);
     for(const b of $("categories").children) b.setAttribute("aria-pressed",get("category")===b.value);
     $("saved").setAttribute("aria-pressed",params.has("saved"));
@@ -239,7 +241,7 @@
       search([r.title,provider(r),...r.skills.map(id=>find(id).title)]))
       :skills.filter(s=>cat(s)&&match("topic",s.topic)&&match("level",s.level)&&s.stage<=Number(get("stage")||18)&&
         match("practical",s.practical?"yes":"no")&&(!get("career")||s.careers.includes(get("career")))&&
-        (!params.has("saved")||saved.has(s.id))&&related(s).some(fits)&&
+        (!params.has("saved")||saved.has(s.id))&&related(s).some(r => fits(r) && (!get("credential") || isCourse(r)))&&
         search([s.title,s.about,s.topic,category(s.category),s.task,s.hindi,...s.careers.map(career)]));
     const noun=courses?"course":"skill";
     $("count").textContent=matches.length+" "+noun+(matches.length===1?"":"s")+(get("for")?" for "+find(get("for"))?.title:"");

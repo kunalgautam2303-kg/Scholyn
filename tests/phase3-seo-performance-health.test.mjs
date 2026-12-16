@@ -20,9 +20,11 @@ test('Phase 3 removes empty sitemap categories and enforces one canonical sitema
   assert.match(core, /studyAreaPages/);
 
   const courseLocs = [...courseSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(courseLocs.length, 230, 'Course sitemap must contain 229 approved Course V2 pages plus the Course Library hub.');
+  const held = (await read('docs/course-review-queue.csv')).trim().split(/\r?\n/).slice(1).map(row=>row.split(',')[0]);
+  assert.equal(courseLocs.length + held.length, 230, 'Every course must be either listed or queued for freshness review.');
+  for (const id of held) assert.ok(!courseLocs.includes('https://scholyn.in/courses/'+id+'/'));
   assert.equal(courseLocs.filter(url => url === 'https://scholyn.in/courses/').length, 1);
-  assert.equal(courseLocs.filter(url => url === 'https://scholyn.in/courses/barch/').length, 1);
+  assert.equal(courseLocs.filter(url => url === 'https://scholyn.in/courses/barch/').length, held.includes('barch') ? 0 : 1);
 });
 
 test('Phase 3 health gate validates sitemap, canonical, structured data, performance, repository and freshness', async () => {
