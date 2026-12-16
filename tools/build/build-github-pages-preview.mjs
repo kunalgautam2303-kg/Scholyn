@@ -22,6 +22,15 @@ export function createRewriter(roots) {
     .replace(cssPrefix, '$1' + BASE);
 }
 
+// Keep route comparisons app-relative, while resolving dynamic redirects inside Pages.
+export function prepareAuthGate(text) {
+  const source = 'new URL(`/${String(path).replace(';
+  const clean = 'String(pathname || "/").toLowerCase()';
+  if (!text.includes(source) || !text.includes(clean)) throw new Error('Review preview routing for the updated auth gate');
+  return text.replace(source, 'new URL(`' + BASE + '${String(path).replace(')
+    .replace(clean, clean + '.replace(/^' + BASE.toLowerCase().replaceAll('/', '\\/') + '/, "/")');
+}
+
 export function prepareHtml(text, rewrite) {
   return rewrite(text)
     .replace(/<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*>/gi, '')
@@ -54,6 +63,8 @@ export async function build() {
       if (file === 'assets/js/firebase-config.js') {
         // Hard-disable Firebase in the review artifact, regardless of hostname.
         content = 'window.SCHOLYN_PAGES_PREVIEW = true;\nwindow.SCHOLYN_FIREBASE_CONFIG = null;\nwindow.SCHOLYN_FIREBASE_COLLECTIONS = {};\nwindow.SCHOLYN_REGISTRATION_WEBHOOK_URL = "";\n';
+      } else if (file === 'assets/js/auth-gate.js') {
+        content = prepareAuthGate(content);
       } else if (/\.html?$/i.test(file)) {
         content = prepareHtml(content, rewrite);
       } else {

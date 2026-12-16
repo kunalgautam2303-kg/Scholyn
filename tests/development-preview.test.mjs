@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRewriter, prepareHtml } from '../tools/build/build-github-pages-preview.mjs';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { createRewriter, prepareHtml, prepareAuthGate } from '../tools/build/build-github-pages-preview.mjs';
 
 const rewrite = createRewriter(['assets', 'study-abroad', 'data', 'skills', 'index.html']);
 test('preview links, generated templates and fetch URLs retain the repository base path', () => {
@@ -20,4 +22,18 @@ test('preview HTML is noindex and blocks cross-origin connections and forms', ()
   assert.doesNotMatch(html, /content="index,follow"/);
   assert.match(html, /noindex,nofollow,noarchive/);
   assert.match(html, /connect-src 'self'; form-action 'self'/);
+});
+test('preview auth resolves roles, login, next and dashboard under the Pages base path', () => {
+  const source = readFileSync(new URL('../assets/js/auth-gate.js', import.meta.url), 'utf8');
+  const location = new URL('https://preview.example/Scholyn/student/dashboard.html');
+  const context = { URL, location, document: { readyState: 'loading', addEventListener() {} }, window: { addEventListener() {} } };
+  vm.runInNewContext(prepareAuthGate(source), context);
+  assert.equal(context.modeFromPath(), 'protected');
+  assert.deepEqual([...context.rolesForPath(location.pathname)], ['student', 'admin']);
+  assert.equal(context.dashboardFor('student'), location.href);
+  const login = new URL(context.loginUrl());
+  assert.equal(login.pathname, '/Scholyn/auth/login.html');
+  assert.equal(login.searchParams.get('next'), location.href);
+  location.pathname = '/Scholyn/';
+  assert.equal(context.modeFromPath(), 'home');
 });
