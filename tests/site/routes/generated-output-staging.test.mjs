@@ -23,11 +23,14 @@ test("generated-output staging succeeds when optional directories are missing", 
     await writeFile(path.join(fixture, "data", "generated", "institutions", "national-enrichment-summary.json"), '{"count":2}\n');
     await writeFile(path.join(fixture, ".seo", "seo-manifest.json"), '{"pages":["updated"]}\n');
     await writeFile(path.join(fixture, "sitemap.xml"), "<sitemapindex>updated</sitemapindex>\n");
+    await mkdir(path.join(fixture, "data", "course-candidates"), { recursive: true });
+    await writeFile(path.join(fixture, "data", "course-candidates", "candidates-001.json"), '{"candidates":[]}\n');
 
     run("bash", ["scripts/stage-generated-output.sh"], fixture);
     const staged = stagedFiles(fixture);
 
     assert.deepEqual(staged, [
+      "data/course-candidates/candidates-001.json",
       "data/generated/institutions/coverage-report.json",
       "data/generated/institutions/national-enrichment-index.json",
       "data/generated/institutions/national-enrichment-summary.json",
@@ -38,6 +41,7 @@ test("generated-output staging succeeds when optional directories are missing", 
       "sitemap.xml"
     ]);
     assert.ok(!staged.includes(".seo/seo-manifest.json"));
+    assert.ok(!staged.includes("data/generated/institutions/universities.json"));
   } finally {
     await rm(fixture, { recursive: true, force: true });
   }
@@ -69,6 +73,7 @@ async function createFixture({ includeGeneratedDirectory = false } = {}) {
   await mkdir(path.join(fixture, ".seo"), { recursive: true });
   await mkdir(path.join(fixture, "scripts"), { recursive: true });
   await copyFile(stagingScript, path.join(fixture, "scripts", "stage-generated-output.sh"));
+  await writeFile(path.join(fixture, ".gitignore"), ".seo/\ndata/generated/institutions/universities.json\n");
   await writeFile(path.join(fixture, "data", "generated", "institutions", "universities.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, "data", "generated", "institutions", "search-index.json"), '{"count":1}\n');
   await writeFile(path.join(fixture, "data", "generated", "institutions", "coverage-report.json"), '{"count":1}\n');

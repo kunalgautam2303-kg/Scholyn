@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
+import { readCandidateStore } from '../../../scripts/course-candidate-store.mjs';
 
 const auditFile = 'data/mbbs-course-official-source-evidence-pack-1.json';
 const candidateFile = 'data/course-candidates.json';
@@ -80,7 +81,7 @@ test('MBBS evidence pack preserves unresolved publication fields', async () => {
 });
 
 test('generated MBBS candidate stays draft and outside the approved catalogue', async () => {
-  const candidates = await readJson(candidateFile);
+  const candidates = await readCandidateStore(candidateFile);
   const approved = await readJson(approvedFile);
   const mbbs = (candidates.candidates || []).find(course => course.id === 'mbbs');
 

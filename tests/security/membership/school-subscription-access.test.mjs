@@ -76,7 +76,7 @@ test('legacy verified memberships require explicit school seat approval', async 
   ]);
 
   assert.match(rules, /resource\.data\.status in \['pending_approval', 'verified'\]/);
-  assert.match(rules, /memberBefore\.status in \['pending_approval', 'verified'\]/);
+  assert.match(rules, /memberBefore\.status in \['pending_approval', 'verified', 'rejected', 'revoked'\]/);
   assert.match(service, /\["pending_approval", "verified"\]\.includes\(membership\.status\)/);
   assert.match(dashboard, /\["pending_approval", "verified"\]\.includes\(item\.status\)/);
 });

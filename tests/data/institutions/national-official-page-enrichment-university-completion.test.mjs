@@ -1,18 +1,27 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
+import { existsSync as __existsSync } from 'node:fs';
+const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const CATEGORY = 'national-official-page-enrichment-universities-completion';
 const REVIEW_DATE = '2026-07-31';
 const EXPECTED_UNIVERSITIES = 1420;
 const FORBIDDEN_HOST_PATTERN = /(?:shiksha|collegedunia|careers360|getmyuni|collegebatch|wikipedia|facebook|instagram|linkedin|youtube|youtu\.be|blogspot|wordpress)\./i;
 const VOLATILE_CLAIM_PATTERN = /\b(?:INR|Rs\.?|lakh|crore)\b|\u20b9|highest package|average package|placement rate|recruiter list|\b\d+(?:\.\d+)?\s*(?:lpa|lakhs?|crores?)\b/i;
+const ALLOWED_EVIDENCE_TIERS = new Set([
+  'official-source-enriched',
+  'curated-reviewed',
+  'curated-source-limited',
+  'registry-plus-single-host-candidate',
+  'registry-plus-shared-host-candidate',
+  'registry-identity-only'
+]);
 
-test('university completion archive chunks cover the remaining AISHE university work', async () => {
-  const [completionBatches, progress, audit] = await Promise.all([
+test('legacy university completion archive remains reproducible provenance', async () => {
+  const [completionBatches, progress] = await Promise.all([
     readCompletionBatches(),
-    readJson('data/national-official-page-enrichment-universities-completion-progress.json'),
-    readJson('data/national-official-page-enrichment-universities-completion-audit.json')
+    readJson('data/national-official-page-enrichment-universities-completion-progress.json')
   ]);
 
   assert.equal(progress.status, 'complete');
@@ -22,8 +31,6 @@ test('university completion archive chunks cover the remaining AISHE university 
   assert.equal(progress.fullEnrichmentOverlayCount, 1338);
   assert.equal(progress.aisheCodeAlignmentOverlayCount, 28);
   assert.equal(progress.completionBatchFileCount, completionBatches.length);
-  assert.equal(audit.institutionCount, EXPECTED_UNIVERSITIES);
-  assert.equal(audit.completedOfficialSourceEnrichedCount, EXPECTED_UNIVERSITIES);
 
   const recordCodes = new Set();
   let recordCount = 0;
@@ -39,7 +46,7 @@ test('university completion archive chunks cover the remaining AISHE university 
       recordCount += 1;
       recordCodes.add(record.aisheCode);
       assert.match(record.aisheCode, /^U-\d{4}$/u, `AISHE code for ${record.id}`);
-      assert.equal(record.reviewStatus, 'official-source-enriched', `review status for ${record.id}`);
+      assert.equal(record.reviewStatus, 'official-source-enriched', `legacy review status for ${record.id}`);
       assert.match(record.sourceUrl, /^https?:\/\//u, `source URL for ${record.id}`);
       if (record.lastVerifiedAt) assert.match(record.lastVerifiedAt, /^\d{4}-\d{2}-\d{2}/u, `lastVerifiedAt for ${record.id}`);
       if (record.officialWebsite) assertAllowedUrl(record.officialWebsite, `${record.id}.officialWebsite`);
@@ -55,24 +62,22 @@ test('university completion archive chunks cover the remaining AISHE university 
 
   const serialized = JSON.stringify(completionBatches.map(batch => batch.document));
   assert.doesNotMatch(serialized, VOLATILE_CLAIM_PATTERN);
+});
+
+test('legacy university completion archive remains reproducible provenance (historical audit)', { skip: __skipIfMissing('data/national-official-page-enrichment-universities-completion-audit.json') }, async () => {
+  const progress = await readJson('data/national-official-page-enrichment-universities-completion-progress.json');
+  const audit = await readJson('data/national-official-page-enrichment-universities-completion-audit.json');
+  assert.equal(audit.institutionCount, EXPECTED_UNIVERSITIES);
+  assert.equal(audit.completedOfficialSourceEnrichedCount, EXPECTED_UNIVERSITIES);
   assert.ok(audit.sourceExceptions.some(value => value.includes('AISHE directory')));
 });
 
-test('every AISHE university is deep official-source enriched in the national ledger and generated library', async () => {
-  const [
-    registryManifest,
-    registryRows,
-    ledger,
-    generatedMaster,
-    canonicalInstitutions,
-    verificationDocument
-  ] = await Promise.all([
+test('every AISHE university has a truthful national ledger state and unfinished deep review remains explicit', async () => {
+  const [registryManifest, registryRows, ledger, summary] = await Promise.all([
     readJson('data/registry/aishe/search-manifest.json'),
     readJson('data/registry/aishe/search-index.json'),
     readJson('data/generated/institutions/national-enrichment-index.json'),
-    readJson('data/generated/institutions/universities.json'),
-    readJson('data/institutions/institutions.json'),
-    readJson('data/institutions/verification.json')
+    readJson('data/generated/institutions/national-enrichment-summary.json')
   ]);
 
   const registryField = Object.fromEntries(registryManifest.searchIndex.schema.map((name, index) => [name, index]));
@@ -83,40 +88,39 @@ test('every AISHE university is deep official-source enriched in the national le
 
   assert.equal(universityCodes.length, EXPECTED_UNIVERSITIES);
   assert.equal(new Set(universityCodes).size, EXPECTED_UNIVERSITIES);
+  assert.equal(ledger.publicationControls.baselineCompletionIsNotDeepEnrichment, true);
+  assert.equal(summary.completionContract.baselineCompletionIsNotDeepEnrichment, true);
+  assert.ok(summary.counts.pendingDeepOfficialSourceReview > 0);
 
   const ledgerByCode = new Map(ledger.rows.map(row => [row[ledgerField.aisheCode], row]));
-  const generatedByCode = indexByAisheCode(generatedMaster.universities || []);
-  const canonicalByCode = indexByAisheCode(canonicalInstitutions.institutions || []);
-  const institutionVerificationById = new Map(
-    (verificationDocument.verifications || [])
-      .filter(record => record.dataset === 'institutions')
-      .map(record => [record.institutionId, record])
-  );
+  let deepCount = 0;
+  let pendingCount = 0;
 
   for (const code of universityCodes) {
     const ledgerRow = ledgerByCode.get(code);
     assert.ok(ledgerRow, `missing national ledger row for ${code}`);
-    assert.equal(ledgerRow[ledgerField.evidenceTier], 'official-source-enriched', `ledger evidence tier for ${code}`);
-    assert.equal(ledgerRow[ledgerField.reviewStatus], 'official-source-enriched', `ledger review status for ${code}`);
-    assert.equal(ledgerRow[ledgerField.nextAction], 'scheduled-reverification', `ledger next action for ${code}`);
+    assert.equal(ledgerRow[ledgerField.baselineStatus], 'complete', `baseline status for ${code}`);
+    const evidenceTier = ledgerRow[ledgerField.evidenceTier];
+    const reviewStatus = ledgerRow[ledgerField.reviewStatus];
+    const nextAction = ledgerRow[ledgerField.nextAction];
+    assert.ok(ALLOWED_EVIDENCE_TIERS.has(evidenceTier), `unsupported evidence tier ${evidenceTier} for ${code}`);
+    assert.ok(reviewStatus, `missing review status for ${code}`);
+    assert.ok(nextAction, `missing next action for ${code}`);
 
-    const generated = generatedByCode.get(code);
-    assert.ok(generated, `missing generated institution record for ${code}`);
-    assert.equal(generated.reviewStatus, 'official-source-enriched', `generated review status for ${code}`);
-    assert.match(generated.sourceUrl, /^https?:\/\//u, `generated source URL for ${code}`);
-    assertAllowedUrl(generated.officialWebsite, `${generated.id}.officialWebsite`);
-    assertAllowedUrl(generated.sourceUrl, `${generated.id}.sourceUrl`);
-    for (const source of generated.officialLinks || []) assertAllowedUrl(source.url, `${generated.id}.officialLinks`);
-
-    const canonical = canonicalByCode.get(code);
-    assert.ok(canonical, `missing canonical institution for ${code}`);
-    assert.equal(canonical.publicationStatus, 'verified', `canonical publication status for ${code}`);
-
-    const verification = institutionVerificationById.get(canonical.id);
-    assert.ok(verification, `missing institution verification for ${code}`);
-    assert.equal(verification.status, 'verified', `institution verification status for ${code}`);
-    assert.equal(verification.legacyFields?.reviewStatus, 'official-source-enriched', `legacy review status for ${code}`);
+    if (evidenceTier === 'official-source-enriched') {
+      deepCount += 1;
+      assert.equal(reviewStatus, 'official-source-enriched', `deep review status for ${code}`);
+      assert.equal(nextAction, 'scheduled-reverification', `deep next action for ${code}`);
+    } else {
+      pendingCount += 1;
+      assert.notEqual(reviewStatus, 'official-source-enriched', `pending record cannot retain deep review status for ${code}`);
+      assert.notEqual(nextAction, 'scheduled-reverification', `pending record cannot use deep reverification action for ${code}`);
+    }
   }
+
+  assert.equal(deepCount + pendingCount, EXPECTED_UNIVERSITIES);
+  assert.ok(pendingCount > 0, 'university evidence review must retain a real remaining queue');
+  assert.ok(deepCount < EXPECTED_UNIVERSITIES, 'baseline university coverage must not masquerade as universal deep enrichment');
 });
 
 async function readCompletionBatches() {
@@ -128,17 +132,6 @@ async function readCompletionBatches() {
     if (document.meta?.category === CATEGORY) batches.push({ fileName, document });
   }
   return batches;
-}
-
-function indexByAisheCode(records) {
-  const byCode = new Map();
-  for (const record of records) {
-    const code = String(record.aisheCode || '').trim().toUpperCase();
-    if (!/^U-\d+$/u.test(code)) continue;
-    assert.ok(!byCode.has(code), `duplicate generated AISHE university code ${code}`);
-    byCode.set(code, record);
-  }
-  return byCode;
 }
 
 function assertAllowedUrl(value, label) {

@@ -14,23 +14,19 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 9 source files publish official-source claims and source-limited boundaries', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-9-audit.json') }, async () => {
-  const [medical, law, architecture, audit] = await Promise.all([
+test('pack 9 source files publish official-source claims and source-limited boundaries', async () => {
+  const [medical, law, architecture] = await Promise.all([
     readJson(medicalSourceFile),
     readJson(lawSourceFile),
-    readJson(architectureSourceFile),
-    readJson(auditFile)
+    readJson(architectureSourceFile)
   ]);
 
   assert.equal(medical.meta?.recordCount, 10);
   assert.equal(law.meta?.recordCount, 4);
   assert.equal(architecture.meta?.recordCount, 2);
-  assert.equal(audit.recordCount, 16);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 
   const records = [...medical.universities, ...law.universities, ...architecture.universities];
-  assert.equal(records.length, audit.recordCount);
+  assert.equal(records.length, 16);
   assert.ok(records.every(record => record.reviewStatus === 'official-source-enriched'));
   assert.ok(records.every(record => record.officialLinks.every(link => allowedHost(link.url))));
 
@@ -78,6 +74,16 @@ test('pack 9 source files publish official-source claims and source-limited boun
   assert.ok(casa.scholarships.some(value => value.includes('IIA')));
   assert.equal(casa.contact.email, 'chadalawada2022@gmail.com');
   assert.ok(casa.fieldNotes.fees.includes('No current numeric fee table'));
+});
+
+test('pack 9 source files publish official-source claims and source-limited boundaries (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-9-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 16);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
+  const inputs = await Promise.all([medicalSourceFile, lawSourceFile, architectureSourceFile].map(readJson));
+  const records = inputs.flatMap(input => input.universities);
+  assert.equal(records.length, audit.recordCount);
 });
 
 test('pack 9 is promoted into canonical generated domain records', async () => {

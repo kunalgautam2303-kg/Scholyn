@@ -16,21 +16,14 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 22 publishes official-source priority college details', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-22-audit.json') }, async () => {
-  const [packs, audit] = await Promise.all([
-    Promise.all(sourceFiles.map(readJson)),
-    readJson(auditFile)
+test('pack 22 publishes official-source priority college details', async () => {
+  const [packs] = await Promise.all([
+    Promise.all(sourceFiles.map(readJson))
   ]);
   const records = packs.flatMap(pack => pack.universities || []);
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 10);
-  assert.equal(audit.recordCount, 10);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.studentFacingRegistryLabelsRemoved, true);
 
   assert.equal(byId.get('marian-college-of-architecture-and-planning').programs[0].approvedIntake, '60 seats');
   assert.ok(byId.get('marian-college-of-architecture-and-planning').admissionProfile.feeStructure.items.some(row => row.amount === 'INR 1,000'));
@@ -66,6 +59,16 @@ test('pack 22 publishes official-source priority college details', { skip: __ski
     assert.equal(JSON.stringify(record).includes('Website candidate'), false, record.id);
     assert.equal(JSON.stringify(record).includes('identity metadata'), false, record.id);
   }
+});
+
+test('pack 22 publishes official-source priority college details (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-22-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 10);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.studentFacingRegistryLabelsRemoved, true);
 });
 
 test('pack 22 is promoted into generated records and clears queue missing fields', async () => {

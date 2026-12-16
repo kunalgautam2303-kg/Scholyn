@@ -13,8 +13,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('Avani pack publishes official programme, admission and facility claims', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-8-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('Avani pack publishes official programme, admission and facility claims', async () => {
+  const document = await readJson(sourceFile);
   const [record] = document.universities;
 
   assert.equal(document.meta?.recordCount, 1);
@@ -29,10 +29,14 @@ test('Avani pack publishes official programme, admission and facility claims', {
   assert.ok(record.facilities.some(value => value.includes('Computer Lab')));
   assert.ok(record.hostel.some(value => value.includes('Residence')));
   assert.equal(record.contact.email, 'info@avani.edu.in');
+  assert.ok(record.officialLinks.every(link => ['avani.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
+});
+
+test('Avani pack publishes official programme, admission and facility claims (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-8-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
   assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
   assert.equal(audit.publicationBoundary.feeAmountPublished, false);
   assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
-  assert.ok(record.officialLinks.every(link => ['avani.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
 });
 
 test('Avani pack is promoted into canonical generated domain records', async () => {

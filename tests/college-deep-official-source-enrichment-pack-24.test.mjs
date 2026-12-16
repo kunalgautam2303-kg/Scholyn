@@ -16,22 +16,14 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 24 publishes deeper official-source college details', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-24-audit.json') }, async () => {
-  const [packs, audit] = await Promise.all([
-    Promise.all(sourceFiles.map(readJson)),
-    readJson(auditFile)
+test('pack 24 publishes deeper official-source college details', async () => {
+  const [packs] = await Promise.all([
+    Promise.all(sourceFiles.map(readJson))
   ]);
   const records = packs.flatMap(pack => pack.universities || []);
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 4);
-  assert.equal(audit.recordCount, 4);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.sourceConflictsAreRecordedInsteadOfCollapsed, true);
-  assert.equal(audit.publicationBoundary.studentFacingRegistryLabelsRemoved, true);
 
   const niper = byId.get('niper-kolkata');
   assert.ok(niper.programs.some(program => program.name === 'M.Tech. Medical Devices'));
@@ -86,6 +78,17 @@ test('pack 24 publishes deeper official-source college details', { skip: __skipI
     assert.equal(JSON.stringify(record).includes('AISHE-listed website; current courses, fees, admissions and placements stay pending'), false, record.id);
     if (record.id !== 'papni-school-of-architecture') assert.ok(record.feeSource, record.id);
   }
+});
+
+test('pack 24 publishes deeper official-source college details (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-24-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 4);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.sourceConflictsAreRecordedInsteadOfCollapsed, true);
+  assert.equal(audit.publicationBoundary.studentFacingRegistryLabelsRemoved, true);
 });
 
 test('pack 24 is promoted into generated records and narrows queue missing fields', async () => {

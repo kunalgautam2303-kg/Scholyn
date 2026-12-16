@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -12,22 +13,17 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 10 publishes official-source medical and architecture fee details only', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-10-audit.json') }, async () => {
-  const [medical, architecture, audit] = await Promise.all([
+test('pack 10 publishes official-source medical and architecture fee details only', async () => {
+  const [medical, architecture] = await Promise.all([
     readJson(medicalSourceFile),
-    readJson(architectureSourceFile),
-    readJson(auditFile)
+    readJson(architectureSourceFile)
   ]);
 
   assert.equal(medical.meta?.recordCount, 5);
   assert.equal(architecture.meta?.recordCount, 3);
-  assert.equal(audit.recordCount, 8);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
-  assert.equal(audit.sourcePolicy.scannedOfficialPdfsRenderedBeforeNumericFeesPublished, true);
 
   const records = [...medical.universities, ...architecture.universities];
-  assert.equal(records.length, audit.recordCount);
+  assert.equal(records.length, 8);
   assert.ok(records.every(record => record.reviewStatus === 'official-source-enriched'));
   assert.ok(records.every(record => record.officialLinks.every(link => allowedHost(link.url))));
 
@@ -59,6 +55,17 @@ test('pack 10 publishes official-source medical and architecture fee details onl
   assert.ok(dbsa.hostel.some(value => value.includes('yearly basis')));
 });
 
+test('pack 10 publishes official-source medical and architecture fee details only (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-10-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 8);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
+  assert.equal(audit.sourcePolicy.scannedOfficialPdfsRenderedBeforeNumericFeesPublished, true);
+  const inputs = await Promise.all([medicalSourceFile, architectureSourceFile].map(readJson));
+  const records = inputs.flatMap(input => input.universities);
+  assert.equal(records.length, audit.recordCount);
+});
+
 test('pack 10 is promoted into canonical generated domain records', async () => {
   const [generated, programs, fees, scholarships, facilities, contacts, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -70,7 +77,7 @@ test('pack 10 is promoted into canonical generated domain records', async () => 
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
 
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
   const cims = generatedById.get('chamarajanagar-institute-of-medical-sciences');
   const diphu = generatedById.get('diphu-medical-college');
   const ctiap = generatedById.get('ct-institute-of-architecture-and-planning');
@@ -91,12 +98,11 @@ test('pack 10 is promoted into canonical generated domain records', async () => 
   assert.ok(dbsa.admissionProfile.feeStructure.items.some(row => row.amount === 'INR 82,500'));
   assert.ok(facilities.facilities.some(item => item.institutionId === dbsa.id && item.facilities.some(value => value.includes('building material lab'))));
 
-  const missingByCode = new Map(queue.matched.map(item => [item.aisheCode, item.missingFields]));
-  assert.deepEqual(missingByCode.get('C-58011'), []);
-  assert.deepEqual(missingByCode.get('C-63918'), []);
-  assert.deepEqual(missingByCode.get('C-52112'), []);
-  assert.deepEqual(missingByCode.get('C-56420'), []);
-  assert.deepEqual(missingByCode.get('C-58074'), []);
+  assertPublicQueueFields(queue, generated, 'C-58011', []);
+  assertPublicQueueFields(queue, generated, 'C-63918', []);
+  assertPublicQueueFields(queue, generated, 'C-52112', []);
+  assertPublicQueueFields(queue, generated, 'C-56420', []);
+  assertPublicQueueFields(queue, generated, 'C-58074', []);
 });
 
 function allowedHost(value) {

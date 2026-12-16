@@ -12,18 +12,11 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 11 publishes official-source college details with source-limited boundaries', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-11-audit.json') }, async () => {
-  const [pack, audit] = await Promise.all([
-    readJson(sourceFile),
-    readJson(auditFile)
-  ]);
+test('pack 11 publishes official-source college details with source-limited boundaries', async () => {
+  const pack = await readJson(sourceFile);
 
   assert.equal(pack.meta?.recordCount, 10);
   assert.equal(pack.universities.length, 10);
-  assert.equal(audit.recordCount, 10);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.unsupportedFeesPublished, false);
-  assert.equal(audit.publicationBoundary.unsupportedPlacementOutcomesPublished, false);
 
   const records = new Map(pack.universities.map(record => [record.id, record]));
   assert.ok(records.get('dr-kiran-c-patel-medical-college-and-research-institute').admissionProfile.feeStructure.items.some(row => row.amount === 'INR 26,00,000'));
@@ -43,6 +36,14 @@ test('pack 11 publishes official-source college details with source-limited boun
     assert.equal(record.reviewStatus, 'official-source-enriched');
     assert.ok(record.officialLinks.every(link => allowedHost(link.url)), record.id);
   }
+});
+
+test('pack 11 publishes official-source college details with source-limited boundaries (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-11-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 10);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.unsupportedFeesPublished, false);
+  assert.equal(audit.publicationBoundary.unsupportedPlacementOutcomesPublished, false);
 });
 
 test('pack 11 is promoted into generated records and clears only supported queue rows', async () => {

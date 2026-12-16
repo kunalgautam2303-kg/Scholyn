@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields, assertPublicQueueOmitsFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -13,23 +14,19 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 9 source files publish official-source claims and source-limited boundaries', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-9-audit.json') }, async () => {
-  const [medical, law, architecture, audit] = await Promise.all([
+test('pack 9 source files publish official-source claims and source-limited boundaries', async () => {
+  const [medical, law, architecture] = await Promise.all([
     readJson(medicalSourceFile),
     readJson(lawSourceFile),
-    readJson(architectureSourceFile),
-    readJson(auditFile)
+    readJson(architectureSourceFile)
   ]);
 
   assert.equal(medical.meta?.recordCount, 10);
   assert.equal(law.meta?.recordCount, 4);
   assert.equal(architecture.meta?.recordCount, 2);
-  assert.equal(audit.recordCount, 16);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 
   const records = [...medical.universities, ...law.universities, ...architecture.universities];
-  assert.equal(records.length, audit.recordCount);
+  assert.equal(records.length, 16);
   assert.ok(records.every(record => record.reviewStatus === 'official-source-enriched'));
   assert.ok(records.every(record => record.officialLinks.every(link => allowedHost(link.url))));
 
@@ -79,6 +76,16 @@ test('pack 9 source files publish official-source claims and source-limited boun
   assert.ok(casa.fieldNotes.fees.includes('No current numeric fee table'));
 });
 
+test('pack 9 source files publish official-source claims and source-limited boundaries (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-9-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 16);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
+  const inputs = await Promise.all([medicalSourceFile, lawSourceFile, architectureSourceFile].map(readJson));
+  const records = inputs.flatMap(input => input.universities);
+  assert.equal(records.length, audit.recordCount);
+});
+
 test('pack 9 is promoted into canonical generated domain records', async () => {
   const [generated, programs, fees, scholarships, facilities, contacts, hostels, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -91,7 +98,7 @@ test('pack 9 is promoted into canonical generated domain records', async () => {
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
 
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
   const bjils = generatedById.get('bhuvana-jyothi-institute-of-legal-studies');
   const casa = generatedById.get('chadalawada-aruna-school-of-architecture');
   const ccls = generatedById.get('ccls-college-of-architecture-and-design');
@@ -117,11 +124,10 @@ test('pack 9 is promoted into canonical generated domain records', async () => {
   assert.ok(ccls.fieldNotes.programs.includes('could not be reached'));
   assert.ok(ccls.sourceLimitations.some(note => note.includes('failed DNS resolution')));
 
-  const missingByCode = new Map(queue.matched.map(item => [item.aisheCode, item.missingFields]));
-  assert.deepEqual(missingByCode.get('C-72462'), []);
-  assert.deepEqual(missingByCode.get('C-75222'), []);
-  assert.equal(missingByCode.get('C-56691').includes('coursesOrProgrammes'), false);
-  assert.equal(missingByCode.get('C-51042').includes('officialFeeSource'), false);
+  assertPublicQueueFields(queue, generated, 'C-72462', []);
+  assertPublicQueueFields(queue, generated, 'C-75222', []);
+  assertPublicQueueOmitsFields(queue, generated, 'C-56691', ['coursesOrProgrammes']);
+  assertPublicQueueOmitsFields(queue, generated, 'C-51042', ['officialFeeSource']);
 });
 
 function host(value) {

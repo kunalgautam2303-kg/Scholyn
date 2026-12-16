@@ -34,6 +34,32 @@ test('every institution has evidence, website, review, traceability and next-act
   }
 });
 
+test('baseline completion is never misreported as nationwide deep enrichment', async () => {
+  const [ledger, summary] = await Promise.all([
+    readJson('data/generated/institutions/national-enrichment-index.json'),
+    readJson('data/generated/institutions/national-enrichment-summary.json')
+  ]);
+  const deepRows = ledger.rows.filter(row => row[2] === 'official-source-enriched');
+  assert.equal(ledger.publicationControls.baselineCompletionIsNotDeepEnrichment, true);
+  assert.equal(summary.completionContract.baselineCompletionIsNotDeepEnrichment, true);
+  assert.equal(summary.counts.deepOfficialSourceEnriched, deepRows.length);
+  assert.ok(summary.counts.deepOfficialSourceEnriched < expectedTotal);
+  assert.ok(summary.counts.pendingDeepOfficialSourceReview > 0);
+  for (const row of deepRows) {
+    assert.ok(row[4], `${row[0]} deep evidence requires a canonical record`);
+    assert.equal(row[6], 'official-source-enriched');
+    assert.equal(row[10], 'scheduled-reverification');
+  }
+});
+
+test('known deep official-source record remains distinguishable from registry baseline', async () => {
+  const ledger = await readJson('data/generated/institutions/national-enrichment-index.json');
+  const agmc = ledger.rows.find(row => row[0] === 'C-9587');
+  assert.ok(agmc, 'Expected AISHE C-9587 in the national ledger.');
+  assert.equal(agmc[2], 'official-source-enriched');
+  assert.equal(agmc[6], 'official-source-enriched');
+});
+
 test('national enrichment never converts pending evidence into unsupported claims', async () => {
   const [ledger, summary, policy] = await Promise.all([
     readJson('data/generated/institutions/national-enrichment-index.json'),

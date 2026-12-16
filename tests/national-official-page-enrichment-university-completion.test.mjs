@@ -18,11 +18,10 @@ const ALLOWED_EVIDENCE_TIERS = new Set([
   'registry-identity-only'
 ]);
 
-test('legacy university completion archive remains reproducible provenance', { skip: __skipIfMissing('data/national-official-page-enrichment-universities-completion-audit.json') }, async () => {
-  const [completionBatches, progress, audit] = await Promise.all([
+test('legacy university completion archive remains reproducible provenance', async () => {
+  const [completionBatches, progress] = await Promise.all([
     readCompletionBatches(),
-    readJson('data/national-official-page-enrichment-universities-completion-progress.json'),
-    readJson('data/national-official-page-enrichment-universities-completion-audit.json')
+    readJson('data/national-official-page-enrichment-universities-completion-progress.json')
   ]);
 
   assert.equal(progress.status, 'complete');
@@ -32,8 +31,6 @@ test('legacy university completion archive remains reproducible provenance', { s
   assert.equal(progress.fullEnrichmentOverlayCount, 1338);
   assert.equal(progress.aisheCodeAlignmentOverlayCount, 28);
   assert.equal(progress.completionBatchFileCount, completionBatches.length);
-  assert.equal(audit.institutionCount, EXPECTED_UNIVERSITIES);
-  assert.equal(audit.completedOfficialSourceEnrichedCount, EXPECTED_UNIVERSITIES);
 
   const recordCodes = new Set();
   let recordCount = 0;
@@ -65,6 +62,13 @@ test('legacy university completion archive remains reproducible provenance', { s
 
   const serialized = JSON.stringify(completionBatches.map(batch => batch.document));
   assert.doesNotMatch(serialized, VOLATILE_CLAIM_PATTERN);
+});
+
+test('legacy university completion archive remains reproducible provenance (historical audit)', { skip: __skipIfMissing('data/national-official-page-enrichment-universities-completion-audit.json') }, async () => {
+  const progress = await readJson('data/national-official-page-enrichment-universities-completion-progress.json');
+  const audit = await readJson('data/national-official-page-enrichment-universities-completion-audit.json');
+  assert.equal(audit.institutionCount, EXPECTED_UNIVERSITIES);
+  assert.equal(audit.completedOfficialSourceEnrichedCount, EXPECTED_UNIVERSITIES);
   assert.ok(audit.sourceExceptions.some(value => value.includes('AISHE directory')));
 });
 

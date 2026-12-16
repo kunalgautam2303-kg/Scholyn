@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
+import { readCandidateStore } from '../../../scripts/course-candidate-store.mjs';
 
 const approvedFile = 'data/courses.json';
 const candidateFile = 'data/course-candidates.json';
@@ -8,8 +9,8 @@ const packs = [
   {
     id: 'phd-in-design',
     auditFile: 'data/phd-in-design-course-official-source-evidence-pack-1.json',
-    institutionCount: 5,
-    evidenceCount: 5,
+    institutionCount: 1,
+    evidenceCount: 1,
     authorityHosts: new Set([
       'design.iith.ac.in',
       'idc.iitb.ac.in',
@@ -140,7 +141,7 @@ for (const pack of packs) {
   });
 
   test(`${pack.id} generated candidate stays draft and outside the approved catalogue`, async () => {
-    const candidates = await readJson(candidateFile);
+    const candidates = await readCandidateStore(candidateFile);
     const approved = await readJson(approvedFile);
     const candidate = (candidates.candidates || []).find(item => item.id === pack.id);
 

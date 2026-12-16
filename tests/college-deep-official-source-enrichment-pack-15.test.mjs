@@ -12,19 +12,11 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 15 publishes official-source government medical college details', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-15-audit.json') }, async () => {
-  const [pack, audit] = await Promise.all([
-    readJson(sourceFile),
-    readJson(auditFile)
-  ]);
+test('pack 15 publishes official-source government medical college details', async () => {
+  const pack = await readJson(sourceFile);
 
   assert.equal(pack.meta?.recordCount, 10);
   assert.equal(pack.universities.length, 10);
-  assert.equal(audit.recordCount, 10);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.publicationBoundary.unsupportedPlacementOutcomesPublished, false);
-  assert.equal(audit.publicationBoundary.sourceLimitedSectionsAreVisible, true);
 
   const records = new Map(pack.universities.map(record => [record.id, record]));
   assert.ok(records.get('government-medical-college-chittorgarh').programs.some(program => program.approvedIntake === '100 seats'));
@@ -51,6 +43,15 @@ test('pack 15 publishes official-source government medical college details', { s
     assert.ok(record.officialLinks.some(link => /fee/i.test(link.name)), record.id);
     assert.ok(record.officialLinks.every(link => allowedHost(link.url)), record.id);
   }
+});
+
+test('pack 15 publishes official-source government medical college details (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-15-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 10);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.publicationBoundary.unsupportedPlacementOutcomesPublished, false);
+  assert.equal(audit.publicationBoundary.sourceLimitedSectionsAreVisible, true);
 });
 
 test('pack 15 is promoted into generated records and clears queue missing fields', async () => {

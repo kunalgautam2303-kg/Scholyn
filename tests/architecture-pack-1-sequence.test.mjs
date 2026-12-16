@@ -27,14 +27,11 @@ test("COA architecture pack 1 follows official directory serials 1 through 40", 
   assert.equal(new Set(rows.map(row => row[1])).size, 40);
 });
 
-test("COA architecture pack 1 preserves source-limited publication controls", { skip: __skipIfMissing('data/coa-architecture-pack-1-sequence-audit.json') }, async () => {
+test("COA architecture pack 1 preserves source-limited publication controls", async () => {
   const pack = await readJson(packFile);
-  const audit = await readJson(auditFile);
   const text = await fs.readFile(packFile, "utf8");
   const records = pack.universities || [];
 
-  assert.equal(audit.status, "sequence-locked-source-limited");
-  assert.equal(audit.recordCount, 40);
   assert.ok(records.every(record => record.country === "India"));
   assert.ok(records.every(record => record.reviewStatus === "source-limited"));
   assert.ok(records.every(record => record.officialWebsiteVerificationStatus === "pending"));
@@ -52,4 +49,10 @@ test("COA architecture pack 1 preserves source-limited publication controls", { 
   ]) {
     assert.equal(text.includes(`\"${prohibitedKey}\"`), false);
   }
+});
+
+test("COA architecture pack 1 preserves source-limited publication controls (historical audit)", { skip: __skipIfMissing('data/coa-architecture-pack-1-sequence-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.status, "sequence-locked-source-limited");
+  assert.equal(audit.recordCount, 40);
 });

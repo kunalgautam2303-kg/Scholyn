@@ -36,14 +36,20 @@ test('mobile summaries are not line-clamped away', () => {
 
 test('Firebase revalidates HTML while allowing short-lived asset caching', () => {
   const rootRule = firebase.hosting.headers.find(rule => rule.source === '/');
+  const cleanRouteRule = firebase.hosting.headers.find(rule => rule.regex === '^/(?:[^./]+/)*$');
   const htmlRule = firebase.hosting.headers.find(rule => rule.source === '**/*.html');
+  const manifestRule = firebase.hosting.headers.find(rule => rule.source === '/deployment-manifest.json');
   const assetRule = firebase.hosting.headers.find(rule => rule.source === 'assets/**');
-  assert.ok(rootRule, 'Expected the homepage to revalidate on every request.');
-  assert.ok(htmlRule, 'Expected HTML responses to revalidate on every request.');
+  assert.ok(rootRule, 'Expected the homepage to have a distinct short-lived cache policy.');
+  assert.ok(cleanRouteRule, 'Expected clean directory routes to have a distinct short-lived cache policy.');
+  assert.ok(htmlRule, 'Expected HTML responses to have a distinct short-lived cache policy.');
+  assert.ok(manifestRule, 'Expected deployment manifest to remain uncached.');
   assert.ok(assetRule, 'Expected a distinct asset cache policy.');
 
   const value = rule => rule.headers.find(header => header.key.toLowerCase() === 'cache-control')?.value;
-  assert.equal(value(rootRule), 'public,max-age=0,must-revalidate');
-  assert.equal(value(htmlRule), 'public,max-age=0,must-revalidate');
-  assert.equal(value(assetRule), 'public,max-age=3600,stale-while-revalidate=86400');
+  assert.equal(value(rootRule), 'public,max-age=600,stale-while-revalidate=86400');
+  assert.equal(value(cleanRouteRule), 'public,max-age=600,stale-while-revalidate=86400');
+  assert.equal(value(htmlRule), 'public,max-age=600,stale-while-revalidate=86400');
+  assert.equal(value(manifestRule), 'no-store,max-age=0');
+  assert.equal(value(assetRule), 'public,max-age=86400,stale-while-revalidate=604800');
 });

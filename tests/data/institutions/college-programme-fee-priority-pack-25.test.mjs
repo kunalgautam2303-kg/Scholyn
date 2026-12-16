@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueOmitsFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -20,23 +21,14 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 25 publishes official programme and fee data for priority records', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-25-audit.json') }, async () => {
-  const [packs, audit] = await Promise.all([
-    Promise.all(sourceFiles.map(readJson)),
-    readJson(auditFile)
+test('pack 25 publishes official programme and fee data for priority records', async () => {
+  const [packs] = await Promise.all([
+    Promise.all(sourceFiles.map(readJson))
   ]);
   const records = packs.flatMap(pack => pack.universities || []);
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 4);
-  assert.equal(audit.recordCount, 4);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedProgrammeClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.programmeAndFeePrioritySatisfiedForPackRecords, true);
-  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialProgrammeData, 0);
-  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialFeeSource, 0);
 
   const sbPatil = byId.get('pimpri-chinchwad-education-trust-s-b-patil-college-of-architecture-and-design');
   assert.ok(sbPatil.programs.some(program => program.name === 'Bachelor of Architecture (B.Arch)' && program.duration === '5 years'));
@@ -78,6 +70,18 @@ test('pack 25 publishes official programme and fee data for priority records', {
   }
 });
 
+test('pack 25 publishes official programme and fee data for priority records (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-25-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 4);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedProgrammeClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.programmeAndFeePrioritySatisfiedForPackRecords, true);
+  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialProgrammeData, 0);
+  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialFeeSource, 0);
+});
+
 test('pack 25 is promoted into generated data and removes programme/fee queue gaps', async () => {
   const [generated, fees, programs, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -86,15 +90,14 @@ test('pack 25 is promoted into generated data and removes programme/fee queue ga
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
 
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
-  const missingById = new Map(queue.matched.map(item => [item.curatedId, item.missingFields]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
 
   for (const id of expectedIds) {
     assert.ok(generatedById.get(id), id);
     assert.ok(fees.fees.some(item => item.institutionId === id && item.feeSource), id);
     assert.ok(programs.programs.some(item => item.institutionId === id && item.name), id);
-    assert.equal(missingById.get(id)?.includes('coursesOrProgrammes'), false, id);
-    assert.equal(missingById.get(id)?.includes('officialFeeSource'), false, id);
+    assertPublicQueueOmitsFields(queue, generated, id, ['coursesOrProgrammes']);
+    assertPublicQueueOmitsFields(queue, generated, id, ['officialFeeSource']);
   }
 
   assert.ok(fees.fees.some(item => item.institutionId === 'pimpri-chinchwad-education-trust-s-b-patil-college-of-architecture-and-design' && item.feeSource.includes('Fee-Structure-B.Arch-A.Y-2026-2027.pdf')));
