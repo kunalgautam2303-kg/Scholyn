@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Try a short activity, find a course and explore careers that draw on your interests.">
+  <title>Explore skills | Scholyn</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../assets/css/scholyn-luxe.css">
+  <link rel="stylesheet" href="../assets/css/guidance.css">
+  <link rel="stylesheet" href="../assets/css/skills-explorer.css">
+  <script defer src="../assets/js/skills-explorer.js"></script>
+</head>
+<body class="guidance skills">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main">
+    <a class="brand" href="../"><img width="38" height="38" alt="" src="../assets/images/logo.png">Scholyn</a>
+    <a href="../discover/">Explore</a><a href="./" id="navskills">Skills</a><a href="?view=courses" id="navcourses">Courses</a><a href="../pathways/">Plan</a>
+  </nav></header>
+  <main id="main">
+    <div id="browser" hidden>
+      <div class="opening">
+        <div><small id="kicker">Skill explorer</small><h1 id="title">What will you <span>try next?</span></h1>
+        <p id="subtitle">Try a short activity and discover the careers it connects to.</p></div>
+        <svg class="flight" aria-hidden="true" viewBox="0 0 340 190" fill="none">
+          <path d="M1 163C71 210 177 120 115 110C60 101 121 212 222 86" stroke="#6094e4" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+          <g stroke="#a5c6f6" stroke-width="2"><path d="M41 94h17m-8-9v18m225 28h15m-8-8v16M163 29h12m-6-6v12"/></g>
+          <path d="M104 66 311 14 225 144 192 92Z" fill="#bdd7ff"/>
+          <path d="m193 92 118-78-91 97-45 24z" fill="#173e8f"/>
+          <path d="m104 66 207-52-130 69z" fill="#629bff"/>
+          <path d="M175 135 181 83 311 14 200 95Z" fill="#d8e9ff"/>
+          <path d="M199 95 311 14 254 149Z" fill="#326ce4"/>
+          <path d="m253 149-54-54 112-81" stroke="#184498" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <nav id="tabs" aria-label="Course type" hidden><a href="../discover/?type=Course">Academic programs</a><a href="?view=courses" aria-current="page">Online / Short Courses</a></nav>
+      <form id="facets" role="search">
+        <div class="tools">
+          <label class="lookup"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="q" name="q" aria-label="Search skills or careers" type="search" placeholder="Search a skill or career" maxlength="100">
+          </label>
+          <button type="button" id="more-filters" aria-expanded="false" aria-controls="advanced"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg><span>Filters</span></button>
+          <button type="button" id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg>Saved</button>
+        </div>
+        <div id="categories" role="group" aria-label="Skill category"></div>
+        <div id="advanced" hidden></div>
+      </form>
+      <div class="counter"><strong id="count" role="status"></strong><button type="button" id="reset">Clear filters</button></div>
+      <p id="terms" hidden>Course links checked 16 December 2026. Check enrolment and credential terms with the provider. Course titles describe the topics covered.</p>
+      <div id="results"></div>
+      <button id="more" hidden>Show more courses</button>
+    </div>
+    <div id="detail" hidden></div>
+    <p role="status" id="loading">Loading the skill library…</p>
+    <noscript>Enable JavaScript for the explorer or <a href="../careers/">browse career guides</a>.</noscript>
+  </main>
+  <footer><nav aria-label="Related tools"><a href="../#stats">Home</a><a href="../discover/?type=Career">Careers</a><a href="../discover/?type=Institution">Colleges &amp; Universities</a><a href="../discover/?type=Exam">Exams</a></nav>
+  <p>Scholyn preview · Saved skills stay in this browser.</p></footer>
+</body>
+</html>

@@ -45,7 +45,7 @@ try {
     assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
     assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
     assert.equal(await page.locator('#questions .hm-q').count(),6);
-    assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./pathways/#subjects','./pathways/#compare','./pathways/#aid','./pathways/#brief']);
+    assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./skills/?category=technology-ai', './skills/?category=business-finance', './skills/?category=design-creativity', './skills/?category=communication', './skills/?category=science-research', './skills/?category=career-practical']);
     assert.equal(await page.locator('.hm-word-live').count(),1);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
     assert.equal(await page.locator('#watch, .preview-label').count(),0);
@@ -203,11 +203,12 @@ try {
     assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
     await page.locator('.hm-topic-pause').click();
     const root=page.locator('#stats');
+    assert.equal(await root.locator('.hm-plan-panel').count(),6);
     await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
     const scrollStage=async(i)=>{await page.evaluate(i=>{
       const el=document.querySelector('#stats'),s=getComputedStyle(el);
       const start=el.getBoundingClientRect().top+scrollY+parseFloat(s.paddingTop)-parseFloat(el.style.getPropertyValue('--plan-top'));
-      const step=parseFloat(el.style.getPropertyValue('--plan-distance'))/3;
+      const step=parseFloat(el.style.getPropertyValue('--plan-distance'))/5;
       scrollTo({top:start+i*step,behavior:'instant'});
     },i);await page.waitForFunction(i=>document.querySelector('#stats').dataset.planActive===String(i),i);};
     await page.mouse.move(0,0);
@@ -225,7 +226,7 @@ try {
     await page.waitForFunction(()=>document.querySelector('#stats').dataset.planActive==='1');
     await page.setViewportSize({width:1365,height:617});
     await page.waitForFunction(()=>document.querySelector('#stats').classList.contains('is-scroll-stage'));
-    await scrollStage(3);
+    await scrollStage(5);
     assert.equal(await page.locator('[data-plan-next]').isDisabled(),true);
     await page.screenshot({path:path.join(OUT,'planning-short-desktop.png')});
     await page.emulateMedia({reducedMotion:'reduce'});

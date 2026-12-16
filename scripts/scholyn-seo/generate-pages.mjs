@@ -10,6 +10,7 @@ import { renderCollectionHub, renderEntityPage } from './renderers.mjs';
 import { isGovernmentPublicExam, publicEducationPolicyText } from '../public-education-policy.mjs';
 import { selectUniversityDiscoveryRecords } from './university-discovery.mjs';
 import { buildPublicSearchIndex } from './public-search-index.mjs';
+import { addRoadmapHub } from '../skills-roadmap-links.mjs';
 
 const INSTITUTION_TYPES = new Set(['universities', 'colleges']);
 const PHASE2_TYPES = new Set(['careers', 'exams', 'courses', 'questions', 'compare']);
@@ -269,16 +270,16 @@ async function createOrUpdateCollectionHub(type, records) {
           withDocumentLineEndings(`<div id="careerGrid" class="career-grid">\n${cards}\n</div>`, current)
         );
       }
-      await writeFileSafe(outputFile, updated);
+      await writeFileSafe(outputFile, addRoadmapHub(updated, type));
     } else {
       const block = withDocumentLineEndings(approvedLinksBlock(type, records), current);
       const updated = records.length
         ? (pattern.test(current) ? current.replace(pattern, block) : current.replace(/<\/main>/i, `${block}\n</main>`))
         : current.replace(pattern, '');
-      await writeFileSafe(outputFile, updated);
+      await writeFileSafe(outputFile, addRoadmapHub(updated, type));
     }
   } else {
-    await writeFileSafe(outputFile, renderCollectionHub(type, records));
+    await writeFileSafe(outputFile, addRoadmapHub(renderCollectionHub(type, records), type));
   }
 
   const mostRecent = records.map(lastmod).sort().at(-1) || '';
