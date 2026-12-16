@@ -18,3 +18,8 @@ img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:non
 body:not([data-auth-gate="home"]) :is(.seo-page,.career-hero,.sa-hero,.faq-hero,.role-shell,.suite-shell,.auth-page) :is(h1,h2,h3){font-family:var(--font-family)!important;font-variation-settings:normal;letter-spacing:-.025em;}
 body .seo-page{font-family:var(--font-family)!important;}
 body:not([data-auth-gate="home"]) .seo-page :is(h1,h2,h3){font-weight:600;}
+
+/* Keep generated profile grids and long source URLs within the viewport. */
+.seo-page,.seo-page .seo-grid > *,.seo-page .seo-table-wrap{min-width:0;max-width:100%;}
+.seo-page .seo-card,.seo-page .seo-source{overflow-wrap:anywhere;}
+@media(max-width:860px){.seo-page .seo-grid{grid-template-columns:minmax(0,1fr);}}
