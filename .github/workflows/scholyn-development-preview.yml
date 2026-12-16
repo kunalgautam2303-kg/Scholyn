@@ -26,6 +26,8 @@ jobs:
         run: node tools/build/build-github-pages-preview.mjs --with-institutions
       - name: Check preview application scripts
         run: find artifacts/github-pages/assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Verify static page navigation and assets
+        run: python3 tools/build/check-github-pages-links.py
       - name: Upload preview artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -10,6 +10,7 @@ const DEST = path.join(ROOT, 'artifacts', 'github-pages');
 const BASE = '/Scholyn/';
 const EXCLUDED = new Set(['.github', 'config', 'content', 'docs', 'ops', 'schemas', 'scripts', 'src', 'tests', 'tools', 'artifacts', '_site']);
 const ROOT_ASSET = /^(?:index\.html|[^/]+\.html|site\.webmanifest|favicon\.ico|image\.png)$/i;
+const PUBLIC_DOWNLOADS = new Set(['docs/course-review-queue.csv']);
 const TYPE = /\.(?:html?|css|js|mjs|json|webmanifest)$/i;
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -35,9 +36,9 @@ export async function build() {
     if (file.includes('/') && /\.html?$/i.test(file) && !EXCLUDED.has(first) && !first.startsWith('.')) dirs.add(first);
   }
   const rootFiles = tracked.filter((file) => !file.includes('/') && ROOT_ASSET.test(file));
-  const rewrite = createRewriter([...dirs, ...rootFiles]);
+  const rewrite = createRewriter([...dirs, ...rootFiles, ...PUBLIC_DOWNLOADS]);
   // Publish only browser-facing directories. Do not publish backups, tooling, credentials, or the repository itself.
-  const allowed = (file) => rootFiles.includes(file) || (dirs.has(file.split('/')[0]) && !file.split('/').some((part) => part.startsWith('.')) && !file.startsWith('data/archive/'));
+  const allowed = (file) => rootFiles.includes(file) || PUBLIC_DOWNLOADS.has(file) || (dirs.has(file.split('/')[0]) && !file.split('/').some((part) => part.startsWith('.')) && !file.startsWith('data/archive/'));
   await fs.rm(DEST, { recursive: true, force: true });
   await fs.mkdir(DEST, { recursive: true });
   const staged = new Map();
