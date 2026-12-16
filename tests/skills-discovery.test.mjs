@@ -44,7 +44,10 @@ test("resource identity, course cost separation and editorial review",()=>{
   const coded=skills.flatMap(s=>s.careers).filter(role=>model.occupations[role]);
   assert.equal(coded.length,120);
   const groups=coded.filter(k=>model.occupations[k].kind==="family");
-  assert.equal(groups.length,50);
+  assert.equal(groups.length,25);
+  assert.equal(model.occupations["electronics-engineer"].code, "2152.0200");
+  assert.equal(model.occupations["data-scientist"].name, "Statistician, Applied");
+  assert.match(model.occupations["data-scientist"].scope, /applied statistics/);
   const pending=queue.filter(item=>item.reason==="family_reference");
   assert.equal(pending.length,groups.length);
   assert.ok(pending.every(item=>item.nco===null && item.family.length===4));
