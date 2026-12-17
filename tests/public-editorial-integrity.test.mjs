@@ -80,10 +80,21 @@ test('all eight journey scenes and their destinations survive without scripting'
   const story = homepage.split('id="journey"')[1].split('</section>')[0];
   assert.equal(story.match(/class="hm-slide\b/g)?.length, 8);
   assert.match(story, /class="hm-slide" id="discover"/);
-  for (const href of ['#questions', './careers/', 'careers/guide.html?guide=choose-after-class-10',
-    './exams/', './courses/', './universities/', './study-abroad/', './auth/register-student.html']) {
-    assert.ok(story.includes('href="' + href + '"'), href);
+  const destinations = {
+    discover: './discover/?type=Career',
+    streams: 'careers/guide.html?guide=choose-after-class-10',
+    entrance: './discover/?type=Exam',
+    programme: './discover/?type=Course',
+    college: './discover/?type=Institution',
+    abroad: './study-abroad/',
+    future: './auth/register-student.html',
+  };
+  assert.ok(story.includes('href="#questions"'));
+  for (const [id, href] of Object.entries(destinations)) {
+    const slide = story.split(`class="hm-slide" id="${id}"`)[1]?.split('</div>')[0];
+    assert.equal(slide?.match(/<a [^>]*href="([^"]+)"/)?.[1], href, id);
   }
+  assert.doesNotMatch(homepage, /href="(?:\.\/|\/)?(?:careers|courses|exams|universities)\/(?:index\.html)?"/);
   assert.equal(homepage.match(/src="assets\/js\/journey\.js/g)?.length, 1);
   assert.equal(homepage, read('src/pages/public/home/index.source.html'));
 });

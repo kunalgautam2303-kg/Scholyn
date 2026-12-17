@@ -37,3 +37,20 @@ test('preview auth resolves roles, login, next and dashboard under the Pages bas
   location.pathname = '/Scholyn/';
   assert.equal(context.modeFromPath(), 'home');
 });
+
+test('legacy directory roots converge on the new Pages routes and preserve search terms', () => {
+  const html = '<html><head></head><body>Fallback</body></html>';
+  for (const [folder,type] of [['careers','Career'],['courses','Course'],['exams','Exam'],['universities','Institution']]) {
+    const prepared = prepareHtml(html, rewrite, folder + '/index.html');
+    const script = prepared.match(/<script>([\s\S]+?)<\/script>/)[1];
+    for (const [suffix,expected] of [['',''],['?search=art%20%26%20design','&q=art+%26+design'],['?q=M.Sc.','&q=M.Sc.'],['?domain=engineering',null],['#specialisation',null]]) {
+      const location = new URL('https://preview.example/Scholyn/'+folder+'/'+suffix);
+      let target = null;
+      location.replace = url => {target=url;};
+      vm.runInNewContext(script, {URL,URLSearchParams,location});
+      assert.equal(target,expected===null ? null : location.origin+'/Scholyn/discover/?type='+type+expected);
+    }
+    assert.equal(prepareHtml(html,rewrite,folder+'/a-guide/index.html'),prepareHtml(html,rewrite));
+  }
+  assert.doesNotMatch(prepareHtml(html,rewrite,'discover/index.html'),/location\.replace/);
+});

@@ -129,6 +129,41 @@ try {
     assert.equal(await page.locator('.stops').isHidden(),false);
     await page.close();
   });
+  await check('Animated chapter buttons open the same directories as the cards, shortcuts and footer',async()=>{
+    const routes=[
+      [1,'discover','Career','Careers','careers'],
+      [3,'entrance','Exam','Exams','exams'],
+      [4,'programme','Course','Courses','courses'],
+      [5,'college','Institution','Colleges & Universities','institutions']
+    ];
+    for(const [width,height] of [[1364,660],[390,844]]){
+      const page=await browser.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<600});
+      try {
+        for(const [index,id,type,heading,section] of routes){
+          await page.goto(BASE,{waitUntil:'domcontentloaded'});
+          await page.waitForSelector('.hm-journey.is-open[data-ready="true"]');
+          const href='./discover/?type='+type;
+          for(const selector of ['.hm-shortcuts','#questions','footer']){
+            assert.equal(await page.locator(selector+' a[href="'+href+'"]').count(),1,selector+' '+type);
+          }
+          await scene(page,index,0);
+          await page.waitForFunction(id=>{
+            const slide=document.getElementById(id);
+            return !slide.inert && Number(getComputedStyle(slide).opacity)>.98;
+          },id,{timeout:8000});
+          const button=page.locator('#'+id+' .hm-pill');
+          assert.equal(await button.getAttribute('href'),href);
+          await button.click({timeout:8000});
+          await page.waitForURL(new URL(href,BASE).href,{timeout:8000});
+          await page.locator('body.directory.'+section+' .dir-item').first().waitFor({timeout:8000});
+          assert.equal(await page.innerText('#heading'),heading);
+          assert.equal(await page.locator('#choices,#filters').count(),0);
+          assert.ok(await page.locator('#field').isVisible());
+          assert.ok(await page.locator('#saved').isVisible());
+        }
+      } finally { await page.close(); }
+    }
+  });
   await check('Round 4: airplane, clouds, graduation and reverse scrolling',async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});

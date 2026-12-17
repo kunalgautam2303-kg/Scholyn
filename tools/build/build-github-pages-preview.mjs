@@ -31,10 +31,29 @@ export function prepareAuthGate(text) {
     .replace(clean, clean + '.replace(/^' + BASE.toLowerCase().replaceAll('/', '\\/') + '/, "/")');
 }
 
-export function prepareHtml(text, rewrite) {
+// Route old navigation and bookmarks to the new directory on Pages only.
+// Keep individual guides and links with legacy-only filters or anchors intact.
+const directoryRoots = new Map([
+  ['careers/index.html', 'Career'], ['courses/index.html', 'Course'],
+  ['exams/index.html', 'Exam'], ['universities/index.html', 'Institution']
+]);
+
+export function prepareHtml(text, rewrite, file) {
+  const type = directoryRoots.get(file);
+  const redirect = type ? `<script>
+(() => {
+  const from = new URLSearchParams(location.search);
+  const supported = ['q','search','field','level','degree','stage','state','kind','saved','show'];
+  if (location.hash || [...from.keys()].some(key => !supported.includes(key) && !key.startsWith('utm_'))) return;
+  const to = new URL('${BASE}discover/', location.origin);
+  to.searchParams.set('type', '${type}');
+  for (const [key, value] of from) to.searchParams.set(key === 'search' ? 'q' : key, value);
+  location.replace(to.href);
+})();
+</script>` : '';
   return rewrite(text)
     .replace(/<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*>/gi, '')
-    .replace(/<head(?:\s[^>]*)?>/i, '$&\n<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow,noarchive">\n<meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; form-action \'self\'; object-src \'none\'">');
+    .replace(/<head(?:\s[^>]*)?>/i, '$&\n<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow,noarchive">\n<meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; form-action \'self\'; object-src \'none\'">' + redirect);
 }
 
 export async function build() {
@@ -66,7 +85,7 @@ export async function build() {
       } else if (file === 'assets/js/auth-gate.js') {
         content = prepareAuthGate(content);
       } else if (/\.html?$/i.test(file)) {
-        content = prepareHtml(content, rewrite);
+        content = prepareHtml(content, rewrite, file);
       } else {
         content = rewrite(content);
         if (/\.js$/i.test(file)) content = content.replace(/(["'])index,follow(?:,[^"'\n]*)?\1/g, '$1noindex,nofollow,noarchive$1');
