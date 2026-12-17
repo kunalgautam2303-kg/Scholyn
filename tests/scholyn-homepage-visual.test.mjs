@@ -71,7 +71,7 @@ try {
     assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),1);
     assert.equal(await page.locator('#questions .hm-q').count(),4);
     assert.deepEqual(await page.locator('#questions .hm-q').evaluateAll(cards=>cards.map(a=>a.getAttribute('href'))),
-      ['./discover/?type=Career','./discover/?type=Course','./discover/?type=Exam','./discover/?type=Institution']);
+      ['./discover/?type=Career','./discover/?type=Course','./discover/?type=Exam','./universities/']);
     assert.deepEqual(await page.locator('.hm-plan-panel').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['./skills/?category=technology-ai', './skills/?category=business-finance', './skills/?category=design-creativity', './skills/?category=communication', './skills/?category=science-research', './skills/?category=career-practical']);
     assert.equal(await page.locator('.hm-word-live').count(),1);
     assert.match(await page.locator('h1').innerText(),/Let's find you/);
@@ -142,7 +142,7 @@ try {
         for(const [index,id,type,heading,section] of routes){
           await page.goto(BASE,{waitUntil:'domcontentloaded'});
           await page.waitForSelector('.hm-journey.is-open[data-ready="true"]');
-          const href='./discover/?type='+type;
+          const href=type==='Institution' ? './universities/' : './discover/?type='+type;
           for(const selector of ['.hm-shortcuts','#questions','footer']){
             assert.equal(await page.locator(selector+' a[href="'+href+'"]').count(),1,selector+' '+type);
           }
@@ -155,6 +155,12 @@ try {
           assert.equal(await button.getAttribute('href'),href);
           await button.click({timeout:8000});
           await page.waitForURL(new URL(href,BASE).href,{timeout:8000});
+          if(type==='Institution'){
+            await page.locator('#cardsGrid article').first().waitFor({timeout:8000});
+            assert.equal(await page.locator('#cardsGrid article').count(),24);
+            assert.ok(await page.locator('#searchInput').isVisible());
+            continue;
+          }
           await page.locator('body.directory.'+section+' .dir-item').first().waitFor({timeout:8000});
           assert.equal(await page.innerText('#heading'),heading);
           assert.equal(await page.locator('#choices,#filters').count(),0);
@@ -284,7 +290,7 @@ try {
       if (/^(directory-.*|discovery|skills)\.json$/.test(file)) feeds.push(file);
     });
     try {
-      for(const [type,feed] of [['Career','careers'],['Course','courses'],['Exam','exams'],['Institution','institutions']]){
+      for(const [type,feed] of [['Career','careers'],['Course','courses'],['Exam','exams']]){
         feeds.length=0;
         await page.goto(new URL('discover/?type='+type,BASE).href);
         await page.locator('.dir-item').first().waitFor();
@@ -294,17 +300,17 @@ try {
           await page.fill('#query',field);
           const count=parseInt(await page.textContent('#status'));
           assert.ok(count>0);
-          if(type!=='Institution')await page.click('#open-filters');
+          await page.click('#open-filters');
           await page.selectOption('#field',field);
-          if(type!=='Institution')await page.click('#apply');
+          await page.click('#apply');
           assert.equal(await page.inputValue('#query'),'');
           assert.equal(parseInt(await page.textContent('#status')),count);
           await page.click('#reset');
         }
-        assert.equal(await page.textContent('#saved-count'),{Career:'0',Course:'1',Exam:'2',Institution:'0'}[type]);
+        assert.equal(await page.textContent('#saved-count'),{Career:'0',Course:'1',Exam:'2'}[type]);
         await page.locator('.dir-pin').first().click();
         await page.click('#saved');
-        if(type!=='Institution')await page.click('#view-saved');
+        await page.click('#view-saved');
         await page.reload();
         await page.locator('.dir-item').first().waitFor();
         assert.equal(await page.locator('.dir-item').count(),1);
@@ -333,12 +339,7 @@ try {
           await page.click('#apply');
           assert.ok((await page.locator('.dir-open').allTextContents()).includes('CEED'));
         }
-        if(type==='Institution'){
-          await page.fill('#query','NIFT');
-          await page.selectOption('#state','Rajasthan');
-          assert.match(await page.innerText('.dir-site'),/Official campus/);
-          assert.equal(new URL(await page.getAttribute('.dir-site','href')).hostname,'nift.ac.in');
-        } else {
+        {
           await page.locator('.dir-open').first().click();
           await page.locator('#guide details').first().waitFor();
           assert.equal(await page.locator('#guide a[href*="skills/"],#guide a[href*="pathways/"]').count(),0);
@@ -424,12 +425,16 @@ try {
     try {
       await page.goto(BASE);
       await page.locator('.hm-q.c4').click();
-      await page.locator('.dir-item .dir-site').first().waitFor();
+      await page.locator('#cardsGrid article').first().waitFor();
+      await page.click('#toggleMobileFiltersBtn');
       for (const kind of ['College','University','Institute']) {
         await page.selectOption('#institution-kind',kind);
-        const labels=await page.locator('.dir-item .dir-tag').allTextContents();
-        assert.ok(labels.length && labels.every(label=>label.startsWith(kind)));
+        const labels=await page.locator('#cardsGrid article').evaluateAll(nodes=>nodes.map(n=>n.dataset.kind));
+        assert.ok(labels.length && labels.every(label=>label===kind));
       }
+      await page.goto(new URL('discover/?type=Institution&read=universities/aiims-new-delhi/',BASE).href);
+      await page.locator('#profileModal').waitFor();
+      assert.equal(await page.locator('#profileModal [data-ptab]').count(),6);
       await page.goto(BASE);
       await page.locator('.all-skills').click();
       await page.locator('.skill-card').first().waitFor();

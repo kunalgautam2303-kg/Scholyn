@@ -68,20 +68,15 @@ test("Pilot thresholds use measured denominators, with a hard stop for errors", 
 });
 
 test("Dedicated directories retain all published guide IDs and isolate campus links", () => {
-  for (const name of ["careers", "courses", "exams", "institutions"]) {
+  for (const name of ["careers", "courses", "exams"]) {
     const entries = JSON.parse(read("assets/directory-" + name + ".json"));
-    const prefix = (name === "institutions" ? "universities" : name) + "/";
+    const prefix = name + "/";
     const approved = new Set(rows.filter(r => r[2].startsWith(prefix)).map(r => r[2].split("/")[1]));
     const ids = new Set();
     for (const entry of entries) {
       assert.ok(!ids.has(entry.id), entry.id);
       ids.add(entry.id);
-      if (entry.campus) {
-        assert.equal(name, "institutions");
-        assert.match(new URL(entry.url).hostname, /^(www\.)?(nid\.edu|nid(mp|h|j)?\.ac\.in|nift\.ac\.in)$/);
-      } else {
-        for (const id of [entry.id, ...(entry.aliases || [])]) assert.ok(approved.delete(id), id);
-      }
+      for (const id of [entry.id, ...(entry.aliases || [])]) assert.ok(approved.delete(id), id);
       if (entry.url) assert.match(new URL(entry.url).protocol, /^https?:$/);
       if (name === "courses") assert.ok(entry.degree && entry.level);
       if (name === "exams") assert.ok(entry.stages.length && entry.url);
@@ -182,4 +177,20 @@ test("Every supplementary detail has sections, source checks and useful tasks", 
       }
     }
   }
+});
+
+test("One college feed supplies unique entries, detail records and official links", () => {
+  const entries = JSON.parse(read("assets/directory-institutions.json"));
+  assert.ok(!rows.some(row=>row[2].startsWith("universities/")));
+  assert.ok(entries.length >= 1809);
+  assert.equal(new Set(entries.map(r=>r.id)).size,entries.length);
+  assert.equal(new Set(entries.map(r=>r.name.toLowerCase().trim())).size,entries.length);
+  const buckets = new Map();
+  for (const r of entries) {
+    if (!buckets.has(r.bucket)) buckets.set(r.bucket,JSON.parse(read("universities/data/"+r.bucket+".json")));
+    assert.ok(buckets.get(r.bucket)[r.id],r.id);
+    for (const link of [r.officialWebsite,r.admissionsUrl]) assert.match(new URL(link).protocol,/^https?:$/);
+  }
+  assert.equal([...buckets.values()].reduce((n,b)=>n+Object.keys(b).length,0),entries.length);
+  for (const field of ["Design","Engineering"]) assert.ok(entries.some(r=>r.streams.includes(field)));
 });

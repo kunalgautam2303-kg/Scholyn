@@ -24,33 +24,27 @@
       placeholder:"Try JEE, design or medicine",
       quick:["Engineering","Design","Law","Medicine & Healthcare","Management","Architecture"],
       filters:[["field","All fields"],["stage","All stages"]]
-    },
-    Institution: {
-      key:"institutions", label:"Colleges & Universities", art:"campus",
-      lead:"Choose a field and location, then visit the institution’s website.",
-      placeholder:"Search by name, city or field",
-      quick:["Design","Engineering","Medicine & Health","Management","Law","Architecture"],
-      filters:[["field","All fields"],["kind","All types"],["state","All states & UTs"]]
     }
   };
-  const byPath = {careers:"Career",courses:"Course",exams:"Exam",universities:"Institution"};
+  const byPath = {careers:"Career",courses:"Course",exams:"Exam"};
   const requested = params.get("type");
-  const type = institutionKinds.includes(requested) ? "Institution" :
-    requested || (Object.hasOwn(byPath,readPath.split("/")[0]) ? byPath[readPath.split("/")[0]] : "");
+  if (requested === "Institution" || institutionKinds.includes(requested) ||
+      (!requested && institutionKinds.includes(params.get("kind"))) || readPath.startsWith("universities/")) {
+    document.body.className = "directory";
+    location.replace("../universities/" + location.search + location.hash);
+    return;
+  }
+  const type = requested || (Object.hasOwn(byPath,readPath.split("/")[0]) ? byPath[readPath.split("/")[0]] : "");
   if (!Object.hasOwn(config,type)) return;
 
   const $ = id => document.getElementById(id);
   const spec = config[type];
-  const isCampus = type === "Institution";
-  const folder = isCampus ? "universities" : spec.key;
-  document.body.className = "directory " + spec.key;
+  const folder = spec.key;
+  document.body.className = "directory library " + spec.key;
   let library;
-  const batch = isCampus ? 12 : 24;
-  if (!isCampus) {
-    document.body.classList.add("library");
-    spec.filters.push(["interest","All interests"]);
-  }
-  document.body.replaceChildren($(isCampus ? "directory-view" : "library-view").content.cloneNode(true));
+  const batch = 24;
+  spec.filters.push(["interest","All interests"]);
+  document.body.replaceChildren($("library-view").content.cloneNode(true));
   const el = (tag, text = "", className = "") => Object.assign(document.createElement(tag), {textContent:text,className});
   const link = (label,href,cls) => Object.assign(el("a",label,cls),{href});
   const external = (label,href) => /^https?:\/\//i.test(href) ? Object.assign(link(label+" ↗︎",href,"dir-site"),{target:"_blank",rel:"noopener noreferrer"}) : el("span","Link unavailable");
@@ -74,7 +68,7 @@
   $("search").setAttribute("aria-label","Search " + spec.label);
   $("quick").setAttribute("aria-label",quickKey === "degree" ? "Popular degrees" : "Popular fields");
   const small = matchMedia("(max-width: 510px)");
-  const hint = () => { query.placeholder = small.matches ? (isCampus ? "Name or city" : "Search "+spec.key) : spec.placeholder; };
+  const hint = () => { query.placeholder = small.matches ? ("Search "+spec.key) : spec.placeholder; };
   hint();
   small.addEventListener("change",hint);
   query.value = (params.get("q") || "").slice(0,100);
@@ -119,11 +113,11 @@
       const values = [...new Set(rows.flatMap(row => filterValues(row,key)).filter(Boolean))]
         .sort((a,b)=>a.localeCompare(b,"en"));
       const select = el("select");
-      select.id = isCampus && key==="kind" ? "institution-kind" : key;
+      select.id = key;
       select.setAttribute("aria-label",label);
       select.add(new Option(label,""));
       for (const value of values) select.add(new Option(capital(value),value));
-      const initial = key==="kind" && institutionKinds.includes(requested) ? requested : params.get(key);
+      const initial = params.get(key);
       select.value = values.find(v => compact(v)===compact(initial || "")) || "";
       options.set(key,select);
       select.onchange = () => {
@@ -132,25 +126,6 @@
       };
       $("selectors").append(select);
     }
-    if (isCampus) for (const value of spec.quick) {
-      const target = options.get(quickKey);
-      if (![...target.options].some(o=>o.value===value)) continue;
-      const btn = el("button",value);
-      btn.type = "button";
-      btn.value = value;
-      btn.onclick = () => { target.value = target.value===value ? "" : value; target.onchange(); };
-      $("quick").append(btn);
-    }
-    if (isCampus) $("saved").onclick = () => {
-      if (!$("guide").hidden) {
-        const next = new URLSearchParams({type,saved:"1"});
-        location.href = "?" + next;
-        return;
-      }
-      savedOnly = !savedOnly;
-      if (savedOnly) clearFilters();
-      update();
-    };
     $("reset").onclick = reset;
     $("more").onclick = () => {
       const before = limit;
@@ -182,16 +157,6 @@
     else filters.set("field",row.fields[0]);
     return link("Explore more in "+(filters.get("degree") || row.fields[0])+" →","?"+filters,"dir-back");
   }
-  function campusCard(row) {
-    const item = el("article","","dir-item");
-    const details = el("div","","dir-info");
-    item.append(el("small",row.kind,"dir-tag"));
-    details.append(el("h3",row.title),el("p",[row.city,row.state].filter(Boolean).join(" · "),"dir-location"));
-    if (row.url) details.append(external(row.campus && !row.direct ? "Official campus list" : "Official website",row.url));
-    else details.append(external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
-    item.append(details,saveControl(row));
-    return item;
-  }
   function render() {
     let text = clean(query.value);
     if (type==="Course") {
@@ -210,15 +175,7 @@
     );
     const matches = candidates.filter(r=>selected.every(([key,control])=>filterValues(r,key).includes(control.value)));
     const rank = r => r.name===text ? 0 : r.name.startsWith(text) ? 1 : r.name.includes(text) ? 2 : 3;
-    if (library) {
-      library.refresh({matches,candidates,selected,rank,text,savedOnly,degreeQuery});
-    } else {
-      if (text) matches.sort((a,b)=>rank(a)-rank(b));
-      $("saved").setAttribute("aria-pressed",savedOnly);
-      $("saved-count").textContent = saved.size;
-      for (const btn of $("quick").children)
-        btn.setAttribute("aria-pressed",options.get(quickKey).value===btn.value);
-    }
+    library.refresh({matches,candidates,selected,rank,text,savedOnly,degreeQuery});
     $("reset").hidden = !(text || query.value || savedOnly || selected.length);
     const count = matches.length;
     status.textContent = (savedOnly ? "Shortlist · " : "") + count + (count===1?" result":" results") +
@@ -235,10 +192,7 @@
       list.append(empty);
       return;
     }
-    if (library) return library.draw(matches.slice(0,limit),degreeQuery);
-    const group = el("div","","dir-results");
-    group.append(...matches.slice(0,limit).map(campusCard));
-    list.append(group);
+    library.draw(matches.slice(0,limit),degreeQuery);
   }
 
   const resources = new Map();
@@ -404,12 +358,6 @@
     guide.hidden=false;
     guide.append(link("← Back to "+spec.label,"?"+state(),"dir-back"),el("h1",row.title),saveControl(row));
     document.title=row.title+" | Scholyn";
-    if(isCampus){
-      guide.append(el("p",[row.city,row.state].filter(Boolean).join(" · ")));
-      guide.append(row.url ? external(row.campus && !row.direct ? "Official campus list":"Official website",row.url) :
-        external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
-      return;
-    }
     const pending=el("p","Loading guide…");
     pending.setAttribute("role","status");
     guide.append(pending);
@@ -451,7 +399,7 @@
     } catch { storageFailed = true; }
     $("saved-count").textContent = saved.size;
     limit = Math.min(Math.max(batch,Math.floor(Number(params.get("show")) || batch)),Math.max(batch,rows.length));
-    if (!isCampus) {
+    {
       const {createLibrary} = await import("./library.js");
       library = await createLibrary({
         type, rows, spec, params, options, quickKey, filterValues, el, link, external, saveControl, saved,
@@ -459,13 +407,12 @@
         loadGuide:row=>row.supplement ? readingData(row) : editorial(row),
         showSaved:value=>{ clearFilters(); savedOnly=value; update(); }
       });
-    } else controls();
+    }
     if (readPath) {
       const row = rows.find(r=>[r.id,...(r.aliases || [])].some(id=>readPath===folder+"/"+id+"/"));
       if (row) return await openGuide(row);
       $("dir-alert").textContent = "This guide is unavailable in this section.";
     }
-    if (isCampus) $("dir-note").textContent = "Fields reflect the institution’s name or listed programmes. Check the teaching campus and current intake on its official site. AISHE is a directory fallback.";
     if (type==="Course") $("dir-note").textContent = "Programme listings identify subjects found in institution records. Availability varies by campus and admission year.";
     if (type==="Career") $("dir-note").textContent = "Occupation listings use India’s National Classification of Occupations. They describe roles, not current job vacancies.";
     if (type==="Exam") $("dir-note").textContent = "Check dates, eligibility and registration on the official exam website.";

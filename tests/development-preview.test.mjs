@@ -40,7 +40,7 @@ test('preview auth resolves roles, login, next and dashboard under the Pages bas
 
 test('legacy directory roots converge on the new Pages routes and preserve search terms', () => {
   const html = '<html><head></head><body>Fallback</body></html>';
-  for (const [folder,type] of [['careers','Career'],['courses','Course'],['exams','Exam'],['universities','Institution']]) {
+  for (const [folder,type] of [['careers','Career'],['courses','Course'],['exams','Exam']]) {
     const prepared = prepareHtml(html, rewrite, folder + '/index.html');
     const script = prepared.match(/<script>([\s\S]+?)<\/script>/)[1];
     for (const [suffix,expected] of [['',''],['?search=art%20%26%20design','&q=art+%26+design'],['?q=M.Sc.','&q=M.Sc.'],['?domain=engineering',null],['#specialisation',null]]) {
@@ -67,7 +67,7 @@ test('all Discover headers and sign-in screens use the homepage mark',()=>{
   const read = path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
   const logo = /<img\b[^>]*src="\.\.\/assets\/images\/logo\.png"/g;
   const discover = read('discover/index.html');
-  assert.equal(discover.match(logo)?.length,3);
+  assert.equal(discover.match(logo)?.length,2);
   assert.doesNotMatch(discover,/data-icon="shield"/);
   for (const page of ['login','forgot-password','role-selection','welcome','register-school','register-student','register-counselor']) {
     const html=read('auth/'+page+'.html');
@@ -77,4 +77,19 @@ test('all Discover headers and sign-in screens use the homepage mark',()=>{
     assert.equal(html.match(mark)?.[0],source.match(mark)?.[0],page);
   }
   assert.doesNotMatch(read('assets/css/auth.css'),/\.brand-(?:logo|icon)::before/);
+});
+
+test('The campus root stays in place and old profile URLs use the current library',async()=>{
+  const {campusProfiles,legacyCampusPage} = await import('../tools/build/campus-pages.mjs');
+  const html = prepareHtml('<head></head>',rewrite,'universities/index.html');
+  assert.doesNotMatch(html,/location.replace/);
+  const profiles = await campusProfiles('.');
+  assert.equal(profiles.size,JSON.parse(readFileSync('assets/directory-institutions.json')).length);
+  for(const [file,content] of profiles) {
+    assert.ok(content.includes('../#/universities/'+file.split('/')[1]));
+    const json = JSON.parse(content.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.equal(json['@type'],'CollegeOrUniversity');
+    assert.ok(json.name && json.url);
+  }
+  assert.match(legacyCampusPage('universities/aishe-u-0786/index.html',''),/universities\/\?id=aishe-u-0786/);
 });

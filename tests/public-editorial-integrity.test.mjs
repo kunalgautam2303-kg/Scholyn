@@ -27,7 +27,8 @@ test('homepage is student-first and no longer exposes product architecture copy'
   assert.match(homepage, /What are you trying to decide\?/i);
   assert.match(homepage, /<form class="finder" role="search" action="\.\/discover\/"/);
   assert.deepEqual([...homepage.matchAll(/class="hm-q c[1-6]" href=".*?type=(\w+)"/g)].map(m => m[1]),
-    ['Career', 'Course', 'Exam', 'Institution']);
+    ['Career', 'Course', 'Exam']);
+  assert.ok(homepage.includes('class="hm-q c4" href="./universities/"'));
   assert.ok(homepage.includes('class="all-skills" href="./skills/"'));
   assert.match(homepage, /hm-feature hm-global" href="\.\/study-abroad\//);
   assert.match(homepage.split('id="counsellors"')[1], /type=Guide/);
@@ -85,7 +86,7 @@ test('all eight journey scenes and their destinations survive without scripting'
     streams: 'careers/guide.html?guide=choose-after-class-10',
     entrance: './discover/?type=Exam',
     programme: './discover/?type=Course',
-    college: './discover/?type=Institution',
+    college: './universities/',
     abroad: './study-abroad/',
     future: './auth/register-student.html',
   };
@@ -94,7 +95,7 @@ test('all eight journey scenes and their destinations survive without scripting'
     const slide = story.split(`class="hm-slide" id="${id}"`)[1]?.split('</div>')[0];
     assert.equal(slide?.match(/<a [^>]*href="([^"]+)"/)?.[1], href, id);
   }
-  assert.doesNotMatch(homepage, /href="(?:\.\/|\/)?(?:careers|courses|exams|universities)\/(?:index\.html)?"/);
+  assert.doesNotMatch(homepage, /href="(?:\.\/|\/)?(?:careers|courses|exams)\/(?:index\.html)?"/);
   assert.equal(homepage.match(/src="assets\/js\/journey\.js/g)?.length, 1);
   assert.equal(homepage, read('src/pages/public/home/index.source.html'));
 });

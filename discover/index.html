@@ -82,47 +82,6 @@
       </dialog>
       <dialog id="panel" aria-labelledby="panel-title"></dialog>
     </template>
-    <template id="directory-view">
-      <a class="skip" href="#main">Skip to content</a>
-      <header class="dir-header">
-        <div class="dir-wrap">
-          <a class="dir-logo" href="../"><img src="../assets/images/logo.png" alt="" width="33" height="33">Scholyn</a>
-          <button class="dir-saved" id="saved" aria-pressed="false">Shortlist <span id="saved-count">0</span></button>
-        </div>
-      </header>
-      <main class="dir-wrap" id="main">
-        <div id="browse">
-          <div class="dir-intro">
-            <div>
-              <a class="dir-back" href="../">← Home</a>
-              <h1 id="heading"></h1>
-              <p id="lead"></p>
-            </div>
-            <img id="dir-art" alt="" width="220" height="136">
-          </div>
-          <form id="search" role="search">
-            <div class="dir-tools">
-              <label class="dir-query">
-                <span class="dir-sr" id="query-label"></span>
-                <input id="query" type="search" name="q" maxlength="100" autocomplete="off" />
-              </label>
-              <div id="selectors"></div>
-              <button type="submit" class="dir-primary">Search</button>
-            </div>
-            <div id="quick" role="group"></div>
-          </form>
-          <div class="dir-summary"><p id="status" role="status">Loading…</p>
-            <button id="reset" hidden>Clear filters</button>
-          </div>
-          <div id="list"></div>
-          <button id="more" hidden>Show more ↓</button>
-          <div id="dir-note"></div>
-        </div>
-        <div id="guide" tabindex="-1" hidden></div>
-        <p id="dir-alert" role="status"></p>
-      </main>
-      <footer class="dir-wrap dir-end"><a href="../">Scholyn home</a><a href="#main">Back to top ↑</a></footer>
-    </template>
     <noscript>Interactive tools need JavaScript. <a href="../">Return home</a></noscript>
     <template id="general-view">
     <a class="skip" href="#main">Skip to content</a>
@@ -154,15 +113,6 @@
             maxlength="100"
             placeholder="Skill, career, course or institution"
           /><button>Search</button>
-        </div>
-        <div id="institution-options" hidden>
-          <label for="institution-kind">Institution type</label>
-          <select id="institution-kind">
-            <option value="">All institutions</option>
-            <option value="College">Colleges</option>
-            <option value="University">Universities</option>
-            <option value="Institute">Institutes</option>
-          </select>
         </div>
         <details id="filters" open>
           <summary>Filter by library</summary>

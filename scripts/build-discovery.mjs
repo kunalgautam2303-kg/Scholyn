@@ -50,20 +50,6 @@ for (const type of ["careers", "courses", "exams", "universities"]) {
       if (type === "courses") throw Error("Missing published route " + route);
       return false;
     }
-    if (type === "universities") {
-      const kind = /college/i.test(record.type)
-        ? "College"
-        : /university|national importance/i.test(record.type)
-          ? "University"
-          : "Institute";
-      rows.push([
-        kind,
-        title,
-        route,
-        [record.city, record.state, record.type].filter(Boolean).join(" · "),
-        record.nextReviewAt,
-      ]);
-    }
     dates.set("/" + route, record.nextReviewAt);
     return true;
   });

@@ -11,8 +11,10 @@
     try {
       data ??= Promise.all([
         fetch("assets/discovery.json").then(r => r.json()),
+        fetch("assets/directory-institutions.json").then(r=>r.json()).catch(()=>[]),
         fetch("assets/skills.json").then(r => r.json()).catch(() => ({skills:[]}))
-      ]).then(([rows, {skills}]) => [
+      ]).then(([rows, campuses, {skills}]) => [
+        ...campuses.map(r=>[r.kind,r.name,r.id,[r.shortName,r.city,r.state,...r.streams,...r.programmes].join(" ")]),
         ...skills.map(s => ["Skill",s.title,s.id,s.topic + " " + s.task]), ...rows
       ]);
       const catalogue = await data;

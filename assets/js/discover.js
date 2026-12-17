@@ -25,12 +25,7 @@
     limit = 6;
   let filter = Object.hasOwn(kinds, params.get("type")) ? params.get("type") : "";
   const institutions = ["College", "University", "Institute"];
-  let subtype = [params.get("kind"),params.get("type")].find(key=>institutions.includes(key)) || "";
-  if (subtype) filter = "Institution";
-  const institutionKind = $("institution-kind");
-  institutionKind.value = subtype;
-  institutionKind.onchange = () => { subtype = institutionKind.value; update(); };
-  const searchState = () => ({ q:query.value.trim(), type:filter, ...(filter==="Institution" && subtype ? {kind:subtype} : {}) });
+  const searchState = () => ({ q:query.value.trim(), type:filter });
   let skills = [], resources = [];
   query.value = (params.get("q") || "").slice(0, 100);
   function render() {
@@ -42,7 +37,6 @@
     list.replaceChildren();
     const context = $("context");
     context.replaceChildren();
-    $("institution-options").hidden = filter !== "Institution";
     const heading = document.querySelector(".intro h1");
     heading.textContent = kinds[filter] || "Explore your options";
     document.title = heading.textContent + " | Scholyn";
@@ -56,10 +50,6 @@
     })[filter] || "Start with a skill, subject, career or city to see related options.";
     const options = make("nav");
     options.setAttribute("aria-label", "Related options");
-    if (filter === "Institution") {
-      options.append(link("Full institution directory", "../universities/"));
-      options.append(link("AISHE directory", "https://aishe.gov.in/"), link("UGC recognition", "https://www.ugc.gov.in/"), link("AICTE approvals", "https://www.aicte-india.org/"));
-    }
     if (filter === "Course") options.append(link("Academic programs","?type=Course"),link("Online / Short Courses","../skills/?view=courses"),link("Check official course sources","../course-sources/"+(q?address({q}):"")));
     if (filter === "Exam") {
       context.append(make("h2", "Official preparation resources"));
@@ -71,7 +61,7 @@
       if (filter && filter !== key) continue;
       const matches = rows.filter(
         ([kind, title, , terms]) =>
-          (kind === key || (key === "Institution" && institutions.includes(kind) && (!subtype || kind === subtype))) &&
+          (kind === key || (key === "Institution" && institutions.includes(kind))) &&
           words.every((term) => norm(title + " " + terms).includes(term)),
       );
       if (!matches.length) continue;
@@ -89,12 +79,12 @@
       const grid = make("div", "", "results");
       list.append(make("h2", label + " · " + matches.length), grid);
       for (const [kind, title, path, terms] of matches.slice(0, limit)) {
-        const destination =
+        const destination = institutions.includes(kind) ? "../universities/#/" + path.slice(0,-1) :
           kind === "Skill" || kind === "Guide" || path === "pathways/" ? "../" + path : address({ ...searchState(), read: path });
         const a = link("", destination);
         a.append(make("small", kind + " ↗"), make("strong", title));
         if (kind === "College" || kind === "University" || kind === "Institute")
-          a.append(make("span", terms));
+          a.append(make("span", terms.split(" · ").slice(0,3).join(" · ")));
         grid.append(a);
       }
     }
@@ -150,15 +140,6 @@
       }
       guide.append(official);
     }
-    if (institutions.includes(kind))
-      guide.append(
-        make(
-          "p",
-          terms +
-            ". Verify the awarding body, campus, programme and current fee notice before applying. Fees not verified here.",
-          "notice",
-        ),
-      );
     if (["careers/architect/", "exams/nata/"].includes(path)) {
       const next = make("div", "", "notice");
       next.append(
@@ -218,12 +199,18 @@
     const today = new Date().toISOString().slice(0, 10);
     rows = (await res.json()).filter(
       ([kind, , path, , due]) =>
-        /^(?:(?:careers|courses|exams|universities)\/[\w-]+\/|counselor-library\/#module-[IVX]+|pathways\/)$/.test(
+        /^(?:(?:careers|courses|exams)\/[\w-]+\/|counselor-library\/#module-[IVX]+|pathways\/)$/.test(
           path,
         ) &&
-        (kind === "Guide" || due >= today || (!due && path.startsWith("universities/"))),
+        (kind === "Guide" || due >= today),
     );
     if (!rows.length) throw Error();
+    const campuses = await fetch("../assets/directory-institutions.json")
+      .then(r => r.ok ? r.json() : []).catch(() => []);
+    for (const r of campuses) {
+      rows.push([r.kind, r.name, "universities/"+r.id+"/",
+        [r.shortName,r.city,r.state,...r.streams,...r.programmes].join(" · ")]);
+    }
     const library = await fetch("../assets/skills.json").then(r => r.json()).catch(() => null);
     if (library) {
       ({skills, resources} = library);
@@ -237,11 +224,10 @@
       button.value = key;
       button.onclick = () => {
         if (["Career","Course","Exam","Institution"].includes(key)) {
-          location.href = address({type:key});
+          location.href = key === "Institution" ? "../universities/" + address({q:query.value.trim()}) : address({type:key});
           return;
         }
         filter = key;
-        if (filter !== "Institution") subtype = institutionKind.value = "";
         update();
       };
       $("choices").append(button);

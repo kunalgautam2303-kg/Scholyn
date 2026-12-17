@@ -1,0 +1,49 @@
+body { font-family: 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.tab-active { border-bottom: 2px solid #4338CA; color: #312E81; font-weight: 600; }
+.nav-active { background: #EEF2FF; color: #312E81; font-weight: 600; }
+:focus-visible { outline:3px solid #4338ca; outline-offset:2px }
+body:has([role=dialog]:not(.hidden)) {overflow:hidden}
+body:has(#compareDock:not(.hidden)) main {padding-bottom:140px}
+button,a,select,input {scroll-margin-top:120px}
+main,section,article,main .grid>*,[role=dialog] :is(div,section,article),#compareDock div {min-width:0;overflow-wrap:anywhere}
+#compareBody {overflow-x:auto}
+#compareBody th {min-width:145px}
+#profileBody a {overflow-wrap:anywhere}
+#profileTabs {scrollbar-width:thin}
+#cardsGrid article .truncate {white-space:normal;overflow-wrap:anywhere}
+#cardsGrid .text-slate-400 {color:#52637a}
+#cardsGrid article {animation:enter .18s ease-out}
+#profileHeader button:has(svg) {flex:none}
+#toast {z-index:100}
+@keyframes enter {from {opacity:0;transform:translateY(4px)}}
+@media(max-width:1160px) {
+  header nav {display:none!important}
+  header>div:nth-child(2) {display:flex!important}
+}
+@media(max-width:640px) {
+  header a img {width:31px;height:31px}
+  header a span {font-size:17px}
+  header>div:first-child {gap:4px;padding-inline:12px;height:56px}
+  #openShortlistBtn,#openCompareBtn {padding:8px;gap:4px}
+  header .nav-btn {white-space:nowrap}
+  #view-directory>div:first-child {padding:20px 14px}
+  h1 {line-height:1.15}
+  #searchInput {font-size:16px}
+  #compareDock>div {flex-wrap:wrap}
+  #compareDockChips {overflow:auto;flex-wrap:nowrap;flex-basis:100%}
+  #compareDockChips>span {flex:none}
+  #compareModal>div>div:first-child {flex-wrap:wrap}
+  #profileHeader>div:first-child>button {min-width:34px}
+  #profileHeader {padding:12px}
+  #profileHeader h2 {font-size:18px;line-height:1.3}
+  #profileBody {padding:14px}
+  #profileTabs button {flex-shrink:0}
+  #cardsGrid article {padding:14px}
+  #cardsGrid button {padding-inline:9px}
+  #view-predictor #predictorResults button {padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

@@ -74,7 +74,6 @@ const blocks={
  careers:'<h2>Explore skills before choosing a career</h2><p>Try introductory activities in six skill areas. These are exploration suggestions, not verified job requirements.</p><p><a href="/skills/">Explore skills and practice activities</a></p>',
  courses:'<h2>Online learning and skill courses</h2><p>External learning is separate from Indian academic qualifications. Check the provider for current access, fees and certificate conditions. Scholyn does not award certificates.</p>'+renderLearningLinks('learning')+'<p><a href="/skills/?view=courses">Explore skill learning resources</a></p>',
  exams:'<h2>Official preparation resources</h2><p>Use official documents for the correct exam and cycle. This starter list is not comprehensive; no question papers are hosted by Scholyn.</p>'+renderLearningLinks('exam')+'<p><a href="/discover/?type=Exam">More preparation guidance</a></p>',
- universities:'<h2>Colleges &amp; Universities</h2><p>Use the combined government/public institution directory to browse universities, colleges and standalone institutes. Check recognition and current admissions with the responsible authority.</p><p><a href="/discover/?type=Institution">Search government and public institutions</a> · <a href="/courses/">Explore academic courses</a> · <a href="/skills/">Explore skills</a></p>'
 };
 export function addSkillsNavigation(html) {
  return html.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, nav=>{
