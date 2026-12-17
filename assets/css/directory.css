@@ -1,0 +1,157 @@
+/* Scoped directories use the homepage's type, navy ink and paper colours. */
+body.directory {
+  --accent:#155e52;
+  --wash:#e1f4ed;
+  --edge:#d6e1ef;
+  --muted:#455b76;
+  margin:0;
+  background:var(--lx-ivory);
+  color:var(--lx-ink);
+  font:1rem/1.55 Inter,system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+.directory.courses {--accent:#244fc2;--wash:#e6edff}
+.directory.exams {--accent:#884910;--wash:#fdf0d9}
+.directory.institutions {--accent:#4743a2;--wash:#eeebff}
+.directory [hidden] {display:none!important}
+.directory a {color:inherit;text-decoration:none}
+.directory a:hover {text-decoration:underline;text-underline-offset:4px}
+.directory :focus-visible {outline:3px solid #2259c8;outline-offset:4px}
+.directory button,.directory input,.directory select {font:inherit;color:inherit;min-width:0;min-height:44px}
+.directory button,.directory select {cursor:pointer}
+.directory button {background:transparent;border:0;font-weight:600}
+.directory :is(h1,h2,h3) {margin:0;line-height:1.16;font-family:Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.dir-wrap {width:min(1120px,91%);margin-inline:auto}
+.dir-header {border-bottom:1px solid var(--edge);background:#ffffffb0}
+.dir-header .dir-wrap,.dir-end,.dir-summary,.dir-intro,.dir-tools,#selectors,#quick,.dir-logo,.dir-saved,.dir-pin {
+  display:flex;align-items:center;gap:12px
+}
+.dir-header .dir-wrap,.dir-end,.dir-summary,.dir-intro {justify-content:space-between}
+.dir-header .dir-wrap {min-height:76px}
+.dir-logo {font:520 1.8rem/1 Fraunces,Georgia,serif;letter-spacing:-.05em;gap:7px}
+.dir-logo img {object-fit:contain}
+.directory .dir-saved {background:white;border:1px solid #c6d3e4;border-radius:32px;font-size:.91rem;padding:6px 12px 6px 16px;gap:8px}
+.dir-saved span {font-size:.83rem;min-width:26px;border-radius:20px;background:var(--wash);color:var(--accent);padding:3px 6px}
+.dir-pin::before,.dir-saved::before {content:"";width:17px;height:20px;display:block;background:currentColor;clip-path:polygon(5% 0,95% 0,95% 100%,50% 74%,5% 100%,5% 0,15% 9%,15% 83%,50% 63%,85% 83%,85% 9%,15% 9%,5% 0)}
+.dir-pin[aria-pressed=true]::before,.dir-saved[aria-pressed=true]::before {clip-path:polygon(5% 0,95% 0,95% 100%,50% 74%,5% 100%)}
+.directory .dir-saved[aria-pressed=true] {color:white;background:var(--accent);border-color:var(--accent)}
+.dir-intro {padding:34px 0 25px}
+.dir-intro>div {min-width:0}
+.directory .dir-back {display:inline-block;font-size:.87rem;color:var(--accent);font-weight:650;padding-block:6px}
+.directory h1 {font-size:clamp(2.6rem,5vw,4.25rem);letter-spacing:-.055em;font-weight:650;margin:8px 0 10px}
+.directory.institutions h1 {font-size:clamp(2.3rem,4.32vw,3.9rem)}
+.dir-intro p {color:var(--muted);font-size:clamp(1rem,1.4vw,1.13rem);margin:0;max-width:65ch}
+#dir-art {max-width:22%;height:auto;margin:6px 2.8% 0 0;flex:none}
+.directory #search {padding:0;background:none;border:0;margin:0;border-radius:0}
+.dir-tools {padding:9px;background:white;border:1px solid #cbd9ec;border-radius:19px;box-shadow:0 6px 18px #16365c08;gap:8px}
+.dir-query {position:relative;flex:1;min-width:0}
+.dir-query::before {content:"";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23455b76' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.dir-sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.directory #query {background:white;width:100%;border:0;padding:11px 6px 11px 50px;border-radius:10px;font-size:1rem;min-height:50px}
+.directory #query::placeholder {color:#596d85;opacity:1}
+.directory #query:focus-visible {outline-offset:-2px}
+#selectors {max-width:55%;gap:7px}
+.directory select {background-color:#f5f8fc;padding:9px 12px;border:1px solid #d9e3f1;border-radius:10px;font-size:.89rem;font-weight:550;max-width:168px;min-height:48px}
+.careers #selectors select {max-width:270px}
+.directory button.dir-primary {background:var(--accent);color:white;border-radius:11px;min-height:50px;padding:0 27px}
+.directory .dir-primary:hover {background:var(--lx-ink)}
+#quick {flex-wrap:wrap;gap:8px;padding-top:15px}
+#quick button {border:1px solid #cbd8e9;padding:7px 16px;font-size:.88rem;border-radius:24px;background:#ffffff85;min-height:39px}
+.courses #quick button {border-radius:10px}
+#quick button:hover,.directory .dir-pin:hover,.dir-saved:hover {background:var(--wash);color:var(--accent)}
+#quick button[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:#fff}
+.dir-summary {margin:24px 0 14px;min-height:44px}
+.directory #status {font-size:1.06rem;font-weight:650;letter-spacing:-.02em;margin:0}
+.directory #reset {color:var(--accent);font-size:.9rem;white-space:nowrap}
+.dir-results {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dir-item {border:1px solid var(--edge);border-radius:18px;position:relative;background:white;padding:21px 23px;min-width:0;transition:border-color .18s,box-shadow .18s}
+.dir-item:hover,.dir-item:focus-within {border-color:#9eb3ce;box-shadow:0 6px 16px #13294909}
+.directory .dir-pin {padding:0;position:absolute;top:11px;right:11px;width:44px;height:44px;justify-content:center;color:#526985;border-radius:50%}
+.directory .dir-pin[aria-pressed=true] {color:var(--accent);background:var(--wash)}
+.dir-tag {display:inline-block;max-width:calc(100% - 38px);background:var(--wash);color:var(--accent);padding:4px 10px;border-radius:7px;font-size:.75rem;font-weight:650}
+.dir-info {min-width:0}
+.dir-info h3 {font-size:1.28rem;line-height:1.3;font-weight:650;margin:18px 0 7px}
+.dir-info p {margin:0;color:var(--muted);font-size:.925rem}
+.dir-open::after {content:" →";color:var(--accent);font-weight:450;font-size:.95em}
+.directory .dir-site {display:inline-block;color:var(--accent);font-size:.9rem;font-weight:650;padding:12px 0 6px}
+.institutions .dir-item {display:flex;align-items:start;flex-direction:column;padding-bottom:14px}
+.institutions .dir-info {display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.institutions .dir-site {margin-top:auto;min-height:44px}
+.institutions h3 {font-size:1.14rem}
+.courses .dir-degree {font-size:1.35rem;margin:24px 0 13px;color:var(--accent)}
+.courses .dir-degree:first-child {margin-top:0}
+.courses .dir-results {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.courses .dir-item {border-radius:13px;padding:17px 58px 17px 20px}
+.courses h3,.exams h3 {margin:0 0 5px;font-size:1.15rem}
+.courses .dir-pin,.exams .dir-pin {top:50%;transform:translateY(-50%)}
+.exams .dir-results {grid-template-columns:1fr;gap:0;border-radius:18px;border:1px solid var(--edge);background:white}
+.exams .dir-item {border:0;border-bottom:1px solid var(--edge);border-radius:0;margin:0 17px;padding:20px 56px 20px 8px;display:grid;align-items:center;gap:20px;grid-template-columns:minmax(155px,24%) 1fr}
+.exams .dir-item:last-child {border:0}
+.exams .dir-item:hover {box-shadow:none}
+.exam-meta {display:grid;gap:5px}
+.exam-meta small {color:var(--accent);font-size:.88rem;font-weight:650}
+.exam-meta span {font-size:.83rem;color:var(--muted)}
+.exams .dir-info {display:grid;grid-template-columns:1fr auto;column-gap:20px}
+.exams .dir-info p {grid-column:1}
+.exams .dir-info a.dir-site {grid-column:2;grid-row:1 / 3;align-self:center}
+.directory #more,.dir-empty button {display:block;border:1px solid #b0c1d9;background:white;color:var(--accent);border-radius:24px;margin:24px auto 0;padding:9px 24px}
+.dir-empty {text-align:center;padding:40px 15px}
+.dir-empty p,#dir-note {color:var(--muted)}
+#dir-note {font-size:.88rem;margin:32px 0}
+.dir-end {padding:22px 0 38px;border-top:1px solid var(--edge);font-size:.9rem;font-weight:600}
+#dir-alert:empty {display:none}
+#dir-alert:not(:empty) {background:var(--wash);padding:14px 18px;border-radius:12px}
+#guide {position:relative;max-width:840px;margin:34px auto;min-height:50vh;outline:none}
+#guide h1 {font-size:clamp(2rem,4vw,3.4rem);margin-bottom:22px;padding-right:42px}
+#guide details {background:white;border:1px solid var(--edge);border-radius:16px;padding:0 22px 0;margin:12px 0;line-height:1.7}
+#guide details[open] {padding-bottom:16px}
+#guide summary {font-size:1.09rem;font-weight:650;cursor:pointer;padding:17px 0}
+#guide p {margin:0 0 13px;color:var(--muted)}
+#guide strong,#guide details a {display:block;margin-top:10px}
+@media (max-width:1040px) {
+  .dir-results {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .directory:not(.careers) .dir-tools {display:grid;grid-template-columns:1fr auto}
+  .directory:not(.careers) #selectors {grid-row:2;grid-column:1/-1;max-width:none}
+  .directory:not(.careers) select {flex:1;max-width:none}
+  .dir-intro {padding:24px 0}
+  #dir-art {margin:0;max-width:19%}
+}
+@media (max-width:730px) {
+  .dir-header .dir-wrap {min-height:64px}
+  .dir-logo {font-size:1.52rem}
+  .directory .dir-saved {padding:6px 10px;font-size:.84rem}
+  .dir-header .dir-wrap {gap:4px}
+  .dir-intro {align-items:start;position:relative;padding:16px 0}
+  #dir-art {position:absolute;max-width:95px;top:20px;right:0}
+  .directory h1 {font-size:2.4rem;max-width:calc(100% - 89px);margin:3px 0 12px}
+  .institutions.directory h1 {font-size:clamp(1.75rem,7vw,2.16rem)}
+  .dir-intro p {font-size:.96rem}
+  .directory .dir-tools {display:grid;grid-template-columns:minmax(0,1fr) auto;padding:7px;border-radius:15px}
+  .directory:not(.careers) .dir-tools {grid-template-columns:minmax(0,1fr) auto}
+  .directory #selectors {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-row:2;grid-column:1/-1;max-width:none;gap:6px}
+  .directory #selectors select {width:100%;max-width:none;font-size:.86rem;min-height:44px;padding-inline:7px}
+  #selectors select:first-child {grid-column:1/-1}
+  .dir-query::before {left:7px;width:18px;height:18px}
+  .directory #query {padding-left:31px;min-height:44px}
+  .directory button.dir-primary {padding:0 13px;min-height:44px;font-size:.9rem}
+  #quick {gap:6px;padding-top:12px}
+  #quick button {font-size:.825rem;padding:6px 11px;min-height:39px}
+  .dir-summary {margin:12px 0 6px}
+  .dir-results,.courses .dir-results {grid-template-columns:1fr;gap:10px}
+  .dir-item {padding:18px}
+  .dir-info h3 {margin-top:15px}
+  .courses h3,.exams h3 {margin-top:0;font-size:1.05rem}
+  .exams .dir-item {display:block;margin:0 12px;padding:16px 6px}
+  .exam-meta {display:flex;flex-wrap:wrap;gap:4px 12px;padding-right:42px;margin-bottom:10px}
+  .exams .dir-info {display:block;padding-right:22px}
+  .exams .dir-pin {right:0;top:8px;transform:none}
+  #guide h1 {max-width:none}
+  #guide details {padding-inline:15px}
+}
+@media (max-width:380px) {
+  .dir-logo img {display:none}
+  .directory:not(.institutions) h1 {font-size:2rem}
+  #dir-art {max-width:76px}
+  .directory.institutions h1 {font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce) {.dir-item {transition:none}}

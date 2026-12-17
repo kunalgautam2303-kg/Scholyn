@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 136">
+ <defs>
+  <linearGradient id="ring" x2="0.7" y2="1"><stop stop-color="#f3d999"/><stop offset="1" stop-color="#b57f40"/></linearGradient>
+  <linearGradient id="face" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcf0ec"/></linearGradient>
+ </defs>
+ <ellipse cx="122" cy="123" rx="78" ry="6" fill="#b2cfc9" opacity=".36"/>
+ <path d="M12 104 32 42 85 55 146 32 204 57 187 114 140 99 66 123Z" fill="#e0efe9" stroke="#a9cdc6" stroke-linejoin="round"/>
+ <path d="m32 42 53 13-19 68-54-19zm114-10 58 25-17 57-47-15z" fill="#c5e4da" opacity=".7"/>
+ <path d="M21 99q7-38 32-23t9 25q-10 3-4-21t42-5m73 18q3-29 15-28" fill="none" stroke="#418979" stroke-width="2" stroke-dasharray="4 4"/>
+ <g transform="translate(119 69) rotate(13)">
+  <circle cy="-55" r="10" fill="none" stroke="#bd9054" stroke-width="4"/>
+  <circle cy="5" r="52" fill="#977040"/>
+  <circle r="52" fill="url(#ring)" stroke="#ad8049"/>
+  <circle r="45" fill="url(#face)" stroke="#ae8254" stroke-width="2"/>
+  <g stroke="#668b83"><circle r="39" fill="none" stroke-dasharray="1.1 4"/><path d="M0-40v80m-40-40h80M-23-23l46 46m0-46-46 46" opacity=".65"/></g>
+  <g transform="rotate(25)"><path d="M0-41 11 0 0 40-11 0Z" fill="#f5d3a0"/><path d="M0-41 11 0H-11Z" fill="#176456"/><path d="M0-41v41h-11Z" fill="#509687"/><path d="M11 0 0 40V0Z" fill="#c39659"/><circle r="5" fill="#fff" stroke="#ac854d" stroke-width="2"/></g>
+ </g>
+</svg>

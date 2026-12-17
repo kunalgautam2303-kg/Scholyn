@@ -213,15 +213,72 @@ try {
     assert.equal(await page.locator('.hm-next-item').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.close();
   });
+  await check('Separate directories, fields, degree groups and shortlists',async()=>{
+    const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+    const feeds=[];
+    page.on('request',request=>{
+      const file=new URL(request.url()).pathname.split('/').pop();
+      if (/^(directory-.*|discovery|skills)\.json$/.test(file)) feeds.push(file);
+    });
+    try {
+      for(const [type,feed] of [['Career','careers'],['Course','courses'],['Exam','exams'],['Institution','institutions']]){
+        feeds.length=0;
+        await page.goto(new URL('discover/?type='+type,BASE).href);
+        await page.locator('.dir-item').first().waitFor();
+        assert.deepEqual(feeds,['directory-'+feed+'.json']);
+        assert.equal(await page.locator('#choices,#filters,a[href*="skills/"]').count(),0);
+        for(const field of ['Engineering','Design']){
+          await page.fill('#query',field);
+          const count=parseInt(await page.textContent('#status'));
+          assert.ok(count>0);
+          await page.selectOption('#field',field);
+          assert.equal(await page.inputValue('#query'),'');
+          assert.equal(parseInt(await page.textContent('#status')),count);
+          await page.click('#reset');
+        }
+        assert.equal(await page.textContent('#saved-count'),'0');
+        await page.locator('.dir-pin').first().click();
+        await page.click('#saved');
+        await page.reload();
+        await page.locator('.dir-item').first().waitFor();
+        assert.equal(await page.locator('.dir-item').count(),1);
+        await page.click('#reset');
+        if(type==='Course'){
+          for(const [query,degree] of [['BSc','B.Sc.'],['M.Sc','M.Sc.'],['B Des','B.Des']]){
+            await page.fill('#query',query);
+            assert.deepEqual(await page.locator('.dir-degree').allTextContents(),[degree]);
+          }
+        }
+        if(type==='Exam'){
+          await page.selectOption('#field','Design');
+          await page.selectOption('#stage','Postgraduate');
+          assert.ok((await page.locator('.dir-open').allTextContents()).includes('CEED'));
+        }
+        if(type==='Institution'){
+          await page.fill('#query','NIFT');
+          await page.selectOption('#state','Rajasthan');
+          assert.match(await page.innerText('.dir-site'),/Official campus/);
+          assert.equal(new URL(await page.getAttribute('.dir-site','href')).hostname,'nift.ac.in');
+        } else {
+          await page.locator('.dir-open').first().click();
+          await page.locator('#guide details').first().waitFor();
+          assert.equal(await page.locator('#guide a[href*="skills/"],#guide a[href*="pathways/"]').count(),0);
+          await page.click('#guide .dir-back');
+          await page.locator('.dir-item').first().waitFor();
+        }
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }
+    } finally { await page.close(); }
+  });
   await check('Institution filters, skill discovery, saved activities and course comparison',async()=>{
     const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
     try {
       await page.goto(BASE);
       await page.locator('.hm-q.c4').click();
-      await page.locator('.results a').first().waitFor();
+      await page.locator('.dir-item .dir-site').first().waitFor();
       for (const kind of ['College','University','Institute']) {
         await page.selectOption('#institution-kind',kind);
-        const labels=await page.locator('.results small').allTextContents();
+        const labels=await page.locator('.dir-item .dir-tag').allTextContents();
         assert.ok(labels.length && labels.every(label=>label.startsWith(kind)));
       }
       await page.goto(BASE);

@@ -1,5 +1,8 @@
 (() => {
+  // Dedicated page requests are owned by directory.js, including guide deep links.
+  if (document.body.classList.contains("directory")) return;
   const $ = (id) => document.getElementById(id);
+  document.body.replaceChildren($("general-view").content.cloneNode(true));
   const params = new URLSearchParams(location.search);
   const kinds = {
     Skill: "Skills",
@@ -233,6 +236,10 @@
       button.type = "button";
       button.value = key;
       button.onclick = () => {
+        if (["Career","Course","Exam","Institution"].includes(key)) {
+          location.href = address({type:key});
+          return;
+        }
         filter = key;
         if (filter !== "Institution") subtype = institutionKind.value = "";
         update();

@@ -199,7 +199,7 @@ function renderCourseLibraryControls() {
   </section><script type="module" src="/assets/js/course-guide-library.js"></script>`;
 }
 
-function courseStudyLevel(record) {
+export function courseStudyLevel(record) {
   const title = getEntityTitle(record);
   if (/ph\.?d|doctor of philosophy/i.test(title)) return 'Doctoral';
   if (/^(?:master|m\.?tech|m\.?sc|m\.?com|mba|mms|md\b|ms\b|mds|mvsc|m\.?pharm|m\.?des)|postgraduate/i.test(title)) return 'Postgraduate';
@@ -246,7 +246,7 @@ function renderCourseCollectionSections(records, collection) {
   }).join('');
 }
 
-function courseCollectionGroup(record) {
+export function courseCollectionGroup(record) {
   const value = `${record?.title || ''} ${record?.slug || ''}`.toLowerCase();
 
   if (/\b(?:bba|bms|mba|mms)\b|business administration|management studies|fashion management/.test(value)) return 'management';

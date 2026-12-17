@@ -12,9 +12,54 @@
     <link rel="icon" href="../assets/images/logo.png" />
     <link rel="stylesheet" href="../assets/css/scholyn-luxe.css" />
     <link rel="stylesheet" href="../assets/css/guidance.css" />
+    <link rel="stylesheet" href="../assets/css/directory.css" />
+    <script defer src="../assets/js/directory.js"></script>
     <script defer src="../assets/js/discover.js"></script>
   </head>
   <body class="guidance">
+    <template id="directory-view">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="dir-header">
+        <div class="dir-wrap">
+          <a class="dir-logo" href="../"><img src="../assets/images/logo.png" alt="" width="33" height="33">Scholyn</a>
+          <button class="dir-saved" id="saved" aria-pressed="false">Shortlist <span id="saved-count">0</span></button>
+        </div>
+      </header>
+      <main class="dir-wrap" id="main">
+        <div id="browse">
+          <div class="dir-intro">
+            <div>
+              <a class="dir-back" href="../">← Home</a>
+              <h1 id="heading"></h1>
+              <p id="lead"></p>
+            </div>
+            <img id="dir-art" alt="" width="220" height="136">
+          </div>
+          <form id="search" role="search">
+            <div class="dir-tools">
+              <label class="dir-query">
+                <span class="dir-sr" id="query-label"></span>
+                <input id="query" type="search" name="q" maxlength="100" autocomplete="off" />
+              </label>
+              <div id="selectors"></div>
+              <button type="submit" class="dir-primary">Search</button>
+            </div>
+            <div id="quick" role="group"></div>
+          </form>
+          <div class="dir-summary"><p id="status" role="status">Loading…</p>
+            <button id="reset" hidden>Clear filters</button>
+          </div>
+          <div id="list"></div>
+          <button id="more" hidden>Show more ↓</button>
+          <div id="dir-note"></div>
+        </div>
+        <div id="guide" tabindex="-1" hidden></div>
+        <p id="dir-alert" role="status"></p>
+      </main>
+      <footer class="dir-wrap dir-end"><a href="../">Scholyn home</a><a href="#main">Back to top ↑</a></footer>
+    </template>
+    <noscript>Interactive tools need JavaScript. <a href="../">Return home</a></noscript>
+    <template id="general-view">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <nav aria-label="Main">
@@ -33,11 +78,6 @@
           to an entrance exam.
         </p>
       </div>
-      <noscript
-        >Interactive tools need JavaScript. <a href="../careers/">Browse careers</a> or
-        <a href="../counselor-library/">read the counsellor library</a>.</noscript
-      >
-
       <div id="context"></div>
       <form id="search" role="search">
         <label for="query">Search the libraries</label>
@@ -76,5 +116,6 @@
       </nav>
       <p>Scholyn · Preview · Check current requirements with the institution before applying.</p>
     </footer>
+    </template>
   </body>
 </html>

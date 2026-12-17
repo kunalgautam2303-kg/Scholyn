@@ -66,3 +66,27 @@ test("Pilot thresholds use measured denominators, with a hard stop for errors", 
   assert.match(assess({ ...data, noPhone: 36 }).access, /supervised/);
   assert.match(assess({ ...data, studentTasks: 9 }).studentSuccess, /Insufficient/);
 });
+
+test("Dedicated directories retain all published guide IDs and isolate campus links", () => {
+  for (const name of ["careers", "courses", "exams", "institutions"]) {
+    const entries = JSON.parse(read("assets/directory-" + name + ".json"));
+    const prefix = (name === "institutions" ? "universities" : name) + "/";
+    const approved = new Set(rows.filter(r => r[2].startsWith(prefix)).map(r => r[2].split("/")[1]));
+    const ids = new Set();
+    for (const entry of entries) {
+      assert.ok(!ids.has(entry.id), entry.id);
+      ids.add(entry.id);
+      if (entry.campus) {
+        assert.equal(name, "institutions");
+        assert.match(new URL(entry.url).hostname, /^(www\.)?(nid\.edu|nid(mp|h|j)?\.ac\.in|nift\.ac\.in)$/);
+      } else {
+        for (const id of [entry.id, ...(entry.aliases || [])]) assert.ok(approved.delete(id), id);
+      }
+      if (entry.url) assert.match(new URL(entry.url).protocol, /^https?:$/);
+      if (name === "courses") assert.ok(entry.degree && entry.level);
+      if (name === "exams") assert.ok(entry.stages.length && entry.url);
+    }
+    assert.equal(approved.size, 0, name);
+    for (const field of ["Design", "Engineering"]) assert.ok(entries.some(e => e.fields.includes(field)));
+  }
+});
