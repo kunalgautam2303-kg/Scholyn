@@ -48,8 +48,25 @@
 
     <div class="bus">
       <img src="assets/images/journey/bus.svg" alt="">
-      <img class="wheel rear" src="assets/images/journey/wheel.svg" alt="">
-      <img class="wheel front" src="assets/images/journey/wheel.svg" alt="">
+      <!-- Draw both wheels locally so the bus never waits for a second image request. -->
+      <div class="wheel rear">
+        <svg viewBox="-35 -35 70 70" width="100%" display="block">
+          <defs>
+            <radialGradient id="bus-tyre"><stop stop-color="#19171d"/><stop offset=".7" stop-color="#383538"/><stop offset="1" stop-color="#19191d"/></radialGradient>
+            <radialGradient id="bus-rim"><stop stop-color="#b9a895"/><stop offset=".77" stop-color="#eee0cc"/><stop offset="1" stop-color="#8f8074"/></radialGradient>
+          </defs>
+          <g id="bus-wheel">
+            <circle r="35" fill="url(#bus-tyre) #19191d"/>
+            <circle r="19" fill="url(#bus-rim) #eee0cc" stroke="#fff8ee"/>
+            <circle r="14.5" fill="none" stroke="#54483e" stroke-width="3" stroke-dasharray="3 8.389"/>
+            <circle r="9" fill="#b4a08b" stroke="#766858"/>
+            <circle r="7" fill="url(#bus-rim) #eee0cc"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wheel front">
+        <svg viewBox="-35 -35 70 70" width="100%" display="block"><use href="#bus-wheel"/></svg>
+      </div>
     </div>
     <img class="graduate" src="assets/images/journey/graduate.svg?v=7d749fd391b6" alt="">
     <img class="cap" src="assets/images/journey/graduation.svg" alt="">

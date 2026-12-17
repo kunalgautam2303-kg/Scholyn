@@ -13,6 +13,31 @@ const check = async (name, run) => {
   try { await run(); console.log('PASS', name); results.push({name,status:'pass'}); }
   catch (e) { failed++; console.error('FAIL', name, e.stack||String(e)); results.push({name,status:'fail',message:String(e)}); }
 };
+// A failed wheel image previously left both arches empty. Verify the artwork,
+// dimensions and contact line independently of the bus image's load event.
+const checkBusWheels = async page => {
+  const wheels=await page.locator('.bus').evaluate(bus=>{
+    const body=bus.getBoundingClientRect();
+    return [...bus.querySelectorAll('.wheel')].map(wheel=>{
+      const art=wheel.querySelector('svg');
+      const box=wheel.getBoundingClientRect();
+      return {
+        drawn:art && art.getBBox().width===70 && art.getBBox().height===70 && art.checkVisibility({checkOpacity:true}),
+        x:(box.x+box.width/2-body.x)/body.width,
+        y:(box.y+box.height/2-body.y)/body.height,
+        size:wheel.offsetWidth,
+        square:Math.abs(wheel.offsetWidth-wheel.offsetHeight)<=1,
+        rotation:wheel.style.transform
+      };
+    });
+  });
+  assert.equal(wheels.length,2);
+  wheels.forEach((wheel,i)=>{
+    assert.ok(wheel.drawn && wheel.square && wheel.size>0,'each tyre must have visible, circular artwork');
+    assert.ok(Math.abs(wheel.x-[166,530][i]/600)<0.01 && Math.abs(wheel.y-165/200)<0.02,'tyre must sit in its arch');
+    assert.match(wheel.rotation,/^rotate\(/);
+  });
+};
 const scene = async (page,p,wait=1100) => {
   assert.equal(await page.locator('.hm-journey.is-open').count(),1,'scroll journey must be enabled without clicking Watch');
   await page.evaluate((p)=>{
@@ -92,8 +117,10 @@ try {
   });
   await check('Round 3: desktop bus, road and checkpoint progression',async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
+    await page.route('**/journey/wheel.svg*',route=>route.abort());
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
     await page.waitForTimeout(1800);
+    await checkBusWheels(page);
     for(const [p,name] of [[0,'hero'],[1,'bend'],[2,'stream'],[3,'exam'],[4,'course'],[5,'college']]){
       await scene(page,p,1400);
       await page.screenshot({path:path.join(OUT,'desktop-'+name+'.png')});
@@ -129,6 +156,7 @@ try {
       await page.goto(BASE,{waitUntil:'domcontentloaded'});
       await page.waitForTimeout(1600);
       assert.equal(await page.locator('.hm-journey').evaluate(el=>el.classList.contains('is-moving')),true);
+      await checkBusWheels(page);
       await page.screenshot({path:path.join(OUT,label+'-hero.png')});
       await scene(page,3,2900);
       assert.equal(await stage(page),3);
