@@ -1,5 +1,6 @@
 // Generate from the same publication decisions as the SEO build, never from candidate files.
 import { writeCatalogues } from "./discovery-catalogues.mjs";
+import { writeProgrammes } from "./programme-listings.mjs";
 import fs from "node:fs";
 import { SEO_CONFIG } from "./scholyn-seo/config.mjs";
 import { loadCollections } from "./scholyn-seo/data-loader.mjs";
@@ -92,3 +93,4 @@ console.log(
 fs.writeFileSync("assets/discovery.json", JSON.stringify(rows) + "\n");
 fs.writeFileSync("docs/course-review-queue.csv", queue.join("\n") + "\n");
 writeCatalogues(approved);
+writeProgrammes(JSON.parse(fs.readFileSync("assets/directory-courses.json","utf8")));

@@ -47,7 +47,7 @@
   document.body.replaceChildren($("directory-view").content.cloneNode(true));
   const el = (tag, text = "", className = "") => Object.assign(document.createElement(tag), {textContent:text,className});
   const link = (label,href,cls) => Object.assign(el("a",label,cls),{href});
-  const external = (label,href) => Object.assign(link(label+" ↗︎",href,"dir-site"),{target:"_blank",rel:"noopener noreferrer"});
+  const external = (label,href) => /^https?:\/\//i.test(href) ? Object.assign(link(label+" ↗︎",href,"dir-site"),{target:"_blank",rel:"noopener noreferrer"}) : el("span","Link unavailable");
   const options = new Map();
   const query = $("query"), list = $("list"), status = $("status");
   const capital = s => s.charAt(0).toUpperCase()+s.slice(1);
@@ -167,6 +167,36 @@
     history.replaceState(null,"","?" + state());
     render();
   }
+  function related(row) {
+    const filters = new URLSearchParams({type});
+    if (row.degree && row.degree!=="Field overview") filters.set("degree",row.degree);
+    else filters.set("field",row.fields[0]);
+    return link("Explore more in "+(filters.get("degree") || row.fields[0])+" →","?"+filters,"dir-back");
+  }
+  function openSupplement(row,guide) {
+    guide.append(el("small",row.kind,"dir-tag"),el("p",[...row.fields,row.level].filter(Boolean).join(" · ")));
+    const box=el("details");
+    box.open=true;
+    if (type==="Course") {
+      if (row.summary) {
+        box.append(el("summary",row.extra?"What the source says":"What you could study"),el("p",row.summary));
+        if (row.extra) box.append(el("p",row.extra));
+        box.append(el("strong","What to check"),el("p",row.check));
+      } else {
+        box.append(el("summary","About this listing"),
+          el("p","This programme name appears in institution records. A full Scholyn guide is pending."),
+          el("p","Check the exact degree title, required subjects and current intake in the institution’s latest prospectus."));
+      }
+    } else if (type==="Career") {
+      box.append(el("summary","Occupation family"),el("p",row.note),el("strong","National Classification of Occupations"),
+        el("p","NCO "+row.code+" · Use this code to find the role in the official classification."));
+    } else {
+      box.append(el("summary","Exam route"),el("p",row.note),el("strong","Before applying"),
+        el("p","Select "+row.title+" on the authority’s website. Check the latest notice for eligible qualifications, application dates and participating institutions."));
+    }
+    if (row.url) box.append(external(row.source,row.url));
+    guide.append(box,related(row));
+  }
   function card(row) {
     const item = el("article","","dir-item");
     const details = el("div","","dir-info");
@@ -181,6 +211,7 @@
       else details.append(external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
     } else {
       title.append(link(row.title,"?"+route,"dir-open"));
+      if (row.supplement) details.append(el("small",row.kind,"dir-format"));
       if (type === "Career") {
         item.append(el("small",row.fields.join(" · "),"dir-tag"));
         details.append(title,el("p",capital(row.note).replace(/\.?$/, ".")));
@@ -198,7 +229,12 @@
     return item;
   }
   function render() {
-    const text = clean(query.value);
+    let text = clean(query.value);
+    if (type==="Course") {
+      text=text.replace(/^(master|bachelor) of (science|technology|design|arts|commerce)\b/,(_,level,subject)=>
+        level[0]+({science:"sc",technology:"tech",design:"des",arts:"a",commerce:"com"})[subject])
+        .replace(/^([bm]) (sc|des|com|tech|pharm|arch|ed)\b/,"$1$2").replace(/^(msc|bsc|bdes|mdes|btech|mtech) in /,"$1 ");
+    }
     const words = text.split(" ").filter(Boolean);
     const selected = [...options].filter(([,control])=>control.value);
     const degree = options.get("degree");
@@ -212,7 +248,8 @@
     const rank = r => r.name===text ? 0 : r.name.startsWith(text) ? 1 : r.name.includes(text) ? 2 : 3;
     if (type==="Course") {
       const order = [...spec.quick,...new Set(rows.map(r=>r.degree))];
-      matches.sort((a,b)=>order.indexOf(a.degree)-order.indexOf(b.degree) || rank(a)-rank(b));
+      const priority = r=>r.kind==="Programme listing" ? 2 : r.supplement ? 1 : 0;
+      matches.sort((a,b)=>order.indexOf(a.degree)-order.indexOf(b.degree) || rank(a)-rank(b) || priority(a)-priority(b));
     } else if (text) matches.sort((a,b)=>rank(a)-rank(b));
     $("saved").setAttribute("aria-pressed",savedOnly);
     $("saved-count").textContent = saved.size;
@@ -251,6 +288,7 @@
     guide.hidden = false;
     guide.append(link("← Back to "+spec.label,"?"+state(),"dir-back"),el("h1",row.title),saveControl(row));
     document.title = row.title+" | Scholyn";
+    if (row.supplement) return openSupplement(row,guide);
     if (row.url) guide.append(external(row.campus && !row.direct ? "Official campus list" : "Official website",row.url));
     if (isCampus) {
       guide.append(el("p",[row.city,row.state].filter(Boolean).join(" · ")));
@@ -293,6 +331,14 @@
     const today = new Date().toISOString().slice(0,10);
     rows = (await response.json()).filter(row=>/^[\w-]+$/.test(row.id) && (!row.due || row.due>=today));
     if (!rows.length) throw Error();
+    const partial = !window.scholynDirectoryData || await window.scholynDirectoryData.expand(type,rows);
+    if (partial) {
+      const notice=el("p","Some listings could not load. ");
+      notice.append(link("Retry",location.href,"dir-back"));
+      $("search").after(notice);
+    }
+    const collator=new Intl.Collator("en");
+    rows.sort((a,b)=>Number(!!a.supplement)-Number(!!b.supplement) || collator.compare(a.title,b.title));
     for (const row of rows) {
       row.name = clean(row.title);
       row.terms = clean([row.title,row.keywords,...row.fields,row.degree,row.level,row.note && type==="Exam" ? row.note : "",
@@ -311,6 +357,8 @@
       $("dir-alert").textContent = "This guide is unavailable in this section.";
     }
     if (isCampus) $("dir-note").textContent = "Fields reflect the institution’s name or listed programmes. Check the teaching campus and current intake on its official site. AISHE is a directory fallback.";
+    if (type==="Course") $("dir-note").textContent = "Programme listings identify subjects found in institution records. Availability varies by campus and admission year.";
+    if (type==="Career") $("dir-note").textContent = "Occupation listings use India’s National Classification of Occupations. They describe roles, not current job vacancies.";
     if (type==="Exam") $("dir-note").textContent = "Check dates, eligibility and registration on the official exam website.";
     $("dir-note").append(el("p","Your shortlist is saved in this browser on this device."));
     render();

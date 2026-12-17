@@ -249,6 +249,17 @@ try {
             assert.deepEqual(await page.locator('.dir-degree').allTextContents(),[degree]);
           }
         }
+        if(type==='Course'){
+          await page.fill('#query','Master of Science');
+          assert.ok(parseInt(await page.textContent('#status'))>=100);
+          await page.fill('#query','MSc Physics');
+          await page.getByText('M.Sc. Physics',{exact:true}).click();
+          await page.locator('#guide details[open]').waitFor();
+          assert.equal(new URL(await page.getAttribute('#guide .dir-site','href')).hostname,'admission.uod.ac.in');
+          await page.click('#guide .dir-back');
+          await page.locator('.dir-item').first().waitFor();
+          assert.equal(await page.inputValue('#query'),'MSc Physics');
+        }
         if(type==='Exam'){
           await page.selectOption('#field','Design');
           await page.selectOption('#stage','Postgraduate');

@@ -155,3 +155,11 @@ body.directory {
   .directory.institutions h1 {font-size:1.6rem}
 }
 @media (prefers-reduced-motion:reduce) {.dir-item {transition:none}}
+.dir-format {display:block;color:var(--accent);font-size:.76rem;font-weight:650;margin:0 0 4px}
+.careers .dir-format {margin:13px 0 0}
+.careers .dir-format+h3 {margin-top:3px}
+.exams .dir-format {grid-column:1}
+.exams .dir-format~.dir-site {grid-row:1/4}
+#guide .dir-tag {margin-bottom:10px}
+.directory .dir-item h3 {overflow-wrap:anywhere}
+.directory #guide > .dir-pin {top:0;right:0;transform:none}

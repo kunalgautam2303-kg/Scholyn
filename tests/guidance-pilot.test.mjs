@@ -90,3 +90,40 @@ test("Dedicated directories retain all published guide IDs and isolate campus li
     for (const field of ["Design", "Engineering"]) assert.ok(entries.some(e => e.fields.includes(field)));
   }
 });
+
+test("Expanded names stay separate from guide publication and do not duplicate existing IDs", async () => {
+  const {runInNewContext}=await import("node:vm");
+  const window={};
+  runInNewContext(read("assets/js/directory-data.js"),{window,fetch:async path=>({
+    ok:true,json:()=>JSON.parse(read(path.slice(3)))
+  })});
+  for(const [type,name] of [["Course","courses"],["Career","careers"],["Exam","exams"]]) {
+    const list=JSON.parse(read("assets/directory-"+name+".json"));
+    const initial=list.length;
+    assert.equal(await window.scholynDirectoryData.expand(type,list),false);
+    assert.equal(new Set(list.map(r=>r.id)).size,list.length);
+    assert.ok(list.length>initial);
+    for(const r of list.slice(initial)){
+      assert.match(r.id,/^[a-z0-9-]+$/);
+      assert.ok(r.supplement && r.fields.length && r.title.trim() && r.kind);
+      if(r.url) assert.equal(new URL(r.url).protocol,"https:");
+      assert.doesNotMatch(r.title,/details will be added|merit list|cut off|booklet|syllabus/i);
+    }
+    if(type==="Course"){
+      const msc=list.filter(r=>r.degree==="M.Sc.");
+      assert.ok(msc.length>=100);
+      for (const subject of ["Physics","Chemistry","Botany","Mathematics","Computer Science","Statistics","Nursing"]) {
+        const matches=msc.filter(r=>r.title==="M.Sc. "+subject);
+        assert.equal(matches.length,1,subject);
+        assert.ok(matches[0].url && matches[0].summary);
+      }
+      assert.equal(list.filter(r=>r.kind==="Source note").length,JSON.parse(read("assets/course-sources.json")).reviews.length);
+      assert.ok(list.some(r=>r.degree==="B.Des" && r.title.includes("Product Design")));
+    } else if (type==="Career") {
+      assert.ok(list.some(r=>r.title==="Cloud Solutions Architect" && r.code==="2511.9300"));
+    } else {
+      assert.ok(list.some(r=>r.title==="TANCET" && r.stages.includes("Postgraduate")));
+      assert.ok(list.some(r=>r.title==="IBPS CSA" && r.stages.includes("Recruitment")));
+    }
+  }
+});
