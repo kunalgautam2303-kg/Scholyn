@@ -9,7 +9,7 @@
       lead:"Find work that interests you. Shortlist roles to explore in more detail.",
       placeholder:"Try engineering, design or a job title",
       quick:["Engineering","Design","Medicine","Management","Law","Architecture"],
-      filters:[["field","All career fields"]]
+      filters:[["field","All career fields"],["format","All profiles"]]
     },
     Course: {
       key:"courses", label:"Courses", art:"books",
@@ -44,7 +44,13 @@
   const isCampus = type === "Institution";
   const folder = isCampus ? "universities" : spec.key;
   document.body.className = "directory " + spec.key;
-  document.body.replaceChildren($("directory-view").content.cloneNode(true));
+  let library;
+  const batch = isCampus ? 12 : 24;
+  if (!isCampus) {
+    document.body.classList.add("library");
+    spec.filters.push(["interest","All interests"]);
+  }
+  document.body.replaceChildren($(isCampus ? "directory-view" : "library-view").content.cloneNode(true));
   const el = (tag, text = "", className = "") => Object.assign(document.createElement(tag), {textContent:text,className});
   const link = (label,href,cls) => Object.assign(el("a",label,cls),{href});
   const external = (label,href) => /^https?:\/\//i.test(href) ? Object.assign(link(label+" ↗︎",href,"dir-site"),{target:"_blank",rel:"noopener noreferrer"}) : el("span","Link unavailable");
@@ -54,9 +60,9 @@
   const clean = s => s.toLowerCase().normalize("NFKD").replace(/[.\u0300-\u036f]/g,"")
     .replace(/[^a-z0-9]+/g," ").trim();
   const compact = s => clean(s).replaceAll(" ","");
-  const filterValues = (row,key) => key==="field" ? row.fields : key==="stage" ? row.stages : [row[key]];
+  const filterValues = (row,key) => key==="interest" ? row.interest : key==="field" ? row.fields : key==="stage" ? row.stages : [row[key]];
   const quickKey = type === "Course" ? "degree" : "field";
-  let rows = [], limit = 12, savedOnly = params.get("saved")==="1";
+  let rows = [], limit = batch, savedOnly = params.get("saved")==="1";
   let storageFailed = false;
   const storageKey = "scholyn.shortlist." + spec.key + ".v1";
   const saved = new Set();
@@ -77,11 +83,13 @@
     if (query.value.trim()) values.set("q",query.value.trim());
     for (const [key,select] of options) if (select.value) values.set(key,select.value);
     if (savedOnly) values.set("saved","1");
-    if (limit>12) values.set("show",limit);
+    if (limit>batch) values.set("show",limit);
+    library?.writeState(values);
     return values;
   }
   function saveControl(row) {
     const button = el("button","","dir-pin");
+    button.dataset.id = row.id;
     function sync() {
       const active = saved.has(row.id);
       button.setAttribute("aria-pressed",active);
@@ -98,6 +106,7 @@
       $("saved-count").textContent = saved.size;
       $("dir-alert").textContent = row.title + (saved.has(row.id) ? " added." : " removed.") +
         (storageFailed ? " Saving is limited to this page." : "");
+      library?.syncSaved(row);
       if (savedOnly && $("guide").hidden) {
         render();
         ($("list").querySelector("button") || $("saved")).focus();
@@ -123,7 +132,7 @@
       };
       $("selectors").append(select);
     }
-    for (const value of spec.quick) {
+    if (isCampus) for (const value of spec.quick) {
       const target = options.get(quickKey);
       if (![...target.options].some(o=>o.value===value)) continue;
       const btn = el("button",value);
@@ -132,7 +141,7 @@
       btn.onclick = () => { target.value = target.value===value ? "" : value; target.onchange(); };
       $("quick").append(btn);
     }
-    $("saved").onclick = () => {
+    if (isCampus) $("saved").onclick = () => {
       if (!$("guide").hidden) {
         const next = new URLSearchParams({type,saved:"1"});
         location.href = "?" + next;
@@ -145,7 +154,7 @@
     $("reset").onclick = reset;
     $("more").onclick = () => {
       const before = limit;
-      limit += 12;
+      limit += batch;
       refresh();
       list.querySelectorAll(".dir-item")[before]?.querySelector("a,button")?.focus();
     };
@@ -162,7 +171,7 @@
     update();
     query.focus();
   }
-  function update() { limit = 12; refresh(); }
+  function update() { limit = batch; refresh(); }
   function refresh() {
     history.replaceState(null,"","?" + state());
     render();
@@ -173,36 +182,13 @@
     else filters.set("field",row.fields[0]);
     return link("Explore more in "+(filters.get("degree") || row.fields[0])+" →","?"+filters,"dir-back");
   }
-  function card(row) {
+  function campusCard(row) {
     const item = el("article","","dir-item");
     const details = el("div","","dir-info");
-    const route = state();
-    route.set("read",folder+"/"+row.id+"/");
-    const title = el("h3");
-    if (isCampus) {
-      item.append(el("small",row.kind,"dir-tag"));
-      title.textContent = row.title;
-      details.append(title,el("p",[row.city,row.state].filter(Boolean).join(" · "),"dir-location"));
-      if (row.url) details.append(external(row.campus && !row.direct ? "Official campus list" : "Official website",row.url));
-      else details.append(external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
-    } else {
-      const open=link(row.title,"?"+route,"dir-open");
-      open.setAttribute("aria-label",row.title);
-      title.append(open);
-      if (row.supplement) details.append(el("small",row.kind,"dir-format"));
-      if (type === "Career") {
-        item.append(el("small",row.fields.join(" · "),"dir-tag"));
-        details.append(title,el("p",capital(row.note).replace(/\.?$/, ".")));
-      } else if (type === "Exam") {
-        const meta = el("div","","exam-meta");
-        meta.append(el("small",row.fields.join(" · ")),el("span",row.level));
-        details.append(title,el("p",row.note));
-        item.append(meta);
-        if (row.url) details.append(external("Official website",row.url));
-      } else {
-        details.append(title,el("p",[row.fields.join(" · "),row.level].join(" · ")));
-      }
-    }
+    item.append(el("small",row.kind,"dir-tag"));
+    details.append(el("h3",row.title),el("p",[row.city,row.state].filter(Boolean).join(" · "),"dir-location"));
+    if (row.url) details.append(external(row.campus && !row.direct ? "Official campus list" : "Official website",row.url));
+    else details.append(external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
     item.append(details,saveControl(row));
     return item;
   }
@@ -218,21 +204,21 @@
     const degree = options.get("degree");
     const degreeQuery = degree && [...degree.options].find(o=>o.value && compact(o.value)===compact(text))?.value;
     const fieldQuery = [...options.get("field").options].find(o=>o.value && compact(o.value)===compact(text))?.value;
-    const matches = rows.filter(r =>
+    const candidates = rows.filter(r =>
       (!savedOnly || saved.has(r.id)) &&
-      selected.every(([key,control]) => filterValues(r,key).includes(control.value)) &&
       (degreeQuery ? degreeQuery===r.degree : fieldQuery ? r.fields.includes(fieldQuery) : words.every(word => r.terms.includes(word)) || (text.length>=3 && r.name.replaceAll(" ","").includes(text.replaceAll(" ",""))))
     );
+    const matches = candidates.filter(r=>selected.every(([key,control])=>filterValues(r,key).includes(control.value)));
     const rank = r => r.name===text ? 0 : r.name.startsWith(text) ? 1 : r.name.includes(text) ? 2 : 3;
-    if (type==="Course") {
-      const order = [...spec.quick,...new Set(rows.map(r=>r.degree))];
-      const priority = r=>r.kind==="Programme listing" ? 2 : r.supplement ? 1 : 0;
-      matches.sort((a,b)=>order.indexOf(a.degree)-order.indexOf(b.degree) || rank(a)-rank(b) || priority(a)-priority(b));
-    } else if (text) matches.sort((a,b)=>rank(a)-rank(b));
-    $("saved").setAttribute("aria-pressed",savedOnly);
-    $("saved-count").textContent = saved.size;
-    for (const btn of $("quick").children)
-      btn.setAttribute("aria-pressed",options.get(quickKey).value===btn.value);
+    if (library) {
+      library.refresh({matches,candidates,selected,rank,text,savedOnly,degreeQuery});
+    } else {
+      if (text) matches.sort((a,b)=>rank(a)-rank(b));
+      $("saved").setAttribute("aria-pressed",savedOnly);
+      $("saved-count").textContent = saved.size;
+      for (const btn of $("quick").children)
+        btn.setAttribute("aria-pressed",options.get(quickKey).value===btn.value);
+    }
     $("reset").hidden = !(text || query.value || savedOnly || selected.length);
     const count = matches.length;
     status.textContent = (savedOnly ? "Shortlist · " : "") + count + (count===1?" result":" results") +
@@ -249,29 +235,27 @@
       list.append(empty);
       return;
     }
-    let group, previous = "";
-    for (const row of matches.slice(0,limit)) {
-      if (!group || (type==="Course" && previous!==row.degree)) {
-        previous = row.degree;
-        if (previous) list.append(el("h2",previous,"dir-degree"));
-        group = el("div","","dir-results");
-        list.append(group);
-      }
-      group.append(card(row));
-    }
+    if (library) return library.draw(matches.slice(0,limit),degreeQuery);
+    const group = el("div","","dir-results");
+    group.append(...matches.slice(0,limit).map(campusCard));
+    list.append(group);
+  }
+
+  const resources = new Map();
+  function resource(file) {
+    if (!resources.has(file)) resources.set(file, fetch("../assets/"+file+".json").then(res=>{
+      if (!res.ok) throw Error(file);
+      return res.json();
+    }).catch(error=>{ resources.delete(file); throw error; }));
+    return resources.get(file);
   }
   async function readingData(row) {
-    const json=async file=>{
-      const res=await fetch("../assets/"+file+".json");
-      if(!res.ok) throw Error(file);
-      return res.json();
-    };
     if(type==="Course"){
-      const [mod,refs,subjects]=await Promise.all([import("./course-guide.js"),json("programme-references"),json("study-activities")]);
+      const [mod,refs,subjects]=await Promise.all([import("./course-guide.js"),resource("programme-references"),resource("study-activities")]);
       return mod.courseGuide(row,refs,subjects);
     }
     if(type==="Career"){
-      const [mod,pages,activities]=await Promise.all([import("./career-guide.js"),json("nco-pages"),json("work-activities")]);
+      const [mod,pages,activities]=await Promise.all([import("./career-guide.js"),resource("nco-pages"),resource("work-activities")]);
       return mod.careerGuide(row,pages,activities);
     }
     return (await import("./exam-guide.js")).examGuide(row);
@@ -466,8 +450,16 @@
       }
     } catch { storageFailed = true; }
     $("saved-count").textContent = saved.size;
-    limit = Math.min(Math.max(12,Math.floor(Number(params.get("show")) || 12)),Math.max(12,rows.length));
-    controls();
+    limit = Math.min(Math.max(batch,Math.floor(Number(params.get("show")) || batch)),Math.max(batch,rows.length));
+    if (!isCampus) {
+      const {createLibrary} = await import("./library.js");
+      library = await createLibrary({
+        type, rows, spec, params, options, quickKey, filterValues, el, link, external, saveControl, saved,
+        update, refresh, state, reset, resource, today, controls,
+        loadGuide:row=>row.supplement ? readingData(row) : editorial(row),
+        showSaved:value=>{ clearFilters(); savedOnly=value; update(); }
+      });
+    } else controls();
     if (readPath) {
       const row = rows.find(r=>[r.id,...(r.aliases || [])].some(id=>readPath===folder+"/"+id+"/"));
       if (row) return await openGuide(row);
@@ -479,7 +471,8 @@
     if (type==="Exam") $("dir-note").textContent = "Check dates, eligibility and registration on the official exam website.";
     $("dir-note").append(el("p","Your shortlist is saved in this browser on this device."));
     render();
-  } catch {
+  } catch (error) {
+    console.error(error);
     const alert = $("dir-alert");
     status.textContent = "";
     alert.replaceChildren("Unable to load "+spec.label.toLowerCase()+". ",link("Try again",location.href), " · ", link("Return home","../"));

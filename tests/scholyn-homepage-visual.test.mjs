@@ -158,7 +158,7 @@ try {
           await page.locator('body.directory.'+section+' .dir-item').first().waitFor({timeout:8000});
           assert.equal(await page.innerText('#heading'),heading);
           assert.equal(await page.locator('#choices,#filters').count(),0);
-          assert.ok(await page.locator('#field').isVisible());
+          assert.ok(await page.locator('#field').isVisible() || await page.locator('#open-filters').isVisible());
           assert.ok(await page.locator('#saved').isVisible());
         }
       } finally { await page.close(); }
@@ -294,14 +294,17 @@ try {
           await page.fill('#query',field);
           const count=parseInt(await page.textContent('#status'));
           assert.ok(count>0);
+          if(type!=='Institution')await page.click('#open-filters');
           await page.selectOption('#field',field);
+          if(type!=='Institution')await page.click('#apply');
           assert.equal(await page.inputValue('#query'),'');
           assert.equal(parseInt(await page.textContent('#status')),count);
           await page.click('#reset');
         }
-        assert.equal(await page.textContent('#saved-count'),'0');
+        assert.equal(await page.textContent('#saved-count'),{Career:'0',Course:'1',Exam:'2',Institution:'0'}[type]);
         await page.locator('.dir-pin').first().click();
         await page.click('#saved');
+        if(type!=='Institution')await page.click('#view-saved');
         await page.reload();
         await page.locator('.dir-item').first().waitFor();
         assert.equal(await page.locator('.dir-item').count(),1);
@@ -316,7 +319,7 @@ try {
           await page.fill('#query','Master of Science');
           assert.ok(parseInt(await page.textContent('#status'))>=100);
           await page.fill('#query','MSc Physics');
-          await page.getByText('M.Sc. Physics',{exact:true}).click();
+          await page.getByRole('link',{name:'M.Sc. Physics',exact:true}).click();
           await page.locator('#guide details[open]').waitFor();
           assert.equal(new URL(await page.getAttribute('#guide .dir-site','href')).hostname,'admission.uod.ac.in');
           await page.click('#guide .dir-back');
@@ -324,8 +327,10 @@ try {
           assert.equal(await page.inputValue('#query'),'MSc Physics');
         }
         if(type==='Exam'){
-          await page.selectOption('#field','Design');
-          await page.selectOption('#stage','Postgraduate');
+          await page.click('#quick button[value="Design"]');
+          await page.click('#open-filters');
+          await page.click('#selectors button[value="Postgraduate"]');
+          await page.click('#apply');
           assert.ok((await page.locator('.dir-open').allTextContents()).includes('CEED'));
         }
         if(type==='Institution'){
@@ -343,6 +348,48 @@ try {
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       }
     } finally { await page.close(); }
+  });
+  await check('Discover preview, compare, layout, shortlist and keyboard controls',async()=>{
+    const page=await browser.newPage({viewport:{width:1280,height:840},reducedMotion:'reduce'});
+    try {
+      for(const type of ['Course','Exam','Career']){
+        await page.goto(new URL('discover/?type='+type,BASE).href);
+        await page.locator('.dir-item').first().waitFor();
+        assert.equal(await page.locator('#quick button').count(),7);
+        assert.equal(await page.locator('.dir-item').count(),24);
+        await page.keyboard.press('/');
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'query');
+        await page.click('#more');
+        assert.equal(await page.locator('.dir-item').count(),48);
+        const names=await page.locator('.dir-open').allTextContents();
+        await page.locator('.lib-sheet').first().click();
+        await page.locator('#panel .dir-site').first().waitFor({timeout:8000});
+        assert.equal(await page.textContent('#panel-title'),names[0]);
+        assert.match(await page.getAttribute('#panel .solid','href'),/read=/);
+        await page.click('#panel .dir-pin');
+        await page.click('#panel [data-compare]');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.dir-item .dir-pin').first().getAttribute('aria-pressed'),'true');
+        await page.click('#compact');
+        await page.locator('.dir-item [data-compare]').nth(1).click();
+        await page.locator('.dir-item [data-compare]').nth(2).click();
+        assert.ok(await page.locator('.dir-item [data-compare]').nth(3).isDisabled());
+        await page.click('#compare-tray .solid');
+        assert.equal(await page.locator('#panel thead a').count(),3);
+        await page.keyboard.press('Escape');
+        await page.click('#saved');
+        await page.locator('#panel .lib-saved-item a').nth({Course:0,Exam:1,Career:2}[type]).waitFor({timeout:8000});
+        assert.equal(await page.locator('#panel .lib-saved-item a').count(),{Course:1,Exam:2,Career:3}[type]);
+        await page.keyboard.press('Escape');
+        await page.reload();
+        await page.locator('#list.compact .dir-item').first().waitFor();
+        assert.equal(await page.locator('.dir-item').count(),48);
+        assert.equal(await page.locator('.dir-item .dir-pin').first().getAttribute('aria-pressed'),'true');
+        await page.click('#alpha');
+        const sorted=await page.locator('.dir-open').allTextContents();
+        assert.deepEqual(sorted,[...sorted].sort(new Intl.Collator('en',{numeric:true}).compare));
+      }
+    } finally {await page.close();}
   });
   await check('Detail views preserve filters and individual checklists on a phone',async()=>{
     const page=await browser.newPage({viewport:{width:375,height:812}});
