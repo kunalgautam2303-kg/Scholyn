@@ -54,3 +54,27 @@ test('legacy directory roots converge on the new Pages routes and preserve searc
   }
   assert.doesNotMatch(prepareHtml(html,rewrite,'discover/index.html'),/location\.replace/);
 });
+
+test('nested review pages get the Scholyn favicon exactly once',()=>{
+  for (const original of ['', '<link rel="icon" href="../assets/images/logo.png">']) {
+    const html = prepareHtml('<html><head>'+original+'</head><body></body></html>', rewrite, 'courses/example/index.html');
+    assert.equal(html.match(/rel="icon"/g)?.length,1);
+    assert.ok(html.includes(original || 'href="/Scholyn/assets/images/logo.png"'));
+  }
+});
+
+test('all Discover headers and sign-in screens use the homepage mark',()=>{
+  const read = path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const logo = /<img\b[^>]*src="\.\.\/assets\/images\/logo\.png"/g;
+  const discover = read('discover/index.html');
+  assert.equal(discover.match(logo)?.length,3);
+  assert.doesNotMatch(discover,/data-icon="shield"/);
+  for (const page of ['login','forgot-password','role-selection','welcome','register-school','register-student','register-counselor']) {
+    const html=read('auth/'+page+'.html');
+    assert.equal(html.match(logo)?.length,1,page);
+    const source=read('src/features/authentication/auth/'+page+'.source.html');
+    const mark=/<div class="brand-(?:logo|icon)">.*?<\/div>/s;
+    assert.equal(html.match(mark)?.[0],source.match(mark)?.[0],page);
+  }
+  assert.doesNotMatch(read('assets/css/auth.css'),/\.brand-(?:logo|icon)::before/);
+});

@@ -306,8 +306,8 @@ body.guidance {
   }
 }
 @media (max-width: 375px) {
-  .brand img {
-    display: none;
+  .guidance .brand {
+    flex-shrink: 0;
   }
   .guidance header nav {
     font-size: 0.77rem;

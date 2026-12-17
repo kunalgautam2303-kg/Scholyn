@@ -149,7 +149,8 @@ body.directory {
   #guide details {padding-inline:15px}
 }
 @media (max-width:380px) {
-  .dir-logo img {display:none}
+  .dir-logo {font-size:1.25rem;gap:5px}
+  .dir-logo img {width:28px;height:28px}
   .directory:not(.institutions) h1 {font-size:2rem}
   #dir-art {max-width:76px}
   .directory.institutions h1 {font-size:1.6rem}

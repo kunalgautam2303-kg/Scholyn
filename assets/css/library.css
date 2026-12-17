@@ -9,7 +9,7 @@ body.library {
 .library button {min-height:32px;padding:0}
 .library button:disabled {opacity:.55;cursor:not-allowed}
 .library svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
-.library i,.lib-brand b,.lib-initial,.lib-tool {display:inline-grid;place-items:center;flex:none}
+.library i,.lib-initial,.lib-tool {display:inline-grid;place-items:center;flex:none}
 .lib-nav {position:sticky;top:0;z-index:12;background:var(--navy);color:white;box-shadow:0 2px 7px #0f214722}
 .lib-nav .dir-wrap,.lib-nav a,.library #saved,.lib-nav nav,.lib-stamp,.lib-toolbar,.lib-toggle,.lib-actions,.lib-top,.lib-steps,.library dialog header,.library dialog footer,.lib-saved-item,.library #compare-tray {
   display:flex;align-items:center;gap:8px
@@ -17,7 +17,7 @@ body.library {
 .lib-nav .dir-wrap {min-height:var(--bar);justify-content:space-between}
 .lib-nav .lib-brand {font-size:19px;font-weight:750;letter-spacing:-.035em}
 .lib-brand span {padding-right:18px;margin-right:5px;border-right:1px solid #ffffff40;font-size:13px;font-weight:500;color:#d7e6ff;letter-spacing:0}
-.lib-brand b {width:32px;height:32px;background:var(--blue);border-radius:9px}
+.lib-brand img {width:36px;height:36px;flex:none;object-fit:contain;padding:2px;background:white;border-radius:9px}
 .lib-nav nav,.library #saved {padding:4px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff19;gap:3px}
 .lib-nav nav a,.library #saved {font-size:13px;font-weight:600;padding:5px 15px;min-height:34px;border-radius:8px;gap:6px}
 .lib-nav nav a {color:#e1ebff;justify-content:center}
@@ -218,7 +218,7 @@ html:has(.library dialog[open]) {overflow:hidden}
   .library .dir-wrap {width:calc(100% - 24px)}
   .lib-nav .lib-brand {font-size:17px;gap:5px}
   .lib-brand span {font-size:12px;margin:0}
-  .lib-brand b {width:28px;height:28px}
+  .lib-brand img {width:32px;height:32px}
   .library #saved {font-size:12px;padding:5px 9px}
   .lib-hero {padding:17px 14px 14px;margin:12px 0;gap:12px}
   .library .lib-hero h1 {font-size:25px}

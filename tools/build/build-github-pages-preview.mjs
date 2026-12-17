@@ -51,7 +51,10 @@ export function prepareHtml(text, rewrite, file) {
   location.replace(to.href);
 })();
 </script>` : '';
-  return rewrite(text)
+  // Include a tab icon on generated pages, while preserving the homepage's existing icons.
+  const icon = /<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["']/i.test(text)
+    ? '' : '<link rel="icon" type="image/png" href="/assets/images/logo.png">';
+  return rewrite(text.replace(/<head(?:\s[^>]*)?>/i, '$&' + icon))
     .replace(/<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*>/gi, '')
     .replace(/<head(?:\s[^>]*)?>/i, '$&\n<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow,noarchive">\n<meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; form-action \'self\'; object-src \'none\'">' + redirect);
 }
