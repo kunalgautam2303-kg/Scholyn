@@ -189,6 +189,21 @@ test("One college feed supplies unique entries, detail records and official link
   for (const r of entries) {
     if (!buckets.has(r.bucket)) buckets.set(r.bucket,JSON.parse(read("universities/data/"+r.bucket+".json")));
     assert.ok(buckets.get(r.bucket)[r.id],r.id);
+    for (const cutoff of r.v3.numericCutoffs) {
+      assert.ok(Object.keys(cutoff.categories).length);
+      for (const cell of Object.values(cutoff.categories)) {
+        assert.ok(cell.value>0);
+        if (cell.type==='percentile') {
+          assert.equal(cutoff.exam,'CAT');
+          assert.ok(cell.value<=100);
+          assert.ok(![7.5,10,15,27].includes(cell.value),'Quota cannot be used as a cutoff');
+        }
+        if (cell.type==='score') {
+          const scale=cutoff.program.match(/out of (1000|250)/);
+          assert.ok(scale && cell.value<=Number(scale[1]),cutoff.program);
+        }
+      }
+    }
     for (const link of [r.officialWebsite,r.admissionsUrl]) assert.match(new URL(link).protocol,/^https?:$/);
   }
   assert.equal([...buckets.values()].reduce((n,b)=>n+Object.keys(b).length,0),entries.length);

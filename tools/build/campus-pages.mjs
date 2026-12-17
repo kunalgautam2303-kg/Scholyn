@@ -29,9 +29,10 @@ export async function campusProfiles(root) {
     const data = {'@context':'https://schema.org','@type':'CollegeOrUniversity',
       name:r.name, url:r.officialWebsite, description:detail.overview,
       address:{'@type':'PostalAddress',addressLocality:r.city,addressRegion:r.state,addressCountry:'IN'}};
+    const admissions = r.admissionsUrl === r.officialWebsite ? '' : ` · <a href="${escape(r.admissionsUrl)}">Admissions</a>`;
     const content = `<p>${escape(r.city)}, ${escape(r.state)}</p><p>${escape(detail.overview)}</p>
       <h2>Courses</h2><ul>${r.programmes.map(p=>'<li>'+escape(p)+'</li>').join('')}</ul>
-      <a href="${escape(r.officialWebsite)}">Official website</a> · <a href="${escape(r.admissionsUrl)}">Admissions</a>`;
+      <a href="${escape(r.officialWebsite)}">Official website</a>${admissions}`;
     pages.set(file,page(r.name,'../#/universities/'+r.id,content,
       `<link rel="canonical" href="${url}"><meta name="description" content="${escape(detail.overview)}">
       <script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`));

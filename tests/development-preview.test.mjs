@@ -90,6 +90,8 @@ test('The campus root stays in place and old profile URLs use the current librar
     const json = JSON.parse(content.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     assert.equal(json['@type'],'CollegeOrUniversity');
     assert.ok(json.name && json.url);
+    const links=[...content.matchAll(/<a href="([^"]+)"/g)].map(match=>match[1]);
+    assert.equal(links.length,new Set(links).size,file);
   }
   assert.match(legacyCampusPage('universities/aishe-u-0786/index.html',''),/universities\/\?id=aishe-u-0786/);
 });

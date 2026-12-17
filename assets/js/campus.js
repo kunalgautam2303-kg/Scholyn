@@ -269,6 +269,10 @@ function saveFilters(){
   history.replaceState(null,'',root.pathname+(query.size?'?'+query:''));
 }
 
+function hasAdmissionsLink(inst) {
+  return inst.admissionsUrl && inst.admissionsUrl !== inst.officialWebsite;
+}
+
 function renderDirectory() {
   const filtered = getFiltered();
   const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
@@ -364,7 +368,7 @@ function renderDirectory() {
       <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
         <div class="flex items-center justify-between gap-2 text-xs">
           <a href="${esc(inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">Official Site <i data-lucide="external-link" class="w-3 h-3"></i></a>
-          <a href="${esc(inst.admissionsUrl || inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-brand-700 hover:underline">Admissions Portal <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+          ${hasAdmissionsLink(inst) ? `<a href="${esc(inst.admissionsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-brand-700 hover:underline">Admissions Portal <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>` : ''}
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" data-open-profile="${esc(inst.id)}" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold transition">View profile</button>
@@ -490,15 +494,19 @@ function runPredictor() {
     const formats=new Set(INSTITUTIONS.flatMap(i=>i.v3.numericCutoffs.filter(c=>c.exam===exam).flatMap(c=>Object.values(c.categories).map(cell=>cell.type))));
     metric.replaceChildren();
     for(const key of ['rank','percentile','score']) {
-      if(formats.has(key) && (exam!=='CAT'||key==='percentile')) metric.add(new Option(key==='rank'?'Rank':key==='score'?'Score':'Percentile',key));
+      if (!formats.has(key) || (exam==='CAT' && key!=='percentile')) continue;
+      if (key==='score' && exam==='CUET-UG') {
+        // Do not compare a single paper with a multi-paper total.
+        for(const maximum of [1000,250]) metric.add(new Option('Score out of '+maximum,'score-'+maximum));
+      } else metric.add(new Option(key==='rank'?'Rank':key==='score'?'Score':'Percentile',key));
     }
     metric.dataset.exam=exam;
   }
-  const unit=metric.value;
-  $('predScoreLabel').textContent=unit==='percentile'?'Your percentile (0–100)':unit==='score'?'Your score (same scale as reference)':'Your rank';
-  if(!Number.isFinite(scoreVal)||scoreVal<=0||(unit==='percentile' && scoreVal>100)||(unit==='rank'&&!Number.isInteger(scoreVal))){
+  const [unit,maximum]=metric.value.split('-');
+  $('predScoreLabel').textContent=unit==='percentile'?'Your percentile (0–100)':unit==='score'?'Your score'+(maximum?' (out of '+maximum+')':''):'Your rank';
+  if(!Number.isFinite(scoreVal)||scoreVal<=0||scoreVal>Number(maximum)||(unit==='percentile' && scoreVal>100)||(unit==='rank'&&!Number.isInteger(scoreVal))){
     $('predictorStats').replaceChildren();
-    $('predictorResults').textContent='Enter a valid '+unit+'.';
+    $('predictorResults').textContent='Enter a valid '+unit+(maximum?' out of '+maximum:'')+'.';
     return;
   }
 
@@ -510,6 +518,7 @@ function runPredictor() {
     const options=[];
     cuts.forEach(c => {
       if (c.exam !== exam) return;
+      if (maximum && !c.program?.includes('out of '+maximum)) return;
       const cell = c.categories[cat];
       if (!cell || cell.type!==unit || !(cell.value>0) || (unit==='percentile' && cell.value>100)) return;
 
@@ -741,7 +750,7 @@ function renderDeadlines() {
           <h3 class="text-sm sm:text-base font-bold text-slate-900 cursor-pointer hover:text-brand-600" data-open-profile="${esc(inst.id)}">${esc(inst.name)}</h3>
           <p class="text-xs text-slate-500">${esc(fmtLoc(inst.city, inst.state))} · Primary Exam: ${esc(inst.cardSummary?.primaryExam || 'Check portal')}</p>
         </div>
-        <a href="${esc(inst.admissionsUrl || inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 text-xs font-semibold">Official Admissions Portal</a>
+        <a href="${esc(inst.admissionsUrl || inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 text-xs font-semibold">${hasAdmissionsLink(inst) ? 'Admissions portal' : 'Official website'}</a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3">
         ${dates.map(d => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
@@ -790,7 +799,7 @@ async function openProfile(id, tab = 'overview') {
     </div>
     <div class="flex flex-wrap items-center gap-2 mt-4">
       <a href="${esc(inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Official Website ↗</a>
-      <a href="${esc(inst.admissionsUrl || inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold">Admissions / Prospectus Portal ↗</a>
+      ${hasAdmissionsLink(inst) ? `<a href="${esc(inst.admissionsUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold">Admissions / Prospectus Portal ↗</a>` : ''}
       <button type="button" id="profileRoiBtn" class="px-3.5 py-2 rounded-xl border border-teal-300 bg-teal-50 text-teal-900 text-xs font-semibold">Calculate Net Fee &amp; ROI</button>
       <button type="button" id="profileCopyUrlBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Copy Direct Link</button>
       <button type="button" id="profileShortlistBtn" class="px-3.5 py-2 rounded-xl border text-xs font-semibold ${isShort ? 'bg-brand-50 border-brand-600 text-brand-800' : 'border-slate-300 bg-white text-slate-700'}">${isShort ? 'Saved in Shortlist' : 'Add to Shortlist'}</button>
@@ -930,7 +939,7 @@ function renderProfileTabBody() {
         <td class="py-2.5 pr-3">${esc(c.duration)}</td>
         <td class="py-2.5 pr-3">${esc(c.seatIntake)}</td>
         <td class="py-2.5 pr-3">${esc(c.exam)}</td>
-        <td class="py-2.5 pr-3 font-semibold text-brand-800">${(!c.tuitionFee || /not published|check official/i.test(c.tuitionFee)) ? `<a href="${esc(inst.admissionsUrl || inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-500 hover:text-brand-700 underline">Not published — Official site ↗</a>` : esc(c.tuitionFee)}</td>
+        <td class="py-2.5 pr-3 font-semibold text-brand-800">${(!c.tuitionFee || /not published|check official/i.test(c.tuitionFee)) ? 'Check official site' : esc(c.tuitionFee)}</td>
         <td class="py-2.5">${esc(c.hostelMessFee)}</td>
       </tr>
     `).join('');
@@ -953,6 +962,7 @@ function renderProfileTabBody() {
     if (numCuts.length) {
       const first = numCuts[0];
       const entries = Object.entries(first.categories);
+      const sameUnit = new Set(entries.map(([,o])=>o.type)).size === 1;
       const maxV = Math.max(...entries.map(([, o]) => o.value), 1);
       visualBars = `<div class="mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200">
         <div class="text-xs font-bold text-slate-900 mb-2">Category Cutoff Comparison — ${esc(first.exam)} (${esc(first.program)}, ${esc(first.cycle)})</div>
@@ -961,8 +971,8 @@ function renderProfileTabBody() {
             const pct = Math.max(8, Math.round((o.value / maxV) * 100));
             const labelMap = { general: 'General', obcNcl: 'OBC-NCL', ews: 'EWS', sc: 'SC', st: 'ST' };
             return `<div class="flex items-center gap-2 text-xs">
-              <span class="w-16 font-semibold text-slate-700">${labelMap[k] || k}</span>
-              <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden"><div class="bg-brand-600 h-2.5 rounded-full" style="width:${pct}%"></div></div>
+              <span class="w-16 font-semibold text-slate-700">${esc(labelMap[k] || k)}</span>
+              <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden"><div class="bg-brand-600 h-2.5 rounded-full" style="width:${sameUnit ? pct : 0}%"></div></div>
               <span class="w-24 text-right font-mono font-semibold text-slate-900">${o.type === 'percentile' ? o.value + '%ile' : (o.type==='score'?'Score ':'Rank ') + o.value.toLocaleString('en-IN')}</span>
             </div>`;
           }).join('')}
@@ -1036,8 +1046,8 @@ function renderProfileTabBody() {
           <div class="text-slate-500">${esc(conn.note)}</div>
         </div>
         <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1.5">
-          <div class="text-sm font-bold text-emerald-950">Scholyn Quality Gate Verification</div>
-          <div><strong>Official Site Active:</strong> ${qg.officialSiteActive ? 'Listed in source data' : 'Check'}</div>
+          <div class="text-sm font-bold text-emerald-950">Recognition and sources</div>
+          <div><strong>Official website:</strong> ${qg.officialSiteActive ? 'Listed in source data' : 'Check'}</div>
           <div><strong>Statutory Approval:</strong> ${esc(qg.statutoryApproval)}</div>
           <div><strong>Quality Signal:</strong> ${esc(qg.qualitySignal)}</div>
         </div>
@@ -1053,10 +1063,6 @@ function renderProfileTabBody() {
             ${facilities.length ? facilities.map(f => `<li>${esc(f)}</li>`).join('') : '<li>Verify latest hostel availability and campus facilities on the official website.</li>'}
           </ul>
         </div>
-      </div>
-      <div class="p-3.5 rounded-xl bg-brand-50/50 border border-brand-100 text-xs text-slate-700 space-y-1">
-        <div><strong>Official Website:</strong> <a href="${esc(inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline font-semibold">${esc(inst.officialWebsite)}</a></div>
-        <div><strong>Admissions / Prospectus Portal:</strong> <a href="${esc(inst.admissionsUrl || inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline font-semibold">${esc(inst.admissionsUrl || inst.officialWebsite)}</a></div>
       </div>
     `;
   } else if (tab === 'reviews') {
@@ -1202,6 +1208,7 @@ function openCounsellingModal() {
 async function start() {
   INSTITUTIONS.push(...await getJSON('../assets/directory-institutions.json'));
   for (const row of INSTITUTIONS) BY_ID.set(row.id,row);
+  $('predictorCoverage').textContent=INSTITUTIONS.filter(r=>r.v3.numericCutoffs.length).length;
   await initStorageAndHash();
   document.querySelector('main').hidden=false;
   $('loading').hidden=true;
@@ -1301,7 +1308,7 @@ async function start() {
   document.getElementById('runPredictorBtn').addEventListener('click', runPredictor);
   document.getElementById('predExam').addEventListener('change', () => {
     const ex = document.getElementById('predExam').value;
-    document.getElementById('predScore').value = ex === 'CAT' ? 96 : (ex === 'CUET-UG' ? 740 : 2500);
+    $('predScore').value = ex === 'CAT' ? 96 : ex === 'CUET-UG' ? 740 : 2500;
     runPredictor();
   });
 
