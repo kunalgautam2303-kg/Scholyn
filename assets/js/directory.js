@@ -366,6 +366,10 @@
   }
 
   async function editorial(row) {
+    if(type==="Exam"){
+      const {hasRoute,routeGuide}=await import("./exam-guide.js");
+      if(hasRoute(row))return routeGuide(row);
+    }
     const response = await fetch("../"+folder+"/"+row.id+"/");
     if (!response.ok) throw Error();
     const doc = new DOMParser().parseFromString(await response.text(),"text/html");

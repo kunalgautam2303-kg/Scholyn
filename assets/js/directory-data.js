@@ -3,6 +3,10 @@
 window.scholynDirectoryData = (() => {
   // Normalise both directory cards and the source URLs embedded in older editorial pages.
   const moved = new Map([
+    ["https://afcat.cdac.in/","https://afcat.edcil.co.in/"],
+    ["https://agnipathvayu.cdac.in/","https://iafrecruitment.edcil.co.in/"],
+    ["https://icar.nta.nic.in/","https://exams.nta.nic.in/icar/"],
+    ["https://gate2026.iitg.ac.in/","https://gate2027.iitm.ac.in/"],
     ["https://www.nift.ac.in/admission","https://nift.ac.in/admissions"],
     ["https://exams.nta.ac.in/AIAPGET/","https://exams.nta.nic.in/aiapget/"],
     ["https://exams.nta.ac.in/CUET-PG/","https://exams.nta.nic.in/cuet-pg/"],
@@ -107,7 +111,14 @@ window.scholynDirectoryData = (() => {
   }
   async function expand(type,base) {
     if(type==="Exam") {
-      for(const entry of base) entry.url=official(entry.url);
+      for(const entry of base) {
+        entry.url=official(entry.url);
+        if(entry.id==="icar-aieea") {
+          entry.level="Postgraduate";
+          entry.stages=["Postgraduate"];
+          entry.note="ICAR All India Entrance Examination for Admission (PG)";
+        }
+      }
       for(const [old,current] of [["neet","neet-ug"],["civil-services-exam","upsc-cse"],
         ["state-public-service-exams","state-psc"],["university-entrance-tests","university-entrance-exams"]]){
         const i=base.findIndex(r=>r.id===old), target=base.find(r=>r.id===current);

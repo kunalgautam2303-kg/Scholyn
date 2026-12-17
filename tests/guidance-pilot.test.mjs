@@ -130,7 +130,7 @@ test("Expanded names stay separate from guide publication and do not duplicate e
 
 test("Every supplementary detail has sections, source checks and useful tasks", async()=>{
   const {runInNewContext}=await import("node:vm");
-  const {examGuide}=await import("../assets/js/exam-guide.js");
+  const {examGuide,hasRoute,routeGuide}=await import("../assets/js/exam-guide.js");
   const {careerGuide}=await import("../assets/js/career-guide.js");
   const {courseGuide}=await import("../assets/js/course-guide.js");
   const json=file=>JSON.parse(read("assets/"+file+".json"));
@@ -153,6 +153,17 @@ test("Every supplementary detail has sections, source checks and useful tasks", 
     assert.equal(paths.length,new Set(paths).size);
     for(const id of original)assert.ok(paths.includes(id));
     if(type==="Exam"){
+      const specific=rows.filter(hasRoute);
+      assert.ok(specific.length>=27);
+      for(const route of specific){
+        const guide=routeGuide(route);
+        assert.equal(guide.sections.length,5);
+        assert.ok(guide.lead && guide.links.length && guide.tasks.length===3);
+      }
+      const icar=rows.find(r=>r.id==="icar-aieea");
+      assert.equal(icar.level,"Postgraduate");
+      assert.match(routeGuide(icar).lead,/agriculture/);
+      assert.doesNotMatch(JSON.stringify(routeGuide(icar)),/architecture|engineering/i);
       assert.ok(rows.find(r=>r.id==="neet-ug").aliases.includes("neet"));
       assert.equal(rows.find(r=>r.id==="gpat").url,"https://natboard.edu.in/viewnbeexam?exam=gpat");
     }
