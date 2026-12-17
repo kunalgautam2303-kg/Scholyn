@@ -127,3 +127,48 @@ test("Expanded names stay separate from guide publication and do not duplicate e
     }
   }
 });
+
+test("Every supplementary detail has sections, source checks and useful tasks", async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {examGuide}=await import("../assets/js/exam-guide.js");
+  const {careerGuide}=await import("../assets/js/career-guide.js");
+  const {courseGuide}=await import("../assets/js/course-guide.js");
+  const json=file=>JSON.parse(read("assets/"+file+".json"));
+  const window={};
+  runInNewContext(read("assets/js/directory-data.js"),{window,fetch:async path=>({
+    ok:true,json:()=>JSON.parse(read(path.slice(3)))
+  })});
+  const refs=json("programme-references"), subjects=json("study-activities");
+  const pages=json("nco-pages"), work=json("work-activities");
+  const create={
+    Course:r=>courseGuide(r,refs,subjects),
+    Career:r=>careerGuide(r,pages,work),
+    Exam:examGuide
+  };
+  for(const [type,createGuide] of Object.entries(create)){
+    const rows=json("directory-"+type.toLowerCase()+"s");
+    const original=rows.map(r=>r.id);
+    assert.equal(await window.scholynDirectoryData.expand(type,rows),false);
+    const paths=rows.flatMap(r=>[r.id,...(r.aliases||[])]);
+    assert.equal(paths.length,new Set(paths).size);
+    for(const id of original)assert.ok(paths.includes(id));
+    if(type==="Exam"){
+      assert.ok(rows.find(r=>r.id==="neet-ug").aliases.includes("neet"));
+      assert.equal(rows.find(r=>r.id==="gpat").url,"https://natboard.edu.in/viewnbeexam?exam=gpat");
+    }
+    if(type==="Career")assert.equal(rows.filter(r=>r.code==="2511.9600").length,3);
+    for(const r of rows.filter(r=>r.supplement)){
+      const guide=createGuide(r);
+      const message=type+" "+r.id;
+      assert.ok(guide.lead?.trim() && guide.sections.length>=5,message);
+      assert.ok(guide.sections.every(section=>section.length>=2 && section.every(s=>s?.trim())),message);
+      assert.ok(guide.links.length>0 && guide.links.every(([text,url])=>text && new URL(url).protocol==="https:"),message);
+      assert.equal(new Set(guide.tasks).size,3);
+      assert.doesNotMatch(JSON.stringify(guide),/undefined|full Scholyn guide is pending|\[object Object\]/i,message);
+      if(r.id==="subject-b-des-product-design"){
+        assert.match(JSON.stringify(guide),/bottle cap/);
+        assert.match(JSON.stringify(guide),/integrated master/);
+      }
+    }
+  }
+});

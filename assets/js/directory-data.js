@@ -1,6 +1,22 @@
 // The three supplementary indexes describe names and official routes only.
 // They never produce pages or override a published guide or its review date.
 window.scholynDirectoryData = (() => {
+  // Normalise both directory cards and the source URLs embedded in older editorial pages.
+  const moved = new Map([
+    ["https://www.nift.ac.in/admission","https://nift.ac.in/admissions"],
+    ["https://exams.nta.ac.in/AIAPGET/","https://exams.nta.nic.in/aiapget/"],
+    ["https://exams.nta.ac.in/CUET-PG/","https://exams.nta.nic.in/cuet-pg/"],
+    ["https://exams.nta.ac.in/GPAT/","https://natboard.edu.in/viewnbeexam?exam=gpat"],
+    ["https://exams.nta.ac.in/CMAT/","https://cmat.nta.nic.in/"],
+    ["https://www.icai.org/post/examinations","https://www.icai.org/category/examination-students"],
+    ["https://icmai.in/studentswebsite/exam.php","https://icmai.in/ClntStudents/Overview"],
+    ["https://www.ftii.ac.in/p/admission","https://ftii.ac.in/en/admission"],
+    ["https://sbi.co.in/web/careers/current-openings","https://sbi.bank.in/web/careers/Current-openings"]
+  ]);
+  function official(text) {
+    for(const [old,now] of moved) text=text.replaceAll(old,now);
+    return text;
+  }
   const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const term = value => slug(value).replaceAll("-","");
   const load = async file => {
@@ -20,13 +36,14 @@ window.scholynDirectoryData = (() => {
       entries.push({id:"subject-"+slug(title), degree,title,level:level(degree),fields,
         kind:source?"Subject overview":"Programme listing", summary,check,source,url});
     }
-    for (const [subject,page,summary,check] of msc.subjects) {
+    for (const [subject,page,summary,check,bulletin] of msc.subjects) {
       const fields=["Science"];
       if (/computer|informatic/i.test(subject)) fields.push("Computer Science & IT");
       if (/design|apparel/i.test(subject)) fields.push("Design");
       if (/nutrition|therapy/i.test(subject)) fields.push("Medicine & Health");
       if (/education/i.test(subject)) fields.push("Education");
       add("M.Sc.",subject,fields,summary,check,msc.label+" • PDF page "+page,msc.source+"#page="+page);
+      entries.at(-1).bulletin=bulletin;
     }
     for (const [degree,source,url,subjects] of options) {
       for (const [subject,summary] of Object.entries(subjects)) {
@@ -67,13 +84,17 @@ window.scholynDirectoryData = (() => {
     5321:"Allied Medicine"
   };
   function occupations({roles,families}) {
+    const used=new Set();
     return roles.map(([code,title,page])=>{
-      const family=families[code.slice(0,4)];
+      let id=(page?"update-":"nco-")+code.replace(".","-");
+      if(used.has(id)) id+="-"+slug(title);
+      used.add(id);
+      const family=({"8112":"Mineral and Stone Processing Plant Operators","8190":"Machine operation"})[code.slice(0,4)] || families[code.slice(0,4)];
       const fields=new Set([area[code.slice(0,4)]||area[code.slice(0,3)]||area[code.slice(0,2)]||"Vocational Skills"]);
       if (/\bdesign(?:er|ing)?\b/i.test(title)) fields.add("Design");
       if (/\bengineer(?:ing)?\b/i.test(title)) fields.add("Engineering");
       if (/\b(ai|data sci\w*|machine learning|artificial intelligence|data analyst)\b/i.test(title)) fields.add("Data Science & Artificial Intelligence");
-      return {id:(page?"update-":"nco-")+code.replace(".","-"),title,fields:[...fields],note:family,
+      return {id,title,fields:[...fields],note:family,
         keywords:code+" "+family,kind:"Occupation listing",code,source:"Directorate General of Employment • "+(page?"NCO addendum":"Occupation directory"),
         url:page?"https://dge.gov.in/sites/default/files/2026-12/Addendum_to_NCO-2015_0.pdf#page="+page:"https://dge.gov.in/nat"};
     });
@@ -85,6 +106,17 @@ window.scholynDirectoryData = (() => {
     })));
   }
   async function expand(type,base) {
+    if(type==="Exam") {
+      for(const entry of base) entry.url=official(entry.url);
+      for(const [old,current] of [["neet","neet-ug"],["civil-services-exam","upsc-cse"],
+        ["state-public-service-exams","state-psc"],["university-entrance-tests","university-entrance-exams"]]){
+        const i=base.findIndex(r=>r.id===old), target=base.find(r=>r.id===current);
+        if(i<0 || !target) continue;
+        const [r]=base.splice(i,1);
+        target.aliases=[...(target.aliases||[]),r.id];
+        target.keywords=[target.keywords,r.title,r.note].join(" ");
+      }
+    }
     const jobs=[];
     if(type==="Course") {
       const index=load("programme-index");
@@ -103,7 +135,26 @@ window.scholynDirectoryData = (() => {
         base.push({...row,supplement:true});
       }
     }
+    if(type==="Course"){
+      const topics=[
+        ["Computer Science & IT",/\bai\b|programming|networking|cloud|analytics|cyber|internet of things|big data|digital forensic|computing|datascience/i],
+        ["Commerce",/economics|insurance|investment|financial|goods and services tax/i],
+        ["Agriculture",/livestock|feed technology|animal husband|hydroponic|aquaculture|farm|floriculture|crop|vegetable/i],
+        ["Languages",/language|translation|linguistic/i],
+        ["Medicine & Health",/technician|rehabilitation|clinical|care technology|dietetic|ayurveda|naturopathy|transfusion|cardiology/i],
+        ["Engineering",/instrumentation|foundry|metallurg|boiler|surveying|forge technology|manufacturing|mining/i],
+        ["Science",/science|environment|climate|remote sensing|geography|geology|\bgis\b/i],
+        ["Law",/rights|insolvency|criminology/i],
+        ["Arts & Media",/drama|art appreciation|drawing|painting|advertis|folk art|audio production|calligraphy|screenplay|fine arts/i],
+        ["Humanities",/archae|museology|library|studies|ethics|epigraphy|counselling|public policy|governance/i]
+      ];
+      for(const row of base) if(row.kind==="Programme listing") {
+        const subject=row.title.slice(row.degree.length+1);
+        const more=topics.filter(([,re])=>re.test(subject)).map(([field])=>field);
+        if(more.length)row.fields=[...new Set([...row.fields,...more])].filter(f=>f!=="Other programmes");
+      }
+    }
     return result.some(r=>r.status==="rejected");
   }
-  return {expand};
+  return {expand,official};
 })();

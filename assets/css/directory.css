@@ -163,3 +163,47 @@ body.directory {
 #guide .dir-tag {margin-bottom:10px}
 .directory .dir-item h3 {overflow-wrap:anywhere}
 .directory #guide > .dir-pin {top:0;right:0;transform:none}
+
+/* Reading view keeps the evidence and student actions beside the guide. */
+.directory:not(.institutions) #guide {max-width:1050px;margin:25px auto 48px}
+#guide h1 {margin:12px 0 15px;line-height:1.1;letter-spacing:-.044em}
+.study-meta {display:flex;flex-wrap:wrap;gap:7px}
+.study-meta span {color:var(--accent);background:var(--wash);font-size:.84rem;font-weight:600;border-radius:7px;padding:4px 10px}
+.study-intro {display:flex;align-items:center;gap:24px;margin:14px 0 18px}
+#guide .study-intro p {margin:0;font-size:1.09rem;line-height:1.62;flex:1}
+.study-intro img {width:128px;height:82px;object-fit:contain}
+.study-grid {display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:26px;align-items:start}
+.study-controls {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#guide h2 {margin:0;font-size:1.25rem;letter-spacing:-.02em}
+.study-controls button {font-size:.88rem;color:var(--accent);padding:5px;flex:none}
+.study-controls button:hover {text-decoration:underline}
+#guide .study-text details {margin:7px 0 12px;padding-inline:20px}
+#guide .study-text details[open] {border-color:color-mix(in srgb,var(--accent) 30%,white);padding-bottom:10px}
+#guide .study-text summary {display:flex;gap:14px;align-items:center;justify-content:space-between;list-style:none;line-height:1.38;font-size:1.03rem}
+#guide summary::-webkit-details-marker {display:none}
+#guide .study-text summary::after {content:"+";font-size:1.45rem;line-height:1;color:var(--accent);font-weight:500}
+#guide .study-text details[open] summary::after {content:"−"}
+#guide .study-text details[open] summary {color:var(--accent)}
+#guide .study-text strong {margin-bottom:5px}
+.study-side {display:grid;gap:16px;min-width:0}
+.study-side section {padding:20px;border-radius:16px;border:1px solid var(--edge);background:white;min-width:0}
+#guide .study-side h2 {font-size:1.08rem;margin-bottom:7px}
+.study-side .study-sources {background:var(--wash);border-color:transparent}
+.study-side a,.study-side .dir-site {display:block;font-size:.9rem;font-weight:600;color:var(--accent);line-height:1.45;padding:8px 0;margin:0}
+.study-plan small {display:block;font-size:.82rem;color:var(--muted);margin:0 0 8px}
+.study-plan label {display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.94rem;min-height:44px;padding:10px 0}
+.study-plan label+label,.study-related a+a {border-top:1px solid var(--edge)}
+.study-plan input[type=checkbox] {appearance:auto;margin:2px 0;width:18px;height:18px;min-height:18px;flex:none;accent-color:var(--accent);cursor:pointer}
+.study-plan input:checked+span {color:var(--accent);text-decoration:line-through}
+@media(max-width:800px){
+  .study-grid {grid-template-columns:minmax(0,1fr);gap:10px}
+  .study-intro img {display:none}
+  #guide .study-intro p {font-size:1rem}
+  #guide .study-text details {padding-inline:15px}
+  #guide h1 {padding-right:0}
+  .directory:not(.institutions) #guide {margin-top:15px}
+  .study-meta span {font-size:.777rem}
+  .study-side {display:contents}
+  .study-sources {grid-row:1}
+  .study-side section {padding:16px}
+}

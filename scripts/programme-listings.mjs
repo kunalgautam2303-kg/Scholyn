@@ -108,4 +108,34 @@ export function writeProgrammes(guides) {
     listings.push([d,pretty(s),classify(s,d)]);
   }
   fs.writeFileSync("assets/programme-index.json",JSON.stringify({sourceCards,listings})+"\n");
+  writeProgrammeReferences(listings);
+}
+
+// Resolve only reviewed programme records. A matching title identifies a place to
+// check the prospectus, never a guarantee of current intake or accreditation.
+export function writeProgrammeReferences(listings) {
+  const ids = new Set(read("data/institutions/verification.json").verifications
+    .filter(v => v.dataset === "programs" && v.status === "verified" && v.sourceType === "institution_official")
+    .flatMap(v => v.recordIds));
+  const wanted = new Map(listings.map(([d,s]) => [key(d,s), d+" "+s]));
+  // Only include HTTPS websites reached in the 17 December 2026 link check.
+  const reachable=new Set(read("scripts/programme-websites.json"));
+  const refs = {};
+  for (const p of read("data/institutions/programs.json").programs) {
+    if (!ids.has(p.id) || !p.name) continue;
+    const [degree,subject] = split(p.name);
+    const title = degree && wanted.get(key(degree,subject));
+    if (!title || refs[title]) continue;
+    try {
+      const u = new URL(p.details?.sourceUrl);
+      if (u.protocol !== "https:" || !/\.(ac\.in|edu\.in|edu|gov\.in|nic\.in)$/i.test(u.hostname)
+        || u.username || u.password || u.search || /(?:login|register|payment|202[0-3])/i.test(u.pathname)) continue;
+      // Imported sources sometimes refer to another specialisation or a feedback form.
+      // Keep just the institution origin unless this is a general programme directory.
+      const destination = /^\/(?:programmes?|programs?|courses?|academics|admissions?|syllabus)\/?(?:\.(?:php|aspx|html))?$/i.test(u.pathname)
+        ? u.href : u.origin + "/";
+      if (reachable.has(destination)) refs[title]=destination;
+    } catch { /* Skip absent or malformed URLs. */ }
+  }
+  fs.writeFileSync("assets/programme-references.json",JSON.stringify(refs,null,2)+"\n");
 }

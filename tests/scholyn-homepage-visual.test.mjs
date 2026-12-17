@@ -344,6 +344,34 @@ try {
       }
     } finally { await page.close(); }
   });
+  await check('Detail views preserve filters and individual checklists on a phone',async()=>{
+    const page=await browser.newPage({viewport:{width:375,height:812}});
+    try{
+      for(const [type,query,title] of [['Course','product design','B.Des Product Design'],['Career','cloud solutions architect','Cloud Solutions Architect'],['Exam','TANCET','TANCET']]){
+        await page.goto(new URL('discover/?type='+type,BASE).href);
+        await page.locator('.dir-item').first().waitFor();
+        await page.fill('#query',query);
+        await page.getByRole('link',{name:title,exact:true}).click();
+        await page.locator('#guide details').first().waitFor();
+        assert.equal(await page.innerText('#guide h1'),title);
+        assert.ok(await page.locator('#guide details').count()>=5);
+        assert.ok(await page.locator('#guide .study-sources a').count());
+        await page.locator('#guide .study-controls button').click();
+        assert.equal(await page.locator('#guide details:not([open])').count(),0);
+        await page.locator('.study-plan input').first().check();
+        await page.reload();
+        await page.locator('.study-plan input').first().waitFor();
+        assert.ok(await page.locator('.study-plan input').first().isChecked());
+        for(const href of await page.locator('.study-related a').evaluateAll(items=>items.map(a=>a.href))){
+          assert.equal(new URL(href).searchParams.get('type'),type);
+        }
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await page.locator('#guide .dir-back').first().click();
+        await page.locator('.dir-item').first().waitFor();
+        assert.equal(await page.inputValue('#query'),query);
+      }
+    }finally{await page.close();}
+  });
   await check('Institution filters, skill discovery, saved activities and course comparison',async()=>{
     const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
     try {

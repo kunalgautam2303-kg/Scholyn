@@ -98,7 +98,7 @@
       $("saved-count").textContent = saved.size;
       $("dir-alert").textContent = row.title + (saved.has(row.id) ? " added." : " removed.") +
         (storageFailed ? " Saving is limited to this page." : "");
-      if (savedOnly) {
+      if (savedOnly && $("guide").hidden) {
         render();
         ($("list").querySelector("button") || $("saved")).focus();
       }
@@ -173,30 +173,6 @@
     else filters.set("field",row.fields[0]);
     return link("Explore more in "+(filters.get("degree") || row.fields[0])+" →","?"+filters,"dir-back");
   }
-  function openSupplement(row,guide) {
-    guide.append(el("small",row.kind,"dir-tag"),el("p",[...row.fields,row.level].filter(Boolean).join(" · ")));
-    const box=el("details");
-    box.open=true;
-    if (type==="Course") {
-      if (row.summary) {
-        box.append(el("summary",row.extra?"What the source says":"What you could study"),el("p",row.summary));
-        if (row.extra) box.append(el("p",row.extra));
-        box.append(el("strong","What to check"),el("p",row.check));
-      } else {
-        box.append(el("summary","About this listing"),
-          el("p","This programme name appears in institution records. A full Scholyn guide is pending."),
-          el("p","Check the exact degree title, required subjects and current intake in the institution’s latest prospectus."));
-      }
-    } else if (type==="Career") {
-      box.append(el("summary","Occupation family"),el("p",row.note),el("strong","National Classification of Occupations"),
-        el("p","NCO "+row.code+" · Use this code to find the role in the official classification."));
-    } else {
-      box.append(el("summary","Exam route"),el("p",row.note),el("strong","Before applying"),
-        el("p","Select "+row.title+" on the authority’s website. Check the latest notice for eligible qualifications, application dates and participating institutions."));
-    }
-    if (row.url) box.append(external(row.source,row.url));
-    guide.append(box,related(row));
-  }
   function card(row) {
     const item = el("article","","dir-item");
     const details = el("div","","dir-info");
@@ -210,7 +186,9 @@
       if (row.url) details.append(external(row.campus && !row.direct ? "Official campus list" : "Official website",row.url));
       else details.append(external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
     } else {
-      title.append(link(row.title,"?"+route,"dir-open"));
+      const open=link(row.title,"?"+route,"dir-open");
+      open.setAttribute("aria-label",row.title);
+      title.append(open);
       if (row.supplement) details.append(el("small",row.kind,"dir-format"));
       if (type === "Career") {
         item.append(el("small",row.fields.join(" · "),"dir-tag"));
@@ -243,7 +221,7 @@
     const matches = rows.filter(r =>
       (!savedOnly || saved.has(r.id)) &&
       selected.every(([key,control]) => filterValues(r,key).includes(control.value)) &&
-      (degreeQuery ? degreeQuery===r.degree : fieldQuery ? r.fields.includes(fieldQuery) : words.every(word => r.terms.includes(word)))
+      (degreeQuery ? degreeQuery===r.degree : fieldQuery ? r.fields.includes(fieldQuery) : words.every(word => r.terms.includes(word)) || (text.length>=3 && r.name.replaceAll(" ","").includes(text.replaceAll(" ",""))))
     );
     const rank = r => r.name===text ? 0 : r.name.startsWith(text) ? 1 : r.name.includes(text) ? 2 : 3;
     if (type==="Course") {
@@ -282,48 +260,181 @@
       group.append(card(row));
     }
   }
-  async function openGuide(row) {
-    const guide = $("guide");
-    $("browse").hidden = true;
-    guide.hidden = false;
-    guide.append(link("← Back to "+spec.label,"?"+state(),"dir-back"),el("h1",row.title),saveControl(row));
-    document.title = row.title+" | Scholyn";
-    if (row.supplement) return openSupplement(row,guide);
-    if (row.url) guide.append(external(row.campus && !row.direct ? "Official campus list" : "Official website",row.url));
-    if (isCampus) {
-      guide.append(el("p",[row.city,row.state].filter(Boolean).join(" · ")));
-      if (!row.url) guide.append(external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
-      return;
+  async function readingData(row) {
+    const json=async file=>{
+      const res=await fetch("../assets/"+file+".json");
+      if(!res.ok) throw Error(file);
+      return res.json();
+    };
+    if(type==="Course"){
+      const [mod,refs,subjects]=await Promise.all([import("./course-guide.js"),json("programme-references"),json("study-activities")]);
+      return mod.courseGuide(row,refs,subjects);
     }
+    if(type==="Career"){
+      const [mod,pages,activities]=await Promise.all([import("./career-guide.js"),json("nco-pages"),json("work-activities")]);
+      return mod.careerGuide(row,pages,activities);
+    }
+    return (await import("./exam-guide.js")).examGuide(row);
+  }
+
+  function actionPlan(row, tasks) {
+    const panel=el("section","","study-plan");
+    const count=el("small");
+    panel.append(el("h2",type==="Exam"?"Application checklist":"Your next steps"),count);
+    const key="scholyn.plan."+spec.key+"."+row.id+".v1";
+    let done=[];
+    try {
+      const stored=JSON.parse(localStorage.getItem(key));
+      if(Array.isArray(stored)) done=tasks.filter(t=>stored.includes(t));
+    } catch { storageFailed=true; }
+    function progress(){
+      count.textContent=done.length+" of "+tasks.length+" complete · "+(storageFailed?"This page only":"Saved on this device");
+    }
+    progress();
+    for(const task of tasks){
+      const label=el("label");
+      const input=Object.assign(el("input"),{type:"checkbox",checked:done.includes(task)});
+      input.onchange=()=>{
+        done=input.checked ? [...done,task] : done.filter(t=>t!==task);
+        try { localStorage.setItem(key,JSON.stringify(done)); } catch {storageFailed=true;}
+        progress();
+      };
+      label.append(input,el("span",task));
+      panel.append(label);
+    }
+    return panel;
+  }
+
+  function alternatives(row) {
+    const box=el("section","","study-related");
+    const relevant=rows.filter(r=>r!==row && (row.degree && row.degree===r.degree || r.fields.some(f=>row.fields.includes(f))));
+    const score=r=>(row.degree && row.degree===r.degree?6:0)+(row.note && row.note===r.note?6:0)+
+      (row.level && r.level===row.level?1:0)+r.fields.filter(f=>row.fields.includes(f)).length*2+
+      r.name.split(" ").filter(w=>w.length>3 && row.name.split(" ").includes(w)).length;
+    const top=relevant.map(r=>[r,score(r)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    if(top.length){
+      box.append(el("h2","Similar "+spec.label.toLowerCase()));
+      for(const [r] of top){
+        const route=state();
+        route.set("read",folder+"/"+r.id+"/");
+        box.append(link(r.title+" →","?"+route));
+      }
+    }
+    box.append(related(row));
+    return box;
+  }
+
+  function displayGuide(row,guide,{lead,sections,links,tasks,reviewed}) {
+    const intro=el("div","","study-intro");
+    const art=el("img");
+    art.src=$("dir-art").src;
+    art.alt="";
+    intro.append(el("p",lead),art);
+    const stamps=el("div","","study-meta");
+    for(const fact of [row.degree,row.level,...row.fields,row.code && "NCO "+row.code,reviewed && "Reviewed "+reviewed,row.kind].filter(Boolean)){
+      stamps.append(el("span",fact));
+    }
+    const grid=el("div","","study-grid"), body=el("div","","study-text"), side=el("aside","","study-side");
+    side.setAttribute("aria-label","Resources and next steps");
+    const boxes=[];
+    const controls=el("div","","study-controls");
+    const expand=el("button","Expand all");
+    controls.append(el("h2",({Career:"Working in this field",Course:"Study guide",Exam:"Exam guide"})[type]),expand);
+    body.append(controls);
+    for(const [heading,...paragraphs] of sections){
+      const box=el("details");
+      box.open=boxes.length===0;
+      box.append(el("summary",heading));
+      for(const text of paragraphs) box.append(typeof text==="string"?el("p",text):text);
+      body.append(box);
+      boxes.push(box);
+    }
+    const toggle=()=>{expand.textContent=boxes.every(b=>b.open)?"Collapse all":"Expand all";};
+    for(const box of boxes) box.ontoggle=toggle;
+    expand.onclick=()=>{
+      const open=!boxes.every(b=>b.open);
+      for(const box of boxes)box.open=open;
+      toggle();
+    };
+    const sources=el("section","","study-sources");
+    sources.append(el("h2",type==="Exam"?"Official notices":"Sources and checks"));
+    for(const [name,url] of links)sources.append(external(name,url));
+    if(links.length)side.append(sources);
+    side.append(actionPlan(row,tasks),alternatives(row));
+    grid.append(body,side);
+    guide.append(stamps,intro,grid);
+  }
+
+  async function editorial(row) {
     const response = await fetch("../"+folder+"/"+row.id+"/");
     if (!response.ok) throw Error();
     const doc = new DOMParser().parseFromString(await response.text(),"text/html");
-    const main = doc.querySelector("main");
-    if (!main) throw Error();
-    // Use only the guide's own editorial sections, without imported navigation, scripts or recommendations.
-    for (const section of main.querySelectorAll("section")) {
-      const heading = section.querySelector("h2");
-      if (!heading || heading.closest("section")!==section ||
-          /related guidance|save your next steps|which government\/public institutions/i.test(heading.textContent)) continue;
-      const box = el("details");
-      box.append(el("summary",heading.textContent.trim()));
-      for (const node of section.querySelectorAll("h3,p,li,summary,tr,a[href]")) {
-        if (node.closest("nav,form,aside") || node.querySelector("p,ul,ol")) continue;
-        const text = node.textContent.trim().replace(/\s+/g," ");
-        if (!text) continue;
-        if (node.matches("a")) {
-          if (/^https:\/\//i.test(node.getAttribute("href"))) box.append(external(text,node.getAttribute("href")));
-        } else if (!node.querySelector("a[href]") || node.textContent.trim()!==node.querySelector("a[href]").textContent.trim()) {
-          box.append(el(node.matches("summary,h3") ? "strong" : "p",
-            node.matches("tr") ? [...node.cells].map(c=>c.textContent).join(" · ") : text));
+    const main=doc.querySelector("main");
+    if(!main)throw Error();
+    const sections=[], links=new Map();
+    if(row.url)links.set(row.url,"Official website");
+    const normalise=value=>type==="Exam" ? (window.scholynDirectoryData?.official(value) || value) : value;
+    const scope=main.querySelector(".course-evidence-scope")?.textContent.trim();
+    let lead="";
+    // Only reconstruct text and safe external links. Never inject fetched markup.
+    for(const section of main.querySelectorAll("section")){
+      const heading=section.querySelector("h2");
+      if(!heading || heading.closest("section")!==section ||
+        /related guidance|save your next steps|which government\/public institutions/i.test(heading.textContent))continue;
+      const values=[];
+      for(const node of section.querySelectorAll("h3,p,li,summary,tr,a[href]")){
+        if(node.closest("nav,form,aside,section")!==section || node.querySelector("p,ul,ol")) continue;
+        const text=normalise(node.textContent.trim().replace(/\s+/g," "));
+        if(!text)continue;
+        if(node.matches("a")){
+          const url=normalise(node.getAttribute("href"));
+          if(/^https:\/\//i.test(url)){
+            if(!links.has(url))links.set(url,text);
+            values.push(external(text,url));
+          }
+        } else if(!node.querySelector("a[href]") || node.textContent.trim()!==node.querySelector("a[href]").textContent.trim()){
+          if(!lead && node.matches("p") && text.length>45){lead=text;continue;}
+          values.push(el(node.matches("summary,h3")?"strong":"p",node.matches("tr")?[...node.cells].map(c=>c.textContent).join(" · "):text));
         }
       }
-      if (box.childElementCount>1) {
-        box.open = !guide.querySelector("details");
-        guide.append(box);
-      }
+      if(values.length)sections.push([heading.textContent.trim(),...values]);
     }
-    if (!guide.querySelector("details")) throw Error();
+    if(!sections.length)throw Error();
+    if(scope)sections.splice(1,0,["Which programme this guide covers",scope]);
+    const tasks={
+      Course:["Check the qualification and entry route","Compare modules, practical work and duration","Confirm the full cost and award recognition"],
+      Career:["Identify two daily responsibilities","Check the training route and entry requirements","Ask a practitioner about work and progression"],
+      Exam:["Read the latest notice and check eligibility","Record application, payment and exam dates","Practise a timed paper and review mistakes"]
+    }[type];
+    return {lead:lead || row.note || row.title,sections,links:[...links].slice(0,2).map(([url,name])=>[name,url]),tasks,
+      reviewed:main.querySelector("header time")?.dateTime};
+  }
+
+  async function openGuide(row) {
+    const guide=$("guide");
+    $("browse").hidden=true;
+    guide.hidden=false;
+    guide.append(link("← Back to "+spec.label,"?"+state(),"dir-back"),el("h1",row.title),saveControl(row));
+    document.title=row.title+" | Scholyn";
+    if(isCampus){
+      guide.append(el("p",[row.city,row.state].filter(Boolean).join(" · ")));
+      guide.append(row.url ? external(row.campus && !row.direct ? "Official campus list":"Official website",row.url) :
+        external("Check AISHE directory","https://dashboard.aishe.gov.in/hedirectory/"));
+      return;
+    }
+    const pending=el("p","Loading guide…");
+    pending.setAttribute("role","status");
+    guide.append(pending);
+    try {
+      const data=await (row.supplement?readingData(row):editorial(row));
+      displayGuide(row,guide,data);
+    } catch {
+      const notice=el("p","Guide unavailable. Check your connection and ");
+      notice.append(link("try again",location.href,"dir-back"));
+      notice.setAttribute("role","alert");
+      guide.append(notice);
+      if(row.url)guide.append(external(row.source||"Official website",row.url));
+    } finally {pending.remove();}
   }
   try {
     const response = await fetch("../assets/directory-"+spec.key+".json");
@@ -341,12 +452,14 @@
     rows.sort((a,b)=>Number(!!a.supplement)-Number(!!b.supplement) || collator.compare(a.title,b.title));
     for (const row of rows) {
       row.name = clean(row.title);
-      row.terms = clean([row.title,row.keywords,...row.fields,row.degree,row.level,row.note && type==="Exam" ? row.note : "",
+      row.terms = clean([row.title,row.keywords,...row.fields,row.degree,row.level,row.note,...(row.stages || []),
         row.city,row.state,row.kind].filter(Boolean).join(" "));
     }
     try {
-      for (const id of JSON.parse(localStorage.getItem(storageKey)||"[]"))
-        if (rows.some(row=>row.id===id)) saved.add(id);
+      for(const id of JSON.parse(localStorage.getItem(storageKey)||"[]")){
+        const hit=rows.find(r=>r.id===id || r.aliases?.includes(id));
+        if(hit)saved.add(hit.id);
+      }
     } catch { storageFailed = true; }
     $("saved-count").textContent = saved.size;
     limit = Math.min(Math.max(12,Math.floor(Number(params.get("show")) || 12)),Math.max(12,rows.length));
