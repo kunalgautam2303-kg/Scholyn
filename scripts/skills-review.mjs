@@ -30,12 +30,22 @@ export function pendingReviews(library, registry, today) {
         reason:!due ? "unverified_link" : due <= today ? "review_due" : "missing_fields"});
     }
   }
+  const profileHosts = new Set(["cg.rajasthan.gov.in", "istart.rajasthan.gov.in",
+    "www.niti.gov.in", "design.iith.ac.in", "www.idc.iitb.ac.in"]);
+  const current = date => date <= today && Date.parse(today) - Date.parse(date) < 365 * 86400000;
   for (const role of Object.values(library.occupations || {})) {
     const occupation=role.kind==="occupation" && /^\d{4}\.\d{4}$/.test(role.code);
     const family=role.kind==="family" && /^\d{4}$/.test(role.code) && role.scope?.trim();
     if (!(occupation || family) || !role.name || !Number.isFinite(Date.parse(role.checked)) ||
         !/^https:\/\/(www\.)?dge\.gov\.in\/.+\.pdf#page=\d+$/.test(role.url))
       throw Error("Invalid NCO reference for "+role.name);
+    if (role.profile) {
+      const {url, label, checked} = role.profile;
+      const link = new URL(url);
+      if (!family || !label?.trim() || !Number.isFinite(Date.parse(checked)) ||
+          link.protocol !== "https:" || link.username || link.password || link.port ||
+          !profileHosts.has(link.hostname)) throw Error("Invalid role source for " + role.name);
+    }
   }
   for (const s of library.skills) {
     const ref=s.qualification;
@@ -48,10 +58,13 @@ export function pendingReviews(library, registry, today) {
     // A related module is not a licence or an occupational classification.
     for (const career of s.careers) {
       const role=library.occupations?.[career];
-      if(role && role.checked<=today && Date.parse(today)-Date.parse(role.checked)<365*86400000) {
-        // Keep a family-level reference distinct from a specific occupation.
-        if(role.kind==="family") queue.push({skill:s.id,career,reason:"family_reference",
-          status:"related_family",family:role.code,nco:null,sourceUrl:role.url,checked:role.checked});
+      if(role && current(role.checked)) {
+        // A role profile can document the work without assigning a specific NCO code.
+        if (role.kind === "family" && !current(role.profile?.checked)) {
+          queue.push({skill:s.id, career, reason:"family_reference", status:"related_family",
+            family:role.code, nco:null, sourceUrl:role.profile?.url || role.url,
+            checked:role.profile?.checked || role.checked});
+        }
         continue;
       }
       const related=ref && ref.validUntil>=today && ref.career===career;

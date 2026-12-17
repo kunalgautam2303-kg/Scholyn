@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const sourceFile = 'data/archive/institution-batches/institution-overrides-institutes-batch-25.json';
-const auditFile = 'data/national-official-page-enrichment-pack-4-audit.json';
+const auditFile = 'tests/fixtures/history/national-official-page-enrichment-pack-4-audit.json';
 const expectedId = 'bml-munjal-university';
 const expectedHost = 'bmu.edu.in';
 
@@ -54,7 +52,7 @@ test('pack 4 omits volatile claims and numeric fee values', async () => {
   }
 });
 
-test('pack 4 audit preserves publication boundaries and source exceptions', { skip: __skipIfMissing('data/national-official-page-enrichment-pack-4-audit.json') }, async () => {
+test('pack 4 audit preserves publication boundaries and source exceptions', async () => {
   const audit = await readJson(auditFile);
   assert.equal(audit.recordCount, 1);
   assert.deepEqual(audit.institutions, [expectedId]);

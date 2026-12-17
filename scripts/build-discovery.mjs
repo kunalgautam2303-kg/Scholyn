@@ -9,8 +9,10 @@ import { buildPublicSearchIndex } from "./scholyn-seo/public-search-index.mjs";
 const records = await loadCollections();
 const approved = {};
 const dates = new Map();
-const research = new Map(JSON.parse(fs.readFileSync("assets/course-sources.json","utf8")).reviews.map(r=>[r.courseId, r]));
-const queue = ["Course ID,Review due,Owner,Action"];
+const researchData = JSON.parse(fs.readFileSync("assets/course-sources.json", "utf8"));
+const research = new Map(researchData.reviews.map(r => [r.courseId, r]));
+const csv = value => /[,"\n\r]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+const queue = ["Course ID,Review due,Owner,Action,Programme evidence,Source date,Review link"];
 const rows = [];
 for (const type of ["careers", "courses", "exams", "universities"]) {
   const sitemap = fs.readFileSync("sitemap-" + type + ".xml", "utf8");
@@ -30,8 +32,11 @@ for (const type of ["careers", "courses", "exams", "universities"]) {
             slug,
             record.nextReviewAt,
             "Content lead",
-            /[,"\n\r]/.test(action) ? '"' + action.replaceAll('"', '""') + '"' : action,
-          ].join(","),
+            action,
+            review?.evidence.url || "",
+            review ? review.evidence.checked || researchData.checked : "",
+            review ? "https://kunalgautam2303-kg.github.io/Scholyn/course-sources/?q=" + encodeURIComponent(slug) : "",
+          ].map(csv).join(","),
         );
       }
       return false;

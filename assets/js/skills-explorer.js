@@ -214,13 +214,18 @@
     if(roles.length) {
       const codes=el("details","","occupation-codes");
       codes.append(el("summary","Indian occupation codes"));
-      codes.append(el("p","Find related work in India’s National Classification of Occupations (2015). A family groups several jobs. These comparisons do not establish eligibility or an exact job classification."));
+      codes.append(el("p","India’s National Classification of Occupations (2015) lists examples of related work. A four-digit code covers a family of jobs. The examples show shared tasks and do not establish an exact classification or eligibility."));
       for(const id of roles){
         const role=occupations[id];
         const row=el("div");
         row.append(el("strong",career(id)));
         if(role.scope) row.append(el("p",role.scope+"."));
         const label=role.kind==="family"?"Related family":"Related occupation";
+        if (role.profile) {
+          const source = el("p");
+          source.append(link(role.profile.label + " ↗", role.profile.url));
+          row.append(source);
+        }
         row.append(link(label+" "+role.code+" · "+role.name+" ↗",role.url));
         codes.append(row);
       }

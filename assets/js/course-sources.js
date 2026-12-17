@@ -10,9 +10,14 @@
     const response = await fetch("../assets/course-sources.json");
     if (!response.ok) throw Error();
     const { checked, authorities, reviews } = await response.json();
-    const checkedOn = new Date(checked).toLocaleDateString("en-IN", {
+    const dateLabel = date => new Date(date).toLocaleDateString("en-IN", {
       day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
     });
+    const hasRechecks = reviews.some(row => row.evidence.access === "recheck");
+    const firstCheck = dateLabel(checked);
+    const lastCheck = dateLabel(reviews.reduce((latest, row) =>
+      row.evidence.checked > latest ? row.evidence.checked : latest, checked));
+    const dates = firstCheck === lastCheck ? firstCheck : firstCheck + " to " + lastCheck;
     const params = new URLSearchParams(location.search);
     search.value = (params.get("q") || "").slice(0, 100);
     topic.value = params.get("topic") || "";
@@ -42,10 +47,17 @@
           card.append(make("p", "Our automated check could not open " + label +
             ". If the link fails, request the document from the institution."));
         }
+        const direct = make("a", "Link to this programme");
+        direct.href = "?" + new URLSearchParams({q:row.courseId});
+        card.append(direct);
         list.append(card);
       }
       const count = list.childElementCount;
-      summary.textContent = count ? count+" of "+reviews.length+" programmes · Sources checked "+checkedOn :
+      if (!hasRechecks && topic.value === "recheck") {
+        summary.textContent = "No programme links are flagged for rechecking. Clear filters to see all programmes.";
+        return;
+      }
+      summary.textContent = count ? count+" of "+reviews.length+" programmes · Sources checked "+dates :
         "No matching sources. Try a shorter course name or clear the filters.";
     }
     function update() {

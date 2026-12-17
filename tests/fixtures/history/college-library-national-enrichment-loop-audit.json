@@ -1,0 +1,180 @@
+{
+  "status": "nationwide-evidence-safe-baseline-complete-deep-official-source-enrichment-continuing",
+  "reviewedAt": "2026-07-30",
+  "registryIdentities": 71841,
+  "curatedInstitutions": 1558,
+  "currentSourceRecords": 1654,
+  "publicInstitutions": 1417,
+  "internalOnlyInstitutions": 141,
+  "duplicateSourceIdsMerged": 96,
+  "officialPageEnrichmentRecords": 44,
+  "websiteStatusGenerator": "scripts/build-aishe-official-website-status.mjs",
+  "websiteStatusValidator": "scripts/validate-aishe-official-website-status.mjs",
+  "generatedWebsiteIndex": "data/staging/institutions/official-website-status-index.json",
+  "generatedWebsiteSummary": "data/staging/institutions/official-website-verification-summary.json",
+  "websiteStatusCounts": {
+    "safeCandidates": 61302,
+    "singleHostCandidates": 47426,
+    "sharedHostCandidates": 13876,
+    "missingWebsite": 9486,
+    "blockedOrInvalid": 1053,
+    "blockedAuthority": 24,
+    "blockedAggregator": 8,
+    "blockedSocial": 27,
+    "blockedPlatform": 588,
+    "invalidUrl": 406
+  },
+  "courseCandidateCounts": {
+    "approvedPublicCourses": 0,
+    "internalCandidates": 245,
+    "rejectedLabels": 232,
+    "priorityP0": 3,
+    "priorityP1": 10,
+    "priorityP2": 29,
+    "priorityP3": 203,
+    "namedCourseCandidates": 195,
+    "degreeFamilyCandidates": 41,
+    "combinedDegreeFamilyCandidates": 9,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "currentEnrichmentPack": "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json",
+  "currentEnrichmentAudit": "data/medical-official-source-enrichment-pack-3-audit.json",
+  "completedNationalPacks": [
+    "data/national-official-page-enrichment-pack-1-audit.json",
+    "data/national-official-page-enrichment-pack-2-audit.json",
+    "data/national-official-page-enrichment-pack-3-audit.json",
+    "data/national-official-page-enrichment-pack-4-audit.json",
+    "data/national-official-page-enrichment-pack-5-audit.json",
+    "data/national-official-page-enrichment-pack-6-audit.json",
+    "data/national-official-page-enrichment-pack-7-audit.json",
+    "data/national-official-page-enrichment-pack-8-audit.json",
+    "data/national-official-page-enrichment-pack-9-audit.json",
+    "data/national-official-page-enrichment-pack-10-audit.json",
+    "data/national-official-page-enrichment-pack-11-audit.json",
+    "data/national-official-page-enrichment-pack-12-audit.json",
+    "data/national-official-page-enrichment-pack-13-audit.json",
+    "data/national-official-page-enrichment-pack-14-audit.json",
+    "data/national-official-page-enrichment-pack-15-audit.json",
+    "data/national-official-page-enrichment-pack-16-audit.json",
+    "data/national-official-page-enrichment-pack-17-audit.json",
+    "data/national-official-page-enrichment-pack-18-audit.json",
+    "data/national-official-page-enrichment-pack-19-audit.json",
+    "data/national-official-page-enrichment-pack-20-audit.json",
+    "data/national-official-page-enrichment-pack-21-audit.json",
+    "data/national-official-page-enrichment-pack-22-audit.json",
+    "data/national-official-page-enrichment-pack-23-audit.json",
+    "data/national-official-page-enrichment-pack-24-audit.json",
+    "data/national-official-page-enrichment-pack-25-audit.json"
+  ],
+  "executionOrder": [
+    "Validate registry and existing release gates",
+    "Generate one website status for every AISHE identity",
+    "Generate and validate one nationwide evidence-safe enrichment ledger row for every AISHE identity",
+    "Prioritise exact AISHE matches and high-value missing-field records",
+    "Verify institution ownership from institution-owned pages",
+    "Collect programme, admission, fee-source, scholarship, accreditation, facility and contact evidence",
+    "Omit unsupported volatile claims",
+    "Merge reviewed records through canonical institution override batches",
+    "Regenerate institution master, coverage, enrichment queue, website status, course candidates, public pages and sitemaps",
+    "Synchronize README, roadmap, context, changelog, audits, counts and backlog",
+    "Run duplicate identity, generated-output, SEO, crawl, JavaScript, site and automated-test gates",
+    "Merge only after the final head is green"
+  ],
+  "websiteStatusPolicy": {
+    "singleHostCandidateIsVerified": false,
+    "sharedHostCandidateIsVerified": false,
+    "authorityLinkIsInstitutionWebsite": false,
+    "aggregatorLinkIsEvidence": false,
+    "socialLinkIsEvidence": false,
+    "hostedPlatformLinkIsEvidence": false,
+    "missingWebsiteCreatesPage": false
+  },
+  "publicationBoundary": {
+    "registryOnlyEntityPages": 0,
+    "registryOnlySitemapEntries": 0,
+    "automaticProgrammeClaims": false,
+    "automaticRecognitionClaims": false,
+    "automaticFeeClaims": false,
+    "automaticOutcomeClaims": false,
+    "internalCourseCandidatePublication": false,
+    "phase1IdentityProfiles": 71841,
+    "nationwideBaselineLedgerRows": 71841,
+    "uiDesignChanged": false
+  },
+  "sourceExceptions": [
+    {
+      "institution": "ADA's Minerva College of Architecture",
+      "status": "deferred",
+      "reason": "The Council of Architecture-listed official website was unavailable during review; no third-party claim source was substituted."
+    },
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website timed out; no aggregator or secondary source was substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "A complete retrievable institution-owned evidence package was unavailable; no secondary source was substituted."
+    },
+    {
+      "institution": "Cooch Behar Panchanan Barma University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship source was not located; no inferred or secondary claim was substituted."
+    },
+    {
+      "institution": "Dr. Rajendra Prasad National Law University",
+      "status": "deferred",
+      "reason": "A current dedicated scholarship or student-aid source was not located; no inferred or secondary claim was substituted."
+    },
+    {
+      "institution": "Dr. YSR Architecture and Fine Arts University",
+      "status": "deferred",
+      "reason": "A complete current institution-owned evidence package was not retrievable; no aggregator was substituted."
+    },
+    {
+      "institution": "Gati Shakti Vishwavidyalaya",
+      "status": "volatile-claims-excluded",
+      "reason": "Placement and outcome claims were excluded from the durable record."
+    },
+    {
+      "institution": "LNCT University",
+      "status": "volatile-claims-excluded",
+      "reason": "Ranking, placement, offer and salary claims were excluded from the durable record."
+    }
+  ],
+  "nextActiveBatch": "Continue the deterministic official-source queue after Adesh Institute of Medical Sciences and Research; retry ADA's Minerva College of Architecture only when its institution-owned website is retrievable.",
+  "nationalEnrichmentBaseline": {
+    "status": "complete",
+    "identities": 71841,
+    "permanentProfiles": 71841,
+    "websiteReviewStates": 71841,
+    "sourceTraces": 71841,
+    "nextActions": 71841,
+    "reviewShardSize": 500,
+    "reviewShardCount": 144,
+    "policy": "data/national-institution-enrichment-policy.json",
+    "generator": "scripts/build-national-institution-enrichment-index.mjs",
+    "validator": "scripts/validate-national-institution-enrichment-index.mjs",
+    "generatedIndex": "data/generated/institutions/national-enrichment-index.json",
+    "generatedSummary": "data/generated/institutions/national-enrichment-summary.json",
+    "uiDesignChanged": false,
+    "generatedCounts": {
+      "baselineEnrichedIdentities": 71841,
+      "deepOfficialSourceEnriched": 33,
+      "pendingDeepOfficialSourceReview": 71808,
+      "curatedMatches": 441,
+      "exactAisheCodeMatches": 4,
+      "exactNormalizedNameStateMatches": 437,
+      "evidenceTiers": {
+        "officialSourceEnriched": 32,
+        "curatedReviewed": 35,
+        "curatedSourceLimited": 374,
+        "singleHostCandidatePending": 47090,
+        "sharedHostCandidatePending": 13784,
+        "registryIdentityOnly": 10526
+      }
+    }
+  }
+}

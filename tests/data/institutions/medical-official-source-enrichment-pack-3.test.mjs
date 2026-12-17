@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const institutionId = "adesh-institute-of-medical-sciences-and-research-bathinda";
 const sourceFile = "data/archive/institution-batches/institution-overrides-medical-colleges-batch-16.json";
-const auditFile = "data/medical-official-source-enrichment-pack-3-audit.json";
+const auditFile = "tests/fixtures/history/medical-official-source-enrichment-pack-3-audit.json";
 const officialHosts = new Set([
   "aimsr.adeshuniversity.ac.in",
   "adeshuniversity.ac.in",
@@ -42,7 +40,7 @@ test("medical enrichment pack 3 uses institution-owned claim sources", async () 
   assert.ok(record?.regulatorSources?.every(source => authorityHosts.has(host(source.url))));
 });
 
-test("medical enrichment pack 3 preserves unsupported-claim boundaries", { skip: __skipIfMissing('data/college-library-national-enrichment-loop-audit.json', 'data/medical-official-source-enrichment-pack-3-audit.json') }, async () => {
+test("medical enrichment pack 3 preserves unsupported-claim boundaries", async () => {
   const audit = await readJson(auditFile);
   const text = await fs.readFile(sourceFile, "utf8");
 
@@ -101,8 +99,8 @@ test("medical enrichment pack 3 is promoted into supported canonical domains", a
   }
 });
 
-test("deterministic queue defers an inaccessible official site without substituting third-party claims", { skip: __skipIfMissing('data/college-library-national-enrichment-loop-audit.json', 'data/medical-official-source-enrichment-pack-3-audit.json') }, async () => {
-  const audit = await readJson("data/college-library-national-enrichment-loop-audit.json");
+test("deterministic queue defers an inaccessible official site without substituting third-party claims", async () => {
+  const audit = await readJson("tests/fixtures/history/college-library-national-enrichment-loop-audit.json");
   const deferred = audit.sourceExceptions?.find(item => item.institution === "ADA's Minerva College of Architecture");
 
   assert.equal(deferred?.status, "deferred");

@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.map(String).join(', ')} is gitignored and not present in this checkout` : false; };
 
 const batchUrl = new URL('../data/archive/institution-batches/institution-overrides-institutes-batch-48.json', import.meta.url);
-const auditUrl = new URL('../data/national-official-page-enrichment-pack-27-audit.json', import.meta.url);
+const auditUrl = new URL('../tests/fixtures/history/national-official-page-enrichment-pack-27-audit.json', import.meta.url);
 
 test('national official-page enrichment pack 27 is evidence-safe', async () => {
   const batch = JSON.parse(await fs.readFile(batchUrl, 'utf8'));
@@ -35,7 +33,7 @@ test('national official-page enrichment pack 27 is evidence-safe', async () => {
   }
 });
 
-test('national official-page enrichment pack 27 is evidence-safe (historical audit)', { skip: __skipIfMissing(auditUrl) }, async () => {
+test('national official-page enrichment pack 27 is evidence-safe (historical audit)', async () => {
   const audit = JSON.parse(await fs.readFile(auditUrl, 'utf8'));
   assert.equal(audit.pack, 27);
   assert.equal(audit.institutionCount, 3);

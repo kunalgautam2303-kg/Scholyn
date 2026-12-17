@@ -1,0 +1,97 @@
+{
+  "status": "official-source-enriched-source-limited",
+  "reviewedAt": "2026-07-10",
+  "nextReviewAt": "2027-01-10",
+  "sourceFile": "data/archive/institution-batches/institution-overrides-institutes-batch-20.json",
+  "recordCount": 4,
+  "institutions": [
+    "aiims-bhopal",
+    "aiims-jodhpur",
+    "aiims-patna",
+    "aiims-rishikesh"
+  ],
+  "sources": [
+    {
+      "authority": "All India Institute of Medical Sciences Bhopal",
+      "role": "official institute, courses, admission and contact pages",
+      "urls": [
+        "https://aiimsbhopal.edu.in/",
+        "https://aiimsbhopal.edu.in/index_controller/index/courses",
+        "https://erp.aiimsbhopal.edu.in/login",
+        "https://aiimsbhopal.edu.in/index_controller/index/contact"
+      ]
+    },
+    {
+      "authority": "All India Institute of Medical Sciences Jodhpur",
+      "role": "official institute and courses document",
+      "urls": [
+        "https://www.aiimsjodhpur.edu.in/",
+        "https://www.aiimsjodhpur.edu.in/alldocs/studentdocs/Courses%20List-131023.pdf"
+      ]
+    },
+    {
+      "authority": "All India Institute of Medical Sciences Patna",
+      "role": "official courses, admissions, scholarship, facilities and contact pages",
+      "urls": [
+        "https://aiimspatna.edu.in/",
+        "https://aiimspatna.edu.in/courses/",
+        "https://aiimspatna.edu.in/admission/",
+        "https://aiimspatna.edu.in/scholarship/",
+        "https://aiimspatna.edu.in/contact-us/"
+      ]
+    },
+    {
+      "authority": "All India Institute of Medical Sciences Rishikesh",
+      "role": "official courses, examination, facilities and contact pages",
+      "urls": [
+        "https://aiimsrishikesh.edu.in/a1_1/",
+        "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+        "https://aiimsrishikesh.edu.in/a1_1/?page_id=2926",
+        "https://aiimsrishikesh.edu.in/a1_1/?page_id=7392",
+        "https://aiimsrishikesh.edu.in/a1_1/?page_id=223"
+      ]
+    },
+    {
+      "authority": "Medical Counselling Committee",
+      "role": "government counselling-route reference where applicable",
+      "url": "https://mcc.nic.in/"
+    },
+    {
+      "authority": "AIIMS Examinations",
+      "role": "official AIIMS examination-route reference where applicable",
+      "url": "https://www.aiimsexams.ac.in/"
+    }
+  ],
+  "completedFields": [
+    "verified institution website",
+    "official academic or courses source",
+    "admission or examination route source where available",
+    "programme families",
+    "contact/location details",
+    "selected official facilities",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "publicationBoundary": {
+    "reviewStatus": "source-limited",
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "rule": "Course, admission and facility context may be published from official sources, but programme continuity and application instructions must be rechecked against the latest official notice."
+  },
+  "qualityChecks": [
+    "exactly four existing canonical AIIMS IDs",
+    "verified officialWebsite host for every record",
+    "official course source for every record",
+    "officialLinks include current institute and national route references",
+    "contact source for every record",
+    "lastVerifiedAt equals 2026-07-10",
+    "nextReviewAt equals 2027-01-10",
+    "no fees, intake, cut-offs, rankings, placements, bonds, stipends or outcome claims",
+    "institute runtime fallback covers batch 20",
+    "AISHE enrichment queue regenerates after the source merge"
+  ]
+}

@@ -41,6 +41,7 @@ test("Programme notes link to distinct sources and retain specific signoff tasks
     assert.ok(html.includes('value="' + row.topic + '"'));
     const task = queue.find(line => line.startsWith(row.courseId + ","));
     if (task) {
+      assert.ok(task.includes(url) && task.endsWith("?q=" + row.courseId));
       assert.ok(task.includes(row.check) && task.includes("Obtain editorial signoff."));
       assert.equal(task.includes("Recheck source access."), access === "recheck");
     }

@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const packFile = "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-1.json";
 const sequenceFile = "data/coa-architecture-directory-pack-1-sequence.json";
-const auditFile = "data/coa-architecture-pack-1-sequence-audit.json";
+const auditFile = "tests/fixtures/history/coa-architecture-pack-1-sequence-audit.json";
 
 async function readJson(fileName) {
   return JSON.parse(await fs.readFile(fileName, "utf8"));
@@ -51,7 +49,7 @@ test("COA architecture pack 1 preserves source-limited publication controls", as
   }
 });
 
-test("COA architecture pack 1 preserves source-limited publication controls (historical audit)", { skip: __skipIfMissing('data/coa-architecture-pack-1-sequence-audit.json') }, async () => {
+test("COA architecture pack 1 preserves source-limited publication controls (historical audit)", async () => {
   const audit = await readJson(auditFile);
   assert.equal(audit.status, "sequence-locked-source-limited");
   assert.equal(audit.recordCount, 40);

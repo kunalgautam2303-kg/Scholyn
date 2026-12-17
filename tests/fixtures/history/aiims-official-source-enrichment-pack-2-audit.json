@@ -1,0 +1,54 @@
+{
+  "status": "official-source-enriched-source-limited",
+  "reviewedAt": "2026-07-10",
+  "nextReviewAt": "2027-01-10",
+  "sourceFile": "data/archive/institution-batches/institution-overrides-institutes-batch-21.json",
+  "recordCount": 4,
+  "institutions": [
+    "aiims-guwahati",
+    "aiims-nagpur",
+    "aiims-new-delhi",
+    "aiims-raipur"
+  ],
+  "sourceAuthorities": [
+    "All India Institute of Medical Sciences Guwahati",
+    "All India Institute of Medical Sciences Nagpur",
+    "All India Institute of Medical Sciences New Delhi",
+    "All India Institute of Medical Sciences Raipur",
+    "Medical Counselling Committee",
+    "AIIMS Examinations"
+  ],
+  "completedFields": [
+    "verified official institution website",
+    "official academic or course source",
+    "admission or examination route source",
+    "programme families",
+    "selected official facilities",
+    "contact or location details",
+    "lastVerifiedAt",
+    "nextReviewAt"
+  ],
+  "publicationBoundary": {
+    "reviewStatus": "source-limited",
+    "feesPublished": false,
+    "intakePublished": false,
+    "cutoffsPublished": false,
+    "rankingsPublished": false,
+    "placementsPublished": false,
+    "outcomesPublished": false,
+    "recognitionConclusionPublished": false,
+    "rule": "Programme families and route context are sourced from official pages, but current prospectuses and programme notices must be rechecked before application."
+  },
+  "qualityChecks": [
+    "exactly four existing canonical AIIMS IDs",
+    "verified officialWebsite host for every record",
+    "official academic source for every record",
+    "officialLinks include current institute pages plus MCC and AIIMS Examinations",
+    "contact or location source for every record",
+    "lastVerifiedAt equals 2026-07-10",
+    "nextReviewAt equals 2027-01-10",
+    "no fees, intake, cut-offs, rankings, placements, bonds, stipends or outcome claims",
+    "institute runtime fallback covers batch 21",
+    "AISHE enrichment queue regenerates after the source merge"
+  ]
+}

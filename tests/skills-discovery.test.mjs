@@ -40,17 +40,30 @@ test("resource identity, course cost separation and editorial review",()=>{
     for(const id of r.skills) assert.ok(skills.some(s=>s.id===id));
     if (r.kind==="course") for(const k of ["learning","certificate","exam","subscription","checked"]) assert.ok(Object.hasOwn(r,k));
   }
-  const queue=pendingReviews(model,registry,"2026-12-16");
+  const queue=pendingReviews(model,registry,"2026-12-17");
   const coded=skills.flatMap(s=>s.careers).filter(role=>model.occupations[role]);
   assert.equal(coded.length,120);
   const groups=coded.filter(k=>model.occupations[k].kind==="family");
-  assert.equal(groups.length,25);
+  assert.equal(groups.length,8);
   assert.equal(model.occupations["electronics-engineer"].code, "2152.0200");
   assert.equal(model.occupations["data-scientist"].name, "Statistician, Applied");
   assert.match(model.occupations["data-scientist"].scope, /applied statistics/);
-  const pending=queue.filter(item=>item.reason==="family_reference");
-  assert.equal(pending.length,groups.length);
-  assert.ok(pending.every(item=>item.nco===null && item.family.length===4));
+  assert.equal(model.occupations["brand-manager"].code, "3339.0200");
+  assert.equal(queue.filter(item=>item.reason==="family_reference").length, 0);
+  assert.ok(groups.every(k=>model.occupations[k].profile?.label));
+  for (const checked of [null, "2024-01-01", "2030-01-01"]) {
+    const partial = structuredClone(model);
+    const role = partial.occupations[groups[0]];
+    if (checked) role.profile.checked = checked;
+    else delete role.profile;
+    const item = pendingReviews(partial,registry,"2026-12-17").find(i=>i.reason==="family_reference");
+    assert.equal(item.career,groups[0]);
+    assert.equal(item.nco,null);
+    assert.equal(item.family,role.code);
+  }
+  const spoof = structuredClone(model);
+  spoof.occupations[groups[0]].profile.url = "https://www.niti.gov.in.example.org/";
+  assert.throws(()=>pendingReviews(spoof,registry,"2026-12-17"),/Invalid role source/);
   const badGroup=structuredClone(model);
   badGroup.occupations[groups[0]].kind="occupation";
   assert.throws(()=>pendingReviews(badGroup,registry,"2026-12-16"),/Invalid NCO/);

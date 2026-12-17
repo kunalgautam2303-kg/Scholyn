@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -10,8 +11,8 @@ function read(relativePath) {
   return fs.readFileSync(path.join(rootDir, relativePath), "utf8");
 }
 
-test('main generated-output verification runs for every main push and never repairs main', { skip: !fs.existsSync(path.join(rootDir, '.github/workflows/build.yml')) && '.github/workflows/build.yml is not present' }, () => {
-  const source = read('.github/workflows/build.yml');
+test('archived workflow — main generated-output verification runs for every main push and never repairs main', () => {
+  const source = read('tests/fixtures/history/build.yml.txt');
 
   assert.match(source, /push:\s*\n\s*branches:\s*\n\s*- main/);
   assert.doesNotMatch(source, /\n\s*paths:/);
@@ -21,8 +22,8 @@ test('main generated-output verification runs for every main push and never repa
   assert.doesNotMatch(source, /git push/);
 });
 
-test('generated-output synchronization runs for every internal pull request and writes only to the PR branch', { skip: !fs.existsSync(path.join(rootDir, '.github/workflows/sync-generated-output-pr.yml')) && '.github/workflows/sync-generated-output-pr.yml is not present' }, () => {
-  const source = read('.github/workflows/sync-generated-output-pr.yml');
+test('archived workflow — generated-output synchronization runs for every internal pull request and writes only to the PR branch', () => {
+  const source = read('tests/fixtures/history/sync-generated-output-pr.yml.txt');
 
   assert.match(source, /pull_request:/);
   assert.doesNotMatch(source, /\n\s*paths:/);
@@ -64,5 +65,17 @@ test("isolated QA covers the Windows file writer and loopback Firebase services"
   assert.equal(config.firestore.rules, "firestore.rules");
   for (const service of ["auth", "firestore"]) {
     assert.equal(config.emulators[service].host, "127.0.0.1");
+  }
+});
+
+test("archived checks use unmodified Git blobs from repository history", () => {
+  const origin = JSON.parse(read("tests/fixtures/history/origin.json"));
+  assert.equal(Object.keys(origin).length, 27);
+  for (const [file, {commit, sha}] of Object.entries(origin)) {
+    const name = path.basename(file) + (file.endsWith(".yml") ? ".txt" : "");
+    const data = read("tests/fixtures/history/" + name).replaceAll("\r\n", "\n");
+    assert.match(commit, /^[a-f0-9]{40}$/);
+    const hash = createHash("sha1").update("blob " + Buffer.byteLength(data) + "\0").update(data).digest("hex");
+    assert.equal(hash, sha, file);
   }
 });

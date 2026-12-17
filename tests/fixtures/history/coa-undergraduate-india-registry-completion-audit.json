@@ -1,0 +1,45 @@
+{
+  "status": "identity-coverage-complete-source-limited",
+  "reviewedAt": "2026-07-10",
+  "officialSource": {
+    "authority": "Council of Architecture",
+    "directoryUrl": "https://ecoa.in/academic/public/Apporved-Institution-Ug-List",
+    "directoryLastUpdated": "2026-07-09",
+    "lastDirectorySerial": 362
+  },
+  "scope": {
+    "country": "India",
+    "programmeLevel": "undergraduate architecture institution directory",
+    "sourceDirectoryRows": 362,
+    "excludedNonIndiaRows": [
+      {"serial": 65, "code": "KA02A", "reason": "Dubai campus"},
+      {"serial": 340, "code": "UP06A", "reason": "Dubai campus"}
+    ],
+    "expectedIndiaRecords": 360,
+    "materializedPackCount": 9,
+    "recordsPerPack": 40,
+    "coveredIndiaRecords": 360
+  },
+  "coverageControls": {
+    "uniqueCoaInstitutionCodes": 360,
+    "uniqueScholynIds": 360,
+    "allRecordsCountryIndia": true,
+    "sourceLimitedRecords": true,
+    "officialWebsiteVerificationPending": true,
+    "volatileApprovalAndOutcomeClaimsExcluded": true
+  },
+  "sequenceControls": {
+    "pack1": "Legacy official-directory transcription with 40 unique COA codes. Exact directory-serial metadata is not yet stored and remains a quality-migration item.",
+    "packs2To9": "Deterministically materialized from audited seed rows with exact official directory serials and documented non-India exclusions.",
+    "controlledSerialRangeForPacks2To9": "41-362 excluding 65 and 340"
+  },
+  "publicationMeaning": "Identity coverage is complete for the current India-only COA undergraduate directory. This does not mean current approval, intake, programme continuity, fees, admissions, rankings, placements or institution websites have been fully enriched or verified.",
+  "remainingQualityWork": [
+    "Migrate pack 1 to an audited serial-based seed without changing valid canonical IDs.",
+    "Verify each institution's current official website and admission source.",
+    "Add dated approval-period and intake verification policy before publishing those fields.",
+    "Enrich fees, scholarships, programme structure and student-facing guidance from official institution sources.",
+    "Review the COA directory after future regulator updates and reconcile additions, removals or renamed institutions."
+  ],
+  "releaseGate": "Completion status is valid only while nine-pack regression tests, India-only exclusions, generated-master synchronization, SEO validation and site-quality checks remain green."
+}

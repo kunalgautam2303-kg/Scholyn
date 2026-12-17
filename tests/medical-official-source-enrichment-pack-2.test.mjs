@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const institutionId = "acsr-government-medical-college-nellore";
 const sourceFile = "data/archive/institution-batches/institution-overrides-medical-colleges-batch-15.json";
-const auditFile = "data/medical-official-source-enrichment-pack-2-audit.json";
+const auditFile = "tests/fixtures/history/medical-official-source-enrichment-pack-2-audit.json";
 const officialHost = "acsrgmcnlr.com";
 const authorityHosts = new Set(["msmer.nmc.org.in", "acsrgmc.nmcindia.ac.in"]);
 
@@ -37,7 +35,7 @@ test("medical enrichment pack 2 uses institution-owned claim sources", async () 
   assert.ok(record?.regulatorSources?.every(source => authorityHosts.has(host(source.url))));
 });
 
-test("medical enrichment pack 2 preserves unsupported-claim boundaries", { skip: __skipIfMissing('data/medical-official-source-enrichment-pack-2-audit.json') }, async () => {
+test("medical enrichment pack 2 preserves unsupported-claim boundaries", async () => {
   const audit = await readJson(auditFile);
   const text = await fs.readFile(sourceFile, "utf8");
 

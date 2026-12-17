@@ -1,0 +1,67 @@
+{
+  "status": "reviewed-official-source-audit",
+  "pack": 27,
+  "reviewedAt": "2026-07-31",
+  "nextReviewAt": "2027-01-31",
+  "institutionCount": 3,
+  "institutions": [
+    {
+      "id": "cooch-behar-panchanan-barma-university",
+      "name": "Cooch Behar Panchanan Barma University",
+      "aisheCode": "U-0787",
+      "identityMatch": {"status": "exact-high-confidence", "signals": ["exact-normalized-name-state", "exact-official-website-host", "official-government-aishe-code-confirmation"], "canonicalIdentityPreserved": true},
+      "officialHosts": ["cbpbu.ac.in", "ug.cbpbu.ac.in", "student.cbpbu.ac.in"],
+      "verifiedEvidence": {
+        "ownership": "The institution-owned website identifies the university and publishes its official contact details.",
+        "programmes": "Official academic pages publish postgraduate disciplines, undergraduate curricula, law, library-science, mass-communication, doctoral and career-oriented routes.",
+        "admissions": "Separate official undergraduate, postgraduate, doctoral, certificate, diploma and hostel admission routes are published.",
+        "fees": "Official admission and student portals publish cycle-specific fee sources; volatile values are not copied.",
+        "scholarships": "No universal institution-wide scholarship entitlement was verified.",
+        "recognition": "Official administration pages publish establishment, statute and UGC-recognition material.",
+        "facilities": "Official pages support hostel, library, electronic-resource, campus and student-support claims.",
+        "contacts": "The official contact page supports the published address, telephone and email."
+      },
+      "publicationBoundaries": ["No aggregator or secondary institution profile is used as claim evidence.", "No placement claim is published because an institution-owned outcome source was not verified.", "No volatile fee, seat, merit, ranking, salary or recruiter claim is copied."],
+      "sourceExceptions": ["Applicants must use the newest programme-specific notice because admissions and fees are cycle-specific."]
+    },
+    {
+      "id": "delhi-pharmaceutical-sciences-and-research-university",
+      "name": "Delhi Pharmaceutical Sciences and Research University",
+      "aisheCode": "U-0853",
+      "identityMatch": {"status": "exact-high-confidence", "signals": ["exact-normalized-name-state", "exact-official-website-host", "official-government-aishe-code-confirmation"], "canonicalIdentityPreserved": true},
+      "officialHosts": ["dpsru.edu.in"],
+      "verifiedEvidence": {
+        "ownership": "The institution-owned website identifies DPSRU and publishes the DIPSAR Campus address and central contacts.",
+        "programmes": "The current admission area and prospectus route publish diploma, undergraduate, postgraduate, executive and doctoral programme families.",
+        "admissions": "The official 2026-27 admissions page, portal and notices publish programme-specific application, counselling and doctoral entrance routes.",
+        "fees": "The current prospectus and student fee notices are retained as official fee-source navigation without copying volatile amounts.",
+        "scholarships": "Student-service pages publish Financially Weaker Student, minority, NSP and AICTE scholarship navigation without implying entitlement.",
+        "recognition": "Mandatory disclosures and current prospectus routes support statutory context; programme-specific approval is not generalized.",
+        "facilities": "Official hostel, campus-amenities and mandatory-disclosure pages support hostel, laboratory, library, sports, health, research and student-support claims.",
+        "placements": "An official placement-cell route exists, but no outcome metric is copied without a current institution-owned report.",
+        "contacts": "The official admissions page supports the campus address, helpline and admissions email."
+      },
+      "publicationBoundaries": ["No aggregator or secondary institution profile is used as claim evidence.", "No placement rate, salary, recruiter or outcome figure is published.", "No volatile fee, schedule, seat or merit figure is copied."],
+      "sourceExceptions": ["The 2026-27 prospectus and admission notices are cycle-specific and must be rechecked at the next review."]
+    },
+    {
+      "id": "dhanamanjuri-university",
+      "name": "Dhanamanjuri University",
+      "aisheCode": "U-1058",
+      "identityMatch": {"status": "exact-high-confidence", "signals": ["exact-normalized-name-state", "exact-official-website-host", "official-government-aishe-code-confirmation"], "canonicalIdentityPreserved": true},
+      "officialHosts": ["dmu.ac.in", "admission.dmu.ac.in"],
+      "verifiedEvidence": {
+        "ownership": "The official website identifies Dhanamanjuri University as a state university in Imphal and publishes central contacts.",
+        "programmes": "Current official notices and fee schedules support undergraduate, postgraduate, law, management, vocational, diploma and doctoral programme families.",
+        "admissions": "The official admission portal and notifications publish current programme-specific application routes, including the 2026-27 postgraduate entrance-test route.",
+        "fees": "The university publishes programme-specific 2026-27 admission fee PDFs; only the official source page is retained as durable guidance.",
+        "scholarships": "No current institution-owned universal scholarship schedule was verified, so no award or entitlement is published.",
+        "recognition": "The official site identifies DMU as a state university; programme-specific professional recognition is not generalized.",
+        "facilities": "Only broad university and constituent-college service categories supported by official pages are retained; no unsupported hostel claim is added.",
+        "contacts": "The official fee and university pages support the published address, telephone and email."
+      },
+      "publicationBoundaries": ["No aggregator or secondary institution profile is used as claim evidence.", "No placement claim is published because a current institution-owned placement outcome source was not verified.", "No scholarship entitlement, copied fee amount, ranking or outcome claim is published."],
+      "sourceExceptions": ["The 2026-27 PGET, prospectus and fee notices are cycle-specific and remain source navigation rather than durable deadlines or values."]
+    }
+  ]
+}
