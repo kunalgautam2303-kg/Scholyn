@@ -246,3 +246,17 @@ test('canonical validation includes Phase 2 semantic publication evidence while 
   assert.doesNotMatch(staging, /\.seo\/semantic-publication-audit\.json/);
   assert.match(ignore, /^\.seo\/$/m);
 });
+
+test('Exam cycles show dated notices and fees without leaking object strings or markup', async()=>{
+  const {renderExamCycle}=await import('../scripts/scholyn-seo/renderers.mjs');
+  const html=renderExamCycle({currentCycleRecord:{
+    cycle:'Recorded session',lastVerifiedAt:'2026-08-23',
+    dates:{examDates:[{value:'First sitting'},{value:'Second sitting'}]},
+    application:{fees:[{category:'Standard',amount:'₹500'}],documents:['<script>']},
+    sources:[{name:'Unsafe',url:'javascript:alert(1)'}]
+  }});
+  for(const value of ['First sitting','Second sitting','₹500','2026-08-23','&lt;script&gt;'])assert.ok(html.includes(value));
+  assert.doesNotMatch(html,/\[object Object\]|<script>|javascript:/);
+  const entries=JSON.parse(fs.readFileSync('assets/directory-exams.json','utf8'));
+  for(const entry of entries)assert.doesNotMatch(fs.readFileSync('exams/'+entry.id+'/index.html','utf8'),/\[object Object\]/,entry.id);
+});

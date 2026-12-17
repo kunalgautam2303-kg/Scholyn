@@ -365,13 +365,32 @@ function renderExamPreparation(entity) {
   return `<section class="seo-section" id="exam-preparation"><h2>How to prepare</h2>${renderValue(value)}</section>`;
 }
 
-function renderExamCycle(entity) {
+function renderRecordedCycle(cycle) {
+  const text = value => typeof value === 'string' || typeof value === 'number' ? escapeHtml(String(value)) : '';
+  const application = cycle.application || {};
+  const dates = Object.entries(cycle.dates || {}).flatMap(([key,records]) =>
+    [records].flat().filter(record=>record?.value).map(record =>
+      '<li><strong>'+text(toDisplayTitle(key))+'</strong> · '+text(record.value)+'</li>'));
+  const fees = (application.fees || []).map(fee =>
+    '<li>'+[fee.category,fee.amount,fee.note].map(text).filter(Boolean).join(' · ')+'</li>');
+  const docs = (application.documents || []).filter(item=>text(item)).map(item=>'<li>'+text(item)+'</li>');
+  const group = (heading,items) => items.length ?
+    '<h3>'+heading+'</h3><ul class="seo-list">'+items.join('')+'</ul>' : '';
+  const sources = (cycle.sources || []).filter(s=>/^https:\/\//i.test(s.url)).map(s=>
+    '<li><a href="'+text(s.url)+'" rel="noopener noreferrer" target="_blank">'+text(s.name || s.url)+'</a></li>');
+  return '<div class="seo-card"><h3>'+text(cycle.cycle)+' · Checked '+text(cycle.lastVerifiedAt)+'</h3>'+
+    '<p>These details refer to the recorded session. Check the latest notice before applying or paying a fee.</p>'+
+    group('Recorded dates', dates)+group('Application fees for this session',fees)+group('Documents',docs)+
+    group('Session notices',sources)+'</div>';
+}
+
+export function renderExamCycle(entity) {
   const policy = entity.cyclePolicy;
   const cycle = entity.currentCycleRecord;
   if (!policy && !cycle) return '';
   return `<section class="seo-section" id="exam-cycle"><h2>Current cycle and changing information</h2>
-    ${cycle ? renderValue(cycle) : '<p class="seo-muted">No exact annual cycle record is published in this stable guide. Use the responsible official authority for current dates, fees, application windows, admit cards and results.</p>'}
-    ${policy ? renderValue(policy) : ''}
+    ${cycle ? renderRecordedCycle(cycle) : '<p class="seo-muted">No exact annual cycle record is published in this stable guide. Use the responsible official authority for current dates, fees, application windows, admit cards and results.</p>'}
+    ${policy ? renderValue(cycle ? policy.summary : policy) : ''}
   </section>`;
 }
 
