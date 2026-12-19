@@ -17,7 +17,7 @@ function openForAdmin(session) {
       // Demo form handlers are local; its CSP still blocks all network form posts and connections.
       frame.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms');
       frame.referrerPolicy = 'no-referrer';
-      frame.style.cssText = 'display:block;width:100%;height:80vh;border:1px solid #dce6f5;border-radius:18px;background:#fff';
+      frame.className = 'admin-demo-frame';
       const roles = [...document.querySelectorAll('[data-demo-role]')];
       function enter(role) {
         if (!['counsellor','principal','student'].includes(role)) return;
@@ -28,7 +28,7 @@ function openForAdmin(session) {
       document.getElementById('demo-role-controls').hidden = false;
       enter('counsellor');
       region.replaceChildren(frame);
-      status.textContent = 'Demo ready. Use the buttons to open another demo role.';
+      status.hidden = true;
     } catch {
       status.textContent = 'The demo requires an authorised Scholyn admin session.';
     }
