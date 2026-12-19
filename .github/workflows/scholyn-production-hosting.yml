@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  SCHOLYN_REVIEWED_RELEASE_READY: 'false'
+  SCHOLYN_REVIEWED_RELEASE_READY: 'true'
 
 concurrency:
   group: scholyn-production-hosting
