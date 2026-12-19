@@ -72,7 +72,7 @@ window.buildProfile = function(role){
     schoolCode: code,
     associatedSchoolName: schoolName,
     schoolLinkStatus: code ? "pending_school_verification" : "not_linked",
-    status: "pending_mobile_verification",
-    accountStatus: "pending_mobile_verification"
+    status: "pending_email_verification",
+    accountStatus: "pending_email_verification"
   };
 };

@@ -9,17 +9,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,600;6..72,700&amp;display=swap">
 <link rel="stylesheet" href="../assets/css/school-gateway.css">
 <style>
-.otp-main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(28px,6vw,92px)}
-.otp-panel{padding:clamp(18px,4vw,34px)}.otp-panel h2{margin-top:0}
-.otp-panel form,.otp-panel details{display:grid;gap:12px}.otp-step:not([hidden]){display:grid;gap:10px}
-.otp-panel label{font-weight:700}.otp-panel input{width:100%;font:inherit;padding:12px;border:1px solid #a9bdd9;border-radius:12px;background:#fff;color:#0f2147}
-.otp-panel button{font:inherit;font-weight:800;cursor:pointer}.otp-panel button:disabled{opacity:.66;cursor:wait}
-.otp-panel p{line-height:1.55}.otp-panel details{border-top:1px solid #dce6f5;padding-top:16px}.otp-panel details summary{cursor:pointer;font-weight:700}
-.otp-panel details:not([open])>:not(summary){display:none}
-.otp-panel :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
-.otp-role-list{display:grid;gap:10px;padding:0;list-style:none;margin:24px 0}.otp-role-list li{padding:12px 16px;border:1px solid #dce6f5;border-radius:14px;background:#fff;color:#0f2147;font-weight:700}
-.otp-panel #phoneLoginRecaptcha,.otp-panel #linkPhoneRecaptcha{max-width:100%;overflow:auto}
-@media(max-width:760px){.otp-main{grid-template-columns:1fr}.otp-role-list{margin-bottom:0}}
+.signin-main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(28px,6vw,92px)}
+.signin-panel{padding:clamp(18px,4vw,34px)}.signin-panel h2{margin-top:0}
+.signin-panel form{display:grid;gap:12px}
+.signin-panel label{font-weight:700}.signin-panel input{width:100%;font:inherit;padding:12px;border:1px solid #a9bdd9;border-radius:12px;background:#fff;color:#0f2147}
+.signin-panel button{font:inherit;font-weight:800;cursor:pointer}.signin-panel button:disabled{opacity:.66;cursor:wait}
+.signin-panel :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.signin-role-list{display:grid;gap:10px;padding:0;list-style:none;margin:24px 0}.signin-role-list li{padding:12px 16px;border:1px solid #dce6f5;border-radius:14px;background:#fff;color:#0f2147;font-weight:700}
+@media(max-width:760px){.signin-main{grid-template-columns:1fr}.signin-role-list{margin-bottom:0}}
 </style>
 </head>
 <body class="sk-gateway">
@@ -27,51 +24,33 @@
 <a class="sk-brand" href="../"><img src="../assets/images/logo.png?v=6de04a3ffc0c" alt="" width="36" height="36"><span>Scholyn <small>· School Dashboard</small></span></a>
 <a class="sk-header-link" href="../schools/">School Dashboard</a>
 </div></header>
-<main class="sk-shell otp-main">
+<main class="sk-shell signin-main">
 <section class="sk-intro" aria-labelledby="signin-title">
 <p class="sk-eyebrow"><span aria-hidden="true"></span> Scholyn for schools</p>
 <h1 id="signin-title">Sign in to your school dashboard</h1>
-<p class="sk-lede">Use your registered mobile number to receive a one-time code. This browser stays signed in until you log out.</p>
-<ul class="otp-role-list" aria-label="School dashboard roles"><li>Counsellor · Career guidance and student plans</li><li>Principal · School oversight</li><li>Student · Your career roadmap</li></ul>
+<p class="sk-lede">Use your registered email address and password. This browser stays signed in until you log out.</p>
+<ul class="signin-role-list" aria-label="School dashboard roles"><li>Counsellor · Career guidance and student plans</li><li>Principal · School oversight</li><li>Student · Your career roadmap</li></ul>
 </section>
-<section class="sk-chooser otp-panel" aria-labelledby="otp-title">
-<h2 id="otp-title">Sign in with mobile OTP</h2>
+<section class="sk-chooser signin-panel" aria-labelledby="signin-form-title">
+<h2 id="signin-form-title">Sign in</h2>
 <p id="loginSessionStatus" hidden aria-live="polite"></p>
-<form id="schoolOtpForm">
-<label for="loginMobile">Indian mobile number</label><input id="loginMobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" maxlength="22" required>
-<button id="sendPhoneOtpBtn" class="sk-primary" type="button">Send code</button>
-<div id="phoneLoginRecaptcha"></div>
-<div id="phoneOtpStep" class="otp-step" hidden>
-<label for="loginOtp">Six-digit code</label><input id="loginOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-<button id="verifyPhoneOtpBtn" class="sk-primary" type="button">Verify and sign in</button>
-</div>
-<p id="phoneLoginMessage" role="status" aria-live="polite"></p>
+<form id="loginForm">
+<label for="email">Registered email</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button type="submit" class="sk-primary">Sign in</button>
 </form>
-<p>Use <strong>Log out</strong> before leaving a shared computer.</p>
+<p><a href="forgot-password.html">Forgot password?</a></p>
 <p>New to Scholyn? <a href="role-selection.html">Register your account</a>.</p>
-<details id="linkPhoneDetails">
-<summary>First time using OTP? Link an existing account</summary>
-<p>Use your existing credentials once to verify and attach your mobile number. This step does not open a dashboard.</p>
-<form id="linkExistingPhoneForm">
-<label for="linkEmail">Registered email</label><input id="linkEmail" type="email" autocomplete="email" required>
-<label for="linkPassword">Account password</label><input id="linkPassword" type="password" autocomplete="current-password" required>
-<label for="linkMobile">Indian mobile number</label><input id="linkMobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" required>
-<button class="sk-primary" id="linkSend" type="submit">Send linking code</button>
-<div id="linkPhoneRecaptcha"></div>
-<div id="linkPhoneStep" class="otp-step" hidden>
-<label for="linkPhoneOtp">Six-digit linking code</label><input id="linkPhoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-<button class="sk-primary" id="linkConfirm" type="button">Confirm and link</button>
-</div>
-<p id="linkPhoneMessage" role="status" aria-live="polite"></p>
-</form>
-<p><a href="forgot-password.html">Reset your account password</a></p>
-</details>
+<p>Use <strong>Log out</strong> before leaving a shared computer.</p>
 </section>
 </main>
 <script src="../assets/js/firebase-config.js"></script>
 <script type="module" src="../assets/js/auth-persistence.js"></script>
 <script type="module" src="../assets/js/firebase-service.js"></script>
 <script src="../assets/js/login-session-redirect.js"></script>
-<script type="module" src="../assets/js/phone-auth.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/login-return-route.js"></script>
 </body>
 </html>

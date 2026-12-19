@@ -7,7 +7,7 @@ on:
       - 'assets/css/school-gateway.css'
       - 'assets/js/school-gateway.js'
       - 'auth/**'
-      - 'assets/js/phone-auth.js'
+      - 'assets/js/auth.js'
       - 'dashboard/school-approvals.html'
       - 'firestore.rules'
       - '.github/workflows/scholyn-school-browser.yml'
@@ -73,13 +73,15 @@ jobs:
                 assert.deepEqual(errors, []);
                 await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
                 await page.goto(base + '/auth/login.html');
-                assert(await page.getByRole('heading', {name:'Sign in with mobile OTP', exact:true}).isVisible());
-                assert(await page.locator('#phoneOtpStep').isHidden());
-                await page.locator('#loginMobile').fill('123');
-                await page.locator('#loginMobile').press('Enter');
-                await page.getByText('Enter a valid 10-digit Indian mobile number.', {exact:true}).waitFor();
-                await page.getByText('First time using OTP? Link an existing account', {exact:true}).click();
+                assert(await page.getByRole('heading', {name:'Sign in', exact:true}).isVisible());
                 assert(await page.getByLabel('Registered email').isVisible());
+                assert(await page.getByLabel('Password', {exact:true}).isVisible());
+                assert(await page.getByRole('link', {name:'Forgot password?'}).isVisible());
+                assert.equal(await page.locator('input[type=tel]').count(), 0);
+                await page.goto(base + '/auth/register-school.html');
+                assert(await page.locator('#mobile').isVisible());
+                assert.equal(await page.locator('#mobile').getAttribute('required'), '');
+                await page.goto(base + '/auth/login.html');
                 assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Login horizontal overflow at ' + width);
                 await page.close();
                 console.log(width + 'px: layout, brand, real routes, keyboard and reduced motion verified');

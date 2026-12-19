@@ -167,6 +167,7 @@ function renderStudent(session, profile) {
   const approved = membership === "approved";
   const entitled = profile.entitlementActive === true;
   return `
+    ${renderStudentEmailVerification(profile)}
     <div class="role-hero">
       <article class="role-card">
         <span class="role-badge">Student Workspace</span>
@@ -180,19 +181,65 @@ function renderStudent(session, profile) {
       </aside>
     </div>
     <div class="role-grid">
-      ${metric("bi-phone", profile.mobileVerified === true ? "Verified" : "Required", "Mobile OTP")}
+      ${metric("bi-envelope", (profile.emailVerified === true || profile.mobileVerified === true) ? "Verified" : "Required", "Account verification")}
       ${metric("bi-building", membership.replaceAll("_", " "), "School Approval")}
       ${metric("bi-layers", profile.classLevel || "-", "Class")}
       ${metric("bi-shield-check", entitled ? "Unlocked" : "Locked", "Paid School Tools")}
     </div>
     <div class="resource-grid">
-      ${resource("Career Planning Guide", entitled ? "Build your roadmap and next-step action plan." : "Unlocks after OTP, school approval and an active school subscription.", "../careers/guides.html")}
+      ${resource("Career Planning Guide", entitled ? "Build your roadmap and next-step action plan." : "Unlocks after email verification, school approval and an active school subscription.", "../careers/guides.html")}
       ${resource("University Directory", "Browse public universities and verified programmes.", "../universities/index.html")}
       ${resource("Account & Privacy", "Review account status or request deletion.", "../auth/account.html")}
     </div>`;
 }
 
+function renderStudentEmailVerification(profile) {
+  if (!["pending_email_verification", "pending_mobile_verification"].includes(profile.accountStatus)) return "";
+  return `<section class="role-card" id="studentEmailVerification">
+    <h2>Verify your email</h2>
+    <p>Send a link to your registered email address. Open it, then return here. Your contact number is not used for sign-in.</p>
+    <button class="role-btn" type="button" data-verify-email="send">Send verification email</button>
+    <button class="role-btn" type="button" data-verify-email="finish">I've verified my email</button>
+    <p role="status" aria-live="polite"></p>
+  </section>`;
+}
+
+async function bindStudentEmailVerification() {
+  const section = document.getElementById("studentEmailVerification");
+  if (!section) return;
+  const buttons = [...section.querySelectorAll("[data-verify-email]")];
+  const status = section.querySelector("[role=status]");
+  for (const button of buttons) button.addEventListener("click", async () => {
+    for (const item of buttons) item.disabled = true;
+    status.textContent = "Please wait…";
+    try {
+      const backend = await waitForBackend();
+      if (!backend?.finishStudentEmailVerification) throw new Error("Verification is temporarily unavailable. Please try again.");
+      if (button.dataset.verifyEmail === "send") {
+        const alreadyVerified = await backend.sendStudentVerificationEmail();
+        status.textContent = alreadyVerified ? "Your email is already verified. Select I've verified my email." : "Verification sent. Check your inbox and spam folder.";
+        if (!alreadyVerified) {
+          setTimeout(() => { button.disabled = false; }, 30000);
+          return;
+        }
+      } else {
+        await backend.finishStudentEmailVerification();
+        status.textContent = "Email verified. Refreshing your workspace…";
+        location.reload();
+      }
+    } catch (error) {
+      status.textContent = error.code === "auth/too-many-requests" ? "Too many requests. Wait before sending another email." : error.message || "Verification could not be completed.";
+    } finally {
+      for (const item of buttons) {
+        if (item.dataset.verifyEmail === "send" && status.textContent.startsWith("Verification sent.")) continue;
+        item.disabled = false;
+      }
+    }
+  });
+}
+
 async function hydrateRoleDashboard(role, session) {
+  if (role === "student") await bindStudentEmailVerification();
   if (role !== "school") return;
   await Promise.allSettled([
     hydrateMembershipManager(session),
@@ -392,7 +439,7 @@ function schoolAccessCopy(profile, approved, entitled) {
 }
 
 function studentAccessCopy(profile, approved, entitled) {
-  if (profile.mobileVerified !== true) return "Verify your mobile by OTP first. Your school approval request has been created separately.";
+  if (profile.emailVerified !== true && profile.mobileVerified !== true) return "Verify your email address first. Your school approval request has been created separately.";
   if (!approved) return "Your mobile is verified. Your school still needs to approve your Scholyn membership seat.";
   if (!entitled) return "Your account and saved work remain available, but paid school tools are locked because the school subscription is not active.";
   return `Your membership with ${esc(profile.associatedSchoolName || "your school")} is approved and subscription access is active.`;
@@ -405,7 +452,7 @@ function accessReason(profile) {
   if (reason === "subscription expired") return "School subscription expired";
   if (reason === "subscription inactive") return "School subscription inactive";
   if (reason === "subscription suspended") return "School subscription suspended";
-  if (reason === "mobile verification required") return "Mobile OTP required";
+  if (["email verification required", "mobile verification required"].includes(reason)) return "Email verification required";
   return reason.charAt(0).toUpperCase() + reason.slice(1);
 }
 
