@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,follow">
   <title>School Dashboard | Scholyn</title>
-  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="icon" href="../assets/images/logo.png?v=6de04a3ffc0c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,600;6..72,700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/scholyn-luxe.css">
   <link rel="stylesheet" href="../assets/css/school-gateway.css">
   <script src="../assets/js/school-gateway.js" defer></script>
@@ -18,7 +18,7 @@
   <header class="sk-header">
     <div class="sk-shell sk-header-row">
       <a class="sk-brand" href="../">
-        <img src="../assets/images/logo.png" width="36" height="36" alt="">
+        <img src="../assets/images/logo.png?v=6de04a3ffc0c" width="36" height="36" alt="">
         <span>Scholyn <small>· School Dashboard</small></span>
       </a>
       <a class="sk-header-link" href="../auth/login.html">Sign in</a>
@@ -26,35 +26,60 @@
   </header>
   <main id="main" class="sk-shell sk-layout" data-selected-role="counsellor">
     <section class="sk-intro" aria-labelledby="school-title">
-      <p class="sk-eyebrow"><span aria-hidden="true"></span> Scholyn for schools · Institutional career guidance</p>
+      <p class="sk-eyebrow"><span aria-hidden="true"></span> Scholyn for schools · Institutional career suite</p>
       <h1 id="school-title">School Dashboard</h1>
-      <p class="sk-lede">One workspace for school counsellors, principals and Class 9–12 students. Bring career guidance, student roadmaps and school oversight together.</p>
+      <p class="sk-lede">One workspace for your school counsellor, principal and Class 9–12 students, bringing career guidance, student roadmaps and school-wide oversight together.</p>
     </section>
     <figure class="sk-stream" aria-labelledby="stream-title">
-      <figcaption id="stream-title"><span>School role stream</span><span>One school workspace</span></figcaption>
-      <div class="sk-map" aria-hidden="true">
-        <div class="sk-school-node">
-          <svg viewBox="0 0 40 34" width="36" height="30" fill="none" focusable="false">
-            <path d="M20 3 3 13h34L20 3Z" fill="#dce8ff" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M7 15v13m9-13v13m8-13v13m9-13v13M3 30h34M1 33h38" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-          <span>School hub</span>
-          <strong>Your school</strong>
-        </div>
-        <svg class="sk-paths" viewBox="0 0 118 180" preserveAspectRatio="none" fill="none" focusable="false">
-          <path class="sk-path" data-branch="counsellor" d="M0 90 C46 90 53 28 118 28"/>
-          <path class="sk-path" data-branch="principal" d="M0 90 H118"/>
-          <path class="sk-path" data-branch="student" d="M0 90 C46 90 53 152 118 152"/>
-          <circle class="sk-signal" data-branch="counsellor" cx="72" cy="41" r="4"/>
-          <circle class="sk-signal" data-branch="principal" cx="91" cy="90" r="4"/>
-          <circle class="sk-signal" data-branch="student" cx="72" cy="139" r="4"/>
-        </svg>
-        <div class="sk-map-roles">
-          <div data-branch="counsellor"><strong>Counsellor</strong><span>Guidance &amp; student plans</span></div>
-          <div data-branch="principal"><strong>Principal</strong><span>School oversight &amp; approvals</span></div>
-          <div data-branch="student"><strong>Student</strong><span>Career roadmap &amp; resources</span></div>
-        </div>
-      </div>
+      <figcaption id="stream-title"><span>School role stream · Choose a role</span></figcaption>
+      <svg viewBox="0 0 474 140" class="sk-reference-diagram" aria-hidden="true" focusable="false">
+      <defs>
+      <path id="v10PathC" d="M128 70 C170 70, 174 26, 226 26" />
+      <path id="v10PathP" d="M128 70 L226 70" />
+      <path id="v10PathS" d="M128 70 C170 70, 174 114, 226 114" />
+      <filter id="v10Glow"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- School hub -->
+      <rect x="8" y="44" width="120" height="52" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <text x="68" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#2563EB">SCHOOL HUB</text>
+      <text x="68" y="81" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2147">Your school</text>
+
+      <!-- Branch Curves -->
+      <use href="#v10PathC" class="sk-wire" data-diagram-role="counsellor" fill="none"/>
+      <use href="#v10PathP" class="sk-wire" data-diagram-role="principal" fill="none"/>
+      <use href="#v10PathS" class="sk-wire" data-diagram-role="student" fill="none"/>
+
+      <!-- Role path indicators -->
+      <circle r="3.3" class="sk-packet" fill="#2563EB" filter="url(#v10Glow)">
+      <animateMotion dur="1.45s" repeatCount="3"><mpath href="#v10PathC"/></animateMotion>
+      </circle>
+
+
+      <circle r="3.3" class="sk-packet" fill="#059669" filter="url(#v10Glow)">
+      <animateMotion dur="1.45s" repeatCount="3"><mpath href="#v10PathP"/></animateMotion>
+      </circle>
+
+
+      <circle r="3.3" class="sk-packet" fill="#4F46E5" filter="url(#v10Glow)">
+      <animateMotion dur="1.45s" repeatCount="3"><mpath href="#v10PathS"/></animateMotion>
+      </circle>
+
+
+      <!-- 3 Clickable Role Nodes -->
+      <g class="sk-diagram-role" data-diagram-role="counsellor">
+      <rect x="228" y="8" width="238" height="36" rx="11" stroke-width="1.5"/>
+      <text x="244" y="30" font-size="11" font-weight="700">Counsellor · Training &amp; Student Plans</text>
+      </g>
+      <g class="sk-diagram-role" data-diagram-role="principal">
+      <rect x="228" y="52" width="238" height="36" rx="11" stroke-width="1.5"/>
+      <text x="244" y="74" font-size="11" font-weight="700">Principal · School Coverage &amp; Approvals</text>
+      </g>
+      <g class="sk-diagram-role" data-diagram-role="student">
+      <rect x="228" y="96" width="238" height="36" rx="11" stroke-width="1.5"/>
+      <text x="244" y="118" font-size="11" font-weight="700">Student · Career Roadmap</text>
+      </g>
+      </svg>
     </figure>
     <section class="sk-chooser" aria-label="Choose your school role">
       <div class="sk-tabs" aria-label="School dashboard roles" hidden>
@@ -73,24 +98,30 @@
       </div>
       <div class="sk-panel" id="panel-counsellor">
         <h2>Counsellor Dashboard</h2>
-        <p>Register a school you represent or use your school’s invitation to join an existing workspace.</p>
-        <a class="sk-primary" href="../auth/register-school.html">Register your school <span aria-hidden="true">→</span></a>
-        <div class="sk-links">
-          <a href="../auth/register-counselor.html">Join with an invitation</a>
-          <a href="../auth/login.html">Sign in</a>
+        <div class="sk-entry-options">
+          <a href="../auth/register-counselor.html">Join a school</a>
+          <a href="../auth/register-school.html">Register a school</a>
         </div>
+        <p>Have a counsellor account? Sign in. New counsellors can register their school or join using an invitation.</p>
+        <a class="sk-primary" href="../auth/login.html">Sign in to your dashboard <span aria-hidden="true">→</span></a>
       </div>
       <div class="sk-panel" id="panel-principal">
         <h2>Principal Dashboard</h2>
+        <div class="sk-entry-options">
+          <a href="../auth/login.html">Existing school</a>
+          <a href="../auth/register-school.html">Register a school</a>
+        </div>
         <p>Sign in with your verified school account to manage enrolment and review school activity.</p>
         <a class="sk-primary" href="../auth/login.html">Sign in to your dashboard <span aria-hidden="true">→</span></a>
-        <div class="sk-links"><a href="../auth/register-school.html">Register your school</a></div>
       </div>
       <div class="sk-panel" id="panel-student">
         <h2>Student Dashboard</h2>
-        <p>Join with a school code to plan your next steps and explore career guidance from your school.</p>
+        <div class="sk-entry-options">
+          <a href="../auth/login.html">Returning student</a>
+          <a href="../auth/register-student.html">New student</a>
+        </div>
+        <p>New students need a school code to sign up and access career guidance from their school.</p>
         <a class="sk-primary" href="../auth/register-student.html">Join with a school code <span aria-hidden="true">→</span></a>
-        <div class="sk-links"><a href="../auth/login.html">Sign in</a></div>
       </div>
       <p class="sk-note">Scholyn verifies new schools before enrolment opens.</p>
     </section>

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { createRewriter, prepareHtml, prepareAuthGate } from '../tools/build/build-github-pages-preview.mjs';
 
@@ -65,13 +66,18 @@ test('nested review pages get the Scholyn favicon exactly once',()=>{
 
 test('all Discover headers and sign-in screens use the homepage mark',()=>{
   const read = path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-  const logo = /<img\b[^>]*src="\.\.\/assets\/images\/logo\.png"/g;
+  const logoBytes = readFileSync(new URL('../assets/images/logo.png', import.meta.url));
+  const fingerprint = createHash('sha256').update(logoBytes).digest('hex').slice(0, 12);
+  const logo = /<img\b[^>]*src="\.\.\/assets\/images\/logo\.png(?:\?v=([^"]+))?"/g;
   const discover = read('discover/index.html');
   assert.equal(discover.match(logo)?.length,2);
   assert.doesNotMatch(discover,/data-icon="shield"/);
   for (const page of ['login','forgot-password','role-selection','welcome','register-school','register-student','register-counselor']) {
     const html=read('auth/'+page+'.html');
-    assert.equal(html.match(logo)?.length,1,page);
+    const matches = [...html.matchAll(logo)];
+    assert.equal(matches.length, 1, page);
+    const revised = ['login', 'register-school', 'register-student', 'register-counselor'];
+    assert.equal(matches[0][1], revised.includes(page) ? fingerprint : undefined, page);
     const source=read('src/features/authentication/auth/'+page+'.source.html');
     const mark=/<div class="brand-(?:logo|icon)">.*?<\/div>/s;
     assert.equal(html.match(mark)?.[0],source.match(mark)?.[0],page);

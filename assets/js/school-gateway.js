@@ -37,6 +37,10 @@
       select(next, true);
     });
   });
+  root.querySelectorAll('.sk-diagram-role').forEach(node => {
+    const index = tabs.findIndex(tab => tab.dataset.schoolRole === node.dataset.diagramRole);
+    if (index >= 0) node.addEventListener('click', () => select(index, true));
+  });
   select(0);
   tablist.hidden = false;
 })();

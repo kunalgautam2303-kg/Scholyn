@@ -1,0 +1,87 @@
+name: School Dashboard production build and browser checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'schools/**'
+      - 'assets/css/school-gateway.css'
+      - 'assets/js/school-gateway.js'
+      - 'auth/**'
+      - '.github/workflows/scholyn-school-browser.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scholyn-school-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Build and validate the production artifact
+        run: npm ci && npm run production:build
+      - name: Run desktop and mobile checks without submitting real accounts
+        run: |
+          qa="$(mktemp -d)"
+          npm install --prefix "$qa" --no-audit --no-fund playwright@1.58.2
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8174 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 5 --retry-connrefused --silent http://127.0.0.1:8174/schools/ > /dev/null
+          cat > "$qa/verify.cjs" <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          async function verify() {
+            const browser = await chromium.launch();
+            const base = 'http://127.0.0.1:8174';
+            try {
+              for (const width of [320, 375, 768, 1024, 1335, 1440]) {
+                const page = await browser.newPage({viewport: {width, height: 850}, reducedMotion: 'reduce'});
+                const errors = [];
+                page.on('pageerror', error => errors.push(error.message));
+                await page.goto(base + '/schools/');
+                await page.getByRole('tab', {name:'Counsellor', exact:true}).waitFor();
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow at ' + width);
+                assert(await page.locator('.sk-brand img').evaluate(img => img.complete && img.naturalWidth > 0));
+                assert.equal(await page.locator('.sk-brand img').getAttribute('src'), '../assets/images/logo.png?v=6de04a3ffc0c');
+                assert(await page.locator('.sk-packet').first().isHidden(), 'Reduced motion does not suppress diagram packets');
+                for (const [role, route] of Object.entries({Counsellor:'register-school.html',Principal:'register-school.html',Student:'register-student.html'})) {
+                  await page.getByRole('tab', {name:role,exact:true}).click();
+                  const panel = page.getByRole('tabpanel');
+                  assert(await panel.getByRole('heading', {name:role+' Dashboard'}).isVisible());
+                  assert.equal(await panel.locator('a[href="../auth/'+route+'"]').count() > 0, true);
+                  assert((await page.request.get(base+'/auth/'+route)).ok());
+                }
+                await page.getByRole('tab', {name:'Student'}).press('Home');
+                await page.getByRole('tab', {name:'Counsellor'}).press('ArrowRight');
+                assert(await page.getByRole('tabpanel').getByRole('heading', {name:'Principal Dashboard'}).isVisible());
+                await page.locator('.sk-diagram-role[data-diagram-role=student]').click();
+                assert(await page.getByRole('tab', {name:'Student'}).evaluate(node => node === document.activeElement));
+                assert.deepEqual(errors, []);
+                await page.close();
+                console.log(width + 'px: layout, brand, real routes, keyboard and reduced motion verified');
+              }
+              const noDemo = await browser.newPage();
+              assert.equal((await noDemo.request.get(base+'/school-dashboard/')).status(),404);
+              await noDemo.close();
+              const fallback = await browser.newPage({javaScriptEnabled:false});
+              await fallback.goto(base+'/schools/');
+              assert(await fallback.getByRole('link',{name:'Register a school',exact:true}).first().isVisible());
+              assert(await fallback.getByRole('link',{name:'New student',exact:true}).isVisible());
+            } finally {
+              await browser.close();
+            }
+          }
+          verify().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
+          node "$qa/verify.cjs"
