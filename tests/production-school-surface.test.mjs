@@ -5,10 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import {prepareProductionSchoolSurface} from '../scripts/prepare-production-school-surface.mjs';
 
-test('production replaces both school demos with real account entry points', async () => {
+test('production serves the styled school gateway and removes demo assets', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(),'scholyn-no-demo-'));
   try {
-    for (const dir of ['school-dashboard','schools','assets/js','auth','school','counselor','student','src/pages/public/home']) {
+    for (const dir of ['school-dashboard','schools','assets/js','assets/css','auth','school','counselor','student','src/pages/public/home']) {
       await fs.mkdir(path.join(root,dir),{recursive:true});
     }
     const fixtures = {
@@ -17,7 +17,9 @@ test('production replaces both school demos with real account entry points', asy
       'school-dashboard/school-dashboard.js':'const SAMPLE_SCHOOLS = []',
       'assets/js/schools.js':'Demo only',
       'src/pages/public/home/index.source.html':'Preview HTML source',
-      'schools/index.html':'Legacy school demo',
+      'schools/index.html':await fs.readFile(new URL('../schools/index.html',import.meta.url),'utf8'),
+      'assets/css/school-gateway.css':'',
+      'assets/js/school-gateway.js':'',
       'auth/login.html':'Existing sign in',
       'auth/register-school.html':'Existing registration',
       'auth/register-counselor.html':'Counsellor invitation',
@@ -35,7 +37,12 @@ test('production replaces both school demos with real account entry points', asy
     assert.match(landing,/auth\/register-school\.html/);
     assert.match(landing,/auth\/register-counselor\.html/);
     assert.match(landing,/auth\/register-student\.html/);
-    assert.match(landing,/authorized to register your school/);
+    assert.match(landing,/School role stream/);
+    assert.match(landing,/panel-principal/);
+    assert.match(landing,/panel-student/);
+    assert.match(landing,/school-gateway\.css/);
+    assert.match(landing,/school-gateway\.js/);
+    assert.equal(landing,fixtures['schools/index.html']);
     assert.doesNotMatch(landing,/sample|demo|fake/i);
     assert.equal(await fs.readFile(path.join(root,'auth/login.html'),'utf8'),fixtures['auth/login.html']);
     await assert.rejects(fs.stat(path.join(root,'school-dashboard')),{code:'ENOENT'});
