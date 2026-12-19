@@ -485,6 +485,50 @@ try {
     assert.match(await page.innerText('#saved'),/withdrawn/);
     await page.close();
   });
+  await check('School Dashboard entry point, role switching and isolated demo data', async () => {
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      const page = await browser.newPage({viewport:{width,height:820}, reducedMotion:'reduce'});
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      try {
+        await page.goto(BASE,{waitUntil:'domcontentloaded'});
+        await page.getByRole('link',{name:'Open School Dashboard'}).click();
+        assert.match(page.url(), /\/school-dashboard\/$/);
+        assert.match(await page.locator('.school-preview-note').innerText(), /Fictional records only/);
+        assert.equal(await page.locator('#tabContent svg').first().evaluate(el => el.animationsPaused()), true);
+        for (const [role, expected] of [['Counsellor',/Counsellor mastery path/i],['Principal',/Principal governance view/i],['Student',/Student Dashboard/i]]) {
+          const button = page.getByRole('button',{name:role,exact:true});
+          await button.press('Enter');
+          assert.equal(await button.getAttribute('aria-pressed'),'true');
+          await page.getByRole('button',{name:'Open dashboard demo'}).click();
+          assert.match(await page.locator('main').innerText(),expected);
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), role + ' overflows at ' + width);
+          if (role === 'Counsellor') {
+            await page.getByRole('button',{name:/My Students/}).click();
+            assert.match(await page.locator('main').innerText(), /Demo Student A/);
+          }
+          if (role === 'Student') {
+            await page.getByRole('button',{name:/Exam Results/}).click();
+            assert.match(await page.locator('main').innerText(), /Practice assessment/);
+            if (width === 375) {
+              const localState = await page.evaluate(() => JSON.stringify(localStorage));
+              await page.locator('#exNameInput').fill('Synthetic science exam');
+              await page.locator('.ex-sub').first().fill('Science');
+              await page.locator('.ex-got').first().fill('80');
+              await page.locator('.ex-max').first().fill('100');
+              await page.getByRole('button',{name:'Save Exam Result'}).click();
+              await page.getByText('Synthetic science exam',{exact:true}).waitFor();
+              assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), localState);
+            }
+          }
+          await page.getByRole('button',{name:'Switch role'}).click();
+        }
+        await page.reload();
+        assert.equal(await page.getByRole('button',{name:/Admin Login/}).count(),0);
+        assert.deepEqual(errors, []);
+      } finally { await page.close(); }
+    }
+  });
 }finally{
   fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify({failed,results},null,2));
   await browser.close();
