@@ -34,8 +34,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Set the canonical release remote
+        run: git remote set-url origin https://github.com/kunalgautam2303-kg/Scholyn.git
       - name: Install locked dependencies
         run: npm ci
+      - name: Prepare and validate the exact production artifact
+        env:
+          SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
+          SCHOLYN_DEPLOY_EXPECTED_SHA: ${{ github.sha }}
+        run: npm run deploy:production:local -- --prepare-only
       - name: Authenticate as the Hosting deployer
         id: auth
         uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
@@ -45,7 +52,7 @@ jobs:
           service_account: ${{ vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT }}
           create_credentials_file: true
           export_environment_variables: false
-      - name: Build, validate, publish Hosting only and verify scholyn.in
+      - name: Publish verified artifact to Hosting only and verify scholyn.in
         env:
           AUTH_FILE: ${{ steps.auth.outputs.credentials_file_path }}
           SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
@@ -55,4 +62,4 @@ jobs:
           trap 'rm -rf -- "$credentials_directory"' EXIT
           mv -- "$AUTH_FILE" "$credentials_directory/adc.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$credentials_directory/adc.json"
-          npm run deploy:production:local
+          npm run deploy:production:local -- --publish-prepared
