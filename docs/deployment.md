@@ -132,15 +132,16 @@ One-time setup by an authorized Google Cloud and GitHub administrator:
 4. Add the repository Actions variables `SCHOLYN_HOSTING_WIF_PROVIDER`
    (full provider resource path) and `SCHOLYN_HOSTING_SERVICE_ACCOUNT`
    (deployment service account email). These are identifiers, not credentials.
-   Keep `SCHOLYN_FIREBASE_AUTO_DEPLOY` unset while staging the first release.
-5. After the workflow is merged to protected `main`, manually start it on `main`
-   with mode `verify`. This runs `hosting:sites:list` using GitHub federation
-   without changing Hosting. It works while automatic deployments are disabled.
-6. When the reviewed production candidate is on `main` and the connection has
-   been verified, set `SCHOLYN_FIREBASE_AUTO_DEPLOY` to `true`. Manually run
-   mode `publish` on `main` for the first release. Check the workflow log and
-   public deployment manifest. Subsequent merges into `main` release automatically.
-7. To pause automated releases, unset `SCHOLYN_FIREBASE_AUTO_DEPLOY`. To
+   These two repository variables let the workflow attempt a read-only connection test.
+5. While `SCHOLYN_REVIEWED_RELEASE_READY` is `false` in the production workflow,
+   a merge to `main` only runs `hosting:sites:list`, without changing Hosting.
+   A manual run in `verify` mode is likewise always read-only.
+6. After validating the production candidate and verifying GitHub’s Firebase
+   connection, enable publishing by reviewing and merging the workflow change
+   that sets `SCHOLYN_REVIEWED_RELEASE_READY` to `true`. This merge triggers the
+   first release. Check the run and public deployment manifest. Subsequent merges
+   into `main` release automatically unless the repository pause variable is `false`.
+7. To pause automated releases, set `SCHOLYN_FIREBASE_AUTO_DEPLOY` to `false`. To
    recover a bad release, pause automation before rolling back Hosting in the
    Firebase console. This does not change Authentication, Firestore or DNS.
 
