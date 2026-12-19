@@ -47,6 +47,7 @@ jobs:
           # The generator updates tracked inputs. Restore this disposable checkout;
           # the validated artifact is ignored and remains in _site/.
           git restore --worktree -- .
+          git clean -fd
           test -z "$(git status --porcelain)"
       - name: Authenticate as the Hosting deployer
         id: auth
