@@ -98,6 +98,24 @@ jobs:
               assert((await noDemo.request.get(base+'/admin-school-demo/')).ok());
               const launcher = await noDemo.request.get(base+'/dashboard/school-demo.html');
               assert((await launcher.text()).includes('data-auth-gate="protected"'));
+              const launchCode = await (await noDemo.request.get(base+'/assets/js/admin-school-demo.js')).text();
+              const sandbox = launchCode.match(/setAttribute\('sandbox', '([^']+)'\)/)?.[1];
+              assert.equal(sandbox, 'allow-scripts allow-modals allow-forms');
+              const demo = await (await noDemo.request.get(base+'/admin-school-demo/')).text();
+              assert(demo.includes("connect-src 'none'") && demo.includes("form-action 'none'"));
+              const workspace = {counsellor:'8-Milestone Counsellor Mastery Path',principal:'Class-Wise Counselling & Scholyn.in Coverage',student:'My Career Profile'};
+              for (const [role, label] of Object.entries({counsellor:'Counsellor',principal:'Principal',student:'Student'})) {
+                const fixture = base + '/__fictional-demo-test/' + role;
+                await noDemo.route(fixture, route => route.fulfill({contentType:'text/html', body:
+                  '<iframe style="display:block;width:100%;height:80vh" sandbox="' + sandbox + '" src="/admin-school-demo/?quick=1&amp;role=' + role + '"></iframe>'}));
+                await noDemo.goto(fixture);
+                const frame = noDemo.frameLocator('iframe');
+                const badge = frame.locator('#activeRoleBadge');
+                await frame.getByText(workspace[role], {exact:true}).waitFor({state:'visible', timeout:10000});
+                assert.match(await badge.textContent(), new RegExp('^' + label + ' · '), role + ' did not enter the fictional workspace');
+                assert.equal(await frame.locator('#schoolRoleEntry').count(), 0);
+              }
+              console.log('Opened all three isolated demo workspaces without real authentication');
               await noDemo.close();
               const fallback = await browser.newPage({javaScriptEnabled:false});
               await fallback.goto(base+'/schools/');
