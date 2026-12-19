@@ -47,10 +47,12 @@ It must run from a clean `main` checkout of
 5. retrieves the live deployment manifest and key pages from `scholyn.in`;
 6. fails unless the live release matches the exact validated artifact.
 
-The release check blocks the bundled School Dashboard demo and seeded school
-records from reaching production. Releasing the School Dashboard requires real
-authenticated school registration and verification that student and staff access
-remain scoped to their registered school. Do not clear existing live records.
+The Firebase build excludes both school demo implementations. The existing
+`/schools/` route remains available as a landing page for authentic sign-in and
+school account registration, not the new role dashboard. The GitHub Pages
+preview retains the development demo. Publishing the new dashboard requires
+authentic counsellor-led school registration and verified school-scoped
+student and staff access. Do not clear existing live records.
 
 Firestore rules, database and Authentication are not changed by this Hosting
 release. Review and release any future rules changes separately against the

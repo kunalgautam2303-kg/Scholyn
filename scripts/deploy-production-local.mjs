@@ -64,6 +64,12 @@ function verifyArtifact(commit) {
     );
   }
 
+  const homepage = read('_site/index.html');
+  const schoolLanding = read('_site/schools/index.html');
+  assert(!homepage.includes('href="./school-dashboard/'), 'Production homepage must not link to the school demo.');
+  assert(!fs.existsSync('_site/assets/js/schools.js'), 'Production must not publish the legacy school demo script.');
+  assert(schoolLanding.includes('auth/login.html') && schoolLanding.includes('auth/register-school.html'), 'Production school landing must use real account routes.');
+
   const courses = read('_site/courses/index.html');
   const engineering = read('_site/courses/engineering/index.html');
   const bca = read('_site/courses/bca/index.html');
@@ -83,7 +89,13 @@ function verifyArtifact(commit) {
   assert(integrity?.courseLibrary?.targetProfiles === 229, 'Library integrity target is not 229 courses.');
   assert(integrity?.courseLibrary?.catalogueRecords === integrity?.courseLibrary?.approvedProfiles, 'Course catalogue/approved integrity mismatch.');
   assert(integrity?.courseLibrary?.approvedProfiles === integrity?.courseLibrary?.generatedPages, 'Course approved/generated integrity mismatch.');
-  assert(integrity?.courseLibrary?.generatedPages === integrity?.courseLibrary?.sitemapProfiles, 'Course generated/sitemap integrity mismatch.');
+  const { generatedPages, sitemapProfiles, pendingFreshnessReview } = integrity.courseLibrary;
+  assert(
+    Number.isSafeInteger(sitemapProfiles) && sitemapProfiles >= 0
+      && Number.isSafeInteger(pendingFreshnessReview) && pendingFreshnessReview >= 0
+      && generatedPages === sitemapProfiles + pendingFreshnessReview,
+    'Every generated course must be indexed or in the verified freshness review queue.'
+  );
   assert(integrity?.careerLibrary?.activeDomains >= 39, `Expected at least 39 canonical Career domains, found ${integrity?.careerLibrary?.activeDomains ?? 'unknown'}.`);
   assert(integrity?.careerLibrary?.canonicalProfiles === integrity?.careerLibrary?.generatedPages, 'Career canonical/generated integrity mismatch.');
   assert(integrity?.careerLibrary?.generatedPages === integrity?.careerLibrary?.sitemapProfiles, 'Career generated/sitemap integrity mismatch.');
