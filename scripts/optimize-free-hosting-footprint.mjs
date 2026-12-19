@@ -112,7 +112,7 @@ async function optimizePublicDiscoveryCaching() {
 
   const examFile = path.join(OUTPUT_DIR, 'exams', 'index.html');
   let examsHtml = await fs.readFile(examFile, 'utf8');
-  const examPattern = /(<script\b[^>]*\bsrc=["'])\/assets\/js\/exam-guide-hub\.js(?:\?[^"']*)?(["'][^>]*><\/script>)/i;
+  const examPattern = /(<script\b[^>]*\bsrc=["'])(?:\.\.)?\/assets\/js\/exam-guide-hub\.js(?:\?[^"']*)?(["'][^>]*><\/script>)/i;
   if (!examPattern.test(examsHtml)) throw new Error('Exam collection missing filter JavaScript');
   examsHtml = examsHtml.replace(examPattern, `$1/assets/js/exam-guide-hub.js?v=${examHash}$2`);
   await fs.writeFile(examFile, examsHtml, 'utf8');

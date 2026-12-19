@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 -35 70 70">
+ <defs>
+  <radialGradient id="tyre"><stop stop-color="#19171d"/><stop offset=".7" stop-color="#383538"/><stop offset="1" stop-color="#19191d"/></radialGradient>
+  <radialGradient id="rim"><stop stop-color="#b9a895"/><stop offset=".77" stop-color="#eee0cc"/><stop offset="1" stop-color="#8f8074"/></radialGradient>
+ </defs>
+ <circle r="35" fill="url(#tyre)"/><circle r="19" fill="url(#rim)" stroke="#fff8ee"/>
+ <circle r="14.5" fill="none" stroke="#54483e" stroke-width="3" stroke-dasharray="3 8.389"/>
+ <circle r="9" fill="#b4a08b" stroke="#766858"/><circle r="7" fill="url(#rim)"/>
+</svg>

@@ -1,0 +1,104 @@
+.skills { --blue:#205acb; --line:#cddcf0; }
+.skills header { background:white; }
+.skills header a[aria-current],.skills #tabs a[aria-current] { color:var(--blue); text-decoration:underline; text-underline-offset:8px; }
+.skills header .brand { font:700 1.45rem Inter,sans-serif; letter-spacing:-.04em; }
+.skills main { min-height:75vh; padding-bottom:40px; }
+.skills .opening { display:flex; align-items:center; justify-content:space-between; padding:clamp(35px,5vw,74px) 0 34px; }
+.skills h1 { font-size:clamp(2.5rem,5vw,4.25rem); letter-spacing:-.055em; line-height:1.08; }
+.skills h1 span { color:var(--blue); }
+.skills .opening p { margin-bottom:0; font-size:1.1rem; }
+.flight { width:26%; margin-right:2%; flex:none; }
+.skills button,.skills select,.skills input,.skills .lookup { font:500 .96rem/1.4 Inter,system-ui,sans-serif; color:var(--lx-ink); border:1px solid var(--line); background:white; border-radius:12px; min-height:46px; box-shadow:none; }
+.skills button { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:11px 19px; }
+.skills button:hover,.skills select:hover { border-color:#527bca; background:#e5efff; color:#184398; }
+.skills button[aria-pressed=true],.skills button[aria-expanded=true],.skills #more { color:white; background:#153361; border-color:#153361; }
+.skills select { display:block; width:100%; margin-top:5px; padding:9px 30px 9px 12px; appearance:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2310244a' stroke-width='1.5'/%3E%3C/svg%3E"); background-position:right 12px center; background-repeat:no-repeat; background-size:14px; }
+.skills label { font:600 .9rem/1.4 Inter,sans-serif; min-width:0; margin:0; }
+.skills .tools,.skills .lookup,.counter,.card-top { display:flex; align-items:center; gap:12px; }
+.skills .tools button { min-height:54px; }
+.skills .lookup { flex:1; padding:0 14px; gap:8px; }
+.skills .lookup:focus-within { outline:3px solid #2154bf; }
+.skills input[type=search] { border:none; min-width:0; margin:0; width:100%; outline:none; padding:14px 4px; background:none; font-size:1rem; }
+.skills svg:not(.flight) { width:21px; height:21px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; }
+.skills #categories { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; }
+.skills #categories button { padding:9px 14px; min-height:42px; border-radius:30px; font-size:.88rem; }
+.skills #categories button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); }
+#advanced { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr)); gap:18px; margin-top:22px; }
+.counter { justify-content:space-between; margin:28px 0 16px; min-height:44px; }
+.counter strong { font-size:1.24rem; letter-spacing:-.03em; }
+.skills #reset { border:0; background:transparent; color:var(--blue); padding:5px; text-decoration:underline; text-underline-offset:4px; }
+#results { display:grid; gap:18px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.skills .skill-card,.skills .course-card,.skills .practice { position:relative; margin:0; display:flex; flex-direction:column; align-items:start; background:white; border:1px solid #d9e4f4; border-radius:19px; padding:24px; }
+.skills .card-top { width:100%; justify-content:space-between; gap:6px; color:#536682; font-size:.88rem; }
+.skills .icon { display:grid; place-items:center; margin-right:auto; background:#e9f1ff; color:var(--blue); width:46px; height:46px; border-radius:14px; }
+.skills .icon svg { width:26px; height:26px; }
+.skills .save { z-index:1; padding:8px; min-width:44px; min-height:44px; color:#405a7d; border:0; }
+.skills .save[aria-pressed=true] svg { fill:currentColor; }
+.skills .skill-card h2,.skills .course-card h2,.skills #detail h2 { font-size:1.4rem; line-height:1.24; margin:22px 0 8px; }
+.skills .skill-card h2 a { color:inherit; text-decoration:none; }
+.skills .skill-card h2 a::after { content:""; position:absolute; inset:0; border-radius:19px; }
+.skills .skill-card p { margin:0 0 26px; }
+.skills .skill-card .card-link { margin-top:auto; color:var(--blue); font-size:.92rem; font-weight:600; }
+.skills .skill-card:hover,.skills .skill-card:focus-within { border-color:#90b2ed; box-shadow:var(--lx-shadow-2); }
+.skills #detail { padding:40px 0; max-width:940px; margin:auto; }
+.skills #detail h1 { margin:24px 0 18px; }
+.skills #detail .practice { display:block; background:#112b56; color:white; margin:28px 0; border:none; padding:clamp(24px,4vw,42px); }
+.skills .practice small { color:#bdd8ff; }
+.skills #detail .practice p { color:#fff; font-size:1.18rem; }
+.skills .practice button { min-height:44px; }
+.skills .links { display:flex; gap:8px 22px; flex-wrap:wrap; }
+.skills .links a { display:inline-flex; align-items:center; min-height:40px; }
+.skills #detail section { margin:28px 0; padding:8px 0; }
+.skills .course-card h2 { margin-top:12px; }
+.skills .course-card p { margin:5px 0 12px; }
+.skills .course-card details { margin:6px 0 20px; width:100%; padding:0; border:0; background:none; }
+.skills .course-card summary { padding:8px 0; cursor:pointer; font-weight:600; }
+.skills .course-card > a { margin-top:auto; }
+.skills #more { margin:30px auto; display:flex; }
+.skills #tabs { padding-top:0; margin-bottom:16px; }
+.skills .empty { grid-column:1/-1; }
+@media(prefers-reduced-motion:no-preference){
+ .skill-card { transition:box-shadow .25s,border-color .25s,transform .25s; }
+ .skill-card:hover { transform:translateY(-3px); }
+ .flight { animation:depart .72s cubic-bezier(.2,.75,.2,1) backwards; }
+ @keyframes depart { from { opacity:0; transform:translate(-25px,10px) } }
+}
+@media(max-width:970px){ #results { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px){
+ .skills header nav { gap:14px; }
+ .skills header .brand { width:100%; font-size:1.3rem; }
+ .skills header nav a:not(.brand) { min-height:34px; font-size:.95rem; }
+ .flight { display:none; }
+ .skills .opening { padding:32px 0 24px; }
+ .skills .tools { flex-wrap:wrap; gap:8px; }
+ .skills .lookup { flex-basis:100%; }
+ .skills .tools button { flex:1; min-height:44px; }
+ .skills #categories button { padding:8px 12px; }
+ .skills .counter { margin:16px 0 12px; }
+ .skills .skill-card,.skills .course-card { padding:18px; }
+}
+@media(max-width:620px){ #results { grid-template-columns:1fr; } }
+.skills #detail .practice h2 { color:white; }
+.skills #detail .practice button { color:#12346c; background:#fff; }
+.skills #detail .practice button:focus-visible { outline-color:#fff; }
+.skills #detail section { padding:0; border:none; background:transparent; }
+.skills #detail section h2 { margin-bottom:10px; }
+.skills .lookup,.skills .tools button { min-height:52px; }
+.skills .practice button:hover { text-decoration:underline; }
+.skills .course-card summary { min-height:44px; }
+.skills #recommendations,.skills #comparison { margin:0 0 24px; padding:20px; border-radius:18px; background:#e5efff; }
+.skills #recommendations { display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px; }
+.skills .compare-grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); }
+.skills .compare-grid > div { display:flex; flex-direction:column; align-items:flex-start; }
+.skills .compare-grid p { margin:4px 0; }
+.skills .compare-grid button { margin-top:auto; }
+.skills #comparison h2 { font-size:1.25rem; margin:0 0 16px; }
+.skills [data-compare] { margin-top:16px; }
+.skills [data-compare]:disabled { opacity:.55; cursor:not-allowed; }
+.skills #detail .practice h2 { margin-top:10px; }
+
+.occupation-codes { margin-block:18px; padding:20px; border:1px solid #cbdaf0; border-radius:18px; background:white; overflow-wrap:anywhere; }
+.occupation-codes summary { cursor:pointer; font-weight:650; color:#163d88; }
+.occupation-codes > div { display:grid; gap:4px; padding:14px 0; border-top:1px solid #dce5f1; }
+.occupation-codes > div p { margin:0; }
+.occupation-codes > div a { color:#174aa3; line-height:1.6; }

@@ -26,7 +26,13 @@ for (const page of pages) {
   }
   if (!html.includes(`<link rel="canonical" href="${page.url}">`)) errors.push(`Canonical mismatch in ${page.outputFile}`);
   if (!html.includes('BreadcrumbList')) errors.push(`Missing BreadcrumbList JSON-LD in ${page.outputFile}`);
-  if (!/<a\s+[^>]*href="\/[^"#]+/i.test(html)) errors.push(`No crawlable internal links in ${page.outputFile}`);
+  // Project-relative and root-relative links both resolve within the canonical site.
+  const internal = [...html.matchAll(/<a\s+[^>]*?\bhref="([^"#]+)"/gi)].some(([, href]) => {
+    if (!/^(?:\.\.?)?\/(?!\/)/.test(href)) return false;
+    const target = new URL(href, page.url);
+    return target.origin === new URL(page.url).origin && target.pathname !== page.pathname;
+  });
+  if (!internal) errors.push(`No crawlable internal links in ${page.outputFile}`);
   if (!/<meta name="description" content=".{40,180}">/i.test(html)) errors.push(`Missing or weak meta description in ${page.outputFile}`);
 }
 

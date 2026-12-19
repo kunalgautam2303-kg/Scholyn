@@ -39,11 +39,10 @@ const ALLOWED_EVIDENCE_TIERS = new Set([
   'registry-identity-only'
 ]);
 
-test('legacy college completion archive remains reproducible provenance', { skip: __skipIfMissing('data/national-official-page-enrichment-colleges-completion-audit.json') }, async () => {
-  const [completionBatches, progress, audit] = await Promise.all([
+test('legacy college completion archive remains reproducible provenance', async () => {
+  const [completionBatches, progress] = await Promise.all([
     readCompletionBatches(),
-    readJson('data/national-official-page-enrichment-colleges-completion-progress.json'),
-    readJson('data/national-official-page-enrichment-colleges-completion-audit.json')
+    readJson('data/national-official-page-enrichment-colleges-completion-progress.json')
   ]);
 
   assert.equal(progress.status, 'complete');
@@ -52,9 +51,6 @@ test('legacy college completion archive remains reproducible provenance', { skip
   assert.equal(progress.remainingBeforeCompletion + progress.previouslyDeepOfficialSourceEnriched, EXPECTED_COLLEGES);
   assert.equal(progress.fullEnrichmentOverlayCount + progress.aisheCodeAlignmentOverlayCount, EXPECTED_COLLEGES);
   assert.equal(progress.completionBatchFileCount, completionBatches.length);
-  assert.equal(audit.institutionCount, EXPECTED_COLLEGES);
-  assert.equal(audit.completedOfficialSourceEnrichedCount, EXPECTED_COLLEGES);
-  assert.equal(audit.nameDisambiguatedCount, progress.nameDisambiguatedCount);
 
   let recordCount = 0;
   const recordCodes = new Set();
@@ -82,6 +78,14 @@ test('legacy college completion archive remains reproducible provenance', { skip
   assert.equal(recordCount, progress.fullEnrichmentOverlayCount + progress.aisheCodeAlignmentOverlayCount);
   assert.equal(recordCodes.size, EXPECTED_COLLEGES);
   assert.equal(progress.sourceModeCounts.institutionWebsite + progress.sourceModeCounts.aisheAuthorityOnly, EXPECTED_COLLEGES);
+});
+
+test('legacy college completion archive remains reproducible provenance (historical audit)', { skip: __skipIfMissing('data/national-official-page-enrichment-colleges-completion-audit.json') }, async () => {
+  const progress = await readJson('data/national-official-page-enrichment-colleges-completion-progress.json');
+  const audit = await readJson('data/national-official-page-enrichment-colleges-completion-audit.json');
+  assert.equal(audit.institutionCount, EXPECTED_COLLEGES);
+  assert.equal(audit.completedOfficialSourceEnrichedCount, EXPECTED_COLLEGES);
+  assert.equal(audit.nameDisambiguatedCount, progress.nameDisambiguatedCount);
   assert.ok(audit.sourceExceptions.some(value => value.includes('AISHE Higher Education Directory')));
 });
 

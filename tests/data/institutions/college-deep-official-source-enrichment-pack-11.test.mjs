@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -11,18 +12,11 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 11 publishes official-source college details with source-limited boundaries', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-11-audit.json') }, async () => {
-  const [pack, audit] = await Promise.all([
-    readJson(sourceFile),
-    readJson(auditFile)
-  ]);
+test('pack 11 publishes official-source college details with source-limited boundaries', async () => {
+  const pack = await readJson(sourceFile);
 
   assert.equal(pack.meta?.recordCount, 10);
   assert.equal(pack.universities.length, 10);
-  assert.equal(audit.recordCount, 10);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.unsupportedFeesPublished, false);
-  assert.equal(audit.publicationBoundary.unsupportedPlacementOutcomesPublished, false);
 
   const records = new Map(pack.universities.map(record => [record.id, record]));
   assert.ok(records.get('dr-kiran-c-patel-medical-college-and-research-institute').admissionProfile.feeStructure.items.some(row => row.amount === 'INR 26,00,000'));
@@ -44,6 +38,14 @@ test('pack 11 publishes official-source college details with source-limited boun
   }
 });
 
+test('pack 11 publishes official-source college details with source-limited boundaries (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-11-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 10);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.unsupportedFeesPublished, false);
+  assert.equal(audit.publicationBoundary.unsupportedPlacementOutcomesPublished, false);
+});
+
 test('pack 11 is promoted into generated records and clears only supported queue rows', async () => {
   const [generated, fees, scholarships, facilities, contacts, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -54,18 +56,18 @@ test('pack 11 is promoted into generated records and clears only supported queue
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
 
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
   const missingById = new Map(queue.matched.map(item => [item.curatedId, item.missingFields]));
 
-  assert.deepEqual(missingById.get('dr-kiran-c-patel-medical-college-and-research-institute'), []);
-  assert.deepEqual(missingById.get('dr-kns-memorial-institute-of-medical-sciences'), []);
-  assert.deepEqual(missingById.get('erode-college-of-law'), []);
-  assert.deepEqual(missingById.get('fddi-chhindwara'), []);
-  assert.deepEqual(missingById.get('fddi-guna'), []);
-  assert.deepEqual(missingById.get('fddi-patna'), []);
-  assert.deepEqual(missingById.get('fddi-rohtak'), []);
-  assert.deepEqual(missingById.get('gandhi-medical-college-bhopal'), []);
-  assert.deepEqual(missingById.get('gandhi-medical-college-secunderabad'), []);
+  assertPublicQueueFields(queue, generated, 'dr-kiran-c-patel-medical-college-and-research-institute', []);
+  assertPublicQueueFields(queue, generated, 'dr-kns-memorial-institute-of-medical-sciences', []);
+  assertPublicQueueFields(queue, generated, 'erode-college-of-law', []);
+  assertPublicQueueFields(queue, generated, 'fddi-chhindwara', []);
+  assertPublicQueueFields(queue, generated, 'fddi-guna', []);
+  assertPublicQueueFields(queue, generated, 'fddi-patna', []);
+  assertPublicQueueFields(queue, generated, 'fddi-rohtak', []);
+  assertPublicQueueFields(queue, generated, 'gandhi-medical-college-bhopal', []);
+  assertPublicQueueFields(queue, generated, 'gandhi-medical-college-secunderabad', []);
   assert.deepEqual(missingById.get('dr-radhakrishnan-government-medical-college-hamirpur'), [
     'admissionProcess',
     'officialAdmissionsLink',

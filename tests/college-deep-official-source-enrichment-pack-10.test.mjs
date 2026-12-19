@@ -13,22 +13,17 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 10 publishes official-source medical and architecture fee details only', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-10-audit.json') }, async () => {
-  const [medical, architecture, audit] = await Promise.all([
+test('pack 10 publishes official-source medical and architecture fee details only', async () => {
+  const [medical, architecture] = await Promise.all([
     readJson(medicalSourceFile),
-    readJson(architectureSourceFile),
-    readJson(auditFile)
+    readJson(architectureSourceFile)
   ]);
 
   assert.equal(medical.meta?.recordCount, 5);
   assert.equal(architecture.meta?.recordCount, 3);
-  assert.equal(audit.recordCount, 8);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
-  assert.equal(audit.sourcePolicy.scannedOfficialPdfsRenderedBeforeNumericFeesPublished, true);
 
   const records = [...medical.universities, ...architecture.universities];
-  assert.equal(records.length, audit.recordCount);
+  assert.equal(records.length, 8);
   assert.ok(records.every(record => record.reviewStatus === 'official-source-enriched'));
   assert.ok(records.every(record => record.officialLinks.every(link => allowedHost(link.url))));
 
@@ -58,6 +53,17 @@ test('pack 10 publishes official-source medical and architecture fee details onl
   assert.ok(dbsa.admissionProfile.feeStructure.items.some(item => item.amount === 'INR 82,500'));
   assert.ok(dbsa.scholarships.some(value => value.includes('50%')));
   assert.ok(dbsa.hostel.some(value => value.includes('yearly basis')));
+});
+
+test('pack 10 publishes official-source medical and architecture fee details only (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-10-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 8);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
+  assert.equal(audit.sourcePolicy.scannedOfficialPdfsRenderedBeforeNumericFeesPublished, true);
+  const inputs = await Promise.all([medicalSourceFile, architectureSourceFile].map(readJson));
+  const records = inputs.flatMap(input => input.universities);
+  assert.equal(records.length, audit.recordCount);
 });
 
 test('pack 10 is promoted into canonical generated domain records', async () => {

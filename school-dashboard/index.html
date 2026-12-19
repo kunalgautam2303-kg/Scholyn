@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholyn — School Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../assets/images/logo.png" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <link rel="stylesheet" href="./school-dashboard-utilities.css" />
+  <link rel="stylesheet" href="./school-dashboard.css" />
+</head>
+<body class="min-h-screen bg-[#F6F9FC] text-[#0F2147]">
+
+  <!-- LIGHT SCHOLYN NAVIGATION (NO ADMIN TAB IN PUBLIC SCHOOL NAV) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#DCE6F5] no-print">
+    <div class="w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left">
+        <img class="school-brand-logo" src="../assets/images/logo.png" alt="" width="40" height="40" />
+        <span class="font-display font-extrabold text-[#0F2147] tracking-tight">Scholyn</span>
+        <span class="hidden sm:inline text-xs text-slate-400">· School Dashboard</span>
+      </button>
+
+      <!-- Active Session Context Pill (shown when logged into a role) -->
+      <div id="activeSessionBar" class="hidden items-center gap-2">
+        <span id="activeRoleBadge" class="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#0F2147]">Counsellor · SCH-DEMO-001</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="counsellorHeaderTools" class="hidden items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#F6F9FC] border border-[#DCE6F5] text-xs font-bold text-[#2563EB] inline-flex items-center gap-1">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span id="headerModProgress">0 / 8</span>
+          </span>
+          <button type="button" id="openDeskBtn" class="px-3 py-1 rounded-full bg-white hover:bg-[#EFF6FF] border border-[#DCE6F5] text-xs font-bold text-[#0F2147] transition inline-flex items-center gap-1.5">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+            <span>Desk (<span id="headerDeskCount">0</span>)</span>
+          </button>
+        </div>
+        <button type="button" id="switchPortalBtn" class="hidden px-3 py-1.5 rounded-full bg-white hover:bg-[#F6F9FC] border border-[#DCE6F5] text-xs font-bold text-[#0F2147] transition inline-flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span>Switch role</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <a class="school-skip" href="#tabContent">Skip to dashboard</a>
+  <div class="school-preview-note no-print">
+    <span><strong>School Dashboard demo.</strong> Fictional records only. Changes reset on reload. Do not enter real student information.</span>
+    <a href="../">Back to Scholyn</a>
+  </div>
+
+  <!-- AIRY LIGHT SCHOLYN HEADER (ZERO HEAVY DARK BLOCKS) -->
+  <section id="counsellorHeroSection" class="w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-5 no-print">
+    <div class="flex items-center justify-between gap-6">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">SCHOLYN INSTITUTIONAL SUITE</span>
+          <span id="counsellorSchoolBadge" class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[11px] font-bold text-[#0F2147]">Scholyn Demo School · SCH-DEMO-001</span>
+        </div>
+        <h1 class="font-serif-scholyn text-3xl sm:text-5xl font-bold text-[#0F2147] tracking-tight mt-1">School Dashboard</h1>
+        <div id="counsellorIdentityLine" class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600">
+          <span>School Counsellor: <strong class="text-[#0F2147]">Demo Counsellor</strong></span>
+          <span>Principal: <strong class="text-[#0F2147]">Demo Principal</strong></span>
+        </div>
+      </div>
+      <svg class="hidden md:block w-32 h-22 shrink-0" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="24" y="96" width="132" height="8" rx="2" fill="#E5D5B7"/>
+        <rect x="34" y="54" width="112" height="42" fill="#F4EAD5" stroke="#D8C39E" stroke-width="1.5"/>
+        <polygon points="90,26 42,54 138,54" fill="#EFE1C6" stroke="#D8C39E" stroke-width="1.5"/>
+        <rect x="46" y="60" width="8" height="36" fill="#FAF5EA"/>
+        <rect x="64" y="60" width="8" height="36" fill="#FAF5EA"/>
+        <rect x="108" y="60" width="8" height="36" fill="#FAF5EA"/>
+        <rect x="126" y="60" width="8" height="36" fill="#FAF5EA"/>
+        <rect x="82" y="66" width="16" height="30" rx="8" fill="#0F2147" opacity="0.14"/>
+        <line x1="90" y1="26" x2="90" y2="8" stroke="#8A6D3B" stroke-width="2"/>
+        <path d="M90 10 L108 15 L90 20 Z" fill="#D99B26"/>
+      </svg>
+    </div>
+
+    <!-- CLEAN WHITE SEARCH & SECTION PILLS CARD -->
+    <div class="mt-5 bg-white rounded-2xl border border-[#DCE6F5] p-4 sm:p-5 shadow-[0_2px_10px_rgba(15,33,71,0.03)]">
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+        <div class="relative flex-1 w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input id="globalSearchInput" type="text" placeholder="Search NEP 2020, Holland RIASEC, ADHD, Armed Forces, Study Abroad, or any case..." class="w-full pl-10 pr-10 py-2.5 rounded-full border border-[#CBD5E1] text-sm text-[#0F2147] bg-white focus:outline-none focus:border-[#2563EB]" />
+          <button type="button" id="clearSearchBtn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-[#0F2147]">✕</button>
+        </div>
+        <div class="hidden lg:flex items-center gap-1.5 shrink-0">
+          <button type="button" class="quick-search-chip px-2.5 py-1.5 rounded-full bg-[#F6F9FC] hover:bg-[#EFF6FF] border border-[#DCE6F5] text-[11px] font-semibold text-slate-600" data-q="NEP 2020">NEP 2020</button>
+          <button type="button" class="quick-search-chip px-2.5 py-1.5 rounded-full bg-[#F6F9FC] hover:bg-[#EFF6FF] border border-[#DCE6F5] text-[11px] font-semibold text-slate-600" data-q="ADHD">ADHD &amp; RPwD</button>
+          <button type="button" class="quick-search-chip px-2.5 py-1.5 rounded-full bg-[#F6F9FC] hover:bg-[#EFF6FF] border border-[#DCE6F5] text-[11px] font-semibold text-slate-600" data-q="Litmus">14-Cert Audit</button>
+        </div>
+      </div>
+
+      <div id="searchResultsBanner" class="hidden mt-3 pt-3 border-t border-slate-100">
+        <div id="searchResultsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2" role="tablist">
+        <button type="button" class="pillar-tab" data-tab="curriculum"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span>Become a Counsellor</span><span class="text-[11px] opacity-75">8</span></button>
+        <button type="button" class="pillar-tab" data-tab="eligibility"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span>Any-Combo Pathways</span><span class="text-[11px] opacity-75">18</span></button>
+        <button type="button" class="pillar-tab" data-tab="simulator"><i data-lucide="message-square-warning" class="w-4 h-4"></i><span>“What Would You Advise?”</span><span class="text-[11px] opacity-75">22+</span></button>
+        <button type="button" class="pillar-tab" data-tab="playbooks"><i data-lucide="book-open-check" class="w-4 h-4"></i><span>Playbooks &amp; Handouts</span><span class="text-[11px] opacity-75">4+4</span></button>
+        <button type="button" class="pillar-tab" data-tab="students"><i data-lucide="users" class="w-4 h-4"></i><span>My Students</span><span id="tabStudentCount" class="text-[11px] opacity-75">6</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN DYNAMIC WORKSPACE -->
+  <main id="tabContent" tabindex="-1" class="w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 pb-16"></main>
+
+  <!-- SAVED DESK SLIDE-OVER DRAWER -->
+  <div id="deskDrawer" class="hidden fixed inset-0 z-50 flex justify-end no-print">
+    <div id="deskBackdrop" class="fixed inset-0 bg-[#0F2147]/25 backdrop-blur-[1px]"></div>
+    <div class="relative z-10 w-full max-w-md bg-white h-full shadow-2xl border-l border-[#DCE6F5] flex flex-col">
+      <div class="p-5 border-b border-[#E2E8F0] flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">Quick Session Access</div>
+          <h3 class="font-serif-scholyn text-xl font-bold text-[#0F2147]">Saved Counsellor Desk</h3>
+        </div>
+        <button type="button" id="closeDeskBtn" class="p-1.5 rounded-lg border border-[#DCE6F5] text-slate-500 hover:text-[#0F2147]">✕</button>
+      </div>
+      <div id="deskDrawerList" class="p-4 flex-1 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- READINESS RECORD MODAL -->
+  <div id="readinessModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2147]/30 backdrop-blur-[1px]">
+    <div class="bg-white rounded-2xl border border-[#DCE6F5] max-w-lg w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-scholyn text-xl font-bold text-[#0F2147]">Counsellor Readiness Record</h3>
+        <button type="button" id="closeReadinessBtn" class="no-print text-slate-400 hover:text-[#0F2147]">✕</button>
+      </div>
+      <div id="readinessModalBody"></div>
+      <div class="mt-5 flex justify-end gap-2 no-print">
+        <button type="button" id="printReadinessBtn" class="px-4 py-2 rounded-full bg-[#2563EB] text-white text-xs font-bold">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINIMAL FOOTER WITH DEMO FOOTER -->
+  <footer class="w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 mt-14 py-6 border-t border-[#DCE6F5] flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400 no-print">
+    <div>Scholyn.in · School Dashboard · School workspace demo</div>
+    <div class="flex items-center gap-4">
+      <span>Fictional school workspace</span>
+    </div>
+  </footer>
+
+  <!-- SHAREABLE SCHOOL INVITE & QR MODAL -->
+  <div id="schoolInviteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl border border-[#DCE6F5] shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#DCE6F5] flex items-center justify-between no-print">
+        <span class="text-xs font-bold text-[#0F2147]">Shareable demo link</span>
+        <button type="button" id="closeSchoolInviteBtn" class="text-slate-400 hover:text-[#0F2147] font-bold text-lg leading-none">×</button>
+      </div>
+      <div id="schoolInviteModalBody" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-[#0F2147] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 no-print"></div>
+
+  <noscript>Enable JavaScript to explore the School Dashboard demo.</noscript>
+  <script src="./school-dashboard-icons.js" defer></script>
+  <script src="./school-dashboard.js" defer></script>
+</body>
+</html>

@@ -12,8 +12,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('AGMC pack uses current official AGMC sources and preserves dead-domain boundary', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-4-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('AGMC pack uses current official AGMC sources and preserves dead-domain boundary', async () => {
+  const document = await readJson(sourceFile);
   const [record] = document.universities;
   const serialized = JSON.stringify(record).toLowerCase();
 
@@ -26,13 +26,17 @@ test('AGMC pack uses current official AGMC sources and preserves dead-domain bou
   assert.equal(host(record.feeSource), 'agmc.ac.in');
   assert.ok(record.summary.includes('agmc.nic.in domain did not resolve'));
   assert.ok(record.sourceLimitations.some(note => note.includes('agmc.nic.in')));
-  assert.equal(audit.sourcePolicy.deadAisheDomainUsedForClaims, false);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
   assert.ok(record.officialLinks.every(link => ['agmc.ac.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
 
   for (const blocked of ['averagepackage', 'highestpackage', 'placementrate', 'recruiters', 'ranking position']) {
     assert.equal(serialized.includes(blocked), false, `${blocked} must remain absent`);
   }
+});
+
+test('AGMC pack uses current official AGMC sources and preserves dead-domain boundary (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-4-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy.deadAisheDomainUsedForClaims, false);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
 });
 
 test('AGMC pack publishes official programmes, fees, concession, recognition and contact', async () => {

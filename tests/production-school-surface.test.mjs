@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {prepareProductionSchoolSurface} from '../scripts/prepare-production-school-surface.mjs';
+
+test('production replaces both school demos with real account entry points', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(),'scholyn-no-demo-'));
+  try {
+    for (const dir of ['school-dashboard','schools','assets/js','auth','school','counselor','student','src/pages/public/home']) {
+      await fs.mkdir(path.join(root,dir),{recursive:true});
+    }
+    const fixtures = {
+      'index.html':'<a class="hm-pill gold" href="./school-dashboard/">Explore the School Dashboard</a>',
+      'school-dashboard/index.html':'School Dashboard demo.',
+      'school-dashboard/school-dashboard.js':'const SAMPLE_SCHOOLS = []',
+      'assets/js/schools.js':'Demo only',
+      'src/pages/public/home/index.source.html':'Preview HTML source',
+      'schools/index.html':'Legacy school demo',
+      'auth/login.html':'Existing sign in',
+      'auth/register-school.html':'Existing registration',
+      'auth/register-counselor.html':'Counsellor invitation',
+      'auth/register-student.html':'Student school code',
+      'school/dashboard.html':'School account dashboard',
+      'counselor/dashboard.html':'Counsellor dashboard',
+      'student/dashboard.html':'Student dashboard',
+    };
+    for (const [file,text] of Object.entries(fixtures)) await fs.writeFile(path.join(root,file),text);
+    await prepareProductionSchoolSurface(root);
+    await prepareProductionSchoolSurface(root);
+    assert.match(await fs.readFile(path.join(root,'index.html'),'utf8'),/href="\.\/schools\/">Explore the School Dashboard/);
+    const landing = await fs.readFile(path.join(root,'schools/index.html'),'utf8');
+    assert.match(landing,/auth\/login\.html/);
+    assert.match(landing,/auth\/register-school\.html/);
+    assert.match(landing,/auth\/register-counselor\.html/);
+    assert.match(landing,/auth\/register-student\.html/);
+    assert.match(landing,/authorized to register your school/);
+    assert.doesNotMatch(landing,/sample|demo|fake/i);
+    assert.equal(await fs.readFile(path.join(root,'auth/login.html'),'utf8'),fixtures['auth/login.html']);
+    await assert.rejects(fs.stat(path.join(root,'school-dashboard')),{code:'ENOENT'});
+    await assert.rejects(fs.stat(path.join(root,'assets/js/schools.js')),{code:'ENOENT'});
+    await assert.rejects(fs.stat(path.join(root,'src/pages/public/home/index.source.html')),{code:'ENOENT'});
+  } finally { await fs.rm(root,{recursive:true,force:true}); }
+});

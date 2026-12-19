@@ -12,8 +12,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('ASADI pack publishes only official programme, admission and fee claims', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-3-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('ASADI pack publishes only official programme, admission and fee claims', async () => {
+  const document = await readJson(sourceFile);
   const [record] = document.universities;
   const serialized = JSON.stringify(record).toLowerCase();
 
@@ -37,13 +37,17 @@ test('ASADI pack publishes only official programme, admission and fee claims', {
   assert.ok(record.contact.address.includes('Silversand Island'));
   assert.equal(record.contact.email, 'info@asadi.edu.in');
   assert.equal(record.contact.admissionsPhone, '+91 9847312299');
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
   assert.ok(record.officialLinks.every(link => ['asadi.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
 
   for (const blocked of ['averagepackage', 'highestpackage', 'placementrate', 'recruiters']) {
     assert.equal(serialized.includes(blocked), false, `${blocked} must remain absent`);
   }
+});
+
+test('ASADI pack publishes only official programme, admission and fee claims (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-3-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 });
 
 test('ASADI pack is promoted into canonical generated domain records', async () => {

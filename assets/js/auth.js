@@ -133,6 +133,7 @@ function buildProfile(role) {
         role,
         displayName: field("schoolName"),
         schoolName: field("schoolName"),
+        contactPerson: field("contactPerson"),
         principalName: field("principalName"),
         careerCounselorName: field("careerCounselorName") || field("counselorName"),
         email: field("email") || field("schoolEmail"),

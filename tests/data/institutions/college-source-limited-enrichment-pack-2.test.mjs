@@ -17,9 +17,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, "utf8"));
 }
 
-test("source-limited college pack 2 records official evidence without inventing unsupported fields", { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-2-audit.json') }, async () => {
+test("source-limited college pack 2 records official evidence without inventing unsupported fields", async () => {
   const document = await readJson(sourceFile);
-  const audit = await readJson(auditFile);
   const [record] = document.universities;
   const serialized = JSON.stringify(record).toLowerCase();
 
@@ -41,12 +40,16 @@ test("source-limited college pack 2 records official evidence without inventing 
   assert.equal(record.placement?.summary.includes("No official placement report"), true);
   assert.equal(record.contact?.address.includes("Dabrai, Samshabad, Agra"), true);
   assert.ok(record.officialLinks.every(link => allowedHosts.has(host(link.url))), "only official or authority hosts are allowed");
-  assert.equal(audit.sourcePolicy?.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary?.programmeNamesPublished, false);
 
   for (const blocked of ["averagepackage", "highestpackage", "placementrate", "recruiters", "ranking position", "annualfee", "feeamount"]) {
     assert.equal(serialized.includes(blocked), false, `${blocked} must remain absent`);
   }
+});
+
+test("source-limited college pack 2 records official evidence without inventing unsupported fields (historical audit)", { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-2-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy?.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary?.programmeNamesPublished, false);
 });
 
 test("source-limited college pack 2 is promoted into canonical records", async () => {

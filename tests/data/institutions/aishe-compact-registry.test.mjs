@@ -61,17 +61,17 @@ test('AISHE search runs in a worker without a verification allowlist', async () 
   assert.match(client, /information currently available in Scholyn/i);
 });
 
-test('Phase 1 uses publish-first institution policy', async () => {
+test('Phase 1 uses government/public institution publication policy', async () => {
   const [policy, publicationIndex] = await Promise.all([
     readJson('data/phase1-institution-catalog-policy.json'),
     readJson('data/generated/institutions/publication-index.json')
   ]);
-  assert.equal(policy.publicationRules.publicProfilesRequireVerifiedProgrammes, false);
-  assert.equal(policy.publicationRules.profilesWithoutVerifiedProgrammesRemainInternal, false);
-  assert.equal(policy.publicationRules.allAvailableInstitutionIdentitiesReceiveBasicProfiles, true);
-  assert.equal(policy.publicationRules.manualVerificationDoesNotBlockPublication, true);
-  assert.equal(policy.deployment.requiredEntityPageCountMode, 'all-source-identities');
-  assert.equal(publicationIndex.status, 'all-available-public');
+  assert.equal(policy.publicationRules.governmentPublicInstitutionsOnly, true);
+  assert.equal(policy.publicationRules.privateUniversitiesExcluded, true);
+  assert.equal(policy.publicationRules.privateCollegesExcluded, true);
+  assert.equal(policy.publicationRules.privateUniversityEntranceTestsExcluded, true);
+  assert.equal(policy.deployment.requiredEntityPageCountMode, 'government-public-filtered-source-identities');
+  assert.equal(publicationIndex.status, 'government-public-only');
   assert.ok(Array.isArray(publicationIndex.records));
   assert.ok(publicationIndex.records.length > 0);
 });

@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 
 const PROJECT_ID = 'scholyn-49ea2';
 const SITE_URL = 'https://scholyn.in';
-const REPOSITORY = 'kunalgautamsa2303/CareerGuide';
+const REPOSITORY = 'kunalgautam2303-kg/Scholyn';
+const ORIGIN_URL = `https://github.com/${REPOSITORY}.git`;
 const FIREBASE_VERSION = '14.15.2';
 
 function run(command, args, options = {}) {
@@ -52,7 +53,34 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
+function engineeringRouteReady(html) {
+  const reviewed =
+    html.includes('What if Engineering is not the right fit for me?')
+    && html.includes('If Maths is the part you do not want');
+  const safelyWithheld =
+    /<meta name="robots" content="noindex,follow">/i.test(html)
+    && html.includes('Scholyn quality quarantine:')
+    && html.includes('Return to the verified library');
+  return reviewed || safelyWithheld;
+}
+
 function verifyArtifact(commit) {
+  const schoolDashboard = '_site/school-dashboard/index.html';
+  const schoolDashboardScript = '_site/school-dashboard/school-dashboard.js';
+  if (fs.existsSync(schoolDashboard)) {
+    assert(
+      !/School Dashboard demo\.|Fictional records only\./i.test(read(schoolDashboard))
+        && !(fs.existsSync(schoolDashboardScript) && /\bSAMPLE_SCHOOLS\s*=|\bSCH-DEMO-001\b/.test(read(schoolDashboardScript))),
+      'Production deploy blocked: the School Dashboard artifact contains the demo or seeded school records.'
+    );
+  }
+
+  const homepage = read('_site/index.html');
+  const schoolLanding = read('_site/schools/index.html');
+  assert(!homepage.includes('href="./school-dashboard/'), 'Production homepage must not link to the school demo.');
+  assert(!fs.existsSync('_site/assets/js/schools.js'), 'Production must not publish the legacy school demo script.');
+  assert(schoolLanding.includes('auth/login.html') && schoolLanding.includes('auth/register-school.html'), 'Production school landing must use real account routes.');
+
   const courses = read('_site/courses/index.html');
   const engineering = read('_site/courses/engineering/index.html');
   const bca = read('_site/courses/bca/index.html');
@@ -62,8 +90,11 @@ function verifyArtifact(commit) {
   const integrity = JSON.parse(read('_site/data/generated/library-integrity.json'));
 
   assert(courses.includes('Start with your question.'), 'Course hub is not the counselor-style version.');
-  assert(engineering.includes('What if Engineering is not the right fit for me?'), 'Engineering counselor alternative section is missing.');
-  assert(engineering.includes('If Maths is the part you do not want'), 'Engineering Maths alternative guidance is missing.');
+  assert(engineeringRouteReady(engineering), 'Engineering guide must be reviewed or explicitly withheld with the standard noindex page.');
+  if (engineering.includes('Scholyn quality quarantine:')) {
+    const queued = read('docs/course-review-queue.csv').split(/\r?\n/).some(row => row.startsWith('engineering,'));
+    assert(queued, 'The Engineering quality hold must have a named review-queue entry.');
+  }
   assert(bca.includes('Bachelor of Computer Applications'), 'BCA guide is missing.');
   assert(bscCs.includes('B.Sc Computer Science'), 'B.Sc Computer Science guide is missing.');
   assert(publication.status === 'government-public-only', 'Institution publication policy is not government/public-only.');
@@ -72,7 +103,13 @@ function verifyArtifact(commit) {
   assert(integrity?.courseLibrary?.targetProfiles === 229, 'Library integrity target is not 229 courses.');
   assert(integrity?.courseLibrary?.catalogueRecords === integrity?.courseLibrary?.approvedProfiles, 'Course catalogue/approved integrity mismatch.');
   assert(integrity?.courseLibrary?.approvedProfiles === integrity?.courseLibrary?.generatedPages, 'Course approved/generated integrity mismatch.');
-  assert(integrity?.courseLibrary?.generatedPages === integrity?.courseLibrary?.sitemapProfiles, 'Course generated/sitemap integrity mismatch.');
+  const { generatedPages, sitemapProfiles, pendingFreshnessReview } = integrity.courseLibrary;
+  assert(
+    Number.isSafeInteger(sitemapProfiles) && sitemapProfiles >= 0
+      && Number.isSafeInteger(pendingFreshnessReview) && pendingFreshnessReview >= 0
+      && generatedPages === sitemapProfiles + pendingFreshnessReview,
+    'Every generated course must be indexed or in the verified freshness review queue.'
+  );
   assert(integrity?.careerLibrary?.activeDomains >= 39, `Expected at least 39 canonical Career domains, found ${integrity?.careerLibrary?.activeDomains ?? 'unknown'}.`);
   assert(integrity?.careerLibrary?.canonicalProfiles === integrity?.careerLibrary?.generatedPages, 'Career canonical/generated integrity mismatch.');
   assert(integrity?.careerLibrary?.generatedPages === integrity?.careerLibrary?.sitemapProfiles, 'Career generated/sitemap integrity mismatch.');
@@ -80,10 +117,14 @@ function verifyArtifact(commit) {
   const manifest = JSON.parse(read('_site/deployment-manifest.json'));
   assert(manifest.commit === commit, 'Deployment manifest commit does not match the checked-out commit.');
   assert(manifest.hosting === 'firebase', 'Deployment manifest hosting target is not Firebase.');
+  assert(manifest.repository === REPOSITORY && manifest.deploymentScope === 'hosting-only', 'Deployment manifest scope or repository is incorrect.');
 }
 
 function assertCurrentRemoteMain(commit) {
-  const remoteMain = output('git', ['rev-parse', 'origin/main']);
+  const remote = output('git', ['remote', 'get-url', 'origin']);
+  assert(remote === ORIGIN_URL, `Production deploy requires origin ${ORIGIN_URL}. Current origin: ${remote}.`);
+  const [remoteMain, ref] = output('git', ['ls-remote', '--exit-code', 'origin', 'refs/heads/main']).split(/\s+/);
+  assert(ref === 'refs/heads/main', 'Could not verify the GitHub main release ref.');
   assert(
     remoteMain === commit,
     `Production deploy blocked: checked-out commit ${commit} does not match current origin/main ${remoteMain}.`
@@ -94,7 +135,7 @@ async function verifyLive(expected) {
   const paths = [
     ['/deployment-manifest.json', (body) => JSON.stringify(JSON.parse(body)) === JSON.stringify(expected)],
     ['/courses/', (body) => body.includes('Start with your question.')],
-    ['/courses/engineering/', (body) => body.includes('If Maths is the part you do not want')],
+    ['/courses/engineering/', engineeringRouteReady],
     ['/courses/bca/', (body) => body.includes('Bachelor of Computer Applications')],
     ['/courses/bsc-computer-science/', (body) => body.includes('B.Sc Computer Science')],
     ['/data/generated/institutions/publication-index.json', (body) => JSON.parse(body).status === 'government-public-only']
@@ -143,14 +184,15 @@ const manifest = {
   repository: REPOSITORY,
   canonicalOrigin: SITE_URL,
   hosting: 'firebase',
-  firestoreRules: 'firestore.rules',
+  deploymentScope: 'hosting-only',
   generatedAt: new Date().toISOString()
 };
 fs.writeFileSync('_site/deployment-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 
 verifyArtifact(commit);
-console.log('Production artifact validation passed. Deploying Firestore rules and Firebase Hosting...');
-run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'firestore:rules,hosting', '--project', PROJECT_ID, '--non-interactive']);
+assertCurrentRemoteMain(commit);
+console.log('Production artifact validation passed. Deploying Firebase Hosting only...');
+run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'hosting', '--project', PROJECT_ID, '--non-interactive']);
 
 console.log('Firebase deploy command succeeded. Verifying the exact release on scholyn.in...');
 if (!(await verifyLive(manifest))) {

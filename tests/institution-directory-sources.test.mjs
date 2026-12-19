@@ -168,15 +168,12 @@ test("public architecture institution names use one canonical id within active C
   assert.deepEqual(collisions, []);
 });
 
-test("directory pages load transparent source labels after the base directory script", async () => {
-  const indexHtml = await fs.readFile("universities/index.html", "utf8");
-  const detailHtml = await fs.readFile("universities/details.html", "utf8");
-  const sourceScript = "../assets/js/university-source-transparency.js";
-  const baseScript = "../assets/js/university-directory.js";
-
-  assert.ok(indexHtml.indexOf(baseScript) < indexHtml.indexOf(sourceScript));
-  assert.ok(detailHtml.indexOf(baseScript) < detailHtml.indexOf(sourceScript));
-  assert.match(detailHtml, /university-source-transparency\.js[\s\S]*university-detail-fallback\.js/);
+test("The campus library uses one interface for old and new detail routes", async () => {
+  const index = await fs.readFile("universities/index.html", "utf8");
+  const detail = await fs.readFile("universities/details.html", "utf8");
+  assert.match(index, /assets\/js\/campus\.js/);
+  assert.match(detail, /location.replace.*location.search.*location.hash/);
+  assert.doesNotMatch(index+detail, /university-directory\.js/);
 });
 
 test("directory labels regulator sources and loads canonical specialist records", async () => {

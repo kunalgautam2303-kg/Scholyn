@@ -20,12 +20,10 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('UP ASMC medical pack publishes official-source medical fields only', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-7-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('UP ASMC medical pack publishes official-source medical fields only', async () => {
+  const document = await readJson(sourceFile);
   assert.equal(document.meta?.recordCount, ids.length);
   assert.deepEqual(document.universities.map(record => record.id).sort(), [...ids].sort());
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 
   const byId = new Map(document.universities.map(record => [record.id, record]));
   for (const id of ids) {
@@ -47,6 +45,12 @@ test('UP ASMC medical pack publishes official-source medical fields only', { ski
   assert.ok(byId.get('autonomous-state-medical-college-lakhimpur-kheri').admissionProfile.feeStructure.items.some(item => item.program.includes('Student welfare') && item.amount === 'INR 4,800'));
   assert.equal(byId.get('autonomous-state-medical-college-pilibhit').feeSource, undefined);
   assert.ok(byId.get('autonomous-state-medical-college-pilibhit').sourceLimitations.some(note => note.includes('homepage anchor')));
+});
+
+test('UP ASMC medical pack publishes official-source medical fields only (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-7-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 });
 
 test('UP ASMC medical pack is promoted into canonical generated domain records', async () => {

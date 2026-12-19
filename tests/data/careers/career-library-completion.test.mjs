@@ -125,7 +125,7 @@ test('Career Details presentation fixes are wired and mirrored exactly', async (
   assert.match(css, /career-v2-pathway-grid[\s\S]*repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /#relatedCareerGrid[\s\S]*repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(completionJs, /slice\(0, 3\)/, 'related-career cards should be limited to three concise choices');
-  assert.match(completionJs, /entranceRoutes\.length \? entranceRoutes/);
+  assert.match(completionJs, /if \(entranceRoutes\.length\) fillChipsIfWeak\("entranceExamGrid", entranceRoutes\)/);
   assert.match(marketJs, /data\?\.records/);
   assert.match(marketJs, /domainId/);
 });

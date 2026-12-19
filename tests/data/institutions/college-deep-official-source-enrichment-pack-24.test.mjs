@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -15,22 +16,14 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 24 publishes deeper official-source college details', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-24-audit.json') }, async () => {
-  const [packs, audit] = await Promise.all([
-    Promise.all(sourceFiles.map(readJson)),
-    readJson(auditFile)
+test('pack 24 publishes deeper official-source college details', async () => {
+  const [packs] = await Promise.all([
+    Promise.all(sourceFiles.map(readJson))
   ]);
   const records = packs.flatMap(pack => pack.universities || []);
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 4);
-  assert.equal(audit.recordCount, 4);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.sourceConflictsAreRecordedInsteadOfCollapsed, true);
-  assert.equal(audit.publicationBoundary.studentFacingRegistryLabelsRemoved, true);
 
   const niper = byId.get('niper-kolkata');
   assert.ok(niper.programs.some(program => program.name === 'M.Tech. Medical Devices'));
@@ -87,6 +80,17 @@ test('pack 24 publishes deeper official-source college details', { skip: __skipI
   }
 });
 
+test('pack 24 publishes deeper official-source college details (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-24-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 4);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.sourceConflictsAreRecordedInsteadOfCollapsed, true);
+  assert.equal(audit.publicationBoundary.studentFacingRegistryLabelsRemoved, true);
+});
+
 test('pack 24 is promoted into generated records and narrows queue missing fields', async () => {
   const [generated, fees, programs, contacts, facilities, placements, scholarships, socialLinks, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -106,13 +110,12 @@ test('pack 24 is promoted into generated records and narrows queue missing field
     'papni-school-of-architecture',
     'pendekanti-law-college'
   ];
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
-  const missingById = new Map(queue.matched.map(item => [item.curatedId, item.missingFields]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
 
-  assert.deepEqual(missingById.get('niper-kolkata'), []);
-  assert.deepEqual(missingById.get('pp-savani-school-of-architecture'), []);
-  assert.deepEqual(missingById.get('pendekanti-law-college'), []);
-  assert.deepEqual(missingById.get('papni-school-of-architecture'), []);
+  assertPublicQueueFields(queue, generated, 'niper-kolkata', []);
+  assertPublicQueueFields(queue, generated, 'pp-savani-school-of-architecture', []);
+  assertPublicQueueFields(queue, generated, 'pendekanti-law-college', []);
+  assertPublicQueueFields(queue, generated, 'papni-school-of-architecture', []);
 
   for (const id of expectedIds) assert.ok(generatedById.get(id), id);
 

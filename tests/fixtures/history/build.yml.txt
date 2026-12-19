@@ -1,0 +1,43 @@
+name: Verify canonical generated output on main
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scholyn-main-generated-output
+  cancel-in-progress: true
+
+jobs:
+  verify-generated-output:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Assert committed output matches canonical generator
+        run: npm run generated:assert-clean
+        env:
+          SCHOLYN_SITE_URL: https://scholyn.in
+          SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841
+
+      - name: Confirm main remains immutable
+        run: |
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            echo "Verification left repository changes behind. main must never be repaired by a bot commit."
+            git status --short
+            exit 1
+          fi
+          echo "main is clean after canonical generated-output verification."

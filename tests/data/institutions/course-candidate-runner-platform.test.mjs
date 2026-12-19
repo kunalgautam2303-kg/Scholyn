@@ -20,12 +20,12 @@ test('course candidate runner accepts Windows CRLF line endings', async t => {
     "#!/usr/bin/env node",
     "import fs from 'node:fs/promises';",
     "const payload = JSON.parse(await fs.readFile('data/generated/institutions/universities.json', 'utf8'));",
-    "const rejected = [];",
-    "const candidates = payload.universities.flatMap(item => item.programs || []).filter(name => !GENERIC_LABELS.has(name.toLowerCase()));",
-    "await fs.writeFile('data/course-candidates.json', `${JSON.stringify({ candidates }, null, 2)}\\n`, 'utf8');",
     "const GENERIC_LABELS = new Set([",
     "  'engineering'",
-    "]);"
+    "]);",
+    "const rejected = [];",
+    "const candidates = payload.universities.flatMap(item => item.programs || []).filter(name => !GENERIC_LABELS.has(name.toLowerCase()));",
+    "await fs.writeFile('data/course-candidates.json', `${JSON.stringify({ candidates }, null, 2)}\\n`, 'utf8');"
   ].join('\r\n');
 
   await fs.writeFile(path.join(fixture, 'scripts', 'build-course-candidate-registry.mjs'), builder, 'utf8');

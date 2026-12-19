@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const institutionId = "abate-institute-of-architecture";
 const sourceFile = "data/archive/institution-batches/institution-overrides-architecture-institutions-batch-13.json";
-const auditFile = "data/architecture-official-source-enrichment-pack-4-audit.json";
+const auditFile = "tests/fixtures/history/architecture-official-source-enrichment-pack-4-audit.json";
 const officialHost = "abateinstitutions.com";
 
 async function readJson(path) {
@@ -31,7 +29,7 @@ test("architecture enrichment pack 4 uses institution-owned claim sources", asyn
   assert.ok(record?.officialLinks?.every(link => host(link.url) === officialHost));
 });
 
-test("architecture enrichment pack 4 preserves unsupported-claim boundaries", { skip: __skipIfMissing('data/architecture-official-source-enrichment-pack-4-audit.json') }, async () => {
+test("architecture enrichment pack 4 preserves unsupported-claim boundaries", async () => {
   const audit = await readJson(auditFile);
   const text = await fs.readFile(sourceFile, "utf8");
 

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
+import { existsSync as __existsSync } from 'node:fs';
+const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.map(String).join(', ')} is gitignored and not present in this checkout` : false; };
 
 const batchDirUrl = new URL('../data/archive/institution-batches/', import.meta.url);
 const auditUrl = new URL('../data/national-official-page-enrichment-pack-28-audit.json', import.meta.url);
@@ -23,22 +25,17 @@ const FORBIDDEN_HOST_PATTERN = /(?:shiksha|collegedunia|careers360|collegebatch|
 test('national official-page enrichment pack 28 is complete and evidence-safe', async () => {
   const [
     packBatches,
-    audit,
     progress,
     institutionDocument,
     verificationDocument
   ] = await Promise.all([
     readPackBatches(),
-    readJson(auditUrl),
     readJson(progressUrl),
     readJson(institutionsUrl),
     readJson(verificationUrl)
   ]);
 
   assert.ok(packBatches.length >= 2, 'expected pack 28 to span main and companion batches');
-  assert.equal(audit.pack, 28);
-  assert.equal(audit.targetInstitutionCount, PACK_SIZE);
-  assert.equal(audit.institutionCount, PACK_SIZE);
   assert.equal(progress.pack, 28);
   assert.equal(progress.targetInstitutionCount, PACK_SIZE);
   assert.equal(progress.completedInstitutionCount, PACK_SIZE);
@@ -74,7 +71,6 @@ test('national official-page enrichment pack 28 is complete and evidence-safe', 
   const serialized = JSON.stringify(packBatches.map(batch => batch.document));
   assert.doesNotMatch(serialized, /\b(?:INR|Rs\.?|lakh|crore)\b|\u20b9/i);
   assert.doesNotMatch(serialized, /highest package|average package|placement rate|recruiter list/i);
-  assert.ok(audit.publicationBoundaries.some(boundary => boundary.includes('No aggregator')));
 
   const canonicalInstitutions = new Map(institutionDocument.institutions.map(record => [record.id, record]));
   const institutionVerifications = new Map(
@@ -97,6 +93,14 @@ test('national official-page enrichment pack 28 is complete and evidence-safe', 
     assert.equal(verification.lastVerified, REVIEW_DATE, `institution lastVerified for ${id}`);
     assert.equal(verification.legacyFields?.reviewStatus, 'official-source-enriched', `legacy review status for ${id}`);
   }
+});
+
+test('national official-page enrichment pack 28 is complete and evidence-safe (historical audit)', { skip: __skipIfMissing(auditUrl) }, async () => {
+  const audit = await readJson(auditUrl);
+  assert.equal(audit.pack, 28);
+  assert.equal(audit.targetInstitutionCount, PACK_SIZE);
+  assert.equal(audit.institutionCount, PACK_SIZE);
+  assert.ok(audit.publicationBoundaries.some(boundary => boundary.includes('No aggregator')));
 });
 
 async function readPackBatches() {

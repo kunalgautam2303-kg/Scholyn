@@ -1,0 +1,45 @@
+{
+  "status": "identity-coverage-complete-source-limited",
+  "reviewedAt": "2026-07-10",
+  "officialSource": {
+    "authority": "Atal Bihari Vajpayee Medical University Uttar Pradesh",
+    "registryUrl": "https://abvmuup.edu.in/affiliated-college.php",
+    "registryEntryCount": 65
+  },
+  "scope": {
+    "state": "Uttar Pradesh",
+    "programme": "MBBS",
+    "coveredSourceRecords": 60,
+    "sourcePacks": [11, 12],
+    "pack11Records": 40,
+    "pack12Records": 20
+  },
+  "excludedNonMbbsRegistryEntries": [
+    {"serial": 3, "institution": "Sanjay Gandhi Postgraduate Institute of Medical Sciences"},
+    {"serial": 23, "institution": "Post Graduate Institute of Child Health"},
+    {"serial": 43, "institution": "King George's Medical University entry without MBBS in the ABVMU registry row"},
+    {"serial": 58, "institution": "LPS Institute of Cardiology"},
+    {"serial": 65, "institution": "Uttar Pradesh University of Medical Sciences entry without MBBS in the ABVMU registry row"}
+  ],
+  "coverageControls": {
+    "exactRegistrySequence": "1-65 excluding 3, 23, 43, 58 and 65",
+    "uniqueAbvmuRegistrySerials": 60,
+    "canonicalIdReuseForExistingScholynRecords": true,
+    "duplicatePublicPagesAllowed": false,
+    "allRecordsSourceLimited": true,
+    "officialWebsiteVerificationPending": true
+  },
+  "regulatorReverification": {
+    "authority": "National Medical Commission",
+    "url": "https://www.nmc.org.in/information-desk/college-and-course-search/",
+    "requiredBeforePublishingCurrentRecognitionOrIntake": true
+  },
+  "publicationMeaning": "ABVMU MBBS identity coverage is complete for the current affiliated-college registry. It does not certify current NMC recognition, approved intake, fees, counselling rules, hospital capacity, bonds, stipends, rankings, placements or institution websites.",
+  "remainingEnrichmentWork": [
+    "Verify current NMC recognition and programme continuity for each college.",
+    "Verify official institution and admission websites.",
+    "Add dated intake, fee, counselling, bond and stipend sources only after official verification.",
+    "Reconcile future ABVMU registry changes, additions, removals and renamed institutions."
+  ],
+  "releaseGate": "Completion status is valid only while pack 11 and 12 sequence tests, canonical-name checks, generated-master synchronization, SEO validation and site-quality checks remain green."
+}

@@ -12,8 +12,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('ADI pack publishes official programme, admission, facility and contact claims only', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-5-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('ADI pack publishes official programme, admission, facility and contact claims only', async () => {
+  const document = await readJson(sourceFile);
   const [record] = document.universities;
   const serialized = JSON.stringify(record).toLowerCase();
 
@@ -36,14 +36,18 @@ test('ADI pack publishes official programme, admission, facility and contact cla
   assert.ok(record.hostel.some(value => /hostel facility/i.test(value)));
   assert.ok(record.contact.address.includes('Uppal'));
   assert.equal(record.contact.email, 'adi.info.edu@gmail.com');
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.feeAmountPublished, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
   assert.ok(record.officialLinks.every(link => ['adi.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
 
   for (const blocked of ['averagepackage', 'highestpackage', 'placementrate', 'recruiters']) {
     assert.equal(serialized.includes(blocked), false, `${blocked} must remain absent`);
   }
+});
+
+test('ADI pack publishes official programme, admission, facility and contact claims only (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-5-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.feeAmountPublished, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 });
 
 test('ADI pack is promoted into canonical generated domain records', async () => {
@@ -67,7 +71,7 @@ test('ADI pack is promoted into canonical generated domain records', async () =>
     readJson('data/institutions/placements.json')
   ]);
 
-  const record = (generated.universities || []).find(item => item.id === institutionId);
+  const record = [...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].find(item => item.id === institutionId);
   assert.equal(record?.reviewStatus, 'official-source-enriched');
   assert.equal(record?.programs?.length, 2);
   assert.ok(record?.sourceLimitations?.some(note => note.includes('fee table')));

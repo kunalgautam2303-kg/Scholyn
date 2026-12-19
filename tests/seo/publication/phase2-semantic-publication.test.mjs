@@ -132,12 +132,12 @@ test('Course renderer uses search-intent metadata and student-decision sections'
   const hub = renderCollectionHub('courses', [entity]);
 
   assert.match(html, /<title>Bachelor of Example Studies Course in India \| Scholyn<\/title>/);
-  assert.match(html, /Eligibility and duration/);
-  assert.match(html, /What you will study/);
-  assert.match(html, /Admission route and entrance exams/);
-  assert.match(html, /Student questions about this course/);
+  assert.match(html, /What eligibility do I need for Bachelor of Example Studies, and how long does it take\?/);
+  assert.match(html, /What will I actually study in Bachelor of Example Studies\?/);
+  assert.match(html, /How can I get admission to Bachelor of Example Studies through government\/public routes\?/);
+  assert.match(html, /What else do students ask about this course\?/);
   assert.match(hub, /<title>Course Guides in India \| Scholyn<\/title>/);
-  assert.match(hub, /Explore courses by what you will study, how admission works, and where each route can lead/);
+  assert.match(hub, /Explore courses through the questions students actually ask/);
 });
 
 
@@ -196,7 +196,7 @@ test('Exam renderer uses search-intent metadata and decision sections', () => {
   assert.match(html, /Current cycle and changing information/);
   assert.match(html, /Student questions about this exam/);
   assert.match(hub, /<title>Entrance Exam Guides in India \| Scholyn<\/title>/);
-  assert.match(hub, /Compare what each exam is for, who can apply, how the assessment works, and what happens after the result/);
+  assert.match(hub, /Compare what each government\/public exam is for, who can apply, how the assessment works, and what happens after the result/);
 });
 
 test('publication reports combine base quality and semantic integrity into one binary decision', () => {
@@ -237,10 +237,12 @@ test('Phase 2 validator prevents excluded records from manifest, sitemap and leg
   assert.match(validator, /phase2-binary-publication/);
 });
 
-test('canonical validation and generated-output sync include Phase 2 semantic publication evidence', () => {
+test('canonical validation includes Phase 2 semantic publication evidence while local QA reports remain ignored', () => {
   const packageJson = JSON.parse(read('package.json'));
+  const staging = read('scripts/stage-generated-output.sh');
+  const ignore = read('.gitignore');
   assert.equal(packageJson.scripts['seo:phase2-publication'], 'node scripts/validate-phase2-semantic-publication.mjs');
   assert.match(packageJson.scripts['seo:validate'], /seo:phase2-publication/);
-  assert.match(read('scripts/stage-generated-output.sh'), /\.seo\/semantic-publication-audit\.json/);
-  assert.match(read('.gitignore'), /!\.seo\/semantic-publication-audit\.json/);
+  assert.doesNotMatch(staging, /\.seo\/semantic-publication-audit\.json/);
+  assert.match(ignore, /^\.seo\/$/m);
 });

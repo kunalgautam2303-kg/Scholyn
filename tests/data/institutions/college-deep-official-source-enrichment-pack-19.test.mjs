@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -11,20 +12,11 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 19 publishes official-source priority college details', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-19-audit.json') }, async () => {
-  const [pack, audit] = await Promise.all([
-    readJson(sourceFile),
-    readJson(auditFile)
-  ]);
+test('pack 19 publishes official-source priority college details', async () => {
+  const pack = await readJson(sourceFile);
 
   assert.equal(pack.meta?.recordCount, 10);
   assert.equal(pack.universities.length, 10);
-  assert.equal(audit.recordCount, 10);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.sourceLimitedSectionsAreVisible, true);
-  assert.equal(audit.publicationBoundary.legacyHijackedDomainAvoided, true);
 
   const records = new Map(pack.universities.map(record => [record.id, record]));
   assert.ok(records.get('government-medical-college-vizianagaram').admissionProfile.feeStructure.items.some(row => row.amount === 'INR 20,00,000'));
@@ -53,6 +45,16 @@ test('pack 19 publishes official-source priority college details', { skip: __ski
   }
 });
 
+test('pack 19 publishes official-source priority college details (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-19-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 10);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.sourceLimitedSectionsAreVisible, true);
+  assert.equal(audit.publicationBoundary.legacyHijackedDomainAvoided, true);
+});
+
 test('pack 19 is promoted into generated records and clears queue missing fields', async () => {
   const [generated, fees, programs, contacts, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -64,11 +66,10 @@ test('pack 19 is promoted into generated records and clears queue missing fields
 
   const sourcePack = await readJson(sourceFile);
   const expectedIds = sourcePack.universities.map(record => record.id);
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
-  const missingById = new Map(queue.matched.map(item => [item.curatedId, item.missingFields]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
 
   for (const id of expectedIds) {
-    assert.deepEqual(missingById.get(id), [], id);
+    assertPublicQueueFields(queue, generated, id, []);
     assert.ok(generatedById.get(id), id);
   }
 

@@ -21,9 +21,22 @@ test('canonical SEO generation always runs the public editorial polish', () => {
 });
 
 test('homepage is student-first and no longer exposes product architecture copy', () => {
-  assert.match(homepage, /Let.s find you[\s\S]*the right[\s\S]*career/i);
+  assert.match(homepage, /<h1 aria-label="Let's find you the right career, course, college, exam or country">/);
+  const words = homepage.match(/<em class="hm-rotating" aria-hidden="true">(.*?)<\/em>/)[1];
+  assert.deepEqual([...words.matchAll(/<span class="hm-word-measure">(.*?)<\/span>/g)].map(m => m[1]), ['career','course','college','exam','country']);
   assert.match(homepage, /What are you trying to decide\?/i);
-  assert.match(homepage, /Career[\s\S]*Course[\s\S]*College[\s\S]*Exam[\s\S]*Career Assessment[\s\S]*Study Abroad/i);
+  assert.match(homepage, /<form class="finder" role="search" action="\.\/discover\/"/);
+  assert.deepEqual([...homepage.matchAll(/class="hm-q c[1-6]" href=".*?type=(\w+)"/g)].map(m => m[1]),
+    ['Career', 'Course', 'Exam']);
+  assert.ok(homepage.includes('class="hm-q c4" href="./universities/"'));
+  assert.ok(homepage.includes('class="all-skills" href="./skills/"'));
+  assert.match(homepage, /hm-feature hm-global" href="\.\/study-abroad\//);
+  const schoolSection = homepage.split('id="counsellors"')[1].split('</section>')[0];
+  assert.match(schoolSection, /School Dashboard<\/h2>/);
+  assert.match(schoolSection, /href="\.\/school-dashboard\/">Explore the School Dashboard/);
+  assert.doesNotMatch(schoolSection, /type=Guide/);
+  assert.match(homepage, /href="assessment\/index.html"/);
+  assert.match(homepage, /href="\.\/study-abroad\/"/);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);
   assert.doesNotMatch(homepage, /Scholyn Access Model/i);
   assert.doesNotMatch(homepage, /DISCOVERY READY/i);
@@ -61,8 +74,53 @@ test('generated public pages remove visible machine-generation fingerprints', ()
 test('public design system avoids the former generic SaaS treatment', () => {
   assert.match(editorialCss, /border-radius:9px/);
   assert.match(editorialCss, /box-shadow:none/);
-  assert.match(homeCss, /font-family:Georgia/);
+  assert.match(homeCss, /font-family:var\(--font-family, Inter/);
   assert.doesNotMatch(homeCss, /radial-gradient/);
   assert.doesNotMatch(homeCss, /linear-gradient/);
   assert.doesNotMatch(homeCss, /backdrop-filter/);
+});
+
+test('all eight journey scenes and their destinations survive without scripting', () => {
+  const story = homepage.split('id="journey"')[1].split('</section>')[0];
+  assert.equal(story.match(/class="hm-slide\b/g)?.length, 8);
+  assert.match(story, /class="hm-slide" id="discover"/);
+  const destinations = {
+    discover: './discover/?type=Career',
+    streams: 'careers/guide.html?guide=choose-after-class-10',
+    entrance: './discover/?type=Exam',
+    programme: './discover/?type=Course',
+    college: './universities/',
+    abroad: './study-abroad/',
+    future: './auth/register-student.html',
+  };
+  assert.ok(story.includes('href="#questions"'));
+  for (const [id, href] of Object.entries(destinations)) {
+    const slide = story.split(`class="hm-slide" id="${id}"`)[1]?.split('</div>')[0];
+    assert.equal(slide?.match(/<a [^>]*href="([^"]+)"/)?.[1], href, id);
+  }
+  assert.doesNotMatch(homepage, /href="(?:\.\/|\/)?(?:careers|courses|exams)\/(?:index\.html)?"/);
+  assert.equal(homepage.match(/src="assets\/js\/journey\.js/g)?.length, 1);
+  assert.equal(homepage, read('src/pages/public/home/index.source.html'));
+});
+
+test('homepage resources resolve within the project path and the version tags match source bytes', async () => {
+  const { createHash } = await import('node:crypto');
+  const base = 'https://example.github.io/Scholyn/';
+  for (const [, url] of homepage.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^https?:/.test(url)) continue;
+    assert.ok(new URL(url, base).href.startsWith(base), url);
+    const [file, version] = url.split('?v=');
+    if (version) assert.equal(version, createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12), file);
+  }
+});
+
+test('the four road stops follow the order of the journey and point to distinct chapters', () => {
+  const story = homepage.split('id="journey"')[1].split('</section>')[0];
+  const chapters = [...story.matchAll(/class="hm-slide" id="([^"]+)"/g)].map(match => match[1]);
+  const targets = [...story.matchAll(/<button[^>]+aria-controls="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(chapters, ['discover', 'streams', 'entrance', 'programme', 'college', 'abroad', 'future']);
+  assert.deepEqual(targets, chapters.slice(1, 5));
+  assert.match(story, /class="stops"[^>]* hidden>/);
+  const gates = story.match(/class="checkpoints">([\s\S]*?)<\/div>/)?.[1];
+  assert.equal(gates?.match(/<i>/g)?.length, targets.length);
 });

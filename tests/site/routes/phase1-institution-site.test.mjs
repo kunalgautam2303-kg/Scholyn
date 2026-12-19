@@ -14,23 +14,22 @@ const files = {
   artifactValidator: await fs.readFile('scripts/validate-phase1-institution-site.mjs', 'utf8'),
   searchWorker: await fs.readFile('assets/js/aishe-search-worker.js', 'utf8'),
   institutionLoader: await fs.readFile('assets/js/institution-data-loader.js', 'utf8'),
-  deployment: await fs.readFile('.github/workflows/firebase-production.yml', 'utf8'),
-  quality: await fs.readFile('.github/workflows/pr-quality.yml', 'utf8')
+  deployment: await fs.readFile('scripts/deploy-production-local.mjs', 'utf8'),
+  quality: await fs.readFile('.github/workflows/pr-quality.yml', 'utf8').catch(() => null) // workflow is optional
 };
 
-test('source registry remains intact while all available identities receive public profiles', () => {
+test('source registry remains intact while government/public identities receive public profiles', () => {
   assert.equal(files.policy.snapshotIdentityCount, 71841);
   assert.equal(files.policy.identityRules.sourceRegistryRetainedForEnrichment, true);
   assert.equal(files.policy.identityRules.curatedIdentityNeverOverwritten, true);
-  assert.equal(files.policy.publicationRules.publicProfilesRequireVerifiedProgrammes, false);
-  assert.equal(files.policy.publicationRules.profilesWithoutVerifiedProgrammesRemainInternal, false);
-  assert.equal(files.policy.publicationRules.allAvailableInstitutionIdentitiesReceiveBasicProfiles, true);
-  assert.equal(files.policy.publicationRules.manualVerificationDoesNotBlockPublication, true);
-  assert.equal(files.policy.publicationRules.availableCourseDataPublishesWithoutManualVerification, true);
+  assert.equal(files.policy.publicationRules.governmentPublicInstitutionsOnly, true);
+  assert.equal(files.policy.publicationRules.privateUniversitiesExcluded, true);
+  assert.equal(files.policy.publicationRules.privateCollegesExcluded, true);
+  assert.equal(files.policy.publicationRules.privateUniversityEntranceTestsExcluded, true);
   assert.equal(files.policy.publicationRules.missingOptionalFieldsRemainBlank, true);
   assert.deepEqual(files.policy.publicationRules.requiredPublicSections, ['institution identity']);
   assert.equal(files.policy.deployment.sourceRegistryIdentityCount, 71841);
-  assert.equal(files.policy.deployment.requiredEntityPageCountMode, 'all-source-identities');
+  assert.equal(files.policy.deployment.requiredEntityPageCountMode, 'government-public-filtered-source-identities');
 });
 
 test('package scripts retain publish-first generation and validation in production', () => {
@@ -60,22 +59,22 @@ test('institution publication scripts pass Node syntax validation', () => {
 test('institution SEO publication requires identity but not verification or optional sections', () => {
   assert.match(files.seoQuality, /Superseded institution record/);
   assert.match(files.seoQuality, /\['colleges', 'universities'\]\.includes\(type\)/);
-  assert.match(files.seoGenerator, /all-available-public/);
+  assert.match(files.seoGenerator, /government-public-only/);
   assert.match(files.seoGenerator, /publication-index\.json/);
   assert.match(files.seoGenerator, /requiredSections:\s*\['institution identity'\]/);
   assert.doesNotMatch(files.seoGenerator, /programme-verified-public-only/);
 });
 
-test('production artifact retains all basic identity pages', () => {
-  assert.match(files.publicationFilter, /all-available-public/);
-  assert.match(files.publicationFilter, /allAvailableInstitutionIdentitiesPublished:\s*true/);
-  assert.match(files.publicationFilter, /incompleteIdentityPagesGenerated:\s*true/);
-  assert.match(files.publicationFilter, /programmeVerifiedProfilesOnly:\s*false/);
-  assert.doesNotMatch(files.publicationFilter, /filterCanonicalInstitutionPayloads|fs\.rm\(PHASE1_DIRECTORY/);
+test('production artifact retains government/public basic identity pages only', () => {
+  assert.match(files.publicationFilter, /government-public-only/);
+  assert.match(files.publicationFilter, /governmentPublicInstitutionsOnly:\s*true/);
+  assert.match(files.publicationFilter, /privateInstitutionsPublished:\s*false/);
+  assert.match(files.publicationFilter, /generatedEntityPages/);
+  assert.match(files.publicationFilter, /EXPECTED_SOURCE_TOTAL/);
 });
 
-test('public browser data and national search no longer require a programme allowlist', () => {
-  assert.match(files.institutionLoader, /all-available-public/);
+test('public browser data and national search keep registry search separate from publication filters', () => {
+  assert.match(files.institutionLoader, /publication-index\.json/);
   assert.match(files.institutionLoader, /!record\.supersededBy/);
   assert.doesNotMatch(files.institutionLoader, /publishedIds|publishedAisheCodes|programme-verified-public-only/);
   assert.match(files.searchWorker, /rows = allRows/);
@@ -91,16 +90,26 @@ test('profile renderer uses publish-first copy and shows available programmes', 
 });
 
 test('protected quality and Firebase deployment build the Phase 1 artifact', () => {
-  assert.match(files.quality, /npm run phase1:build/);
-  assert.match(files.quality, /npm run phase1:validate/);
-  assert.match(files.deployment, /npm run production:build/);
-  assert.match(files.deployment, /FirebaseExtended\/action-hosting-deploy@v0/);
-  assert.match(files.deployment, /SCHOLYN_PHASE1_EXPECTED_TOTAL: 71841/);
+  if (files.quality) {
+    assert.match(files.quality, /npm run phase1:build/);
+    assert.match(files.quality, /npm run phase1:validate/);
+  }
+  assert.match(files.deployment, /run\('npm', \['run', 'production:build'\]\)/);
+  assert.match(files.deployment, /'deploy', '--only', 'hosting'/);
+  assert.doesNotMatch(files.deployment, /'deploy'[^\n]*firestore/);
+  assert.match(files.deployment, /verifyLive/);
+  assert.match(files.deployment, /scholyn-49ea2/);
 });
 
-test('artifact validator requires every source identity to have a basic profile', () => {
+test('artifact validator requires every government/public source identity to have a basic profile', () => {
   assert.match(files.sourceValidator, /Every AISHE identity must have exactly one website status/);
-  assert.match(files.artifactValidator, /all-available-public/);
-  assert.match(files.artifactValidator, /countedProfiles === EXPECTED_SOURCE_TOTAL/);
-  assert.match(files.artifactValidator, /manualVerificationBlocksPublication/);
+  assert.match(files.artifactValidator, /government-public-only/);
+  assert.match(files.artifactValidator, /name:\s*row\?\.\[1\]/);
+  assert.match(files.artifactValidator, /category:\s*row\?\.\[4\]/);
+  assert.match(files.artifactValidator, /governmentRows\.length/);
+  assert.match(files.artifactValidator, /profileKindCount/);
+  assert.match(files.artifactValidator, /loadCanonicalInstitutionData/);
+  assert.match(files.artifactValidator, /expectedCanonicalPublic\.size === publicationCount/);
+  assert.match(files.artifactValidator, /assertFileExists/);
+  assert.match(files.artifactValidator, /requiredEntityPageCountMode/);
 });

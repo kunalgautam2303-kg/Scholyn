@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -19,12 +20,10 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('UP ASMC medical pack publishes official-source medical fields only', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-7-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('UP ASMC medical pack publishes official-source medical fields only', async () => {
+  const document = await readJson(sourceFile);
   assert.equal(document.meta?.recordCount, ids.length);
   assert.deepEqual(document.universities.map(record => record.id).sort(), [...ids].sort());
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 
   const byId = new Map(document.universities.map(record => [record.id, record]));
   for (const id of ids) {
@@ -48,6 +47,12 @@ test('UP ASMC medical pack publishes official-source medical fields only', { ski
   assert.ok(byId.get('autonomous-state-medical-college-pilibhit').sourceLimitations.some(note => note.includes('homepage anchor')));
 });
 
+test('UP ASMC medical pack publishes official-source medical fields only (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-7-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
+});
+
 test('UP ASMC medical pack is promoted into canonical generated domain records', async () => {
   const [generated, fees, contacts, hostels, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -56,7 +61,7 @@ test('UP ASMC medical pack is promoted into canonical generated domain records',
     readJson('data/institutions/hostels.json'),
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
   for (const id of ids) {
     const record = generatedById.get(id);
     assert.equal(record?.reviewStatus, 'official-source-enriched', id);
@@ -71,10 +76,9 @@ test('UP ASMC medical pack is promoted into canonical generated domain records',
   assert.ok(fees.fees.some(item => item.institutionId === 'autonomous-state-medical-college-lakhimpur-kheri' && item.feeSource.includes('Fees-Structure-MBBS')));
   assert.ok(fees.fees.some(item => item.institutionId === 'autonomous-state-medical-college-kaushambi' && item.feeSource === 'https://asmckaushambi.in/fee-structure/'));
 
-  const missingByCode = new Map(queue.matched.map(item => [item.aisheCode, item.missingFields]));
-  assert.deepEqual(missingByCode.get('C-73180'), ['scholarships']);
-  assert.deepEqual(missingByCode.get('C-73061'), ['scholarships']);
-  assert.deepEqual(missingByCode.get('C-73387'), ['scholarships']);
+  assertPublicQueueFields(queue, generated, 'C-73180', ['scholarships']);
+  assertPublicQueueFields(queue, generated, 'C-73061', ['scholarships']);
+  assertPublicQueueFields(queue, generated, 'C-73387', ['scholarships']);
 });
 
 function allowedHost(value) {

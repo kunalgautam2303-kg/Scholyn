@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { SEO_CONFIG } from './scholyn-seo/config.mjs';
+import { buildPublicationReports } from './scholyn-seo/publication-quality.mjs';
 
 const root = process.cwd();
 const errors = [];
@@ -71,12 +73,40 @@ for (const id of courseIds) {
   assert(exists(path.join('courses', id, 'index.html')), `Missing generated course page: courses/${id}/index.html`);
 }
 assert(unique(courseSitemapIds).length === courseSitemapIds.length, 'Course sitemap contains duplicate course URLs.');
-assert(courseSitemapIds.length === courseIds.length, `Course sitemap drift: approved=${courseIds.length}, sitemap entities=${courseSitemapIds.length}.`);
-for (const id of courseIds) {
-  assert(courseSitemapIds.includes(id), `Approved course missing from sitemap: ${id}`);
+// Source approval is distinct from eligibility for the current sitemap.
+// Only a dated freshness hold is allowed, and then only with all three
+// safeguards: editorial queue, noindex page and exclusion from the sitemap.
+const decisions = buildPublicationReports('courses', approvedCourses, SEO_CONFIG.collections.courses);
+const held = new Map();
+const published = new Set();
+for (const { slug, publishable, errors: reasons } of decisions) {
+  assert(courseIds.includes(slug), 'Unknown course slug: ' + slug);
+  const file = path.join('courses', slug, 'index.html');
+  const noindex = exists(file) && /<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(fs.readFileSync(file, 'utf8'));
+  if (publishable) {
+    published.add(slug);
+    assert(!noindex, 'Publishable course incorrectly deindexed: ' + slug);
+    assert(courseSitemapIds.includes(slug), 'Publishable course missing from sitemap: ' + slug);
+  } else {
+    const overdue = reasons.length === 1 && /^Freshness review is overdue since (\d{4}-\d{2}-\d{2})$/.exec(reasons[0]);
+    assert(overdue, 'Course publication error: ' + slug + ' ' + reasons.join(', '));
+    if (overdue) held.set(slug, overdue[1]);
+    assert(noindex, 'Held course must be marked noindex: ' + slug);
+  }
 }
+const queuePath = 'docs/course-review-queue.csv';
+const queue = exists(queuePath) ? fs.readFileSync(queuePath,'utf8').trim().split(/\r?\n/).slice(1) : [];
+assert(queue.length === held.size, 'Course review queue is out of sync. Regenerate it with node scripts/build-discovery.mjs.');
+const queued = new Set();
+for (const row of queue) {
+  const [slug,due,owner,action] = row.split(',');
+  assert(!queued.has(slug) && held.get(slug) === due && owner && action, 'Invalid or duplicate course review entry: ' + slug);
+  queued.add(slug);
+}
+assert(published.size + held.size === courseIds.length, 'Every approved course must be accounted for.');
+assert(courseSitemapIds.length === published.size, 'Course sitemap and publication count differ.');
 for (const id of courseSitemapIds) {
-  assert(courseIds.includes(id), `Unapproved or stale course present in sitemap: ${id}`);
+  assert(published.has(id), 'Unapproved or stale course present in sitemap: ' + id);
 }
 
 report.courseLibrary = {
@@ -84,6 +114,7 @@ report.courseLibrary = {
   catalogueRecords: courses.length,
   approvedProfiles: approvedCourses.length,
   generatedPages: coursePageIds.length,
+  pendingFreshnessReview: held.size,
   sitemapProfiles: courseSitemapIds.length
 };
 

@@ -12,20 +12,11 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 19 publishes official-source priority college details', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-19-audit.json') }, async () => {
-  const [pack, audit] = await Promise.all([
-    readJson(sourceFile),
-    readJson(auditFile)
-  ]);
+test('pack 19 publishes official-source priority college details', async () => {
+  const pack = await readJson(sourceFile);
 
   assert.equal(pack.meta?.recordCount, 10);
   assert.equal(pack.universities.length, 10);
-  assert.equal(audit.recordCount, 10);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.sourceLimitedSectionsAreVisible, true);
-  assert.equal(audit.publicationBoundary.legacyHijackedDomainAvoided, true);
 
   const records = new Map(pack.universities.map(record => [record.id, record]));
   assert.ok(records.get('government-medical-college-vizianagaram').admissionProfile.feeStructure.items.some(row => row.amount === 'INR 20,00,000'));
@@ -52,6 +43,16 @@ test('pack 19 publishes official-source priority college details', { skip: __ski
     assert.ok(record.officialLinks.some(link => /fee/i.test(link.name)), record.id);
     assert.ok(record.officialLinks.every(link => allowedHost(link.url)), record.id);
   }
+});
+
+test('pack 19 publishes official-source priority college details (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-19-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 10);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedPlacementClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.sourceLimitedSectionsAreVisible, true);
+  assert.equal(audit.publicationBoundary.legacyHijackedDomainAvoided, true);
 });
 
 test('pack 19 is promoted into generated records and clears queue missing fields', async () => {

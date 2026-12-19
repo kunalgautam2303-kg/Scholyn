@@ -17,22 +17,15 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 26 promotes only manually reviewed official programme and fee findings', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-26-audit.json') }, async () => {
-  const [pack, audit, discovery] = await Promise.all([
+test('pack 26 promotes only manually reviewed official programme and fee findings', async () => {
+  const [pack, discovery] = await Promise.all([
     readJson(sourceFile),
-    readJson(auditFile),
     readJson(discoveryFile)
   ]);
   const records = pack.universities || [];
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 2);
-  assert.equal(audit.recordCount, 2);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.genericCareerGuideFeeRangesUsed, false);
-  assert.equal(audit.sourcePolicy.crawlerFindingsRequireManualPromotion, true);
   assert.equal(discovery.summary.recordsScanned, 40);
   assert.equal(discovery.sourcePolicy.discoveryOnly, true);
 
@@ -59,6 +52,16 @@ test('pack 26 promotes only manually reviewed official programme and fee finding
     assert.equal(/\b(shiksha|collegedunia|careers360|getmyuni|wikipedia)\b/i.test(JSON.stringify(record)), false, record.id);
     assert.equal(JSON.stringify(record).includes('current courses, fees, admissions and placements stay pending'), false, record.id);
   }
+});
+
+test('pack 26 promotes only manually reviewed official programme and fee findings (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-26-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 2);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.genericCareerGuideFeeRangesUsed, false);
+  assert.equal(audit.sourcePolicy.crawlerFindingsRequireManualPromotion, true);
 });
 
 test('pack 26 is promoted into generated data and removes programme/fee queue gaps', async () => {

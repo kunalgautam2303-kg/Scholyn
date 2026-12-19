@@ -3,6 +3,7 @@ const FIREBASE_SDK_VERSION = "12.15.0";
 window.ScholynAuthPersistenceReady = enforceLocalPersistence();
 
 async function enforceLocalPersistence() {
+  if (window.SCHOLYN_PAGES_PREVIEW) return false;
   try {
     const [appModule, authModule] = await Promise.all([
       import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),

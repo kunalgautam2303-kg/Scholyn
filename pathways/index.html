@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Plan your next step | Scholyn</title>
+    <meta
+      name="description"
+      content="Start with a subject check, compare three possible paths and take a short plan home. This worksheet stays in this tab. Print before leaving."
+    />
+    <link rel="icon" href="../assets/images/logo.png" />
+    <link rel="stylesheet" href="../assets/css/scholyn-luxe.css" />
+    <link rel="stylesheet" href="../assets/css/guidance.css" />
+    <script defer src="../assets/js/pathways.js"></script>
+  </head>
+  <body class="guidance">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="../"
+          ><img src="../assets/images/logo.png" width="36" height="36" alt="" />Scholyn</a
+        >
+        <a href="../discover/">Explore</a><a href="../pathways/">Plan</a><a href="../schools/">For schools</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <small>Student planner · no sign-in</small>
+        <h1>Plan your next step</h1>
+        <p>
+          Start with a subject check, compare three possible paths and take a short plan home. This worksheet
+          stays in this tab. Print before leaving.
+        </p>
+      </div>
+      <noscript
+        >Interactive tools need JavaScript. <a href="../careers/">Browse careers</a> or
+        <a href="../counselor-library/">read the counsellor library</a>.</noscript
+      >
+
+      <nav aria-label="Planner steps">
+        <a href="#subjects">01 Subjects</a><a href="#compare">02 Compare</a><a href="#aid">03 Funding</a
+        ><a href="#brief">04 Family brief</a>
+      </nav>
+      <form id="plan" autocomplete="off">
+        <section id="subjects">
+          <small>01 / 04 · Subject check</small>
+          <h2>Which subjects should I keep?</h2>
+          <p>
+            Try the 2026 architecture example. A match covers only the subject combination. Check marks,
+            tests, seat rules and amendments separately.
+          </p>
+          <div class="columns">
+            <label
+              >Programme<select id="programme">
+                <option>B.Arch</option>
+                <option>B.Des</option>
+                <option>B.Plan</option>
+                <option>Other programme</option>
+              </select></label
+            >
+            <label
+              >Admission year<select id="year">
+                <option>2026</option>
+                <option>2027</option>
+                <option>2028</option>
+                <option>2029</option>
+                <option>2030</option>
+              </select></label
+            >
+            <label
+              >Institution<select id="institution">
+                <option>GGSIPU</option>
+                <option>Other institution</option>
+              </select></label
+            >
+            <label
+              >Qualification<select id="route">
+                <option>10+2</option>
+                <option>10+3 Diploma</option>
+              </select></label
+            >
+          </div>
+          <fieldset>
+            <legend>Compulsory subjects you have or plan to take</legend>
+            <div class="row">
+              <label><input id="math" type="checkbox" />Mathematics</label
+              ><label id="physicsWrap"><input id="physics" type="checkbox" />Physics</label>
+            </div>
+            <label id="thirdWrap"
+              >One additional subject<select id="third">
+                <option value="">Choose one</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>Technical Vocational subject</option>
+                <option>Computer Science</option>
+                <option>Information Technology</option>
+                <option>Informatics Practices</option>
+                <option>Engineering Graphics</option>
+                <option>Business Studies</option>
+                <option value="other">Other or unsure</option>
+              </select></label
+            >
+          </fieldset>
+          <div class="notice" role="status" id="result"></div>
+          <details open>
+            <summary>See the sources and limits</summary>
+            <p>
+              Guru Gobind Singh Indraprastha University · 2026–27 · checked 15 December 2026. Programme 100
+              uses Council of Architecture rules and requires a qualifying NATA 2026 score. The cited academic
+              routes require a pass with at least 45% aggregate.
+            </p>
+            <a
+              href="https://www.ipu.ac.in/adm2026/adm2026br/br280126ug.pdf#page=31"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GGSIPU admissions brochure ↗</a
+            >
+            ·
+            <a
+              href="https://www.nata.in/assets/pdf/Final-NATA-BROCHURE-2026.pdf#page=12"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Council of Architecture §5.2 ↗</a
+            >
+          </details>
+          <div class="actions">
+            <a target="_blank" rel="noopener noreferrer" href="../discover/?read=careers/architect/"
+              >Architect guide</a
+            ><a target="_blank" rel="noopener noreferrer" href="../discover/?read=exams/nata/">NATA guide</a
+            ><a target="_blank" rel="noopener noreferrer" href="../compare/jee-paper-2-vs-nata/"
+              >NATA or JEE Paper 2?</a
+            >
+          </div>
+        </section>
+        <section id="compare">
+          <small>02 / 04 · Your shortlist</small>
+          <h2>What could each route cost?</h2>
+          <p>
+            Use a current fee notice for each option. Include accommodation or travel for one year. Estimates
+            assume identical costs each year, before aid or increases. Enter 0 only for a confirmed zero cost.
+          </p>
+          <div class="columns">
+            <label
+              >Budget year<select id="budget">
+                <option>2026–27</option>
+                <option>2027–28</option>
+                <option>2028–29</option>
+              </select></label
+            ><label
+              >Currency for all options<select id="currency">
+                <option>INR</option>
+                <option>USD</option>
+                <option>GBP</option>
+                <option>EUR</option>
+                <option>CAD</option>
+                <option>AUD</option>
+              </select></label
+            >
+          </div>
+          <p class="helper" role="status" id="catalogue"></p>
+          <fieldset>
+            <legend>Choose a backup from your options</legend>
+            <div class="columns" id="choices"></div>
+          </fieldset>
+          <template id="card"
+            ><div class="choice">
+              <label
+                >Study route<select class="course">
+                  <option value="">No selection</option>
+                  <option>B.Arch</option>
+                  <option>B.Des</option>
+                  <option>B.Plan</option>
+                  <option>B.Tech Civil Engineering</option>
+                  <option>Interior design</option>
+                </select></label
+              >
+              <p class="helper requirement"></p>
+              <label
+                >Annual tuition<input
+                  class="fees"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="100000000"
+                  step=".01"
+              /></label>
+              <label
+                >Annual living &amp; travel<input
+                  class="living"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="100000000"
+                  step=".01"
+              /></label>
+              <label>Years<input class="years" type="number" inputmode="numeric" min="1" max="12" /></label>
+              <p class="total"></p>
+              <label><input type="radio" name="backup" />Backup option</label>
+            </div></template
+          >
+        </section>
+        <section id="aid">
+          <small>03 / 04 · Fees &amp; scholarships</small>
+          <h2>Where can I check for aid?</h2>
+          <label
+            >Show funding sources for<select id="fund">
+              <option>All locations</option>
+              <option>India</option>
+              <option>Study abroad</option>
+            </select></label
+          >
+          <p id="india">
+            <a href="https://scholarships.gov.in/Students" target="_blank" rel="noopener noreferrer"
+              >National Scholarship Portal ↗</a
+            >
+            · Check the current central and state schemes for your year, including PM-USP for college and
+            university students.
+          </p>
+          <p id="abroad">
+            <a target="_blank" rel="noopener noreferrer" href="../study-abroad/scholarships/"
+              >Study abroad scholarships</a
+            >
+            · Compare coverage and check the provider’s closing date.
+          </p>
+          <p>Check renewal terms and what each award covers. Keep unconfirmed awards out of your budget.</p>
+        </section>
+        <section>
+          <small>04 / 04 · Take it home</small>
+          <h2>Plan a conversation.</h2>
+          <div class="columns">
+            <label>Next meeting (optional)<input type="date" id="meeting" /></label>
+            <label
+              >Brief language<select id="language">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+              </select></label
+            >
+          </div>
+          <div class="actions">
+            <button type="button" class="gold" id="print">Print or save PDF</button
+            ><button type="reset">Clear worksheet</button>
+          </div>
+        </section>
+      </form>
+      <article id="brief" class="printable"></article>
+    </main>
+    <footer>
+      <nav aria-label="More options">
+        <a href="../">Home</a><a href="../study-abroad/">Study abroad</a><a href="../faq/">FAQs</a
+        ><a href="../counselor-library/">Counsellor guides</a>
+      </nav>
+      <p>Scholyn · Preview · Check current requirements with the institution before applying.</p>
+    </footer>
+  </body>
+</html>

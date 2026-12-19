@@ -76,7 +76,7 @@ export function renderEntityPage(type, entity, allCollections) {
   ${isEditorial ? jsonLdTag(articleJsonLd(entity, canonical, metaDescription)) : ''}
   <link rel="stylesheet" href="/assets/css/variables.css">
   <link rel="stylesheet" href="/assets/css/base.css">
-  <style>.seo-page{max-width:1120px;margin:0 auto;padding:32px 20px 64px;font-family:Poppins,system-ui,sans-serif;color:#0f172a;line-height:1.65}.career-guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.career-guide-nav a{display:inline-flex;padding:7px 10px;border:1px solid #dbe3ec;border-radius:8px;color:#334155;text-decoration:none;font-size:.84rem;font-weight:600}.career-guide-nav a:hover{border-color:#93a8d8;color:#1d4ed8}.seo-section h3{font-size:1rem;margin:18px 0 8px}.seo-grid{display:grid;grid-template-columns:minmax(0,1fr)300px;gap:32px}.seo-card{border:1px solid #e2e8f0;border-radius:18px;padding:20px;background:#fff}.seo-muted{color:#64748b}.seo-direct{font-size:1.05rem;border-left:4px solid #2563eb;padding:16px 18px;background:#f8fafc;border-radius:12px}.seo-breadcrumbs{font-size:.92rem;color:#64748b;margin-bottom:16px}.seo-breadcrumbs a{color:#475569;text-decoration:none}.seo-section{margin:30px 0}.seo-section h2{font-size:1.35rem;margin:0 0 12px}.seo-list{padding-left:22px}.seo-chip-list{display:flex;flex-wrap:wrap;gap:10px}.seo-chip{display:inline-flex;border:1px solid #cbd5e1;border-radius:999px;padding:7px 12px;text-decoration:none;color:#0f172a;background:#fff}.seo-source a{word-break:break-word}.seo-table-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:14px}.seo-table{width:100%;border-collapse:collapse;font-size:.94rem}.seo-table th,.seo-table td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.seo-table th{background:#f8fafc}.seo-warning{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px;color:#9a3412}.government-college-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.government-college-card{border:1px solid #e2e8f0;border-radius:14px;padding:16px;background:#fff}.government-college-card h3{margin:0 0 6px;font-size:1rem}.government-college-card h3 a{color:#0f172a;text-decoration:none}.government-college-card p{margin:8px 0}.government-college-facts{font-size:.84rem;color:#334155}.government-college-actions{display:flex;flex-wrap:wrap;gap:6px}.government-college-more{margin-top:14px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.government-college-count{display:flex;align-items:baseline;gap:8px;margin:12px 0}.government-college-count strong{font-size:1.5rem}@media(max-width:860px){.seo-grid{grid-template-columns:1fr}.seo-page{padding:22px 16px 48px}.government-college-grid{grid-template-columns:1fr}}</style>
+  <style>.seo-page{max-width:1120px;margin:0 auto;padding:32px 20px 64px;font-family:var(--font-family, Inter, system-ui, sans-serif);color:#10244a;line-height:1.65}.career-guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.career-guide-nav a{display:inline-flex;padding:7px 10px;border:1px solid #dbe3ec;border-radius:8px;color:#344663;text-decoration:none;font-size:.84rem;font-weight:600}.career-guide-nav a:hover{border-color:#93a8d8;color:#1d4ed8}.seo-section h3{font-size:1rem;margin:18px 0 8px}.seo-grid{display:grid;grid-template-columns:minmax(0,1fr)300px;gap:32px}.seo-card{border:1px solid #e2e8f0;border-radius:18px;padding:20px;background:#fff}.seo-muted{color:#526581}.seo-direct{font-size:1.05rem;border-left:4px solid #2563eb;padding:16px 18px;background:#f8fafc;border-radius:12px}.seo-breadcrumbs{font-size:.92rem;color:#526581;margin-bottom:16px}.seo-breadcrumbs a{color:#475569;text-decoration:none}.seo-section{margin:30px 0}.seo-section h2{font-size:1.35rem;margin:0 0 12px}.seo-list{padding-left:22px}.seo-chip-list{display:flex;flex-wrap:wrap;gap:10px}.seo-chip{display:inline-flex;border:1px solid #cbd5e1;border-radius:999px;padding:7px 12px;text-decoration:none;color:#10244a;background:#fff}.seo-source a{word-break:break-word}.seo-table-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:14px}.seo-table{width:100%;border-collapse:collapse;font-size:.94rem}.seo-table th,.seo-table td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.seo-table th{background:#f8fafc}.seo-warning{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px;color:#9a3412}.government-college-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.government-college-card{border:1px solid #e2e8f0;border-radius:14px;padding:16px;background:#fff}.government-college-card h3{margin:0 0 6px;font-size:1rem}.government-college-card h3 a{color:#10244a;text-decoration:none}.government-college-card p{margin:8px 0}.government-college-facts{font-size:.84rem;color:#344663}.government-college-actions{display:flex;flex-wrap:wrap;gap:6px}.government-college-more{margin-top:14px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.government-college-count{display:flex;align-items:baseline;gap:8px;margin:12px 0}.government-college-count strong{font-size:1.5rem}@media(max-width:860px){.seo-grid{grid-template-columns:1fr}.seo-page{padding:22px 16px 48px}.government-college-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
   <main class="seo-page${courseClass}">
@@ -86,6 +86,12 @@ export function renderEntityPage(type, entity, allCollections) {
         <header>
           <p class="seo-muted">${type === 'careers' ? 'Career profile' : escapeHtml(toDisplayTitle(type)) + ' Guide'}</p>
           <h1>${escapeHtml(title)}</h1>
+          <nav class="route-actions" aria-label="Planning tools">
+            <a href="/discover/">Search all libraries</a>
+            <a href="/pathways/">Check subjects</a>
+            <a href="/pathways/#compare">Compare costs</a>
+            <a href="/schools/">For schools</a>
+          </nav>
           ${lastReviewed ? `<p class="seo-muted">${reviewLabel}: <time datetime="${escapeHtml(lastReviewed)}">${escapeHtml(lastReviewed)}</time></p>` : institutionPage ? '<p class="seo-muted">Basic public profile</p>' : ''}
         </header>
         ${body}
@@ -159,7 +165,7 @@ export function renderCollectionHub(type, records) {
   ${jsonLdTag({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: canonical })}
   <link rel="stylesheet" href="/assets/css/variables.css">
   <link rel="stylesheet" href="/assets/css/base.css">
-  <style>.seo-page{max-width:1080px;margin:auto;padding:32px 20px 64px;font-family:Poppins,system-ui,sans-serif;color:#0f172a}.seo-list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.seo-list-card{display:block;padding:18px;border:1px solid #e2e8f0;border-radius:16px;color:inherit;text-decoration:none;background:#fff}.seo-list-card:hover{border-color:#2563eb}.seo-list-card[hidden],.course-domain-section[hidden]{display:none!important}.seo-breadcrumbs{margin-bottom:16px;color:#64748b}.seo-breadcrumbs a{color:#475569}</style>
+  <style>.seo-page{max-width:1080px;margin:auto;padding:32px 20px 64px;font-family:var(--font-family, Inter, system-ui, sans-serif);color:#10244a}.seo-list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.seo-list-card{display:block;padding:18px;border:1px solid #e2e8f0;border-radius:16px;color:inherit;text-decoration:none;background:#fff}.seo-list-card:hover{border-color:#2563eb}.seo-list-card[hidden],.course-domain-section[hidden]{display:none!important}.seo-breadcrumbs{margin-bottom:16px;color:#526581}.seo-breadcrumbs a{color:#475569}</style>
 </head>
 <body>
   <main class="seo-page${type === 'courses' ? ' course-library-page' : ''}">
@@ -193,7 +199,7 @@ function renderCourseLibraryControls() {
   </section><script type="module" src="/assets/js/course-guide-library.js"></script>`;
 }
 
-function courseStudyLevel(record) {
+export function courseStudyLevel(record) {
   const title = getEntityTitle(record);
   if (/ph\.?d|doctor of philosophy/i.test(title)) return 'Doctoral';
   if (/^(?:master|m\.?tech|m\.?sc|m\.?com|mba|mms|md\b|ms\b|mds|mvsc|m\.?pharm|m\.?des)|postgraduate/i.test(title)) return 'Postgraduate';
@@ -240,7 +246,7 @@ function renderCourseCollectionSections(records, collection) {
   }).join('');
 }
 
-function courseCollectionGroup(record) {
+export function courseCollectionGroup(record) {
   const value = `${record?.title || ''} ${record?.slug || ''}`.toLowerCase();
 
   if (/\b(?:bba|bms|mba|mms)\b|business administration|management studies|fashion management/.test(value)) return 'management';
@@ -359,13 +365,32 @@ function renderExamPreparation(entity) {
   return `<section class="seo-section" id="exam-preparation"><h2>How to prepare</h2>${renderValue(value)}</section>`;
 }
 
-function renderExamCycle(entity) {
+function renderRecordedCycle(cycle) {
+  const text = value => typeof value === 'string' || typeof value === 'number' ? escapeHtml(String(value)) : '';
+  const application = cycle.application || {};
+  const dates = Object.entries(cycle.dates || {}).flatMap(([key,records]) =>
+    [records].flat().filter(record=>record?.value).map(record =>
+      '<li><strong>'+text(toDisplayTitle(key))+'</strong> · '+text(record.value)+'</li>'));
+  const fees = (application.fees || []).map(fee =>
+    '<li>'+[fee.category,fee.amount,fee.note].map(text).filter(Boolean).join(' · ')+'</li>');
+  const docs = (application.documents || []).filter(item=>text(item)).map(item=>'<li>'+text(item)+'</li>');
+  const group = (heading,items) => items.length ?
+    '<h3>'+heading+'</h3><ul class="seo-list">'+items.join('')+'</ul>' : '';
+  const sources = (cycle.sources || []).filter(s=>/^https:\/\//i.test(s.url)).map(s=>
+    '<li><a href="'+text(s.url)+'" rel="noopener noreferrer" target="_blank">'+text(s.name || s.url)+'</a></li>');
+  return '<div class="seo-card"><h3>'+text(cycle.cycle)+' · Checked '+text(cycle.lastVerifiedAt)+'</h3>'+
+    '<p>These details refer to the recorded session. Check the latest notice before applying or paying a fee.</p>'+
+    group('Recorded dates', dates)+group('Application fees for this session',fees)+group('Documents',docs)+
+    group('Session notices',sources)+'</div>';
+}
+
+export function renderExamCycle(entity) {
   const policy = entity.cyclePolicy;
   const cycle = entity.currentCycleRecord;
   if (!policy && !cycle) return '';
   return `<section class="seo-section" id="exam-cycle"><h2>Current cycle and changing information</h2>
-    ${cycle ? renderValue(cycle) : '<p class="seo-muted">No exact annual cycle record is published in this stable guide. Use the responsible official authority for current dates, fees, application windows, admit cards and results.</p>'}
-    ${policy ? renderValue(policy) : ''}
+    ${cycle ? renderRecordedCycle(cycle) : '<p class="seo-muted">No exact annual cycle record is published in this stable guide. Use the responsible official authority for current dates, fees, application windows, admit cards and results.</p>'}
+    ${policy ? renderValue(cycle ? policy.summary : policy) : ''}
   </section>`;
 }
 

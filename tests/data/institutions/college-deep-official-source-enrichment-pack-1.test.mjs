@@ -62,11 +62,10 @@ test("AAAD publishes official architecture and design programmes without unsuppo
   assert.equal(host(record.contact?.sourceUrl), "aaad.in");
 });
 
-test("official-source boundaries are explicit for partial-source colleges", { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-1-audit.json') }, async () => {
+test("official-source boundaries are explicit for partial-source colleges", async () => {
   const regular = await readJson(regularSourceFile);
   const virani = regular.universities.find(item => item.id === "aishe-c-1000");
   const ipr = regular.universities.find(item => item.id === "aishe-c-10");
-  const audit = await readJson(auditFile);
   const text = `${await fs.readFile(regularSourceFile, "utf8")}\n${await fs.readFile(architectureSourceFile, "utf8")}`;
 
   assert.ok(virani.admissionProcess.includes("returned 404"));
@@ -74,11 +73,15 @@ test("official-source boundaries are explicit for partial-source colleges", { sk
   assert.ok(virani.streams.includes("Computer Science and IT"));
   assert.ok(ipr.admissionProcess.includes("active advertisement"));
   assert.ok(ipr.accreditation.some(value => value.includes("Department of Atomic Energy")));
-  assert.equal(audit.sourcePolicy?.thirdPartyClaimsUsed, false);
 
   for (const key of ["averagePackage", "highestPackage", "placementRate", "recruiters", "ranking", "rankings"]) {
     assert.equal(text.includes(`"${key}"`), false, `${key} must remain absent`);
   }
+});
+
+test("official-source boundaries are explicit for partial-source colleges (historical audit)", { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-1-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy?.thirdPartyClaimsUsed, false);
 });
 
 test("college deep enrichment pack 1 is promoted into canonical domains", async () => {
@@ -119,12 +122,21 @@ test("college deep enrichment pack 1 is promoted into canonical domains", async 
 });
 
 test("AISHE queue keeps exact-code IPR enrichment matched despite shared official host", async () => {
-  const queue = await readJson("data/staging/institutions/aishe-enrichment-queue.json");
+  const [queue, generated] = await Promise.all([
+    readJson("data/staging/institutions/aishe-enrichment-queue.json"),
+    readJson("data/generated/institutions/universities.json")
+  ]);
   const matched = queue.matched.find(record => record.curatedId === "aishe-c-10");
   const ambiguous = queue.ambiguous.find(record => String(record.curatedId || "").split("|").includes("aishe-c-10"));
+  const generatedRecord = [...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].find(record => record.id === "aishe-c-10");
 
-  assert.equal(matched?.aisheCode, "C-10");
-  assert.equal(matched?.matchSignals.includes("exact-aishe-code"), true);
+  assert.equal(generatedRecord?.aisheCode, "C-10");
+  assert.equal(generatedRecord?.reviewStatus, "official-source-enriched");
+  assert.equal(Boolean(matched), (generated.universities || []).some(record => record.id === "aishe-c-10"));
+  if (matched) {
+    assert.equal(matched.aisheCode, "C-10");
+    assert.equal(matched.matchSignals.includes("exact-aishe-code"), true);
+  }
   assert.equal(ambiguous, undefined);
 });
 

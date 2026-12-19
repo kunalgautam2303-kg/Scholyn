@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const sourceFile = 'data/archive/institution-batches/institution-overrides-institutes-batch-30.json';
-const auditFile = 'data/national-official-page-enrichment-pack-9-audit.json';
+const auditFile = 'tests/fixtures/history/national-official-page-enrichment-pack-9-audit.json';
 const expectedId = 'dhanalakshmi-srinivasan-university';
 
 async function readJson(path) {
@@ -90,7 +88,7 @@ test('pack 9 excludes aggregators and volatile numeric claims', async () => {
   }
 });
 
-test('pack 9 audit preserves generated counts, validation, identity and publication boundaries', { skip: __skipIfMissing('data/national-official-page-enrichment-pack-9-audit.json') }, async () => {
+test('pack 9 audit preserves generated counts, validation, identity and publication boundaries', async () => {
   const audit = await readJson(auditFile);
   assert.equal(audit.status, 'protected-validation-passed');
   assert.equal(audit.scope?.records, 1);

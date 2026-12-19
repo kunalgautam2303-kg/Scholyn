@@ -18,7 +18,7 @@ test('homepage keeps student-first design while restoring core discovery tools',
   }
   assert.match(html, /What are you trying to decide\?/i);
   assert.match(html, /Not sure where to start\?/i);
-  assert.match(html, /Could I study outside India\?/i);
+  assert.match(html, /Your future has no borders/i);
   assert.doesNotMatch(html, /Common starting points|starting-points|pathway-section|home-library-preview|home-resources/i);
   assert.doesNotMatch(html, /Scholyn Access Model|DISCOVERY READY|persistent login on this device/i);
 });

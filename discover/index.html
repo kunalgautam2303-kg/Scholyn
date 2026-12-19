@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Explore your options | Scholyn</title>
+    <meta
+      name="description"
+      content="Try a subject, a career or a city. Start with “architecture” to see the route from school subjects to an entrance exam."
+    />
+    <link rel="icon" href="../assets/images/logo.png" />
+    <link rel="stylesheet" href="../assets/css/scholyn-luxe.css" />
+    <link rel="stylesheet" href="../assets/css/guidance.css" />
+    <link rel="stylesheet" href="../assets/css/directory.css" />
+    <link rel="stylesheet" href="../assets/css/library.css" />
+    <script defer src="../assets/js/directory-data.js"></script>
+    <script defer src="../assets/js/directory.js"></script>
+    <script defer src="../assets/js/discover.js"></script>
+  </head>
+  <body class="guidance">
+    <template id="library-view">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="lib-nav">
+        <div class="dir-wrap">
+          <a href="../" class="lib-brand"><span>← Home</span><img src="../assets/images/logo.png" alt="" width="36" height="36">Scholyn</a>
+          <nav aria-label="Libraries" id="library-tabs">
+            <a href="?type=Exam">Exams <span id="count-Exam"></span></a>
+            <a href="?type=Course">Courses <span id="count-Course"></span></a>
+            <a href="?type=Career">Careers <span id="count-Career"></span></a>
+          </nav>
+          <button id="saved" aria-haspopup="dialog"><i data-icon="bookmark"></i>Shortlist <span id="saved-count">0</span></button>
+        </div>
+      </header>
+      <main class="dir-wrap" id="main">
+        <div id="browse">
+          <section class="lib-hero" aria-labelledby="heading">
+            <div>
+              <div class="lib-stamp"><strong id="lib-label">Scholyn Discover</strong><span id="lib-total"></span></div>
+              <h1><span id="heading"></span> <span id="lib-by"></span></h1>
+              <p id="lead"></p>
+              <img id="dir-art" alt="" hidden>
+            </div>
+            <form id="search" role="search">
+              <label><i data-icon="search"></i><span class="dir-sr" id="query-label"></span>
+                <input id="query" type="search" maxlength="100" autocomplete="off" aria-keyshortcuts="/">
+                <kbd>/</kbd>
+              </label>
+              <div id="suggestions"></div>
+            </form>
+            <div id="quick" role="group"></div>
+          </section>
+          <div class="lib-body">
+            <aside id="rail" aria-label="Filters"><div id="selectors"></div></aside>
+            <section aria-label="Library results">
+              <div class="lib-toolbar">
+                <button id="open-filters" aria-haspopup="dialog"><i data-icon="filters"></i> Filters</button>
+                <p id="status" role="status">Loading…</p>
+                <div class="lib-toggle" role="group" aria-label="Order">
+                  <button id="featured" aria-pressed="true">Featured</button><button id="alpha" aria-pressed="false">A–Z</button>
+                </div>
+                <div class="lib-toggle" role="group" aria-label="Layout">
+                  <button id="grid" aria-label="Grid view" aria-pressed="true" data-icon="grid"></button>
+                  <button id="compact" aria-label="List view" aria-pressed="false" data-icon="list"></button>
+                </div>
+                <div id="active-filters"><button id="reset" hidden>Clear filters</button></div>
+              </div>
+              <div id="list"></div>
+              <button id="more" hidden>Show more ↓</button>
+              <div id="dir-note"></div>
+            </section>
+          </div>
+        </div>
+        <div id="guide" tabindex="-1" hidden></div>
+        <p id="dir-alert" role="status"></p>
+      </main>
+      <footer class="dir-wrap dir-end"><a href="../">Scholyn home</a><a href="#main">Back to top ↑</a></footer>
+      <aside id="compare-tray" aria-label="Selected for comparison" hidden></aside>
+      <dialog id="mobileFilterModal" aria-labelledby="mobile-title">
+        <header><h2 id="mobile-title">Filters</h2><button aria-label="Close filters" data-icon="close"></button></header>
+        <footer><button id="mobile-clear">Clear filters</button><button id="apply" class="solid">Show results</button></footer>
+      </dialog>
+      <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    </template>
+    <noscript>Interactive tools need JavaScript. <a href="../">Return home</a></noscript>
+    <template id="general-view">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav aria-label="Main">
+        <a class="brand" href="../"
+          ><img src="../assets/images/logo.png" width="36" height="36" alt="" />Scholyn</a
+        >
+        <a href="../skills/">Skills</a><a href="../pathways/">Plan</a><a href="../schools/">For schools</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <small>Search Scholyn</small>
+        <h1>Explore your options</h1>
+        <p>
+          Try a subject, a career or a city. Start with “architecture” to see the route from school subjects
+          to an entrance exam.
+        </p>
+      </div>
+      <div id="context"></div>
+      <form id="search" role="search">
+        <label for="query">Search the libraries</label>
+        <div class="row">
+          <input
+            id="query"
+            name="q"
+            type="search"
+            maxlength="100"
+            placeholder="Skill, career, course or institution"
+          /><button>Search</button>
+        </div>
+        <details id="filters" open>
+          <summary>Filter by library</summary>
+          <div class="row" id="choices"></div>
+        </details>
+      </form>
+      <p role="status" id="status">Loading libraries…</p>
+      <div id="list"></div>
+      <button id="more" hidden>Show more</button>
+      <article id="guide" hidden tabindex="-1"></article>
+    </main>
+    <footer>
+      <nav aria-label="More options">
+        <a href="../">Home</a><a href="../study-abroad/">Study abroad</a><a href="../faq/">FAQs</a
+        ><a href="../counselor-library/">Counsellor guides</a>
+      </nav>
+      <p>Scholyn · Preview · Check current requirements with the institution before applying.</p>
+    </footer>
+    </template>
+  </body>
+</html>

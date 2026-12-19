@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const sourceFile = 'data/archive/institution-batches/institution-overrides-institutes-batch-21.json';
-const auditFile = 'data/aiims-official-source-enrichment-pack-2-audit.json';
+const auditFile = 'tests/fixtures/history/aiims-official-source-enrichment-pack-2-audit.json';
 const expectedIds = [
   'aiims-guwahati',
   'aiims-nagpur',
@@ -76,7 +74,7 @@ test('AIIMS pack 2 omits volatile fee, intake and outcome claims', async () => {
   }
 });
 
-test('AIIMS pack 2 audit preserves source-limited boundaries', { skip: __skipIfMissing('data/aiims-official-source-enrichment-pack-2-audit.json') }, async () => {
+test('AIIMS pack 2 audit preserves source-limited boundaries', async () => {
   const audit = await readJson(auditFile);
 
   assert.equal(audit.status, 'official-source-enriched-source-limited');

@@ -21,23 +21,14 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 25 publishes official programme and fee data for priority records', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-25-audit.json') }, async () => {
-  const [packs, audit] = await Promise.all([
-    Promise.all(sourceFiles.map(readJson)),
-    readJson(auditFile)
+test('pack 25 publishes official programme and fee data for priority records', async () => {
+  const [packs] = await Promise.all([
+    Promise.all(sourceFiles.map(readJson))
   ]);
   const records = packs.flatMap(pack => pack.universities || []);
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 4);
-  assert.equal(audit.recordCount, 4);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.unsupportedProgrammeClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.programmeAndFeePrioritySatisfiedForPackRecords, true);
-  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialProgrammeData, 0);
-  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialFeeSource, 0);
 
   const sbPatil = byId.get('pimpri-chinchwad-education-trust-s-b-patil-college-of-architecture-and-design');
   assert.ok(sbPatil.programs.some(program => program.name === 'Bachelor of Architecture (B.Arch)' && program.duration === '5 years'));
@@ -77,6 +68,18 @@ test('pack 25 publishes official programme and fee data for priority records', {
     assert.equal(/\b(shiksha|collegedunia|careers360|getmyuni|wikipedia)\b/i.test(JSON.stringify(record)), false, record.id);
     assert.equal(JSON.stringify(record).includes('current courses, fees, admissions and placements stay pending'), false, record.id);
   }
+});
+
+test('pack 25 publishes official programme and fee data for priority records (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-25-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 4);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.unsupportedProgrammeClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.programmeAndFeePrioritySatisfiedForPackRecords, true);
+  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialProgrammeData, 0);
+  assert.equal(audit.sourceLimitedBoundary.recordsWithoutOfficialFeeSource, 0);
 });
 
 test('pack 25 is promoted into generated data and removes programme/fee queue gaps', async () => {

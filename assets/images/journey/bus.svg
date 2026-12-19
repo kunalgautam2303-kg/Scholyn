@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200">
+ <defs>
+  <linearGradient id="paint" x2="0" y2="1">
+   <stop stop-color="#ffe697"/><stop offset=".1" stop-color="#ffc632"/><stop offset=".56" stop-color="#ffbe20"/><stop offset=".59" stop-color="#ffda66"/><stop offset=".66" stop-color="#ffcb36"/><stop offset="1" stop-color="#eca216"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".14" y2="1">
+   <stop stop-color="#75685f"/><stop offset=".4" stop-color="#cebcaa"/><stop offset="1" stop-color="#f1ddbf"/>
+  </linearGradient>
+  <linearGradient id="door" x2=".3" y2="1"><stop stop-color="#51473f"/><stop offset=".5" stop-color="#897563"/><stop offset=".51" stop-color="#504740"/><stop offset="1" stop-color="#302f31"/></linearGradient>
+  <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff8e7"/><stop offset=".34" stop-color="#a69988"/><stop offset="1" stop-color="#534b46"/></linearGradient>
+  <path id="student" d="M-18 0v-18q2-10 9-8l4 2 2 11 4-6-1-4q-6-5-4-14 1-8 10-8 9 0 11 8l-2 2 1 5 3 4-3 1-1 5-6 1 1 4q7 3 11 15Z"/>
+  <g id="girl"><use href="#student"/><path d="M1-39q-16-1-11 23l-4 5q19-5 15-28"/></g>
+  <g id="frame"><rect width="5" height="62" rx="2" fill="#242228"/><path stroke="#665345" d="M1 2v58"/></g>
+ </defs>
+ <!-- Chassis, roof ventilators and bodywork -->
+ <path d="M8 144h578v21H23l-14-4Z" fill="#25242a"/>
+ <path d="M56 11q1-9 10-9h47q9 0 10 9m12 0 7-6h205l11 6m76 0 2-6h22l4 6" fill="#ecae24" stroke="#ffefba" stroke-width="2"/>
+ <path d="M6 158 9 36Q10 11 36 10h442q22 0 26 21l15 59q46 4 65 20 9 9 9 44l-22 7q-5-38-41-38t-41 39H207q-5-39-41-39t-41 39H14Z" fill="url(#paint)" stroke="#db9418" stroke-width="1.5"/>
+ <path d="M11 33Q13 10 37 10h441q20 0 25 19M519 90q57 6 67 22" stroke="#fff8df" stroke-width="3" fill="none"/>
+ <path d="M10 145h116m82 0h278" stroke="#966323" stroke-width="5"/>
+ <path d="M10 141h116m82 0h278M26 105h174m-174 8h154m-155 8h122" stroke="#ffe388" stroke-width="2.4"/>
+ <path d="M126 161a40 40 0 0 1 80 0M489 162a41 41 0 0 1 82-1" fill="none" stroke="#ffe28b" stroke-width="4"/>
+ <!-- Seats and passengers behind continuous glazing -->
+ <rect x="26" y="28" width="408" height="65" rx="8" fill="#252229"/>
+ <rect x="30" y="32" width="400" height="57" rx="5" fill="url(#glass)"/>
+ <path d="M33 47h392" stroke="#766354" stroke-width="2"/>
+ <g fill="#514640">
+  <use href="#girl" x="47" y="89"/><use href="#student" transform="translate(99 89) scale(.94)"/>
+  <use href="#student" x="157" y="89"/><use href="#girl" transform="translate(218 89) scale(.95)"/>
+  <use href="#student" transform="translate(281 89) scale(1.04)"/><use href="#student" transform="translate(344 89) scale(.92)"/>
+  <use href="#girl" x="400" y="89"/>
+ </g>
+ <path d="M31 33h93L87 89H31Zm145 0h22l-36 56h-22Zm105 0h125l-36 56H244Z" fill="#fff2db" opacity=".14"/>
+ <g transform="translate(0 30)"><use href="#frame" x="70"/><use href="#frame" x="123"/><use href="#frame" x="187"/><use href="#frame" x="248"/><use href="#frame" x="312"/><use href="#frame" x="377"/></g>
+ <!-- Folding passenger door, windshield and mirrors -->
+ <rect x="428" y="28" width="47" height="136" rx="4" fill="#211f23"/>
+ <rect x="432" y="33" width="17" height="124" rx="2" fill="url(#door)"/><rect x="454" y="33" width="17" height="124" rx="2" fill="url(#door)"/>
+ <path d="M429 163h47" stroke="url(#chrome)" stroke-width="4"/>
+ <path d="M481 86V36q0-6 6-6h13l15 58-9 4h-19q-6 0-6-6Z" fill="url(#glass)" stroke="#312c2c" stroke-width="4"/>
+ <path d="M497 34h3l13 52-7 2Z" fill="#fff7e7" opacity=".74"/>
+ <path d="M484 57V39q9-5 9 6l-2 14Zm0 29V74q11-3 16 11l8 2-2 2h-20Z" fill="#514642"/>
+ <path d="M497 30q19-3 20 6l2 12m-16 39 12-5" fill="none" stroke="#322d2b" stroke-width="2.5"/>
+ <rect x="516" y="39" width="7" height="22" rx="3" transform="rotate(-5 516 39)" fill="#3c3430"/>
+ <path d="M486 99h6" stroke="#90611e" stroke-linecap="round" stroke-width="3"/>
+ <path d="M515 95v22q47-4 60 31" stroke="#e39e1e" fill="none" stroke-width="2"/>
+ <path d="M520 115q53-2 64 24" fill="none" stroke="#fff2bb" stroke-width="3"/>
+ <path d="M587 114l6 31h-5l-6-35Z" fill="#50443a"/>
+ <rect x="576" y="126" width="11" height="14" rx="4" fill="#fff9e7" stroke="#e7a83a"/>
+ <rect x="569" y="148" width="29" height="17" rx="4" fill="#393536"/><rect x="570" y="148" width="27" height="5" rx="2" fill="url(#chrome)"/>
+ <rect x="1" y="145" width="21" height="17" rx="3" fill="url(#chrome)"/>
+ <path d="M7 110h6q4 0 4 5v13q0 5-5 5H6Z" fill="#ad3924"/><path d="M7 121h10" stroke="#ffcc80" stroke-width="3"/>
+ <path d="M20 22h5m460 0h4" stroke="#df6927" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#242124">
+  <path d="M219 112q11 0 16-8 6 7 16 8l-2 15q-7 1-14 9-6-7-14-9Z" stroke="#6e4813" stroke-width="1.7" fill="none"/>
+  <path d="M218 125q12 2 17 9 5-7 17-9v5q-11 1-17 8-7-7-17-8Zm17-16q-9 9 0 17-1-4 2-8l-1 9q9-8-1-18Z"/>
+  <text x="260" y="132" font-family="Georgia,serif" font-size="35" font-weight="bold" letter-spacing="-1.4">Scholyn</text>
+ </g>
+</svg>

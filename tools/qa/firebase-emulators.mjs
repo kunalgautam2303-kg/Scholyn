@@ -1,0 +1,89 @@
+// Only disposable emulator data. Never accept a project, host or credential from a caller.
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+
+const project = "demo-scholyn";
+assert.equal(process.env.GCLOUD_PROJECT, project);
+assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST, "127.0.0.1:9099");
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST, "127.0.0.1:8080");
+const auth = "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:";
+const db = "http://127.0.0.1:8080/v1/projects/demo-scholyn/databases/(default)/documents/";
+let checks = 0;
+async function request(label, url, expected, method, body, token) {
+  const response = await fetch(url, {
+    method, redirect: "error", signal: AbortSignal.timeout(20000),
+    headers: {"content-type":"application/json", ...(token ? {authorization:"Bearer "+token} : {})},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await response.json();
+  assert.equal(response.status, expected, label+" returned "+response.status+" "+(data.error?.status || ""));
+  if (expected===403) assert.equal(data.error.status,"PERMISSION_DENIED");
+  console.log("PASS",label);
+  checks++;
+  return data;
+}
+const account = (action, identity, expected=200) => request(action,auth+action+"?key=demo",
+  expected,"POST",{...identity,returnSecureToken:true});
+const patch = (label,path,fields,token,expected=200) =>
+  request(label,db+path,expected,"PATCH",{fields},token);
+const read = (label,path,token,expected=200)=>request(label,db+path,expected,"GET",null,token);
+const user = () => ({email:randomUUID()+"@example.invalid",password:randomUUID()});
+const strings = data => Object.fromEntries(Object.entries(data).map(([key,stringValue])=>[key,{stringValue}]));
+const school = user();
+const registered = await account("signUp",school);
+await account("signInWithPassword",{...school,password:randomUUID()},400);
+const {localId:uid,idToken:token} = await account("signInWithPassword",school);
+assert.equal(uid,registered.localId);
+assert.ok(token);
+const schoolData = strings({uid,email:school.email,displayName:"Demo school",role:"school",
+  accountStatus:"pending_approval",approvalStatus:"pending_approval",subscriptionStatus:"inactive",
+  schoolName:"Demo school",schoolCode:"",board:"CBSE",contactPerson:"Test school representative"});
+const profile = "users/"+uid;
+await patch("school registration",profile,schoolData,token);
+await patch("school role profile","schoolProfiles/"+uid,schoolData,token);
+await patch("school updates own city",profile,{...schoolData,...strings({city:"Noida"})},token);
+assert.equal((await read("school reloads saved profile",profile,token)).fields.city.stringValue,"Noida");
+await patch("school cannot approve itself",profile,{...schoolData,...strings({approvalStatus:"approved"})},token,403);
+await read("signed-out profile access denied",profile,null,403);
+await read("school has no admin access","adminProfiles/"+uid,token,403);
+const student = user();
+const {localId:sid,idToken:other} = await account("signUp",student);
+assert.notEqual(uid,sid);
+await read("another account cannot read school",profile,other,403);
+await patch("another account cannot edit school",profile,schoolData,other,403);
+const pendingCode = "SCH-"+randomUUID().replaceAll("-", "").slice(0,8).toUpperCase();
+const pendingPath = "schoolCodes/"+pendingCode;
+const zero = {integerValue:"0"};
+await patch("school reserves a pending code without reading it",pendingPath,{
+  ...strings({code:pendingCode,schoolUid:uid,schoolName:"Demo school",normalizedSchoolName:"demo school",
+    approvalStatus:"pending_approval",subscriptionStatus:"inactive",lastSeatMutationMemberUid:""}),
+  active:{booleanValue:false},studentSeatLimit:zero,counselorSeatLimit:zero,
+  studentSeatsUsed:zero,counselorSeatsUsed:zero
+},token);
+await patch("school links its own reserved code",profile,
+  {...schoolData,...strings({city:"Noida",schoolCode:pendingCode})},token);
+await patch("school role profile links reserved code","schoolProfiles/"+uid,
+  {...schoolData,...strings({schoolCode:pendingCode})},token);
+const reserved = await read("applicant can review their own pending school",pendingPath,token);
+assert.equal(reserved.fields.active.booleanValue,false);
+assert.equal(reserved.fields.approvalStatus.stringValue,"pending_approval");
+await read("pending school is not available for student enrolment",pendingPath,other,403);
+
+const code = "TEST"+sid.slice(0,8);
+const fields = {...strings({uid:sid,email:student.email,displayName:"Demo learner",role:"student",
+  schoolCode:code,schoolUid:uid,associatedSchoolName:"Demo school",accountStatus:"pending_mobile_verification",
+  schoolLinkStatus:"pending_school_approval"}),mobileVerified:{booleanValue:false}};
+await patch("unknown school rejected","users/"+sid,fields,other,403);
+// Seed only the school-code fixture with the local emulator's administrative token.
+await patch("seed active test school","schoolCodes/"+code,{...strings({schoolUid:uid,schoolName:"Demo school",
+  approvalStatus:"approved",subscriptionStatus:"trial"}),active:{booleanValue:true},
+  subscriptionEndsAt:{timestampValue:new Date(Date.now()+86400000).toISOString()}},"owner");
+await patch("student registration","users/"+sid,fields,other);
+await patch("student profile","studentProfiles/"+sid,fields,other);
+await patch("save career","users/"+sid,{...fields,savedCareers:{arrayValue:{values:[{stringValue:"economist"}]}}},other);
+const session = await account("signInWithPassword",student);
+const saved=await read("restore saved career after sign-in","users/"+sid,session.idToken);
+assert.equal(saved.fields.savedCareers.arrayValue.values[0].stringValue,"economist");
+await patch("unapproved account cannot write private dashboard","dashboardStores/"+sid,strings({ownerUid:sid}),other,403);
+await read("unlinked school cannot view student profile","studentProfiles/"+sid,token,403);
+console.log(checks+" Firebase Auth and Firestore emulator checks passed");

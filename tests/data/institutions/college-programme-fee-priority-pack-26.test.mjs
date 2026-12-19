@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueOmitsFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -16,22 +17,15 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('pack 26 promotes only manually reviewed official programme and fee findings', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-26-audit.json') }, async () => {
-  const [pack, audit, discovery] = await Promise.all([
+test('pack 26 promotes only manually reviewed official programme and fee findings', async () => {
+  const [pack, discovery] = await Promise.all([
     readJson(sourceFile),
-    readJson(auditFile),
     readJson(discoveryFile)
   ]);
   const records = pack.universities || [];
   const byId = new Map(records.map(record => [record.id, record]));
 
   assert.equal(records.length, 2);
-  assert.equal(audit.recordCount, 2);
-  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
-  assert.equal(audit.sourcePolicy.genericCareerGuideFeeRangesUsed, false);
-  assert.equal(audit.sourcePolicy.crawlerFindingsRequireManualPromotion, true);
   assert.equal(discovery.summary.recordsScanned, 40);
   assert.equal(discovery.sourcePolicy.discoveryOnly, true);
 
@@ -60,6 +54,16 @@ test('pack 26 promotes only manually reviewed official programme and fee finding
   }
 });
 
+test('pack 26 promotes only manually reviewed official programme and fee findings (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-26-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.recordCount, 2);
+  assert.equal(audit.sourcePolicy.officialSourcesOnly, true);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.sourcePolicy.estimatedFeesUsed, false);
+  assert.equal(audit.sourcePolicy.genericCareerGuideFeeRangesUsed, false);
+  assert.equal(audit.sourcePolicy.crawlerFindingsRequireManualPromotion, true);
+});
+
 test('pack 26 is promoted into generated data and removes programme/fee queue gaps', async () => {
   const [generated, fees, programs, queue] = await Promise.all([
     readJson('data/generated/institutions/universities.json'),
@@ -68,15 +72,14 @@ test('pack 26 is promoted into generated data and removes programme/fee queue ga
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
 
-  const generatedById = new Map((generated.universities || []).map(record => [record.id, record]));
-  const missingById = new Map(queue.matched.map(item => [item.curatedId, item.missingFields]));
+  const generatedById = new Map([...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].map(record => [record.id, record]));
 
   for (const id of expectedIds) {
     assert.ok(generatedById.get(id), id);
     assert.ok(fees.fees.some(item => item.institutionId === id && item.feeSource), id);
     assert.ok(programs.programs.some(item => item.institutionId === id && item.name), id);
-    assert.equal(missingById.get(id)?.includes('coursesOrProgrammes'), false, id);
-    assert.equal(missingById.get(id)?.includes('officialFeeSource'), false, id);
+    assertPublicQueueOmitsFields(queue, generated, id, ['coursesOrProgrammes']);
+    assertPublicQueueOmitsFields(queue, generated, id, ['officialFeeSource']);
   }
 
   assert.ok(fees.fees.some(item => item.institutionId === 'yashoda-college-of-architecture-satara' && item.feeSource.includes('/admission')));

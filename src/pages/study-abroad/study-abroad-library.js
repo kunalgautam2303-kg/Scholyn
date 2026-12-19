@@ -2,6 +2,10 @@
 
 "use strict";
 
+const studyAbroadDataRoot = document.currentScript?.src
+  ? new URL("../../data/", document.currentScript.src).href
+  : "/data/";
+
 let studyAbroadData = null;
 
 document.addEventListener("DOMContentLoaded", initializeStudyAbroadLibrary);
@@ -11,7 +15,7 @@ async function initializeStudyAbroadLibrary() {
   if (!root) return;
 
   try {
-    const response = await fetch("/data/study-abroad.json");
+    const response = await fetch(studyAbroadDataRoot + "study-abroad.json");
     if (!response.ok) throw new Error("Unable to load Study Abroad Library data.");
     studyAbroadData = await response.json();
     renderPage(root, document.body.dataset.studyAbroadPage || "home");

@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const packFiles = Array.from({ length: 9 }, (_, index) =>
   `data/archive/institution-batches/institution-overrides-architecture-institutions-batch-${index + 1}.json`
@@ -40,8 +38,8 @@ test("deterministic COA packs 2 through 9 cover serials 41 through 362 except tw
   assert.ok(!records.some(record => String(record.city || "").toLowerCase() === "dubai"));
 });
 
-test("COA completion audit matches generated source coverage", { skip: __skipIfMissing('data/coa-undergraduate-india-registry-completion-audit.json') }, async () => {
-  const audit = await readJson("data/coa-undergraduate-india-registry-completion-audit.json");
+test("COA completion audit matches generated source coverage", async () => {
+  const audit = await readJson("tests/fixtures/history/coa-undergraduate-india-registry-completion-audit.json");
   const mapping = await readJson("data/institutions/legacy-id-map.json");
 
   assert.equal(audit.status, "identity-coverage-complete-source-limited");

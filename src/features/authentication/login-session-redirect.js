@@ -6,6 +6,7 @@ window.addEventListener("DOMContentLoaded", () => { verifyExistingLoginSession()
 window.addEventListener("pageshow", () => { verifyExistingLoginSession(); });
 
 async function verifyExistingLoginSession() {
+  if (window.SCHOLYN_PAGES_PREVIEW) return;
   if (loginSessionCheck) return loginSessionCheck;
   loginSessionCheck = runVerifiedSessionCheck().finally(() => { loginSessionCheck = null; });
   return loginSessionCheck;

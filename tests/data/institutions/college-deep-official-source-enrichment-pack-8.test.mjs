@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPublicQueueFields } from './helpers/public-enrichment-queue.mjs';
 import fs from 'node:fs/promises';
 import test from 'node:test';
 import { existsSync as __existsSync } from 'node:fs';
@@ -12,8 +13,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('Avani pack publishes official programme, admission and facility claims', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-8-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('Avani pack publishes official programme, admission and facility claims', async () => {
+  const document = await readJson(sourceFile);
   const [record] = document.universities;
 
   assert.equal(document.meta?.recordCount, 1);
@@ -28,10 +29,14 @@ test('Avani pack publishes official programme, admission and facility claims', {
   assert.ok(record.facilities.some(value => value.includes('Computer Lab')));
   assert.ok(record.hostel.some(value => value.includes('Residence')));
   assert.equal(record.contact.email, 'info@avani.edu.in');
+  assert.ok(record.officialLinks.every(link => ['avani.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
+});
+
+test('Avani pack publishes official programme, admission and facility claims (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-8-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
   assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
   assert.equal(audit.publicationBoundary.feeAmountPublished, false);
   assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
-  assert.ok(record.officialLinks.every(link => ['avani.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
 });
 
 test('Avani pack is promoted into canonical generated domain records', async () => {
@@ -45,7 +50,7 @@ test('Avani pack is promoted into canonical generated domain records', async () 
     readJson('data/staging/institutions/aishe-enrichment-queue.json')
   ]);
 
-  const record = (generated.universities || []).find(item => item.id === institutionId);
+  const record = [...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].find(item => item.id === institutionId);
   assert.equal(record?.reviewStatus, 'official-source-enriched');
   assert.equal(record?.programs?.length, 2);
   assert.ok(programs.programs.some(item => item.institutionId === institutionId && item.name.includes('B.Arch')));
@@ -53,7 +58,7 @@ test('Avani pack is promoted into canonical generated domain records', async () 
   assert.ok(scholarships.scholarships.some(item => item.institutionId === institutionId && item.scholarships.some(value => value.includes('N/A'))));
   assert.ok(facilities.facilities.some(item => item.institutionId === institutionId && item.facilities.some(value => value.includes('Studio'))));
   assert.ok(contacts.contacts.some(item => item.institutionId === institutionId && item.contact.email === 'info@avani.edu.in'));
-  assert.deepEqual(queue.matched.find(item => item.aisheCode === 'C-57327')?.missingFields, []);
+  assertPublicQueueFields(queue, generated, 'C-57327', []);
 });
 
 function host(value) {

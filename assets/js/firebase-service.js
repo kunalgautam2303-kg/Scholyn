@@ -148,8 +148,12 @@ function createCloudFirebaseService(context) {
 
             if (role === "school" && !payload.schoolCode) {
                 const schoolCode = await reserveUniqueSchoolCode({ db, firestoreModule, userId: user.uid, schoolName: payload.schoolName });
-                payload = sanitizeForFirestore({ ...payload, schoolCode, updatedAt: serverTimestamp() });
-                await saveUserProfileDocuments({ db, firestoreModule, payload, role, userId: user.uid });
+                const attachment = { schoolCode, updatedAt: serverTimestamp() };
+                const batch = firestoreModule.writeBatch(db);
+                batch.update(firestoreModule.doc(db, firebaseCollections.users, user.uid), attachment);
+                batch.update(firestoreModule.doc(db, firebaseCollections.schoolProfiles, user.uid), attachment);
+                await batch.commit();
+                payload = { ...payload, ...attachment };
             }
 
             if ((role === "student" || role === "counselor") && enrollmentSchool) {
@@ -722,37 +726,27 @@ function applyPendingSchool(profile, school) {
 }
 
 async function reserveUniqueSchoolCode({ db, firestoreModule, userId, schoolName }) {
-    for (let attempt = 0; attempt < 12; attempt += 1) {
-        const code = createStrongSchoolCode();
-        const ref = firestoreModule.doc(db, firebaseCollections.schoolCodes, code);
-        try {
-            await firestoreModule.runTransaction(db, async transaction => {
-                const existing = await transaction.get(ref);
-                if (existing.exists()) throw new Error("school-code-collision");
-                transaction.set(ref, {
-                    code,
-                    schoolUid: userId,
-                    schoolName: String(schoolName || "School").slice(0, 240),
-                    normalizedSchoolName: normalizeSchoolName(schoolName),
-                    active: false,
-                    approvalStatus: "pending_approval",
-                    subscriptionStatus: "inactive",
-                    studentSeatLimit: 0,
-                    counselorSeatLimit: 0,
-                    studentSeatsUsed: 0,
-                    counselorSeatsUsed: 0,
-                    lastSeatMutationMemberUid: "",
-                    createdAt: firestoreModule.serverTimestamp(),
-                    updatedAt: firestoreModule.serverTimestamp()
-                });
-            });
-            return code;
-        }
-        catch (error) {
-            if (!String(error?.message || "").includes("school-code-collision")) throw error;
-        }
-    }
-    throw new Error("Scholyn could not reserve a unique School Code. Please try again.");
+    const code = createStrongSchoolCode();
+    const ref = firestoreModule.doc(db, firebaseCollections.schoolCodes, code);
+    // Pending and unallocated codes are not readable by applicants. The rules
+    // authorize an inactive create and prevent this write replacing an existing code.
+    await firestoreModule.setDoc(ref, {
+        code,
+        schoolUid: userId,
+        schoolName: String(schoolName || "School").slice(0, 240),
+        normalizedSchoolName: normalizeSchoolName(schoolName),
+        active: false,
+        approvalStatus: "pending_approval",
+        subscriptionStatus: "inactive",
+        studentSeatLimit: 0,
+        counselorSeatLimit: 0,
+        studentSeatsUsed: 0,
+        counselorSeatsUsed: 0,
+        lastSeatMutationMemberUid: "",
+        createdAt: firestoreModule.serverTimestamp(),
+        updatedAt: firestoreModule.serverTimestamp()
+    });
+    return code;
 }
 
 async function savePendingMembership({ db, firestoreModule, userId, role, profile }) {

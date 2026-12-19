@@ -7,7 +7,7 @@
     min-height: 100vh;
     background: #f5f8fc;
     color: #071329;
-    font-family: "Poppins", sans-serif;
+    font-family:var(--font-family, Inter, system-ui, sans-serif);
 }
 
 .uni-shell {
@@ -85,7 +85,7 @@
 .uni-links a:hover,
 .uni-links a.active {
     background: #edf4ff;
-    color: #245be8;
+    color: #2154bf;
 }
 
 .uni-search-box i {
@@ -134,7 +134,7 @@
     padding: 7px 12px;
     border-radius: 999px;
     background: #e6f0ff;
-    color: #245be8;
+    color: #2154bf;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0;
@@ -190,7 +190,7 @@
     padding: 0 22px;
     border: 0;
     border-radius: 8px;
-    background: #245be8;
+    background: #2154bf;
     color: #ffffff;
     font: inherit;
     font-weight: 800;
@@ -219,7 +219,7 @@
     padding: 7px 10px;
     border-radius: 999px;
     background: #edf4ff;
-    color: #245be8;
+    color: #2154bf;
     font-size: 0.76rem;
     font-weight: 700;
 }
@@ -251,7 +251,7 @@
 
 .uni-stat-grid i {
     margin-bottom: 10px;
-    color: #245be8;
+    color: #2154bf;
     font-size: 1.2rem;
 }
 
@@ -296,7 +296,7 @@
     border: 1px solid #d7e1ef;
     border-radius: 8px;
     background: #ffffff;
-    color: #245be8;
+    color: #2154bf;
     font-size: 0.82rem;
     font-weight: 800;
     text-decoration: none;
@@ -337,7 +337,7 @@
     padding: 6px 10px;
     border-radius: 999px;
     background: #edf4ff;
-    color: #245be8;
+    color: #2154bf;
     font-size: 0.68rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -369,7 +369,7 @@
 }
 
 .uni-card-meta i {
-    color: #245be8;
+    color: #2154bf;
 }
 
 .uni-program-tags {
@@ -408,13 +408,13 @@
 }
 
 .uni-primary-link {
-    background: #245be8;
+    background: #2154bf;
     color: #ffffff;
 }
 
 .uni-secondary-link {
     border: 1px solid #d7e1ef;
-    color: #245be8;
+    color: #2154bf;
     background: #ffffff;
 }
 
@@ -433,7 +433,7 @@
 .uni-empty i {
     display: block;
     margin-bottom: 8px;
-    color: #245be8;
+    color: #2154bf;
     font-size: 1.6rem;
 }
 
@@ -448,7 +448,7 @@
     padding: 0 22px;
     border: 0;
     border-radius: 999px;
-    background: #245be8;
+    background: #2154bf;
     color: #ffffff;
     font: inherit;
     font-weight: 800;

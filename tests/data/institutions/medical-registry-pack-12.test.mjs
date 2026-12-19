@@ -2,8 +2,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 import { mergeInstitutionRecords, sortInstitutionSourceFiles } from "../../../scripts/institution-data-utils.mjs";
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const pack11File = "data/archive/institution-batches/institution-overrides-medical-colleges-batch-11.json";
 const pack12File = "data/archive/institution-batches/institution-overrides-medical-colleges-batch-12.json";
@@ -49,8 +47,8 @@ test("ABVMU packs 11 and 12 cover all 60 current MBBS registry identities", asyn
   assert.ok(!records.some(record => [3, 23, 43, 58, 65].includes(record.abvmuRegistrySerial)));
 });
 
-test("ABVMU completion audit matches packs 11 and 12", { skip: __skipIfMissing('data/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json') }, async () => {
-  const audit = await readJson("data/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json");
+test("ABVMU completion audit matches packs 11 and 12", async () => {
+  const audit = await readJson("tests/fixtures/history/abvmu-uttar-pradesh-mbbs-registry-completion-audit.json");
   assert.equal(audit.status, "identity-coverage-complete-source-limited");
   assert.equal(audit.scope?.coveredSourceRecords, 60);
   assert.deepEqual(audit.scope?.sourcePacks, [11, 12]);

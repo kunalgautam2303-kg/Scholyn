@@ -12,8 +12,8 @@ async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'));
 }
 
-test('ABBS Law pack uses official law-school sources and no fee or salary claims', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-6-audit.json') }, async () => {
-  const [document, audit] = await Promise.all([readJson(sourceFile), readJson(auditFile)]);
+test('ABBS Law pack uses official law-school sources and no fee or salary claims', async () => {
+  const document = await readJson(sourceFile);
   const [record] = document.universities;
   const serialized = JSON.stringify(record).toLowerCase();
 
@@ -31,14 +31,18 @@ test('ABBS Law pack uses official law-school sources and no fee or salary claims
   assert.ok(record.facilities.some(value => /Moot Court Hall/i.test(value)));
   assert.ok(record.hostel.some(value => value.includes('24/7 security')));
   assert.equal(record.contact.email, 'admissions@abbs.edu.in');
-  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
-  assert.equal(audit.publicationBoundary.feeAmountPublished, false);
-  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
   assert.ok(record.officialLinks.every(link => ['abbslaw.edu.in', 'dashboard.aishe.gov.in'].includes(host(link.url))));
 
   for (const blocked of ['averagepackage', 'highestpackage', 'placementrate', 'salarypackage']) {
     assert.equal(serialized.includes(blocked), false, `${blocked} must remain absent`);
   }
+});
+
+test('ABBS Law pack uses official law-school sources and no fee or salary claims (historical audit)', { skip: __skipIfMissing('data/college-deep-official-source-enrichment-pack-6-audit.json') }, async () => {
+  const audit = await readJson(auditFile);
+  assert.equal(audit.sourcePolicy.thirdPartyClaimsUsed, false);
+  assert.equal(audit.publicationBoundary.feeAmountPublished, false);
+  assert.equal(audit.publicationBoundary.placementOutcomesPublished, false);
 });
 
 test('ABBS Law pack is promoted into canonical generated domain records', async () => {
@@ -64,7 +68,7 @@ test('ABBS Law pack is promoted into canonical generated domain records', async 
     readJson('data/institutions/placements.json')
   ]);
 
-  const record = (generated.universities || []).find(item => item.id === institutionId);
+  const record = [...(generated.universities || []), ...(generated.internalOnlyUniversities || [])].find(item => item.id === institutionId);
   assert.equal(record?.reviewStatus, 'official-source-enriched');
   assert.equal(host(record?.officialWebsite), 'abbslaw.edu.in');
   assert.equal(record?.programs?.length, 2);

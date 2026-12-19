@@ -1,0 +1,46 @@
+name: Scholyn homepage five-round visual QA
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  homepage-animation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/scholyn-home.log 2>&1 &
+          for n in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/scholyn-home.log
+          exit 1
+      - name: Run five browser QA rounds
+        run: node tests/scholyn-homepage-visual.test.mjs
+      - name: Audit all tracked page styles and representative browser routes
+        if: always()
+        run: node tests/scholyn-site-theme.test.mjs
+      - name: Upload screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scholyn-journey-visual-qa
+          path: |
+            artifacts/homepage/
+            artifacts/site-theme/
+          if-no-files-found: warn

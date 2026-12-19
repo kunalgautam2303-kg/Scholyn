@@ -31,13 +31,15 @@ test('successful login can return directly to the originally requested Scholyn t
   assert.doesNotMatch(returnRoute, /isAccountActive/);
 });
 
-test('preview tools do not force pending accounts away after a verified sign-in', async () => {
+test('protected tools fail closed until school entitlement is active', async () => {
   const gate = await read('assets/js/auth-gate.js');
-  assert.match(gate, /previewToolPaths/);
-  assert.match(gate, /if \(isAccountPage \|\| isPreviewToolPath\(path\)\) return "";/);
-  assert.match(gate, /\/assessment\//);
-  assert.match(gate, /\/careers\/guides\.html/);
-  assert.match(gate, /\/counselor-academy\//);
+  assert.match(gate, /paidToolPaths/);
+  assert.match(gate, /isPaidToolPath/);
+  assert.match(gate, /profile\.entitlementActive !== true/);
+  assert.match(gate, /dashboardFor\(role\)/);
+  for (const path of ['/assessment/', '/careers/guides.html', '/counselor-academy/']) {
+    assert.match(gate, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
 });
 
 test('role dashboards consume the canonical verified auth session without starting a second session read', async () => {

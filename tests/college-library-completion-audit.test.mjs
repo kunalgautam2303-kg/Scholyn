@@ -65,3 +65,49 @@ test('source-limited records are reported with visible field-note keys', { skip:
     assert.ok(example.fieldNoteKeys.includes(key), `missing ${key} field note`);
   }
 });
+
+// Cross-check the records themselves. A current identity or source check cannot
+// establish historical facts such as whether an editor viewed a scanned PDF.
+test('archived institution groups still resolve to canonical records and evidence', async t => {
+  const directory = 'data/archive/institution-batches';
+  const identities = new Map((await readJson('data/institutions/institutions.json'))
+    .institutions.map(row => [row.id, row.aisheCode]));
+  const evidence = new Set((await readJson('data/institutions/verification.json'))
+    .verifications.map(row => row.institutionId));
+  const deepCounts = [4, 1, 1, 1, 1, 1, 6, 1, 16, 8, ...Array(13).fill(10), 4, 4, 2];
+  const counts = new Map(deepCounts.map((n, i) => [String(i + 1), n]));
+  // Pack 28 includes multiple source overlays for the same 50 institutions.
+  counts.set('pack-28', 50);
+  counts.set('colleges-completion', 53615);
+  counts.set('universities-completion', 1366);
+  const groups = new Map([...counts.keys()].map(key => [key, []]));
+  for (const file of await fs.readdir(directory)) {
+    if (!file.endsWith('.json')) continue;
+    const batch = await readJson(directory + '/' + file);
+    const category = batch.meta?.category || '';
+    const key = category.match(/(?:deep-official-source-enrichment|programme-fee-priority)-pack-(\d+)/)?.[1]
+      || category.match(/^national-official-page-enrichment-(colleges-completion|universities-completion|pack-28)$/)?.[1];
+    if (!groups.has(key)) continue;
+    for (const row of batch.universities) {
+      const urls = [row.sourceUrl, row.officialWebsite, row.feeSource, row.admissionsWebsite,
+        ...(row.officialLinks || []).map(link => link.url)].filter(Boolean);
+      groups.get(key).push({ id: row.id, code: row.aisheCode, urls,
+        sourced: Boolean(row.sourceUrl || row.officialLinks?.length) });
+    }
+  }
+  for (const [key, entries] of groups) {
+    await t.test('current evidence for ' + key, () => {
+      assert.equal(new Set(entries.map(row => row.id)).size, counts.get(key));
+      for (const {id, code, sourced, urls} of entries) {
+        assert.ok(identities.has(id) && evidence.has(id), 'missing canonical evidence for ' + id);
+        if (code) assert.equal(identities.get(id), code, id);
+        assert.ok(sourced, 'missing source for ' + id);
+        for (const link of urls) {
+          const url = new URL(link);
+          assert.ok(['http:', 'https:'].includes(url.protocol) && !url.username && !url.password, id);
+          assert.doesNotMatch(url.hostname, /(?:^|\.)(shiksha|collegedunia|careers360|collegebatch|wikipedia)\./i, id);
+        }
+      }
+    });
+  }
+});

@@ -36,7 +36,14 @@ test('Career Library routes stay inside careers and courses', () => {
 });
 
 test('Course Library keeps government institutions as a separate directory', () => {
-  const courseIndex = read('courses/index.html');
+  // Resolve the published path under both hosting roots before comparing routes.
+  const source = read('courses/index.html');
+  const courseIndex = source.replace(/href="(\.\.\/[^"]*)"/g, (_, href) => {
+    const path = new URL(href, 'https://scholyn.in/courses/').pathname;
+    const preview = new URL(href, 'https://example.github.io/Scholyn/courses/').pathname;
+    assert.equal(preview, '/Scholyn' + path);
+    return 'href="' + path + '"';
+  });
   const polishScript = read('scripts/polish-public-seo-ui.mjs');
 
   assert.match(courseIndex, /href="\/institutions\/".*Government Colleges/i);

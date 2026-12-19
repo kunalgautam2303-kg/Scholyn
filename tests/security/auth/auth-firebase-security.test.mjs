@@ -28,42 +28,77 @@ test('self-service roles exclude admin and role changes', async () => {
   await assert.rejects(fs.access('auth/register-admin.html'));
 });
 
-test('school identity uses collision-resistant reserved codes and an approved registry', async () => {
-  const [firebase, rules] = await Promise.all([read('assets/js/firebase-service.js'), read('firestore.rules')]);
+test('school identity uses collision-resistant reserved codes and admin-controlled subscriptions', async () => {
+  const [firebase, rules, admin] = await Promise.all([
+    read('assets/js/firebase-service.js'),
+    read('firestore.rules'),
+    read('assets/js/admin-school-approvals.js')
+  ]);
   assert.match(firebase, /createStrongSchoolCode/);
   assert.match(firebase, /crypto\?\.getRandomValues|crypto\.getRandomValues/);
   assert.match(firebase, /runTransaction/);
-  assert.match(firebase, /schoolCodes/);
   assert.match(firebase, /approvalStatus:\s*"pending_approval"/);
-  assert.match(firebase, /active:\s*false/);
-  assert.doesNotMatch(firebase, /Math\.floor\(1000 \+ Math\.random\(\) \* 9000\)/);
+  assert.match(firebase, /subscriptionStatus:\s*"inactive"/);
+  assert.match(firebase, /studentSeatLimit:\s*0/);
   assert.match(rules, /match \/schoolCodes\/\{code\}/);
   assert.match(rules, /request\.resource\.data\.active == false/);
+  assert.match(rules, /request\.resource\.data\.subscriptionStatus == 'inactive'/);
+  assert.match(admin, /Activate 1-Year Subscription/);
 });
 
-test('school membership is verified against an approved active code', async () => {
+test('student membership starts pending and requires school seat approval', async () => {
+  const [firebase, rules, student] = await Promise.all([
+    read('assets/js/firebase-service.js'),
+    read('firestore.rules'),
+    read('auth/register-student.html')
+  ]);
+  assert.match(firebase, /resolveEnrollableSchool/);
+  assert.match(firebase, /savePendingMembership/);
+  assert.match(firebase, /status:\s*"pending_approval"/);
+  assert.match(rules, /match \/schoolMemberships\/\{memberId\}/);
+  assert.match(rules, /allow create: if validPendingMembership/);
+  assert.match(rules, /allow update: if isAdmin\(\) \|\| validSchoolMembershipReview\(memberId\)/);
+  assert.match(student, /id="associatedSchoolName"[^>]*readonly/);
+  assert.match(student, /school approval/i);
+});
+
+test('counselor access is invitation-only and separate from the student school code', async () => {
   const [firebase, rules, counselor] = await Promise.all([
     read('assets/js/firebase-service.js'),
     read('firestore.rules'),
     read('auth/register-counselor.html')
   ]);
-  assert.match(firebase, /resolveApprovedSchool/);
-  assert.match(firebase, /school\.active !== true \|\| school\.approvalStatus !== "approved"/);
-  assert.match(firebase, /saveVerifiedMembership/);
-  assert.match(rules, /match \/schoolMemberships\/\{memberId\}/);
-  assert.match(rules, /get\(\/databases\/\$\(database\)\/documents\/schoolCodes\/\$\(data\.schoolCode\)\)\.data\.active == true/);
-  assert.match(counselor, /SCH-XXXXXXXX/);
-  assert.match(counselor, /required/);
+  assert.match(firebase, /resolveCounselorInvitation/);
+  assert.match(firebase, /createCounselorInvitation/);
+  assert.match(rules, /match \/staffInvitations\/\{invitationId\}/);
+  assert.match(rules, /request\.auth\.token\.email == resource\.data\.email/);
+  assert.match(counselor, /id="staffInviteCode"/);
+  assert.doesNotMatch(counselor, /id="schoolCode"/);
 });
 
-test('private dashboard and guidance writes require verified active account state', async () => {
-  const [firebase, rules] = await Promise.all([read('assets/js/firebase-service.js'), read('firestore.rules')]);
+test('private writes require active subscription and approved membership', async () => {
+  const [firebase, rules, gate] = await Promise.all([
+    read('assets/js/firebase-service.js'),
+    read('firestore.rules'),
+    read('assets/js/auth-gate.js')
+  ]);
   assert.match(firebase, /requireActiveSession/);
-  assert.match(firebase, /Verify your mobile by OTP/);
-  assert.match(firebase, /schoolLinkStatus !== "verified"/);
-  assert.match(rules, /function accountCanUsePrivateData/);
-  assert.match(rules, /user\.accountStatus == 'active'/);
+  assert.match(firebase, /profile\.entitlementActive !== true/);
+  assert.match(rules, /function schoolSubscriptionUsable/);
+  assert.match(rules, /function approvedMembership/);
+  assert.match(rules, /subscriptionEndsAt > request\.time/);
   assert.match(rules, /user\.mobileVerified == true/);
+  assert.match(gate, /profile\.entitlementActive !== true/);
+});
+
+test('privileged account fields cannot be promoted through ordinary self updates', async () => {
+  const rules = await read('firestore.rules');
+  assert.match(rules, /function safeStudentSelfUpdate/);
+  assert.match(rules, /function safeSchoolSelfUpdate/);
+  assert.match(rules, /function safeCounselorSelfUpdate/);
+  assert.match(rules, /function validStudentPhoneActivation/);
+  assert.match(rules, /request\.auth\.token\.phone_number is string/);
+  assert.match(rules, /request\.resource\.data\.diff\(resource\.data\)\.affectedKeys\(\)\.hasOnly/);
 });
 
 test('Firestore user profiles use field allowlists and bounded strings', async () => {

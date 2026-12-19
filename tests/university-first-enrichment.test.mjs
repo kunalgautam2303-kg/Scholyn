@@ -31,7 +31,8 @@ test('university detail page removes the separate evidence warning card', async 
     fs.readFile(cleanupCssPath, 'utf8')
   ]);
 
-  assert.match(details, /university-profile-cleanup\.css/);
+  assert.match(details, /location.replace.*location.search/);
+  assert.doesNotMatch(details, /uni-detail-card/);
   assert.match(css, /\.uni-detail-hero \.uni-detail-card\s*\{[^}]*display:\s*none\s*!important;/s);
   assert.match(css, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 });

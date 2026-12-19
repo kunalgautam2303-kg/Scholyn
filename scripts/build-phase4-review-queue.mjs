@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pendingReviews } from './skills-review.mjs';
 
 const ROOT = process.cwd();
 const OUTPUT = path.join(ROOT, '.seo', 'phase4-review-queue.json');
@@ -9,6 +10,21 @@ const semantic = await readJson('.seo/semantic-publication-audit.json', { record
 const institutionAudit = await readJson('data/staging/institutions/college-library-completion-audit.json', { topOfficialFieldGaps: [] });
 const studyAbroad = await readJson('data/study-abroad.json', { countries: [], priorityCountryIds: [] });
 const queue = [];
+const skills = JSON.parse(await fs.readFile('assets/skills.json', 'utf8'));
+const policies = JSON.parse(await fs.readFile('data/staging/skills-source-registry-draft.json', 'utf8'));
+for (const item of pendingReviews(skills, policies, dateOnly(referenceDate.toISOString()))) {
+  const key = item.url ? item.url + ':' + item.reason : item.skill + '/' + (item.career || 'qualification');
+  const resource = skills.resources.find(r => r.url === item.url);
+  queue.push({
+    id: 'skills:' + key, domain: 'skills', type: item.reason, key,
+    title: resource?.title || item.skill + ' / ' + (item.career || 'qualification'),
+    sourceUrl: item.url || item.sourceUrl || '', lastVerified: resource?.checked || item.checked || null,
+    nextReview: item.due || null, reviewDue: true, priority: item.reason === 'family_reference' ? 'P2' : 'P1',
+    action: item.skill ? 'check-indian-standards' : 'check-provider',
+    reason: item.unknown?.length ? item.unknown.join(', ') : item.reason,
+    publicationDecision: 'preview-only'
+  });
+}
 
 for (const record of semantic.records || []) {
   if (record.decision === 'approved') continue;
@@ -75,6 +91,7 @@ const output = {
   policy: 'This QA queue never publishes factual claims. Review decisions are operational metadata only; source-controlled factual changes must still pass Scholyn evidence, publication and release gates.',
   summary: {
     total: queue.length,
+    skills: queue.filter(item => item.domain === 'skills').length,
     publication: queue.filter(item => item.domain === 'publication').length,
     institutionEnrichment: queue.filter(item => item.domain === 'institution-enrichment').length,
     studyAbroad: queue.filter(item => item.domain === 'study-abroad').length,

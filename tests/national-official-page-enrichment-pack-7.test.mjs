@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
-import { existsSync as __existsSync } from 'node:fs';
-const __skipIfMissing = (...files) => { const missing = files.filter((file) => !__existsSync(file)); return missing.length ? `${missing.join(', ')} is gitignored and not present in this checkout` : false; };
 
 const sourceFile = 'data/archive/institution-batches/institution-overrides-institutes-batch-28.json';
-const auditFile = 'data/national-official-page-enrichment-pack-7-audit.json';
+const auditFile = 'tests/fixtures/history/national-official-page-enrichment-pack-7-audit.json';
 const expectedIds = [
   'binod-bihari-mahto-koyalanchal-university',
   'cluster-university-srinagar'
@@ -93,7 +91,7 @@ test('pack 7 excludes aggregators and volatile numeric claims', async () => {
   }
 });
 
-test('pack 7 audit preserves registry and publication boundaries', { skip: __skipIfMissing('data/national-official-page-enrichment-pack-7-audit.json') }, async () => {
+test('pack 7 audit preserves registry and publication boundaries', async () => {
   const audit = await readJson(auditFile);
   assert.equal(audit.scope?.records, 2);
   assert.equal(audit.scope?.existingCanonicalIdentitiesOnly, true);

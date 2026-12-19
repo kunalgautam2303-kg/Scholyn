@@ -5,18 +5,26 @@ import test from 'node:test';
 const read = relative => fs.readFile(new URL(`../${relative}`, import.meta.url), 'utf8');
 
 test('Phase 3 removes empty sitemap categories and enforces one canonical sitemap owner', async () => {
-  const source = await read('scripts/scholyn-seo/generate-sitemaps.mjs');
+  const wrapper = await read('scripts/scholyn-seo/generate-sitemaps.mjs');
+  const core = await read('scripts/scholyn-seo/generate-sitemaps-core.mjs');
   const courseSitemap = await read('sitemap-courses.xml');
-  assert.match(source, /dedupeCanonicalPages/);
-  assert.match(source, /Canonical URL belongs to more than one sitemap entity/);
-  assert.match(source, /do not advertise empty or misleading sitemap categories/i);
-  assert.match(source, /if \(!typePages\.length\)/);
-  assert.match(source, /removeIfExists/);
-  assert.match(source, /sitemap-careers|careers/);
+
+  assert.match(wrapper, /build-study-area-directory\.mjs/);
+  assert.match(wrapper, /validate-study-area-directory\.mjs/);
+  assert.match(wrapper, /generate-sitemaps-core\.mjs/);
+  assert.match(core, /dedupeCanonicalPages/);
+  assert.match(core, /Canonical URL belongs to more than one sitemap entity/);
+  assert.match(core, /if \(!typePages\.length\)/);
+  assert.match(core, /removeIfExists/);
+  assert.match(core, /sitemap-careers|careers/);
+  assert.match(core, /studyAreaPages/);
+
   const courseLocs = [...courseSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(courseLocs.length, 201, 'Course sitemap must contain 200 approved Course V2 pages plus the Course Library hub.');
+  const held = (await read('docs/course-review-queue.csv')).trim().split(/\r?\n/).slice(1).map(row=>row.split(',')[0]);
+  assert.equal(courseLocs.length + held.length, 230, 'Every course must be either listed or queued for freshness review.');
+  for (const id of held) assert.ok(!courseLocs.includes('https://scholyn.in/courses/'+id+'/'));
   assert.equal(courseLocs.filter(url => url === 'https://scholyn.in/courses/').length, 1);
-  assert.equal(courseLocs.filter(url => url === 'https://scholyn.in/courses/barch/').length, 1);
+  assert.equal(courseLocs.filter(url => url === 'https://scholyn.in/courses/barch/').length, held.includes('barch') ? 0 : 1);
 });
 
 test('Phase 3 health gate validates sitemap, canonical, structured data, performance, repository and freshness', async () => {
@@ -75,9 +83,8 @@ test('Firebase hosting uses differentiated cache classes and security headers', 
     'SAMEORIGIN',
     'Permissions-Policy',
     'Strict-Transport-Security',
-    'public,max-age=0,must-revalidate',
-    'public,max-age=300,stale-while-revalidate=3600',
-    'public,max-age=3600,stale-while-revalidate=86400',
+    'public,max-age=600,stale-while-revalidate=86400',
+    'public,max-age=86400,stale-while-revalidate=604800',
     'public,max-age=31536000,immutable',
     'no-store,max-age=0'
   ]) assert.match(flat, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -86,37 +93,44 @@ test('Firebase hosting uses differentiated cache classes and security headers', 
   assert.ok(cleanRouteRule, 'Directory-index routes must have an explicit Firebase cache rule because header matching uses the initial request URL.');
   assert.equal(
     cleanRouteRule.headers.find(header => header.key === 'Cache-Control')?.value,
-    'public,max-age=0,must-revalidate'
+    'public,max-age=600,stale-while-revalidate=86400'
   );
 });
 
 test('production release verifies Course Library before and after Firebase deployment', async () => {
-  const workflow = await read('.github/workflows/firebase-production.yml');
+  const workflow = await read('scripts/deploy-production-local.mjs');
   for (const token of [
     '_site/courses/index.html',
-    '_site/courses/barch/index.html',
-    '_site/sitemap-courses.xml',
-    'https://scholyn.in/courses/',
-    'https://scholyn.in/courses/barch/',
-    'sitemap-courses.xml',
-    'Bachelor of Architecture (B.Arch)'
+    '_site/courses/engineering/index.html',
+    '_site/courses/bca/index.html',
+    'https://scholyn.in',
+    '/courses/',
+    '/courses/engineering/',
+    '/courses/bca/',
+    'Start with your question.'
   ]) assert.match(workflow, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
 test('post-deploy Phase 3 workflow checks exact release headers and Course Library on the public edge', async () => {
-  const workflow = await read('.github/workflows/post-deploy-smoke.yml');
-  assert.match(workflow, /workflow_run/);
-  assert.match(workflow, /Deploy Scholyn to Firebase Hosting/);
-  assert.match(workflow, /EXPECTED_SHA/);
-  assert.match(workflow, /deployment-manifest\.json/);
-  assert.match(workflow, /courses\/barch/);
-  assert.match(workflow, /sitemap-courses\.xml/);
-  assert.match(workflow, /Bachelor of Architecture \(B\.Arch\)/);
-  assert.match(workflow, /x-content-type-options/i);
-  assert.match(workflow, /referrer-policy/i);
-  assert.match(workflow, /permissions-policy/i);
-  assert.match(workflow, /strict-transport-security/i);
-  assert.match(workflow, /cache-control/i);
+  const [localDeploy, wrapper, firebase] = await Promise.all([
+    read('scripts/deploy-production-local.mjs'),
+    read('scripts/deploy-production-windows.ps1'),
+    read('firebase.json')
+  ]);
+  assert.match(wrapper, /SCHOLYN_DEPLOY_EXPECTED_SHA/);
+  assert.match(wrapper, /scholyn-deploy-last\.log/);
+  assert.match(localDeploy, /deployment-manifest\.json/);
+  assert.match(localDeploy, /verifyLive/);
+  assert.match(localDeploy, /'deploy', '--only', 'hosting'/);
+  assert.doesNotMatch(localDeploy, /'deploy'[^\n]*firestore/);
+  assert.match(localDeploy, /FIREBASE_VERSION\s*=\s*'14\.15\.2'/);
+  assert.match(localDeploy, /firebase-tools@\$\{FIREBASE_VERSION\}/);
+  assert.match(localDeploy, /\/courses\/engineering\//);
+  assert.match(firebase, /X-Content-Type-Options/i);
+  assert.match(firebase, /Referrer-Policy/i);
+  assert.match(firebase, /Permissions-Policy/i);
+  assert.match(firebase, /Strict-Transport-Security/i);
+  assert.match(firebase, /Cache-Control/i);
 });
 
 test('Phase 3 report remains local QA evidence while bulky generated artifacts stay ignored', async () => {

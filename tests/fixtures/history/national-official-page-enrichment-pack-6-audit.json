@@ -1,0 +1,78 @@
+{
+  "auditId": "national-official-page-enrichment-pack-6",
+  "status": "protected-validation-passed",
+  "reviewedAt": "2026-07-11",
+  "validationRetriggeredAt": "2026-07-11",
+  "scope": {
+    "records": 2,
+    "existingCanonicalIdentitiesOnly": true,
+    "aisheRegistryIdentityCount": 71841,
+    "aisheOnlyPublicPages": 0,
+    "aisheOnlySitemapEntries": 0
+  },
+  "institutions": [
+    {
+      "id": "delhi-technological-university",
+      "officialHost": "dtu.ac.in",
+      "evidence": [
+        "programmes",
+        "2026 admissions",
+        "2026-27 fee-source",
+        "scholarship and fee-concession route",
+        "AICTE and NAAC or IQAC resources",
+        "facilities",
+        "contact"
+      ],
+      "sourceException": "No numeric fee, scholarship, intake, seat, cut-off, ranking, placement, salary or outcome claim copied."
+    },
+    {
+      "id": "dayananda-sagar-university",
+      "officialHost": "dsu.edu.in",
+      "evidence": [
+        "programmes",
+        "2026 admissions",
+        "fee-source",
+        "research-scholar support notice",
+        "UGC, AICTE, NAAC and IQAC resources",
+        "library and facilities",
+        "contact"
+      ],
+      "sourceException": "The research-scholar support notice is not presented as a current general entitlement; no numeric fee, scholarship, intake, seat, cut-off, ranking, placement, salary or outcome claim copied."
+    }
+  ],
+  "generatedOutput": {
+    "synchronizedHead": "5ca0eeab65913f5155c30978c703f164e89db976",
+    "institutionSourceRecords": 1624,
+    "canonicalInstitutions": 1558,
+    "publicInstitutions": 1416,
+    "internalOnlyInstitutions": 142,
+    "internalCourseCandidates": 137,
+    "rejectedCourseLabels": 151,
+    "candidateEntityPages": 0,
+    "candidateSitemapEntries": 0
+  },
+  "protectedValidation": {
+    "siteQuality": "success",
+    "seoBuild": "success",
+    "generatedOutputSynchronization": "success"
+  },
+  "publicationControls": {
+    "officialInstitutionDomainsOnly": true,
+    "aggregatorsExcluded": true,
+    "unsupportedNumericClaimsExcluded": true,
+    "registryOnlyPublicationPrevented": true,
+    "nextReviewAt": "2027-01-11"
+  },
+  "activeSourceExceptions": [
+    {
+      "institution": "All India Institute of Medical Sciences Rajkot",
+      "status": "deferred",
+      "reason": "Institution-owned website was not reliably retrievable during the active review window; no secondary source substituted."
+    },
+    {
+      "institution": "Delhi Pharmaceutical Sciences and Research University",
+      "status": "deferred",
+      "reason": "The institution-owned site did not expose a sufficiently complete retrievable programme, admission, fee-source, scholarship, facility and contact evidence package in this review; no secondary source substituted."
+    }
+  ]
+}

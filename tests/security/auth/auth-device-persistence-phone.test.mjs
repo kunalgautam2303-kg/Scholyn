@@ -12,7 +12,7 @@ test('private auth gate restores production sessions through Firebase and evalua
   assert.match(source, /getCurrentSession/);
   assert.match(source, /requiredIntegrityRoute/);
   assert.match(source, /mobileVerified !== true/);
-  assert.match(source, /schoolLinkStatus !== "verified"/);
+  assert.match(source, /profile\.entitlementActive !== true/);
   assert.match(source, /accountStatus === "deletion_requested"/);
   assert.match(source, /if \(isLocalDevelopment\(\)\)/);
   assert.match(source, /String\(local\.provider \|\| ""\)\.includes\("local"\)/);
@@ -72,7 +72,7 @@ test('student registration requires own mobile and explicitly requires OTP activ
   assert.doesNotMatch(profilePatch, /parentMobile/);
   assert.doesNotMatch(auth, /parentMobile/);
   assert.match(html, /id="mobile"[^>]*required/);
-  assert.match(html, /Mobile OTP verification is mandatory/i);
+  assert.match(html, /mobile OTP and school approval are then required/i);
   assert.match(profilePatch, /pending_mobile_verification/);
 });
 
