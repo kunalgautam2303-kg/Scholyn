@@ -14,7 +14,8 @@ function openForAdmin(session) {
       if (!user || user.uid !== session.uid || (await user.getIdTokenResult(true)).claims.admin !== true) throw new Error();
       const frame = document.createElement('iframe');
       frame.title = 'Fictional Scholyn school dashboards';
-      frame.setAttribute('sandbox', 'allow-scripts allow-modals');
+      // Demo form handlers are local; its CSP still blocks all network form posts and connections.
+      frame.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms');
       frame.referrerPolicy = 'no-referrer';
       frame.style.cssText = 'display:block;width:100%;height:80vh;border:1px solid #dce6f5;border-radius:18px;background:#fff';
       const roles = [...document.querySelectorAll('[data-demo-role]')];
