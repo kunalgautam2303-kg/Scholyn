@@ -53,7 +53,7 @@ jobs:
                 await page.getByRole('tab', {name:'Counsellor', exact:true}).waitFor();
                 assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow at ' + width);
                 assert(await page.locator('.sk-brand img').evaluate(img => img.complete && img.naturalWidth > 0));
-                assert.equal(await page.locator('.sk-brand img').getAttribute('src'), '../assets/images/logo.png?v=scholyn-blue');
+                assert.equal(await page.locator('.sk-brand img').getAttribute('src'), '../assets/images/logo.png?v=6de04a3ffc0c');
                 assert(await page.locator('.sk-packet').first().isHidden(), 'Reduced motion does not suppress diagram packets');
                 for (const [role, route] of Object.entries({Counsellor:'register-school.html',Principal:'register-school.html',Student:'register-student.html'})) {
                   await page.getByRole('tab', {name:role,exact:true}).click();
