@@ -121,7 +121,8 @@ test('post-deploy Phase 3 workflow checks exact release headers and Course Libra
   assert.match(wrapper, /scholyn-deploy-last\.log/);
   assert.match(localDeploy, /deployment-manifest\.json/);
   assert.match(localDeploy, /verifyLive/);
-  assert.match(localDeploy, /firestore:rules,hosting/);
+  assert.match(localDeploy, /'deploy', '--only', 'hosting'/);
+  assert.doesNotMatch(localDeploy, /'deploy'[^\n]*firestore/);
   assert.match(localDeploy, /FIREBASE_VERSION\s*=\s*'14\.15\.2'/);
   assert.match(localDeploy, /firebase-tools@\$\{FIREBASE_VERSION\}/);
   assert.match(localDeploy, /\/courses\/engineering\//);

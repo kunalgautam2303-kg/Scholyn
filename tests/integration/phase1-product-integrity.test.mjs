@@ -63,12 +63,13 @@ test('dashboard school linking calls the secure Firebase membership API', async 
   assert.doesNotMatch(dashboard, /profile\.schoolCode\s*=\s*document\.getElementById/);
 });
 
-test('production release deploys Firestore rules before Firebase hosting', async () => {
+test('production release changes Hosting only and then verifies the public site', async () => {
   const workflow = await read('scripts/deploy-production-local.mjs');
-  const rulesIndex = workflow.indexOf('firestore:rules,hosting');
+  const deployIndex = workflow.indexOf("'deploy', '--only', 'hosting'");
   const hostingIndex = workflow.indexOf('if (!(await verifyLive(manifest)))');
-  assert.ok(rulesIndex > 0, 'Firestore rules deployment missing');
-  assert.ok(hostingIndex > rulesIndex, 'Live verification must run after Firebase deploy.');
+  assert.ok(deployIndex > 0, 'Hosting-only deployment missing.');
+  assert.doesNotMatch(workflow, /'deploy'[^\n]*firestore/);
+  assert.ok(hostingIndex > deployIndex, 'Live verification must run after Firebase deploy.');
   assert.match(workflow, /FIREBASE_VERSION\s*=\s*'14\.15\.2'/);
   assert.match(workflow, /firebase-tools@\$\{FIREBASE_VERSION\}/);
   assert.match(workflow, /deployment-manifest\.json/);

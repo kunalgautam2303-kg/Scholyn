@@ -36,7 +36,8 @@ const {localId:uid,idToken:token} = await account("signInWithPassword",school);
 assert.equal(uid,registered.localId);
 assert.ok(token);
 const schoolData = strings({uid,email:school.email,displayName:"Demo school",role:"school",
-  accountStatus:"pending_approval",approvalStatus:"pending_approval",subscriptionStatus:"inactive"});
+  accountStatus:"pending_approval",approvalStatus:"pending_approval",subscriptionStatus:"inactive",
+  schoolName:"Demo school",schoolCode:"",board:"CBSE",contactPerson:"Test school representative"});
 const profile = "users/"+uid;
 await patch("school registration",profile,schoolData,token);
 await patch("school role profile","schoolProfiles/"+uid,schoolData,token);
@@ -50,6 +51,24 @@ const {localId:sid,idToken:other} = await account("signUp",student);
 assert.notEqual(uid,sid);
 await read("another account cannot read school",profile,other,403);
 await patch("another account cannot edit school",profile,schoolData,other,403);
+const pendingCode = "SCH-"+randomUUID().replaceAll("-", "").slice(0,8).toUpperCase();
+const pendingPath = "schoolCodes/"+pendingCode;
+const zero = {integerValue:"0"};
+await patch("school reserves a pending code without reading it",pendingPath,{
+  ...strings({code:pendingCode,schoolUid:uid,schoolName:"Demo school",normalizedSchoolName:"demo school",
+    approvalStatus:"pending_approval",subscriptionStatus:"inactive",lastSeatMutationMemberUid:""}),
+  active:{booleanValue:false},studentSeatLimit:zero,counselorSeatLimit:zero,
+  studentSeatsUsed:zero,counselorSeatsUsed:zero
+},token);
+await patch("school links its own reserved code",profile,
+  {...schoolData,...strings({city:"Noida",schoolCode:pendingCode})},token);
+await patch("school role profile links reserved code","schoolProfiles/"+uid,
+  {...schoolData,...strings({schoolCode:pendingCode})},token);
+const reserved = await read("applicant can review their own pending school",pendingPath,token);
+assert.equal(reserved.fields.active.booleanValue,false);
+assert.equal(reserved.fields.approvalStatus.stringValue,"pending_approval");
+await read("pending school is not available for student enrolment",pendingPath,other,403);
+
 const code = "TEST"+sid.slice(0,8);
 const fields = {...strings({uid:sid,email:student.email,displayName:"Demo learner",role:"student",
   schoolCode:code,schoolUid:uid,associatedSchoolName:"Demo school",accountStatus:"pending_mobile_verification",

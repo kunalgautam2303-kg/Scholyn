@@ -95,7 +95,8 @@ test('protected quality and Firebase deployment build the Phase 1 artifact', () 
     assert.match(files.quality, /npm run phase1:validate/);
   }
   assert.match(files.deployment, /run\('npm', \['run', 'production:build'\]\)/);
-  assert.match(files.deployment, /firestore:rules,hosting/);
+  assert.match(files.deployment, /'deploy', '--only', 'hosting'/);
+  assert.doesNotMatch(files.deployment, /'deploy'[^\n]*firestore/);
   assert.match(files.deployment, /verifyLive/);
   assert.match(files.deployment, /scholyn-49ea2/);
 });
