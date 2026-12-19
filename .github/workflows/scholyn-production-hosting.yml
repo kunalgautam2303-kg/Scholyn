@@ -16,6 +16,7 @@ jobs:
     if: >-
       github.repository == 'kunalgautam2303-kg/Scholyn' &&
       github.ref == 'refs/heads/main' &&
+      github.ref_protected &&
       vars.SCHOLYN_FIREBASE_AUTO_DEPLOY == 'true' &&
       vars.SCHOLYN_HOSTING_WIF_PROVIDER != '' &&
       vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT != ''
