@@ -117,8 +117,9 @@ The `development` branch still publishes only to GitHub Pages.
 One-time setup by an authorized Google Cloud and GitHub administrator:
 
 1. In Google Cloud project `scholyn-49ea2`, create a dedicated deployment
-   service account, with Firebase Hosting Admin (`roles/firebasehosting.admin`).
-   Do not grant Owner or Editor and do not create a service-account key.
+   service account with Firebase Hosting Admin (`roles/firebasehosting.admin`)
+   and the API Keys Viewer role required by the Firebase CLI
+   (`roles/serviceusage.apiKeysViewer`). Do not grant Owner or Editor and do not create a service-account key.
 2. Set up GitHub Actions Workload Identity Federation through that service
    account. Configure the provider to trust GitHub’s issuer and restrict it to
    this repository’s numeric owner and repository IDs, `refs/heads/main`, and
@@ -132,11 +133,14 @@ One-time setup by an authorized Google Cloud and GitHub administrator:
    (full provider resource path) and `SCHOLYN_HOSTING_SERVICE_ACCOUNT`
    (deployment service account email). These are identifiers, not credentials.
    Keep `SCHOLYN_FIREBASE_AUTO_DEPLOY` unset while staging the first release.
-5. When the reviewed production candidate is on `main`, set
-   `SCHOLYN_FIREBASE_AUTO_DEPLOY` to `true` and manually start the workflow once
-   on `main`. Check the workflow log and public deployment manifest. Subsequent
-   merges into `main` trigger the workflow automatically.
-6. To pause automated releases, unset `SCHOLYN_FIREBASE_AUTO_DEPLOY`. To
+5. After the workflow is merged to protected `main`, manually start it on `main`
+   with mode `verify`. This runs `hosting:sites:list` using GitHub federation
+   without changing Hosting. It works while automatic deployments are disabled.
+6. When the reviewed production candidate is on `main` and the connection has
+   been verified, set `SCHOLYN_FIREBASE_AUTO_DEPLOY` to `true`. Manually run
+   mode `publish` on `main` for the first release. Check the workflow log and
+   public deployment manifest. Subsequent merges into `main` release automatically.
+7. To pause automated releases, unset `SCHOLYN_FIREBASE_AUTO_DEPLOY`. To
    recover a bad release, pause automation before rolling back Hosting in the
    Firebase console. This does not change Authentication, Firestore or DNS.
 
