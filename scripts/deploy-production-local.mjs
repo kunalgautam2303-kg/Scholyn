@@ -54,6 +54,16 @@ function read(file) {
 }
 
 function verifyArtifact(commit) {
+  const schoolDashboard = '_site/school-dashboard/index.html';
+  const schoolDashboardScript = '_site/school-dashboard/school-dashboard.js';
+  if (fs.existsSync(schoolDashboard)) {
+    assert(
+      !/School Dashboard demo\.|Fictional records only\./i.test(read(schoolDashboard))
+        && !(fs.existsSync(schoolDashboardScript) && /\bSAMPLE_SCHOOLS\s*=|\bSCH-DEMO-001\b/.test(read(schoolDashboardScript))),
+      'Production deploy blocked: the School Dashboard artifact contains the demo or seeded school records.'
+    );
+  }
+
   const courses = read('_site/courses/index.html');
   const engineering = read('_site/courses/engineering/index.html');
   const bca = read('_site/courses/bca/index.html');
