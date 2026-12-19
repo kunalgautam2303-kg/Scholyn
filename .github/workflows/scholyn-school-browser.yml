@@ -117,6 +117,37 @@ jobs:
               }
               console.log('Opened all three isolated demo workspaces without real authentication');
               await noDemo.close();
+              // Static views only: exercise their normal UI without loading live auth.
+              const polish = await browser.newPage({viewport:{width:1364,height:674}});
+              const sandboxView = async (route, file) => {
+                const html = await (await polish.request.get(base + file)).text();
+                await polish.route(base + route, r => r.fulfill({contentType:'text/html', body:
+                  html.replace(/<script[^>]*src="[^"]+"[^>]*><\/script>/g, item => item.includes('/dashboard-suite.js') ? item : '')
+                }));
+                await polish.goto(base + route);
+              };
+              await sandboxView('/dashboard/__verify-admin.html','/dashboard/dashboard.html');
+              const approveLink = polish.getByRole('link',{name:'Review access requests'});
+              await approveLink.hover();
+              assert.equal(await approveLink.evaluate(a => getComputedStyle(a).color), 'rgb(255, 255, 255)');
+              await polish.getByRole('searchbox',{name:'Search admin workspace tools'}).fill('approval');
+              assert(await polish.getByRole('button',{name:'Search',exact:true}).isVisible());
+              assert.equal(await polish.locator('.suite-card:visible').count(), 1);
+              await polish.getByRole('searchbox',{name:'Search admin workspace tools'}).fill('zz-no-matching-tool');
+              assert(await polish.locator('#suiteSearchEmpty').isVisible());
+              const evidenceLink = polish.getByRole('link',{name:'Evidence review queue',exact:true});
+              assert.equal(await evidenceLink.getAttribute('href'),'product-scale.html#evidence-review');
+              assert((await (await polish.request.get(base+'/dashboard/product-scale.html')).text()).includes('id="evidence-review"'));
+              await sandboxView('/dashboard/__verify-demo.html','/dashboard/school-demo.html');
+              for (const width of [320,375,768,1364]) {
+                await polish.setViewportSize({width,height:674});
+                await polish.locator('#demo-role-controls').evaluate(node => { node.hidden = false; });
+                const role = polish.getByRole('button',{name:'Student',exact:true});
+                await role.evaluate(button => button.setAttribute('aria-pressed','true'));
+                assert.equal(await role.evaluate(button => getComputedStyle(button).color),'rgb(255, 255, 255)');
+                assert(await polish.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+              }
+              await polish.close();
               const fallback = await browser.newPage({javaScriptEnabled:false});
               await fallback.goto(base+'/schools/');
               assert(await fallback.getByRole('link',{name:'Register a school',exact:true}).first().isVisible());
