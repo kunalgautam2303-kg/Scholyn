@@ -99,8 +99,21 @@ const verification = codes.oobCodes.find(record=>record.email===student.email);
 assert.ok(verification?.oobCode);
 await account("update",{oobCode:verification.oobCode});
 const verified = await account("signInWithPassword",student);
-await patch("verified email can activate same student UID","users/"+sid,activated,verified.idToken);
-await patch("verified email also activates private profile","studentProfiles/"+sid,activated,verified.idToken);
+const activationFields = {...strings({accountStatus:"active",status:"active"}),emailVerified:{booleanValue:true}};
+await request("verified email activates both student records atomically",db.slice(0,-1)+":commit",200,"POST",{
+  writes:["users/","studentProfiles/"].map(collection=>({
+    update:{name:"projects/demo-scholyn/databases/(default)/documents/"+collection+sid,fields:activationFields},
+    updateMask:{fieldPaths:Object.keys(activationFields)},
+    currentDocument:{exists:true}
+  }))
+},verified.idToken);
+const activeAccount = await read("verified student preserves existing saved careers","users/"+sid,verified.idToken);
+assert.equal(activeAccount.fields.emailVerified.booleanValue,true);
+assert.equal(activeAccount.fields.savedCareers.arrayValue.values[0].stringValue,"economist");
+const activeProfile = await read("verified private profile has matching activation","studentProfiles/"+sid,verified.idToken);
+assert.equal(activeProfile.fields.accountStatus.stringValue,"active");
+assert.equal(activeProfile.fields.emailVerified.booleanValue,true);
+assert.equal(activeProfile.fields.savedCareers,undefined);
 await patch("email verification alone cannot grant school data access",
   "dashboardStores/"+sid,strings({ownerUid:sid}),verified.idToken,403);
 console.log(checks+" Firebase Auth and Firestore emulator checks passed");

@@ -87,7 +87,8 @@ test('private writes require active subscription and approved membership', async
   assert.match(rules, /function schoolSubscriptionUsable/);
   assert.match(rules, /function approvedMembership/);
   assert.match(rules, /subscriptionEndsAt > request\.time/);
-  assert.match(rules, /user\.mobileVerified == true/);
+  assert.match(rules, /studentIdentityVerified\(user\)/);
+  assert.match(rules, /data\.get\('emailVerified', false\) == true/);
   assert.match(gate, /profile\.entitlementActive !== true/);
 });
 
@@ -96,8 +97,9 @@ test('privileged account fields cannot be promoted through ordinary self updates
   assert.match(rules, /function safeStudentSelfUpdate/);
   assert.match(rules, /function safeSchoolSelfUpdate/);
   assert.match(rules, /function safeCounselorSelfUpdate/);
-  assert.match(rules, /function validStudentPhoneActivation/);
-  assert.match(rules, /request\.auth\.token\.phone_number is string/);
+  assert.match(rules, /function validStudentEmailActivation/);
+  assert.match(rules, /request\.auth\.token\.email_verified == true/);
+  assert.match(rules, /request\.auth\.token\.email == resource\.data\.email/);
   assert.match(rules, /request\.resource\.data\.diff\(resource\.data\)\.affectedKeys\(\)\.hasOnly/);
 });
 
