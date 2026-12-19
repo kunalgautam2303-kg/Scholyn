@@ -1,4 +1,4 @@
-name: School Dashboard browser checks
+name: School Dashboard production build and browser checks
 on:
   pull_request:
     branches: [main]
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -27,12 +27,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Build and validate the production artifact
+        run: npm ci && npm run production:build
       - name: Run desktop and mobile checks without submitting real accounts
         run: |
           qa="$(mktemp -d)"
           npm install --prefix "$qa" --no-audit --no-fund playwright@1.58.2
           "$qa/node_modules/.bin/playwright" install --with-deps chromium
-          python3 -m http.server 8174 --bind 127.0.0.1 &
+          python3 -m http.server 8174 --bind 127.0.0.1 --directory _site &
           server=$!
           trap 'kill "$server"' EXIT
           curl --fail --retry 5 --retry-connrefused --silent http://127.0.0.1:8174/schools/ > /dev/null
@@ -69,6 +71,9 @@ jobs:
                 await page.close();
                 console.log(width + 'px: layout, brand, real routes, keyboard and reduced motion verified');
               }
+              const noDemo = await browser.newPage();
+              assert.equal((await noDemo.request.get(base+'/school-dashboard/')).status(),404);
+              await noDemo.close();
               const fallback = await browser.newPage({javaScriptEnabled:false});
               await fallback.goto(base+'/schools/');
               assert(await fallback.getByRole('link',{name:'Register a school',exact:true}).first().isVisible());
