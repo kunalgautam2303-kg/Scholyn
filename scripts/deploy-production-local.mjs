@@ -53,6 +53,17 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
+function engineeringRouteReady(html) {
+  const reviewed =
+    html.includes('What if Engineering is not the right fit for me?')
+    && html.includes('If Maths is the part you do not want');
+  const safelyWithheld =
+    /<meta name="robots" content="noindex,follow">/i.test(html)
+    && html.includes('Scholyn quality quarantine:')
+    && html.includes('Return to the verified library');
+  return reviewed || safelyWithheld;
+}
+
 function verifyArtifact(commit) {
   const schoolDashboard = '_site/school-dashboard/index.html';
   const schoolDashboardScript = '_site/school-dashboard/school-dashboard.js';
@@ -79,8 +90,11 @@ function verifyArtifact(commit) {
   const integrity = JSON.parse(read('_site/data/generated/library-integrity.json'));
 
   assert(courses.includes('Start with your question.'), 'Course hub is not the counselor-style version.');
-  assert(engineering.includes('What if Engineering is not the right fit for me?'), 'Engineering counselor alternative section is missing.');
-  assert(engineering.includes('If Maths is the part you do not want'), 'Engineering Maths alternative guidance is missing.');
+  assert(engineeringRouteReady(engineering), 'Engineering guide must be reviewed or explicitly withheld with the standard noindex page.');
+  if (engineering.includes('Scholyn quality quarantine:')) {
+    const queued = read('docs/course-review-queue.csv').split(/\r?\n/).some(row => row.startsWith('engineering,'));
+    assert(queued, 'The Engineering quality hold must have a named review-queue entry.');
+  }
   assert(bca.includes('Bachelor of Computer Applications'), 'BCA guide is missing.');
   assert(bscCs.includes('B.Sc Computer Science'), 'B.Sc Computer Science guide is missing.');
   assert(publication.status === 'government-public-only', 'Institution publication policy is not government/public-only.');
@@ -121,7 +135,7 @@ async function verifyLive(expected) {
   const paths = [
     ['/deployment-manifest.json', (body) => JSON.stringify(JSON.parse(body)) === JSON.stringify(expected)],
     ['/courses/', (body) => body.includes('Start with your question.')],
-    ['/courses/engineering/', (body) => body.includes('If Maths is the part you do not want')],
+    ['/courses/engineering/', engineeringRouteReady],
     ['/courses/bca/', (body) => body.includes('Bachelor of Computer Applications')],
     ['/courses/bsc-computer-science/', (body) => body.includes('B.Sc Computer Science')],
     ['/data/generated/institutions/publication-index.json', (body) => JSON.parse(body).status === 'government-public-only']
