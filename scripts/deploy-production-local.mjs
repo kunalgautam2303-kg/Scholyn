@@ -181,29 +181,48 @@ if (branch !== 'main') {
 assert(output('git', ['status', '--porcelain']) === '', 'Working tree must be clean before production deployment.');
 assertCurrentRemoteMain(commit);
 
-console.log(`Building exact Scholyn production artifact for ${commit}...`);
-run('npm', ['run', 'production:build']);
+const flags = process.argv.slice(2);
+const [mode] = flags;
+assert(flags.length <= 1 && (mode === undefined || mode === '--prepare-only' || mode === '--publish-prepared'),
+  'Usage: deploy-production-local.mjs [--prepare-only | --publish-prepared]');
+const workflowRunId = process.env.GITHUB_ACTIONS === 'true'
+  ? `github-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`
+  : 'manual-local';
+const manifestPath = '_site/deployment-manifest.json';
+let manifest;
 
-const manifest = {
-  commit,
-  artifactHash: artifactHash(),
-  workflowRunId: 'manual-local',
-  repository: REPOSITORY,
-  canonicalOrigin: SITE_URL,
-  hosting: 'firebase',
-  deploymentScope: 'hosting-only',
-  generatedAt: new Date().toISOString()
-};
-fs.writeFileSync('_site/deployment-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+if (mode === '--publish-prepared') {
+  manifest = JSON.parse(read(manifestPath));
+  assert(manifest.workflowRunId === workflowRunId, 'Prepared artifact does not belong to this workflow run.');
+  assert(manifest.artifactHash === artifactHash(), 'Prepared artifact bytes have changed since validation.');
+} else {
+  console.log(`Building exact Scholyn production artifact for ${commit}...`);
+  run('npm', ['run', 'production:build']);
+  manifest = {
+    commit,
+    artifactHash: artifactHash(),
+    workflowRunId,
+    repository: REPOSITORY,
+    canonicalOrigin: SITE_URL,
+    hosting: 'firebase',
+    deploymentScope: 'hosting-only',
+    generatedAt: new Date().toISOString()
+  };
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+}
 
 verifyArtifact(commit);
 assertCurrentRemoteMain(commit);
-console.log('Production artifact validation passed. Deploying Firebase Hosting only...');
-run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'hosting', '--project', PROJECT_ID, '--non-interactive']);
+if (mode === '--prepare-only') {
+  console.log('Production artifact built and validated. No deployment attempted.');
+} else {
+  console.log('Production artifact validation passed. Deploying Firebase Hosting only...');
+  run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'hosting', '--project', PROJECT_ID, '--non-interactive']);
 
-console.log('Firebase deploy command succeeded. Verifying the exact release on scholyn.in...');
-if (!(await verifyLive(manifest))) {
-  throw new Error('Firebase accepted the deploy, but scholyn.in did not converge to the exact validated artifact within the verification window.');
+  console.log('Firebase deploy command succeeded. Verifying the exact release on scholyn.in...');
+  if (!(await verifyLive(manifest))) {
+    throw new Error('Firebase accepted the deploy, but scholyn.in did not converge to the exact validated artifact within the verification window.');
+  }
+
+  console.log(`Scholyn production deployment verified live for ${commit}.`);
 }
-
-console.log(`Scholyn production deployment verified live for ${commit}.`);
