@@ -14,6 +14,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SCHOLYN_REVIEWED_RELEASE_READY: 'false'
+
 concurrency:
   group: scholyn-production-hosting
   cancel-in-progress: false
@@ -24,9 +27,6 @@ jobs:
       github.repository == 'kunalgautam2303-kg/Scholyn' &&
       github.ref == 'refs/heads/main' &&
       github.ref_protected &&
-      ((github.event_name == 'workflow_dispatch' && inputs.mode == 'verify') ||
-       (vars.SCHOLYN_FIREBASE_AUTO_DEPLOY == 'true' &&
-        (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish')))) &&
       vars.SCHOLYN_HOSTING_WIF_PROVIDER != '' &&
       vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT != ''
     runs-on: ubuntu-24.04
@@ -38,6 +38,23 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - name: Select read-only verification or authorized publish
+        id: release_mode
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_MODE: ${{ inputs.mode }}
+          PAUSE_SETTING: ${{ vars.SCHOLYN_FIREBASE_AUTO_DEPLOY }}
+        run: |
+          mode=verify
+          if [[ "$EVENT_NAME" == push || "$REQUESTED_MODE" == publish ]]; then
+            if [[ "$SCHOLYN_REVIEWED_RELEASE_READY" == true && "$PAUSE_SETTING" != false ]]; then
+              mode=publish
+            elif [[ "$REQUESTED_MODE" == publish ]]; then
+              echo 'Publishing is disabled. Use verify to check access without a release.' >&2
+              exit 1
+            fi
+          fi
+          echo "value=$mode" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -47,10 +64,10 @@ jobs:
       - name: Set the canonical release remote
         run: git remote set-url origin https://github.com/kunalgautam2303-kg/Scholyn.git
       - name: Install locked dependencies
-        if: github.event_name == 'push' || inputs.mode == 'publish'
+        if: steps.release_mode.outputs.value == 'publish'
         run: npm ci
       - name: Prepare and validate the exact production artifact
-        if: github.event_name == 'push' || inputs.mode == 'publish'
+        if: steps.release_mode.outputs.value == 'publish'
         env:
           SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
           SCHOLYN_DEPLOY_EXPECTED_SHA: ${{ github.sha }}
@@ -71,14 +88,14 @@ jobs:
           create_credentials_file: true
           export_environment_variables: false
       - name: Verify Firebase Hosting access without deploying
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify'
+        if: steps.release_mode.outputs.value == 'verify'
         env:
           AUTH_FILE: ${{ steps.auth.outputs.credentials_file_path }}
         run: |
           export GOOGLE_APPLICATION_CREDENTIALS="$AUTH_FILE"
           npx --yes firebase-tools@14.15.2 hosting:sites:list --project scholyn-49ea2 --non-interactive
       - name: Publish verified artifact to Hosting only and verify scholyn.in
-        if: github.event_name == 'push' || inputs.mode == 'publish'
+        if: steps.release_mode.outputs.value == 'publish'
         env:
           AUTH_FILE: ${{ steps.auth.outputs.credentials_file_path }}
           SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
