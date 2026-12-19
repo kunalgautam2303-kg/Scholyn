@@ -33,21 +33,21 @@ async function initializeSchoolApprovals() {
 
 async function renderCounselors(root, { db, firestoreModule }) {
   const { collection, getDocs, query, where } = firestoreModule;
-  const result = await getDocs(query(collection(db, "schoolMemberships"), where("memberRole", "==", "counselor")));
+  const result = await getDocs(query(collection(db, "schoolMemberships"), where("memberRole", "in", ["counselor", "student"])));
   const requests = result.docs.map(doc => ({ ...doc.data(), id: doc.id }))
     .filter(item => item.status !== "revoked" && item.status !== "rejected");
   if (!requests.length) {
-    root.textContent = "No open counsellor requests.";
+    root.textContent = "No open student or counsellor requests.";
     return;
   }
   root.innerHTML = `<p role="status" data-counselor-status></p><div class="suite-grid">${requests.map(item => `
     <article class="suite-card">
-      <h3>${escapeHtml(item.memberName || "Counsellor")}</h3>
+      <h3>${escapeHtml(item.memberName || "Applicant")}</h3>
       <p>${escapeHtml(item.memberEmail)} · ${escapeHtml(item.schoolName)} (${escapeHtml(item.schoolCode)})</p>
-      <p>${escapeHtml(String(item.status).replaceAll("_", " "))}</p>
+      <p>${item.memberRole === "student" ? "Student" : "Counsellor"} · ${escapeHtml(String(item.status).replaceAll("_", " "))}</p>
       ${item.status === "approved"
         ? `<button type="button" class="suite-btn secondary" data-decision="revoke" data-member="${escapeHtml(item.id)}">Revoke access</button>`
-        : `<button type="button" class="suite-btn" data-decision="approve" data-member="${escapeHtml(item.id)}">Approve counsellor</button>
+        : `<button type="button" class="suite-btn" data-decision="approve" data-member="${escapeHtml(item.id)}">Approve access</button>
            <button type="button" class="suite-btn secondary" data-decision="reject" data-member="${escapeHtml(item.id)}">Reject request</button>`}
     </article>`).join("")}</div>`;
   const buttons = [...root.querySelectorAll("[data-decision]")];

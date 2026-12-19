@@ -8,5 +8,5 @@ test('approval queue keeps counsellor decisions off the school account path', as
   assert.match(review, /actor\.role == 'school'\s+&& resource\.data\.memberRole == 'student'/);
   const queue = await fs.readFile(new URL('../assets/js/admin-school-approvals.js', import.meta.url), 'utf8');
   assert.match(queue, /token\.claims\.admin !== true/);
-  assert.match(queue, /where\("memberRole", "==", "counselor"\)/);
+  assert.match(queue, /where\("memberRole", "in", \["counselor", "student"\]\)/);
 });

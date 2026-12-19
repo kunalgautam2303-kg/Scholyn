@@ -434,6 +434,7 @@ service cloud.firestore {
           )
           || (
             resource.data.status in ['pending_approval', 'verified', 'rejected', 'revoked']
+            && isAdmin()
             && request.resource.data.status == 'approved'
             && schoolSubscriptionUsable(resource.data.schoolCode)
             && (

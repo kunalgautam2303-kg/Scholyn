@@ -85,10 +85,9 @@ Useful references:
   gaining access to private school tools. Already-activated student accounts
   stay active. Existing students waiting on mobile verification can use the
   new email step; their Firebase UID and membership do not change.
-- The Scholyn administrator reviews schools and invited counsellors at
-  `/dashboard/school-approvals.html`. Schools retain student enrolment
-  review. Approval is separate from the school's subscription and seat limits.
-- No simulated accounts, demo data, or browser-local approval state is used.
+- The Scholyn administrator approves schools, students and invited counsellors at
+  `/dashboard/school-approvals.html`. Schools can see student enrolment status and reject or revoke access, but only Scholyn can approve it. Approval is separate from the school's subscription and seat limits.
+- The real application does not use simulated accounts or browser-local approval state. The admin School Demo is a separate sandbox with fictional data and no Firebase connection.
 
 Before publishing, run the staged email activation, session/logout, and admin
 approval checks without real student data. Confirm the founder's server-issued

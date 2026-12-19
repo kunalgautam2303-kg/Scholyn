@@ -420,8 +420,8 @@ function createCloudFirebaseService(context) {
                 const membershipSnapshot = await transaction.get(membershipRef);
                 if (!membershipSnapshot.exists()) throw new Error("Membership request not found.");
                 const membership = membershipSnapshot.data();
-                if (membership.memberUid !== memberUid || membership.memberRole !== (isAdmin ? "counselor" : "student")) {
-                    throw new Error(isAdmin ? "Only counsellor requests are reviewed here." : "Scholyn administrators review counsellor requests.");
+                if (membership.memberUid !== memberUid || (isAdmin ? !["counselor", "student"].includes(membership.memberRole) : membership.memberRole !== "student")) {
+                    throw new Error(isAdmin ? "Only student and counsellor requests are reviewed here." : "Scholyn administrators review counsellor requests.");
                 }
                 if (!isAdmin && (membership.schoolUid !== session.uid || membership.schoolCode !== session.profile?.schoolCode)) {
                     throw new Error("This membership does not belong to your school.");
@@ -455,6 +455,7 @@ function createCloudFirebaseService(context) {
                 const seatLimit = Number(school[limit] || 0);
 
                 if (decision === "approve") {
+                    if (!isAdmin) throw new Error("Scholyn must approve access requests.");
                     if (!["pending_approval", "verified", "rejected", "revoked"].includes(membership.status)) throw new Error("This membership cannot be approved.");
                     if (membership.memberRole === "student" && memberUser.emailVerified !== true && memberUser.mobileVerified !== true) throw new Error("The student must verify their email before a seat can be approved.");
                     if (!isSchoolEntitledRecord(normalizeFirestoreData(school))) throw new Error("The school subscription is not active.");

@@ -1,0 +1,29 @@
+const region = document.getElementById('admin-school-demo');
+const status = document.getElementById('demo-access-status');
+let opening;
+function openForAdmin(session) {
+  if (opening || !region || !status || session?.role !== 'admin') return;
+  opening = (async () => {
+    try {
+      const version = '12.15.0';
+      const [app, auth] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`)
+      ]);
+      const user = auth.getAuth(app.getApp()).currentUser;
+      if (!user || user.uid !== session.uid || (await user.getIdTokenResult(true)).claims.admin !== true) throw new Error();
+      const frame = document.createElement('iframe');
+      frame.title = 'Fictional Scholyn school dashboards';
+      frame.setAttribute('sandbox', 'allow-scripts allow-modals');
+      frame.referrerPolicy = 'no-referrer';
+      frame.style.cssText = 'display:block;width:100%;height:80vh;border:1px solid #dce6f5;border-radius:18px;background:#fff';
+      frame.src = '../admin-school-demo/';
+      region.replaceChildren(frame);
+      status.textContent = 'Demo ready. Switch roles inside the demo.';
+    } catch {
+      status.textContent = 'The demo requires an authorised Scholyn admin session.';
+    }
+  })();
+}
+window.addEventListener('scholyn-auth-ready', event => openForAdmin(event.detail?.session), { once: true });
+if (window.ScholynVerifiedSession) openForAdmin(window.ScholynVerifiedSession);

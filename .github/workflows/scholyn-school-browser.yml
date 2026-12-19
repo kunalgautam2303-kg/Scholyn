@@ -8,7 +8,8 @@ on:
       - 'assets/js/school-gateway.js'
       - 'auth/**'
       - 'assets/js/auth.js'
-      - 'dashboard/school-approvals.html'
+      - 'dashboard/**'
+      - 'scripts/prepare-production-school-surface.mjs'
       - 'firestore.rules'
       - 'tools/qa/firebase-emulators.mjs'
       - '.github/workflows/scholyn-school-browser.yml'
@@ -65,6 +66,11 @@ jobs:
                   assert(await panel.getByRole('heading', {name:role+' Dashboard'}).isVisible());
                   assert.equal(await panel.locator('a[href="../auth/'+route+'"]').count() > 0, true);
                   assert((await page.request.get(base+'/auth/'+route)).ok());
+                  await panel.locator('a[data-school-apply][href="../auth/'+route+'"]').click();
+                  await panel.frameLocator('iframe').locator('#mobile').waitFor({state:'visible'});
+                  const node = page.locator('.sk-diagram-role rect').first();
+                  assert.notEqual(await node.evaluate(rect => getComputedStyle(rect).fill), 'rgb(0, 0, 0)');
+
                 }
                 await page.getByRole('tab', {name:'Student'}).press('Home');
                 await page.getByRole('tab', {name:'Counsellor'}).press('ArrowRight');
@@ -89,6 +95,9 @@ jobs:
               }
               const noDemo = await browser.newPage();
               assert.equal((await noDemo.request.get(base+'/school-dashboard/')).status(),404);
+              assert((await noDemo.request.get(base+'/admin-school-demo/')).ok());
+              const launcher = await noDemo.request.get(base+'/dashboard/school-demo.html');
+              assert((await launcher.text()).includes('data-auth-gate="protected"'));
               await noDemo.close();
               const fallback = await browser.newPage({javaScriptEnabled:false});
               await fallback.goto(base+'/schools/');

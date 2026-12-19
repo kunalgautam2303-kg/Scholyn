@@ -305,11 +305,11 @@ function membershipCard(item, mode) {
   const actions = item.memberRole === "counselor"
     ? "<p>Counsellor requests are reviewed by Scholyn.</p>"
     : mode === "pending"
-    ? `<button class="role-btn" type="button" data-membership-action="approve" data-member-uid="${esc(item.memberUid)}">Approve Seat</button><button class="role-btn" type="button" data-membership-action="reject" data-member-uid="${esc(item.memberUid)}">Reject</button>`
+    ? `<span>Awaiting Scholyn approval</span><button class="role-btn" type="button" data-membership-action="reject" data-member-uid="${esc(item.memberUid)}">Reject</button>`
     : mode === "active"
       ? `<button class="role-btn" type="button" data-membership-action="revoke" data-member-uid="${esc(item.memberUid)}">Revoke Seat</button>`
       : mode === "history"
-        ? `<button class="role-btn" type="button" data-membership-action="approve" data-member-uid="${esc(item.memberUid)}">Restore Seat</button>`
+        ? `<span>Restores require Scholyn approval</span>`
         : "";
 
   return `<article style="border:1px solid #e2e8f0;border-radius:14px;padding:14px">
