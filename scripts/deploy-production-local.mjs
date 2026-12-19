@@ -64,6 +64,12 @@ function engineeringRouteReady(html) {
   return reviewed || safelyWithheld;
 }
 
+function schoolGatewayReady(html) {
+  return ['class="sk-chooser"', 'School role stream', 'assets/css/school-gateway.css', 'assets/js/school-gateway.js',
+    'auth/login.html', 'auth/register-school.html', 'auth/register-counselor.html', 'auth/register-student.html']
+    .every(marker => html.includes(marker)) && !/School Dashboard demo|SCH-DEMO-001/.test(html);
+}
+
 function verifyArtifact(commit) {
   const schoolDashboard = '_site/school-dashboard/index.html';
   const schoolDashboardScript = '_site/school-dashboard/school-dashboard.js';
@@ -79,7 +85,7 @@ function verifyArtifact(commit) {
   const schoolLanding = read('_site/schools/index.html');
   assert(!homepage.includes('href="./school-dashboard/'), 'Production homepage must not link to the school demo.');
   assert(!fs.existsSync('_site/assets/js/schools.js'), 'Production must not publish the legacy school demo script.');
-  assert(schoolLanding.includes('auth/login.html') && schoolLanding.includes('auth/register-school.html'), 'Production school landing must use real account routes.');
+  assert(schoolGatewayReady(schoolLanding), 'Production school landing must show the role chooser and use real account routes.');
 
   const courses = read('_site/courses/index.html');
   const engineering = read('_site/courses/engineering/index.html');
@@ -134,6 +140,7 @@ function assertCurrentRemoteMain(commit) {
 async function verifyLive(expected) {
   const paths = [
     ['/deployment-manifest.json', (body) => JSON.stringify(JSON.parse(body)) === JSON.stringify(expected)],
+    ['/schools/', schoolGatewayReady],
     ['/courses/', (body) => body.includes('Start with your question.')],
     ['/courses/engineering/', engineeringRouteReady],
     ['/courses/bca/', (body) => body.includes('Bachelor of Computer Applications')],
