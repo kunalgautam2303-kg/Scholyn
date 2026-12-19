@@ -2223,3 +2223,24 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
   .hm-controls { gap:1px; }
   .hm-controls a { padding-inline:11px; font-size:14px; }
 }
+
+/* School Dashboard: one route, with a brief decorative school scene. */
+.hm-school.hm-school-dashboard { grid-template-columns: minmax(0, 1fr) minmax(180px, 340px); gap: clamp(18px, 4vw, 56px); }
+.hm-school-dashboard .hm-school-copy { position:relative; z-index:1; }
+.hm-school-dashboard h2 { margin: 0 0 9px; }
+.hm-school-dashboard .hm-pill { margin-top: 20px; }
+.hm-school-art { width:100%; max-width:340px; height:auto; justify-self:center; position:relative; z-index:1; }
+.hm-school-window { fill:#b9d2ff; opacity:.72; }
+.hm-school-flag { transform-box:fill-box; transform-origin:left center; }
+.hm-school-art.is-playing .hm-school-flag { animation:hm-school-wave 1.4s ease-in-out 3; }
+.hm-school-art.is-playing .hm-school-window { animation:hm-school-lights 1.8s ease-in-out 2; }
+.hm-school-art.is-playing .hm-school-window:nth-child(2n) { animation-delay:.2s; }
+@keyframes hm-school-wave { 0%,100% { transform:skewY(0); } 50% { transform:skewY(-12deg) scaleX(.94); } }
+@keyframes hm-school-lights { 0%,100% { opacity:.72; } 50% { opacity:1; fill:#fff3c7; } }
+@media (max-width:700px) {
+  .hm-school.hm-school-dashboard { grid-template-columns:minmax(0,1fr); }
+  .hm-school-art { width:min(80%,250px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hm-school-art.is-playing :is(.hm-school-flag,.hm-school-window) { animation:none; }
+}

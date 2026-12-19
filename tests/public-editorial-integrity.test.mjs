@@ -31,7 +31,10 @@ test('homepage is student-first and no longer exposes product architecture copy'
   assert.ok(homepage.includes('class="hm-q c4" href="./universities/"'));
   assert.ok(homepage.includes('class="all-skills" href="./skills/"'));
   assert.match(homepage, /hm-feature hm-global" href="\.\/study-abroad\//);
-  assert.match(homepage.split('id="counsellors"')[1], /type=Guide/);
+  const schoolSection = homepage.split('id="counsellors"')[1].split('</section>')[0];
+  assert.match(schoolSection, /School Dashboard<\/h2>/);
+  assert.match(schoolSection, /href="\.\/school-dashboard\/">Explore the School Dashboard/);
+  assert.doesNotMatch(schoolSection, /type=Guide/);
   assert.match(homepage, /href="assessment\/index.html"/);
   assert.match(homepage, /href="\.\/study-abroad\/"/);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);

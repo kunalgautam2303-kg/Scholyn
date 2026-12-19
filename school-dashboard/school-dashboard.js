@@ -99,10 +99,10 @@
 
     const SAMPLE_SCHOOLS = [{
       id: 'demo-school', code: 'SCH-DEMO-001', name: 'Scholyn Demo School', city: 'Jaipur, Rajasthan',
-      board: 'CBSE', principal: 'Demo Principal', counsellor: 'Demo Counsellor', udiseStatus: 'Fictional preview', totalEnrolledWing: 12
+      board: 'CBSE', principal: 'Demo Principal', principalEmail: 'principal@example.invalid', counsellor: 'Demo Counsellor', counsellorEmail: 'counsellor@example.invalid', udiseStatus: 'Fictional preview', totalEnrolledWing: 12
     }];
     const SAMPLE_STUDENTS = [
-      {id:'demo-student', name:'Demo Student A', grade:'Class 11', approvalStatus:'approved', interestCluster:'Commerce & Finance', subjects:['acc','bst','econ','math_app'],
+      {id:'demo-student', name:'Demo Student A', email:'student@example.invalid', grade:'Class 11', approvalStatus:'approved', interestCluster:'Commerce & Finance', subjects:['acc','bst','econ','math_app'],
         planA:'Compare commerce courses', planB:'Explore economics', planC:'Try a spreadsheet project',
         examResults:[{id:'demo-exam',examClass:'Class 11',examName:'Practice assessment',dateAdded:'2026-12-18',subjects:[{name:'Economics',obtained:81,total:100}]}],
         sessions:[{date:'2026-12-18',title:'Demo planning session',source:'Demo',notes:'Compare two courses using public sources.',homework:'Write down two questions to bring to the next session.',nextFollowUp:'',mood:'Focused'}]},
@@ -112,6 +112,7 @@
     const state = {
       activeRole: 'portal',
       portalRoleTab: 'counsellor',
+      entryModes: { counsellor:'join', principal:'join', student:'join' },
       loggedInStudentId: 'demo-student',
       studentViewSubTab: 'profile',
       schools: JSON.parse(JSON.stringify(SAMPLE_SCHOOLS)),
@@ -157,7 +158,9 @@
       const modal = document.getElementById('schoolInviteModal');
       const body = document.getElementById('schoolInviteModalBody');
       if (!modal || !body) return;
-      const link = new URL('./?role=student', window.location.href).href;
+      const linkUrl = new URL('./?role=student', window.location.href);
+      linkUrl.searchParams.set('code', SAMPLE_SCHOOLS[0].code);
+      const link = linkUrl.href;
       body.innerHTML = '<p class="text-sm mb-3">This opens the fictional student demo, not a real school invitation.</p><button class="px-4 py-2 rounded-lg bg-[#2563EB] text-white" type="button">Copy demo link</button>';
       modal.classList.remove('hidden');
       const button = body.querySelector('button');
@@ -2120,6 +2123,153 @@
     // =========================================================================
     // ROLE 3: SCHOOL ADMIN — MULTI-SCHOOL PROFILES & NETWORK OVERVIEW
     // =========================================================================
+    const SCHOOL_ROLE_LABELS = { counsellor: 'Counsellor', principal: 'Principal', student: 'Student' };
+    const DEMO_EMAILS = { counsellor: 'counsellor@example.invalid', principal: 'principal@example.invalid', student: 'student@example.invalid' };
+    const DEMO_PHONE = '0000000000';
+    let demoSequence = 0;
+
+    function roleEntryMarkup(role) {
+      const student = role === 'student';
+      const create = state.entryModes[role] === 'register';
+      const label = SCHOOL_ROLE_LABELS[role];
+      const fields = {
+        code: '<label>School code<input name="code" required maxlength="28" placeholder="SCH-DEMO-001" spellcheck="false" aria-describedby="entry-help"></label>',
+        name: `<label>${label} full name<input name="name" required maxlength="80"></label>`,
+        email: `<label>${student ? 'Student email' : label + ' work email'}<input name="email" required type="email" maxlength="100" placeholder="${DEMO_EMAILS[role]}"></label>`,
+        phone: '<label>Phone number<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required placeholder="10 digits"></label>',
+        school: '<label>School name<input name="school" required maxlength="100"></label><label>City / location<input name="city" required maxlength="80"></label><label>Board<select name="board" required><option value="">Select board</option><option>CBSE</option><option>CISCE</option><option>State Board</option><option>IB</option><option>Cambridge</option><option>NIOS</option><option>Other</option></select></label>'
+      };
+      return `
+        <h2 class="font-serif-scholyn text-2xl font-bold">${label} Dashboard</h2>
+        <div class="school-entry-modes" role="group" aria-label="${label} entry mode">
+          <button type="button" data-entry-mode="join" aria-pressed="${!create}">${student ? 'Returning student' : 'Join a school'}</button>
+          <button type="button" data-entry-mode="register" aria-pressed="${create}">${student ? 'New student' : 'Register a school'}</button>
+        </div>
+        <p id="entry-help" class="school-entry-help">Try the kit’s school questions with sample details. This demo does not sign you into a real account.</p>
+        <form id="schoolRoleEntry" autocomplete="off" aria-describedby="entry-help">
+          <div class="school-entry-fields">
+            ${!student && create ? fields.school : ''}
+            ${fields.code}
+            ${!student || create ? fields.name : ''}
+            ${fields.email}
+            ${!student || create ? fields.phone : ''}
+            ${student && create ? `
+              <label>Class / grade<select name="grade" required><option value="">Select class</option>${[9,10,11,12].map(n => `<option>Class ${n}</option>`).join('')}</select></label>
+              <label>Primary career interest<select name="interest" required><option value="">Select an interest</option>${['Science & Technology','Health & Life Sciences','Commerce & Finance','Arts & Design','Humanities & Social Sciences','Still exploring'].map(x => `<option>${escapeHtml(x)}</option>`).join('')}</select></label>
+              <fieldset id="entry-subjects" hidden><legend>Class 11–12 subjects (choose at least one)</legend><div>${ALL_SUBJECTS.map(s => `<label><input type="checkbox" name="subjects" value="${s.id}"> ${escapeHtml(s.label)}</label>`).join('')}</div></fieldset>
+              <label class="school-entry-wide">Specific interests or career question <span>(optional)</span><textarea name="question" rows="2" maxlength="240"></textarea></label>` : ''}
+          </div>
+          <p id="school-entry-error" role="alert" hidden></p>
+          <div class="school-entry-actions">
+            <button id="fillRoleDemo" type="button">Fill sample details</button>
+            <button id="openRoleDemo" type="submit">Open ${label} Dashboard →</button>
+          </div>
+        </form>`;
+    }
+
+    function bindRoleEntry(root, role) {
+      const form = root.querySelector('#schoolRoleEntry');
+      const error = form.querySelector('#school-entry-error');
+      const student = role === 'student';
+      const create = state.entryModes[role] === 'register';
+      const field = name => form.elements.namedItem(name);
+      const subjects = form.querySelector('#entry-subjects');
+      const updateSubjects = () => {
+        if (subjects) {
+          const show = ['Class 11','Class 12'].includes(field('grade').value);
+          subjects.hidden = !show;
+          subjects.disabled = !show;
+        }
+      };
+      updateSubjects();
+      field('grade')?.addEventListener('change', updateSubjects);
+      const clearError = () => {
+        error.hidden = true;
+        error.textContent = '';
+        form.querySelector('[aria-invalid=true]')?.removeAttribute('aria-invalid');
+      };
+      form.addEventListener('input', clearError);
+      const fail = (message, target) => {
+        clearError();
+        error.textContent = message;
+        error.hidden = false;
+        target?.setAttribute('aria-invalid', 'true');
+        target?.focus();
+      };
+      root.querySelectorAll('[data-entry-mode]').forEach(button => button.addEventListener('click', () => {
+        state.entryModes[role] = button.dataset.entryMode;
+        renderSchoolPortal();
+        root.querySelector('[data-entry-mode][aria-pressed=true]')?.focus();
+      }));
+      root.querySelector('#fillRoleDemo').addEventListener('click', () => {
+        const values = {
+          code: !student && create ? `SCH-TEST-${String(demoSequence + 1).padStart(3,'0')}` : SAMPLE_SCHOOLS[0].code,
+          name: student ? 'New Demo Student' : `Demo ${SCHOOL_ROLE_LABELS[role]}`,
+          email: student && create ? `new-student-${demoSequence + 1}@example.invalid` : DEMO_EMAILS[role],
+          phone: DEMO_PHONE, school: `Example School ${demoSequence + 1}`, city: 'Jaipur',
+          board: 'CBSE', grade: 'Class 11', interest: 'Commerce & Finance',
+          question: 'Which subjects would help me explore economics?'
+        };
+        for (const [name, value] of Object.entries(values)) if (field(name)) field(name).value = value;
+        updateSubjects();
+        if (subjects) subjects.querySelector('[value="econ"]').checked = true;
+        clearError();
+        field('code').focus();
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const get = key => String(data.get(key) || '').trim();
+        const code = get('code').toUpperCase();
+        const email = get('email').toLowerCase();
+        const name = get('name');
+        if (!/^SCH-[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(code)) return fail('Use a school code such as SCH-DEMO-001.', field('code'));
+        if (!email.endsWith('@example.invalid')) return fail('Use a fictional @example.invalid email or fill sample details.', field('email'));
+        if (field('name') && !name) return fail('Enter a fictional full name.', field('name'));
+        let school = state.schools.find(x => x.code === code);
+        if (create && !student) {
+          if (school) return fail('That school code is already in use in this demo.', field('code'));
+          if (!get('school') || !get('city')) return fail('Enter the fictional school name and city.', field(!get('school') ? 'school' : 'city'));
+          school = { id: `demo-school-${++demoSequence}`, code, name: get('school'), city: get('city'), board: get('board'),
+            [role]: name, [role + 'Email']: email, udiseStatus: 'Fictional preview', totalEnrolledWing: 0 };
+          state.schools.push(school);
+        } else if (!school) {
+          return fail('School code not found in this demo. Check your code or use sample details.', field('code'));
+        }
+
+        if (student) {
+          let record = state.students.find(s => s.schoolId === school.id && s.email === email);
+          if (create) {
+            if (record) return fail('A demo student with that email already exists for this school.', field('email'));
+            const subjectsSelected = data.getAll('subjects');
+            if (subjects && !subjects.hidden && !subjectsSelected.length) return fail('Select at least one senior-school subject.', subjects.querySelector('input'));
+            record = {id:`demo-student-${++demoSequence}`, schoolId:school.id, school:school.name, board:school.board,
+              name,email,grade:get('grade'),interestCluster:get('interest'),interests:get('question'),subjects:subjectsSelected,
+              approvalStatus:'pending',onScholyn:false, sessions:[],examResults:[]};
+            state.students.push(record);
+          } else if (!record) return fail('No demo student matches that school code and email.', field('email'));
+          state.loggedInStudentId = record.id;
+          state.studentViewSubTab = 'profile';
+        } else {
+          if (school[role + 'Email'] && school[role + 'Email'] !== email) return fail('That sample email does not match the selected school role.', field('email'));
+          school[role] = name;
+          school[role + 'Email'] = email;
+          if (role === 'counsellor') {
+            state.counsellorProfile = { signedIn:true, name, org:school.name, email };
+            state.activeStudentId = state.students.find(s => s.schoolId === school.id)?.id || '';
+            state.activeTab = 'curriculum';
+          } else {
+            state.principalSelectedStudentId = '';
+            state.principalSearch = '';
+            state.principalFilter = 'all';
+          }
+        }
+        state.activeSchoolId = school.id;
+        switchRole(role);
+        root.focus();
+      });
+    }
+
     function renderSchoolPortal() {
       const root = document.getElementById('tabContent');
       const role = state.portalRoleTab || 'counsellor';
@@ -2134,7 +2284,7 @@
           <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#2563EB]/10 blur-3xl anim-drift"></div>
           <div class="pointer-events-none absolute bottom-0 right-0 w-80 h-80 rounded-full bg-[#60A5FA]/10 blur-3xl anim-drift"></div>
 
-          <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center relative">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start relative">
             <!-- LEFT COLUMN: Editorial Hero + Upgraded Luminous Packet Stream SVG -->
             <div class="lg:col-span-6 space-y-6 lg:pt-3 anim-spring">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#DCE6F5] shadow-xs text-[11px] font-bold text-[#2563EB]">
@@ -2153,7 +2303,7 @@
               <!-- Elevated Dual-Packet Luminous SVG Architecture Diagram (Clickable Nodes!) -->
               <div class="bg-white/95 rounded-3xl border border-[#DCE6F5] p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-2 px-1">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Live Role Stream · Choose a role</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">School hub · Choose a role</span>
                   <span class="text-[10px] font-bold text-[#2563EB]">${state.schools.length} Demo School</span>
                 </div>
                 <svg viewBox="0 0 474 140" class="w-full h-auto" aria-label="Animated fixed code role connection stream">
@@ -2193,7 +2343,7 @@
                   <!-- 3 Clickable Role Nodes -->
                   <g class="portal-role-card cursor-pointer" data-prole="counsellor">
                     <rect x="228" y="8" width="238" height="36" rx="11" fill="${role==='counsellor'?'#0F2147':'#FFFFFF'}" stroke="${role==='counsellor'?'#2563EB':'#DCE6F5'}" stroke-width="1.5"/>
-                    <text x="244" y="30" font-size="11" font-weight="700" fill="${role==='counsellor'?'#FFFFFF':'#0F2147'}">Counsellor · 8 Modules, Playbooks &amp; CRM</text>
+                    <text x="244" y="30" font-size="11" font-weight="700" fill="${role==='counsellor'?'#FFFFFF':'#0F2147'}">Counsellor · Training &amp; Student Plans</text>
                   </g>
                   <g class="portal-role-card cursor-pointer" data-prole="principal">
                     <rect x="228" y="52" width="238" height="36" rx="11" fill="${role==='principal'?'#0F2147':'#FFFFFF'}" stroke="${role==='principal'?'#059669':'#DCE6F5'}" stroke-width="1.5"/>
@@ -2240,13 +2390,7 @@
                   </button>
                 </div>
 
-                <h2 class="font-serif-scholyn text-2xl font-bold">${({counsellor:'Counsellor', principal:'Principal', student:'Student'})[role]} Dashboard</h2>
-                <p class="mt-3 mb-5 text-sm text-slate-700">${({
-                  counsellor:'Explore training modules, counselling resources and example student plans.',
-                  principal:'Review activity and the student overview for the fictional school.',
-                  student:'Explore a sample career profile, exam results and parent progress view.'
-                })[role]}</p>
-                <button id="openRoleDemo" type="button" class="w-full rounded-full px-4 py-3 bg-[#2563EB] text-white font-bold">Open dashboard demo →</button>
+                ${roleEntryMarkup(role)}
               </div>
             </div>
           </div>
@@ -2257,10 +2401,7 @@
         renderSchoolPortal();
         root.querySelector(`button[data-prole="${state.portalRoleTab}"]`)?.focus();
       }));
-      root.querySelector('#openRoleDemo').addEventListener('click', () => {
-        switchRole(role);
-        document.getElementById('tabContent').focus();
-      });
+      bindRoleEntry(root, role);
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2599,6 +2740,8 @@
       updateHeaderCounts();
       renderDeskDrawer();
       renderAppView();
+      const prefill = params.get('code')?.toUpperCase();
+      if (prefill === SAMPLE_SCHOOLS[0].code) document.querySelector('#schoolRoleEntry [name=code]').value = prefill;
 
       document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchRole('portal'));
       document.getElementById('closeSchoolInviteBtn')?.addEventListener('click', () => document.getElementById('schoolInviteModal').classList.add('hidden'));
