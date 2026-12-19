@@ -41,7 +41,20 @@ export async function prepareProductionSchoolSurface(root) {
   await fs.mkdir(demo, { recursive: true });
   for (const file of ['index.html','school-dashboard.css','school-dashboard.js','school-dashboard-icons.js','school-dashboard-utilities.css','icon-license.txt']) {
     if (!sourceExists) continue;
-    await fs.copyFile(path.join(fictional, file), path.join(demo, file));
+    if (file !== 'school-dashboard.js') {
+      await fs.copyFile(path.join(fictional, file), path.join(demo, file));
+      continue;
+    }
+    const script = await fs.readFile(path.join(fictional, file), 'utf8');
+    const boot = '    init();';
+    if (script.split(boot).length !== 2) throw new Error('Cannot safely package the demo boot sequence.');
+    const launch = `
+    if (new URLSearchParams(location.search).get('quick') === '1') {
+      document.getElementById('fillRoleDemo')?.click();
+      document.getElementById('schoolRoleEntry')?.requestSubmit();
+    }`;
+    await fs.writeFile(path.join(demo, file), script.replace(boot, boot + launch));
+
   }
   await fs.rm(path.join(root, 'school-dashboard'), { recursive: true, force: true });
   await fs.rm(path.join(root, 'assets/js/schools.js'), { force: true });

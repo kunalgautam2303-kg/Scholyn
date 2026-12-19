@@ -17,9 +17,17 @@ function openForAdmin(session) {
       frame.setAttribute('sandbox', 'allow-scripts allow-modals');
       frame.referrerPolicy = 'no-referrer';
       frame.style.cssText = 'display:block;width:100%;height:80vh;border:1px solid #dce6f5;border-radius:18px;background:#fff';
-      frame.src = '../admin-school-demo/';
+      const roles = [...document.querySelectorAll('[data-demo-role]')];
+      function enter(role) {
+        if (!['counsellor','principal','student'].includes(role)) return;
+        frame.src = '../admin-school-demo/?quick=1&role=' + role;
+        for (const button of roles) button.setAttribute('aria-pressed', String(button.dataset.demoRole === role));
+      }
+      for (const button of roles) button.addEventListener('click', () => enter(button.dataset.demoRole));
+      document.getElementById('demo-role-controls').hidden = false;
+      enter('counsellor');
       region.replaceChildren(frame);
-      status.textContent = 'Demo ready. Switch roles inside the demo.';
+      status.textContent = 'Demo ready. Use the buttons to open another demo role.';
     } catch {
       status.textContent = 'The demo requires an authorised Scholyn admin session.';
     }
