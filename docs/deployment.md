@@ -16,7 +16,7 @@ pull request
 -> npm run generated:idempotence
 -> synchronize generated output on the PR branch when required
 -> merge to main
--> exact main commit rebuilt and validated locally
+-> exact main commit rebuilt and validated
 -> stamp _site/deployment-manifest.json
 -> deploy the same _site directory to Firebase Hosting only
 -> live cache-busted verification on scholyn.in
@@ -29,8 +29,9 @@ verify both the browser results for the candidate and a smoke test of the
 built Firebase artifact. The offline production command runs the Node suites
 without trying to start a browser.
 
-Firebase deployment is intentionally outside GitHub Actions. GitHub Actions is
-reserved for repository CI/build/test/validation work only.
+GitHub Actions can run the production release once the keyless Firebase
+connection is configured and explicitly enabled. The local command remains a
+manual fallback.
 
 No automation may repair `main` by creating a generated-output bot commit after
 merge. Generated drift must be repaired on a pull-request branch.
@@ -106,24 +107,38 @@ prefer the Firebase CLI login flow. A service account may be supplied through
 `GOOGLE_APPLICATION_CREDENTIALS` only from secure local or managed secret
 storage.
 
-## GitHub Actions boundary
+## Connect GitHub Actions to Firebase Hosting
 
-GitHub Actions must not deploy to Firebase, create Firebase preview channels, or
-run live-site post-deployment smoke checks. Those tasks belong to the local
-production deployment path.
+The `Scholyn production Hosting` workflow builds on `main`, acquires
+short-lived credentials after artifact validation, verifies the artifact again,
+then deploys Hosting only. A manual run may also be started from `main`.
+The `development` branch still publishes only to GitHub Pages.
 
-Actions may be used for repository-native CI such as:
+One-time setup by an authorized Google Cloud and GitHub administrator:
 
-- source checkout;
-- Node setup;
-- deterministic generation;
-- syntax checks;
-- unit/integration tests;
-- static artifact validation;
-- repository reports uploaded as GitHub artifacts.
-
-This separation keeps GitHub Actions focused on repository CI rather than
-third-party deployment or live-site operation.
+1. In Google Cloud project `scholyn-49ea2`, create a dedicated deployment
+   service account, with Firebase Hosting Admin (`roles/firebasehosting.admin`).
+   Do not grant Owner or Editor and do not create a service-account key.
+2. Set up GitHub Actions Workload Identity Federation through that service
+   account. Configure the provider to trust GitHub’s issuer and restrict it to
+   this repository’s numeric owner and repository IDs, `refs/heads/main`, and
+   `kunalgautam2303-kg/Scholyn/.github/workflows/scholyn-production-hosting.yml@refs/heads/main`
+   in the `workflow_ref` claim. Grant `roles/iam.workloadIdentityUser` on the
+   deploy service account only to the matching federated repository identity.
+3. In GitHub, create the `firebase-production` environment and restrict
+   deployments to the `main` branch. Keep `main` protected and review changes
+   to the deployment workflow like other production code.
+4. Add the repository Actions variables `SCHOLYN_HOSTING_WIF_PROVIDER`
+   (full provider resource path) and `SCHOLYN_HOSTING_SERVICE_ACCOUNT`
+   (deployment service account email). These are identifiers, not credentials.
+   Keep `SCHOLYN_FIREBASE_AUTO_DEPLOY` unset while staging the first release.
+5. When the reviewed production candidate is on `main`, set
+   `SCHOLYN_FIREBASE_AUTO_DEPLOY` to `true` and manually start the workflow once
+   on `main`. Check the workflow log and public deployment manifest. Subsequent
+   merges into `main` trigger the workflow automatically.
+6. To pause automated releases, unset `SCHOLYN_FIREBASE_AUTO_DEPLOY`. To
+   recover a bad release, pause automation before rolling back Hosting in the
+   Firebase console. This does not change Authentication, Firestore or DNS.
 
 ## Deployment Artifact
 
