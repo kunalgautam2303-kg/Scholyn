@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest
 
 $FirebaseVersion = '14.15.2'
 $ProjectId = 'scholyn-49ea2'
-$ExpectedRemote = 'https://github.com/kunalgautamsa2303/CareerGuide.git'
+$ExpectedRemote = 'https://github.com/kunalgautam2303-kg/Scholyn.git'
 $OriginalRoot = (Get-Location).Path
 $WorktreePath = Join-Path $env:TEMP ("scholyn-production-" + [guid]::NewGuid().ToString('N'))
 $LogPath = Join-Path $env:TEMP 'scholyn-deploy-last.log'
@@ -49,7 +49,7 @@ foreach ($command in @('git', 'node', 'npm', 'npx')) {
 
 $repoRoot = (git rev-parse --show-toplevel).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $repoRoot) {
-  throw 'Run this command from inside the CareerGuide repository.'
+  throw 'Run this command from inside the Scholyn repository.'
 }
 Set-Location $repoRoot
 
@@ -131,7 +131,7 @@ try {
 catch {
   Write-Host ''
   Write-Host 'Scholyn production deployment did not complete.' -ForegroundColor Red
-  Write-Host "Your normal CareerGuide checkout was not modified by the build." -ForegroundColor Yellow
+  Write-Host "Your normal Scholyn checkout was not modified by the build." -ForegroundColor Yellow
   Write-Host "Deployment log: $LogPath" -ForegroundColor Yellow
   throw
 }

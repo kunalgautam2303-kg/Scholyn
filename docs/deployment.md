@@ -18,7 +18,7 @@ pull request
 -> merge to main
 -> exact main commit rebuilt and validated locally
 -> stamp _site/deployment-manifest.json
--> deploy Firestore rules and the same _site directory to Firebase
+-> deploy the same _site directory to Firebase Hosting only
 -> live cache-busted verification on scholyn.in
 ```
 
@@ -36,15 +36,21 @@ The canonical production command is:
 npm run deploy:production:local
 ```
 
-It must run from a clean `main` checkout with Firebase access to
+It must run from a clean `main` checkout of
+`https://github.com/kunalgautam2303-kg/Scholyn.git` with Firebase access to
 `scholyn-49ea2`. The command:
 
 1. rebuilds the complete production artifact;
 2. validates the counselor-style Course Library and publication policy;
 3. stamps `_site/deployment-manifest.json` with the exact Git commit and artifact hash;
-4. deploys `firestore.rules` and Firebase Hosting;
+4. rechecks the exact GitHub `main` SHA and deploys Firebase Hosting only;
 5. retrieves the live deployment manifest and key pages from `scholyn.in`;
 6. fails unless the live release matches the exact validated artifact.
+
+Firestore rules, database and Authentication are not changed by this Hosting
+release. Review and release any future rules changes separately against the
+deployed rules baseline. Record the current Hosting version in the Firebase
+console before release so it can be restored independently if necessary.
 
 ### Windows safe wrapper
 
@@ -64,9 +70,9 @@ The wrapper deliberately blocks production when:
 - local `main` is ahead of the reviewed remote `main`;
 - Firebase authentication/project access is unavailable.
 
-If local `main` is clean but behind `origin/main`, the wrapper fast-forwards it
-before deployment. It then runs `npm ci` and the canonical
-`deploy:production:local` command.
+The wrapper fetches `origin/main`, creates an isolated detached worktree at
+that exact commit, installs with `npm ci`, and runs the canonical
+`deploy:production:local` command. It does not update the normal checkout.
 
 For repeated deployments where dependencies are already current:
 

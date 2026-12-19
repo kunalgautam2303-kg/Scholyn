@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 
 const PROJECT_ID = 'scholyn-49ea2';
 const SITE_URL = 'https://scholyn.in';
-const REPOSITORY = 'kunalgautamsa2303/CareerGuide';
+const REPOSITORY = 'kunalgautam2303-kg/Scholyn';
+const ORIGIN_URL = `https://github.com/${REPOSITORY}.git`;
 const FIREBASE_VERSION = '14.15.2';
 
 function run(command, args, options = {}) {
@@ -80,10 +81,14 @@ function verifyArtifact(commit) {
   const manifest = JSON.parse(read('_site/deployment-manifest.json'));
   assert(manifest.commit === commit, 'Deployment manifest commit does not match the checked-out commit.');
   assert(manifest.hosting === 'firebase', 'Deployment manifest hosting target is not Firebase.');
+  assert(manifest.repository === REPOSITORY && manifest.deploymentScope === 'hosting-only', 'Deployment manifest scope or repository is incorrect.');
 }
 
 function assertCurrentRemoteMain(commit) {
-  const remoteMain = output('git', ['rev-parse', 'origin/main']);
+  const remote = output('git', ['remote', 'get-url', 'origin']);
+  assert(remote === ORIGIN_URL, `Production deploy requires origin ${ORIGIN_URL}. Current origin: ${remote}.`);
+  const [remoteMain, ref] = output('git', ['ls-remote', '--exit-code', 'origin', 'refs/heads/main']).split(/\s+/);
+  assert(ref === 'refs/heads/main', 'Could not verify the GitHub main release ref.');
   assert(
     remoteMain === commit,
     `Production deploy blocked: checked-out commit ${commit} does not match current origin/main ${remoteMain}.`
@@ -143,14 +148,15 @@ const manifest = {
   repository: REPOSITORY,
   canonicalOrigin: SITE_URL,
   hosting: 'firebase',
-  firestoreRules: 'firestore.rules',
+  deploymentScope: 'hosting-only',
   generatedAt: new Date().toISOString()
 };
 fs.writeFileSync('_site/deployment-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 
 verifyArtifact(commit);
-console.log('Production artifact validation passed. Deploying Firestore rules and Firebase Hosting...');
-run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'firestore:rules,hosting', '--project', PROJECT_ID, '--non-interactive']);
+assertCurrentRemoteMain(commit);
+console.log('Production artifact validation passed. Deploying Firebase Hosting only...');
+run('npx', ['--yes', `firebase-tools@${FIREBASE_VERSION}`, 'deploy', '--only', 'hosting', '--project', PROJECT_ID, '--non-interactive']);
 
 console.log('Firebase deploy command succeeded. Verifying the exact release on scholyn.in...');
 if (!(await verifyLive(manifest))) {
