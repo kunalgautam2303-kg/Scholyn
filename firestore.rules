@@ -415,6 +415,7 @@ service cloud.firestore {
       let actor = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
       return signedIn()
         && actor.role == 'school'
+        && resource.data.memberRole == 'student'
         && actor.accountStatus == 'active'
         && request.auth.uid == resource.data.schoolUid
         && membershipCoreUnchanged()

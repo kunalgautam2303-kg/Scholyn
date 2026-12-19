@@ -117,7 +117,7 @@ function renderSchool(session, profile) {
     </div>
 
     <section class="role-card" id="schoolMembershipManager" style="margin-bottom:24px">
-      <h2>Student & Counselor Approvals</h2>
+      <h2>Student Approvals and Counsellor Status</h2>
       <p>Loading school membership requests…</p>
     </section>
 
@@ -141,7 +141,7 @@ function renderCounselor(session, profile) {
       <article class="role-card">
         <span class="role-badge">Counselor Dashboard</span>
         <h2>${esc(profile.name || session.displayName || "School Counselor")}</h2>
-        <p>${approved ? `Your named membership with ${esc(profile.associatedSchoolName || "your school")} is approved.` : "Your named school invitation has been accepted. Your school must approve a counselor seat before subscription tools unlock."}</p>
+        <p>${approved ? `Your named membership with ${esc(profile.associatedSchoolName || "your school")} is approved.` : "Your named school invitation has been accepted. Scholyn must approve your counsellor access before subscription tools unlock."}</p>
         ${profile.associatedSchoolName ? `<div class="code-box"><div><span>School</span><strong>${esc(profile.associatedSchoolName)}</strong></div></div>` : ""}
       </article>
       <aside class="role-panel">
@@ -205,7 +205,7 @@ async function hydrateMembershipManager(session) {
   if (!root) return;
   const backend = await waitForBackend();
   if (!backend?.listSchoolMemberships || !backend?.reviewSchoolMembership) {
-    root.innerHTML = `<h2>Student & Counselor Approvals</h2><p>Secure membership controls are unavailable.</p>`;
+    root.innerHTML = `<h2>Student Approvals and Counsellor Status</h2><p>Secure membership controls are unavailable.</p>`;
     return;
   }
 
@@ -214,7 +214,7 @@ async function hydrateMembershipManager(session) {
     renderMembershipManager(root, memberships, session.profile || {}, backend);
   }
   catch (error) {
-    root.innerHTML = `<h2>Student & Counselor Approvals</h2><p>${esc(error.message || "Could not load membership requests.")}</p>`;
+    root.innerHTML = `<h2>Student Approvals and Counsellor Status</h2><p>${esc(error.message || "Could not load membership requests.")}</p>`;
   }
 }
 
@@ -224,7 +224,7 @@ function renderMembershipManager(root, memberships, profile, backend) {
   const historical = memberships.filter(item => ["rejected", "revoked"].includes(item.status));
 
   root.innerHTML = `
-    <h2>Student & Counselor Approvals</h2>
+    <h2>Student Approvals and Counsellor Status</h2>
     <p class="role-counts">${pending.length} awaiting review · ${active.length} active · ${historical.length} closed</p>
     <p>Approving a request assigns one seat from your current subscription. Students cannot approve themselves. Older “verified” memberships are shown here for one-time seat approval.</p>
     <div style="display:grid;gap:12px;margin-top:16px">
@@ -255,7 +255,9 @@ function renderMembershipManager(root, memberships, profile, backend) {
 }
 
 function membershipCard(item, mode) {
-  const actions = mode === "pending"
+  const actions = item.memberRole === "counselor"
+    ? "<p>Counsellor requests are reviewed by Scholyn.</p>"
+    : mode === "pending"
     ? `<button class="role-btn" type="button" data-membership-action="approve" data-member-uid="${esc(item.memberUid)}">Approve Seat</button><button class="role-btn" type="button" data-membership-action="reject" data-member-uid="${esc(item.memberUid)}">Reject</button>`
     : mode === "active"
       ? `<button class="role-btn" type="button" data-membership-action="revoke" data-member-uid="${esc(item.memberUid)}">Revoke Seat</button>`

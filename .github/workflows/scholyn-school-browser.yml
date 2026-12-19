@@ -7,6 +7,9 @@ on:
       - 'assets/css/school-gateway.css'
       - 'assets/js/school-gateway.js'
       - 'auth/**'
+      - 'assets/js/phone-auth.js'
+      - 'dashboard/school-approvals.html'
+      - 'firestore.rules'
       - '.github/workflows/scholyn-school-browser.yml'
 
 permissions:
@@ -68,6 +71,16 @@ jobs:
                 await page.locator('.sk-diagram-role[data-diagram-role=student]').click();
                 assert(await page.getByRole('tab', {name:'Student'}).evaluate(node => node === document.activeElement));
                 assert.deepEqual(errors, []);
+                await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+                await page.goto(base + '/auth/login.html');
+                assert(await page.getByRole('heading', {name:'Sign in with mobile OTP', exact:true}).isVisible());
+                assert(await page.locator('#phoneOtpStep').isHidden());
+                await page.locator('#loginMobile').fill('123');
+                await page.locator('#loginMobile').press('Enter');
+                await page.getByText('Enter a valid 10-digit Indian mobile number.', {exact:true}).waitFor();
+                await page.getByText('First time using OTP? Link an existing account', {exact:true}).click();
+                assert(await page.getByLabel('Registered email').isVisible());
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Login horizontal overflow at ' + width);
                 await page.close();
                 console.log(width + 'px: layout, brand, real routes, keyboard and reduced motion verified');
               }

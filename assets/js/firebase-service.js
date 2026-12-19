@@ -371,27 +371,32 @@ function createCloudFirebaseService(context) {
 
         async reviewSchoolMembership({ memberUid, decision }) {
             const session = await service.getCurrentSession();
-            if (session?.role !== "school" || !session.uid) throw new Error("Only the school account can review memberships.");
+            if (!session?.uid || !["school", "admin"].includes(session.role)) throw new Error("School or administrator access is required.");
+            const isAdmin = session.role === "admin" && (await auth.currentUser?.getIdTokenResult(true))?.claims.admin === true;
+            if (session.role === "admin" && !isAdmin) throw new Error("Scholyn administrator access is required.");
             if (!["approve", "reject", "revoke"].includes(decision)) throw new Error("Unsupported membership action.");
 
             const membershipRef = doc(db, firebaseCollections.schoolMemberships, memberUid);
-            const schoolCode = session.profile?.schoolCode || "";
-            const schoolRef = doc(db, firebaseCollections.schoolCodes, schoolCode);
-
             await runTransaction(db, async transaction => {
                 const membershipSnapshot = await transaction.get(membershipRef);
-                const schoolSnapshot = await transaction.get(schoolRef);
-                const memberUserRef = doc(db, firebaseCollections.users, memberUid);
-                const memberUserSnapshot = await transaction.get(memberUserRef);
                 if (!membershipSnapshot.exists()) throw new Error("Membership request not found.");
+                const membership = membershipSnapshot.data();
+                if (membership.memberUid !== memberUid || membership.memberRole !== (isAdmin ? "counselor" : "student")) {
+                    throw new Error(isAdmin ? "Only counsellor requests are reviewed here." : "Scholyn administrators review counsellor requests.");
+                }
+                if (!isAdmin && (membership.schoolUid !== session.uid || membership.schoolCode !== session.profile?.schoolCode)) {
+                    throw new Error("This membership does not belong to your school.");
+                }
+                const schoolRef = doc(db, firebaseCollections.schoolCodes, membership.schoolCode);
+                const memberUserRef = doc(db, firebaseCollections.users, memberUid);
+                const schoolSnapshot = await transaction.get(schoolRef);
+                const memberUserSnapshot = await transaction.get(memberUserRef);
                 if (!schoolSnapshot.exists()) throw new Error("School subscription record not found.");
                 if (!memberUserSnapshot.exists()) throw new Error("Member account not found.");
-
-                const membership = membershipSnapshot.data() || {};
-                const school = schoolSnapshot.data() || {};
-                const memberUser = memberUserSnapshot.data() || {};
-                if (membership.schoolUid !== session.uid || membership.schoolCode !== schoolCode) {
-                    throw new Error("This membership does not belong to your school.");
+                const school = schoolSnapshot.data();
+                const memberUser = memberUserSnapshot.data();
+                if (school.schoolUid !== membership.schoolUid || memberUser.role !== membership.memberRole) {
+                    throw new Error("The school or member no longer matches this request.");
                 }
 
                 if (decision === "reject") {

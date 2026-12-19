@@ -27,7 +27,7 @@ test('Firebase browser-local persistence is initialized independently before ses
   assert.doesNotMatch(source, /waitForFirebaseInitialization/);
 });
 
-test('login page exposes persistent student mobile OTP login', async () => {
+test('login page exposes persistent mobile OTP login', async () => {
   const html = await read('auth/login.html');
   assert.match(html, /login-session-redirect\.js/);
   assert.match(html, /auth-persistence\.js/);
@@ -88,14 +88,18 @@ test('student dashboard wires Firebase config, persistent logout and mandatory p
   assert.match(phone, /mobileVerified:\s*true/);
 });
 
-test('mobile OTP login only accepts an already activated student profile under the signed-in phone UID', async () => {
+test('mobile OTP login reads the Firebase phone UID and isolates password linking', async () => {
   const source = await read('assets/js/phone-auth.js');
   assert.match(source, /signInWithPhoneNumber/);
   assert.match(source, /linkWithPhoneNumber/);
-  assert.match(source, /getStudentProfileForSignedInUid/);
+  assert.match(source, /getProfileForSignedInUid/);
   assert.match(source, /getDoc\(context\.firestoreModule\.doc\(context\.db, "users", uid\)\)/);
-  assert.match(source, /profile\.mobileVerified !== true \|\| profile\.accountStatus !== "active"/);
+  assert.match(source, /otpDashboardDenial/);
+  assert.match(source, /initializeAuth\(app, \{ persistence: authModule\.inMemoryPersistence \}\)/);
   assert.doesNotMatch(source, /where\(fieldName, "in"/);
+  const html = await read('auth/login.html');
+  assert.doesNotMatch(html, /id="loginForm"/);
+  assert.match(html, /First time using OTP/);
 });
 
 test('explicit logout clears both Firebase auth and the device session', async () => {
