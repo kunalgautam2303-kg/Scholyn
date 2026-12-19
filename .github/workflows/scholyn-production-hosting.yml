@@ -1,0 +1,58 @@
+name: Scholyn production Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scholyn-production-hosting
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'kunalgautam2303-kg/Scholyn' &&
+      github.ref == 'refs/heads/main' &&
+      vars.SCHOLYN_FIREBASE_AUTO_DEPLOY == 'true' &&
+      vars.SCHOLYN_HOSTING_WIF_PROVIDER != '' &&
+      vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment:
+      name: firebase-production
+      url: https://scholyn.in/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Authenticate as the Hosting deployer
+        id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: scholyn-49ea2
+          workload_identity_provider: ${{ vars.SCHOLYN_HOSTING_WIF_PROVIDER }}
+          service_account: ${{ vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+          export_environment_variables: false
+      - name: Build, validate, publish Hosting only and verify scholyn.in
+        env:
+          AUTH_FILE: ${{ steps.auth.outputs.credentials_file_path }}
+          SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
+          SCHOLYN_DEPLOY_EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          credentials_directory="$(mktemp -d "${RUNNER_TEMP}/scholyn-auth.XXXXXX")"
+          trap 'rm -rf -- "$credentials_directory"' EXIT
+          mv -- "$AUTH_FILE" "$credentials_directory/adc.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$credentials_directory/adc.json"
+          npm run deploy:production:local
