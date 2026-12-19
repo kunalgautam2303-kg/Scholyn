@@ -22,6 +22,13 @@ pull request
 -> live cache-busted verification on scholyn.in
 ```
 
+The Playwright suites require a running website and Chromium. Run
+`npm run test:browser` separately with a local static server and the pinned
+Playwright dependency used in the browser QA workflow. Before deploying,
+verify both the browser results for the candidate and a smoke test of the
+built Firebase artifact. The offline production command runs the Node suites
+without trying to start a browser.
+
 Firebase deployment is intentionally outside GitHub Actions. GitHub Actions is
 reserved for repository CI/build/test/validation work only.
 
