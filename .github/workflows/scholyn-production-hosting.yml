@@ -3,6 +3,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify the Hosting connection without deploying, or publish
+        type: choice
+        options: [verify, publish]
+        default: verify
+        required: true
 
 permissions:
   contents: read
@@ -17,7 +24,9 @@ jobs:
       github.repository == 'kunalgautam2303-kg/Scholyn' &&
       github.ref == 'refs/heads/main' &&
       github.ref_protected &&
-      vars.SCHOLYN_FIREBASE_AUTO_DEPLOY == 'true' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.mode == 'verify') ||
+       (vars.SCHOLYN_FIREBASE_AUTO_DEPLOY == 'true' &&
+        (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish')))) &&
       vars.SCHOLYN_HOSTING_WIF_PROVIDER != '' &&
       vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT != ''
     runs-on: ubuntu-24.04
@@ -38,8 +47,10 @@ jobs:
       - name: Set the canonical release remote
         run: git remote set-url origin https://github.com/kunalgautam2303-kg/Scholyn.git
       - name: Install locked dependencies
+        if: github.event_name == 'push' || inputs.mode == 'publish'
         run: npm ci
       - name: Prepare and validate the exact production artifact
+        if: github.event_name == 'push' || inputs.mode == 'publish'
         env:
           SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
           SCHOLYN_DEPLOY_EXPECTED_SHA: ${{ github.sha }}
@@ -59,7 +70,15 @@ jobs:
           service_account: ${{ vars.SCHOLYN_HOSTING_SERVICE_ACCOUNT }}
           create_credentials_file: true
           export_environment_variables: false
+      - name: Verify Firebase Hosting access without deploying
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify'
+        env:
+          AUTH_FILE: ${{ steps.auth.outputs.credentials_file_path }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$AUTH_FILE"
+          npx --yes firebase-tools@14.15.2 hosting:sites:list --project scholyn-49ea2 --non-interactive
       - name: Publish verified artifact to Hosting only and verify scholyn.in
+        if: github.event_name == 'push' || inputs.mode == 'publish'
         env:
           AUTH_FILE: ${{ steps.auth.outputs.credentials_file_path }}
           SCHOLYN_ALLOW_DETACHED_DEPLOY: '1'
