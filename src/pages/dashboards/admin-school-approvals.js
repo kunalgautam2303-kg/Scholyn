@@ -4,8 +4,10 @@ window.addEventListener("DOMContentLoaded", initializeSchoolApprovals);
 
 async function initializeSchoolApprovals() {
   const root = document.getElementById("schoolApprovalsApp");
-  if (!root) return;
-  root.innerHTML = `<p class="suite-note">Loading pending school registrations...</p>`;
+  const counselorRoot = document.getElementById("counselorApprovalsApp");
+  if (!root || !counselorRoot) return;
+  counselorRoot.textContent = "Checking administrator access…";
+  root.innerHTML = `<p class="suite-note">Loading school subscriptions...</p>`;
   try {
     const [appModule, authModule, firestoreModule] = await Promise.all([
       import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
@@ -20,11 +22,48 @@ async function initializeSchoolApprovals() {
     const token = await auth.currentUser.getIdTokenResult(true);
     if (token.claims.admin !== true) throw new Error("This account does not have the Scholyn admin claim.");
     const db = firestoreModule.getFirestore(app);
-    await renderQueue(root, { db, firestoreModule });
+    const context = { db, firestoreModule };
+    await Promise.all([renderQueue(root, context), renderCounselors(counselorRoot, context)]);
   }
   catch (error) {
-    root.innerHTML = `<article class="suite-card"><h2>School approvals unavailable</h2><p>${escapeHtml(error.message || "Could not load approval queue.")}</p></article>`;
+    counselorRoot.textContent = "The approval queue is not available. Sign in with an authorised Scholyn administrator account.";
+    root.innerHTML = `<article class="suite-card"><h2>School subscriptions unavailable</h2><p>${escapeHtml(error.message || "Could not load the school queue.")}</p></article>`;
   }
+}
+
+async function renderCounselors(root, { db, firestoreModule }) {
+  const { collection, getDocs, query, where } = firestoreModule;
+  const result = await getDocs(query(collection(db, "schoolMemberships"), where("memberRole", "in", ["counselor", "student"])));
+  const requests = result.docs.map(doc => ({ ...doc.data(), id: doc.id }))
+    .filter(item => item.status !== "revoked" && item.status !== "rejected");
+  if (!requests.length) {
+    root.textContent = "No open student or counsellor requests.";
+    return;
+  }
+  root.innerHTML = `<p role="status" data-counselor-status></p><div class="suite-grid">${requests.map(item => `
+    <article class="suite-card">
+      <h3>${escapeHtml(item.memberName || "Applicant")}</h3>
+      <p>${escapeHtml(item.memberEmail)} · ${escapeHtml(item.schoolName)} (${escapeHtml(item.schoolCode)})</p>
+      <p>${item.memberRole === "student" ? "Student" : "Counsellor"} · ${escapeHtml(String(item.status).replaceAll("_", " "))}</p>
+      ${item.status === "approved"
+        ? `<button type="button" class="suite-btn secondary" data-decision="revoke" data-member="${escapeHtml(item.id)}">Revoke access</button>`
+        : `<button type="button" class="suite-btn" data-decision="approve" data-member="${escapeHtml(item.id)}">Approve access</button>
+           <button type="button" class="suite-btn secondary" data-decision="reject" data-member="${escapeHtml(item.id)}">Reject request</button>`}
+    </article>`).join("")}</div>`;
+  const buttons = [...root.querySelectorAll("[data-decision]")];
+  for (const button of buttons) button.addEventListener("click", async () => {
+    buttons.forEach(item => { item.disabled = true; });
+    const status = root.querySelector("[data-counselor-status]");
+    status.textContent = "Saving decision…";
+    try {
+      if (!window.ScholynFirebase?.reviewSchoolMembership) throw new Error("The secure service is unavailable. Reload and try again.");
+      await window.ScholynFirebase.reviewSchoolMembership({ memberUid: button.dataset.member, decision: button.dataset.decision });
+      await renderCounselors(root, { db, firestoreModule });
+    } catch (error) {
+      status.textContent = error.message || "Could not save your decision.";
+      buttons.forEach(item => { item.disabled = false; });
+    }
+  });
 }
 
 async function renderQueue(root, context) {

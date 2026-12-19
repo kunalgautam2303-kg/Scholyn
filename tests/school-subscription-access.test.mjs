@@ -81,16 +81,13 @@ test('legacy verified memberships require explicit school seat approval', async 
   assert.match(dashboard, /\["pending_approval", "verified"\]\.includes\(item\.status\)/);
 });
 
-test('mobile activation is tied to the verified Firebase phone token', async () => {
-  const [rules, phone] = await Promise.all([
-    read('firestore.rules'),
-    read('assets/js/phone-auth.js')
-  ]);
-
-  assert.match(rules, /request\.auth\.token\.phone_number is string/);
-  assert.match(rules, /request\.resource\.data\.mobile == request\.auth\.token\.phone_number/);
-  assert.match(phone, /getIdToken\(true\)/);
-  assert.match(phone, /mobileVerified: true/);
+test('legacy mobile verification is not required for student activation by Firebase email', async () => {
+  const rules = await read('firestore.rules');
+  const service = await read('assets/js/firebase-service.js');
+  assert.match(rules, /request\.auth\.token\.email_verified == true/);
+  assert.match(rules, /request\.auth\.token\.email == resource\.data\.email/);
+  assert.match(service, /token\.claims\.email_verified !== true/);
+  assert.match(service, /emailVerified: true, accountStatus: "active"/);
 });
 
 test('admin controls annual subscription lifecycle and seat limits', async () => {

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>School Demo | Scholyn Admin</title>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/dashboard-suite.css">
+<body class="suite-body" data-auth-gate="protected">
+<main style="max-width:1560px;margin:auto;padding:18px">
+<a href="dashboard.html">← Admin dashboard</a>
+<button type="button" data-scholyn-logout>Log out</button>
+<h1>School demo</h1>
+<p>Fictional records only. No second login, real accounts, or saved changes.</p>
+<p id="demo-access-status" role="status">Checking administrator access…</p>
+<div id="demo-role-controls" aria-label="Demo dashboard roles" hidden>
+<button type="button" data-demo-role="counsellor">Counsellor</button>
+<button type="button" data-demo-role="principal">Principal</button>
+<button type="button" data-demo-role="student">Student</button></div>
+<div id="admin-school-demo"></div>
+</main>
+<script src="../assets/js/firebase-config.js"></script>
+<script type="module" src="../assets/js/auth-persistence.js"></script>
+<script type="module" src="../assets/js/firebase-service.js"></script>
+<script src="../assets/js/auth-gate.js"></script>
+<script src="../assets/js/logout-persistence.js"></script>
+<script type="module" src="../assets/js/admin-school-demo.js"></script>
+</body>
+</html>

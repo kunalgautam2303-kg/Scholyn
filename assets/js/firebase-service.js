@@ -116,7 +116,10 @@ function createCloudFirebaseService(context) {
                 enrollmentSchool = await resolveEnrollableSchool(authoritative.schoolCode, authoritative.associatedSchoolName, { db, firestoreModule });
                 authoritative = applyPendingSchool(authoritative, enrollmentSchool);
                 authoritative.mobileVerified = existingProfile?.mobileVerified === true;
-                authoritative.accountStatus = authoritative.mobileVerified ? "active" : "pending_mobile_verification";
+                authoritative.emailVerified = existingProfile?.emailVerified === true;
+                authoritative.accountStatus = existingProfile?.accountStatus === "deletion_requested"
+                    ? "deletion_requested"
+                    : (authoritative.mobileVerified || authoritative.emailVerified) ? "active" : "pending_email_verification";
                 authoritative.status = authoritative.accountStatus;
                 authoritative.schoolLinkStatus = "pending_school_approval";
                 authoritative.subscriptionStatus = "school-pending";
@@ -260,6 +263,42 @@ function createCloudFirebaseService(context) {
             localStorage.removeItem(LOCAL_SESSION_KEY);
         },
 
+        async sendStudentVerificationEmail() {
+            const user = auth.currentUser;
+            if (!user) throw new Error("Sign in again to verify your email.");
+            const profile = await service.getUserProfile(user.uid);
+            if (!profile || profile.role !== "student" || !["pending_email_verification", "pending_mobile_verification"].includes(profile.accountStatus)) {
+                throw new Error("Email verification is not waiting on this student account.");
+            }
+            await authModule.reload(user);
+            if (!user.emailVerified) await authModule.sendEmailVerification(user);
+            return user.emailVerified;
+        },
+
+        async finishStudentEmailVerification() {
+            const user = auth.currentUser;
+            if (!user) throw new Error("Sign in again to verify your email.");
+            await authModule.reload(user);
+            if (!user.emailVerified) throw new Error("Open the verification link in your email first.");
+            const token = await user.getIdTokenResult(true);
+            const userRef = doc(db, firebaseCollections.users, user.uid);
+            const profileRef = doc(db, firebaseCollections.studentProfiles, user.uid);
+            await runTransaction(db, async transaction => {
+                const account = (await transaction.get(userRef)).data();
+                const mirror = (await transaction.get(profileRef)).data();
+                if (!account || !mirror || account.role !== "student" || account.email !== token.claims.email || token.claims.email_verified !== true) {
+                    throw new Error("This mailbox does not match the student account.");
+                }
+                if (account.accountStatus === "active" && account.emailVerified === true) return;
+                if (!["pending_email_verification", "pending_mobile_verification"].includes(account.accountStatus)) {
+                    throw new Error("This account cannot be activated from its current status.");
+                }
+                const values = { emailVerified: true, accountStatus: "active", status: "active", updatedAt: serverTimestamp() };
+                transaction.update(userRef, values);
+                transaction.update(profileRef, values);
+            });
+        },
+
         async sendPasswordReset(identifier) {
             if (!identifier || !identifier.includes("@")) throw new Error("Enter the email address registered with Firebase.");
             await authModule.sendPasswordResetEmail(auth, identifier);
@@ -371,27 +410,32 @@ function createCloudFirebaseService(context) {
 
         async reviewSchoolMembership({ memberUid, decision }) {
             const session = await service.getCurrentSession();
-            if (session?.role !== "school" || !session.uid) throw new Error("Only the school account can review memberships.");
+            if (!session?.uid || !["school", "admin"].includes(session.role)) throw new Error("School or administrator access is required.");
+            const isAdmin = session.role === "admin" && (await auth.currentUser?.getIdTokenResult(true))?.claims.admin === true;
+            if (session.role === "admin" && !isAdmin) throw new Error("Scholyn administrator access is required.");
             if (!["approve", "reject", "revoke"].includes(decision)) throw new Error("Unsupported membership action.");
 
             const membershipRef = doc(db, firebaseCollections.schoolMemberships, memberUid);
-            const schoolCode = session.profile?.schoolCode || "";
-            const schoolRef = doc(db, firebaseCollections.schoolCodes, schoolCode);
-
             await runTransaction(db, async transaction => {
                 const membershipSnapshot = await transaction.get(membershipRef);
-                const schoolSnapshot = await transaction.get(schoolRef);
-                const memberUserRef = doc(db, firebaseCollections.users, memberUid);
-                const memberUserSnapshot = await transaction.get(memberUserRef);
                 if (!membershipSnapshot.exists()) throw new Error("Membership request not found.");
+                const membership = membershipSnapshot.data();
+                if (membership.memberUid !== memberUid || (isAdmin ? !["counselor", "student"].includes(membership.memberRole) : membership.memberRole !== "student")) {
+                    throw new Error(isAdmin ? "Only student and counsellor requests are reviewed here." : "Scholyn administrators review counsellor requests.");
+                }
+                if (!isAdmin && (membership.schoolUid !== session.uid || membership.schoolCode !== session.profile?.schoolCode)) {
+                    throw new Error("This membership does not belong to your school.");
+                }
+                const schoolRef = doc(db, firebaseCollections.schoolCodes, membership.schoolCode);
+                const memberUserRef = doc(db, firebaseCollections.users, memberUid);
+                const schoolSnapshot = await transaction.get(schoolRef);
+                const memberUserSnapshot = await transaction.get(memberUserRef);
                 if (!schoolSnapshot.exists()) throw new Error("School subscription record not found.");
                 if (!memberUserSnapshot.exists()) throw new Error("Member account not found.");
-
-                const membership = membershipSnapshot.data() || {};
-                const school = schoolSnapshot.data() || {};
-                const memberUser = memberUserSnapshot.data() || {};
-                if (membership.schoolUid !== session.uid || membership.schoolCode !== schoolCode) {
-                    throw new Error("This membership does not belong to your school.");
+                const school = schoolSnapshot.data();
+                const memberUser = memberUserSnapshot.data();
+                if (school.schoolUid !== membership.schoolUid || memberUser.role !== membership.memberRole) {
+                    throw new Error("The school or member no longer matches this request.");
                 }
 
                 if (decision === "reject") {
@@ -411,8 +455,9 @@ function createCloudFirebaseService(context) {
                 const seatLimit = Number(school[limit] || 0);
 
                 if (decision === "approve") {
+                    if (!isAdmin) throw new Error("Scholyn must approve access requests.");
                     if (!["pending_approval", "verified", "rejected", "revoked"].includes(membership.status)) throw new Error("This membership cannot be approved.");
-                    if (membership.memberRole === "student" && memberUser.mobileVerified !== true) throw new Error("The student must complete mobile OTP verification before a seat can be approved.");
+                    if (membership.memberRole === "student" && memberUser.emailVerified !== true && memberUser.mobileVerified !== true) throw new Error("The student must verify their email before a seat can be approved.");
                     if (!isSchoolEntitledRecord(normalizeFirestoreData(school))) throw new Error("The school subscription is not active.");
                     if (used >= seatLimit) throw new Error(`No ${membership.memberRole} seats are available on the current subscription.`);
                     transaction.update(membershipRef, {
@@ -568,7 +613,7 @@ function createLocalFirebaseService() {
             let nextProfile = { ...profile };
             if (role === "school") nextProfile = { ...nextProfile, schoolCode: createStrongSchoolCode(), accountStatus: "pending_approval", approvalStatus: "pending_approval" };
             if (role === "counselor") nextProfile = { ...nextProfile, schoolLinkStatus: "verified", accountStatus: "active", status: "active" };
-            if (role === "student") nextProfile = { ...nextProfile, mobileVerified: false, accountStatus: "pending_mobile_verification", status: "pending_mobile_verification" };
+            if (role === "student") nextProfile = { ...nextProfile, mobileVerified: false, accountStatus: "pending_email_verification", status: "pending_email_verification" };
             const user = {
                 uid,
                 role,
@@ -615,7 +660,7 @@ function createLocalFirebaseService() {
                 schoolCode: String(schoolCode || "").trim().toUpperCase(),
                 associatedSchoolName: String(schoolName || session.profile?.associatedSchoolName || "").trim(),
                 schoolLinkStatus: "verified",
-                accountStatus: session.role === "student" && session.profile?.mobileVerified !== true ? "pending_mobile_verification" : "active"
+                accountStatus: session.role === "student" && session.profile?.emailVerified !== true && session.profile?.mobileVerified !== true ? "pending_email_verification" : "active"
             };
             const updated = { ...session, profile };
             saveLocalSession(updated);
@@ -826,7 +871,7 @@ async function enrichSessionWithSchoolAccess(service, session, { db, firestoreMo
 }
 
 function getEntitlementReason(role, profile, membership, school) {
-    if (role === "student" && profile.mobileVerified !== true) return "mobile_verification_required";
+    if (role === "student" && profile.emailVerified !== true && profile.mobileVerified !== true) return "email_verification_required";
     if (["student", "counselor"].includes(role) && !membership) return "school_membership_required";
     if (["student", "counselor"].includes(role) && membership?.status !== "approved") return `membership_${membership?.status || "pending"}`;
     if (!school) return "school_subscription_missing";
@@ -876,7 +921,7 @@ async function requireActiveSession(service) {
     if (!session?.uid) throw new Error("Please login before using this feature.");
     const profile = session.profile || {};
     if (profile.accountStatus !== "active") throw new Error("Complete account verification before using this feature.");
-    if (session.role === "student" && profile.mobileVerified !== true) throw new Error("Verify your mobile by OTP before using this feature.");
+    if (session.role === "student" && profile.emailVerified !== true && profile.mobileVerified !== true) throw new Error("Verify your email before using this feature.");
     if (session.role === "counselor" && profile.schoolLinkStatus !== "verified") throw new Error("Your school membership must be approved before using this feature.");
     if (["student", "counselor", "school"].includes(session.role) && profile.entitlementActive !== true) {
         throw new Error("Your school's Scholyn subscription is not currently active.");
@@ -931,7 +976,7 @@ function getDefaultSubscriptionStatus(role) {
 }
 
 function defaultAccountStatus(role) {
-    if (role === "student") return "pending_mobile_verification";
+    if (role === "student") return "pending_email_verification";
     if (role === "school") return "pending_approval";
     if (role === "counselor") return "active";
     return "pending_approval";

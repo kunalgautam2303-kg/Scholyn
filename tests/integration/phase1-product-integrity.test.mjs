@@ -27,17 +27,15 @@ test('public admin registration is absent and admin approval is private', async 
   assert.match(gate, /\{ match: "\/dashboard\/", roles: \["admin"\] \}/);
 });
 
-test('student activation is mandatory before protected tools', async () => {
-  const [registration, phone, gate] = await Promise.all([
+test('student email activation and school approval protect paid tools', async () => {
+  const [registration, service, gate] = await Promise.all([
     read('auth/register-student.html'),
-    read('assets/js/phone-auth.js'),
+    read('assets/js/firebase-service.js'),
     read('assets/js/auth-gate.js')
   ]);
-  assert.match(registration, /mobile OTP and school approval are then required before paid school tools unlock/i);
-  assert.match(phone, /setWorkspaceLocked\(container, true\)/);
-  assert.match(phone, /mobileVerified:\s*true/);
-  assert.match(phone, /accountStatus:\s*"active"/);
-  assert.match(gate, /profile\.mobileVerified !== true \|\| profile\.accountStatus !== "active"/);
+  assert.match(registration, /email verification and school approval are then required before paid school tools unlock/i);
+  assert.match(service, /emailVerified:\s*true, accountStatus:\s*"active"/);
+  assert.match(gate, /profile\.emailVerified !== true && profile\.mobileVerified !== true/);
 });
 
 test('counselor membership fails closed without an approved school code', async () => {

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,600;6..72,700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/scholyn-luxe.css">
-  <link rel="stylesheet" href="../assets/css/school-gateway.css">
-  <script src="../assets/js/school-gateway.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/school-gateway.css?v=school-applications">
+  <script src="../assets/js/school-gateway.js?v=school-applications" defer></script>
 </head>
 <body class="sk-gateway">
   <a class="sk-skip" href="#main">Skip to the School Dashboard</a>
@@ -46,9 +46,9 @@
       <text x="68" y="81" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2147">Your school</text>
 
       <!-- Branch Curves -->
-      <use href="#v10PathC" class="sk-wire" data-diagram-role="counsellor" fill="none"/>
-      <use href="#v10PathP" class="sk-wire" data-diagram-role="principal" fill="none"/>
-      <use href="#v10PathS" class="sk-wire" data-diagram-role="student" fill="none"/>
+      <use href="#v10PathC" class="sk-wire" data-diagram-role="counsellor" stroke="#cbd5e1" fill="none"/>
+      <use href="#v10PathP" class="sk-wire" data-diagram-role="principal" stroke="#cbd5e1" fill="none"/>
+      <use href="#v10PathS" class="sk-wire" data-diagram-role="student" stroke="#cbd5e1" fill="none"/>
 
       <!-- Role path indicators -->
       <circle r="3.3" class="sk-packet" fill="#2563EB" filter="url(#v10Glow)">
@@ -68,19 +68,22 @@
 
       <!-- 3 Clickable Role Nodes -->
       <g class="sk-diagram-role" data-diagram-role="counsellor">
-      <rect x="228" y="8" width="238" height="36" rx="11" stroke-width="1.5"/>
+      <rect x="228" y="8" width="238" height="36" rx="11" fill="#fff" stroke="#dce6f5" stroke-width="1.5"/>
       <text x="244" y="30" font-size="11" font-weight="700">Counsellor · Training &amp; Student Plans</text>
       </g>
       <g class="sk-diagram-role" data-diagram-role="principal">
-      <rect x="228" y="52" width="238" height="36" rx="11" stroke-width="1.5"/>
+      <rect x="228" y="52" width="238" height="36" rx="11" fill="#fff" stroke="#dce6f5" stroke-width="1.5"/>
       <text x="244" y="74" font-size="11" font-weight="700">Principal · School Coverage &amp; Approvals</text>
       </g>
       <g class="sk-diagram-role" data-diagram-role="student">
-      <rect x="228" y="96" width="238" height="36" rx="11" stroke-width="1.5"/>
+      <rect x="228" y="96" width="238" height="36" rx="11" fill="#fff" stroke="#dce6f5" stroke-width="1.5"/>
       <text x="244" y="118" font-size="11" font-weight="700">Student · Career Roadmap</text>
       </g>
       </svg>
     </figure>
+    <ul class="sk-metrics" aria-label="School workspace resources">
+      <li><strong>8</strong> Training modules</li><li><strong>18</strong> NEP 2020 subjects</li><li><strong>22+</strong> Practice cases</li>
+    </ul>
     <section class="sk-chooser" aria-label="Choose your school role">
       <div class="sk-tabs" aria-label="School dashboard roles" hidden>
         <button type="button" id="role-counsellor" data-school-role="counsellor">
@@ -99,31 +102,34 @@
       <div class="sk-panel" id="panel-counsellor">
         <h2>Counsellor Dashboard</h2>
         <div class="sk-entry-options">
-          <a href="../auth/register-counselor.html">Join a school</a>
-          <a href="../auth/register-school.html">Register a school</a>
+          <a data-school-apply href="../auth/register-counselor.html">Join a school</a>
+          <a data-school-apply href="../auth/register-school.html">Register a school</a>
         </div>
-        <p>Have a counsellor account? Sign in. New counsellors can register their school or join using an invitation.</p>
-        <a class="sk-primary" href="../auth/login.html">Sign in to your dashboard <span aria-hidden="true">→</span></a>
+        <p>Use your named invitation to join, or apply on behalf of a new school. Scholyn reviews access before the workspace opens.</p>
+        <a class="sk-signin sk-primary" href="../auth/login.html">Sign in to your dashboard <span aria-hidden="true">→</span></a>
+        <div class="sk-application" data-application hidden></div>
       </div>
       <div class="sk-panel" id="panel-principal">
         <h2>Principal Dashboard</h2>
         <div class="sk-entry-options">
           <a href="../auth/login.html">Existing school</a>
-          <a href="../auth/register-school.html">Register a school</a>
+          <a data-school-apply href="../auth/register-school.html">Register a school</a>
         </div>
-        <p>Sign in with your verified school account to manage enrolment and review school activity.</p>
-        <a class="sk-primary" href="../auth/login.html">Sign in to your dashboard <span aria-hidden="true">→</span></a>
+        <p>Register your school and submit your official contact details for Scholyn approval.</p>
+        <a class="sk-signin sk-primary" href="../auth/login.html">Sign in to your dashboard <span aria-hidden="true">→</span></a>
+        <div class="sk-application" data-application hidden></div>
       </div>
       <div class="sk-panel" id="panel-student">
         <h2>Student Dashboard</h2>
         <div class="sk-entry-options">
           <a href="../auth/login.html">Returning student</a>
-          <a href="../auth/register-student.html">New student</a>
+          <a data-school-apply href="../auth/register-student.html">New student</a>
         </div>
-        <p>New students need a school code to sign up and access career guidance from their school.</p>
-        <a class="sk-primary" href="../auth/register-student.html">Join with a school code <span aria-hidden="true">→</span></a>
+        <p>Use your school code to apply. Confirm your email before your application is reviewed.</p>
+        <a class="sk-signin sk-primary" href="../auth/register-student.html">Join with a school code <span aria-hidden="true">→</span></a>
+        <div class="sk-application" data-application hidden></div>
       </div>
-      <p class="sk-note">Scholyn verifies new schools before enrolment opens.</p>
+      <p class="sk-note">Already registered? Sign in with your email and password. New applications are reviewed before access opens.</p>
     </section>
   </main>
 </body>

@@ -75,3 +75,23 @@ Useful references:
 - `docs/firebase.md`
 - `docs/SCHOLYN_WORKFLOW.md`
 - `firestore.rules`
+
+## Spark-plan login and school approvals (draft)
+
+- Keep Firebase Email/Password enabled. Sign-in has no SMS, OTP, or phone
+  dependency. Contact numbers are collected on registration and are not used
+  as proof of identity. Browser sessions remain signed in until log out.
+- A newly registered student confirms their email through Firebase before
+  gaining access to private school tools. Already-activated student accounts
+  stay active. Existing students waiting on mobile verification can use the
+  new email step; their Firebase UID and membership do not change.
+- The Scholyn administrator approves schools, students and invited counsellors at
+  `/dashboard/school-approvals.html`. Schools can see student enrolment status and reject or revoke access, but only Scholyn can approve it. Approval is separate from the school's subscription and seat limits.
+- The real application does not use simulated accounts or browser-local approval state. The admin School Demo is a separate sandbox with fictional data and no Firebase connection.
+
+Before publishing, run the staged email activation, session/logout, and admin
+approval checks without real student data. Confirm the founder's server-issued
+admin claim; Google Cloud IAM Owner alone is not enough. Roll out the verified
+Firestore rules first while they still accept legacy pending student accounts,
+then publish Hosting. GitHub's Hosting workflow does not deploy rules. Do not
+enable Phone sign-in or upgrade the Firebase billing plan for this change.

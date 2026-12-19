@@ -25,12 +25,11 @@ test('forgot password is discoverable and sends Firebase reset email for an emai
   assert.match(firebase, /sendPasswordResetEmail\(auth, identifier\)/);
 });
 
-test('student mobile OTP uses the original safe same-origin next route', async () => {
-  const source = await read('assets/js/phone-auth.js');
+test('email sign-in uses the original safe same-origin next route', async () => {
+  const source = await read('assets/js/login-return-route.js');
   assert.match(source, /new URLSearchParams\(location\.search\)\.get\("next"\)/);
   assert.match(source, /url\.origin === location\.origin/);
   assert.match(source, /\/auth\/login\.html/);
-  assert.match(source, /location\.replace\(getRedirectUrl\(session\)\)/);
 
   const location = {
     origin: 'https://scholyn.in',
@@ -51,22 +50,22 @@ test('student mobile OTP uses the original safe same-origin next route', async (
     clearTimeout
   });
 
-  vm.runInContext(source, context, { filename: 'phone-auth.js' });
+  vm.runInContext(source, context, { filename: 'login-return-route.js' });
   assert.equal(
-    vm.runInContext('getRedirectUrl({ role: "student" })', context),
+    vm.runInContext('window.getRedirectUrl({ role: "student" })', context),
     'https://scholyn.in/assessment/index.html'
   );
 
   location.search = '?next=https%3A%2F%2Fevil.example%2Fsteal';
   assert.equal(
-    vm.runInContext('getRedirectUrl({ role: "student" })', context),
+    vm.runInContext('window.getRedirectUrl({ role: "student" })', context),
     '../student/dashboard.html',
     'external next destinations must be rejected'
   );
 
   location.search = '?next=%2Fauth%2Flogin.html';
   assert.equal(
-    vm.runInContext('getRedirectUrl({ role: "student" })', context),
+    vm.runInContext('window.getRedirectUrl({ role: "student" })', context),
     '../student/dashboard.html',
     'login must not redirect back into itself'
   );

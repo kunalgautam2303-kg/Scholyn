@@ -100,7 +100,7 @@ function requiredIntegrityRoute(session, pathname) {
 
   if (isAccountPage || isPreviewToolPath(path)) return "";
   if (profile.accountStatus === "deletion_requested") return rel("auth/account.html");
-  if (role === "student" && (profile.mobileVerified !== true || profile.accountStatus !== "active")) {
+  if (role === "student" && ((profile.emailVerified !== true && profile.mobileVerified !== true) || profile.accountStatus !== "active")) {
     return isOwnDashboard ? "" : rel("student/dashboard.html");
   }
   if (role === "counselor" && (profile.schoolLinkStatus !== "verified" || profile.accountStatus !== "active")) {

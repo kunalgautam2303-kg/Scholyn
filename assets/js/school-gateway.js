@@ -13,6 +13,7 @@
       tab.tabIndex = i === index ? 0 : -1;
       panels[i].hidden = i !== index;
     });
+    if (!panels[index].querySelector("[data-application] iframe")) panels[index].querySelector("[data-school-apply]")?.click();
     if (focus) tabs[index].focus();
   }
 
@@ -40,6 +41,47 @@
   root.querySelectorAll('.sk-diagram-role').forEach(node => {
     const index = tabs.findIndex(tab => tab.dataset.schoolRole === node.dataset.diagramRole);
     if (index >= 0) node.addEventListener('click', () => select(index, true));
+  });
+  const registrationPaths = new Set(['register-school.html','register-counselor.html','register-student.html']);
+  document.querySelectorAll('[data-school-apply]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = new URL(link.href);
+      const panel = link.closest('.sk-panel');
+      const slot = panel?.querySelector('[data-application]');
+      if (!slot || url.origin !== location.origin || !registrationPaths.has(url.pathname.split('/').pop())) return;
+      event.preventDefault();
+      panel.querySelectorAll('[data-school-apply]').forEach(a => a.removeAttribute('aria-current'));
+      link.setAttribute('aria-current','true');
+      if (slot.dataset.route === url.pathname) { if (event.isTrusted) slot.querySelector('iframe')?.focus(); return; }
+      const frame = document.createElement('iframe');
+      frame.title = link.textContent.trim() + ' application';
+      frame.src = url.href;
+      const standalone = document.createElement('a');
+      standalone.href = url.href;
+      standalone.textContent = 'Open the full application page';
+      slot.replaceChildren(frame, standalone);
+      slot.dataset.route = url.pathname;
+      slot.hidden = false;
+      frame.addEventListener('load', () => {
+        try {
+          const loaded = new URL(frame.contentWindow.location.href);
+          if (loaded.origin !== location.origin) return;
+          if (/(?:school|student|counselor)\/dashboard\.html$/.test(loaded.pathname)) {
+            location.assign(loaded.href);
+            return;
+          }
+          if (loaded.pathname !== url.pathname) return;
+          const doc = frame.contentDocument;
+          if (!doc || doc.getElementById('scholyn-embedded-style')) return;
+          const css = doc.createElement('style');
+          css.id = 'scholyn-embedded-style';
+          css.textContent = '.auth-page{min-height:0!important;padding:0!important;background:#fff!important}.auth-container{display:block!important;width:100%!important;max-width:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}.auth-left{width:100%!important;padding:16px!important}.auth-left .back-link,.auth-left .brand,.auth-right,.auth-footer{display:none!important}.auth-left input,.auth-left select{min-width:0}';
+          doc.head.append(css);
+        } catch { /* The full application link is always available. */ }
+      });
+      if (event.isTrusted) frame.focus();
+    });
   });
   select(0);
   tablist.hidden = false;

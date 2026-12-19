@@ -81,3 +81,17 @@
   .sk-tabs::before { transition: none; }
   .sk-packet { display: none; }
 }
+
+/* Public application cards share the approved school entry layout. */
+.sk-layout {grid-template-areas:"intro chooser" "stream chooser" "metrics chooser";grid-template-rows:auto auto 1fr}
+.sk-chooser {align-self:start}
+.sk-metrics {grid-area:metrics;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0;padding:0;list-style:none}
+.sk-metrics li {display:grid;gap:4px;padding:11px 4px;text-align:center;background:#fff;border:1px solid var(--sk-line);border-radius:14px;font-size:.76rem}
+.sk-metrics strong {font-size:1.15rem;color:var(--sk-ink)}
+.sk-entry-options {display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.sk-entry-options a {padding:10px 12px;border:1px solid #a7bce6;border-radius:10px;color:var(--sk-ink);font-weight:700;text-decoration:none}
+.sk-entry-options a:hover,.sk-entry-options a[aria-current="true"] {background:#eaf2ff;border-color:#2563eb;color:#1c4fbb}
+.sk-application {margin-top:14px}
+.sk-application iframe {display:block;width:100%;height:36rem;background:#fff;border:1px solid var(--sk-line);border-radius:13px}
+.sk-application a {display:inline-block;margin-top:9px}
+@media(max-width:780px){.sk-layout{grid-template-areas:"intro" "stream" "metrics" "chooser";grid-template-rows:auto}}

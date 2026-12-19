@@ -93,7 +93,7 @@ service cloud.firestore {
     function validRoleState(data) {
       return (
         data.role == 'student'
-        && data.accountStatus in ['pending_mobile_verification', 'active', 'deletion_requested']
+        && data.accountStatus in ['pending_mobile_verification', 'pending_email_verification', 'active', 'deletion_requested']
       ) || (
         data.role == 'school'
         && data.accountStatus in ['pending_approval', 'active', 'suspended', 'deletion_requested']
@@ -120,7 +120,7 @@ service cloud.firestore {
     function accountCanUsePrivateData(userId) {
       let user = get(/databases/$(database)/documents/users/$(userId)).data;
       return user.accountStatus == 'active'
-        && (user.role != 'student' || user.mobileVerified == true)
+        && (user.role != 'student' || studentIdentityVerified(user))
         && (
           (
             user.role == 'school'
@@ -309,7 +309,8 @@ service cloud.firestore {
           (
             data.role == 'student'
             && data.mobileVerified == false
-            && data.accountStatus == 'pending_mobile_verification'
+            && data.get('emailVerified', false) == false
+            && data.accountStatus in ['pending_mobile_verification', 'pending_email_verification']
             && data.schoolLinkStatus == 'pending_school_approval'
             && schoolSubscriptionUsable(data.schoolCode)
             && get(/databases/$(database)/documents/schoolCodes/$(data.schoolCode)).data.schoolUid == data.schoolUid
@@ -365,17 +366,20 @@ service cloud.firestore {
       ]);
     }
 
-    function validStudentPhoneActivation() {
+    function studentIdentityVerified(data) {
+      return data.get('emailVerified', false) == true || data.get('mobileVerified', false) == true;
+    }
+
+    function validStudentEmailActivation() {
       return resource.data.role == 'student'
-        && resource.data.mobileVerified != true
-        && request.resource.data.mobileVerified == true
+        && resource.data.accountStatus in ['pending_mobile_verification', 'pending_email_verification']
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == resource.data.email
+        && request.resource.data.emailVerified == true
         && request.resource.data.accountStatus == 'active'
         && request.resource.data.status == 'active'
-        && request.auth.token.phone_number is string
-        && request.resource.data.mobile == request.auth.token.phone_number
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'mobile', 'mobileVerified', 'mobileVerifiedAt', 'accountStatus',
-          'status', 'updatedAt'
+          'emailVerified', 'accountStatus', 'status', 'updatedAt'
         ]);
     }
 
@@ -394,7 +398,7 @@ service cloud.firestore {
         && validCoreProfile(request.resource.data)
         && validRoleState(request.resource.data)
         && (
-          (resource.data.role == 'student' && (safeStudentSelfUpdate() || validStudentPhoneActivation() || validDeletionRequestTransition()))
+          (resource.data.role == 'student' && (safeStudentSelfUpdate() || validStudentEmailActivation() || validDeletionRequestTransition()))
           || (resource.data.role == 'school' && (safeSchoolSelfUpdate() || validSchoolCodeAttachment() || validDeletionRequestTransition()))
           || (resource.data.role == 'counselor' && (safeCounselorSelfUpdate() || validDeletionRequestTransition()))
         );
@@ -415,6 +419,7 @@ service cloud.firestore {
       let actor = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
       return signedIn()
         && actor.role == 'school'
+        && resource.data.memberRole == 'student'
         && actor.accountStatus == 'active'
         && request.auth.uid == resource.data.schoolUid
         && membershipCoreUnchanged()
@@ -429,11 +434,12 @@ service cloud.firestore {
           )
           || (
             resource.data.status in ['pending_approval', 'verified', 'rejected', 'revoked']
+            && isAdmin()
             && request.resource.data.status == 'approved'
             && schoolSubscriptionUsable(resource.data.schoolCode)
             && (
               resource.data.memberRole != 'student'
-              || get(/databases/$(database)/documents/users/$(memberId)).data.mobileVerified == true
+              || studentIdentityVerified(get(/databases/$(database)/documents/users/$(memberId)).data)
             )
             && (
               (
@@ -590,6 +596,8 @@ service cloud.firestore {
     match /studentProfiles/{userId} {
       allow create: if owns(userId)
         && storedRole(userId) == 'student'
+        && request.resource.data.get('emailVerified', false) == get(/databases/$(database)/documents/users/$(userId)).data.get('emailVerified', false)
+        && request.resource.data.get('mobileVerified', false) == get(/databases/$(database)/documents/users/$(userId)).data.get('mobileVerified', false)
         && request.resource.data.uid == userId
         && request.resource.data.schoolCode == get(/databases/$(database)/documents/users/$(userId)).data.schoolCode
         && request.resource.data.schoolUid == get(/databases/$(database)/documents/users/$(userId)).data.schoolUid

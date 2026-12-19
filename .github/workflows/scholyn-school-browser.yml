@@ -7,6 +7,11 @@ on:
       - 'assets/css/school-gateway.css'
       - 'assets/js/school-gateway.js'
       - 'auth/**'
+      - 'assets/js/auth.js'
+      - 'dashboard/**'
+      - 'scripts/prepare-production-school-surface.mjs'
+      - 'firestore.rules'
+      - 'tools/qa/firebase-emulators.mjs'
       - '.github/workflows/scholyn-school-browser.yml'
 
 permissions:
@@ -61,6 +66,11 @@ jobs:
                   assert(await panel.getByRole('heading', {name:role+' Dashboard'}).isVisible());
                   assert.equal(await panel.locator('a[href="../auth/'+route+'"]').count() > 0, true);
                   assert((await page.request.get(base+'/auth/'+route)).ok());
+                  await panel.locator('a[data-school-apply][href="../auth/'+route+'"]').click();
+                  await panel.frameLocator('iframe').locator('#mobile').waitFor({state:'visible'});
+                  const node = page.locator('.sk-diagram-role rect').first();
+                  assert.notEqual(await node.evaluate(rect => getComputedStyle(rect).fill), 'rgb(0, 0, 0)');
+
                 }
                 await page.getByRole('tab', {name:'Student'}).press('Home');
                 await page.getByRole('tab', {name:'Counsellor'}).press('ArrowRight');
@@ -68,11 +78,26 @@ jobs:
                 await page.locator('.sk-diagram-role[data-diagram-role=student]').click();
                 assert(await page.getByRole('tab', {name:'Student'}).evaluate(node => node === document.activeElement));
                 assert.deepEqual(errors, []);
+                await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+                await page.goto(base + '/auth/login.html');
+                assert(await page.getByRole('heading', {name:'Sign in', exact:true}).isVisible());
+                assert(await page.getByLabel('Registered email').isVisible());
+                assert(await page.getByLabel('Password', {exact:true}).isVisible());
+                assert(await page.getByRole('link', {name:'Forgot password?'}).isVisible());
+                assert.equal(await page.locator('input[type=tel]').count(), 0);
+                await page.goto(base + '/auth/register-school.html');
+                assert(await page.locator('#mobile').isVisible());
+                assert.equal(await page.locator('#mobile').getAttribute('required'), '');
+                await page.goto(base + '/auth/login.html');
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Login horizontal overflow at ' + width);
                 await page.close();
                 console.log(width + 'px: layout, brand, real routes, keyboard and reduced motion verified');
               }
               const noDemo = await browser.newPage();
               assert.equal((await noDemo.request.get(base+'/school-dashboard/')).status(),404);
+              assert((await noDemo.request.get(base+'/admin-school-demo/')).ok());
+              const launcher = await noDemo.request.get(base+'/dashboard/school-demo.html');
+              assert((await launcher.text()).includes('data-auth-gate="protected"'));
               await noDemo.close();
               const fallback = await browser.newPage({javaScriptEnabled:false});
               await fallback.goto(base+'/schools/');
@@ -85,3 +110,18 @@ jobs:
           verify().catch(error => { console.error(error); process.exitCode = 1; });
           JS
           node "$qa/verify.cjs"
+  firebase-email:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify student email activation using disposable local accounts
+        run: >-
+          npx --yes firebase-tools@13.35.1 emulators:exec
+          --project demo-scholyn --config firebase.emulators.json
+          --only auth,firestore "node tools/qa/firebase-emulators.mjs"
