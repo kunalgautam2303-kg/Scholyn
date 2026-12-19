@@ -71,7 +71,7 @@ await read("pending school is not available for student enrolment",pendingPath,o
 
 const code = "TEST"+sid.slice(0,8);
 const fields = {...strings({uid:sid,email:student.email,displayName:"Demo learner",role:"student",
-  schoolCode:code,schoolUid:uid,associatedSchoolName:"Demo school",accountStatus:"pending_mobile_verification",
+  schoolCode:code,schoolUid:uid,associatedSchoolName:"Demo school",accountStatus:"pending_email_verification",
   schoolLinkStatus:"pending_school_approval"}),mobileVerified:{booleanValue:false}};
 await patch("unknown school rejected","users/"+sid,fields,other,403);
 // Seed only the school-code fixture with the local emulator's administrative token.
@@ -86,4 +86,21 @@ const saved=await read("restore saved career after sign-in","users/"+sid,session
 assert.equal(saved.fields.savedCareers.arrayValue.values[0].stringValue,"economist");
 await patch("unapproved account cannot write private dashboard","dashboardStores/"+sid,strings({ownerUid:sid}),other,403);
 await read("unlinked school cannot view student profile","studentProfiles/"+sid,token,403);
+const activated = {
+  ...saved.fields,
+  ...strings({accountStatus:"active",status:"active"}),
+  emailVerified:{booleanValue:true}
+};
+await patch("email verification cannot be self-declared", "users/"+sid, activated, session.idToken, 403);
+await account("sendOobCode", {requestType:"VERIFY_EMAIL",idToken:session.idToken});
+const codes = await request("read emulator email verification message",
+  "http://127.0.0.1:9099/emulator/v1/projects/demo-scholyn/oobCodes",200,"GET");
+const verification = codes.oobCodes.find(record=>record.email===student.email);
+assert.ok(verification?.oobCode);
+await account("update",{oobCode:verification.oobCode});
+const verified = await account("signInWithPassword",student);
+await patch("verified email can activate same student UID","users/"+sid,activated,verified.idToken);
+await patch("verified email also activates private profile","studentProfiles/"+sid,activated,verified.idToken);
+await patch("email verification alone cannot grant school data access",
+  "dashboardStores/"+sid,strings({ownerUid:sid}),verified.idToken,403);
 console.log(checks+" Firebase Auth and Firestore emulator checks passed");

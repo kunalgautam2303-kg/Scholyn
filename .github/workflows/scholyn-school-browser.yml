@@ -10,6 +10,7 @@ on:
       - 'assets/js/auth.js'
       - 'dashboard/school-approvals.html'
       - 'firestore.rules'
+      - 'tools/qa/firebase-emulators.mjs'
       - '.github/workflows/scholyn-school-browser.yml'
 
 permissions:
@@ -100,3 +101,18 @@ jobs:
           verify().catch(error => { console.error(error); process.exitCode = 1; });
           JS
           node "$qa/verify.cjs"
+  firebase-email:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify student email activation using disposable local accounts
+        run: >-
+          npx --yes firebase-tools@13.35.1 emulators:exec
+          --project demo-scholyn --config firebase.emulators.json
+          --only auth,firestore "node tools/qa/firebase-emulators.mjs"
