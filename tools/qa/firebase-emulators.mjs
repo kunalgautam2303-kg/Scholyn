@@ -116,4 +116,30 @@ assert.equal(activeProfile.fields.emailVerified.booleanValue,true);
 assert.equal(activeProfile.fields.savedCareers,undefined);
 await patch("email verification alone cannot grant school data access",
   "dashboardStores/"+sid,strings({ownerUid:sid}),verified.idToken,403);
+const guideAccount = await account("signUp", user());
+const guidePath = "careerGuideProfiles/" + guideAccount.localId;
+const guideValues = strings({name:"Demo Learner",classLevel:"10",mobile:"+916000000000"});
+const commitGuide = (label,path,fields,token,expected=200) => request(label,
+  db.slice(0, -1) + ":commit", expected, "POST", {writes:[{
+    update:{name:"projects/"+project+"/databases/(default)/documents/"+path,fields},
+    updateTransforms:[{fieldPath:"createdAt",setToServerValue:"REQUEST_TIME"}]
+  }]},token);
+await commitGuide("guide rejects another uid", "careerGuideProfiles/"+sid,guideValues,guideAccount.idToken,403);
+await commitGuide("guide rejects malformed mobile",guidePath,{...guideValues,...strings({mobile:"6000000000"})},guideAccount.idToken,403);
+await commitGuide("guide rejects wrong class",guidePath,{...guideValues,...strings({classLevel:"8"})},guideAccount.idToken,403);
+await commitGuide("guide rejects duplicate email",guidePath,{...guideValues,...strings({email:"demo@example.invalid"})},guideAccount.idToken,403);
+await patch("guide rejects client timestamp",guidePath,{...guideValues,createdAt:{timestampValue:"2020-01-01T00:00:00Z"}},guideAccount.idToken,403);
+await commitGuide("standalone guide owner registration",guidePath,guideValues,guideAccount.idToken);
+const ownGuide = await read("guide owner reads own profile",guidePath,guideAccount.idToken);
+assert.equal(ownGuide.fields.classLevel.stringValue,"10");
+assert.ok(ownGuide.fields.createdAt.timestampValue);
+await read("guide rejects signed-out read",guidePath,null,403);
+await read("guide rejects other reader",guidePath,other,403);
+await read("guide rejects profile listing","careerGuideProfiles",guideAccount.idToken,403);
+await commitGuide("guide rejects profile updates",guidePath,guideValues,guideAccount.idToken,403);
+await read("independent registration does not create a school user","users/"+guideAccount.localId,guideAccount.idToken,404);
+await read("independent account cannot access another student profile","studentProfiles/"+sid,guideAccount.idToken,403);
+await request("guide rejects other deleter",db+guidePath,403,"DELETE",null,other);
+await request("guide owner deletes own profile",db+guidePath,200,"DELETE",null,guideAccount.idToken);
+await read("guide owner confirms deletion",guidePath,guideAccount.idToken,404);
 console.log(checks+" Firebase Auth and Firestore emulator checks passed");

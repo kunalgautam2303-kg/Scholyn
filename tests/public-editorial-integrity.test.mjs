@@ -86,7 +86,7 @@ test('all eight journey scenes and their destinations survive without scripting'
   assert.match(story, /class="hm-slide" id="discover"/);
   const destinations = {
     discover: './discover/?type=Career',
-    streams: 'careers/guide.html?guide=choose-after-class-10',
+    streams: 'careers/stream-guide.html',
     entrance: './discover/?type=Exam',
     programme: './discover/?type=Course',
     college: './universities/',

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Career Guidance Account | Scholyn</title>
+  <meta name="description" content="Create an individual Scholyn career-guidance account. No school code needed.">
+  <link rel="stylesheet" href="../assets/css/student-guide-utilities.css">
+  <link rel="stylesheet" href="../assets/css/student-guide-signin.css">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../assets/images/logo.png">
+</head>
+<body class="guide-login-page guide-signup-page">
+
+  <main class="guide-login-shell">
+    <section class="guide-login-main" aria-labelledby="guide-login-title">
+      <header class="guide-login-header">
+        <a href="../" class="guide-login-brand">
+          <img src="../assets/images/logo.png" alt="" width="36" height="36">
+          <span>Scholyn</span>
+        </a>
+        <a href="../" class="guide-login-home">← Back to home</a>
+      </header>
+
+      <div class="guide-login-card">
+        <span class="guide-login-kicker">Student Career Guidance</span>
+        <h1 id="guide-login-title">Create your account</h1>
+        <p class="guide-login-intro">No school code needed.</p>
+        <p id="loginSessionStatus" class="guide-login-session" hidden aria-live="polite"></p>
+        <form id="guideSignupForm" data-student-guide-form method="post">
+          <p class="guide-login-message" id="guideAuthMessage" role="status" aria-live="polite" hidden></p>
+          <div class="guide-login-fields">
+            <div class="guide-login-field">
+              <label for="guideStudentName">Student name</label>
+              <input id="guideStudentName" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
+            </div>
+            <div class="guide-login-field">
+              <label for="guideStudentClass">Class</label>
+              <select id="guideStudentClass" required>
+                <option value="" disabled selected>Select class</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </div>
+            <div class="guide-login-field">
+              <label for="guideStudentPhone">Phone number</label>
+              <input id="guideStudentPhone" type="tel" autocomplete="tel" maxlength="14" pattern="(?:\+91 ?)?[6-9][0-9]{9}" placeholder="10 digits" title="Enter a 10-digit Indian mobile number, with or without +91." aria-describedby="guide-phone-note" required>
+              <small id="guide-phone-note">No SMS.</small>
+            </div>
+            <div class="guide-login-field">
+              <label for="email">Email ID</label>
+              <input id="email" type="email" autocomplete="username" required>
+            </div>
+            <div class="guide-login-field guide-login-password">
+              <div class="guide-login-field-heading">
+                <label for="password">Create a password</label>
+              </div>
+              <input id="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="guide-password-note" required>
+              <small id="guide-password-note">8 characters minimum.</small>
+            </div>
+          </div>
+          <button type="submit" class="guide-login-submit">Create account</button>
+        </form>
+        <p class="guide-login-register">Already registered? <a href="student-guide-login.html">Sign in</a>.</p>
+        <p class="login-shell-note guide-login-note">Verify by email. <a href="../schools/">Joining a school?</a></p>
+        <noscript><p>Turn on JavaScript to create your account securely.</p></noscript>
+      </div>
+
+      <footer class="guide-login-footer">© 2026 Scholyn</footer>
+    </section>
+
+    <section class="student-guide-decoration guide-login-art blueprint-light" aria-label="Your career blueprint">
+
+      <!-- TOP ANIMATION: Orbiting Compass + Floating Exam Pills -->
+      <div class="guide-login-compass text-center space-y-6">
+        <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full anim-spin-slow opacity-85" aria-hidden="true">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="6 8"/>
+          </svg>
+          <div class="absolute inset-4 rounded-full bg-white shadow-lg border border-blue-100 flex items-center justify-center anim-float">
+            <svg viewBox="0 0 120 120" class="w-24 h-24" role="img" aria-label="Scholyn animated career compass">
+              <g class="anim-needle">
+                <polygon points="60,16 70,60 60,53 50,60" fill="#1D4ED8"/>
+                <polygon points="60,104 70,60 60,67 50,60" fill="#CBD5E1"/>
+              </g>
+              <circle cx="60" cy="60" r="7.5" fill="#0F2147"/>
+              <circle cx="60" cy="60" r="3" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span class="absolute -top-2 -right-5 px-3 py-1 rounded-full bg-white text-scholyn-royal border border-blue-100 shadow-md text-xs font-bold anim-float">CUET</span>
+          <span class="absolute bottom-2 -left-8 px-3 py-1 rounded-full bg-white text-scholyn-ink border border-blue-100 shadow-md text-xs font-bold anim-float-alt">JEE / NEET</span>
+          <span class="absolute -bottom-3 -right-2 px-3 py-1 rounded-full bg-scholyn-navy text-white shadow-md text-xs font-bold anim-float">CLAT · IPM</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-4xl font-bold text-scholyn-ink leading-tight">
+            Find your direction with <span class="font-serif italic text-scholyn-royal font-semibold">clarity.</span>
+          </h2>
+          <p class="text-sm text-scholyn-muted max-w-md mx-auto leading-relaxed">
+            Streams, Indian entrance exams, and verified college routes mapped step by step—built for students and parents.
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTTOM ANIMATION: Self-Drawing Blueprint Career Path -->
+      <div class="guide-login-blueprint bg-white/92 rounded-[22px] border border-scholyn-border p-5 sm:p-6 shadow-sm max-w-xl w-full mx-auto">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-scholyn-royal">Your Career Blueprint</span>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">Guided Step-by-Step</span>
+        </div>
+
+        <svg viewBox="0 0 380 102" class="w-full" role="img" aria-label="Animated path from Class 10 to Stream, Exam, and College">
+          <path d="M26,68 C95,12 162,88 238,36 C282,6 322,48 354,28" fill="none" stroke="rgba(29,78,216,0.15)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M26,68 C95,12 162,88 238,36 C282,6 322,48 354,28" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round" class="anim-draw"/>
+          <circle cx="26" cy="68" r="6.5" fill="#0F2147"/>
+          <circle cx="136" cy="52" r="6.5" fill="#1D4ED8"/>
+          <circle cx="238" cy="36" r="6.5" fill="#1D4ED8"/>
+          <circle cx="354" cy="28" r="7.5" fill="#10B981"/>
+          <g fill="#10244A" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+            <text x="6" y="92">Class 10</text>
+            <text x="116" y="76">Stream</text>
+            <text x="220" y="60">Exam</text>
+            <text x="318" y="53">College</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../assets/js/firebase-config.js"></script>
+  <script src="../assets/js/preview-login.js"></script>
+  <script type="module" src="../assets/js/auth-persistence.js"></script>
+  <script type="module" src="../assets/js/firebase-service.js"></script>
+  <script src="../assets/js/student-guide-account.js"></script>
+</body>
+</html>
