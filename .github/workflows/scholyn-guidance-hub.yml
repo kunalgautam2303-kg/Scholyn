@@ -1,0 +1,53 @@
+name: Scholyn Career Guidance hub
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'career-guidance/index.html'
+      - 'assets/css/guidance-kit*.css'
+      - 'assets/js/guidance-kit*.js'
+      - 'tools/build/guidance-kit-tailwind.*'
+      - 'tools/qa/career-guidance-hub.mjs'
+      - '.github/workflows/scholyn-guidance-hub.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify scripts and build the disconnected preview
+        run: |
+          node --check assets/js/guidance-kit.js
+          node --check assets/js/guidance-kit-data.js
+          node --test tests/development-preview.test.mjs
+          node tools/build/build-github-pages-preview.mjs
+          ln -s artifacts/github-pages Scholyn
+      - name: Install test-only tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1 tailwindcss@3.4.17
+          npx playwright install --with-deps chromium
+      - name: Check that committed CSS matches source
+        run: |
+          npx tailwindcss -c tools/build/guidance-kit-tailwind.cjs -i tools/build/guidance-kit-tailwind.css -o /tmp/guidance-kit.css --minify
+          diff -u assets/css/guidance-kit-utilities.css /tmp/guidance-kit.css
+      - name: Test stage links, comparisons, plan, FAQ and student sign-in link
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/guidance.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/Scholyn/career-guidance/; then break; fi
+            sleep 1
+          done
+          node tools/qa/career-guidance-hub.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: career-guidance-hub-screenshots
+          path: artifacts/guidance-hub-qa/
+          if-no-files-found: ignore

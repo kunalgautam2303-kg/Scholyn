@@ -1,70 +1,345 @@
-<!doctype html>
-<html lang="en-IN">
+<!DOCTYPE html>
+<html lang="en-IN" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Career Guidance for Students | Scholyn</title>
-  <meta name="description" content="Choose your education stage, discover your interests, compare subjects and costs, and get answers to common student questions.">
-  <meta name="robots" content="index,follow">
+  <meta name="description" content="Compare education options, check common myths and build a Family Brief for Class 9–10, Class 11–12, after Class 12 or college." />
   <link rel="canonical" href="https://scholyn.in/career-guidance/">
   <link rel="icon" href="../assets/images/logo.png">
-  <link rel="stylesheet" href="../assets/css/scholyn-luxe.css?v=cb6ecc40376d">
-  <link rel="stylesheet" href="../assets/css/career-guidance.css?v=db7330b7477f">
-  <script src="../assets/js/firebase-config.js?v=007613517265"></script>
-  <script defer src="../assets/js/home-session-ui.js?v=8cd6cec6b2b9"></script>
-  <script defer src="../assets/js/career-guidance.js?v=debf8051661a"></script>
+  <link rel="stylesheet" href="../assets/css/guidance-kit-utilities.css">
+  <link rel="stylesheet" href="../assets/css/guidance-kit.css">
+  <script defer src="../assets/js/guidance-kit-data.js"></script>
+  <script defer src="../assets/js/guidance-kit.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to guidance</a>
-<header>
-  <nav class="wrap" aria-label="Main">
-    <a class="brand" href="../"><img src="../assets/images/logo.png" width="40" height="40" alt="">Scholyn</a>
-    <a class="back" href="../#questions"><span aria-hidden="true">←</span> Back to home</a>
-  </nav>
-</header>
-<main class="wrap" id="main">
-  <div class="intro">
-    <div class="copy">
-      <span class="eyebrow">Career guidance</span>
-      <h1>Make your next decision with confidence.</h1>
-      <p>Find a starting point that fits your education journey.</p>
-      <div id="stage-picker" hidden>
-        <label for="student-stage">Where are you in your journey?</label>
-        <select id="student-stage">
-          <option value="">Choose your stage</option>
-          <option value="secondary">Class 9–10</option>
-          <option value="senior">Class 11–12</option>
-          <option value="graduate">After Class 12</option>
-          <option value="college">College student</option>
-        </select>
-        <div id="stage-advice" role="status" aria-live="polite"></div>
+<body class="guidance-kit min-h-screen flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-scholyn-navy focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-medium">
+    Skip to guidance
+  </a>
+
+  <!-- Student-Focused Editorial Header -->
+  <header class="sticky top-0 z-40 bg-scholyn-bg/92 backdrop-blur-md border-b border-scholyn-border/80">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4" aria-label="Primary">
+      <a href="../" class="flex items-center gap-2.5 group shrink-0">
+        <img src="../assets/images/logo.png" alt="" width="32" height="32">
+        <span class="font-serif font-semibold text-xl tracking-tight text-scholyn-ink">Scholyn</span>
+      </a>
+
+      <div class="guidance-header-actions flex items-center gap-4 sm:gap-7">
+        <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-scholyn-ink">
+          <a href="../discover/?type=Career" class="hover:text-scholyn-royal transition-colors">Explore</a>
+          <a href="../pathways/" class="hover:text-scholyn-royal transition-colors">Plan</a>
+        </div>
+
+        <button id="open-saved-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-scholyn-border text-scholyn-ink hover:border-scholyn-royal hover:text-scholyn-royal transition-colors">
+          <svg class="w-4 h-4 text-scholyn-royal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>My Plan</span>
+          <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full text-[11px] font-bold bg-scholyn-soft text-scholyn-royal">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-lg text-scholyn-ink hover:bg-white border border-transparent hover:border-scholyn-border" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-scholyn-border bg-white px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="#decision-helper" class="block py-1.5 text-scholyn-ink hover:text-scholyn-royal mobile-nav-link">01 Decision Helper</a>
+      <a href="#compare-options" class="block py-1.5 text-scholyn-ink hover:text-scholyn-royal mobile-nav-link">02 Compare Options</a>
+      <a href="#clarity" class="block py-1.5 text-scholyn-ink hover:text-scholyn-royal mobile-nav-link">03 Myths vs Facts</a>
+      <a href="#faq" class="block py-1.5 text-scholyn-ink hover:text-scholyn-royal mobile-nav-link">04 Student Q&amp;A</a>
+      <div class="pt-2 border-t border-scholyn-border flex gap-4 text-xs text-scholyn-muted">
+        <a href="../discover/?type=Career">Explore ↗</a>
+        <a href="../pathways/">Plan ↗</a>
       </div>
     </div>
-    <img class="compass" src="../assets/images/guidance-compass.svg" width="210" height="220" alt="">
+  </header>
+
+  <noscript><p class="guidance-noscript">Turn on JavaScript for the interactive guide. You can still browse <a href="../pathways/">subject pathways</a>, the <a href="../discover/?type=Career">career library</a> or the <a href="../faq/">student FAQ</a>.</p></noscript>
+  <main id="main" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-14 space-y-10">
+
+    <!-- Editorial hero, student guide and jump bar -->
+    <section class="space-y-7">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left: Headline + 4 Stage Tabs -->
+        <div class="lg:col-span-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-scholyn-royal">
+              CAREER GUIDANCE · NO SIGN-IN
+            </p>
+
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-scholyn-ink leading-[1.08]">
+              Make your next decision with <span class="font-serif italic font-semibold text-scholyn-royal">confidence.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-scholyn-muted max-w-2xl leading-relaxed">
+              Choose your stage to compare options, check common myths, and build a plan to discuss at home.
+            </p>
+          </div>
+
+          <!-- 4 Stage Tabs -->
+          <div class="pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="Education stages">
+            <button type="button" data-stage="secondary" aria-pressed="true" class="stage-pill text-left p-3.5 rounded-2xl bg-white border border-scholyn-border hover:border-scholyn-royal cursor-pointer">
+              <div class="text-sm font-bold">Class 9–10</div>
+              <div class="stage-sub text-xs text-scholyn-muted mt-0.5">Streams &amp; subjects</div>
+            </button>
+            <button type="button" data-stage="senior" aria-pressed="false" class="stage-pill text-left p-3.5 rounded-2xl bg-white border border-scholyn-border hover:border-scholyn-royal cursor-pointer">
+              <div class="text-sm font-bold">Class 11–12</div>
+              <div class="stage-sub text-xs text-scholyn-muted mt-0.5">Exams &amp; careers</div>
+            </button>
+            <button type="button" data-stage="graduate" aria-pressed="false" class="stage-pill text-left p-3.5 rounded-2xl bg-white border border-scholyn-border hover:border-scholyn-royal cursor-pointer">
+              <div class="text-sm font-bold">After Class 12</div>
+              <div class="stage-sub text-xs text-scholyn-muted mt-0.5">Colleges &amp; seats</div>
+            </button>
+            <button type="button" data-stage="college" aria-pressed="false" class="stage-pill text-left p-3.5 rounded-2xl bg-white border border-scholyn-border hover:border-scholyn-royal cursor-pointer">
+              <div class="text-sm font-bold">College Student</div>
+              <div class="stage-sub text-xs text-scholyn-muted mt-0.5">Jobs, skills &amp; PG</div>
+            </button>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 flex">
+          <div class="w-full rounded-[24px] bg-white border border-scholyn-border shadow-card p-6 flex flex-col justify-between gap-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-scholyn-royal">Scholyn Student Guide</span>
+            <h2 class="text-lg font-bold text-scholyn-ink">Want the full Class 10 stream guide?</h2>
+            <p class="text-sm text-scholyn-muted leading-relaxed">Sign in with your Scholyn student account. No school code is needed to create one.</p>
+            <a class="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl bg-scholyn-royal hover:bg-scholyn-royalDark text-white text-sm font-semibold" href="../careers/stream-guide.html">Open the Class 10 guide →</a>
+            <a class="text-sm font-semibold text-scholyn-royal underline" href="../counselor-library/">Explore counsellor resources</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Numbered Section Jump Bar -->
+      <div id="section-jump-bar" class="flex flex-wrap items-center gap-x-7 gap-y-2 pt-2 border-t border-scholyn-border/80 text-sm font-semibold text-scholyn-ink">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 01 / 04 · 5-FACTOR PROFESSIONAL COUNSELLOR DECISION HELPER -->
+    <section id="decision-helper" aria-live="polite" class="scroll-mt-20">
+      <div class="bg-white rounded-[26px] border border-scholyn-border shadow-card p-6 sm:p-9 space-y-7 fade-in">
+        <!-- Card Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-scholyn-border/80">
+          <div class="space-y-2 max-w-2xl">
+            <p id="sec1-eyebrow" class="text-xs font-bold uppercase tracking-[0.1em] text-scholyn-royal">01 / 04 · CLASS 9–10 COUNSELLOR SESSION</p>
+            <h2 id="sec1-heading" class="text-2xl sm:text-3xl font-bold text-scholyn-ink leading-tight">
+              Find your best Class 11 stream &amp; subjects
+            </h2>
+            <p id="sec1-subcopy" class="text-sm sm:text-base text-scholyn-muted leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-scholyn-bg border border-scholyn-border">
+              <span id="quiz-progress-label" class="text-xs font-bold text-scholyn-ink">0 of 5 answered</span>
+              <div class="w-20 h-1.5 bg-blue-100 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-scholyn-royal rounded-full transition-all duration-300" style="width: 10%;"></div>
+              </div>
+            </div>
+            <button id="quiz-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-scholyn-border text-xs font-semibold text-scholyn-muted hover:text-scholyn-ink hover:bg-scholyn-bg transition-colors">
+              Reset
+            </button>
+            <a id="sec1-primary-cta" href="../pathways/#subjects" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-scholyn-royal hover:bg-scholyn-royalDark text-white text-xs sm:text-sm font-semibold transition-colors">
+              Check Subject Pathways →
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive decision workspace -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <div id="quiz-questions-container" class="space-y-6"></div>
+            <div id="stage-guardrails-box" class="rounded-2xl bg-scholyn-bg/80 border border-scholyn-border p-4 sm:p-5 space-y-4"></div>
+          </div>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div id="quiz-result-panel" class="rounded-2xl bg-scholyn-bg border border-scholyn-border p-5 sm:p-6 flex flex-col justify-between"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / 04 · UPGRADED INTERACTIVE COMPARISON MATRIX (ALL 4 STAGES) -->
+    <section id="compare-options" class="scroll-mt-20">
+      <div class="bg-white rounded-[26px] border border-scholyn-border shadow-card p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-scholyn-border/80">
+          <div>
+            <p id="compare-eyebrow" class="text-xs font-bold uppercase tracking-[0.1em] text-scholyn-royal">02 / 04 · COMPARE STREAMS</p>
+            <h2 id="compare-heading" class="text-2xl sm:text-3xl font-bold text-scholyn-ink mt-1">Compare the 4 Indian Class 11 streams</h2>
+            <p id="compare-subcopy" class="text-sm text-scholyn-muted mt-1">Select any 2 cards to compare head-to-head, or switch to Full Matrix view.</p>
+          </div>
+
+          <!-- View Switcher: Cards vs Full Matrix + H2H status pill -->
+          <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+            <span id="cmp-h2h-status" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-scholyn-bg border border-scholyn-border text-scholyn-muted">Pick 2 to compare</span>
+            <div class="inline-flex rounded-xl bg-scholyn-bg border border-scholyn-border p-1 text-xs font-semibold" role="group" aria-label="Comparison view mode">
+            <button id="cmp-view-cards" type="button" class="px-3.5 py-1.5 rounded-lg bg-scholyn-navy text-white transition-colors">Cards &amp; Head-to-Head</button>
+            <button id="cmp-view-matrix" type="button" class="px-3.5 py-1.5 rounded-lg text-scholyn-muted hover:text-scholyn-ink transition-colors">Full Matrix Table</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Head-to-Head Live Verdict Strip (shows when 2 items selected) -->
+        <div id="compare-h2h-panel" class="hidden rounded-2xl bg-gradient-to-r from-[#EFF6FF] to-[#F3F7FC] border border-blue-200 p-5 space-y-4 fade-in">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Cards Grid View -->
+        <div id="compare-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Full Structured Matrix Table View -->
+        <div id="compare-matrix-wrap" tabindex="0" role="region" aria-label="Full comparison matrix" class="hidden overflow-x-auto rounded-2xl border border-scholyn-border fade-in">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / 04 · MYTHS VS REALITY -->
+    <section id="clarity" class="scroll-mt-20">
+      <div class="bg-white rounded-[26px] border border-scholyn-border shadow-card p-6 sm:p-9 space-y-6">
+        <div>
+          <p id="myths-eyebrow" class="text-xs font-bold uppercase tracking-[0.1em] text-scholyn-royal">03 / 04 · REALITY CHECK</p>
+          <h2 id="myths-heading" class="text-2xl sm:text-3xl font-bold text-scholyn-ink mt-1">Common myths at this stage, cleared</h2>
+        </div>
+
+        <div id="myths-grid" class="grid md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 04 / 04 · COMPLETE STAGE STUDENT & PARENT Q&A -->
+    <section id="faq" class="scroll-mt-20">
+      <div class="bg-white rounded-[26px] border border-scholyn-border shadow-card p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p id="faq-eyebrow" class="text-xs font-bold uppercase tracking-[0.1em] text-scholyn-royal">04 / 04 · STUDENT &amp; PARENT Q&amp;A</p>
+            <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-scholyn-ink mt-1">Every question you’d ask a counsellor</h2>
+          </div>
+          <input id="faq-search" type="search" placeholder="Search questions in this stage..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-scholyn-bg border border-scholyn-border text-sm text-scholyn-ink placeholder:text-scholyn-muted/70 focus:outline-none focus:bg-white focus:border-scholyn-royal" aria-label="Search stage questions" />
+        </div>
+
+        <div id="faq-list" class="space-y-2.5"></div>
+
+        <div id="faq-next-strip" class="pt-5 mt-2 border-t border-scholyn-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scholyn Footer -->
+  <footer class="mt-auto bg-scholyn-navy text-blue-100 border-t border-blue-900/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-9">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-7 border-b border-white/10">
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-scholyn-royal flex items-center justify-center text-white font-bold text-xs">S</span>
+            <span class="font-serif font-semibold text-lg text-white">Scholyn</span>
+          </div>
+          <p class="text-xs text-blue-200/80 leading-relaxed">
+            Stage-specific Indian career guidance for Class 9–12 students, college undergraduates, parents, and school counsellors.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-2.5">Switch Stage</h3>
+          <ul class="space-y-1.5 text-sm text-blue-200/85">
+            <li><button type="button" data-footer-stage="secondary" class="footer-stage-btn hover:text-white transition-colors">Class 9–10 Guidance</button></li>
+            <li><button type="button" data-footer-stage="senior" class="footer-stage-btn hover:text-white transition-colors">Class 11–12 Guidance</button></li>
+            <li><button type="button" data-footer-stage="graduate" class="footer-stage-btn hover:text-white transition-colors">After Class 12 Guidance</button></li>
+            <li><button type="button" data-footer-stage="college" class="footer-stage-btn hover:text-white transition-colors">College Student Guidance</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-2.5">Scholyn Tools</h3>
+          <ul class="space-y-1.5 text-sm text-blue-200/85">
+            <li><a href="../pathways/#subjects" class="hover:text-white transition-colors">Subject Pathways</a></li>
+            <li><a href="../discover/?type=Career" class="hover:text-white transition-colors">Careers Library</a></li>
+            <li><a href="../discover/?type=Course" class="hover:text-white transition-colors">Courses Library</a></li>
+            <li><a href="../faq/" class="hover:text-white transition-colors">Full Student FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-2.5">Counsellor resources</h3>
+          <p class="text-xs text-blue-200/80 mb-3">Find guides for conversations with students and families.</p>
+          <a href="../counselor-library/" class="text-sm font-semibold text-blue-100 underline">Explore counsellor resources</a>
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>© 2026 Scholyn.in · Built for Indian students, parents &amp; school counsellors.</p>
+        <p>No sign-in needed · Always verify final fees &amp; eligibility on official university websites.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Continue on Scholyn Assessment Dialog -->
+  <dialog id="preview-info" class="rounded-[24px] p-0 border border-scholyn-border shadow-2xl max-w-md w-[calc(100%-2rem)] bg-white text-scholyn-ink">
+    <div class="p-6 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-scholyn-royal">Scholyn Account</span>
+          <h2 class="text-xl font-bold text-scholyn-ink mt-1">Continue on Scholyn</h2>
+        </div>
+        <button id="close-assessment-x" type="button" aria-label="Close dialog" class="p-1.5 rounded-lg text-scholyn-muted hover:bg-scholyn-bg hover:text-scholyn-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-sm text-scholyn-muted leading-relaxed">
+        The full career assessment has its own sign-in and account access requirements.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <a href="../assessment/" class="flex-1 inline-flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-xl bg-scholyn-royal hover:bg-scholyn-royalDark text-white text-sm font-semibold transition-colors">
+          Open the assessment <span aria-hidden="true">↗</span>
+        </a>
+        <button id="cancel-assessment-btn" type="button" class="px-4 py-2.5 rounded-xl border border-scholyn-border text-sm font-semibold text-scholyn-ink hover:bg-scholyn-bg transition-colors">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Saved Plan Dialog -->
+  <dialog aria-labelledby="guidance-plan-title" id="saved-plan-dialog" class="rounded-[24px] p-0 border border-scholyn-border shadow-2xl max-w-lg w-[calc(100%-2rem)] bg-white text-scholyn-ink">
+    <div class="p-6 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-scholyn-royal">Personal Family Brief</span>
+          <h2 id="guidance-plan-title" class="text-xl font-bold text-scholyn-ink mt-1">My Saved Guidance Plan</h2>
+          <p class="text-xs text-scholyn-muted">Saved only in this tab. Copy the Family Brief to keep it.</p>
+        </div>
+        <button id="close-saved-x" type="button" aria-label="Close saved plan" class="p-1.5 rounded-lg text-scholyn-muted hover:bg-scholyn-bg hover:text-scholyn-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="saved-plan-body" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+      <div class="pt-3 border-t border-scholyn-border flex items-center justify-between gap-2">
+        <button id="clear-saved-btn" type="button" class="text-xs font-semibold text-red-600 hover:text-red-700">Clear all</button>
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button id="print-plan-btn" type="button" class="px-3 py-2 rounded-xl border border-scholyn-border text-scholyn-ink text-xs font-semibold hover:bg-scholyn-bg transition-colors">
+            Print
+          </button>
+          <button id="copy-plan-btn" type="button" class="px-3 py-2 rounded-xl bg-scholyn-soft text-scholyn-royal text-xs font-semibold hover:bg-blue-200/70 transition-colors">
+            Copy Family Brief
+          </button>
+          <button id="close-saved-btn" type="button" class="px-3.5 py-2 rounded-xl bg-scholyn-navy text-white text-xs font-semibold hover:bg-scholyn-ink transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-scholyn-navy text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Saved to My Plan</span>
   </div>
-  <nav class="resource-list" aria-label="Guidance resources">
-    <a class="resource-item" href="../assessment/index.html">
-      <svg class="resource-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
-      <div><h2>Not sure where to start?</h2><p>Discover your interests with a career assessment.</p></div>
-      <span class="resource-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="resource-item" href="../pathways/">
-      <svg class="resource-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
-      <div><h2>Career Planning Tools</h2><p>Check subjects, compare costs and save your plan.</p></div>
-      <span class="resource-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="resource-item" href="../faq/">
-      <svg class="resource-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l1.7-4A8 8 0 1 1 20 11Z"/><path d="M10 8a2 2 0 1 1 3 1.7c-1 .6-1 1.2-1 2.3m0 3h.01"/></svg>
-      <div><h2>Student FAQ Hub</h2><p>Get answers about courses, exams and applications.</p></div>
-      <span class="resource-arrow" aria-hidden="true">→</span>
-    </a>
-  </nav>
-</main>
-<dialog id="preview-info" aria-labelledby="preview-title">
-  <h2 id="preview-title">Continue on Scholyn</h2>
-  <p>Account features are available on scholyn.in. Continue there to sign in securely.</p>
-  <a class="hm-pill gold" target="_blank" rel="noopener noreferrer">Continue to scholyn.in ↗</a>
-  <form method="dialog"><button>Cancel</button></form>
-</dialog>
+
 </body>
 </html>
