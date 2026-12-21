@@ -166,3 +166,9 @@
   .guide-login-shell { grid-template-columns: minmax(31rem, 1fr) minmax(0, .96fr); }
   .guide-login-art { border-top: 0; border-left: 1px solid #cbdcf5; }
 }
+
+.guide-login-message {
+  margin-block-end: .8rem; padding: .65rem .75rem; border-radius: .65rem;
+  background: #eaf1ff; color: #173caa; font-size: .85rem; line-height: 1.45;
+}
+.guide-login-message[data-error="true"] { background: #fff0f1; color: #911e31; }

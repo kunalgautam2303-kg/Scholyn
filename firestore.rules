@@ -576,6 +576,26 @@ service cloud.firestore {
       && optionalString(data, 'localViewedAt', 80);
     }
 
+    // Private standalone guide registration. No school role, membership, or access tier.
+    // careerGuideProfiles/{uid}: name, classLevel, mobile, createdAt. Email is held in Auth.
+    function validCareerGuideProfile(data) {
+      return data.keys().hasAll(['name', 'classLevel', 'mobile', 'createdAt'])
+        && data.keys().hasOnly(['name', 'classLevel', 'mobile', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.name.matches('.*[^ ].*')
+        && data.classLevel in ['9', '10', '11', '12']
+        && data.mobile is string && data.mobile.matches('^[+]91[6-9][0-9]{9}$')
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    match /careerGuideProfiles/{uid} {
+      allow get, delete: if owns(uid);
+      allow create: if owns(uid)
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email is string && request.auth.token.email.size() > 0
+        && validCareerGuideProfile(request.resource.data);
+    }
+
     match /users/{userId} {
       allow create: if validInitialProfile(request.resource.data, userId);
       allow read: if owns(userId) || isAdmin();
