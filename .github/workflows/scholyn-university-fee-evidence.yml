@@ -1,0 +1,40 @@
+name: Scholyn university fee evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/js/campus.js'
+      - 'assets/js/university-fee-evidence.js'
+      - 'universities/index.html'
+      - 'tests/university-fee-evidence.test.mjs'
+      - 'tools/qa/university-fee-evidence.mjs'
+      - '.github/workflows/scholyn-university-fee-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify fee provenance and fallback
+        run: |
+          node --check assets/js/campus.js
+          node --test tests/university-fee-evidence.test.mjs
+      - name: Install local browser
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check college cards and comparison at five viewport widths
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/scholyn-university-fee-qa.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/universities/; then break; fi
+            sleep 1
+          done
+          node tools/qa/university-fee-evidence.mjs

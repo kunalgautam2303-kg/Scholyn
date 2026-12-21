@@ -108,6 +108,10 @@ test('homepage resources resolve within the project path and the version tags ma
   const base = 'https://example.github.io/Scholyn/';
   for (const [, url] of homepage.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^https?:/.test(url)) continue;
+    if (url.startsWith('tel:')) {
+      assert.match(url, /^tel:\+[1-9]\d{7,14}$/, 'Telephone links must use an international number');
+      continue;
+    }
     assert.ok(new URL(url, base).href.startsWith(base), url);
     const [file, version] = url.split('?v=');
     if (version) assert.equal(version, createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12), file);

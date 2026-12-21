@@ -13,6 +13,14 @@ const studyAreaPages = (studyAreaManifest.pages || []).filter(page => page.index
   outputFile: path.isAbsolute(page.outputFile || '') ? page.outputFile : path.join(SEO_CONFIG.outputDir, page.outputFile || '')
 }));
 const generatedPages = dedupeCanonicalPages([...seoPages, ...studyAreaPages]);
+// Public editorial guides only. The signed-in Class 10 workspace stays off the sitemap.
+const editorialGuides = [
+  ['courses-after-12th', 'Courses after Class 12'],
+  ['for-parents', 'For parents'],
+  ['science-stream', 'Science stream'],
+  ['commerce-stream', 'Commerce stream'],
+  ['humanities-stream', 'Humanities stream']
+];
 const staticPages = [
   {
     type: 'static', title: 'Scholyn Home', pathname: '/', url: `${SEO_CONFIG.siteUrl}/`,
@@ -29,7 +37,11 @@ const staticPages = [
   {
     type: 'universities', title: 'University and College Directory', pathname: '/universities/', url: `${SEO_CONFIG.siteUrl}/universities/`,
     outputFile: path.join(SEO_CONFIG.outputDir, 'universities', 'index.html'), lastmod: '', indexable: true
-  }
+  },
+  ...editorialGuides.map(([slug, title]) => ({
+    type: 'static', title, pathname: `/${slug}/`, url: `${SEO_CONFIG.siteUrl}/${slug}/`,
+    outputFile: path.join(SEO_CONFIG.outputDir, slug, 'index.html'), lastmod: '', indexable: true
+  }))
 ];
 const pages = dedupeCanonicalPages([...staticPages, ...generatedPages]);
 
