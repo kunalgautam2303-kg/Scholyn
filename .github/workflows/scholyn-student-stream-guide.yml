@@ -1,0 +1,55 @@
+name: Scholyn student stream guide
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'auth/student-guide-login.html'
+      - 'careers/stream-guide.html'
+      - 'assets/js/student-*'
+      - 'assets/css/student-*'
+      - 'tools/qa/student-stream-guide.mjs'
+      - '.github/workflows/scholyn-student-stream-guide.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check scripts and isolated development artifact
+        run: |
+          node --check assets/js/auth-gate.js
+          node --check assets/js/student-stream-guide.js
+          node --check assets/js/student-stream-legacy-link.js
+          node --check assets/js/student-guide-login-route.js
+          node --test tests/development-preview.test.mjs
+          node tools/build/build-github-pages-preview.mjs
+          ln -s artifacts/github-pages Scholyn
+      - name: Install test-only browser
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1 tailwindcss@3.4.17
+          npx playwright install --with-deps chromium
+      - name: Verify stylesheet generation
+        run: |
+          npx tailwindcss -i tools/build/student-guide-tailwind.css -c tools/build/student-guide-tailwind.cjs -o /tmp/student-guide-utilities.css --minify
+          diff -u assets/css/student-guide-utilities.css /tmp/student-guide-utilities.css
+      - name: Check sign-in, access and career guidance on four widths
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/scholyn-student.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/; then break; fi
+            sleep 1
+          done
+          node tools/qa/student-stream-guide.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: student-stream-guide-screenshots
+          path: artifacts/student-guide-qa/
+          if-no-files-found: ignore
