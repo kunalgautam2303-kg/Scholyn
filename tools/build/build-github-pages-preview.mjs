@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DEST = path.join(ROOT, 'artifacts', 'github-pages');
 const BASE = '/Scholyn/';
-const EXCLUDED = new Set(['.github', 'config', 'content', 'docs', 'ops', 'schemas', 'scripts', 'src', 'tests', 'tools', 'artifacts', '_site']);
+const EXCLUDED = new Set(['.github', 'config', 'content', 'docs', 'ops', 'schemas', 'scripts', 'src', 'tests', 'tools', 'artifacts', '_site', 'school-dashboard', 'admin-school-demo']);
 const ROOT_ASSET = /^(?:index\.html|[^/]+\.html|site\.webmanifest|favicon\.ico|image\.png)$/i;
 const PUBLIC_DOWNLOADS = new Set(['docs/course-review-queue.csv']);
 const TYPE = /\.(?:html?|css|js|mjs|json|webmanifest)$/i;
@@ -89,6 +89,7 @@ export async function build() {
       } else if (file === 'assets/js/auth-gate.js') {
         content = prepareAuthGate(content);
       } else if (/\.html?$/i.test(file)) {
+        if (file === 'index.html') content = content.replaceAll('href="./school-dashboard/"', 'href="./schools/"');
         content = prepareHtml(content, rewrite, file);
       } else {
         content = rewrite(content);
