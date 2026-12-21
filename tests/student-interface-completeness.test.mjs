@@ -22,22 +22,25 @@ test('homepage keeps student-first design while restoring core discovery tools',
   assert.doesNotMatch(html, /Scholyn Access Model|DISCOVERY READY|persistent login on this device/i);
 });
 
-test('the stage picker and all three resources appear only on the guidance page', async () => {
-  const home = await fs.readFile('index.html', 'utf8');
-  const guidance = await fs.readFile('career-guidance/index.html', 'utf8');
+test('the redesigned guidance tools live on the guidance page, not the homepage', async () => {
+  const [home, guidance] = await Promise.all([
+    fs.readFile('index.html', 'utf8'),
+    fs.readFile('career-guidance/index.html', 'utf8')
+  ]);
   assert.doesNotMatch(home, /id="next-steps"|href="#next-steps"|class="hm-next"/);
-  for (const marker of [
-    'Make your next decision with confidence',
-    'id="student-stage"',
-    'Not sure where to start?',
-    'Career Planning Tools',
-    'Student FAQ Hub'
-  ]) {
-    assert.ok(!home.includes(marker), `unexpected homepage content: ${marker}`);
-    assert.equal(guidance.split(marker).length - 1, 1, `expected one guidance entry: ${marker}`);
+  assert.doesNotMatch(home, /Make your next decision with confidence|id="student-stage"|Not sure where to start\?|Career Planning Tools|Student FAQ Hub/);
+  assert.doesNotMatch(home, /data-stage=|id="decision-helper"|id="compare-options"|id="faq-search"/);
+  const stages = [...guidance.matchAll(/<button\b[^>]*\bdata-stage="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(stages, ['secondary', 'senior', 'graduate', 'college']);
+
+  for (const id of ['decision-helper', 'compare-options', 'faq-search']) {
+    assert.equal(guidance.split(`id="${id}"`).length - 1, 1, `expected one guidance control: ${id}`);
   }
-  const links = [...guidance.matchAll(/<a class="resource-item" href="([^"]+)"/g)];
-  assert.deepEqual(links.map(match => match[1]), ['../assessment/index.html', '../pathways/', '../faq/']);
+  assert.match(guidance, /Copy Family Brief/);
+  const links = [...guidance.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]);
+  for (const href of ['../assessment/', '../pathways/', '../faq/', '../careers/stream-guide.html']) {
+    assert.ok(links.includes(href), `guidance page missing ${href}`);
+  }
 });
 
 test('assessment and counselor workspace use the compact shared product shell', async () => {
