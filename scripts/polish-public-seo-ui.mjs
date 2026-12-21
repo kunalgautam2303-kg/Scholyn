@@ -73,7 +73,7 @@ function polishPage(input, page) {
   }
 
   // Older generated pages already have a footer; update only the generic signup link.
-  html = html.replace(/(<a href="(?:\\.\\.\\/|\\/)auth\\/)register-student\\.html(">Create student account<\\/a>)/g, '$1student-guide-signup.html$2');
+  html = html.replace(/(<a href="(?:\.\.\/|\/)auth\/)register-student\.html(">Create student account<\/a>)/g, '$1student-guide-signup.html$2');
 
   // Public hubs also run under a project subdirectory on GitHub Pages.
   if (['courses/index.html', 'exams/index.html'].includes(page.outputFile)) {
