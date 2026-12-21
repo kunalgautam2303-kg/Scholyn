@@ -23,6 +23,22 @@
   stage.addEventListener("change",advise);
   advise();
   const nextSteps=document.getElementById("next-steps");
+  const guidance = nextSteps.closest("details");
+  // Open before fragment navigation even in browsers that leave details collapsed.
+  if (guidance) {
+    if (location.hash === "#next-steps") guidance.open = true;
+    document.querySelectorAll('a[href="#next-steps"]').forEach(link => {
+      link.addEventListener("click", () => { guidance.open = true; });
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    const back = document.getElementById("backToTop");
+    if (back) {
+      new IntersectionObserver(([entry]) => {
+        back.classList.toggle("over-guidance", entry.isIntersecting);
+      }).observe(nextSteps);
+    }
+  }
   if("IntersectionObserver" in window && !reduce.matches){
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(entry=>entry.isIntersecting)){
