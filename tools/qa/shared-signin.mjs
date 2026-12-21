@@ -132,16 +132,14 @@ try {
     const page = f.page;
     await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor();
     assert.equal(await page.getByRole('link', { name: 'Forgot password?' }).getAttribute('href'), 'forgot-password.html');
-    assert.equal(await page.getByRole('link', { name: 'Create an account' }).getAttribute('href'), 'role-selection.html');
+    assert.equal(await page.getByRole('link', { name: 'Create an account' }).getAttribute('href'), 'student-guide-signup.html');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.locator('.login-brand img').evaluate(img => img.complete && img.naturalWidth > 0));
     await page.screenshot({ path: `${output}/account-${width}.png` });
-    const mode = page.getByRole('link', { name: 'Admin sign-in', exact: true });
-    await mode.focus();
-    assert.ok(await mode.evaluate(node => document.activeElement === node));
-    await mode.press('Enter');
+    assert.equal(await page.locator('a[href*="mode=admin"]').count(), 0);
+    await open(f, admin);
     await page.getByRole('heading', { name: 'Admin sign-in', exact: true }).waitFor();
-    assert.equal(await page.getByRole('link', { name: 'Admin sign-in', exact: true }).getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('a[href*="mode=admin"]').count(), 0);
     assert.equal(await page.getByRole('link', { name: 'Create an account' }).count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: `${output}/admin-${width}.png` });
@@ -150,7 +148,7 @@ try {
     assert.equal(new URL(page.url()).pathname, login);
     if (width === 375) await page.screenshot({ path: `${output}/admin-denied-375.png` });
     await close(f);
-    console.log(width + 'px: responsive sign-in, keyboard admin navigation, and non-admin denial');
+    console.log(width + 'px: responsive sign-in, separate admin entry, and non-admin denial');
   }
 
   for (const [role, destination] of Object.entries({
