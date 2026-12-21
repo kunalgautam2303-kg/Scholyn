@@ -1,0 +1,50 @@
+name: Scholyn school application review
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'auth/register-school.html'
+      - 'assets/js/role-dashboard*.js'
+      - 'assets/css/role-dashboard.css'
+      - 'src/pages/dashboards/role-dashboard*.js'
+      - 'src/styles/dashboards/role-dashboard.css'
+      - 'src/features/authentication/auth/register-school.source.html'
+      - 'tools/qa/school-application-review.mjs'
+      - '.github/workflows/scholyn-school-application-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate syntax and maintained source copies
+        run: |
+          node --check assets/js/role-dashboard.js
+          node --check assets/js/role-dashboard-recovery.js
+          cmp assets/js/role-dashboard.js src/pages/dashboards/role-dashboard.js
+          cmp assets/js/role-dashboard-recovery.js src/pages/dashboards/role-dashboard-recovery.js
+      - name: Install Chromium test tooling
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify registration and application review with fictional accounts
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/school-review.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/auth/register-school.html; then break; fi
+            sleep 1
+          done
+          node tools/qa/school-application-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: school-application-review-screenshots
+          path: artifacts/school-application-review-qa/
+          if-no-files-found: ignore
