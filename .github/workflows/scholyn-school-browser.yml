@@ -141,12 +141,27 @@ jobs:
               await sandboxView('/dashboard/__verify-demo.html','/dashboard/school-demo.html');
               for (const width of [320,375,768,1364]) {
                 await polish.setViewportSize({width,height:674});
-                await polish.locator('#demo-role-controls').evaluate(node => { node.hidden = false; });
-                const role = polish.getByRole('button',{name:'Student',exact:true});
-                await role.evaluate(button => button.setAttribute('aria-pressed','true'));
-                assert.equal(await role.evaluate(button => getComputedStyle(button).color),'rgb(255, 255, 255)');
+                assert.equal(await polish.locator('header, #demo-role-controls').count(), 0);
+                const workspace = polish.locator('#admin-school-demo');
+                if (!(await workspace.locator('iframe').count())) {
+                  await workspace.evaluate(root => {
+                    const frame = document.createElement('iframe');
+                    frame.className = 'admin-demo-frame';
+                    frame.title = 'Fictional Scholyn school dashboards';
+                    frame.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms');
+                    frame.src = '/admin-school-demo/?quick=1&role=counsellor';
+                    root.replaceChildren(frame);
+                  });
+                }
+                const frame = workspace.locator('iframe');
+                await polish.frameLocator('iframe').getByRole('button',{name:'Switch role'}).waitFor({state:'visible'});
+                const bounds = await frame.boundingBox();
+                assert.deepEqual(bounds, {x:0,y:0,width,height:674});
                 assert(await polish.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
               }
+              const presentation = polish.frameLocator('iframe');
+              await presentation.getByRole('button',{name:'Switch role'}).click();
+              await presentation.getByRole('button',{name:'Principal',exact:true}).waitFor({state:'visible'});
               await polish.close();
               const fallback = await browser.newPage({javaScriptEnabled:false});
               await fallback.goto(base+'/schools/');

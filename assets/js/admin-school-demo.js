@@ -1,5 +1,6 @@
 const region = document.getElementById('admin-school-demo');
 const status = document.getElementById('demo-access-status');
+const returnLink = document.getElementById('demo-return');
 let opening;
 function openForAdmin(session) {
   if (opening || !region || !status || session?.role !== 'admin') return;
@@ -18,19 +19,11 @@ function openForAdmin(session) {
       frame.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms');
       frame.referrerPolicy = 'no-referrer';
       frame.className = 'admin-demo-frame';
-      const roles = [...document.querySelectorAll('[data-demo-role]')];
-      function enter(role) {
-        if (!['counsellor','principal','student'].includes(role)) return;
-        frame.src = '../admin-school-demo/?quick=1&role=' + role;
-        for (const button of roles) button.setAttribute('aria-pressed', String(button.dataset.demoRole === role));
-      }
-      for (const button of roles) button.addEventListener('click', () => enter(button.dataset.demoRole));
-      document.getElementById('demo-role-controls').hidden = false;
-      enter('counsellor');
+      frame.src = '../admin-school-demo/?quick=1&role=counsellor';
       region.replaceChildren(frame);
-      status.hidden = true;
     } catch {
       status.textContent = 'The demo requires an authorised Scholyn admin session.';
+      if (returnLink) returnLink.hidden = false;
     }
   })();
 }
