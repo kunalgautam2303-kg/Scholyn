@@ -14,6 +14,13 @@ service cloud.firestore {
       return signedIn() && request.auth.token.admin == true;
     }
 
+    // Private fictional demo release. Read one exact package; seed via IAM only.
+    // Fields: version (int), document (HTML string); clients must never write them.
+    match /privateSchoolDemo/active {
+      allow get: if isAdmin();
+      allow list, create, update, delete: if false;
+    }
+
     function isSelfServiceRole(role) {
       return role in ['student', 'school', 'counselor'];
     }
