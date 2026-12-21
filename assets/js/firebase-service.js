@@ -308,6 +308,14 @@ function createCloudFirebaseService(context) {
             return session;
         },
 
+        async hasCurrentAdminAccess(uid) {
+            const user = auth.currentUser;
+            if (!uid || user?.uid !== uid) return false;
+            // A refreshed Firebase claim, not the browser's profile mirror or UI mode, confirms admin authority.
+            const token = await user.getIdTokenResult(true);
+            return auth.currentUser?.uid === uid && token?.claims?.admin === true;
+        },
+
         async getCurrentSession() {
             const user = auth.currentUser || await waitForAuthUser(authModule, auth);
             if (!user) {

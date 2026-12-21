@@ -1,0 +1,47 @@
+name: Scholyn shared sign-in
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'auth/login.html'
+      - 'assets/css/shared-signin.css'
+      - 'assets/js/login-*.js'
+      - 'assets/js/auth.js'
+      - 'assets/js/firebase-service.js'
+      - 'tools/qa/shared-signin.mjs'
+      - '.github/workflows/scholyn-shared-signin.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Verify source and auth regressions
+        run: |
+          node --check assets/js/login-return-route.js
+          node --check assets/js/login-session-redirect.js
+          node --test tests/auth-flow-completion.test.mjs tests/login-tools-recovery.test.mjs tests/auth-firebase-security.test.mjs tests/development-preview.test.mjs
+      - name: Run isolated browser checks
+        run: |
+          qa="$(mktemp -d)"
+          npm install --prefix "$qa" --no-audit --no-fund playwright@1.58.2
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8178 --bind 127.0.0.1 >/tmp/scholyn-signin-server.log 2>&1 &
+          trap 'kill "$!"' EXIT
+          curl --fail --retry 5 --retry-connrefused --silent http://127.0.0.1:8178/auth/login.html >/dev/null
+          SCHOLYN_PLAYWRIGHT_ROOT="$qa" node tools/qa/shared-signin.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scholyn-shared-signin-preview
+          path: artifacts/shared-signin-qa/
+          if-no-files-found: ignore

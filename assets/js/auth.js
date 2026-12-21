@@ -95,6 +95,8 @@ async function validateStudentSchoolCodeForSubmit(backend) {
 function setupAuthForms() { ["loginForm", "schoolRegisterForm", "studentRegisterForm", "counselorRegisterForm", "counsellorRegisterForm"].forEach(id => { const form = document.getElementById(id); if (form) form.addEventListener("submit", event => handleSubmit(event, form)); }); }
 async function handleSubmit(event, form) {
   event.preventDefault();
+  const previousMessage = form.querySelector(".auth-message");
+  if (previousMessage) previousMessage.hidden = true;
   setBusy(form, true);
   try {
     if (window.ScholynAuthPersistenceReady) await window.ScholynAuthPersistenceReady;
@@ -105,6 +107,7 @@ async function handleSubmit(event, form) {
     if (form.id === "loginForm") {
       session = await backend.signIn({ email: field("email"), password: field("password") });
       role = normalizeRole(session.role);
+      await window.checkSharedAdminLogin?.(backend, session);
       await saveFirebaseAuthLog(backend, "login", role, session, session.profile || {});
     } else {
       requireMatchingPasswords();
@@ -118,7 +121,8 @@ async function handleSubmit(event, form) {
       await saveFirebaseAuthLog(backend, "registration", role, session, profile);
     }
     saveSession(session);
-    window.location.href = getRedirectUrl(session);
+    const destination = getRedirectUrl(session);
+    if (destination) window.location.href = destination;
   } catch (error) {
     showMessage(form, error.message || "Could not complete this action.");
   } finally {
@@ -248,7 +252,7 @@ function setupClassStreamToggle() { const classInput = document.getElementById("
 function requireMatchingPasswords() { const password = field("password"); const confirm = field("confirmPassword"); if (confirm && password !== confirm) throw new Error("Password and confirm password do not match."); }
 function field(id) { return document.getElementById(id)?.value.trim() || ""; }
 function setBusy(form, busy) { const button = form?.querySelector("button[type='submit']"); if (!button) return; if (busy) { button.dataset.defaultText = button.textContent.trim(); button.disabled = true; button.textContent = "Please wait..."; } else { button.disabled = false; button.textContent = button.dataset.defaultText || button.textContent; } }
-function showMessage(form, message) { if (!form) return alert(message); let box = form.querySelector(".auth-message"); if (!box) { box = document.createElement("div"); box.className = "auth-message"; form.prepend(box); } box.textContent = message; box.style.cssText = "margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#fef2f2;color:#991b1b;font-size:14px;"; }
+function showMessage(form, message) { if (!form) return alert(message); let box = form.querySelector(".auth-message"); if (!box) { box = document.createElement("div"); box.className = "auth-message"; form.prepend(box); } box.textContent = message; box.hidden = false; if (box.id === "sharedLoginMessage") return; box.style.cssText = "margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#fef2f2;color:#991b1b;font-size:14px;"; }
 function isLocalDevelopment() { return ["localhost", "127.0.0.1", "::1"].includes(location.hostname); }
 function captureAttribution() { const params = new URLSearchParams(location.search); const attribution = { source: params.get("utm_source") || "", medium: params.get("utm_medium") || "", campaign: params.get("utm_campaign") || "", content: params.get("utm_content") || "", referrer: document.referrer || "", capturedAt: new Date().toISOString() }; if (attribution.source || attribution.referrer) sessionStorage.setItem("scholynAttribution.v1", JSON.stringify(attribution)); }
 function readAttribution() { try { return JSON.parse(sessionStorage.getItem("scholynAttribution.v1") || "null"); } catch (error) { return null; } }

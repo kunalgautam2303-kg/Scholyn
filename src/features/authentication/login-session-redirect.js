@@ -36,9 +36,20 @@ async function runVerifiedSessionCheck() {
       return;
     }
 
+    try {
+      await window.checkSharedAdminLogin?.(backend, session);
+    } catch (error) {
+      // Stay on the form so an existing non-admin session can switch accounts.
+      setLoginCheckState(false, error.message, true);
+      return;
+    }
     cacheVerifiedSession(session);
-    const next = safeNextUrl();
-    location.replace(next || dashboardFor(session.role));
+    const next = typeof window.getRedirectUrl === "function"
+      ? window.getRedirectUrl(session)
+      : safeNextUrl() || dashboardFor(session.role);
+    if (next) location.replace(next);
+    else setLoginCheckState(false, "");
+
   } catch (error) {
     console.warn("Existing Scholyn session check failed.", error);
     setLoginCheckState(false, "Your saved session was not cleared. Retry when your connection is stable.");
@@ -110,11 +121,12 @@ function clearCachedSession() {
   } catch {}
 }
 
-function setLoginCheckState(checking, message) {
+function setLoginCheckState(checking, message, denied = false) {
   document.documentElement.classList.toggle("scholyn-login-checking", Boolean(checking));
   const target = document.getElementById("loginSessionStatus");
   if (target) {
     target.hidden = !message;
+    target.toggleAttribute("data-denied", denied);
     target.textContent = message || "";
   }
   const form = document.getElementById("loginForm");
