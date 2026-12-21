@@ -11,9 +11,9 @@
   }
 
   const observer = new MutationObserver(() => {
-    if (!root.querySelector(".role-shell")) return;
+    if (!root.querySelector(".role-shell") && !isSchoolReview()) return;
     clearFailureTimer();
-    enhanceDashboard();
+    if (!isSchoolReview()) enhanceDashboard();
     observer.disconnect();
   });
   observer.observe(root, { childList: true, subtree: true });
@@ -24,6 +24,7 @@
   }, { once: true });
 
   const startWorkspaceWatchdog = () => {
+    if (isSchoolReview()) return;
     if (root.querySelector(".role-shell")) return enhanceDashboard();
     clearFailureTimer();
     failureTimer = setTimeout(showWorkspaceFailure, 8000);
@@ -38,7 +39,12 @@
     failureTimer = null;
   }
 
+  function isSchoolReview() {
+    return root.dataset.workspaceView === "school-review";
+  }
+
   function showWorkspaceFailure() {
+    if (isSchoolReview()) return;
     if (root.querySelector(".role-shell")) return enhanceDashboard();
     root.innerHTML = `<div style="min-height:100vh;display:grid;place-items:center;padding:28px;background:#f8fafc;font-family:Poppins,system-ui,sans-serif"><section style="width:min(520px,100%);padding:28px;border:1px solid #dbe4f0;border-radius:22px;background:#fff;text-align:center;box-shadow:0 20px 55px rgba(15,23,42,.08)"><i class="bi bi-exclamation-circle" style="font-size:30px;color:#2563eb"></i><h2>Workspace did not finish loading</h2><p style="color:#64748b;line-height:1.6">Your secure session is verified, but the dashboard renderer did not finish. Retry the workspace without signing in again.</p><button type="button" id="retryRoleWorkspace" class="role-btn">Retry Workspace</button></section></div>`;
     document.getElementById("retryRoleWorkspace")?.addEventListener("click", () => location.reload());
