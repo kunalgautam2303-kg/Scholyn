@@ -1,0 +1,53 @@
+name: Scholyn mobile homepage
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'assets/css/home-luxe.css'
+      - 'assets/js/journey.js'
+      - 'assets/js/home-planning-motion.js'
+      - 'tools/qa/homepage-mobile.mjs'
+      - '.github/workflows/scholyn-mobile-homepage.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check scripts and isolated preview contract
+        run: |
+          node --check assets/js/journey.js
+          node --check assets/js/home-planning-motion.js
+          node --test tests/development-preview.test.mjs
+          node tools/build/build-github-pages-preview.mjs
+      - name: Install test-only browsers
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Test narrow screens, desktop, scrolling and reduced motion
+        env:
+          SCHOLYN_TEST_URL: http://127.0.0.1:4173/Scholyn/
+          SCHOLYN_TEST_WEBKIT: '1'
+          SCHOLYN_MOBILE_EVIDENCE: artifacts/mobile-homepage
+        run: |
+          ln -s github-pages artifacts/Scholyn
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory artifacts > /tmp/scholyn-mobile.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$SCHOLYN_TEST_URL"; then break; fi
+            sleep 1
+          done
+          curl -fsS -o /dev/null "$SCHOLYN_TEST_URL"
+          node tools/qa/homepage-mobile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-homepage-screenshots
+          path: artifacts/mobile-homepage/
+          if-no-files-found: ignore
