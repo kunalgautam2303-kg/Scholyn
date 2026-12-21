@@ -402,7 +402,6 @@ body[data-auth-gate="home"] [hidden] {
   opacity: 0.4;
   cursor: default;
 }
-.back-to-top.over-guidance,
 .back-to-top.over-story {
   visibility: hidden;
 }
@@ -2040,36 +2039,6 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 }
 @media(prefers-reduced-motion:reduce) { .hm-plan-panel,.hm-plan-detail { transition:none!important; } }
 
-/* Guidance opens inside the compass card. Keep its illustrations separate from the link icons. */
-.hm-direction { min-width:0; border-radius:24px; background:#dfeaff; }
-.hm-direction summary { cursor:pointer; list-style:none; }
-.hm-direction summary::-webkit-details-marker { display:none; }
-.hm-direction:not([open]) summary { height:100%; }
-.hm-direction[open] .when-closed,.hm-direction:not([open]) .when-open { display:none; }
-.hm-next { margin:0 clamp(26px,2.6vw,38px); padding:22px 0 26px; border-top:1px solid #b4caec; scroll-margin-top:40px; }
-.hm-next-intro h3 { font-size:clamp(22px,1.9vw,28px); line-height:1.16; margin:0 0 8px; letter-spacing:-.035em; font-weight:600; }
-.hm-next-intro p { color:var(--ink2); margin:0; font-size:15px; }
-.hm-next-list { display:grid; gap:8px; }
-.hm-next-item { position:relative; display:flex; align-items:center; gap:14px; min-height:80px; padding:14px 40px 14px 16px; background:white; border:1px solid #d7e3f2; border-radius:16px; text-decoration:none; }
-.hm-next-item h4 { font:600 18px/1.2 var(--sans); margin:0 0 4px; color:var(--ink); }
-.hm-next-item p { margin:0; color:var(--ink2); font-size:14px; line-height:1.45; }
-.hm-next-icon { color:var(--gold-deep); width:30px; height:30px; flex:none; }
-.hm-next-arrow { position:absolute; right:14px; top:calc(50% - 10px); color:var(--gold-deep); font:500 21px/1 var(--sans); transition:transform .25s var(--ease); }
-.hm-next-item:hover .hm-next-arrow,.hm-next-item:focus-visible .hm-next-arrow { transform:translateX(3px); }
-.hm-next-item:hover h4 { color:var(--gold-deep); }
-@media (min-width:801px) {
-  .hm-services:has(.hm-direction[open]) .hm-global { padding-right:clamp(26px,2.6vw,38px); }
-  .hm-services:has(.hm-direction[open]) .hm-global svg { position:static; transform:none; order:1; width:min(90%,380px); margin:auto; }
-  .hm-services:has(.hm-direction[open]) .hm-global .feature-go { margin-top:0; }
-}
-@supports (animation-timeline:view()) {
-  @media(prefers-reduced-motion:no-preference) {
-  .hm-next.arrived .hm-next-item { animation:hm-next-rise .52s var(--ease) backwards; }
-  .hm-next.arrived .hm-next-item:nth-child(2) { animation-delay:.10s; }
-  .hm-next.arrived .hm-next-item:nth-child(3) { animation-delay:.20s; }
-  @keyframes hm-next-rise { from { transform:translateY(16px); opacity:.4; } to { transform:translateY(0); opacity:1; } }
-}
-
 /* Scroll stages share one active state with hover, keyboard and arrow navigation. */
 .hm-plan-controls { display:flex; align-items:center; justify-content:space-between; margin:0 0 12px; }
 .hm-plan-progress { color:var(--gold-b); font:600 12px var(--sans); letter-spacing:.12em; }
@@ -2121,7 +2090,6 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 .hm-bento .hm-q:hover{background:#e8f1ff;}
 .hm-planning{background:var(--ink);}
 .hm-planning .hm-plan-panel.is-active{background:#203d70;}
-.hm-next-item:hover{background:#e7f0ff;}
 @media(max-width:620px){.hm .hm-slide.hm-hero h1{font-size:clamp(27px,min(9.6vw,6.2svh),46px);}}
 
 /* Keep the approved scroll stage, with room for six collapsed labels. */
@@ -2174,7 +2142,7 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 #questions .hm-q .go { margin-top:17px; }
 .hm-services { grid-template-columns:1fr 1fr; margin-top:clamp(16px,1.4vw,22px); }
 .hm-feature { position:relative; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(26px,2.6vw,38px); padding-right:34%; text-decoration:none; isolation:isolate; border-radius:24px; color:var(--ink); overflow:hidden; background:#dfeaff; }
-.hm-feature svg { position:absolute; width:35%; right:1.1%; top:50%; transform:translateY(-50%); z-index:-1; transition:transform .48s var(--ease); }
+.hm-feature :is(svg, img) { position:absolute; width:35%; height:auto; right:1.1%; top:50%; transform:translateY(-50%); z-index:-1; transition:transform .48s var(--ease); }
 .hm-feature h3 { margin:17px 0 12px; font-size:clamp(27px,2.35vw,35px); color:inherit; line-height:1.09; text-wrap:balance; }
 .hm-feature p { margin:0 0 24px; font-size:15px; line-height:1.5; color:var(--ink2); }
 .hm-feature .feature-go { color:var(--gold-deep); font-size:15px; font-weight:600; margin-top:auto; }
@@ -2185,12 +2153,8 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 .hm-global .hm-eyebrow { color:#abcfff; }
 .hm-global .feature-go { color:white; }
 @media(prefers-reduced-motion:no-preference) {
-  .hm-feature:is(:focus-visible,:hover) svg { transform:translateY(-52%) rotate(5deg) scale(1.05); }
+  .hm-feature:is(:focus-visible,:hover) :is(svg, img) { transform:translateY(-52%) rotate(5deg) scale(1.05); }
 }
-.hm-stage { margin-top:18px; font:600 14px/1.4 var(--sans); display:block; }
-.hm-stage select { display:block; margin:7px 0 0; min-height:46px; padding:10px; font:500 16px var(--sans); width:min(100%,340px); border:1px solid #8ba9cd; border-radius:12px; color:var(--ink); background:white; }
-#stage-advice { min-height:26px; margin:5px 0 8px; font-size:14px; }
-#stage-advice a { color:#174cad; font-weight:600; text-underline-offset:3px; }
 .hm-school-section { padding:clamp(36px,4vw,58px) 0; }
 .hm-school { padding:clamp(28px,3.5vw,48px); }
 .hm-school h2 { font-size:clamp(32px,3vw,44px); }
@@ -2203,7 +2167,7 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
   #questions .hm-head { grid-template-columns:1fr; gap:10px; }
   #questions .hm-head p { max-width:none; justify-self:start; }
   .hm-feature { padding-right:27%; }
-  .hm-feature svg { width:29%; right:-1%; }
+  .hm-feature :is(svg, img) { width:29%; right:-1%; }
   #footer .scholyn-public-footer-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:800px) {
@@ -2211,8 +2175,7 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
   .hm-shortcuts a { font-size:clamp(12px,3.4vw,14px); }
   .hm-services { grid-template-columns:1fr; gap:16px; }
   .hm-feature { padding-right:32%; }
-  .hm-feature svg { width:31%; right:1%; }
-  #stage-advice { min-height:3.2em; }
+  .hm-feature :is(svg, img) { width:31%; right:1%; }
   #footer .scholyn-public-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #footer .scholyn-public-footer-grid>div:first-child { grid-column:1/-1; }
 }
@@ -2223,12 +2186,7 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
   .hm-feature { padding:24px 20px; }
   .hm-feature h3 { max-width:72%; }
   .hm-feature p { max-width:78%; }
-  .hm-feature svg { right:-3%; top:34%; width:32%; }
-  .hm-next { margin-inline:20px; }
-  .hm-next-item { gap:10px; padding:14px 12px; align-items:flex-start; }
-  .hm-next-icon { width:24px; height:24px; }
-  .hm-next-item h4 { font-size:17px; }
-  .hm-next-arrow { display:none; }
+  .hm-feature :is(svg, img) { right:-3%; top:34%; width:32%; }
   .hm-controls { gap:1px; }
   .hm-controls a { padding-inline:11px; font-size:14px; }
 }
