@@ -18,8 +18,8 @@ const admin = login + '?mode=admin';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 await mkdir(output, { recursive: true });
 
-async function fixture({ width = 1280, initial = null, response = null, claim = false, fail = false } = {}) {
-  const context = await browser.newContext({ viewport: { width, height: 820 }, reducedMotion: 'reduce' });
+async function fixture({ width = 1280, height = 820, reducedMotion = 'reduce', initial = null, response = null, claim = false, fail = false } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
   const page = await context.newPage();
   const errors = [], external = [], posts = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -75,6 +75,57 @@ async function close(f) {
 }
 
 try {
+  const motion = await fixture({ width: 1366, height: 650, reducedMotion: 'no-preference' });
+  await open(motion);
+  const points = await motion.page.evaluate(() => {
+    const elements = ['.login-compass-ring', '.login-compass-needle', '.login-route-draw'];
+    return elements.map(selector => {
+      const element = document.querySelector(selector);
+      const [animation] = element.getAnimations();
+      if (!animation || animation.effect.getTiming().iterations !== 1) return null;
+      const duration = animation.effect.getComputedTiming().activeDuration;
+      const style = () => selector === '.login-route-draw'
+        ? parseFloat(getComputedStyle(element).strokeDashoffset)
+        : getComputedStyle(element).transform;
+      animation.pause();
+      animation.currentTime = 200;
+      const early = style();
+      animation.currentTime = duration * .57;
+      const midway = style();
+      animation.currentTime = duration + 300;
+      return { duration, early, midway, settled: style() };
+    });
+  });
+  assert.ok(points.every(p => p && p.duration < 5000 && p.early !== p.midway && p.midway !== p.settled));
+  assert.equal(points[2].settled, 0);
+  const desktop = await motion.page.evaluate(() => {
+    const box = selector => document.querySelector(selector).getBoundingClientRect();
+    const column = box('.login-column'), form = box('.login-card'), art = box('.login-blueprint');
+    return {
+      centered: Math.abs(form.left + form.width / 2 - (column.left + column.width / 2)) < 2,
+      inView: box('.login-submit').bottom < innerHeight && box('.login-recovery').bottom < innerHeight,
+      headerClear: form.top >= box('.login-header').bottom,
+      footerClear: form.bottom <= box('.login-footer').top + 1,
+      artSeparate: art.left >= column.right - 1
+    };
+  });
+  assert.ok(Object.values(desktop).every(Boolean), JSON.stringify(desktop));
+  await motion.page.screenshot({ path: `${output}/account-1366x650.png` });
+  await close(motion);
+
+  const calm = await fixture({ width: 1366, height: 650 });
+  await open(calm);
+  const staticArt = await calm.page.evaluate(() => {
+    const path = document.querySelector('.login-route-draw');
+    return {
+      count: document.querySelector('.login-blueprint').getAnimations({ subtree: true }).length,
+      offset: parseFloat(getComputedStyle(path).strokeDashoffset)
+    };
+  });
+  assert.deepEqual(staticArt, { count: 0, offset: 0 });
+  await close(calm);
+  console.log('Desktop placement and compass/path animation verified, including static reduced motion.');
+
   for (const width of [320, 375, 768, 1024, 1440]) {
     const f = await fixture({ width, response: signedIn('student') });
     await open(f);

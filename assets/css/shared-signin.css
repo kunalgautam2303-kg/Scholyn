@@ -57,8 +57,9 @@
 .login-modes a:hover { background: #e8f0ff; }
 .login-modes a[aria-current="page"] { background: #e3ecff; box-shadow: inset 0 0 0 1px #a4baf2; color: #143384; }
 .login-card form { display: grid; gap: .42rem; }
-.login-label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .65rem; margin-top: .45rem; }
-.login-card label, .login-label-row a { font-size: .84rem; font-weight: 700; }
+.login-card label { font-size: .84rem; font-weight: 700; }
+.login-card label[for="password"] { margin-top: .4rem; }
+.login-recovery { margin: .75rem 0 0; font-size: .82rem; font-weight: 650; }
 .login-card input {
   width: 100%; min-height: 46px; padding: .55rem .7rem; border-radius: .65rem;
   border: 1px solid #7893ba; background: #f8faff; color: var(--login-ink); font: inherit;
@@ -75,21 +76,25 @@
 }
 .login-card .auth-message, .login-status[data-denied] { background: #fff0f1; color: #911e31; }
 .login-create, .login-note { margin: .75rem 0 0; color: var(--login-muted); font-size: .82rem; }
-.login-note { margin-top: .35rem; }
+.login-create, .login-note { margin-top: .38rem; }
 .login-blueprint { display: none; }
 .login-footer { padding: 1rem; text-align: center; color: var(--login-muted); font-size: .77rem; }
 @media (min-width: 900px) {
   .login-shell { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); background: #fff; }
-  .login-column { width: 100%; padding: clamp(1.3rem, 2.8vw, 2.6rem); gap: 1rem; }
+  .login-column {
+    width: 100%; padding: clamp(1.2rem, 2.9vw, 2.6rem);
+    display: grid; grid-template-rows: auto 1fr auto; align-items: center;
+    gap: clamp(.65rem, 2vh, 1.35rem);
+  }
   .login-card {
-    width: min(100%,24rem); margin-inline: auto; padding: 1rem 0;
+    width: min(100%,25rem); margin: 0 auto; padding: 0;
     box-shadow: none; border: 0; border-radius: 0;
   }
   .login-card h1 { font-size: clamp(1.85rem, 2.45vw, 2.25rem); }
   .login-header .login-home { font-size: .8rem; }
   .login-footer { border-top: 1px solid var(--login-line); padding: .85rem 0 0; }
   .login-blueprint {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(2rem, 7vh, 4.5rem);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.5rem, 5.5vh, 3.6rem);
     text-align: center; padding: clamp(2rem, 4vw, 3.5rem); border-left: 1px solid var(--login-line);
     background-color: #fcfdff; background-image: linear-gradient(to right,#2455bd12 1px,transparent 1px), linear-gradient(#2455bd12 1px,transparent 1px);
     background-size: 24px 24px;
@@ -103,4 +108,34 @@
   .login-blueprint-route p { color: var(--login-blue); text-align: left; font-size: .7rem; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; }
   .login-blueprint-route svg { width: 100%; height: auto; display: block; margin-top: .7rem; }
   .login-blueprint-route div { display: flex; justify-content: space-between; gap: .5rem; font-size: .8rem; font-weight: 700; }
+}
+
+/* Decorative opening sequence: static by default, motion only by preference. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .login-compass-ring {
+    transform-origin: 80px 80px;
+    animation: login-ring-turn 3.4s cubic-bezier(.2,.65,.3,1) both;
+  }
+  .login-compass-needle {
+    transform-origin: 80px 80px;
+    animation: login-needle-settle 2.3s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .login-route-draw {
+    stroke-dasharray: 100;
+    animation: login-route-reveal 2.65s .2s ease-in-out both;
+  }
+}
+@keyframes login-ring-turn { from { transform: rotate(-115deg); } to { transform: rotate(0deg); } }
+@keyframes login-needle-settle {
+  0% { transform: rotate(-58deg); }
+  52% { transform: rotate(19deg); }
+  74% { transform: rotate(-8deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes login-route-reveal { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+@media (min-width: 900px) and (max-height: 720px) {
+  .login-column { padding-block: 1.2rem; gap: .65rem; }
+  .login-modes { margin-block: .85rem .72rem; }
+  .login-blueprint { padding-block: 1.3rem; }
 }
