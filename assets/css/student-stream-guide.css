@@ -65,3 +65,15 @@ button[data-scholyn-logout] { min-height:44px; }
  .compass-float,.fade-in { animation:none !important; }
  .stage-pill,.quiz-option,.faq-content,.faq-chevron { transition:none !important; }
 }
+
+/* Keep the plan, sign-out and menu reachable on compact phones. */
+@media (max-width: 380px) {
+  #streamWorkspace nav[aria-label="Primary"] { gap: 6px; padding-inline: 10px; }
+  #streamWorkspace nav[aria-label="Primary"] > a { gap: 6px; }
+  #streamWorkspace nav[aria-label="Primary"] > a span { font-size: 1rem; }
+  #streamWorkspace nav[aria-label="Primary"] > div { gap: 5px; }
+  #open-saved-btn { min-height: 44px; padding-inline: 7px; white-space: nowrap; }
+  #open-saved-btn > svg { display: none; }
+  #mobile-menu-btn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+  #streamWorkspace button[data-scholyn-logout] { min-width: 44px; white-space: nowrap; }
+}
