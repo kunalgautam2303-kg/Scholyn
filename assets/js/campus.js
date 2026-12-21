@@ -1,3 +1,5 @@
+import { universityFee, universityFeeText } from './university-fee-evidence.js';
+
 const NATIONAL_EXAMS_CALENDAR = [
   { exam: 'JEE Main (Session 1 & 2)', reg: 'Nov – Dec & Feb', examWindow: 'Jan & April (Annual)', counselling: 'JoSAA / CSAB (Jun – Aug)', portal: 'https://jeemain.nta.nic.in/' },
   { exam: 'JEE Advanced (IITs)', reg: 'Late April – Early May', examWindow: 'May (Annual)', counselling: 'JoSAA 6 Rounds (Jun – Jul)', portal: 'https://jeeadv.ac.in/' },
@@ -98,6 +100,18 @@ function fallbackCopy(text, successMsg) {
   ta.select();
   try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Copy unavailable in this browser'); }
   document.body.removeChild(ta);
+}
+
+
+function renderUniversityFee(inst) {
+  const { label, detail, source } = universityFee(inst);
+  return `<div data-university-fee class="flex flex-col gap-0.5">
+    <span class="font-semibold text-slate-800">${source && !detail
+      ? `<a class="text-brand-700 underline" href="${esc(source)}" target="_blank" rel="noopener noreferrer" aria-label="Check official site for ${esc(inst.name)} fees">${esc(label)}</a>`
+      : esc(label)}</span>
+    ${detail ? `<span class="text-[11px] text-slate-600">${esc(detail)}</span>
+      <a class="text-[11px] text-brand-700 underline" href="${esc(source)}" target="_blank" rel="noopener noreferrer" aria-label="Official fee schedule for ${esc(inst.name)}">Official fee schedule</a>` : ''}
+  </div>`;
 }
 
 function esc(s) {
@@ -351,8 +365,8 @@ function renderDirectory() {
 
         <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
           <div>
-            <div class="text-slate-400 text-[11px]">Flagship Fee</div>
-            <div class="font-semibold text-slate-800 truncate" title="${esc(inst.cardSummary?.flagshipFee)}">${esc(inst.cardSummary?.flagshipFee || 'Official Portal')}</div>
+            <div class="text-slate-600 text-[11px]">Programme fee</div>
+            ${renderUniversityFee(inst)}
           </div>
           <div>
             <div class="text-slate-400 text-[11px]">Median Salary</div>
@@ -584,7 +598,7 @@ function runPredictor() {
           <span class="text-xs font-medium text-slate-500">${esc(m.cutoff.cycle)} · ${esc(m.cutoff.program)}</span>
         </div>
         <div class="text-sm sm:text-base font-bold text-slate-900 cursor-pointer hover:text-brand-600" data-open-profile="${esc(m.inst.id)}">${esc(m.inst.name)}</div>
-        <div class="text-xs text-slate-600 mt-0.5">${esc(fmtLoc(m.inst.city, m.inst.state))} · Reference Closing Cutoff: <strong>${esc(cutLabel)}</strong> · Fee: <strong>${esc(m.inst.cardSummary?.flagshipFee || 'Check portal')}</strong></div>
+        <div class="text-xs text-slate-600 mt-0.5">${esc(fmtLoc(m.inst.city, m.inst.state))} · Reference Closing Cutoff: <strong>${esc(cutLabel)}</strong> · Fee: <strong>${esc(universityFeeText(m.inst))}</strong></div>
       </div>
       <div class="flex items-center gap-2">
         <a href="${esc(m.inst.admissionsUrl || m.inst.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-brand-700 hover:bg-slate-50">Official Portal</a>
@@ -619,7 +633,7 @@ function loadInstitutionIntoRoi(id) {
   $('roiHostel').value = 0;
   $('roiSalary').value = inst.cardSummary.medianSalaryLpa ?? '';
   $('modelWaiver').checked=false;
-  $('roiReference').textContent='Listed fee: '+inst.cardSummary.flagshipFee+' · Salary: '+inst.cardSummary.medianSalaryLabel+'. Check the period and programme. Enter totals for the entire course.';
+  $('roiReference').textContent='Directory estimates, not a verified fee quote. Confirm official fees and enter totals for the entire course.';
   updateRoiCalc();
 }
 
@@ -876,8 +890,8 @@ function renderProfileTabBody() {
           <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">${esc(inst.cardSummary?.flagshipCourse || (inst.courses?.[0]?.programme) || 'UG / PG Programmes')}</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-[11px] font-semibold text-slate-500">Flagship Fee</div>
-          <div class="text-xs sm:text-sm font-bold text-brand-800 mt-0.5">${esc(inst.cardSummary?.flagshipFee || 'Check Official Portal')}</div>
+          <div class="text-[11px] font-semibold text-slate-600 mb-1">Programme fee</div>
+          <div class="text-xs">${renderUniversityFee(inst)}</div>
         </div>
         <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
           <div class="text-[11px] font-semibold text-emerald-700">Median Salary</div>
@@ -1175,7 +1189,7 @@ function openCompare() {
       ['Location', i => fmtLoc(i.city, i.state)],
       ['NIRF Standing', i => i.rankings?.nirfPrimaryLabel || 'Official Directory'],
       ['Flagship Course', i => i.cardSummary?.flagshipCourse || 'See Profile'],
-      ['Listed Fee', i => i.cardSummary?.flagshipFee || 'Check portal'],
+      ['Programme fee', renderUniversityFee],
       ['Tuition waiver', i => i.v3?.waiverEligible ? 'Check institution policy' : 'Check scholarships'],
       ['Median Salary', i => i.cardSummary?.medianSalaryLabel || 'See Profile'],
       ['Primary Exam', i => i.cardSummary?.primaryExam || 'Merit'],
@@ -1188,7 +1202,7 @@ function openCompare() {
     ];
     body.innerHTML = `<table class="w-full text-xs sm:text-sm text-left border-collapse">
       <thead><tr class="border-b-2 border-slate-200"><th class="py-2 pr-4 text-slate-500">Attribute</th>${items.map(i => `<th class="py-2 px-3 font-extrabold text-slate-900">${esc(i.shortName || i.name)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([lbl, fn]) => `<tr class="border-b border-slate-100"><td class="py-2.5 pr-4 font-semibold text-slate-600">${lbl}</td>${items.map(i => `<td class="py-2.5 px-3 text-slate-800">${lbl === 'Official Website' ? fn(i) : esc(fn(i))}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${rows.map(([lbl, fn]) => `<tr class="border-b border-slate-100"><td class="py-2.5 pr-4 font-semibold text-slate-600">${lbl}</td>${items.map(i => `<td class="py-2.5 px-3 text-slate-800">${['Official Website', 'Programme fee'].includes(lbl) ? fn(i) : esc(fn(i))}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>`;
   }
   document.getElementById('compareModal').classList.remove('hidden');
@@ -1479,9 +1493,9 @@ async function start() {
     const rows = state.shortlist.map((id, idx) => {
       const i = BY_ID.get(id);
       const tag = state.shortlistTags[id] || 'Target';
-      return `<tr><td>#${idx + 1}</td><td><strong>${esc(i.name)}</strong><br><small>${esc(fmtLoc(i.city, i.state))} · ${esc(i.ownership)}</small></td><td>${esc(tag)}</td><td>${esc(i.cardSummary?.flagshipFee || 'Check portal')}</td><td>${esc(i.cardSummary?.primaryExam || '')}</td><td><a href="${esc(i.officialWebsite)}">${esc(i.officialWebsite)}</a></td></tr>`;
+      return `<tr><td>#${idx + 1}</td><td><strong>${esc(i.name)}</strong><br><small>${esc(fmtLoc(i.city, i.state))} · ${esc(i.ownership)}</small></td><td>${esc(tag)}</td><td>${esc(universityFeeText(i))}</td><td>${esc(i.cardSummary?.primaryExam || '')}</td><td><a href="${esc(i.officialWebsite)}">${esc(i.officialWebsite)}</a></td></tr>`;
     }).join('');
-    const htmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Scholyn Choice-Filling Checklist</title><style>body{font-family:Inter,sans-serif;max-width:920px;margin:24px auto;padding:0 16px;color:#0F172A}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #CBD5E1;padding:8px 10px;text-align:left}th{background:#F1F5F9}</style></head><body><h1>Scholyn.in — Counselling Choice-Filling Checklist</h1><p>Generated on ${new Date().toLocaleDateString('en-IN')} · Preference order (#1 highest priority)</p><table><thead><tr><th>Pref</th><th>Institution</th><th>Band</th><th>Flagship Fee</th><th>Entrance</th><th>Official Portal</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+    const htmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Scholyn Choice-Filling Checklist</title><style>body{font-family:Inter,sans-serif;max-width:920px;margin:24px auto;padding:0 16px;color:#0F172A}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #CBD5E1;padding:8px 10px;text-align:left}th{background:#F1F5F9}</style></head><body><h1>Scholyn.in — Counselling Choice-Filling Checklist</h1><p>Generated on ${new Date().toLocaleDateString('en-IN')} · Preference order (#1 highest priority)</p><table><thead><tr><th>Pref</th><th>Institution</th><th>Band</th><th>Programme fee</th><th>Entrance</th><th>Official Portal</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
     const blob = new Blob([htmlDoc], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
