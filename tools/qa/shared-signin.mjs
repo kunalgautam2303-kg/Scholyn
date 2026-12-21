@@ -51,7 +51,7 @@ async function fixture({ width = 1280, height = 820, reducedMotion = 'reduce', i
         window.dispatchEvent(new Event('scholyn-firebase-ready'));
       ` });
     }
-    if (req.isNavigationRequest() && ![login, '/'].includes(url.pathname)) {
+    if (req.isNavigationRequest() && ![login, '/', '/auth/student-guide-signup.html'].includes(url.pathname)) {
       return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Destination reached (fixture)</title>' });
     }
     return route.continue();
@@ -81,27 +81,8 @@ async function close(f) {
 try {
   const motion = await fixture({ width: 1366, height: 650, reducedMotion: 'no-preference' });
   await open(motion);
-  const points = await motion.page.evaluate(() => {
-    const elements = ['.login-compass-ring', '.login-compass-needle', '.login-route-draw'];
-    return elements.map(selector => {
-      const element = document.querySelector(selector);
-      const [animation] = element.getAnimations();
-      if (!animation || animation.effect.getTiming().iterations !== 1) return null;
-      const duration = animation.effect.getComputedTiming().activeDuration;
-      const style = () => selector === '.login-route-draw'
-        ? parseFloat(getComputedStyle(element).strokeDashoffset)
-        : getComputedStyle(element).transform;
-      animation.pause();
-      animation.currentTime = 200;
-      const early = style();
-      animation.currentTime = duration * .57;
-      const midway = style();
-      animation.currentTime = duration + 300;
-      return { duration, early, midway, settled: style() };
-    });
-  });
-  assert.ok(points.every(p => p && p.duration < 5000 && p.early !== p.midway && p.midway !== p.settled));
-  assert.equal(points[2].settled, 0);
+  assert.ok(await motion.page.getByRole('link', { name: 'Create an account', exact: true })
+    .evaluate(node => Number(getComputedStyle(node).fontWeight) >= 700 && parseFloat(getComputedStyle(node).fontSize) >= 14));
   const desktop = await motion.page.evaluate(() => {
     const box = selector => document.querySelector(selector).getBoundingClientRect();
     const column = box('.login-column'), form = box('.login-card'), art = box('.login-blueprint');
@@ -128,7 +109,33 @@ try {
   });
   assert.deepEqual(staticArt, { count: 0, offset: 0 });
   await close(calm);
-  console.log('Desktop placement and compass/path animation verified, including static reduced motion.');
+  for (const route of [login, '/auth/student-guide-signup.html']) {
+    const f = await fixture({ width: 1366, height: 650, reducedMotion: 'no-preference' });
+    await open(f, route);
+    const art = f.page.locator('.auth-motion-area');
+    const state = await art.evaluate(el => el.getAnimations({ subtree: true }).map(a => ({
+      loops: a.effect.getTiming().iterations === Infinity, state: a.playState
+    })));
+    assert.ok(state.length >= 3 && state.every(a => a.loops && a.state === 'running'), JSON.stringify(state));
+    const pause = f.page.getByRole('checkbox', { name: 'Pause animation', exact: true });
+    await pause.focus();
+    await pause.press('Space');
+    assert.ok(await pause.isChecked());
+    await f.page.waitForFunction(() => document.querySelector('.auth-motion-area')
+      .getAnimations({ subtree: true }).every(a => a.playState === 'paused'));
+    await pause.press('Space');
+    await f.page.waitForFunction(() => document.querySelector('.auth-motion-area')
+      .getAnimations({ subtree: true }).every(a => a.playState === 'running'));
+    await close(f);
+
+    const reduced = await fixture({ width: 1366, height: 650 });
+    await open(reduced, route);
+    assert.equal(await reduced.page.locator('.auth-motion-area')
+      .evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+    assert.equal(await reduced.page.getByRole('checkbox', { name: 'Pause animation', exact: true }).count(), 0);
+    await close(reduced);
+  }
+  console.log('Both forms loop, pause/resume by keyboard, and respect reduced motion.');
 
   for (const width of [320, 375, 768, 1024, 1440]) {
     const f = await fixture({ width, response: signedIn('student') });

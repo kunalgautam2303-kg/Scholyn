@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex,follow">
   <link rel="icon" href="../assets/images/logo.png?v=6de04a3ffc0c">
   <link rel="stylesheet" href="../assets/css/shared-signin.css">
+  <link rel="stylesheet" href="../assets/css/auth-motion-controls.css">
 </head>
 <body class="shared-login">
   <main class="login-shell">
@@ -37,8 +38,10 @@
       <footer class="login-footer">© 2026 Scholyn</footer>
     </div>
 
-    <aside class="login-blueprint" aria-labelledby="signin-blueprint-title">
-      <div class="login-blueprint-intro">
+    <aside class="login-blueprint auth-motion-area" aria-labelledby="signin-blueprint-title">
+      <input class="auth-motion-choice" type="checkbox" id="pause-art-motion">
+      <label class="auth-motion-label" for="pause-art-motion">Pause animation</label>
+      <div class="login-blueprint-intro login-motion-target">
         <svg viewBox="0 0 160 160" width="126" height="126" aria-hidden="true">
           <circle class="login-compass-ring" cx="80" cy="80" r="74" fill="none" stroke="#597fc9" stroke-width="1.5" stroke-dasharray="4 7"/>
           <circle cx="80" cy="80" r="59" fill="#fff" stroke="#b1c8f2"/>
@@ -52,7 +55,7 @@
         <h2 id="signin-blueprint-title">Pick up where you left off.</h2>
         <p>One Scholyn account takes you back to the tools and workspace you already use.</p>
       </div>
-      <div class="login-blueprint-route" aria-hidden="true">
+      <div class="login-blueprint-route login-motion-target" aria-hidden="true">
         <p>Your Scholyn workspace</p>
         <svg viewBox="0 0 350 64" width="350" height="64">
           <path d="M15 52C65 16 104 20 169 29S242 45 335 13" fill="none" stroke="#dce7ff" stroke-width="3" stroke-linecap="round"/>
