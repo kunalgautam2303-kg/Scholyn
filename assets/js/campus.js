@@ -112,8 +112,18 @@ function fmtLoc(city, stateName) {
 }
 
 async function initStorageAndHash() {
-  const aliases = await getJSON('./data/legacy.json');
-  const resolve = id => BY_ID.has(id) ? id : aliases.alias[id];
+  let aliases = {};
+  let aliasMapAvailable = false;
+  try {
+    const legacy = await getJSON('./data/legacy.json');
+    if (legacy?.alias && typeof legacy.alias === 'object' && !Array.isArray(legacy.alias)) {
+      aliases = legacy.alias;
+      aliasMapAvailable = true;
+    }
+  } catch {
+    // The alias map is optional; current IDs can still initialize without it.
+  }
+  const resolve = id => BY_ID.has(id) ? id : (Object.hasOwn(aliases, id) ? aliases[id] : id);
   const valid = list => Array.from(new Set((Array.isArray(list)?list:[]).map(resolve).filter(id=>BY_ID.has(id))));
   state.shortlist = valid(safeStorageGet('scholyn_v3_shortlist', []));
   if (!safeStorageGet('scholyn_v3_migrated',false)) {
@@ -121,7 +131,7 @@ async function initStorageAndHash() {
     if (Array.isArray(old)) {
       state.shortlist = valid([...state.shortlist,...old]);
       safeStorageSet('scholyn_v3_shortlist',state.shortlist);
-      safeStorageSet('scholyn_v3_migrated',true);
+      if (aliasMapAvailable) safeStorageSet('scholyn_v3_migrated',true);
     }
   }
   state.shortlistTags = safeStorageGet('scholyn_v3_shortlist_tags', {}) || {};

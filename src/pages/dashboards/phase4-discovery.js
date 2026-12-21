@@ -23,7 +23,7 @@ async function bootPhase4Discovery() {
         <button class="scale-btn wide" type="submit">Search University Directory</button>
       </form>
       <div class="scale-item-actions" style="margin-top:12px">
-        <a class="scale-btn secondary" id="phase4UniversityConnect" href="../university-connect/index.html">Explore University Connect</a>
+        <a class="scale-btn secondary" id="phase4UniversityConnect" href="../universities/">Explore universities</a>
       </div>
       <div class="scale-notice">Search and conversion analytics are stored only as bounded owner-scoped counters. Queries, profile text and browsing history are not written to analytics.</div>
     </article>`);

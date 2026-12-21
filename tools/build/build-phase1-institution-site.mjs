@@ -533,7 +533,7 @@ function renderLibraryDocument({ title, description, canonicalPath, body, script
 }
 
 function renderHeader(active = '') {
-  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/institutions/"${active === 'directory' ? ' class="active"' : ''}>College Library</a><a href="/assessment/">Career Assessment</a><a href="/university-connect/">University Connect</a></nav></div></header>`;
+  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/institutions/"${active === 'directory' ? ' class="active"' : ''}>College Library</a><a href="/assessment/">Career Assessment</a></nav></div></header>`;
 }
 
 function renderFooter() {

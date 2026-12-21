@@ -46,10 +46,10 @@ try {
       'admin/dashboard.html':'dashboard/dashboard.html', 'dashboard/profile.html':'dashboard/dashboard.html',
       'dashboard/settings.html':'dashboard/dashboard.html', 'saved/index.html':'student/dashboard.html',
       'university/dashboard.html':'index.html', 'school-connect/index.html':'index.html',
-      'campus/index.html':'university-connect/index.html'
+      'campus/index.html':'universities/', 'university-connect/index.html':'index.html'
     };
     const target=legacy[file] || file;
-    const protectedRoute=/data-auth-gate=["']protected["']/.test(read(target)) || target==='university-connect/index.html';
+    const protectedRoute=/data-auth-gate=["']protected["']/.test(read(target.endsWith('/') ? target + 'index.html' : target));
     const expected=new URL(protectedRoute ? 'auth/login.html' : target,BASE);
     const responses=[];
     page.on('response',r=>{if(r.request().resourceType()==='document') responses.push(r);});
