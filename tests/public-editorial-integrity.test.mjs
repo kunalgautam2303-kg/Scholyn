@@ -91,7 +91,7 @@ test('all eight journey scenes and their destinations survive without scripting'
     programme: './discover/?type=Course',
     college: './universities/',
     abroad: './study-abroad/',
-    future: './auth/register-student.html',
+    future: './auth/student-guide-signup.html',
   };
   assert.ok(story.includes('href="#questions"'));
   for (const [id, href] of Object.entries(destinations)) {
