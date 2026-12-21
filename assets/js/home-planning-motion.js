@@ -2,52 +2,12 @@
 (() => {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const stage = document.getElementById("student-stage");
-  const advice = document.getElementById("stage-advice");
-  const choices = [
-    ["Compare streams and subject choices", "./pathways/#subjects"],
-    ["Explore careers and the subjects they need", "./discover/?type=Career"],
-    ["Compare courses and admission routes", "./discover/?type=Course"],
-    ["Build a skill for your next role", "./skills/?stage=18"]
-  ];
-  function advise(){
-    const choice=choices[stage.selectedIndex-1];
-    advice.replaceChildren();
-    if(choice) {
-      const link=document.createElement("a");
-      link.href=choice[1];
-      link.textContent=choice[0]+" →";
-      advice.append(link);
-    }
+  // Preserve bookmarks to the former homepage section.
+  function openLegacyGuidance() {
+    if (location.hash === "#next-steps") location.replace("./career-guidance/");
   }
-  stage.addEventListener("change",advise);
-  advise();
-  const nextSteps=document.getElementById("next-steps");
-  const guidance = nextSteps.closest("details");
-  // Open before fragment navigation even in browsers that leave details collapsed.
-  if (guidance) {
-    if (location.hash === "#next-steps") guidance.open = true;
-    document.querySelectorAll('a[href="#next-steps"]').forEach(link => {
-      link.addEventListener("click", () => { guidance.open = true; });
-    });
-  }
-  if ("IntersectionObserver" in window) {
-    const back = document.getElementById("backToTop");
-    if (back) {
-      new IntersectionObserver(([entry]) => {
-        back.classList.toggle("over-guidance", entry.isIntersecting);
-      }).observe(nextSteps);
-    }
-  }
-  if("IntersectionObserver" in window && !reduce.matches){
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(entry=>entry.isIntersecting)){
-        nextSteps.classList.add("arrived");
-        observer.disconnect();
-      }
-    },{threshold:0.12});
-    observer.observe(nextSteps);
-  }
+  openLegacyGuidance();
+  addEventListener("hashchange", openLegacyGuidance);
   const root = document.getElementById("stats");
   const wrap = root?.querySelector(".hm-wrap");
   const controls = root?.querySelector(".hm-plan-controls");

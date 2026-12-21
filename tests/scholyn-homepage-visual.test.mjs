@@ -62,11 +62,14 @@ try {
     assert.match(await page.locator('.hm-hero h1').evaluate(el=>getComputedStyle(el).fontFamily),/Inter/);
     assert.equal(await page.locator('.hm').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 252)');
     assert.equal(await page.locator('.hm-word-live').evaluate(el=>getComputedStyle(el).color),'rgb(33, 84, 191)');
-    assert.equal(await page.locator('#next-steps .hm-next-item').count(),3);
+    assert.equal(await page.locator('#next-steps, #student-stage, .hm-next, details.hm-direction').count(),0);
+    assert.equal(await page.getByText(/make your next decision with confidence/i).count(),0);
+    assert.equal(await page.locator('#stats + #counsellors').count(),1);
     assert.equal(await page.locator('#trust, .hm-src').count(),0,'Removed homepage sections must not return');
     assert.equal(await page.getByText('How Scholyn builds trust',{exact:true}).count(),0);
-    assert.deepEqual(await page.locator('#next-steps .hm-next-item').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['assessment/index.html','./pathways/','./faq/']);
-    assert.equal(await page.locator('.hm-next-intro').evaluate(el=>getComputedStyle(el).position),'static');
+    for(const selector of ['.scholyn-public-links','.scholyn-public-menu','.hm-services','footer']){
+      assert.equal(await page.locator(selector+' a[href="./career-guidance/"]').count(),1);
+    }
     assert.equal(await page.locator('#questions a[href*="type=Guide"]').count(),0);
     assert.equal(await page.locator('#counsellors a[href*="type=Guide"]').count(),0);
     assert.equal(await page.locator('#questions .hm-q').count(),4);
@@ -219,43 +222,45 @@ try {
     assert.notEqual(await page.locator('#play').innerText(),'Pause');
     await page.close();
   });
-  await check('Compact next steps, responsive paths and stage suggestions',async()=>{
+  await check('Career guidance page, responsive paths and stage suggestions',async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900}});
+    const guidance=new URL('career-guidance/',BASE).href;
     try {
-      await page.goto(BASE,{waitUntil:'domcontentloaded'});
-      await page.evaluate(()=>document.fonts.ready);
-      const section=page.locator('#next-steps');
-      const summary=page.locator('.hm-direction summary');
-      assert.equal(await page.locator('.hm-direction #next-steps').count(),1);
-      assert.equal(await page.locator('#next-steps').count(),1);
+      await page.goto(BASE);
       assert.equal(await page.getByText(/find your own path with confidence/i).count(),0);
-      assert.ok(await section.isHidden());
-      await summary.focus();
-      await page.keyboard.press('Enter');
-      await section.scrollIntoViewIfNeeded();
-      await page.waitForSelector('#next-steps.arrived');
-      assert.deepEqual(await section.locator('.hm-next-item').evaluateAll(items=>items.map(i=>getComputedStyle(i).animationDelay)),['0s','0.1s','0.2s']);
-      for(const [i,target] of ['./pathways/#subjects','./discover/?type=Career','./discover/?type=Course','./skills/?stage=18'].entries()){
-        await page.selectOption('#student-stage',{index:i+1});
-        assert.equal(await page.locator('#stage-advice a').getAttribute('href'),target);
-      }
-      const {height}=await section.boundingBox();
-      assert.ok(height>=360 && height<=550, 'Desktop guidance content height '+height);
-      await page.screenshot({path:path.join(OUT,'next-steps-desktop.png')});
       assert.equal(await page.locator('.hm-services > .hm-global').getAttribute('href'),'./study-abroad/');
-      await page.selectOption('#student-stage',{index:0});
-      assert.equal(await section.locator('#stage-advice a').count(),0);
-      await summary.click();
-      assert.ok(await section.isHidden());
-      await page.locator('header .scholyn-public-links a[href="#next-steps"]').click();
-      await section.waitFor({state:'visible'});
+      const card=page.locator('a.hm-direction');
       for(const [width,columns] of [[1440,4],[1024,4],[768,2],[375,1],[320,1]]){
         await page.setViewportSize({width,height:850});
         const cards=await page.locator('.hm-q').evaluateAll(items=>items.map(i=>i.getBoundingClientRect().top));
         assert.equal(cards.filter(y=>y===cards[0]).length,columns);
-        assert.ok(await section.evaluate(el=>el.scrollWidth<=el.clientWidth));
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       }
+      await card.press('Enter');
+      await page.waitForURL(guidance);
+      assert.equal(await page.locator('h1').innerText(),'Make your next decision with confidence.');
+      assert.deepEqual(await page.locator('.resource-item').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),
+        ['../assessment/index.html','../pathways/','../faq/']);
+      assert.deepEqual(await page.locator('.resource-item').evaluateAll(els=>els.map(e=>getComputedStyle(e).animationDelay)),['0s','0.1s','0.2s']);
+      for(const [i,target] of ['../pathways/#subjects','../discover/?type=Career','../discover/?type=Course','../skills/?stage=18'].entries()){
+        await page.selectOption('#student-stage',{index:i+1});
+        assert.equal(await page.locator('#stage-advice a').getAttribute('href'),target);
+      }
+      await page.selectOption('#student-stage',{index:0});
+      assert.equal(await page.locator('#stage-advice a').count(),0);
+      for(const width of [320,375,768,1024,1440]){
+        await page.setViewportSize({width,height:900});
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        if(width===375 || width===1440) await page.screenshot({path:path.join(OUT,'guidance-'+width+'.png'),fullPage:true});
+      }
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.equal(await page.locator('.resource-item').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+      await page.locator('.back').click();
+      await page.waitForURL(new URL('#questions',BASE).href);
+      await page.locator('header .scholyn-public-links a[href="./career-guidance/"]').click();
+      await page.waitForURL(guidance);
+      await page.goto(new URL('#next-steps',BASE).href,{waitUntil:'commit'});
+      await page.waitForURL(guidance);
     } finally { await page.close(); }
   });
   await check('Planning motion: static shortcuts, native scroll, arrows and keyboard',async()=>{
@@ -293,7 +298,6 @@ try {
     await page.screenshot({path:path.join(OUT,'planning-short-desktop.png')});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>!document.querySelector('#stats').classList.contains('is-scroll-stage'));
-    assert.equal(await page.locator('.hm-next-item').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.close();
   });
   await check('Separate directories, fields, degree groups and shortlists',async()=>{

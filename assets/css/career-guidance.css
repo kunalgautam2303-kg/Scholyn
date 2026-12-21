@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--lx-ivory);
+  color: var(--lx-ink);
+  font: 1rem/1.5 var(--lx-sans);
+}
+.wrap { width: min(1160px, 92%); margin-inline: auto; }
+a { color: var(--lx-gold-deep); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #174cad; outline-offset: 4px; }
+.skip:not(:focus) { position: absolute; clip-path: inset(100%); }
+header { border-bottom: 1px solid var(--lx-line); }
+header nav, header a { display: flex; align-items: center; gap: 8px; }
+header nav { justify-content: space-between; padding: 14px 0; }
+header a { min-height: 44px; font-weight: 600; text-decoration: none; }
+.brand { font-size: 24px; color: var(--lx-ink); letter-spacing: -.04em; }
+.back { font-size: 14px; }
+.back:hover { text-decoration: underline; }
+main { padding-block: clamp(22px, 4vw, 56px); }
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(26px, 4vw, 56px);
+  border-radius: 28px;
+  background: #dfeaff;
+}
+.copy { min-width: 0; }
+.eyebrow {
+  color: #174cad;
+  text-transform: uppercase;
+  font: 700 12px/1.5 var(--lx-sans);
+  letter-spacing: .16em;
+}
+h1 {
+  max-width: 21ch;
+  margin: 14px 0;
+  font: 600 clamp(2.1rem, 4.2vw, 3.75rem)/1.08 var(--lx-sans);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+p { margin: 0; color: var(--lx-ink-2); }
+.compass { width: 30%; height: auto; flex: none; margin-right: 2%; }
+label { display: block; margin: 26px 0 6px; font-size: 15px; font-weight: 600; }
+select {
+  width: min(100%, 360px);
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #7186a5;
+  border-radius: 12px;
+  background: white;
+  font: inherit;
+  color: inherit;
+}
+#stage-advice { margin: 10px 0 -20px; min-height: 24px; font-size: 15px; font-weight: 600; }
+#stage-advice a { color: #17469a; }
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.resource-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  border: 1px solid #d7e3f2;
+  border-radius: 22px;
+  background: white;
+  padding: clamp(20px, 2vw, 30px);
+  text-decoration: none;
+}
+.resource-item:is(:hover, :focus-visible) { border-color: #7199df; background: #fafdff; }
+.resource-item h2 { font: 600 clamp(1.2rem, 1.65vw, 1.5rem)/1.2 var(--lx-sans); margin: 0 0 7px; }
+.resource-item p { font-size: .95rem; }
+.resource-arrow { position: absolute; right: 24px; top: 22px; font-size: 24px; }
+dialog { max-width: min(420px, 92%); padding: 28px; border: 0; border-radius: 20px; color: inherit; }
+dialog::backdrop { background: #10244a80; }
+dialog h2 { margin-top: 0; }
+dialog a { display: inline-block; padding-block: 18px; font-weight: 600; }
+dialog button { font: inherit; background: white; padding: 10px 18px; border: 1px solid #7186a5; border-radius: 12px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .resource-item { animation: rise .44s var(--lx-ease) backwards; }
+  .resource-item:nth-child(2) { animation-delay: .1s; }
+  .resource-item:nth-child(3) { animation-delay: .2s; }
+  @keyframes rise { from { transform: translateY(12px); opacity: .4; } }
+}
+@media (max-width: 850px) {
+  .resource-list { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .resource-item { flex-direction: row; align-items: center; gap: 14px; padding: 18px; }
+  .resource-icon { width: 30px; flex: none; }
+  .resource-arrow { position: static; margin-left: auto; }
+}
+@media (max-width: 650px) {
+  .intro { border-radius: 22px; padding: 24px 20px; }
+  .compass { position: absolute; width: 58px; top: 7px; right: 8px; }
+  h1 { margin-top: 24px; font-size: clamp(1.85rem, 8vw, 2.25rem); }
+  .brand { font-size: 20px; gap: 4px; }
+  .brand img { width: 32px; height: 32px; }
+  .back { font-size: 13px; gap: 4px; }
+  #stage-advice { margin-bottom: 0; min-height: 0; }
+  .resource-item { border-radius: 18px; padding: 16px; gap: 12px; }
+  .resource-item h2 { font-size: 1.1rem; }
+  .resource-item p { font-size: .9rem; }
+}
+@media (max-width: 380px) {
+  .resource-arrow { display: none; }
+  .resource-icon { width: 25px; }
+}
