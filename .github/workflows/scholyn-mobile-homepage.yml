@@ -33,13 +33,21 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Test narrow screens, desktop, scrolling and reduced motion
         env:
-          SCHOLYN_TEST_URL: http://127.0.0.1:4173/
+          SCHOLYN_TEST_URL: http://127.0.0.1:4173/Scholyn/
           SCHOLYN_TEST_WEBKIT: '1'
+          SCHOLYN_MOBILE_EVIDENCE: artifacts/mobile-homepage
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/scholyn-mobile.log 2>&1 &
+          ln -s github-pages artifacts/Scholyn
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory artifacts > /tmp/scholyn-mobile.log 2>&1 &
           for attempt in $(seq 1 30); do
             if curl -fsS -o /dev/null "$SCHOLYN_TEST_URL"; then break; fi
             sleep 1
           done
           curl -fsS -o /dev/null "$SCHOLYN_TEST_URL"
           node tools/qa/homepage-mobile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-homepage-screenshots
+          path: artifacts/mobile-homepage/
+          if-no-files-found: ignore

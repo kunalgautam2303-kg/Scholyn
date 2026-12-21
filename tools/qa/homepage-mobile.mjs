@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
 import { chromium, webkit } from 'playwright';
 
 const base = process.env.SCHOLYN_TEST_URL || 'http://127.0.0.1:4173/';
+const evidence = process.env.SCHOLYN_MOBILE_EVIDENCE;
+if (evidence) await mkdir(evidence, {recursive:true});
 const projects = [
   [chromium, [{ width: 320, height: 568 }, { width: 375, height: 667 }, { width: 430, height: 932 },
     { width: 768, height: 900 }, { width: 1024, height: 800 }, { width: 1440, height: 900 }]],
@@ -21,6 +24,7 @@ for (const [engine, sizes] of projects) {
       await page.waitForSelector('.hm-journey.is-moving');
       await page.waitForFunction(() => document.fonts.status === 'loaded');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (evidence) await page.screenshot({path:`${evidence}/${engine.name()}-${viewport.width}-hero.png`});
       const pagePosition = () => page.evaluate(() => {
         const j = document.querySelector('.hm-journey');
         const distance = parseFloat(j.style.getPropertyValue('--distance'));
@@ -58,6 +62,7 @@ for (const [engine, sizes] of projects) {
         assert.equal(await track.locator('.hm-plan-panel[href*="category="]').count(),6);
         assert.match(await track.locator('[aria-current="step"]').getAttribute('href'), /career-practical/);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        if (evidence) await controls.screenshot({path:`${evidence}/${engine.name()}-${viewport.width}-skills-controls.png`});
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.waitForFunction(() => !document.querySelector('.hm-journey').classList.contains('is-moving'));
         await skills.scrollIntoViewIfNeeded();
