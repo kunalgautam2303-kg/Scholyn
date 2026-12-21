@@ -19,7 +19,7 @@ const protectedPathRules = [
   { match: "/assessment/", roles: ["student", "counselor", "school", "admin"] },
   { match: "/careers/guides.html", roles: ["student", "counselor", "school", "admin"] },
   { match: "/careers/guide.html", roles: ["student", "counselor", "school", "admin"] },
-  { match: "/careers/stream-guide.html", roles: ["student", "counselor", "school", "admin"] },
+  { match: "/careers/stream-guide.html", roles: ["student", "counselor", "school", "admin", "career-guide"] },
   { match: "/counselor-academy/", roles: [] },
   { match: "/school-connect/", roles: ["school", "admin"] },
   { match: "/university-connect/", roles: ["admin"] }
@@ -103,6 +103,7 @@ function requiredIntegrityRoute(session, pathname) {
 
   if (isAccountPage) return "";
   if (profile.accountStatus === "deletion_requested") return rel("auth/account.html");
+  if (role === "career-guide" && path === "/careers/stream-guide.html") return "";
   if (isOwnDashboard) return "";
 
   if (role === "student" && (profile.mobileVerified !== true || profile.accountStatus !== "active")) {
@@ -149,6 +150,12 @@ async function readSession() {
   if (backend?.getCurrentSession) {
     try {
       const session = await backend.getCurrentSession();
+      if (cleanPath(location.pathname) === "/careers/stream-guide.html"
+          && session?.profile?.accountStatus !== "deletion_requested"
+          && (!session?.role || requiredIntegrityRoute(session, location.pathname))) {
+        const guidance = await backend.getCareerGuideSession?.().catch(() => null);
+        if (guidance?.uid && guidance.role === "career-guide") return normalize(guidance);
+      }
       if (session?.role && session?.uid) {
         persistSession(session);
         return normalize(session);

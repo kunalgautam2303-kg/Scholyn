@@ -1,6 +1,6 @@
 // Compile with tailwindcss 3.4.17 from the repo root.
 module.exports = {
-      content: ["./auth/student-guide-login.html","./careers/stream-guide.html","./assets/js/student-stream-guide.js"],
+      content: ["./auth/student-guide-login.html","./auth/student-guide-signup.html","./careers/stream-guide.html","./assets/js/student-stream-guide.js"],
       theme: {
         extend: {
           colors: {
