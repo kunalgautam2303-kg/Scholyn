@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { assertNoPrivateSchoolDemo } from './verify-private-school-demo-output.mjs';
 
 const previewCta = '<a class="hm-pill gold" href="./school-dashboard/">Explore the School Dashboard';
 const liveCta = '<a class="hm-pill gold" href="./schools/">Explore the School Dashboard';
@@ -35,6 +36,7 @@ export async function prepareProductionSchoolSurface(root) {
   await fs.rm(path.join(root, 'assets/js/schools.js'), { force: true });
   // Build-only HTML mirrors must not expose development-only links as public routes.
   await fs.rm(path.join(root, 'src/pages/public/home/index.source.html'), { force: true });
+  await assertNoPrivateSchoolDemo(root);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
