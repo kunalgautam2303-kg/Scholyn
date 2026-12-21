@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const demoNames = /^(?:school-dashboard|admin-school-demo)(?:-[a-z-]+\.(?:css|js)|\.(?:html|css|js))?$/i;
 const demoMarker = /SCH-DEMO-001|8-Milestone Counsellor Mastery Path|Private Scholyn administrator demo/;
-const textExtensions = new Set(['', '.html', '.htm', '.js', '.mjs', '.json', '.css', '.txt', '.xml', '.csv', '.map']);
+const textExtensions = new Set(['', '.html', '.htm', '.js', '.mjs', '.cjs', '.json', '.css', '.txt', '.xml', '.csv', '.map']);
 
 export async function assertNoPrivateSchoolDemo(root) {
   let scanned = 0;
