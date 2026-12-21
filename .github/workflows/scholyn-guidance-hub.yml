@@ -8,6 +8,7 @@ on:
       - 'assets/js/guidance-kit*.js'
       - 'tools/build/guidance-kit-tailwind.*'
       - 'tools/qa/career-guidance-hub.mjs'
+      - 'tests/student-interface-completeness.test.mjs'
       - '.github/workflows/scholyn-guidance-hub.yml'
 permissions:
   contents: read
@@ -26,6 +27,7 @@ jobs:
         run: |
           node --check assets/js/guidance-kit.js
           node --check assets/js/guidance-kit-data.js
+          node --test --test-name-pattern='redesigned guidance tools' tests/student-interface-completeness.test.mjs
           node --test tests/development-preview.test.mjs
           node tools/build/build-github-pages-preview.mjs
           ln -s artifacts/github-pages Scholyn
