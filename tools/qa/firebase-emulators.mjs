@@ -46,6 +46,13 @@ assert.equal((await read("school reloads saved profile",profile,token)).fields.c
 await patch("school cannot approve itself",profile,{...schoolData,...strings({approvalStatus:"approved"})},token,403);
 await read("signed-out profile access denied",profile,null,403);
 await read("school has no admin access","adminProfiles/"+uid,token,403);
+const privateDemo = "privateSchoolDemo/active";
+await patch("seed private demo through emulator administrator", privateDemo, {
+  ...strings({document:"<!doctype html><p>Fictional test package only</p>"}), version:{integerValue:"1"}
+},"owner");
+await read("signed-out users cannot read private demo",privateDemo,null,403);
+await read("school accounts cannot read private demo",privateDemo,token,403);
+await patch("school accounts cannot replace private demo",privateDemo,schoolData,token,403);
 const student = user();
 const {localId:sid,idToken:other} = await account("signUp",student);
 assert.notEqual(uid,sid);
