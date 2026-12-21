@@ -28,13 +28,11 @@
             <p class="auth-message" id="sharedLoginMessage" role="alert" hidden></p>
             <label for="email">Registered email</label>
             <input id="email" type="email" autocomplete="username" autocapitalize="none" required>
-            <div class="login-label-row">
-              <label for="password">Password</label>
-              <a href="forgot-password.html">Forgot password?</a>
-            </div>
+            <label for="password">Password</label>
             <input id="password" type="password" autocomplete="current-password" required>
             <button type="submit" class="login-submit">Sign in</button>
           </form>
+          <p class="login-recovery"><a href="forgot-password.html">Forgot password?</a></p>
           <p class="login-create" id="signin-create">New to Scholyn? <a href="role-selection.html">Create an account</a>.</p>
           <p class="login-note">This device stays signed in. Log out when you finish on a shared device.</p>
           <noscript><p>Turn on JavaScript to sign in securely.</p></noscript>
@@ -45,11 +43,13 @@
     <aside class="login-blueprint" aria-labelledby="signin-blueprint-title">
       <div class="login-blueprint-intro">
         <svg viewBox="0 0 160 160" width="126" height="126" aria-hidden="true">
-          <circle cx="80" cy="80" r="74" fill="none" stroke="#597fc9" stroke-width="1.5" stroke-dasharray="4 7"/>
+          <circle class="login-compass-ring" cx="80" cy="80" r="74" fill="none" stroke="#597fc9" stroke-width="1.5" stroke-dasharray="4 7"/>
           <circle cx="80" cy="80" r="59" fill="#fff" stroke="#b1c8f2"/>
           <path d="M80 31v98M31 80h98" stroke="#bdcef0" stroke-width="1.5"/>
+          <g class="login-compass-needle">
           <path d="M80 68 113 47 92 80 80 92 47 113 68 80Z" fill="#85a9ed"/>
           <path d="M80 68 113 47 92 80 80 92 68 80Z" fill="#204bb1"/>
+          </g>
           <circle cx="80" cy="80" r="7" fill="#fff" stroke="#122759" stroke-width="3"/>
         </svg>
         <h2 id="signin-blueprint-title">Pick up where you left off.</h2>
@@ -58,7 +58,8 @@
       <div class="login-blueprint-route" aria-hidden="true">
         <p>Your Scholyn workspace</p>
         <svg viewBox="0 0 350 64" width="350" height="64">
-          <path d="M15 52C65 16 104 20 169 29S242 45 335 13" fill="none" stroke="#2455bd" stroke-width="3" stroke-linecap="round"/>
+          <path d="M15 52C65 16 104 20 169 29S242 45 335 13" fill="none" stroke="#dce7ff" stroke-width="3" stroke-linecap="round"/>
+          <path class="login-route-draw" pathLength="100" d="M15 52C65 16 104 20 169 29S242 45 335 13" fill="none" stroke="#2455bd" stroke-width="3" stroke-linecap="round"/>
           <circle cx="15" cy="52" r="6" fill="#10244a"/>
           <circle cx="168" cy="29" r="6" fill="#2455bd"/>
           <circle cx="335" cy="13" r="6" fill="#087e68"/>
