@@ -28,7 +28,7 @@ const staticCourses = [
     fullName: "Bachelor of Design",
     summary: "B.Des is an undergraduate design degree for students interested in product, communication, UX, fashion, interior, animation or design innovation careers.",
     eligibility: "Class 12 from a recognised board. Many institutes use design aptitude tests, portfolio, situation test or interview rounds.",
-    links: ["/careers/index.html?domain=design", "/careers/exams.html", "/questions/how-to-choose-college/"]
+    links: ["/careers/index.html?domain=design", "/careers/exams.html", "/questions/what-to-check-before-college-admission/"]
   }
 ];
 
@@ -149,24 +149,6 @@ function examPage(exam) {
   }));
 }
 
-function questionPage(faq) {
-  const id = faq.id || slug(faq.question);
-  write(path.join(repoRoot, "questions", id, "index.html"), page({
-    title: `${faq.question} | Scholyn`,
-    description: faq.answer.slice(0, 155),
-    canonical: `${ROOT_URL}/questions/${id}/`,
-    h1: faq.question,
-    label: "Student Question",
-    lead: faq.answer,
-    sections: [
-      { heading: "Direct answer", html: `<p>${esc(faq.answer)}</p>` },
-      { heading: "How to use this answer", html: `<p>Use this guidance as a starting point, then compare eligibility, subjects, entrance exams, course fit, college quality and personal interest before making a final decision.</p>` },
-      { heading: "Next step", html: `<p>Open related Scholyn pages below and shortlist options that match your class, stream, budget, location and long-term goal.</p>` }
-    ],
-    ctaLinks: (faq.links || ["/careers/index.html", "/universities/index.html", "/careers/exams.html"]).slice(0, 4).map(link => ({ href: link, label: link.includes("universit") ? "College library" : link.includes("exam") ? "Exam guide" : "Related guide" }))
-  }));
-}
-
 function coursePage(course) {
   write(path.join(repoRoot, "courses", course.id, "index.html"), page({
     title: `${course.name} Course Guide | Scholyn`,
@@ -219,7 +201,7 @@ function universityPage(item) {
     ctaLinks: [
       { href: `/universities/details.html?id=${encodeURIComponent(id)}`, label: "Detailed institution page" },
       { href: "/universities/index.html", label: "University library" },
-      { href: "/questions/how-to-choose-college/", label: "How to choose college" }
+      { href: "/questions/what-to-check-before-college-admission/", label: "How to choose college" }
     ]
   }));
 }
@@ -230,7 +212,7 @@ function universityPage(item) {
 // source-backed career pages with shallow fallback content.
 
 (readJSON("exams.json")?.exams || []).forEach(examPage);
-(readJSON("faqs.json")?.faqs || []).forEach(questionPage);
+// Only the SEO builder publishes question pages from data/questions.json.
 staticCourses.forEach(coursePage);
 staticComparisons.forEach(comparisonPage);
 
@@ -238,4 +220,4 @@ staticComparisons.forEach(comparisonPage);
   .filter(item => item && item.indexable !== false)
   .forEach(universityPage);
 
-console.log("Generated clean public pages for careers, exams, questions, courses, comparisons and public university records.");
+console.log("Generated clean public pages for careers, exams, courses, comparisons and public university records.");
