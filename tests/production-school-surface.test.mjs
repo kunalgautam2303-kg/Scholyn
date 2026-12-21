@@ -8,7 +8,7 @@ import {prepareProductionSchoolSurface} from '../scripts/prepare-production-scho
 test('production serves the styled school gateway and isolates the fictional demo from real accounts', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(),'scholyn-no-demo-'));
   try {
-    for (const dir of ['school-dashboard','admin-school-demo','schools','assets/js','assets/css','auth','school','counselor','student','src/pages/public/home']) {
+    for (const dir of ['school-dashboard','admin-school-demo','schools','assets/js','assets/css','auth','school','counselor','student','src/pages/public/home','src/pages/dashboards/admin/dashboard']) {
       await fs.mkdir(path.join(root,dir),{recursive:true});
     }
     const fixtures = {
@@ -22,6 +22,8 @@ test('production serves the styled school gateway and isolates the fictional dem
       'admin-school-demo/index.html':'Legacy public demo artifact',
       'assets/js/schools.js':'Demo only',
       'src/pages/public/home/index.source.html':'Preview HTML source',
+      'src/pages/dashboards/admin-school-demo.js':'Build-only launcher mirror',
+      'src/pages/dashboards/admin/dashboard/school-demo.source.html':'Build-only launcher page mirror',
       'schools/index.html':await fs.readFile(new URL('../schools/index.html',import.meta.url),'utf8'),
       'assets/css/school-gateway.css':'',
       'assets/js/school-gateway.js':'',
@@ -54,6 +56,8 @@ test('production serves the styled school gateway and isolates the fictional dem
     await assert.rejects(fs.stat(path.join(root,'school-dashboard')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'assets/js/schools.js')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'src/pages/public/home/index.source.html')),{code:'ENOENT'});
+    await assert.rejects(fs.stat(path.join(root,'src/pages/dashboards/admin-school-demo.js')),{code:'ENOENT'});
+    await assert.rejects(fs.stat(path.join(root,'src/pages/dashboards/admin/dashboard/school-demo.source.html')),{code:'ENOENT'});
     await fs.writeFile(path.join(root,'assets/js/renamed-bundle.js'),'const school = "SCH-DEMO-001";');
     await assert.rejects(prepareProductionSchoolSurface(root), /Private school demo content in public output: assets/);
   } finally { await fs.rm(root,{recursive:true,force:true}); }
