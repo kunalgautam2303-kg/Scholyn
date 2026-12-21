@@ -17,10 +17,13 @@ async function handleSubmit(event, form) {
     let session;
     let profile = {};
     let role = "";
+    let destination;
     if (form.id === "loginForm") {
       session = await backend.signIn({ email: field("email"), password: field("password") });
       role = normalizeRole(session.role);
-      await window.checkSharedAdminLogin?.(backend, session);
+      if (window.resolveSharedSignInDestination) {
+        destination = await window.resolveSharedSignInDestination(backend, session);
+      }
       await saveFirebaseAuthLog(backend, "login", role, session, session.profile || {});
     } else {
       requireMatchingPasswords();
@@ -37,9 +40,9 @@ async function handleSubmit(event, form) {
       sendRegistrationCopy(role, profile, session);
       await saveFirebaseAuthLog(backend, "registration", role, session, profile);
     }
-    saveSession(session);
-    const destination = getRedirectUrl(session);
-    if (destination) window.location.href = destination;
+    if (session?.role) saveSession(session);
+    const redirect = destination ?? getRedirectUrl(session);
+    if (redirect) window.location.href = redirect;
   } catch (error) {
     showMessage(form, error.message || "Could not complete this action.");
   } finally {

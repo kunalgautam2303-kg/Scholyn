@@ -43,6 +43,7 @@ try {
    try {
     // Follow the known legacy routes and wait for the signed-out landing page before measuring fonts.
     const legacy = {
+      'auth/role-selection.html':'auth/student-guide-signup.html',
       'admin/dashboard.html':'dashboard/dashboard.html', 'dashboard/profile.html':'dashboard/dashboard.html',
       'dashboard/settings.html':'dashboard/dashboard.html', 'saved/index.html':'student/dashboard.html',
       'university/dashboard.html':'index.html', 'school-connect/index.html':'index.html',

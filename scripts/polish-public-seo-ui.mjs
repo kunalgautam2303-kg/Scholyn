@@ -72,6 +72,16 @@ function polishPage(input, page) {
     html = html.replace(/<\/body>/i, `${publicFooter(type)}\n</body>`);
   }
 
+  // Older generated pages already have a footer; update only the generic signup link.
+  html = html.replace(/(<a href="(?:\.\.\/|\/)auth\/)register-student\.html(">Create student account<\/a>)/g, '$1student-guide-signup.html$2');
+
+  // Older publication detail guides may already contain the school-account action.
+  html = html
+    .replace(/(data-discovery-cta="account-creation" href=")(?:\/|(?:\.\.\/)+)auth\/register-student\.html(\?[^"]*)?(">)(?:Create student account)(<\/a>)/g,
+      '$1/schools/$2$3Join through your school$4')
+    .replace('<p>Create a student account to save careers, exams and planning notes.</p>',
+      '<p>If your school uses Scholyn, join its workspace to save careers, exams and planning notes.</p>');
+
   // Public hubs also run under a project subdirectory on GitHub Pages.
   if (['courses/index.html', 'exams/index.html'].includes(page.outputFile)) {
     html = html.replace(/(href|src)="\/(?!\/)/g, '$1="../');
@@ -165,7 +175,7 @@ function publicFooter(type) {
       <div><h3>Scholyn</h3><p>Career and education guidance for students exploring what to study, where to study and how to move forward.</p></div>
       <div><h4>Explore</h4><a href="/careers/">Careers</a><a href="/courses/">Courses</a>${institutionLink}</div>
       <div><h4>Plan</h4><a href="/careers/exams.html">Entrance exams</a><a href="/study-abroad/">Study abroad</a><a href="/assessment/">Career assessment</a></div>
-      <div><h4>Account</h4><a href="/auth/login.html">Sign in</a><a href="/auth/register-student.html">Create student account</a><a href="/faq/">Student FAQs</a></div>
+      <div><h4>Account</h4><a href="/auth/login.html">Sign in</a><a href="/auth/student-guide-signup.html">Create student account</a><a href="/faq/">Student FAQs</a></div>
     </div>
     <div class="scholyn-public-footer-bottom">© 2026 Scholyn. Verify current admission, fee, exam and regulatory details with the responsible official authority.</div>
   </div>

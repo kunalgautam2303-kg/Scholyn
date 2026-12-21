@@ -30,23 +30,24 @@ async function runVerifiedSessionCheck() {
     }
 
     const session = await backend.getCurrentSession();
-    if (!session?.uid || !session?.role) {
+    if (!session?.uid) {
       clearCachedSession();
       setLoginCheckState(false, "");
       return;
     }
 
+    let next;
     try {
-      await window.checkSharedAdminLogin?.(backend, session);
+      next = window.resolveSharedSignInDestination
+        ? await window.resolveSharedSignInDestination(backend, session)
+        : (session.role ? (typeof window.getRedirectUrl === "function" ? window.getRedirectUrl(session) : safeNextUrl() || dashboardFor(session.role)) : "");
     } catch (error) {
-      // Stay on the form so an existing non-admin session can switch accounts.
+      // Stay on the form so an existing account can switch when the selected context is unavailable.
       setLoginCheckState(false, error.message, true);
       return;
     }
-    cacheVerifiedSession(session);
-    const next = typeof window.getRedirectUrl === "function"
-      ? window.getRedirectUrl(session)
-      : safeNextUrl() || dashboardFor(session.role);
+    if (session.role) cacheVerifiedSession(session);
+    else clearCachedSession();
     if (next) location.replace(next);
     else setLoginCheckState(false, "");
 

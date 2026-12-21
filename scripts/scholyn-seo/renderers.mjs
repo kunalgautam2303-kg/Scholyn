@@ -101,8 +101,8 @@ export function renderEntityPage(type, entity, allCollections) {
         ${renderRelatedLinks(entity, allCollections, type)}
         <hr>
         <h2>Save your next steps</h2>
-        <p>Create a student account to save careers, exams and planning notes.</p>
-        <p><a class="seo-chip" data-discovery-cta="account-creation" href="${accountCreationUrl(type, entity.slug)}">Create student account</a></p>
+        <p>If your school uses Scholyn, join its workspace to save careers, exams and planning notes.</p>
+        <p><a class="seo-chip" data-discovery-cta="account-creation" href="${accountCreationUrl(type, entity.slug)}">Join through your school</a></p>
       </aside>
     </article>
   </main>
@@ -118,7 +118,7 @@ function accountCreationUrl(type, slug) {
     utm_campaign: 'account-creation',
     utm_content: `${type}:${slug}`
   });
-  return `/auth/register-student.html?${params.toString()}`;
+  return `/schools/?${params.toString()}`;
 }
 
 export function renderCollectionHub(type, records) {

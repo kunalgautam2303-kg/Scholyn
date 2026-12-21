@@ -9,6 +9,7 @@ on:
       - 'assets/js/auth.js'
       - 'assets/js/firebase-service.js'
       - 'tools/qa/shared-signin.mjs'
+      - 'tools/qa/public-account-entry.mjs'
       - '.github/workflows/scholyn-shared-signin.yml'
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
         run: |
           node --check assets/js/login-return-route.js
           node --check assets/js/login-session-redirect.js
-          node --test tests/auth-flow-completion.test.mjs tests/login-tools-recovery.test.mjs tests/auth-firebase-security.test.mjs tests/development-preview.test.mjs
+          node --test tests/auth-flow-completion.test.mjs tests/login-tools-recovery.test.mjs tests/auth-firebase-security.test.mjs tests/development-preview.test.mjs tests/public-student-signup-entry.test.mjs
       - name: Run isolated browser checks
         run: |
           qa="$(mktemp -d)"
@@ -39,6 +40,7 @@ jobs:
           trap 'kill "$!"' EXIT
           curl --fail --retry 5 --retry-connrefused --silent http://127.0.0.1:8178/auth/login.html >/dev/null
           SCHOLYN_PLAYWRIGHT_ROOT="$qa" node tools/qa/shared-signin.mjs
+          SCHOLYN_PLAYWRIGHT_ROOT="$qa" node tools/qa/public-account-entry.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

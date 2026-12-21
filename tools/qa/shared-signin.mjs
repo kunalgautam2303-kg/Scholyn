@@ -18,7 +18,7 @@ const admin = login + '?mode=admin';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 await mkdir(output, { recursive: true });
 
-async function fixture({ width = 1280, height = 820, reducedMotion = 'reduce', initial = null, response = null, claim = false, fail = false } = {}) {
+async function fixture({ width = 1280, height = 820, reducedMotion = 'reduce', initial = null, response = null, claim = false, fail = false, guide = null, forbidGuideCheck = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
   const page = await context.newPage();
   const errors = [], external = [], posts = [];
@@ -40,6 +40,10 @@ async function fixture({ width = 1280, height = 820, reducedMotion = 'reduce', i
               throw Error('Check your email and password.');
             }
             return ${JSON.stringify(response)};
+          },
+          async getCareerGuideSession() {
+            if (${forbidGuideCheck}) throw Error('An institutional account must not use the guide fallback.');
+            return ${JSON.stringify(guide)};
           },
           async hasCurrentAdminAccess(uid) { return uid === 'fictional-user' && ${claim}; },
           async saveRecord() {}
@@ -132,16 +136,14 @@ try {
     const page = f.page;
     await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor();
     assert.equal(await page.getByRole('link', { name: 'Forgot password?' }).getAttribute('href'), 'forgot-password.html');
-    assert.equal(await page.getByRole('link', { name: 'Create an account' }).getAttribute('href'), 'role-selection.html');
+    assert.equal(await page.getByRole('link', { name: 'Create an account' }).getAttribute('href'), 'student-guide-signup.html');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.locator('.login-brand img').evaluate(img => img.complete && img.naturalWidth > 0));
     await page.screenshot({ path: `${output}/account-${width}.png` });
-    const mode = page.getByRole('link', { name: 'Admin sign-in', exact: true });
-    await mode.focus();
-    assert.ok(await mode.evaluate(node => document.activeElement === node));
-    await mode.press('Enter');
+    assert.equal(await page.locator('a[href*="mode=admin"]').count(), 0);
+    await open(f, admin);
     await page.getByRole('heading', { name: 'Admin sign-in', exact: true }).waitFor();
-    assert.equal(await page.getByRole('link', { name: 'Admin sign-in', exact: true }).getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('a[href*="mode=admin"]').count(), 0);
     assert.equal(await page.getByRole('link', { name: 'Create an account' }).count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: `${output}/admin-${width}.png` });
@@ -150,14 +152,14 @@ try {
     assert.equal(new URL(page.url()).pathname, login);
     if (width === 375) await page.screenshot({ path: `${output}/admin-denied-375.png` });
     await close(f);
-    console.log(width + 'px: responsive sign-in, keyboard admin navigation, and non-admin denial');
+    console.log(width + 'px: responsive sign-in, separate admin entry, and non-admin denial');
   }
 
   for (const [role, destination] of Object.entries({
     school: '/school/dashboard.html', counselor: '/counselor/dashboard.html', student: '/student/dashboard.html',
-    admin: '/dashboard/dashboard.html', 'career-guide': '/careers/stream-guide.html'
+    admin: '/dashboard/dashboard.html'
   })) {
-    const f = await fixture({ response: signedIn(role) });
+    const f = await fixture({ response: signedIn(role), forbidGuideCheck: true });
     await open(f);
     await submit(f);
     await f.page.waitForURL(base + destination);
@@ -211,6 +213,42 @@ try {
     }
     await close(f);
   }
+
+  const roleless = { uid: 'fictional-user', role: '', provider: 'firebase', profile: {}, needsProfile: true };
+  const verifiedGuide = { uid: 'fictional-user', role: 'career-guide', provider: 'firebase' };
+  const protectedNext = login + '?next=' + encodeURIComponent(base + '/assessment/');
+  for (const [label, opts, entry, destination] of [
+    ['fresh no-code account', { response: roleless, guide: verifiedGuide }, login, '/careers/stream-guide.html'],
+    ['restored no-code account', { initial: roleless, guide: verifiedGuide }, login, '/careers/stream-guide.html'],
+    ['assessment return rejected for guide', { response: roleless, guide: verifiedGuide }, protectedNext, '/careers/stream-guide.html'],
+    ['unverified account', { response: roleless, guide: { emailPending: true } }, login, '/auth/student-guide-login.html'],
+    ['incomplete restored account', { initial: roleless }, login, '/auth/student-guide-login.html'],
+    ['unmatched guide identity', { response: roleless, guide: { ...verifiedGuide, uid: 'another-fictional-user' } }, protectedNext, '/auth/student-guide-login.html'],
+    ['local record has no authority', { response: { ...roleless, provider: 'local-test' }, guide: verifiedGuide }, login, '/auth/student-guide-login.html']
+  ]) {
+    const f = await fixture(opts);
+    if (opts.response) {
+      await open(f, entry);
+      await submit(f);
+    } else await f.page.goto(base + entry);
+    await f.page.waitForURL(base + destination);
+    assert.equal(f.page.url(), base + destination, label + ' must not retain a protected return parameter');
+    await close(f);
+  }
+
+  for (const [opts, managedEntry, message, button] of [
+    [{ response: roleless, guide: verifiedGuide, forbidGuideCheck: true }, admin, /doesn’t have Scholyn admin access/, 'Sign in as admin'],
+    [{ response: roleless, guide: verifiedGuide, forbidGuideCheck: true }, login + '?mode=school', /does not include School Dashboard access/, 'Sign in'],
+    [{ initial: roleless, guide: verifiedGuide, forbidGuideCheck: true }, login + '?next=' + encodeURIComponent(base + '/school/dashboard.html'), /does not include School Dashboard access/, null]
+  ]) {
+    const f = await fixture(opts);
+    await open(f, managedEntry);
+    if (button) await submit(f, button);
+    await f.page.getByText(message).waitFor();
+    assert.equal(new URL(f.page.url()).pathname, login);
+    await close(f);
+  }
+  console.log('Verified role-less guide sign-in and restored sessions; denied admin and school access; suppressed protected next URLs.');
 
   const invalid = await fixture({ fail: true });
   await open(invalid);
