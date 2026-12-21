@@ -79,3 +79,7 @@
 }
 
 .guidance-kit-page { scroll-padding-top:4.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .guidance-kit-page { scroll-behavior:auto; }
+}
