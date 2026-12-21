@@ -9,18 +9,35 @@ test('homepage keeps student-first design while restoring core discovery tools',
     'assessment/index.html',
     '/study-abroad/',
     'careers/guides.html',
-    'Career Planning Tools',
-    'Student FAQ Hub',
+    'Explore career guidance',
     'Career Counselor Workspace',
     'counselor-academy/index.html'
   ]) {
     assert.ok(html.includes(value), `homepage missing ${value}`);
   }
   assert.match(html, /What are you trying to decide\?/i);
-  assert.match(html, /Not sure where to start\?/i);
+  assert.match(html, /<a class="hm-feature hm-direction" href="\.\/career-guidance\/"/);
   assert.match(html, /Your future has no borders/i);
   assert.doesNotMatch(html, /Common starting points|starting-points|pathway-section|home-library-preview|home-resources/i);
   assert.doesNotMatch(html, /Scholyn Access Model|DISCOVERY READY|persistent login on this device/i);
+});
+
+test('the stage picker and all three resources appear only on the guidance page', async () => {
+  const home = await fs.readFile('index.html', 'utf8');
+  const guidance = await fs.readFile('career-guidance/index.html', 'utf8');
+  assert.doesNotMatch(home, /id="next-steps"|href="#next-steps"|class="hm-next"/);
+  for (const marker of [
+    'Make your next decision with confidence',
+    'id="student-stage"',
+    'Not sure where to start?',
+    'Career Planning Tools',
+    'Student FAQ Hub'
+  ]) {
+    assert.ok(!home.includes(marker), `unexpected homepage content: ${marker}`);
+    assert.equal(guidance.split(marker).length - 1, 1, `expected one guidance entry: ${marker}`);
+  }
+  const links = [...guidance.matchAll(/<a class="resource-item" href="([^"]+)"/g)];
+  assert.deepEqual(links.map(match => match[1]), ['../assessment/index.html', '../pathways/', '../faq/']);
 });
 
 test('assessment and counselor workspace use the compact shared product shell', async () => {
