@@ -38,7 +38,10 @@ jobs:
         with:
           node-version: '22'
       - name: Test that private demo loading requires the signed-in admin
-        run: node --experimental-vm-modules tools/qa/private-demo-launcher.cjs
+        run: |
+          cmp assets/js/admin-school-demo.js src/pages/dashboards/admin-school-demo.js
+          cmp dashboard/school-demo.html src/pages/dashboards/admin/dashboard/school-demo.source.html
+          node --experimental-vm-modules tools/qa/private-demo-launcher.cjs
       - name: Build and validate the production artifact
         run: npm ci && npm run production:build
       - name: Verify the GitHub Pages review artifact also omits the private payload
