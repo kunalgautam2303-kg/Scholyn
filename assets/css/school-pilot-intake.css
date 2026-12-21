@@ -1,0 +1,14 @@
+[data-school-pilot][hidden] { display: none !important; }
+[data-school-pilot] { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.pilot-intake { box-sizing: border-box; max-width: 50rem; padding: clamp(1rem,3vw,2rem); margin: 1.5rem auto; border: 1px solid #c7d3e8; border-radius: 1.125rem; background: #fff; color: #13274b; font: 1rem/1.5 system-ui,sans-serif; }
+.pilot-intake h2 { margin-block: 0 .55rem; }
+.pilot-intake form { display: block; }
+.pilot-grid { display: grid; gap: .75rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.pilot-intake label { display: block; font-weight: 600; }
+.pilot-intake input:not([type=checkbox]), .pilot-intake select { box-sizing: border-box; display: block; width: 100%; min-height: 44px; padding: .5rem .625rem; margin-block-start: .3rem; border: 1px solid #7388a9; border-radius: .5rem; background: #f5f8fd; color: #13274b; font: inherit; }
+.pilot-intake .pilot-check { margin-block: 1rem; }
+.pilot-intake button { min-height: 44px; border: 0; padding: .6rem 1rem; border-radius: .55rem; background: #1945af; color: white; font: inherit; font-weight: 650; }
+.pilot-intake :focus-visible { outline: 3px solid #1f52be; outline-offset: 3px; }
+.pilot-intake [aria-invalid=true] { border-color: #ad2237; }
+.pilot-intake .pilot-feedback { margin-block: .5rem 0; }
+@media (max-width: 600px) { .pilot-grid { grid-template-columns: minmax(0,1fr); } }
