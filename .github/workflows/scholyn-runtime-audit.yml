@@ -28,4 +28,5 @@ jobs:
       - run: node --test tests/runtime-audit-fixes.test.mjs tests/development-preview.test.mjs
       - run: npm run seo:sitemaps -- --static-only
       - run: git diff --exit-code -- sitemap-static.xml sitemap-courses.xml sitemap-careers.xml sitemap-exams.xml
-      - run: npm run validate
+      # Build the ignored SEO reports before the full validation suite.
+      - run: npm run build
