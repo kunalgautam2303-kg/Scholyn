@@ -23,8 +23,10 @@
       meta.content = "noindex,nofollow";
     });
     const dialog = document.getElementById("preview-info");
-    const base = new URL("./", location.href).href;
+    // Resolve protected destinations from the project root, even on nested pages.
+    const base = new URL("../../", document.currentScript.src).href;
     for (const link of document.querySelectorAll("a[href]")) {
+      if (!link.href.startsWith(base)) continue;
       const path = link.href.slice(base.length);
       if (
         !/^(auth\/|assessment\/|career-assessment\/|counselor-academy\/|careers\/guides?\.html)/.test(
@@ -42,6 +44,7 @@
     }
   }
   const menu = document.querySelector(".scholyn-public-menu");
+  if (!menu) return;
   document.addEventListener("click", (event) => {
     if (!menu.contains(event.target) || event.target.closest("a,button")) menu.open = false;
   });
