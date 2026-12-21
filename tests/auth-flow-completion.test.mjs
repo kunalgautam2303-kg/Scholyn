@@ -52,7 +52,7 @@ test('email sign-in uses the original safe same-origin next route', async () => 
 
   vm.runInContext(source, context, { filename: 'login-return-route.js' });
   assert.equal(
-    vm.runInContext('window.getRedirectUrl({ role: "student" })', context),
+    vm.runInContext('window.getRedirectUrl({ role: "student", profile: { accountStatus: "active", entitlementActive: true, emailVerified: true } })', context),
     'https://scholyn.in/assessment/index.html'
   );
 

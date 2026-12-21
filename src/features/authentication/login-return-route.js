@@ -8,7 +8,8 @@ function verifiedSharedLoginNext() {
   if (!next) return null;
   try {
     const url = new URL(next, location.href);
-    if (url.origin === location.origin && !decodeURIComponent(url.pathname).includes("/auth/login.html")) return url;
+    if (url.origin === location.origin && /^(https?:)$/.test(url.protocol)
+        && !decodeURIComponent(url.pathname).includes("/auth/login.html")) return url;
   } catch {}
   return null;
 }
@@ -39,7 +40,7 @@ window.getRedirectUrl = function getVerifiedLoginRedirect(session = {}) {
     if (role !== "admin") return "";
     return isSharedAdminPath(next) ? next.href : SHARED_ADMIN_DASHBOARD;
   }
-  if (next) return next.href;
+  if (next && canFollowSharedLoginNext(role, session.profile || {}, next)) return next.href;
   return {
     admin: SHARED_ADMIN_DASHBOARD,
     school: "../school/dashboard.html",
@@ -48,6 +49,17 @@ window.getRedirectUrl = function getVerifiedLoginRedirect(session = {}) {
     "career-guide": "../careers/stream-guide.html"
   }[role] || "../student/dashboard.html";
 };
+
+function canFollowSharedLoginNext(role, profile, url) {
+  const path = decodeURIComponent(url.pathname);
+  const schoolTool = /\/(?:assessment|counselor-academy|school-connect)(?:\/|$)|\/careers\/(?:guides?|stream-guide)\.html$/i.test(path);
+  if (!schoolTool || role === "admin") return true;
+  if (role === "career-guide") return /\/careers\/stream-guide\.html$/i.test(path);
+  if (profile.accountStatus !== "active" || profile.entitlementActive !== true) return false;
+  if (role === "student") return profile.emailVerified === true || profile.mobileVerified === true;
+  if (role === "counselor") return profile.schoolLinkStatus === "verified";
+  return role === "school";
+}
 
 function normalizeLoginRole(role) {
   const value = String(role || "").toLowerCase();

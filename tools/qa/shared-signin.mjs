@@ -9,7 +9,10 @@ const qaModules = process.env.SCHOLYN_PLAYWRIGHT_ROOT
 const { chromium } = qaModules('playwright');
 const base = process.env.SCHOLYN_QA_ORIGIN || 'http://127.0.0.1:8178';
 const output = process.env.SCHOLYN_QA_OUTPUT || 'artifacts/shared-signin-qa';
-const signedIn = (role, provider = 'firebase') => ({ uid: 'fictional-user', role, provider, profile: {} });
+const signedIn = (role, provider = 'firebase', profile = {}) => ({
+  uid: 'fictional-user', role, provider,
+  profile: { accountStatus: 'active', entitlementActive: true, emailVerified: true, schoolLinkStatus: 'verified', ...profile }
+});
 const login = '/auth/login.html';
 const admin = login + '?mode=admin';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -24,6 +27,9 @@ async function fixture({ width = 1280, initial = null, response = null, claim = 
     const req = route.request(), url = new URL(req.url());
     if (url.origin !== base) { external.push(url.origin); return route.abort(); }
     if (req.method() !== 'GET') { posts.push(req.method()); return route.abort(); }
+    if (url.pathname === '/assets/js/auth-persistence.js') {
+      return route.fulfill({ contentType: 'application/javascript', body: 'window.ScholynAuthPersistenceReady = Promise.resolve();' });
+    }
     if (url.pathname === '/assets/js/firebase-service.js') {
       // Auth backend fixture. Never call production Firebase or use real credentials.
       return route.fulfill({ contentType: 'application/javascript', body: `
@@ -113,6 +119,22 @@ try {
     await open(f, next);
     await submit(f);
     await f.page.waitForURL(base + (next.includes('assessment') ? '/assessment/index.html?view=report#summary' : '/student/dashboard.html'));
+    await close(f);
+  }
+
+  for (const [role, useExistingSession, profile] of [
+    ['student', false, { entitlementActive: false }],
+    ['school', true, { accountStatus: 'pending_approval', entitlementActive: false }],
+    ['counselor', false, { schoolLinkStatus: 'pending_school_approval' }]
+  ]) {
+    const account = signedIn(role, 'firebase', profile);
+    const f = await fixture(useExistingSession ? { initial: account } : { response: account });
+    if (useExistingSession) await f.page.goto(base + login + '?next=' + target);
+    else {
+      await open(f, login + '?next=' + target);
+      await submit(f);
+    }
+    await f.page.waitForURL(base + '/' + role + '/dashboard.html');
     await close(f);
   }
 
