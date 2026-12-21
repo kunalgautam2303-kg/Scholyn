@@ -850,7 +850,7 @@
                 <div class="flex flex-wrap gap-1.5">
                   ${ALL_SUBJECTS.map(sub => {
                     const active = subSet.has(sub.id);
-                    return `<button type="button" class="sub-toggle-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition ${active ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-slate-600 border-[#DCE6F5] hover:border-[#2563EB]'}" data-sub="${sub.id}">${sub.label}</button>`;
+                    return `<button type="button" class="sub-toggle-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition ${active ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-slate-600 border-[#DCE6F5] hover:border-[#2563EB]'}" data-sub="${sub.id}" aria-pressed="${active}">${sub.label}</button>`;
                   }).join('')}
                 </div>
               </div>
@@ -998,7 +998,7 @@
               <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold">Uploaded Custom Case</span>
               <button type="button" id="copyCustomBriefBtn" class="px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-bold">Copy Resolution Brief</button>
             </div>
-            <h2 class="font-serif-scholyn text-2xl font-bold text-[#0F2147]">${activeCase.shortTitle}</h2>
+            <h2 id="demo-active-case-title" class="font-serif-scholyn text-2xl font-bold text-[#0F2147]">${activeCase.shortTitle}</h2>
             <div class="text-xs text-slate-500">${activeCase.profile}</div>
             <div class="p-4 rounded-xl bg-[#F8FBFF] border border-[#DCE6F5] text-sm text-[#0F2147] italic whitespace-pre-line">“${activeCase.dialogue}”</div>
             <div class="grid gap-3">
@@ -1018,7 +1018,7 @@
               <span class="text-xs text-slate-400">Case ${SIMULATOR_CASES.findIndex(x => x.id === activeCase.id) + 1} of ${SIMULATOR_CASES.length}</span>
             </div>
             <div>
-              <h2 class="font-serif-scholyn text-2xl font-bold text-[#0F2147]">${activeCase.shortTitle}</h2>
+              <h2 id="demo-active-case-title" class="font-serif-scholyn text-2xl font-bold text-[#0F2147]">${activeCase.shortTitle}</h2>
               <p class="text-xs text-slate-500 mt-1">${activeCase.profile}</p>
             </div>
             <div class="p-4 rounded-2xl bg-[#F8FBFF] border border-[#DCE6F5] text-sm text-[#0F2147] leading-relaxed italic whitespace-pre-line">${activeCase.dialogue}</div>
@@ -2691,7 +2691,12 @@
       const banner = document.getElementById('searchResultsBanner');
       const list = document.getElementById('searchResultsList');
       const clearBtn = document.getElementById('clearSearchBtn');
-      if (!q) { banner.classList.add('hidden'); clearBtn.classList.add('hidden'); return; }
+      if (!q) {
+        banner.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        list.replaceChildren();
+        return;
+      }
       clearBtn.classList.remove('hidden');
       const matches = [];
       MODULES.forEach(m => {
@@ -2707,15 +2712,56 @@
           <span class="text-[10px] font-bold uppercase text-[#2563EB]">${m.badge}</span>
           <div class="font-serif-scholyn font-bold text-sm text-[#0F2147] mt-0.5">${m.title}</div>
           <div class="text-[11px] text-slate-500 truncate">${m.desc}</div>
-        </button>`).join('') : `<div class="text-xs text-slate-500 col-span-full py-2">No matches found for “${raw}”. Try 'NEP 2020', 'ADHD', 'Armed Forces', or 'Pilot'.</div>`;
+        </button>`).join('') : '';
 
-      list.querySelectorAll('.s-jump').forEach(btn => btn.addEventListener('click', () => {
-        if (btn.dataset.mod) { state.activeModuleId = Number(btn.dataset.mod); state.activeModuleSection = 'lessons'; }
-        if (btn.dataset.sub && !state.selectedSubjects.includes(btn.dataset.sub)) state.selectedSubjects.push(btn.dataset.sub);
-        if (btn.dataset.case) { state.activeCaseId = btn.dataset.case; state.showUploadCase = false; }
-        switchTab(btn.dataset.tab);
-        banner.classList.add('hidden');
-      }));
+      if (!matches.length) {
+        const message = document.createElement('p');
+        message.className = 'text-xs text-slate-500 col-span-full py-2';
+        message.setAttribute('role', 'status');
+        message.textContent = `No matches found for “${raw}”. Try NEP 2020, ADHD, Armed Forces, or Pilot.`;
+        list.append(message);
+        return;
+      }
+      list.querySelectorAll('.s-jump').forEach((button, index) => {
+        button.addEventListener('click', () => openGlobalSearchResult(matches[index]));
+      });
+    }
+
+    function clearGlobalSearch({ returnFocus = false } = {}) {
+      const search = document.getElementById('globalSearchInput');
+      search.value = '';
+      runGlobalSearch('');
+      if (returnFocus) search.focus();
+    }
+
+    function openGlobalSearchResult(match) {
+      if (match.modId) {
+        if (state.activeModuleId !== match.modId) stopModuleAudio(true);
+        state.activeModuleId = match.modId;
+        state.activeModuleSection = 'lessons';
+      }
+      if (match.subId && !state.selectedSubjects.includes(match.subId)) {
+        state.selectedSubjects.push(match.subId);
+      }
+      if (match.caseId) {
+        state.activeCaseId = match.caseId;
+        state.caseCategory = 'all';
+        state.caseSearch = '';
+        state.showUploadCase = false;
+      }
+
+      switchTab(match.tab);
+      clearGlobalSearch();
+
+      const workspace = document.getElementById('tabContent');
+      let target = workspace;
+      if (match.modId) target = workspace.querySelector('.timeline-open-btn[data-mod="' + match.modId + '"]') || workspace;
+      if (match.subId) target = workspace.querySelector('.sub-toggle-btn[data-sub="' + match.subId + '"]') || workspace;
+      if (match.caseId) target = workspace.querySelector('#demo-active-case-title') || workspace;
+      target.classList.add('school-search-destination');
+      if (target.tabIndex < 0) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', inline: 'nearest' });
     }
 
     function openReadinessModal() {
@@ -2753,7 +2799,21 @@
       document.querySelectorAll('.pillar-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       const searchIn = document.getElementById('globalSearchInput');
       searchIn?.addEventListener('input', e => runGlobalSearch(e.target.value));
-      document.getElementById('clearSearchBtn')?.addEventListener('click', () => { searchIn.value = ''; runGlobalSearch(''); });
+      const searchBanner = document.getElementById('searchResultsBanner');
+      searchIn?.addEventListener('keydown', event => {
+        if (event.isComposing || searchBanner.classList.contains('hidden')) return;
+        if (event.key === 'Enter') {
+          const firstResult = searchBanner.querySelector('.s-jump');
+          if (!firstResult) return;
+          event.preventDefault();
+          firstResult.click();
+        }
+        if (event.key === 'Escape') clearGlobalSearch({ returnFocus: true });
+      });
+      searchBanner?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') clearGlobalSearch({ returnFocus: true });
+      });
+      document.getElementById('clearSearchBtn')?.addEventListener('click', () => clearGlobalSearch({ returnFocus: true }));
       document.querySelectorAll('.quick-search-chip').forEach(btn => btn.addEventListener('click', () => { searchIn.value = btn.dataset.q; runGlobalSearch(btn.dataset.q); }));
 
       document.getElementById('openDeskBtn')?.addEventListener('click', () => document.getElementById('deskDrawer').classList.remove('hidden'));
