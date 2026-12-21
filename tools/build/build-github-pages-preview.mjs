@@ -5,11 +5,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { assertNoPrivateSchoolDemo } from '../../scripts/verify-private-school-demo-output.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DEST = path.join(ROOT, 'artifacts', 'github-pages');
 const BASE = '/Scholyn/';
-const EXCLUDED = new Set(['.github', 'config', 'content', 'docs', 'ops', 'schemas', 'scripts', 'src', 'tests', 'tools', 'artifacts', '_site']);
+const EXCLUDED = new Set(['.github', 'config', 'content', 'docs', 'ops', 'schemas', 'scripts', 'src', 'tests', 'tools', 'artifacts', '_site', 'school-dashboard', 'admin-school-demo']);
 const ROOT_ASSET = /^(?:index\.html|[^/]+\.html|site\.webmanifest|favicon\.ico|image\.png)$/i;
 const PUBLIC_DOWNLOADS = new Set(['docs/course-review-queue.csv']);
 const TYPE = /\.(?:html?|css|js|mjs|json|webmanifest)$/i;
@@ -89,6 +90,7 @@ export async function build() {
       } else if (file === 'assets/js/auth-gate.js') {
         content = prepareAuthGate(content);
       } else if (/\.html?$/i.test(file)) {
+        if (file === 'index.html') content = content.replaceAll('href="./school-dashboard/"', 'href="./schools/"');
         content = prepareHtml(content, rewrite, file);
       } else {
         content = rewrite(content);
@@ -139,6 +141,7 @@ export async function build() {
   const manifest = { branch: process.env.GITHUB_REF_NAME || execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT }).toString().trim(), commit, basePath: BASE, mode: 'static-review-only', firebase: 'disabled', htmlFiles: html, generatedInstitutionPages, files: staged.size, bytes, generatedAt: new Date().toISOString() };
   if (bytes > 950_000_000) throw new Error(`Preview exceeds the Pages size safety limit: ${bytes}`);
   await fs.writeFile(path.join(DEST, 'preview-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  await assertNoPrivateSchoolDemo(DEST);
   console.log(JSON.stringify(manifest, null, 2));
 }
 
