@@ -54,5 +54,7 @@ test('production serves the styled school gateway and isolates the fictional dem
     await assert.rejects(fs.stat(path.join(root,'school-dashboard')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'assets/js/schools.js')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'src/pages/public/home/index.source.html')),{code:'ENOENT'});
+    await fs.writeFile(path.join(root,'assets/js/renamed-bundle.js'),'const school = "SCH-DEMO-001";');
+    await assert.rejects(prepareProductionSchoolSurface(root), /Private school demo content in public output: assets/);
   } finally { await fs.rm(root,{recursive:true,force:true}); }
 });
