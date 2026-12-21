@@ -1,0 +1,37 @@
+name: Scholyn school demo search
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'school-dashboard/**'
+      - 'tools/qa/school-demo-search.mjs'
+      - '.github/workflows/scholyn-school-demo-search.yml'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check demo and test scripts
+        run: |
+          node --check school-dashboard/school-dashboard.js
+          node --check tools/qa/school-demo-search.mjs
+      - name: Install test browser
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify search destinations inside the sandbox
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/scholyn-demo-search.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/school-dashboard/; then break; fi
+            sleep 1
+          done
+          node tools/qa/school-demo-search.mjs
