@@ -1,0 +1,19 @@
+/* Shared optional control for decorative auth artwork. */
+.auth-motion-area { position: relative; }
+.auth-motion-choice, .auth-motion-label { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .auth-motion-choice {
+    display: block; position: absolute; inline-size: 1px; block-size: 1px;
+    margin: 0; clip-path: inset(50%);
+  }
+  .auth-motion-label {
+    position: absolute; inset-inline-end: 1rem; inset-block-end: .8rem;
+    display: inline-flex; align-items: center; min-block-size: 28px;
+    padding: .18rem .58rem; border: 1px solid #cbdcf5; border-radius: 999px;
+    background: #fff; color: #173caa; font-size: .75rem; font-weight: 650;
+    cursor: pointer;
+  }
+  .auth-motion-choice:focus-visible + .auth-motion-label { outline: 2px solid #173caa; outline-offset: 3px; }
+  .auth-motion-choice:checked + .auth-motion-label { background: #e3ecff; border-color: #7893ba; }
+  .auth-motion-choice:checked ~ .login-motion-target * { animation-play-state: paused; }
+}

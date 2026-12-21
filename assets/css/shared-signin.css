@@ -67,6 +67,7 @@
 .login-card .auth-message, .login-status[data-denied] { background: #fff0f1; color: #911e31; }
 .login-create, .login-note { margin: .75rem 0 0; color: var(--login-muted); font-size: .82rem; }
 .login-create, .login-note { margin-top: .38rem; }
+.login-create a { font-weight: 750; font-size: .9rem; }
 .login-blueprint { display: none; }
 .login-footer { padding: 1rem; text-align: center; color: var(--login-muted); font-size: .77rem; }
 @media (min-width: 900px) {
@@ -100,27 +101,25 @@
   .login-blueprint-route div { display: flex; justify-content: space-between; gap: .5rem; font-size: .8rem; font-weight: 700; }
 }
 
-/* Decorative opening sequence: static by default, motion only by preference. */
+/* Loop only where decorative artwork is visible and motion is permitted. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .login-compass-ring {
     transform-origin: 80px 80px;
-    animation: login-ring-turn 3.4s cubic-bezier(.2,.65,.3,1) both;
+    animation: login-ring-turn 25s linear infinite;
   }
   .login-compass-needle {
     transform-origin: 80px 80px;
-    animation: login-needle-settle 2.3s cubic-bezier(.22,.61,.36,1) both;
+    animation: login-needle-sway 5s ease-in-out infinite;
   }
   .login-route-draw {
     stroke-dasharray: 100;
-    animation: login-route-reveal 2.65s .2s ease-in-out both;
+    animation: login-route-reveal 4s ease-in-out infinite alternate;
   }
 }
-@keyframes login-ring-turn { from { transform: rotate(-115deg); } to { transform: rotate(0deg); } }
-@keyframes login-needle-settle {
-  0% { transform: rotate(-58deg); }
-  52% { transform: rotate(19deg); }
-  74% { transform: rotate(-8deg); }
-  100% { transform: rotate(0deg); }
+@keyframes login-ring-turn { to { transform: rotate(360deg); } }
+@keyframes login-needle-sway {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(19deg); }
 }
 @keyframes login-route-reveal { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 

@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'auth/login.html'
+      - 'auth/student-guide-signup.html'
+      - 'assets/css/auth-motion-controls.css'
+      - 'assets/css/student-guide-signin.css'
       - 'assets/css/shared-signin.css'
       - 'assets/js/login-*.js'
       - 'assets/js/auth.js'

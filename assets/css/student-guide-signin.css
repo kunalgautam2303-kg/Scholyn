@@ -214,3 +214,16 @@
   .guide-signup-page .guide-login-blueprint { max-width: 26rem; padding: .8rem 1rem; }
   .guide-signup-page .guide-login-blueprint svg { max-height: 8rem; }
 }
+
+/* The signup artwork loops while the form is open. The course sign-in
+   keeps its existing intro behavior and the reduced-motion styles still apply. */
+@media (prefers-reduced-motion: no-preference) {
+  .guide-signup-page .student-guide-decoration :is(.anim-float,.anim-float-alt,.anim-spin-slow,.anim-needle,.anim-draw) {
+    animation-iteration-count: infinite;
+  }
+  .guide-signup-page .anim-float { animation-duration: 4.5s; }
+  .guide-signup-page .anim-float-alt { animation-duration: 5.4s; }
+  .guide-signup-page .anim-spin-slow { animation-duration: 28s; }
+  .guide-signup-page .anim-needle { animation-duration: 5.5s; }
+  .guide-signup-page .anim-draw { animation-duration: 3.8s; }
+}

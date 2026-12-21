@@ -7,6 +7,7 @@
   <meta name="description" content="Create an individual Scholyn career-guidance account. No school code needed.">
   <link rel="stylesheet" href="../assets/css/student-guide-utilities.css">
   <link rel="stylesheet" href="../assets/css/student-guide-signin.css">
+  <link rel="stylesheet" href="../assets/css/auth-motion-controls.css">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="../assets/images/logo.png">
 </head>
@@ -71,10 +72,12 @@
       <footer class="guide-login-footer">© 2026 Scholyn</footer>
     </section>
 
-    <section class="student-guide-decoration guide-login-art blueprint-light" aria-label="Your career blueprint">
+    <section class="student-guide-decoration guide-login-art blueprint-light auth-motion-area" aria-label="Your career blueprint">
 
       <!-- TOP ANIMATION: Orbiting Compass + Floating Exam Pills -->
-      <div class="guide-login-compass text-center space-y-6">
+      <input class="auth-motion-choice" type="checkbox" id="pause-art-motion">
+      <label class="auth-motion-label" for="pause-art-motion">Pause animation</label>
+      <div class="login-motion-target guide-login-compass text-center space-y-6">
         <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
           <svg viewBox="0 0 200 200" class="w-full h-full anim-spin-slow opacity-85" aria-hidden="true">
             <circle cx="100" cy="100" r="92" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="6 8"/>
@@ -105,7 +108,7 @@
       </div>
 
       <!-- BOTTOM ANIMATION: Self-Drawing Blueprint Career Path -->
-      <div class="guide-login-blueprint bg-white/92 rounded-[22px] border border-scholyn-border p-5 sm:p-6 shadow-sm max-w-xl w-full mx-auto">
+      <div class="login-motion-target guide-login-blueprint bg-white/92 rounded-[22px] border border-scholyn-border p-5 sm:p-6 shadow-sm max-w-xl w-full mx-auto">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="text-[11px] font-bold uppercase tracking-wider text-scholyn-royal">Your Career Blueprint</span>
           <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">Guided Step-by-Step</span>
