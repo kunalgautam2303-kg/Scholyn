@@ -15,7 +15,10 @@ const fakeBackend = `
         accountStatus:"active", mobileVerified:true, entitlementActive:status === "allowed"
       }} : null;
     },
-    async signIn({email,password}) {
+    async signIn(credentials) {
+      const {email,password} = credentials;
+      if (Object.keys(credentials).sort().join(",") !== "email,password") throw new Error("Unexpected sign-in payload.");
+      sessionStorage.setItem("qa-signin-attempted","yes");
       if (email !== "student@example.invalid" || password !== "fixture-password") throw new Error("Check your email or password.");
       sessionStorage.setItem("qa-status","allowed");
       return this.getCurrentSession();
@@ -24,8 +27,8 @@ const fakeBackend = `
   };
 `;
 try {
-  for (const width of [320, 375, 768, 1280]) {
-    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  for (const width of [320, 375, 768, 1024, 1280, 1440]) {
+    const page = await browser.newPage({viewport:{width,height:width===1280?720:900},reducedMotion:'reduce'});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', async route => {
@@ -45,13 +48,31 @@ try {
     await page.getByRole('heading',{name:'Sign in to choose your stream'}).waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({path:`artifacts/student-guide-qa/sign-in-${width}.png`,fullPage:true});
-    await page.getByLabel('Email address').fill('student@example.invalid');
+    await page.getByLabel('Email ID').fill('student@example.invalid');
     await page.getByLabel('Password',{exact:true}).fill('wrong-password');
-    await page.getByRole('button',{name:'Sign in',exact:true}).click();
+    const submit = page.getByRole('button',{name:'Sign in',exact:true});
+    const name = page.getByLabel('Student name');
+    const studentClass = page.getByLabel('Class',{exact:true});
+    const phone = page.getByLabel('Phone number');
+    for (const field of [name, studentClass, phone]) {
+      assert.equal(await field.evaluate(el => el.validity.valueMissing),true);
+    }
+    await submit.click();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('qa-signin-attempted')),null);
+    await name.fill('Fictional Student');
+    await studentClass.selectOption('10');
+    await phone.fill('123');
+    assert.equal(await phone.evaluate(el => el.validity.patternMismatch),true);
+    await submit.click();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('qa-signin-attempted')),null);
+    await phone.fill('+91 6000000000');
+    assert.equal(await phone.evaluate(el => el.checkValidity()),true);
+    await submit.click();
     await page.getByText('Check your email or password.').waitFor();
     await page.getByLabel('Password',{exact:true}).fill('fixture-password');
     await page.getByRole('button',{name:'Sign in',exact:true}).click();
     await page.waitForURL(guide);
+    assert.equal(await page.evaluate(() => JSON.stringify({...localStorage,...sessionStorage}).includes('6000000000')),false);
     await page.locator('#streamWorkspace').waitFor({state:'visible'});
     assert.equal(await page.locator('button[data-stage="secondary"]').getAttribute('aria-pressed'),'true');
     await page.screenshot({path:`artifacts/student-guide-qa/stream-guide-${width}.png`,fullPage:true});
@@ -93,7 +114,9 @@ try {
 
   const preview = await browser.newPage();
   await preview.goto(base+'Scholyn/auth/student-guide-login.html');
-  assert.equal(await preview.getByLabel('Email address').isEnabled(),false);
+  for (const label of ['Student name','Class','Phone number','Email ID','Password']) {
+    assert.equal(await preview.getByLabel(label,{exact:true}).isEnabled(),false,label);
+  }
   await preview.getByText(/Preview only. Sign-in is disabled here./).waitFor();
   console.log('Entitlement, existing-session return, and disabled Pages sign-in verified');
 } finally {
