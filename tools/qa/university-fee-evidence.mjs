@@ -32,6 +32,10 @@ try {
     const compare = page.locator('#compareBody');
     assert.match(await compare.innerText(), /₹6,76,500/);
     assert.match(await compare.innerText(), /Check official site/);
+    if (width === 1440) {
+      await page.goto(base + 'universities/?q=Noida%20International%20University&fee=10l-plus');
+      await page.getByText('No matching colleges found.').waitFor();
+    }
     assert.deepEqual(errors, []);
     await page.close();
     console.log('Programme fee evidence, fallback and compare at ' + width + 'px.');
