@@ -28,7 +28,8 @@ test('notifications remain owner-scoped, actionable and rebase onto latest works
 
 test('discovery flow records counters without storing search text', () => {
   assert.match(discovery, /directory_search_used/);
-  assert.match(discovery, /application_intent_opened/);
+  assert.match(discovery, /directory_result_opened/);
+  assert.ok(discovery.includes('href="../universities/"'));
   assert.match(discovery, /encodeURIComponent\(query\)/);
   for (const forbidden of ['localStorage', 'sessionStorage', 'saveDashboardStore', 'addDoc(']) {
     assert.equal(discovery.includes(forbidden), false, `discovery flow must not persist raw query data: ${forbidden}`);

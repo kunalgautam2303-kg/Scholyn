@@ -230,7 +230,7 @@ try {
       assert.equal(await page.getByText(/find your own path with confidence/i).count(),0);
       assert.equal(await page.locator('.hm-services > .hm-global').getAttribute('href'),'./study-abroad/');
       const card=page.locator('a.hm-direction');
-      for(const [width,columns] of [[1440,4],[1024,4],[768,2],[375,1],[320,1]]){
+      for(const [width,columns] of [[1440,4],[1024,4],[768,2],[390,2],[375,2],[320,1]]){
         await page.setViewportSize({width,height:850});
         const cards=await page.locator('.hm-q').evaluateAll(items=>items.map(i=>i.getBoundingClientRect().top));
         assert.equal(cards.filter(y=>y===cards[0]).length,columns);

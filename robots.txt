@@ -95,11 +95,11 @@ Disallow: /data/registry/
 Disallow: /data/staging/
 Disallow: /university/
 Disallow: /university-connect/
-Disallow: /counselor-library/
+Allow: /counselor-library/
 Disallow: /counselor-academy/
 Disallow: /school-connect/
 Disallow: /experts/
-Disallow: /faq/
+Allow: /faq/
 
 User-agent: Bingbot
 Allow: /
@@ -153,10 +153,10 @@ Disallow: /data/registry/
 Disallow: /data/staging/
 Disallow: /university/
 Disallow: /university-connect/
-Disallow: /counselor-library/
+Allow: /counselor-library/
 Disallow: /counselor-academy/
 Disallow: /school-connect/
 Disallow: /experts/
-Disallow: /faq/
+Allow: /faq/
 
 Sitemap: https://scholyn.in/sitemap.xml

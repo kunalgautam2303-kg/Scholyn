@@ -150,6 +150,13 @@ const audit = {
 };
 
 await writeJson(outputPath, audit);
+// Hosting excludes staging. Only publish the fields displayed by the review queue.
+await writeJson('data/generated/institutions/review-cards.json', {
+  topOfficialFieldGaps: topOfficialFieldGaps.slice(0, 75).map(
+    ({ curatedId, aisheCode, name, officialWebsite, priorityTier, missingFields }) =>
+      ({ curatedId, aisheCode, name, officialWebsite, priorityTier, missingFields: missingFields.slice(0, 6) })
+  )
+});
 
 console.log(`College library official-field audit written to ${outputPath}.`);
 console.log(`Matched records with factual official-field gaps: ${format(matchedWithGaps.length)}.`);

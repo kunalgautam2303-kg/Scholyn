@@ -1,0 +1,43 @@
+name: Scholyn runtime audit
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'assets/js/**'
+      - 'data/generated/public-search-index.json'
+      - 'data/counselors.json'
+      - 'sitemap-static.xml'
+      - 'scripts/build-discovery.mjs'
+      - 'scripts/scholyn-seo/**'
+      - 'tests/runtime-audit-fixes.test.mjs'
+      - '.github/workflows/scholyn-runtime-audit.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test tests/runtime-audit-fixes.test.mjs tests/development-preview.test.mjs
+      - run: npm run seo:sitemaps -- --static-only
+      - run: git diff --exit-code -- sitemap-static.xml sitemap-courses.xml sitemap-careers.xml sitemap-exams.xml
+      # Build the ignored SEO reports before the full validation suite.
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Validate generated libraries and browser navigation
+        run: |
+          node scripts/build-institution-indexes.mjs
+          npm run data:college-library:audit
+          for step in seo:pages seo:institution-titles seo:institution-copy seo:deindex seo:sitemaps seo:reports; do
+            npm run "$step"
+          done
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/scholyn-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          npm run validate

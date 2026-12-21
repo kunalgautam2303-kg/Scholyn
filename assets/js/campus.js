@@ -112,11 +112,20 @@ function fmtLoc(city, stateName) {
 }
 
 async function initStorageAndHash() {
-  const aliases = await getJSON('./data/legacy.json');
-  const resolve = id => BY_ID.has(id) ? id : aliases.alias[id];
+  const aliases = { alias: {}, search: {} };
+  try {
+    const data = await getJSON('./data/legacy.json');
+    for (const key of ['alias', 'search']) {
+      const map = data?.[key];
+      if (map && typeof map === 'object' && !Array.isArray(map)) aliases[key] = map;
+    }
+  } catch {
+    // Keep canonical selections usable and retry migration on the next visit.
+  }
+  const resolve = id => BY_ID.has(id) || !Object.hasOwn(aliases.alias, id) ? id : aliases.alias[id];
   const valid = list => Array.from(new Set((Array.isArray(list)?list:[]).map(resolve).filter(id=>BY_ID.has(id))));
   state.shortlist = valid(safeStorageGet('scholyn_v3_shortlist', []));
-  if (!safeStorageGet('scholyn_v3_migrated',false)) {
+  if (Object.keys(aliases.alias).length && !safeStorageGet('scholyn_v3_migrated',false)) {
     const old = safeStorageGet('scholyn.shortlist.institutions.v1',[]);
     if (Array.isArray(old)) {
       state.shortlist = valid([...state.shortlist,...old]);
@@ -168,7 +177,7 @@ async function initStorageAndHash() {
   } else if (shares.has('shortlist') || params.get('saved')==='1') {
     const incoming=valid((shares.get('shortlist')||'').split(','));
     state.shortlist=valid([...state.shortlist,...incoming]);
-    safeStorageSet('scholyn_v3_shortlist',state.shortlist);
+    if (incoming.length) safeStorageSet('scholyn_v3_shortlist',state.shortlist);
     queueMicrotask(openShortlist);
   } else if (shares.has('compare')) {
     state.compare=valid(shares.get('compare').split(',')).slice(0,3);

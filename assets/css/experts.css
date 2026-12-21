@@ -531,3 +531,6 @@ body{
         grid-template-columns:1fr;
     }
 }
+
+[data-directory-controls][hidden] { display: none !important; }
+.experts-hero .experts-hero-grid { grid-template-columns: 1fr; }

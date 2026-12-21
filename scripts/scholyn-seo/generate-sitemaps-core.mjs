@@ -31,6 +31,28 @@ const staticPages = [
     outputFile: path.join(SEO_CONFIG.outputDir, 'universities', 'index.html'), lastmod: '', indexable: true
   }
 ];
+// A hub belongs in the sitemap only when its page deliberately opts into
+// indexing, has its own canonical URL, and does not require sign-in.
+for (const slug of ['schools', 'pathways', 'assessment', 'faq', 'skills', 'about',
+  'counselor-library', 'counselor-academy', 'discover', 'planning', 'career-guidance']) {
+  const pathname = '/' + slug + '/';
+  const url = SEO_CONFIG.siteUrl + pathname;
+  const outputFile = path.join(SEO_CONFIG.outputDir, slug, 'index.html');
+  const html = await fs.readFile(outputFile, 'utf8').catch(error => {
+    if (error?.code !== 'ENOENT') throw error;
+    return '';
+  });
+  const tags = html.match(/<(?:meta|link)\b[^>]*>/gi) || [];
+  const attr = (tag, name) => tag.match(new RegExp('(?:^|\\s)' + name + '=["\\\']([^"\\\']*)', 'i'))?.[1] || '';
+  const robots = tags.filter(tag => ['robots', 'googlebot'].includes(attr(tag, 'name').toLowerCase()))
+    .map(tag => attr(tag, 'content').toLowerCase());
+  const canonical = tags.find(tag => attr(tag, 'rel').toLowerCase() === 'canonical');
+  if (!robots.some(value => /^index(?:,|\s|$)/.test(value)) ||
+      robots.some(value => /\bnoindex\b/.test(value)) ||
+      !canonical || attr(canonical, 'href') !== url ||
+      /data-auth-gate\s*=\s*["']protected|http-equiv\s*=\s*["']refresh/i.test(html)) continue;
+  staticPages.push({ type: 'static', title: slug, pathname, url, outputFile, lastmod: '', indexable: true });
+}
 const pages = dedupeCanonicalPages([...staticPages, ...generatedPages]);
 
 const byType = groupBy(pages, page => page.type || 'misc');
@@ -38,6 +60,14 @@ const requiredSitemapTypes = ['static', ...Object.keys(SEO_CONFIG.collections)];
 const sitemapFiles = [];
 
 await ensureDir(SEO_CONFIG.outputDir);
+
+if (process.argv.includes('--static-only')) {
+  const hubs = byType.static || [];
+  await assertStaticFilesExist(hubs);
+  await writeFileSafe(path.join(SEO_CONFIG.outputDir, 'sitemap-static.xml'), sitemapXml(hubs));
+  console.log(`Static sitemap generated with ${hubs.length} canonical URLs; entity sitemaps unchanged.`);
+  process.exit(0);
+}
 
 for (const type of requiredSitemapTypes) {
   const typePages = byType[type] || [];

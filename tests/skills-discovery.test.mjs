@@ -16,7 +16,7 @@ test("home preserves the journey, six categories resolve, and source matches",()
     assert.equal(skills.filter(s=>s.category===c.id).length,4);
   }
   for(const marker of ['id="journey"','./pathways/','careers/guides.html','./faq/','data-auth-gate="home"']) assert.ok(home.includes(marker));
-  assert.match(read("skills/index.html"),/noindex,follow/);
+  assert.match(read("skills/index.html"),/name="robots" content="index,follow"/);
   assert.doesNotMatch(read("assets/js/skills-explorer.js"),/innerHTML|data\/staging|firebase/);
 });
 test("activities are unique, bilingual and cross-linked to existing guides",()=>{

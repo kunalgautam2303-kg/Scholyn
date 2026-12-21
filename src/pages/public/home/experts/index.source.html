@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Career Counselors | Scholyn</title>
-    <meta name="description" content="Find onboarded Scholyn career counselors, message them, book appointments and schedule career guidance sessions.">
+    <meta name="description" content="Check the availability of verified career counselors and explore career guidance resources for students.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,40 +48,26 @@
     <section class="experts-hero">
         <div class="container experts-hero-grid">
             <div>
-                <span class="experts-badge"><i class="bi bi-patch-check-fill"></i> Verified counselor network</span>
+                <span class="experts-badge"><i class="bi bi-patch-check-fill"></i> Career guidance</span>
                 <h1>Find a Career Counselor</h1>
                 <p>
-                    Browse onboarded counselor profiles, message them inside Scholyn,
-                    book a quick appointment or schedule a full career guidance session.
+                    Counselor profiles appear here after verification.
                 </p>
-                <div class="experts-search">
+                <div class="experts-search" data-directory-controls hidden>
                     <i class="bi bi-search"></i>
                     <input id="counselorSearch" type="search" placeholder="Search design, NEET, study abroad, Class 10, portfolio...">
                 </div>
             </div>
-            <aside class="experts-summary">
-                <div>
-                    <strong id="counselorCount">0</strong>
-                    <span>Onboarded Counselors</span>
-                </div>
-                <div>
-                    <strong>1:1</strong>
-                    <span>Messaging & Sessions</span>
-                </div>
-                <div>
-                    <strong>Premium</strong>
-                    <span>Booking workflow ready</span>
-                </div>
-            </aside>
+
         </div>
     </section>
 
     <section class="experts-section">
         <div class="container">
-            <div class="experts-section-head">
+            <div class="experts-section-head" data-directory-controls hidden>
                 <div>
                     <span>Choose your expert</span>
-                    <h2>Onboarded Counselor Profiles</h2>
+                    <h2>Verified counselor profiles</h2>
                     <p>Use filters to find a counselor by domain, class, exam, language or session mode.</p>
                 </div>
                 <div class="experts-filters" id="counselorFilters"></div>

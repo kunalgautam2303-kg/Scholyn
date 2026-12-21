@@ -24,8 +24,9 @@ for (const area of source.studyAreas || []) {
     throw new Error(`Generated meta description is outside the 40-180 character policy for ${area.id}: ${description.length}`);
   }
 
-  const next = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${escapeAttribute(description)}">`);
-  if (next === html) throw new Error(`Could not locate meta description for ${area.id}.`);
+  const metaDescription = /<meta name="description" content="[^"]*">/i;
+  if (!metaDescription.test(html)) throw new Error(`Could not locate meta description for ${area.id}.`);
+  const next = html.replace(metaDescription, `<meta name="description" content="${escapeAttribute(description)}">`);
   if (next !== html) {
     await fs.writeFile(file, next, 'utf8');
     updated += 1;

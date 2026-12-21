@@ -21,7 +21,7 @@ async function bootPhase4Admin() {
     reviewState.db = firebase.db;
 
     const [institutionAudit, studyAbroad, adminProfile, analyticsSnapshot] = await Promise.all([
-      loadJson("../data/staging/institutions/college-library-completion-audit.json", { topOfficialFieldGaps: [] }),
+      loadJson("../data/generated/institutions/review-cards.json", { topOfficialFieldGaps: [] }),
       loadJson("../data/study-abroad.json", { countries: [], priorityCountryIds: [] }),
       firebase.firestoreModule.getDoc(firebase.firestoreModule.doc(firebase.db, "adminProfiles", session.uid)).catch(() => null),
       firebase.firestoreModule.getDocs(firebase.firestoreModule.collection(firebase.db, "dashboardStores")).catch(() => null)
