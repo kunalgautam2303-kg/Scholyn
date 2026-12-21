@@ -6,6 +6,7 @@ on:
       - 'auth/student-guide-login.html'
       - 'careers/stream-guide.html'
       - 'assets/js/student-*'
+      - 'assets/js/preview-login.js'
       - 'assets/css/student-*'
       - 'tools/qa/student-stream-guide.mjs'
       - '.github/workflows/scholyn-student-stream-guide.yml'
@@ -39,7 +40,7 @@ jobs:
         run: |
           npx tailwindcss -i tools/build/student-guide-tailwind.css -c tools/build/student-guide-tailwind.cjs -o /tmp/student-guide-utilities.css --minify
           diff -u assets/css/student-guide-utilities.css /tmp/student-guide-utilities.css
-      - name: Check sign-in, access and career guidance on four widths
+      - name: Check sign-in, access and career guidance on phone, tablet and desktop
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/scholyn-student.log 2>&1 &
           for attempt in $(seq 1 30); do

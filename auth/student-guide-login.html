@@ -1,71 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Class 10 Career Guide Sign In | Scholyn</title>
   <meta name="description" content="Sign in to the Scholyn Class 10 Career Guide.">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/student-guide-utilities.css">
   <link rel="stylesheet" href="../assets/css/student-guide-signin.css">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="../assets/images/logo.png">
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="guide-login-page">
 
-  <main class="flex-1 min-h-screen grid lg:grid-cols-12">
-
-    <!-- LEFT COLUMN: Existing Scholyn email and password sign-in -->
-    <section class="lg:col-span-5 bg-white px-6 sm:px-12 py-8 sm:py-10 flex flex-col justify-between">
-      <!-- Top Brand Bar -->
-      <header class="flex items-center justify-between">
-        <a href="../" class="flex items-center gap-2.5 group">
-          <img src="../assets/images/logo.png" alt="" width="32" height="32">
-          <span class="font-serif font-semibold text-xl tracking-tight text-scholyn-ink">Scholyn</span>
+  <main class="guide-login-shell">
+    <section class="guide-login-main" aria-labelledby="guide-login-title">
+      <header class="guide-login-header">
+        <a href="../" class="guide-login-brand">
+          <img src="../assets/images/logo.png" alt="" width="36" height="36">
+          <span>Scholyn</span>
         </a>
-        <a href="../" class="text-xs font-semibold text-scholyn-muted hover:text-scholyn-royal transition-colors">
-          ← Back to home
-        </a>
+        <a href="../" class="guide-login-home">← Back to home</a>
       </header>
 
-      <!-- Center Form Container -->
-      <div class="my-10 w-full max-w-sm mx-auto">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-scholyn-soft text-scholyn-royal mb-4">
-          Student Access
-        </span>
-
-                <form id="loginForm" method="post" class="space-y-4">
-          <h1 class="text-2xl sm:text-3xl font-bold text-scholyn-ink leading-tight">Sign in to choose your stream</h1>
-          <p class="text-sm text-scholyn-muted">Use your Scholyn account to continue to the Class 10 Career Guide.</p>
-          <p id="loginSessionStatus" class="text-sm text-scholyn-muted" hidden aria-live="polite"></p>
-          <label for="email" class="block text-sm font-semibold">Email address</label>
-          <input id="email" type="email" autocomplete="username" required class="w-full px-4 py-3 rounded-xl border border-scholyn-border bg-scholyn-bg text-base">
-          <label for="password" class="block text-sm font-semibold">Password</label>
-          <input id="password" type="password" autocomplete="current-password" required class="w-full px-4 py-3 rounded-xl border border-scholyn-border bg-scholyn-bg text-base">
-          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-scholyn-royal hover:bg-scholyn-royalDark text-white font-semibold">Sign in</button>
+      <div class="guide-login-card">
+        <span class="guide-login-kicker">Classes 9–10 · Student access</span>
+        <h1 id="guide-login-title">Sign in to choose your stream</h1>
+        <p class="guide-login-intro">Open your Class 10 guide and compare the streams and subjects that fit you.</p>
+        <p id="loginSessionStatus" class="guide-login-session" hidden aria-live="polite"></p>
+        <form id="loginForm" data-student-guide-form method="post">
+          <div class="guide-login-fields">
+            <div class="guide-login-field">
+              <label for="guideStudentName">Student name</label>
+              <input id="guideStudentName" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
+            </div>
+            <div class="guide-login-field">
+              <label for="guideStudentClass">Class</label>
+              <select id="guideStudentClass" required>
+                <option value="" disabled selected>Select class</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </div>
+            <div class="guide-login-field">
+              <label for="guideStudentPhone">Phone number</label>
+              <input id="guideStudentPhone" type="tel" autocomplete="tel" maxlength="14" pattern="(?:\+91 ?)?[6-9][0-9]{9}" placeholder="10-digit mobile number" title="Enter a 10-digit Indian mobile number, with or without +91." aria-describedby="guide-phone-note" required>
+              <small id="guide-phone-note">No OTP is sent. This form doesn’t save your number.</small>
+            </div>
+            <div class="guide-login-field">
+              <label for="email">Email ID</label>
+              <input id="email" type="email" autocomplete="username" required>
+            </div>
+            <div class="guide-login-field guide-login-password">
+              <div class="guide-login-field-heading">
+                <label for="password">Password</label>
+                <a href="forgot-password.html">Forgot password?</a>
+              </div>
+              <input id="password" type="password" autocomplete="current-password" required>
+            </div>
+          </div>
+          <button type="submit" class="guide-login-submit">Sign in</button>
         </form>
-        <div class="mt-5 space-y-2 text-sm text-scholyn-muted">
-          <p><a class="underline text-scholyn-royal" href="forgot-password.html">Forgot password?</a></p>
-          <p>New to Scholyn? <a class="underline text-scholyn-royal" href="register-student.html">Create a student account</a>.</p>
-          <p class="login-shell-note">On a shared device, log out when you finish.</p>
-        </div>
+        <p class="guide-login-register">New to Scholyn? <a href="register-student.html">Create a student account</a>.</p>
+        <p class="login-shell-note guide-login-note">On a shared device, log out when you finish.</p>
         <noscript><p>Turn on JavaScript to sign in securely.</p></noscript>
       </div>
 
-      <!-- Bottom Stage Footer Strip -->
-      <footer class="flex items-center justify-between text-[11px] text-scholyn-muted pt-4 border-t border-scholyn-border/70">
-        <span>Class 9–10 · Class 11–12 · After 12th · College</span>
-        <span>© 2026 Scholyn.in</span>
-      </footer>
+      <footer class="guide-login-footer">© 2026 Scholyn</footer>
     </section>
 
-    <!-- RIGHT COLUMN: Editorial Blueprint Stage (Top = Compass #01, Bottom = Career Path #04) -->
-    <section class="student-guide-decoration lg:col-span-7 bg-gradient-to-br from-[#DFEAFF]/90 via-[#EDF4FF] to-[#F3F7FC] blueprint-light px-6 sm:px-12 py-10 sm:py-12 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-l border-scholyn-border">
+    <section class="student-guide-decoration guide-login-art blueprint-light" aria-label="Your career blueprint">
 
       <!-- TOP ANIMATION: Orbiting Compass + Floating Exam Pills -->
-      <div class="pt-4 sm:pt-6 text-center space-y-6 my-auto">
+      <div class="guide-login-compass text-center space-y-6">
         <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
           <svg viewBox="0 0 200 200" class="w-full h-full anim-spin-slow opacity-85" aria-hidden="true">
             <circle cx="100" cy="100" r="92" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="6 8"/>
@@ -96,7 +104,7 @@
       </div>
 
       <!-- BOTTOM ANIMATION: Self-Drawing Blueprint Career Path -->
-      <div class="bg-white/92 backdrop-blur-sm rounded-[22px] border border-scholyn-border p-5 sm:p-6 shadow-sm max-w-xl w-full mx-auto">
+      <div class="guide-login-blueprint bg-white/92 rounded-[22px] border border-scholyn-border p-5 sm:p-6 shadow-sm max-w-xl w-full mx-auto">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="text-[11px] font-bold uppercase tracking-wider text-scholyn-royal">Your Career Blueprint</span>
           <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">Guided Step-by-Step</span>
