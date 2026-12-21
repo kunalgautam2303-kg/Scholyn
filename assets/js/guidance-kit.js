@@ -363,15 +363,15 @@
                 <table class="w-full text-left text-xs">
                   <thead>
                     <tr class="bg-scholyn-bg border-b border-scholyn-border text-scholyn-ink">
-                      <th class="p-3 font-bold w-1/4">Decision Factor</th>
-                      <th class="p-3 font-bold text-scholyn-royal w-[37.5%]">${a.title}</th>
-                      <th class="p-3 font-bold text-scholyn-navy w-[37.5%]">${b.title}</th>
+                      <th scope="col" class="p-3 font-bold w-1/4">Decision Factor</th>
+                      <th scope="col" class="p-3 font-bold text-scholyn-royal w-[37.5%]">${a.title}</th>
+                      <th scope="col" class="p-3 font-bold text-scholyn-navy w-[37.5%]">${b.title}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-scholyn-border/70">
                     ${c.matrixCols.map((col, idx) => `
                       <tr>
-                        <td class="p-3 font-semibold text-scholyn-muted">${col}</td>
+                        <th scope="row" class="p-3 font-semibold text-scholyn-muted">${col}</th>
                         <td class="p-3 text-scholyn-ink">${a.matrix[idx]}</td>
                         <td class="p-3 text-scholyn-ink">${b.matrix[idx]}</td>
                       </tr>
@@ -457,14 +457,14 @@
           <table class="w-full text-left text-xs sm:text-sm bg-white">
             <thead>
               <tr class="bg-scholyn-bg border-b border-scholyn-border text-scholyn-ink">
-                <th class="p-3.5 font-bold min-w-[150px]">Factor</th>
-                ${c.cards.map(card => `<th class="p-3.5 font-bold text-scholyn-royal min-w-[180px]">${card.title}</th>`).join('')}
+                <th scope="col" class="p-3.5 font-bold min-w-[150px]">Factor</th>
+                ${c.cards.map(card => `<th scope="col" class="p-3.5 font-bold text-scholyn-royal min-w-[180px]">${card.title}</th>`).join('')}
               </tr>
             </thead>
             <tbody class="divide-y divide-scholyn-border/70">
               ${c.matrixCols.map((col, idx) => `
                 <tr class="hover:bg-scholyn-bg/40 transition-colors">
-                  <td class="p-3.5 font-semibold text-scholyn-muted">${col}</td>
+                  <th scope="row" class="p-3.5 font-semibold text-scholyn-muted">${col}</th>
                   ${c.cards.map(card => `<td class="p-3.5 text-scholyn-ink leading-relaxed">${card.matrix[idx]}</td>`).join('')}
                 </tr>
               `).join('')}
