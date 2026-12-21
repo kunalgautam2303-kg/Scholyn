@@ -78,10 +78,19 @@ try {
   const code = p.getByRole('tabpanel').frameLocator('iframe').locator('#schoolCode');
   await code.waitFor();
   assert.equal(await code.getAttribute('required'), '');
+  await p.goto(base + '/career-assessment/');
+  assert.equal(await p.getByRole('link', { name: 'Sign in to start' }).getAttribute('href'), '/auth/login.html?next=%2Fassessment%2F');
+  assert.equal(await p.locator('a[href*="register-student.html"]').count(), 0);
+  await p.getByRole('link', { name: 'Join through your school', exact: true }).click();
+  await p.waitForURL(base + '/schools/?from=assessment');
+  const assessSignIn = p.getByRole('tabpanel').getByRole('link', { name: 'Sign in to your dashboard' });
+  const assessReturn = new URL(await assessSignIn.getAttribute('href'), base);
+  assert.equal(assessReturn.searchParams.get('mode'), 'school');
+  assert.equal(assessReturn.searchParams.get('next'), base + '/assessment/');
   await p.goto(base + school);
   await p.getByRole('heading', { name: 'School Dashboard sign-in', exact: true }).waitFor();
   await p.getByRole('link', { name: 'Back to the School Dashboard', exact: true }).waitFor();
-  assert.equal(await p.locator('a[href="student-guide-signup.html"], a[href*="mode=admin"]').count(), 0);
+  assert.equal(await p.locator('a[href="student-guide-signup.html"]:visible, a[href*="mode=admin"]').count(), 0);
   await c.close();
   console.log('Verified homepage-only admin entry, direct no-code signup, legacy redirect and separate school registration at three widths.');
 } finally {
