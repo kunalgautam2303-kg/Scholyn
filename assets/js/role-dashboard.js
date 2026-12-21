@@ -21,7 +21,14 @@ async function bootRoleDashboard() {
   const session = await waitForVerifiedAuthSession();
   if (!session?.uid || !session?.role) return;
 
-  renderShell(root, role, session, session.profile || {});
+  const profile = session.profile || {};
+  if (role === "school" && session.role === "school"
+      && (profile.approvalStatus === "pending_approval" || profile.accountStatus === "pending_approval")) {
+    renderSchoolReview(root);
+    return;
+  }
+
+  renderShell(root, role, session, profile);
   await hydrateRoleDashboard(role, session);
   root.dataset.workspaceReady = "true";
 
@@ -52,6 +59,33 @@ function waitForVerifiedAuthSession() {
   });
 }
 
+function renderSchoolReview(root) {
+  root.innerHTML = `
+    <div class="school-review-page">
+      <section class="school-review-card" aria-labelledby="schoolReviewHeading">
+        <div class="school-review-brand"><img src="../assets/images/logo.png" alt="" width="40" height="40"><strong>Scholyn</strong></div>
+        <p class="role-badge">School registration</p>
+        <h1 id="schoolReviewHeading" tabindex="-1">Your school application is under review</h1>
+        <p class="school-review-copy">We’ve received your application. Come back to this page or sign in again to check your status. Once Scholyn approves your school, you’ll be able to open its dashboard.</p>
+        <div class="school-review-actions">
+          <a class="role-btn" href="../index.html">Back to Scholyn home</a>
+          <button class="role-btn secondary" type="button" id="logoutBtn">Log out</button>
+        </div>
+      </section>
+    </div>`;
+  root.dataset.workspaceView = "school-review";
+  bindRoleLogout();
+  root.querySelector("#schoolReviewHeading")?.focus({ preventScroll: true });
+}
+
+function bindRoleLogout() {
+  document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+    try { await window.ScholynFirebase?.signOut?.(); } catch {}
+    localStorage.removeItem(SESSION_KEY);
+    location.href = "../auth/login.html";
+  });
+}
+
 function renderShell(root, role, session, profile) {
   root.innerHTML = `
     <div class="role-shell">
@@ -66,11 +100,7 @@ function renderShell(root, role, session, profile) {
       </div>
     </div>`;
 
-  document.getElementById("logoutBtn")?.addEventListener("click", async () => {
-    try { await window.ScholynFirebase?.signOut?.(); } catch {}
-    localStorage.removeItem(SESSION_KEY);
-    location.href = "../auth/login.html";
-  });
+  bindRoleLogout();
   bindCopy();
 }
 
