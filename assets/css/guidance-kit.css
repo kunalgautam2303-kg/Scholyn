@@ -77,3 +77,5 @@
 @media (prefers-reduced-motion: reduce) {
   .guidance-kit, .guidance-kit * { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+.guidance-kit-page { scroll-padding-top:4.5rem; }
