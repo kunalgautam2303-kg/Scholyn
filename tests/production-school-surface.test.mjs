@@ -8,7 +8,7 @@ import {prepareProductionSchoolSurface} from '../scripts/prepare-production-scho
 test('production serves the styled school gateway and isolates the fictional demo from real accounts', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(),'scholyn-no-demo-'));
   try {
-    for (const dir of ['school-dashboard','schools','assets/js','assets/css','auth','school','counselor','student','src/pages/public/home']) {
+    for (const dir of ['school-dashboard','admin-school-demo','schools','assets/js','assets/css','auth','school','counselor','student','src/pages/public/home']) {
       await fs.mkdir(path.join(root,dir),{recursive:true});
     }
     const fixtures = {
@@ -19,6 +19,7 @@ test('production serves the styled school gateway and isolates the fictional dem
       'school-dashboard/school-dashboard-icons.js':'',
       'school-dashboard/icon-license.txt':'',
       'school-dashboard/school-dashboard.js':'const SAMPLE_SCHOOLS = [];    init();',
+      'admin-school-demo/index.html':'Legacy public demo artifact',
       'assets/js/schools.js':'Demo only',
       'src/pages/public/home/index.source.html':'Preview HTML source',
       'schools/index.html':await fs.readFile(new URL('../schools/index.html',import.meta.url),'utf8'),
@@ -49,8 +50,7 @@ test('production serves the styled school gateway and isolates the fictional dem
     assert.equal(landing,fixtures['schools/index.html']);
     assert.doesNotMatch(landing,/sample|demo|fake/i);
     assert.equal(await fs.readFile(path.join(root,'auth/login.html'),'utf8'),fixtures['auth/login.html']);
-    assert.match(await fs.readFile(path.join(root,'admin-school-demo/index.html'),'utf8'), /connect-src 'none'/);
-    assert.match(await fs.readFile(path.join(root,'admin-school-demo/school-dashboard.js'),'utf8'), /get\('quick'\) === '1'/);
+    await assert.rejects(fs.stat(path.join(root,'admin-school-demo')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'school-dashboard')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'assets/js/schools.js')),{code:'ENOENT'});
     await assert.rejects(fs.stat(path.join(root,'src/pages/public/home/index.source.html')),{code:'ENOENT'});
