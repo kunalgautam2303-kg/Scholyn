@@ -36,6 +36,11 @@ export async function prepareProductionSchoolSurface(root) {
   await fs.rm(path.join(root, 'assets/js/schools.js'), { force: true });
   // Build-only HTML mirrors must not expose development-only links as public routes.
   await fs.rm(path.join(root, 'src/pages/public/home/index.source.html'), { force: true });
+  // Build-only launcher mirrors must not remain addressable as parallel public routes.
+  for (const source of [
+    'src/pages/dashboards/admin-school-demo.js',
+    'src/pages/dashboards/admin/dashboard/school-demo.source.html'
+  ]) await fs.rm(path.join(root, source), { force: true });
   await assertNoPrivateSchoolDemo(root);
 }
 
