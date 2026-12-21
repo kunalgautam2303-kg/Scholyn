@@ -16,36 +16,12 @@
   color: white; background: #204fb4;
 }
 .scholyn-admin-home .suite-content a.suite-btn:not(.secondary):hover { background: #183b8c; }
-.scholyn-admin-home .suite-card[hidden], .admin-demo-roles[hidden], #demo-access-status[hidden] { display: none; }
-.scholyn-admin-demo .admin-demo-layout {
-  width: min(100%, 1640px); margin-inline: auto; padding: clamp(8px, 2vw, 24px);
-  height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: .8rem;
+.scholyn-admin-home .suite-card[hidden], #demo-return[hidden] { display: none; }
+body.scholyn-admin-demo { margin: 0; overflow: hidden; }
+.scholyn-admin-demo .admin-demo-workspace {
+  width: 100%; height: 100vh; height: 100dvh;
 }
-.admin-demo-header {
-  padding: .7rem clamp(.6rem, 2vw, 1rem); border: 1px solid #d7e4f6;
-  border-radius: 16px; background: #fff; color: #102349;
-}
-.admin-demo-bar, .admin-demo-intro {
-  display: flex; align-items: center; justify-content: space-between; gap: .65rem;
-}
-.admin-demo-intro { flex-wrap: wrap; }
-.admin-demo-header h1 { font-size: clamp(1.3rem, 3vw, 1.85rem); margin: 0; }
-.admin-demo-header p { margin: .2rem 0 0; color: #425674; font-size: .85rem; }
-.admin-demo-back { color: #184398; font-weight: 650; padding-block: .5rem; }
-.admin-demo-roles {
-  display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem;
-  border-radius: .8rem; background: #eff4fd;
-}
-.admin-demo-roles button {
-  min-height: 2.5rem; padding: .45rem clamp(.4rem, 2vw, .9rem);
-  border-radius: .6rem; color: #163666; font: inherit; font-weight: 650;
-}
-.admin-demo-roles button:hover { background: #dce9ff; }
-.admin-demo-roles button[aria-pressed=true] { background: #173c89; color: #fff; }
-.admin-demo-header :is(a,button):focus-visible { outline: 2px solid #2455ba; outline-offset: 2px; }
-.admin-demo-workspace { flex: 1; min-height: 0; }
+#demo-access-status, #demo-return { margin: 1rem; }
 .admin-demo-frame {
-  display: block; width: 100%; height: 100%; border: 1px solid #d7e4f6;
-  border-radius: 16px; background: #fff;
+  display: block; width: 100%; height: 100%; border: 0; background: #fff;
 }
-@media(max-height:400px) { .scholyn-admin-demo .admin-demo-layout { min-height: 400px; } }
