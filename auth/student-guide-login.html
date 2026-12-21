@@ -28,27 +28,9 @@
         <p class="guide-login-intro">Open your Class 10 guide and compare the streams and subjects that fit you.</p>
         <p id="loginSessionStatus" class="guide-login-session" hidden aria-live="polite"></p>
         <form id="loginForm" data-student-guide-form method="post">
+          <p class="guide-login-message" id="guideAuthMessage" role="status" aria-live="polite" hidden></p>
           <div class="guide-login-fields">
-            <div class="guide-login-field">
-              <label for="guideStudentName">Student name</label>
-              <input id="guideStudentName" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
-            </div>
-            <div class="guide-login-field">
-              <label for="guideStudentClass">Class</label>
-              <select id="guideStudentClass" required>
-                <option value="" disabled selected>Select class</option>
-                <option value="9">Class 9</option>
-                <option value="10">Class 10</option>
-                <option value="11">Class 11</option>
-                <option value="12">Class 12</option>
-              </select>
-            </div>
-            <div class="guide-login-field">
-              <label for="guideStudentPhone">Phone number</label>
-              <input id="guideStudentPhone" type="tel" autocomplete="tel" maxlength="14" pattern="(?:\+91 ?)?[6-9][0-9]{9}" placeholder="10-digit mobile number" title="Enter a 10-digit Indian mobile number, with or without +91." aria-describedby="guide-phone-note" required>
-              <small id="guide-phone-note">No OTP is sent. This form doesn’t save your number.</small>
-            </div>
-            <div class="guide-login-field">
+            <div class="guide-login-field guide-login-password">
               <label for="email">Email ID</label>
               <input id="email" type="email" autocomplete="username" required>
             </div>
@@ -62,7 +44,7 @@
           </div>
           <button type="submit" class="guide-login-submit">Sign in</button>
         </form>
-        <p class="guide-login-register">New to Scholyn? <a href="register-student.html">Create a student account</a>.</p>
+        <p class="guide-login-register">New to Scholyn? <a href="student-guide-signup.html">Create a student account</a>.</p>
         <p class="login-shell-note guide-login-note">On a shared device, log out when you finish.</p>
         <noscript><p>Turn on JavaScript to sign in securely.</p></noscript>
       </div>
@@ -134,8 +116,6 @@
   <script type="module" src="../assets/js/auth-persistence.js"></script>
   <script type="module" src="../assets/js/firebase-service.js"></script>
   <script src="../assets/js/student-guide-login-route.js"></script>
-  <script src="../assets/js/login-session-redirect.js"></script>
-  <script src="../assets/js/auth.js"></script>
-  <script src="../assets/js/login-return-route.js"></script>
+  <script src="../assets/js/student-guide-account.js"></script>
 </body>
 </html>
