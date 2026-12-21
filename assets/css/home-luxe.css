@@ -2211,3 +2211,62 @@ body[data-auth-gate="home"] { overflow-x: clip; overflow-y: visible; }
 @media (prefers-reduced-motion:reduce) {
   .hm-school-art.is-playing :is(.hm-school-flag,.hm-school-window) { animation:none; }
 }
+
+/* Mirror desktop hierarchy at phone scale without shrinking touch controls. */
+.hm-journey > .hm-viewport-measure {
+  position:absolute;
+  inset:0 auto auto 0;
+  width:0;
+  height:100vh;
+  height:100svh;
+  visibility:hidden;
+  pointer-events:none;
+}
+@media (max-width:620px) {
+  .hm .hm-slide.hm-hero h1 { font-size:clamp(26px,min(8.8vw,5.8svh),40px); }
+  .hm .hm-slide:not(.hm-hero) h2 { font-size:clamp(25px,7vw,38px); }
+  .hm-bento .hm-q .go { line-height:1.35; }
+  #questions .hm-bento,.hm-services { gap:12px; }
+  #questions .hm-q { padding:15px; border-radius:16px; }
+  #questions .hm-q h3 { font-size:clamp(19px,4.8vw,24px); margin:12px 0 7px; text-wrap:initial; }
+  #questions .hm-q p { font-size:14px; }
+  #questions .hm-q .go { margin-top:11px; }
+  .hm-feature { padding:17px 30% 17px 16px; border-radius:16px; }
+  .hm-feature h3,.hm-feature p { max-width:none; }
+  .hm-feature h3 { font-size:clamp(22px,5.6vw,28px); margin:10px 0 7px; }
+  .hm-feature p { margin-bottom:14px; font-size:14px; }
+  .hm-feature :is(svg,img) { width:28%; right:1%; top:50%; }
+  .hm-school-section { padding-block:26px; }
+  .hm-school.hm-school-dashboard { gap:14px; padding:20px; }
+  .hm-school-dashboard h2 { font-size:clamp(24px,6.8vw,32px); }
+  .hm-school-art { width:min(64%,200px); }
+  .hm-school-dashboard .hm-pill { margin-top:12px; }
+  #stats { padding-block:30px; }
+  #stats .hm-planning-intro { margin-bottom:15px; }
+  #stats .hm-planning-intro h2 { font-size:clamp(25px,7vw,34px); }
+  #stats .hm-planning-intro p { margin-top:8px; font-size:14px; }
+  #stats .hm-plan-progress { display:inline; }
+  #stats .all-skills { margin:0 0 0 auto; }
+  #stats .hm-plan-controls { gap:8px; }
+  #stats .hm-plan-arrows { gap:5px; }
+  #stats.is-touch-carousel .hm-plan-accordion {
+    display:flex;
+    gap:8px;
+    min-width:0;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x mandatory;
+  }
+  #stats.is-touch-carousel .hm-plan-panel {
+    flex:0 0 100%;
+    min-height:0;
+    padding:15px 12px;
+    scroll-snap-align:start;
+  }
+  #stats.is-touch-carousel .hm-plan-detail { gap:7px; }
+}
+@media (min-width:360px) and (max-width:620px) {
+  #questions .hm-bento { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #questions .hm-q .k { gap:4px; flex-wrap:wrap; }
+  #questions .hm-q .k .n::before { display:none; }
+}
