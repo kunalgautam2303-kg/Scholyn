@@ -1,0 +1,63 @@
+name: Scholyn footer contact
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'about/index.html'
+      - 'careers/index.html'
+      - 'scripts/polish-public-seo-ui.mjs'
+      - 'tests/public-footer-contact.test.mjs'
+      - '.github/workflows/scholyn-footer-contact.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify phone, mirrors and editorial generation
+        run: node --test tests/public-footer-contact.test.mjs tests/library-routing.test.mjs
+      - name: Verify the contact link is visible and fits the footer
+        run: |
+          qa="$(mktemp -d)"
+          npm install --prefix "$qa" --no-audit --no-fund playwright@1.58.2
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8173 --bind 127.0.0.1 >/tmp/scholyn-footer-server.log 2>&1 &
+          trap 'kill "$!"' EXIT
+          curl --fail --retry 5 --retry-connrefused --silent http://127.0.0.1:8173/ >/dev/null
+          cd "$qa"
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            const base = 'http://127.0.0.1:8173';
+            try {
+              for (const width of [320, 390, 1440]) {
+                const page = await browser.newPage({ viewport:{width,height:900}, reducedMotion:'reduce' });
+                await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+                await page.goto(base + '/');
+                const phone = page.locator('footer a[href="tel:+918791062303"]');
+                await phone.scrollIntoViewIfNeeded();
+                assert.equal(await phone.count(), 1);
+                assert.equal(await phone.innerText(), 'Contact Scholyn: +91 8791062303');
+                assert.ok(await phone.isVisible());
+                const box = await phone.boundingBox();
+                assert.ok(box.x >= 0 && box.x + box.width <= width + 1, 'footer phone overflows the viewport');
+                await phone.focus();
+                assert.ok(await phone.evaluate(link => document.activeElement === link));
+                await page.goto(base + '/about/#contact');
+                await page.locator('#contact a[href="tel:+918791062303"]').waitFor({ state: 'visible' });
+                await page.close();
+                console.log(width + 'px: approved footer and About contact link visible');
+              }
+            } finally { await browser.close(); }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
