@@ -116,4 +116,40 @@ assert.equal(activeProfile.fields.emailVerified.booleanValue,true);
 assert.equal(activeProfile.fields.savedCareers,undefined);
 await patch("email verification alone cannot grant school data access",
   "dashboardStores/"+sid,strings({ownerUid:sid}),verified.idToken,403);
+const guideIdentity = user();
+const guideAccount = await account("signUp", guideIdentity);
+const guidePath = "careerGuideProfiles/" + guideAccount.localId;
+const guideValues = strings({name:"Demo Learner",classLevel:"10",mobile:"+916000000000"});
+const commitGuide = (label,path,fields,token,expected=200) => request(label,
+  db.slice(0, -1) + ":commit", expected, "POST", {writes:[{
+    update:{name:"projects/"+project+"/databases/(default)/documents/"+path,fields},
+    updateTransforms:[{fieldPath:"createdAt",setToServerValue:"REQUEST_TIME"}]
+  }]},token);
+await commitGuide("unverified email cannot save student details",guidePath,guideValues,guideAccount.idToken,403);
+await account("sendOobCode", {requestType:"VERIFY_EMAIL",idToken:guideAccount.idToken});
+const guideCodes = await request("read emulator guide verification message",
+  "http://127.0.0.1:9099/emulator/v1/projects/demo-scholyn/oobCodes",200,"GET");
+const guideVerification = guideCodes.oobCodes.find(record=>record.email===guideIdentity.email);
+assert.ok(guideVerification?.oobCode);
+await account("update",{oobCode:guideVerification.oobCode});
+const verifiedGuide = await account("signInWithPassword",guideIdentity);
+assert.equal(verifiedGuide.localId,guideAccount.localId);
+await commitGuide("guide rejects another uid", "careerGuideProfiles/"+sid,guideValues,verifiedGuide.idToken,403);
+await commitGuide("guide rejects malformed mobile",guidePath,{...guideValues,...strings({mobile:"6000000000"})},verifiedGuide.idToken,403);
+await commitGuide("guide rejects wrong class",guidePath,{...guideValues,...strings({classLevel:"8"})},verifiedGuide.idToken,403);
+await commitGuide("guide rejects duplicate email",guidePath,{...guideValues,...strings({email:"demo@example.invalid"})},verifiedGuide.idToken,403);
+await patch("guide rejects client timestamp",guidePath,{...guideValues,createdAt:{timestampValue:"2020-01-01T00:00:00Z"}},verifiedGuide.idToken,403);
+await commitGuide("standalone guide owner registration",guidePath,guideValues,verifiedGuide.idToken);
+const ownGuide = await read("guide owner reads own profile",guidePath,verifiedGuide.idToken);
+assert.equal(ownGuide.fields.classLevel.stringValue,"10");
+assert.ok(ownGuide.fields.createdAt.timestampValue);
+await read("guide rejects signed-out read",guidePath,null,403);
+await read("guide rejects other reader",guidePath,other,403);
+await read("guide rejects profile listing","careerGuideProfiles",verifiedGuide.idToken,403);
+await commitGuide("guide rejects profile updates",guidePath,guideValues,verifiedGuide.idToken,403);
+await read("independent registration does not create a school user","users/"+guideAccount.localId,verifiedGuide.idToken,404);
+await read("independent account cannot access another student profile","studentProfiles/"+sid,verifiedGuide.idToken,403);
+await request("guide rejects other deleter",db+guidePath,403,"DELETE",null,other);
+await request("guide owner deletes own profile",db+guidePath,200,"DELETE",null,verifiedGuide.idToken);
+await read("guide owner confirms deletion",guidePath,verifiedGuide.idToken,404);
 console.log(checks+" Firebase Auth and Firestore emulator checks passed");

@@ -221,6 +221,70 @@ function createCloudFirebaseService(context) {
             return session;
         },
 
+        // Independent career guidance never creates or edits a school role, membership or entitlement.
+        async registerCareerGuide({ email, password, name, classLevel, mobile }) {
+            name = String(name || "").trim();
+            const number = String(mobile || "").trim().replace(/^\+91 ?/, "");
+            if (!name || name.length > 100 || !["9", "10", "11", "12"].includes(classLevel)
+                || !/^[6-9][0-9]{9}$/.test(number) || typeof password !== "string"
+                || password.length < 8 || password.length > 128) {
+                throw Object.assign(new Error("Check the student name, class, mobile number and password."), { code: "guidance/invalid-profile" });
+            }
+            const credential = await createOrRecoverEmailCredential({ auth, authModule, email, password });
+            const user = credential.user;
+            const account = await service.getUserProfile(user.uid);
+            if (account?.role && (account.role !== "student" || account.accountStatus === "deletion_requested")) {
+                throw Object.assign(new Error("Use your existing Scholyn sign-in for this account."), { code: "guidance/not-student" });
+            }
+            await authModule.reload(user);
+            if (!user.emailVerified) {
+                try {
+                    await authModule.sendEmailVerification(user);
+                } catch {
+                    throw Object.assign(new Error("Couldn't send the verification email. Try again shortly to resend it."), { code: "guidance/email-not-sent" });
+                } finally {
+                    await service.signOut();
+                }
+                return { emailVerified: false };
+            }
+            await authModule.getIdToken(user, true);
+            const ref = doc(db, "careerGuideProfiles", user.uid);
+            if (!(await firestoreModule.getDocFromServer(ref)).exists()) {
+                await setDoc(ref, { name, classLevel, mobile: "+91" + number, createdAt: serverTimestamp() });
+            }
+            return { emailVerified: true };
+        },
+
+        async removeCareerGuideProfile({ email, password }) {
+            // Reauthenticate with email/password. Only remove the separate guide document;
+            // the same Firebase identity may also have a school account.
+            const { user } = await authModule.signInWithEmailAndPassword(auth, email, password);
+            try {
+                await firestoreModule.deleteDoc(doc(db, "careerGuideProfiles", user.uid));
+            } finally {
+                await service.signOut();
+            }
+        },
+
+        async getCareerGuideSession() {
+            const user = auth.currentUser || await waitForAuthUser(authModule, auth);
+            if (!user || !user.email) return null;
+            const ref = doc(db, "careerGuideProfiles", user.uid);
+            const [record, institutional] = await Promise.all([
+                firestoreModule.getDocFromServer(ref),
+                firestoreModule.getDocFromServer(doc(db, firebaseCollections.users, user.uid))
+            ]);
+            if (auth.currentUser?.uid !== user.uid) return null;
+            const account = institutional.exists() ? institutional.data() : null;
+            if (account?.role && (account.role !== "student" || account.accountStatus === "deletion_requested")) return null;
+            // Verification is read from the refreshed Firebase identity, not the self-entered profile.
+            await authModule.reload(user);
+            if (auth.currentUser?.uid !== user.uid) return null;
+            if (!user.emailVerified) return { emailPending: true };
+            if (!record.exists()) return null;
+            return { uid: user.uid, role: "career-guide", provider: "firebase" };
+        },
+
         async signIn({ email, password }) {
             if (!email || !email.includes("@")) throw new Error("Enter the email address registered with Scholyn.");
             const credential = await authModule.signInWithEmailAndPassword(auth, email, password);

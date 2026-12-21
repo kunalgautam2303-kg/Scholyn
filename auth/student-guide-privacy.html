@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Career Guidance Privacy | Scholyn</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../assets/css/student-guide-utilities.css">
+  <link rel="stylesheet" href="../assets/css/student-guide-signin.css">
+</head>
+<body class="guide-login-page guide-signup-page">
+<main class="guide-login-main">
+  <header class="guide-login-header">
+    <a class="guide-login-brand" href="../"><img src="../assets/images/logo.png" alt="" width="36" height="36">Scholyn</a>
+    <a class="guide-login-home" href="student-guide-signup.html">← Back to signup</a>
+  </header>
+  <section class="guide-login-card">
+    <span class="guide-login-kicker">Student Career Guidance</span>
+    <h1>Guide privacy</h1>
+    <p class="guide-login-intro">Firebase uses your email and password to sign you in. After you verify your email, Scholyn stores your name, class and contact number in your separate Career Guidance profile. This profile isn’t shared with schools or used to send SMS.</p>
+    <p class="guide-login-register">You can remove your Career Guidance details below. This doesn’t delete your sign-in or any separate school enrolment.</p>
+    <form id="guideRemoveForm" data-student-guide-form method="post">
+      <p class="guide-login-message" id="guideAuthMessage" role="status" aria-live="polite" hidden></p>
+      <div class="guide-login-fields">
+        <div class="guide-login-field">
+          <label for="email">Email ID</label>
+          <input id="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="guide-login-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+      </div>
+      <button type="submit" class="guide-login-submit">Remove my Career Guidance details</button>
+    </form>
+    <p class="login-shell-note guide-login-note">Use the credentials you registered with to confirm removal.</p>
+  </section>
+</main>
+<script src="../assets/js/firebase-config.js"></script>
+<script src="../assets/js/preview-login.js"></script>
+<script type="module" src="../assets/js/auth-persistence.js"></script>
+<script type="module" src="../assets/js/firebase-service.js"></script>
+<script src="../assets/js/student-guide-account.js"></script>
+</body>
+</html>

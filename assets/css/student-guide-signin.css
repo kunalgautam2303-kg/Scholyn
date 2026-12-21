@@ -1,0 +1,216 @@
+
+    body {
+      background-color: #FFFFFF;
+      color: #10244A;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(5px, -6px); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes drawPath {
+      0% { stroke-dashoffset: 380; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes needleSway {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    .anim-float { animation: floatY 4.5s ease-in-out infinite; }
+    .anim-float-alt { animation: floatAlt 5.4s ease-in-out 1s infinite; }
+    .anim-spin-slow { animation: spinSlow 28s linear infinite; }
+    .anim-draw { stroke-dasharray: 380; animation: drawPath 3.8s ease-in-out infinite alternate; }
+    .anim-needle { transform-origin: 60px 60px; animation: needleSway 5.5s ease-in-out infinite; }
+    .anim-pulse { animation: pulseDot 2.2s infinite; }
+    .anim-slide { animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+    }
+
+    .blueprint-light {
+      background-image:
+        linear-gradient(to right, rgba(29, 78, 216, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 78, 216, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float, .anim-float-alt, .anim-spin-slow, .anim-draw, .anim-needle, .btn-shimmer::after {
+        animation: none !important;
+      }
+    }
+
+[hidden] { display:none !important; }
+:focus-visible { outline:2px solid #1d4ed8; outline-offset:3px; }
+.student-guide-decoration :is(.anim-float,.anim-float-alt,.anim-spin-slow,.anim-needle,.anim-draw) { animation-iteration-count:1; animation-duration:4s; }
+@media (prefers-reduced-motion:reduce) { .anim-slide,.anim-pulse { animation:none !important; } }
+
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("../fonts/fraunces-latin-full-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("../fonts/fraunces-latin-full-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+.guide-login-page { background: #f3f7fc; }
+.guide-login-shell { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); }
+.guide-login-main {
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  gap: clamp(1rem, 3vh, 2.25rem);
+}
+.guide-login-header, .guide-login-footer { width: min(100%, 40rem); }
+.guide-login-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.guide-login-brand {
+  display: inline-flex; align-items: center; gap: .5rem; font-size: 1.28rem;
+  font-family: Fraunces, Georgia, serif; font-weight: 700;
+}
+.guide-login-home { font-size: .85rem; color: #395580; }
+.guide-login-card {
+  width: min(100%, 35rem); margin: auto 0; padding: clamp(1.125rem, 3vw, 2.25rem);
+  border: 1px solid #d7e3f2; border-radius: 1.4rem; background: #fff;
+  box-shadow: 0 18px 48px -32px #1d4280a6;
+}
+.guide-login-card a { color: #1e40af; font-weight: 600; text-decoration: underline; text-underline-offset: .16em; }
+.guide-login-kicker {
+  display: inline-block; border-radius: 999px; padding: .25rem .65rem;
+  color: #1d4ed8; background: #eaf1ff; font-size: .7rem;
+  font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
+}
+.guide-login-card h1 {
+  margin: .6rem 0 .45rem; font: 700 clamp(1.7rem, 3vw, 2.45rem)/1.11 Inter, sans-serif;
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.guide-login-intro, .guide-login-session { font-size: .9rem; line-height: 1.52; color: #475e82; }
+.guide-login-session:not([hidden]) { margin-block-start: .65rem; }
+[data-student-guide-form] { margin-top: 1.15rem; }
+.guide-login-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.guide-login-field { min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+.guide-login-field label { font-size: .82rem; font-weight: 700; }
+.guide-login-field-heading { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; justify-content: space-between; }
+.guide-login-field-heading a, .guide-login-field small, .guide-login-note { font-size: .77rem; }
+.guide-login-field input, .guide-login-field select {
+  width: 100%; min-height: 44px; border: 1px solid #b8cce7;
+  border-radius: .65rem; padding: .55rem .65rem; background: #f8faff;
+  color: #10244a; font-size: 1rem; appearance: auto;
+}
+.guide-login-field input::placeholder { font-size: .8rem; color: #526a91; }
+.guide-login-field input:disabled, .guide-login-field select:disabled { opacity: 1; color: #395580; cursor: not-allowed; }
+.guide-login-field small, .guide-login-note, .guide-login-register, .guide-login-footer { color: #475e82; }
+.guide-login-submit {
+  min-height: 46px; width: 100%; display: flex; justify-content: center; align-items: center; gap: .55rem;
+  margin-top: 1rem; padding: .55rem 1rem; border-radius: .65rem;
+  background: #173caa; color: #fff; font-weight: 750;
+}
+.guide-login-submit:hover:not(:disabled) { background: #102a80; }
+.guide-login-submit:disabled { background: #4562a9; cursor: not-allowed; }
+.guide-login-register { margin-top: .8rem; font-size: .85rem; }
+.guide-login-note { margin-top: .35rem; }
+.guide-login-footer { text-align: center; font-size: .75rem; }
+.guide-login-art {
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(1.75rem, 4vh, 3rem);
+  padding: clamp(1.35rem, 4vw, 4rem); background-color: #eaf2ff;
+  border-top: 1px solid #cbdcf5;
+}
+.guide-login-compass { width: 100%; max-width: 38rem; margin-inline: auto; }
+.guide-login-blueprint { background: #fff; }
+@media (min-width: 575px) {
+  .guide-login-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-login-password { grid-column: 1 / -1; }
+}
+@media (min-width: 950px) {
+  .guide-login-shell { grid-template-columns: minmax(31rem, 1fr) minmax(0, .96fr); }
+  .guide-login-art { border-top: 0; border-left: 1px solid #cbdcf5; }
+}
+
+.guide-login-message {
+  margin-block-end: .8rem; padding: .65rem .75rem; border-radius: .65rem;
+  background: #eaf1ff; color: #173caa; font-size: .85rem; line-height: 1.45;
+}
+.guide-login-message[data-error="true"] { background: #fff0f1; color: #911e31; }
+
+/* Keep signup in one view at normal scale. Never clip controls when zoomed or
+   when the virtual keyboard leaves less room than the form needs. */
+.guide-signup-page .guide-login-main { padding: clamp(.7rem, 2.2vw, 1.5rem); gap: clamp(.5rem, 1.2vh, 1rem); }
+.guide-signup-page .guide-login-card { margin-block: auto; padding: clamp(.875rem, 2.1vw, 1.65rem); }
+.guide-signup-page .guide-login-card h1 { margin-block: .45rem .25rem; font-size: clamp(1.5rem, 2.8vw, 2.15rem); }
+.guide-signup-page [data-student-guide-form] { margin-top: .72rem; }
+.guide-signup-page .guide-login-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .65rem;
+}
+.guide-signup-page .guide-login-password { grid-column: 1 / -1; }
+.guide-signup-page .guide-login-field { gap: .2rem; }
+.guide-signup-page .guide-login-submit { margin-top: .6rem; }
+.guide-signup-page .guide-login-register { margin-top: .6rem; }
+.guide-signup-page .guide-login-art { gap: clamp(.9rem, 3vh, 1.8rem); }
+.guide-signup-page .guide-login-compass > :first-child {
+  width: clamp(7rem, 20vh, 10rem); height: clamp(7rem, 20vh, 10rem);
+}
+@media (max-width: 949px) {
+  .guide-signup-page .guide-login-art,
+  .guide-signup-page .guide-login-footer { display: none; }
+  .guide-signup-page .guide-login-main { justify-content: center; }
+}
+@media (max-width: 420px) {
+  .guide-signup-page .guide-login-main { padding: .65rem; }
+  .guide-signup-page .guide-login-card { padding: .8rem; border-radius: 1rem; }
+  .guide-signup-page .guide-login-header { gap: .5rem; }
+}
+@media (max-width: 280px) {
+  .guide-signup-page .guide-login-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 950px) and (max-height: 740px) {
+  .guide-signup-page .guide-login-main { padding: .7rem 1.1rem; gap: .45rem; }
+  .guide-signup-page .guide-login-card { padding: .9rem 1.2rem; }
+  .guide-signup-page .guide-login-art { padding: 1.15rem; gap: .95rem; }
+  .guide-signup-page .guide-login-compass > :first-child { width: 7.25rem; height: 7.25rem; }
+  .guide-signup-page .guide-login-compass > :last-child { margin-top: 1rem; }
+  .guide-signup-page .guide-login-compass h2 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); }
+  .guide-signup-page .guide-login-blueprint { max-width: 26rem; padding: .8rem 1rem; }
+  .guide-signup-page .guide-login-blueprint svg { max-height: 8rem; }
+}
