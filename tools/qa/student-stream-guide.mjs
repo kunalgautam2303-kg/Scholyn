@@ -15,15 +15,24 @@ const fakeBackend = `
       if (Object.keys(details).sort().join(",") !== "classLevel,email,mobile,name,password"
           || details.classLevel !== "10" || details.mobile !== "+91 6000000000"
           || details.name !== "Fictional Student" || details.email !== "guide@example.invalid") throw new Error("Unexpected registration payload.");
-      sessionStorage.setItem("qa-guide-profile","pending");
+      if (sessionStorage.getItem("qa-guide-email") !== "verified") {
+        sessionStorage.removeItem("qa-status");
+        return {emailVerified:false};
+      }
+      sessionStorage.setItem("qa-guide-profile","saved");
+      sessionStorage.setItem("qa-status","independent");
+      return {emailVerified:true};
+    },
+    async removeCareerGuideProfile({email,password}) {
+      if (email !== "guide@example.invalid" || password !== "fixture-password") throw new Error("Unexpected removal request.");
+      sessionStorage.removeItem("qa-guide-profile");
       sessionStorage.removeItem("qa-status");
-      return {emailVerified:false};
     },
     async getCareerGuideSession() {
       if (sessionStorage.getItem("qa-status") !== "independent") return null;
-      return sessionStorage.getItem("qa-guide-profile") === "verified"
-        ? {uid:"qa-independent",role:"career-guide",provider:"firebase"}
-        : {emailPending:true};
+      if (sessionStorage.getItem("qa-guide-email") !== "verified") return {emailPending:true};
+      return sessionStorage.getItem("qa-guide-profile") === "saved"
+        ? {uid:"qa-independent",role:"career-guide",provider:"firebase"} : null;
     },
     async getCurrentSession() {
       const status = sessionStorage.getItem("qa-status");
@@ -124,9 +133,17 @@ try {
     await page.getByLabel('Password',{exact:true}).fill('fixture-password');
     await submit.click();
     await page.getByText(/verify your email first/i).waitFor();
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('qa-guide-profile')),null);
     // The fixture simulates a verified Firebase identity; no real mail is sent.
-    await page.evaluate(() => sessionStorage.setItem('qa-guide-profile','verified'));
-    await submit.click();
+    await page.evaluate(() => sessionStorage.setItem('qa-guide-email','verified'));
+    await page.getByRole('link',{name:'Create a student account'}).click();
+    await page.waitForURL(signup);
+    await page.getByLabel('Student name').fill('Fictional Student');
+    await page.getByLabel('Class',{exact:true}).selectOption('10');
+    await page.getByLabel('Phone number').fill('+91 6000000000');
+    await page.getByLabel('Email ID').fill('guide@example.invalid');
+    await page.getByLabel('Create a password').fill('fixture-password');
+    await page.getByRole('button',{name:'Create account'}).click();
     await page.waitForURL(guide);
     assert.equal(await page.evaluate(() => JSON.stringify({...localStorage,...sessionStorage}).includes('6000000000')),false);
     await page.locator('#streamWorkspace').waitFor({state:'visible'});
@@ -144,6 +161,14 @@ try {
     await page.locator('#streamWorkspace').waitFor({state:'visible'});
     await page.getByRole('button',{name:'Log out',exact:true}).click();
     await page.waitForURL(base+'auth/login.html');
+    if (width === 390) {
+      await page.goto(base+'auth/student-guide-privacy.html');
+      await page.getByLabel('Email ID').fill('guide@example.invalid');
+      await page.getByLabel('Password',{exact:true}).fill('fixture-password');
+      await page.getByRole('button',{name:'Remove my Career Guidance details'}).click();
+      await page.getByText(/your career guidance details have been removed/i).waitFor();
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('qa-guide-profile')),null);
+    }
     assert.deepEqual(errors,[]);
     await page.close();
     console.log('Stream guide verified at width',width);

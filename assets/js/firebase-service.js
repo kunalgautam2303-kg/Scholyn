@@ -236,10 +236,7 @@ function createCloudFirebaseService(context) {
             if (account?.role && (account.role !== "student" || account.accountStatus === "deletion_requested")) {
                 throw Object.assign(new Error("Use your existing Scholyn sign-in for this account."), { code: "guidance/not-student" });
             }
-            const ref = doc(db, "careerGuideProfiles", user.uid);
-            if (!(await firestoreModule.getDocFromServer(ref)).exists()) {
-                await setDoc(ref, { name, classLevel, mobile: "+91" + number, createdAt: serverTimestamp() });
-            }
+            await authModule.reload(user);
             if (!user.emailVerified) {
                 try {
                     await authModule.sendEmailVerification(user);
@@ -248,8 +245,25 @@ function createCloudFirebaseService(context) {
                 } finally {
                     await service.signOut();
                 }
+                return { emailVerified: false };
             }
-            return { emailVerified: user.emailVerified === true };
+            await authModule.getIdToken(user, true);
+            const ref = doc(db, "careerGuideProfiles", user.uid);
+            if (!(await firestoreModule.getDocFromServer(ref)).exists()) {
+                await setDoc(ref, { name, classLevel, mobile: "+91" + number, createdAt: serverTimestamp() });
+            }
+            return { emailVerified: true };
+        },
+
+        async removeCareerGuideProfile({ email, password }) {
+            // Reauthenticate with email/password. Only remove the separate guide document;
+            // the same Firebase identity may also have a school account.
+            const { user } = await authModule.signInWithEmailAndPassword(auth, email, password);
+            try {
+                await firestoreModule.deleteDoc(doc(db, "careerGuideProfiles", user.uid));
+            } finally {
+                await service.signOut();
+            }
         },
 
         async getCareerGuideSession() {
@@ -260,13 +274,14 @@ function createCloudFirebaseService(context) {
                 firestoreModule.getDocFromServer(ref),
                 firestoreModule.getDocFromServer(doc(db, firebaseCollections.users, user.uid))
             ]);
-            if (auth.currentUser?.uid !== user.uid || !record.exists()) return null;
+            if (auth.currentUser?.uid !== user.uid) return null;
             const account = institutional.exists() ? institutional.data() : null;
             if (account?.role && (account.role !== "student" || account.accountStatus === "deletion_requested")) return null;
             // Verification is read from the refreshed Firebase identity, not the self-entered profile.
             await authModule.reload(user);
             if (auth.currentUser?.uid !== user.uid) return null;
             if (!user.emailVerified) return { emailPending: true };
+            if (!record.exists()) return null;
             return { uid: user.uid, role: "career-guide", provider: "firebase" };
         },
 

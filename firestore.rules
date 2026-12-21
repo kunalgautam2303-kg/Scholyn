@@ -597,6 +597,7 @@ service cloud.firestore {
     match /careerGuideProfiles/{uid} {
       allow get, delete: if owns(uid);
       allow create: if owns(uid)
+        && request.auth.token.email_verified == true
         && request.auth.token.firebase.sign_in_provider == 'password'
         && request.auth.token.email is string && request.auth.token.email.size() > 0
         && validCareerGuideProfile(request.resource.data);

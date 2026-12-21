@@ -4,6 +4,7 @@
   const form = document.querySelector("[data-student-guide-form]");
   if (!form || window.SCHOLYN_PAGES_PREVIEW) return;
   const signup = form.id === "guideSignupForm";
+  const remove = form.id === "guideRemoveForm";
   const message = document.getElementById("guideAuthMessage");
   const button = form.querySelector("button[type=submit]");
   const guideUrl = new URL("../careers/stream-guide.html", location.href);
@@ -49,7 +50,11 @@
       if (!service) throw new Error("Secure account access is temporarily unavailable. Try again later.");
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-      if (signup) {
+      if (remove) {
+        await service.removeCareerGuideProfile({email, password});
+        form.reset();
+        show("Your Career Guidance details have been removed. Your sign-in and school enrolment were not deleted.");
+      } else if (signup) {
         const result = await service.registerCareerGuide({
           email, password,
           name: document.getElementById("guideStudentName").value.trim(),
@@ -60,8 +65,8 @@
           location.assign(guideUrl.href);
           return;
         }
-        form.reset();
-        show("Check your inbox for the verification link, then return here and choose Sign in.");
+        document.getElementById("password").value = "";
+        show("Check your inbox. After verifying your email, return to this form and choose Create account again to save your student details.");
       } else {
         const institutional = await service.signIn({email, password});
         if (!institutional?.role) {
@@ -93,7 +98,7 @@
     }
   });
 
-  if (signup) return;
+  if (signup || remove) return;
   // Reuse a verified persistent session without making students re-enter details.
   void (async () => {
     updateBusy(true);
