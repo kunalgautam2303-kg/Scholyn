@@ -3,14 +3,21 @@ on:
   push:
     branches: [development]
   workflow_dispatch:
+  pull_request:
+    branches: [development]
+    paths:
+      - '.github/workflows/scholyn-development-preview.yml'
+      - 'tools/build/build-github-pages-preview.mjs'
+      - 'scripts/verify-private-school-demo-output.mjs'
+      - 'tests/development-preview.test.mjs'
 permissions:
   contents: read
 concurrency:
-  group: scholyn-development-pages
+  group: scholyn-development-pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/development'
+    if: github.ref == 'refs/heads/development' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -28,7 +35,15 @@ jobs:
         run: find artifacts/github-pages/assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Verify static page navigation and assets
         run: python3 tools/build/check-github-pages-links.py
+      - name: Verify private demo paths are absent and normal preview entries remain
+        run: |
+          test ! -e artifacts/github-pages/school-dashboard
+          test ! -e artifacts/github-pages/admin-school-demo
+          test -s artifacts/github-pages/schools/index.html
+          test -s artifacts/github-pages/career-guidance/index.html
+          grep -F 'href="./schools/">Explore the School Dashboard' artifacts/github-pages/index.html
       - name: Upload preview artifact
+        if: github.ref == 'refs/heads/development' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: artifacts/github-pages
@@ -52,9 +67,14 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if curl --fail --silent --show-error --max-time 15 "${PREVIEW_URL}preview-manifest.json?commit=${GITHUB_SHA}&attempt=${attempt}" | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and .branch == "development" and .firebase == "disabled"'; then
-              exit 0
+              all_removed=true
+              for route in 'school-dashboard/' 'school-dashboard/school-dashboard.js' 'admin-school-demo/' 'admin-school-demo/school-dashboard.js'; do
+                code=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "${PREVIEW_URL}${route}?commit=${GITHUB_SHA}&attempt=${attempt}") || code=000
+                if [ "$code" != 404 ]; then all_removed=false; fi
+              done
+              if [ "$all_removed" = true ]; then exit 0; fi
             fi
             sleep 10
           done
-          echo 'The deployed preview revision could not be verified.' >&2
+          echo 'The deployed preview revision or removal of legacy demo paths could not be verified.' >&2
           exit 1
