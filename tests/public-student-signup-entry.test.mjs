@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const file = relative => new URL('../' + relative, import.meta.url);
+const read = relative => readFile(file(relative), 'utf8');
+
+test('homepage and shared account chooser lead students to the no-code Career Guidance signup', async () => {
+  for (const path of ['index.html', 'src/pages/public/home/index.source.html']) {
+    const html = await read(path);
+    assert.match(html, /href="\.\/auth\/student-guide-signup\.html" data-guest>Create your free account/);
+    assert.match(html, /href="\.\/auth\/student-guide-signup\.html">Create student account/);
+    assert.doesNotMatch(html, /href="\.\/auth\/register-student\.html"/);
+  }
+  assert.match(await read('auth/login.html'), /href="role-selection\.html"/);
+  for (const path of ['auth/role-selection.html', 'src/features/authentication/auth/role-selection.source.html']) {
+    const html = await read(path);
+    assert.match(html, /href="student-guide-signup\.html" class="role-card"[\s\S]*?<h3>Student Career Guidance<\/h3>/);
+    assert.match(html, /No school code is needed/);
+    assert.match(html, /href="\.\.\/schools\/">Join through the School Dashboard/);
+    assert.match(html, /href="register-school\.html"/);
+    assert.match(html, /href="register-counselor\.html"/);
+    assert.doesNotMatch(html, /href="register-student\.html"/);
+  }
+  const signup = await read('auth/student-guide-signup.html');
+  for (const id of ['guideStudentName', 'guideStudentClass', 'guideStudentPhone', 'email']) {
+    assert.match(signup, new RegExp('id="' + id + '"'));
+  }
+  assert.doesNotMatch(signup, /id="(?:schoolCode|associatedSchoolName)"/);
+});
+
+test('school gateway keeps code enrolment and its required school field', async () => {
+  const schools = await read('schools/index.html');
+  assert.match(schools, /data-school-apply href="\.\.\/auth\/register-student\.html">New student/);
+  assert.match(schools, /href="\.\.\/auth\/register-student\.html">Join with a school code/);
+  assert.match(await read('auth/register-student.html'), /id="schoolCode"[^>]+required/);
+});
+
+test('public polish creates and repairs generic student footer signups without modifying school links', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'scholyn-signup-'));
+  try {
+    await mkdir(join(directory, '.seo'));
+    const existing = '<footer data-scholyn-public-shell="footer"><a href="/auth/register-student.html">Create student account</a><a href="/auth/register-student.html">Join with a school code</a></footer>';
+    await writeFile(join(directory, 'new.html'), '<html><head></head><body></body></html>');
+    await writeFile(join(directory, 'existing.html'), '<html><head></head><body>' + existing + '</body></html>');
+    await writeFile(join(directory, '.seo', 'seo-manifest.json'), JSON.stringify({ pages: [
+      { type: 'questions', outputFile: 'new.html' }, { type: 'questions', outputFile: 'existing.html' }
+    ] }));
+    const run = spawnSync(process.execPath, [fileURLToPath(file('scripts/polish-public-seo-ui.mjs'))],
+      { cwd: directory, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    for (const name of ['new.html', 'existing.html']) {
+      const html = await readFile(join(directory, name), 'utf8');
+      assert.match(html, /href="\/auth\/student-guide-signup\.html">Create student account/);
+      assert.doesNotMatch(html, /href="\/auth\/register-student\.html">Create student account/);
+      if (name === 'existing.html') assert.match(html, /href="\/auth\/register-student\.html">Join with a school code/);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
