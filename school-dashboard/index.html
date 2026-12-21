@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="../assets/images/logo.png" />
   <meta name="robots" content="noindex,nofollow" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
   <link rel="stylesheet" href="./school-dashboard-utilities.css" />
   <link rel="stylesheet" href="./school-dashboard.css" />
 </head>
@@ -86,8 +87,8 @@
       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
         <div class="relative flex-1 w-full">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-          <input id="globalSearchInput" type="text" placeholder="Search NEP 2020, Holland RIASEC, ADHD, Armed Forces, Study Abroad, or any case..." class="w-full pl-10 pr-10 py-2.5 rounded-full border border-[#CBD5E1] text-sm text-[#0F2147] bg-white focus:outline-none focus:border-[#2563EB]" />
-          <button type="button" id="clearSearchBtn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-[#0F2147]">✕</button>
+          <input id="globalSearchInput" type="search" aria-label="Search the school demo" aria-controls="searchResultsBanner" placeholder="Search NEP 2020, Holland RIASEC, ADHD, Armed Forces, Study Abroad, or any case..." class="w-full pl-10 pr-10 py-2.5 rounded-full border border-[#CBD5E1] text-sm text-[#0F2147] bg-white focus:outline-none focus:border-[#2563EB]" />
+          <button type="button" id="clearSearchBtn" aria-label="Clear search" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-[#0F2147]">✕</button>
         </div>
         <div class="hidden lg:flex items-center gap-1.5 shrink-0">
           <button type="button" class="quick-search-chip px-2.5 py-1.5 rounded-full bg-[#F6F9FC] hover:bg-[#EFF6FF] border border-[#DCE6F5] text-[11px] font-semibold text-slate-600" data-q="NEP 2020">NEP 2020</button>

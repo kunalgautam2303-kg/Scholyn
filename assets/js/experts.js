@@ -17,7 +17,19 @@ async function initializeCounselorDirectory() {
     try {
         renderExpertsSessionActions();
         const data = await loadCounselors();
-        counselorDirectory = Array.isArray(data.counselors) ? data.counselors.filter(profile => profile?.verified === true) : [];
+        // Browser demo records are not verified public profiles.
+        counselorDirectory = (Array.isArray(data.counselors) ? data.counselors : [])
+            .filter(profile => profile?.verified === true && profile.id && profile.name);
+        if (!counselorDirectory.length) {
+            document.getElementById("counselorGrid").innerHTML = `
+                <div class="experts-empty">
+                    <h2>No verified counselors are listed yet.</h2>
+                    <p>While you wait, explore subjects, compare courses or take a career assessment.</p>
+                    <a href="../career-guidance/">Explore career guidance →</a>
+                </div>`;
+            return;
+        }
+        document.querySelectorAll("[data-directory-controls]").forEach(el => { el.hidden = false; });
         renderCounselorFilters();
         renderCounselors(counselorDirectory);
         bindCounselorSearch();
@@ -113,8 +125,8 @@ function renderCounselors(counselors) {
         grid.innerHTML = `
             <div class="experts-empty">
                 <i class="bi bi-search"></i>
-                <h3>${counselorDirectory.length ? "No counsellors match this search." : "Verified counsellor profiles are not available yet."}</h3>
-                <p>${counselorDirectory.length ? "Try another specialisation, exam or class level." : "You can still explore our <a href='../career-guidance/'>career guidance resources</a>."}</p>
+                <h3>No counselors found.</h3>
+                <p>Try another specialization, exam or class level.</p>
             </div>
         `;
         return;

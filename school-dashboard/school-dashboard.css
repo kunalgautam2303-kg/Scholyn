@@ -101,3 +101,8 @@ body {
   .school-entry-fields, .school-entry-fields fieldset div { grid-template-columns:minmax(0,1fr); }
   .school-entry-actions > button { width:100%; }
 }
+
+/* Keep the opened result visible below the demo’s sticky header. */
+.school-search-destination { scroll-margin-top: 4.5rem; }
+.school-search-destination:focus { outline: 2px solid #1d4ed8; outline-offset: 3px; border-radius: .25rem; }
+#globalSearchInput::-webkit-search-cancel-button { display: none; }

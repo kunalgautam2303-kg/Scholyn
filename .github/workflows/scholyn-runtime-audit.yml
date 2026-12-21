@@ -29,4 +29,15 @@ jobs:
       - run: npm run seo:sitemaps -- --static-only
       - run: git diff --exit-code -- sitemap-static.xml sitemap-courses.xml sitemap-careers.xml sitemap-exams.xml
       # Build the ignored SEO reports before the full validation suite.
-      - run: npm run build
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Validate generated libraries and browser navigation
+        run: |
+          node scripts/build-institution-indexes.mjs
+          npm run data:college-library:audit
+          for step in seo:pages seo:institution-titles seo:institution-copy seo:deindex seo:sitemaps seo:reports; do
+            npm run "$step"
+          done
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/scholyn-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          npm run validate

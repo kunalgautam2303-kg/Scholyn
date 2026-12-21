@@ -9,15 +9,19 @@ test('homepage keeps student-first design while restoring core discovery tools',
     'assessment/index.html',
     '/study-abroad/',
     'careers/guides.html',
-    'Career Planning Tools',
-    'Student FAQ Hub',
+    'href="./career-guidance/"',
     'Career Counselor Workspace',
     'counselor-academy/index.html'
   ]) {
     assert.ok(html.includes(value), `homepage missing ${value}`);
   }
   assert.match(html, /What are you trying to decide\?/i);
-  assert.match(html, /Not sure where to start\?/i);
+  const guidance = await fs.readFile('career-guidance/index.html', 'utf8');
+  assert.doesNotMatch(html, /id="student-stage"|Make your next decision with confidence/i);
+  assert.match(guidance, /Make your next decision with confidence/i);
+  assert.match(guidance, /Not sure where to start\?/i);
+  assert.match(guidance, /Career Planning Tools/);
+  assert.match(guidance, /Student FAQ Hub/);
   assert.match(html, /Your future has no borders/i);
   assert.doesNotMatch(html, /Common starting points|starting-points|pathway-section|home-library-preview|home-resources/i);
   assert.doesNotMatch(html, /Scholyn Access Model|DISCOVERY READY|persistent login on this device/i);

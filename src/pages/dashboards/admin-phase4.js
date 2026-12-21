@@ -20,14 +20,15 @@ async function bootPhase4Admin() {
     reviewState.firestore = firebase.firestoreModule;
     reviewState.db = firebase.db;
 
-    const [studyAbroad, adminProfile, analyticsSnapshot] = await Promise.all([
+    const [institutionAudit, studyAbroad, adminProfile, analyticsSnapshot] = await Promise.all([
+      loadJson("../data/generated/institutions/review-cards.json", { topOfficialFieldGaps: [] }),
       loadJson("../data/study-abroad.json", { countries: [], priorityCountryIds: [] }),
       firebase.firestoreModule.getDoc(firebase.firestoreModule.doc(firebase.db, "adminProfiles", session.uid)).catch(() => null),
       firebase.firestoreModule.getDocs(firebase.firestoreModule.collection(firebase.db, "dashboardStores")).catch(() => null)
     ]);
 
     reviewState.decisions = cleanDecisions(adminProfile?.exists?.() ? adminProfile.data()?.phase4ReviewDecisions : []);
-    reviewState.queue = buildReviewQueue(studyAbroad);
+    reviewState.queue = buildReviewQueue(institutionAudit, studyAbroad);
     renderQueue();
     renderAnalytics(analyticsSnapshot);
     bindReviewActions();
@@ -41,8 +42,21 @@ async function bootPhase4Admin() {
   }
 }
 
-function buildReviewQueue(studyAbroad) {
+function buildReviewQueue(institutionAudit, studyAbroad) {
   const queue = [];
+  for (const record of (institutionAudit?.topOfficialFieldGaps || []).slice(0, 75)) {
+    const key = String(record.aisheCode || record.curatedId || record.name || "").trim();
+    if (!key) continue;
+    queue.push({
+      id: `institution:${key}`,
+      domain: "Institution",
+      title: String(record.name || record.curatedId || key),
+      priority: String(record.priorityTier || "P1"),
+      reason: `Official-source gaps: ${(record.missingFields || []).slice(0, 6).join(", ") || "review current evidence"}`,
+      sourceUrl: safeUrl(record.officialWebsite)
+    });
+  }
+
   const countries = Array.isArray(studyAbroad?.countries) ? studyAbroad.countries : [];
   for (const id of studyAbroad?.priorityCountryIds || []) {
     const country = countries.find(item => item?.id === id) || {};
@@ -168,6 +182,7 @@ function cleanDecisions(value) {
 }
 function mergeCounters(target, value) { if (!value || typeof value !== "object") return; for (const [key, count] of Object.entries(value)) target[key] = (target[key] || 0) + boundedNumber(count); }
 function boundedNumber(value) { return Math.max(0, Math.min(1_000_000_000, Math.floor(Number(value) || 0))); }
+function safeUrl(value) { try { const url = new URL(String(value || "")); return /^https?:$/.test(url.protocol) ? url.href : ""; } catch { return ""; } }
 function normalizeRole(value) { return String(value || "").trim().toLowerCase().replace("school-counselor", "counselor"); }
 function showStatus(message, error = false) { const node = document.getElementById("phase4Status"); if (!node) return; node.textContent = message; node.dataset.error = error ? "true" : "false"; }
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[char])); }

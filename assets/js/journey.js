@@ -12,6 +12,12 @@
   const previous = find("#previous");
   const next = find("#next");
   const header = document.querySelector(".scholyn-public-header");
+  const smallViewport = document.createElement("span");
+  smallViewport.className = "hm-viewport-measure";
+  smallViewport.hidden = false;
+  smallViewport.setAttribute("aria-hidden", "true");
+  root.append(smallViewport);
+  let layoutTop;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const bus = find(".bus");
   const wheels = [...root.querySelectorAll(".wheel")];
@@ -260,11 +266,18 @@
         ? slides.findIndex((slide) => slide.getBoundingClientRect().bottom > header.offsetHeight)
         : -1;
     const top = header.offsetHeight;
-    width = root.clientWidth;
-    height = innerHeight - top;
+    const measuredWidth = root.clientWidth;
+    const viewport = measuredWidth <= 760 ? smallViewport.offsetHeight || innerHeight : innerHeight;
+    const measuredHeight = viewport - top;
+    const motion = !reduce.matches && measuredHeight >= 380;
+    // Mobile browser chrome should not restart the timeline or pause playback.
+    if (root.dataset.ready && measuredWidth === width && measuredHeight === height &&
+        top === layoutTop && enabled === motion) return;
+    width = measuredWidth;
+    height = measuredHeight;
+    layoutTop = top;
     step = Math.max(320, Math.round(height * (width <= 760 ? 0.57 : 0.69)));
     start = root.getBoundingClientRect().top + scrollY - top;
-    const motion = !reduce.matches && height >= 380;
     stop();
     enabled = motion;
     document.documentElement.style.setProperty("--top", top + "px");

@@ -38,7 +38,7 @@ for (const forbidden of ['addDoc(', 'collection(db, "notifications")', 'localSto
 }
 
 const discovery = text['assets/js/phase4-discovery.js'];
-for (const required of ['phase4DirectorySearch','directory_search_used','application_intent_opened','encodeURIComponent(query)','never your search text']) {
+for (const required of ['phase4DirectorySearch','directory_search_used','phase4UniversityDirectory','directory_result_opened','../universities/','encodeURIComponent(query)','never your search text']) {
   if (!discovery.includes(required)) errors.push(`Privacy-safe discovery/conversion flow missing: ${required}`);
 }
 for (const forbidden of ['localStorage','sessionStorage','saveDashboardStore','addDoc(','searchText','queryText']) {

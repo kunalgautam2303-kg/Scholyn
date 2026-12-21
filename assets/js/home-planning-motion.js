@@ -1,4 +1,4 @@
-/* Planning animation: native document scroll, explicit arrows and pointer/keyboard selection. */
+/* Planning animation: desktop scroll, native phone swipe, and arrow/keyboard selection. */
 (() => {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,13 +11,15 @@
   const root = document.getElementById("stats");
   const wrap = root?.querySelector(".hm-wrap");
   const controls = root?.querySelector(".hm-plan-controls");
+  const track = root?.querySelector(".hm-plan-accordion");
+  const phone = matchMedia("(max-width: 620px)");
   const panels = [...(root?.querySelectorAll(".hm-plan-panel") || [])];
   const prev = controls?.querySelector("[data-plan-prev]");
   const next = controls?.querySelector("[data-plan-next]");
   const progress = controls?.querySelector(".hm-plan-progress");
-  if (!wrap || !prev || !next || !progress || panels.length < 2) return;
+  if (!wrap || !track || !prev || !next || !progress || panels.length < 2) return;
   const header = document.querySelector(".scholyn-public-header");
-  let active = 0, step = 0, top = 0, staged = false, frame = 0;
+  let active = 0, step = 0, top = 0, staged = false, carousel = false, frame = 0, touchFrame = 0;
   const clamp = n => Math.min(panels.length - 1, Math.max(0, n));
   const start = () => root.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(root).paddingTop) - top;
   function select(index) {
@@ -39,6 +41,11 @@
     root.style.setProperty("--plan-distance", (step * (panels.length - 1)) + "px");
     staged = !reduce.matches && innerWidth >= 981 && innerHeight >= 500 && wrap.offsetHeight + top + 18 <= innerHeight;
     root.classList.toggle("is-scroll-stage", staged);
+    const wasCarousel = carousel;
+    carousel = phone.matches;
+    root.classList.toggle("is-touch-carousel", carousel);
+    if (carousel) track.scrollLeft = panelLeft(panels[active]);
+    else if (wasCarousel) track.scrollLeft = 0;
     if (staged) onScroll();
   }
   function onScroll() {
@@ -50,8 +57,27 @@
   function queue() {
     if (!frame) frame = requestAnimationFrame(() => { frame = 0; onScroll(); });
   }
+  const panelLeft = panel => panel.offsetLeft - panels[0].offsetLeft;
+  track.addEventListener("scroll", () => {
+    if (!carousel || touchFrame) return;
+    touchFrame = requestAnimationFrame(() => {
+      touchFrame = 0;
+      if (!carousel) return;
+      const nearest = panels.reduce((best, panel, index) =>
+        Math.abs(panelLeft(panel) - track.scrollLeft) < Math.abs(panelLeft(panels[best]) - track.scrollLeft)
+          ? index : best, 0);
+      if (nearest !== active) select(nearest);
+    });
+  }, { passive:true });
+
   function go(index) {
-    select(index);
+    const target = clamp(index);
+    if (carousel) {
+      track.scrollTo({ left:panelLeft(panels[target]), behavior:reduce.matches ? "instant" : "smooth" });
+      if (reduce.matches) select(target);
+      return;
+    }
+    select(target);
     if (staged) window.scrollTo({top:start() + active * step,behavior:"instant"});
     else panels[active].scrollIntoView({block:"nearest",behavior:reduce.matches ? "instant" : "smooth"});
   }
@@ -60,14 +86,15 @@
   root.addEventListener("keydown", e => {
     if (!["ArrowLeft","ArrowRight"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
-    go(active + (e.key === "ArrowRight" ? 1 : -1));
-    if (panels.includes(e.target)) panels[active].focus({preventScroll:true});
+    const target = clamp(active + (e.key === "ArrowRight" ? 1 : -1));
+    go(target);
+    if (panels.includes(e.target)) panels[target].focus({preventScroll:true});
     // Keep focus within the controls when an arrow becomes disabled.
     if (e.target === prev && prev.disabled) next.focus({preventScroll:true});
     if (e.target === next && next.disabled) prev.focus({preventScroll:true});
   });
   root.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
+    if (carousel || e.pointerType !== "mouse") return;
     const index = panels.indexOf(e.target.closest(".hm-plan-panel"));
     if (index >= 0 && index !== active) select(index);
   });

@@ -54,10 +54,10 @@ for (const type of ["careers", "courses", "exams", "universities"]) {
     return true;
   });
 }
-const publicSearchIndex = buildPublicSearchIndex(approved);
+const publicIndex = buildPublicSearchIndex(approved);
 fs.mkdirSync("data/generated", { recursive: true });
-fs.writeFileSync("data/generated/public-search-index.json", JSON.stringify(publicSearchIndex, null, 2) + "\n");
-for (const item of publicSearchIndex.records) {
+fs.writeFileSync("data/generated/public-search-index.json", JSON.stringify(publicIndex, null, 2) + "\n");
+for (const item of publicIndex.records) {
   const terms = [item.domainName, ...item.aliases];
   if (item.href === "/exams/nata/") terms.push("architecture barch");
   if (item.href === "/careers/architect/") terms.push("architecture buildings barch");

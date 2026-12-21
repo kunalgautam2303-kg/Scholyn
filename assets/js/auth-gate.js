@@ -19,6 +19,7 @@ const protectedPathRules = [
   { match: "/assessment/", roles: ["student", "counselor", "school", "admin"] },
   { match: "/careers/guides.html", roles: ["student", "counselor", "school", "admin"] },
   { match: "/careers/guide.html", roles: ["student", "counselor", "school", "admin"] },
+  { match: "/careers/stream-guide.html", roles: ["student", "counselor", "school", "admin"] },
   { match: "/counselor-academy/", roles: [] },
   { match: "/school-connect/", roles: ["school", "admin"] },
   { match: "/university-connect/", roles: ["admin"] }
@@ -28,6 +29,7 @@ const paidToolPaths = [
   "/assessment/",
   "/careers/guides.html",
   "/careers/guide.html",
+  "/careers/stream-guide.html",
   "/counselor-academy/",
   "/school-connect/"
 ];
@@ -291,8 +293,10 @@ function dashboardFor(role) {
 }
 
 function loginUrl(nextHref = location.href) {
-  const url = new URL(rel("auth/login.html"));
-  url.searchParams.set("next", new URL(nextHref, location.href).href);
+  const next = new URL(nextHref, location.href);
+  const dedicated = next.origin === location.origin && cleanPath(next.pathname) === "/careers/stream-guide.html";
+  const url = new URL(rel(dedicated ? "auth/student-guide-login.html" : "auth/login.html"));
+  url.searchParams.set("next", next.href);
   return url.href;
 }
 
