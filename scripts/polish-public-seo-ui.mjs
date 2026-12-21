@@ -75,6 +75,13 @@ function polishPage(input, page) {
   // Older generated pages already have a footer; update only the generic signup link.
   html = html.replace(/(<a href="(?:\.\.\/|\/)auth\/)register-student\.html(">Create student account<\/a>)/g, '$1student-guide-signup.html$2');
 
+  // Older publication detail guides may already contain the school-account action.
+  html = html
+    .replace(/(data-discovery-cta="account-creation" href=")(?:\/|(?:\.\.\/)+)auth\/register-student\.html(\?[^"]*)?(">)(?:Create student account)(<\/a>)/g,
+      '$1/schools/$2$3Join through your school$4')
+    .replace('<p>Create a student account to save careers, exams and planning notes.</p>',
+      '<p>If your school uses Scholyn, join its workspace to save careers, exams and planning notes.</p>');
+
   // Public hubs also run under a project subdirectory on GitHub Pages.
   if (['courses/index.html', 'exams/index.html'].includes(page.outputFile)) {
     html = html.replace(/(href|src)="\/(?!\/)/g, '$1="../');
