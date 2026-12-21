@@ -49,11 +49,27 @@ test('school gateway keeps code enrolment and its required school field', async 
   assert.match(await read('auth/register-student.html'), /id="schoolCode"[^>]+required/);
 });
 
+test('subscription tool onboarding starts at Schools without changing the protected sign-in', async () => {
+  const assessment = await read('career-assessment/index.html');
+  assert.match(assessment, /href="\/auth\/login\.html\?next=%2Fassessment%2F">Sign in to start/);
+  assert.match(assessment, /href="\/schools\/\?from=assessment">Join through your school/);
+  assert.doesNotMatch(assessment, /href="[^"]*register-student\.html/);
+  for (const path of ['scripts/scholyn-seo/renderers.mjs', 'tools/seo/publication/renderers.mjs']) {
+    const source = await read(path);
+    assert.match(source, new RegExp('/schools/\\?\\$\\{params\\.toString\\(\\)\\}'));
+    assert.match(source, /Join through your school/);
+    assert.doesNotMatch(source, /\/auth\/register-student\.html\?/);
+  }
+  const gateway = await read('assets/js/school-gateway.js');
+  assert.match(gateway, /get\('from'\) === 'assessment'/);
+  assert.match(gateway, /searchParams\.set\('next', new URL\('\.\.\/assessment\/', location\.href\)\.href\)/);
+});
+
 test('public polish creates and repairs generic student footer signups without modifying school links', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'scholyn-signup-'));
   try {
     await mkdir(join(directory, '.seo'));
-    const existing = '<footer data-scholyn-public-shell="footer"><a href="/auth/register-student.html">Create student account</a><a href="/auth/register-student.html">Join with a school code</a></footer>';
+    const existing = '<footer data-scholyn-public-shell="footer"><a href="/auth/register-student.html">Create student account</a><a href="/auth/register-student.html">Join with a school code</a></footer><p>Create a student account to save careers, exams and planning notes.</p><a class="seo-chip" data-discovery-cta="account-creation" href="/auth/register-student.html?utm_campaign=account-creation">Create student account</a>';
     await writeFile(join(directory, 'new.html'), '<html><head></head><body></body></html>');
     await writeFile(join(directory, 'existing.html'), '<html><head></head><body>' + existing + '</body></html>');
     await writeFile(join(directory, '.seo', 'seo-manifest.json'), JSON.stringify({ pages: [
@@ -67,6 +83,10 @@ test('public polish creates and repairs generic student footer signups without m
       assert.match(html, /href="\/auth\/student-guide-signup\.html">Create student account/);
       assert.doesNotMatch(html, /href="\/auth\/register-student\.html">Create student account/);
       if (name === 'existing.html') assert.match(html, /href="\/auth\/register-student\.html">Join with a school code/);
+      if (name === 'existing.html') {
+        assert.match(html, /href="\/schools\/\?utm_campaign=account-creation">Join through your school/);
+        assert.doesNotMatch(html, /register-student\.html\?utm_campaign=account-creation/);
+      }
     }
   } finally {
     await rm(directory, { recursive: true, force: true });
