@@ -225,6 +225,13 @@ try {
       await page.goto(BASE,{waitUntil:'domcontentloaded'});
       await page.evaluate(()=>document.fonts.ready);
       const section=page.locator('#next-steps');
+      const summary=page.locator('.hm-direction summary');
+      assert.equal(await page.locator('.hm-direction #next-steps').count(),1);
+      assert.equal(await page.locator('#next-steps').count(),1);
+      assert.equal(await page.getByText(/find your own path with confidence/i).count(),0);
+      assert.ok(await section.isHidden());
+      await summary.focus();
+      await page.keyboard.press('Enter');
       await section.scrollIntoViewIfNeeded();
       await page.waitForSelector('#next-steps.arrived');
       assert.deepEqual(await section.locator('.hm-next-item').evaluateAll(items=>items.map(i=>getComputedStyle(i).animationDelay)),['0s','0.1s','0.2s']);
@@ -233,13 +240,20 @@ try {
         assert.equal(await page.locator('#stage-advice a').getAttribute('href'),target);
       }
       const {height}=await section.boundingBox();
-      assert.ok(height>=360 && height<=480, 'Desktop next steps height '+height);
+      assert.ok(height>=360 && height<=550, 'Desktop guidance content height '+height);
       await page.screenshot({path:path.join(OUT,'next-steps-desktop.png')});
-      assert.deepEqual(await page.locator('.hm-services a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['./study-abroad/','#next-steps']);
-      for(const [width,columns] of [[1440,4],[768,2],[375,1]]){
+      assert.equal(await page.locator('.hm-services > .hm-global').getAttribute('href'),'./study-abroad/');
+      await page.selectOption('#student-stage',{index:0});
+      assert.equal(await section.locator('#stage-advice a').count(),0);
+      await summary.click();
+      assert.ok(await section.isHidden());
+      await page.locator('header .scholyn-public-links a[href="#next-steps"]').click();
+      await section.waitFor({state:'visible'});
+      for(const [width,columns] of [[1440,4],[1024,4],[768,2],[375,1],[320,1]]){
         await page.setViewportSize({width,height:850});
         const cards=await page.locator('.hm-q').evaluateAll(items=>items.map(i=>i.getBoundingClientRect().top));
         assert.equal(cards.filter(y=>y===cards[0]).length,columns);
+        assert.ok(await section.evaluate(el=>el.scrollWidth<=el.clientWidth));
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       }
     } finally { await page.close(); }
