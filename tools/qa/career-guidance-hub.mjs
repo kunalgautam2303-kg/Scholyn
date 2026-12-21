@@ -40,7 +40,8 @@ try {
     await page.locator("#cmp-view-matrix").click();
     const matrix = page.getByRole("region",{name:"Full comparison matrix"});
     await matrix.getByRole("table").waitFor({state:"visible"});
-    assert.equal(await matrix.getByRole("columnheader").count(),5);
+    assert.deepEqual((await matrix.locator('thead th[scope="col"]').allTextContents()).map(s=>s.trim()),
+      ["Factor","Science","Commerce","Arts & Humanities","Vocational / skill-based"]);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),`matrix overflow ${width}`);
     await page.locator("#cmp-view-cards").click();
     await page.locator("#compare-grid .save-cmp-btn").first().click();
