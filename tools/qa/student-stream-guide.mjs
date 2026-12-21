@@ -25,7 +25,7 @@ const fakeBackend = `
 `;
 try {
   for (const width of [320, 375, 768, 1280]) {
-    const page = await browser.newPage({viewport:{width,height:900}});
+    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', async route => {
@@ -38,8 +38,8 @@ try {
     await page.goto(base);
     const streamLink = page.getByRole('link',{name:/Read the Class 10 guide/i});
     assert.equal(await streamLink.getAttribute('href'),'careers/stream-guide.html');
-    // The link is part of the scroll journey and may not be interactive until its scene.
-    await page.goto(base+'careers/guide.html#guide=choose-after-class-10');
+    // Reduced motion exposes every real journey link in the static layout.
+    await streamLink.click();
     await page.waitForURL(url => url.href.startsWith(login));
     assert.equal(new URL(page.url()).searchParams.get('next'),guide);
     await page.getByRole('heading',{name:'Sign in to choose your stream'}).waitFor();
@@ -81,6 +81,12 @@ try {
   await page.goto(guide);
   await page.waitForURL(base+'student/dashboard.html');
   await page.evaluate(() => sessionStorage.setItem('qa-status','allowed'));
+  await page.goto(base+'careers/guide.html#guide=choose-after-class-10');
+  await page.waitForURL(guide);
+  await page.locator('#streamWorkspace').waitFor({state:'visible'});
+  await page.goto(base+'careers/guide.html?guide=choose-after-class-10');
+  await page.waitForURL(guide);
+  await page.locator('#streamWorkspace').waitFor({state:'visible'});
   await page.goto(login);
   await page.waitForURL(guide);
   await page.locator('#streamWorkspace').waitFor({state:'visible'});
