@@ -12,11 +12,12 @@ function once(source, from, to) {
 
 export async function packagePrivateSchoolDemo() {
   const base = new URL('../school-dashboard/', import.meta.url);
-  const [html, utilities, css, icons, app, logo] = await Promise.all([
-    ...['index.html','school-dashboard-utilities.css','school-dashboard.css','school-dashboard-icons.js','school-dashboard.js']
+  const [html, utilities, css, icons, app, license, logo] = await Promise.all([
+    ...['index.html','school-dashboard-utilities.css','school-dashboard.css','school-dashboard-icons.js','school-dashboard.js','icon-license.txt']
       .map(file => readFile(new URL(file, base), 'utf8')),
     readFile(new URL('../assets/images/logo.png', base))
   ]);
+  if (license.includes('-->')) throw new Error('Unexpected comment close in icon license');
   let document = html.replace(/^<!DOCTYPE html>/i, '<!doctype html>')
     .replace(/^.*<link\b[^>]*(?:fonts\.googleapis|fonts\.gstatic|rel="icon")[^>]*>[^\S\n]*\n/gm, '');
   document = once(document, 'src="../assets/images/logo.png"', 'src="data:image/png;base64,' + logo.toString('base64') + '"');
@@ -48,6 +49,7 @@ export async function packagePrivateSchoolDemo() {
   for (const [file, contents] of [['school-dashboard-icons.js',icons],['school-dashboard.js',privateApp]]) {
     document = once(document, '<script src="./'+file+'" defer></script>', '<script>'+contents+'</script>');
   }
+  document = once(document, '</head>', '<!--\n' + license + '\n-->\n</head>');
   if (Buffer.byteLength(document, 'utf8') > 900000) throw new Error('Private school demo exceeds the safe Firestore package budget');
   return { version: 1, document };
 }
