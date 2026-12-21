@@ -66,13 +66,26 @@ function normalizeLoginRole(role) {
   return value === "schoolcounselor" || value === "school-counselor" ? "counselor" : value;
 }
 
-if (document.getElementById?.("admin-signin") && sharedAdminLoginRequested()) {
-  document.getElementById("admin-signin").setAttribute("aria-current", "page");
-  document.getElementById("regular-signin").removeAttribute("aria-current");
-  document.getElementById("signin-title").textContent = "Admin sign-in";
+function sharedSchoolLoginRequested() {
+  if (new URLSearchParams(location.search).get("mode") === "school") return true;
+  const next = verifiedSharedLoginNext();
+  return Boolean(next && /\/(?:school|student|counselor)\/dashboard(?:\.html)?\/?$|\/school-connect(?:\/|$)/i.test(decodeURIComponent(next.pathname)));
+}
+
+// This only labels the form. The verified backend session and existing route guards still decide access.
+const sharedLoginTitle = document.getElementById?.("signin-title");
+if (sharedLoginTitle && sharedAdminLoginRequested()) {
+  sharedLoginTitle.textContent = "Admin sign-in";
   document.getElementById("signin-badge").textContent = "Scholyn administration";
   document.getElementById("signin-intro").textContent = "Use your existing Scholyn admin email and password. Only approved administrators can open this workspace.";
   document.getElementById("signin-create").hidden = true;
   document.querySelector("#loginForm button[type='submit']").textContent = "Sign in as admin";
   document.title = "Admin Sign In | Scholyn";
+} else if (sharedLoginTitle && sharedSchoolLoginRequested()) {
+  sharedLoginTitle.textContent = "School Dashboard sign-in";
+  document.getElementById("signin-badge").textContent = "Scholyn for schools";
+  document.getElementById("signin-intro").textContent = "Use the email and password registered for your school account.";
+  document.getElementById("signin-create").hidden = true;
+  document.getElementById("signin-school-return").hidden = false;
+  document.title = "School Dashboard Sign In | Scholyn";
 }
