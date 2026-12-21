@@ -39,6 +39,7 @@ try {
     await page.locator("#compare-h2h-panel").getByRole("table").waitFor({state:"visible"});
     await page.locator("#cmp-view-matrix").click();
     const matrix = page.getByRole("region",{name:"Full comparison matrix"});
+    await matrix.getByRole("table").waitFor({state:"visible"});
     assert.equal(await matrix.getByRole("columnheader").count(),5);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),`matrix overflow ${width}`);
     await page.locator("#cmp-view-cards").click();
