@@ -43,15 +43,23 @@ function openForAdmin(session) {
       frame.referrerPolicy = 'no-referrer';
       frame.className = 'admin-demo-frame';
       frame.srcdoc = demo.document;
-      const release = auth.onAuthStateChanged(client, current => {
-        if (current?.uid !== user.uid) showStatus('Sign in as a Scholyn administrator to open the demo.');
+      const closeDemo = () => showStatus('Sign in as a Scholyn administrator to open the demo.');
+      const release = auth.onIdTokenChanged(client, async current => {
+        if (current?.uid !== user.uid) return closeDemo();
+        try {
+          if ((await current.getIdTokenResult()).claims.admin !== true) closeDemo();
+        } catch {
+          closeDemo();
+        }
       });
-      window.addEventListener('pagehide', release, { once: true });
+      // Drop the payload from browser history snapshots as well as on sign-out.
+      window.addEventListener('pagehide', () => { release(); frame.remove(); }, { once: true });
       region.replaceChildren(frame);
     } catch {
       showStatus('The demo requires an authorised Scholyn admin session.');
     }
   })();
 }
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 window.addEventListener('scholyn-auth-ready', event => openForAdmin(event.detail?.session), { once: true });
 if (window.ScholynVerifiedSession) openForAdmin(window.ScholynVerifiedSession);
