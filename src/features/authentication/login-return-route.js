@@ -33,6 +33,32 @@ window.checkSharedAdminLogin = async function checkSharedAdminLogin(backend, ses
   }
 };
 
+window.resolveSharedSignInDestination = async function resolveSharedSignInDestination(backend, session = {}) {
+  // Admin intent always uses the existing matching-UID Firebase claim check first.
+  await window.checkSharedAdminLogin(backend, session);
+  const role = normalizeLoginRole(session.role);
+  if (role && role !== "career-guide") return window.getRedirectUrl(session);
+  if (sharedSchoolLoginRequested()) {
+    throw new Error("Use an approved school account to sign in here. A Career Guidance account does not include School Dashboard access.");
+  }
+
+  // The dedicated Firebase check refreshes the identity and reads the owner-only
+  // guide record. A role-less credential, local profile, or query parameter alone grants nothing.
+  if (session.uid && session.provider === "firebase") {
+    let guide;
+    try {
+      guide = await backend.getCareerGuideSession?.();
+    } catch {
+      throw new Error("We couldn’t verify access to the Class 10 guide. Please try again.");
+    }
+    if (guide?.uid === session.uid && guide.role === "career-guide" && guide.provider === "firebase") {
+      return "../careers/stream-guide.html";
+    }
+  }
+  // Existing dedicated flow explains email verification or an incomplete guide profile.
+  return "student-guide-login.html";
+};
+
 window.getRedirectUrl = function getVerifiedLoginRedirect(session = {}) {
   const next = verifiedSharedLoginNext();
   const role = normalizeLoginRole(session.role);
@@ -40,13 +66,13 @@ window.getRedirectUrl = function getVerifiedLoginRedirect(session = {}) {
     if (role !== "admin") return "";
     return isSharedAdminPath(next) ? next.href : SHARED_ADMIN_DASHBOARD;
   }
+  if (role === "career-guide") return sharedSchoolLoginRequested() ? "" : "../careers/stream-guide.html";
   if (next && canFollowSharedLoginNext(role, session.profile || {}, next)) return next.href;
   return {
     admin: SHARED_ADMIN_DASHBOARD,
     school: "../school/dashboard.html",
     counselor: "../counselor/dashboard.html",
-    student: "../student/dashboard.html",
-    "career-guide": "../careers/stream-guide.html"
+    student: "../student/dashboard.html"
   }[role] || "../student/dashboard.html";
 };
 
@@ -54,7 +80,6 @@ function canFollowSharedLoginNext(role, profile, url) {
   const path = decodeURIComponent(url.pathname);
   const schoolTool = /\/(?:assessment|counselor-academy|school-connect)(?:\/|$)|\/careers\/(?:guides?|stream-guide)\.html$/i.test(path);
   if (!schoolTool || role === "admin") return true;
-  if (role === "career-guide") return /\/careers\/stream-guide\.html$/i.test(path);
   if (profile.accountStatus !== "active" || profile.entitlementActive !== true) return false;
   if (role === "student") return profile.emailVerified === true || profile.mobileVerified === true;
   if (role === "counselor") return profile.schoolLinkStatus === "verified";
