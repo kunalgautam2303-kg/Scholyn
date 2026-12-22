@@ -5,7 +5,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const testDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(testDir, path.basename(testDir) === "tests" ? ".." : "../../..");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(rootDir, relativePath), "utf8");
@@ -49,7 +50,12 @@ test('canonical generation owns institution queues and derived output instead of
 test("development preview guards both jobs and checks the deployed revision", () => {
   const workflow = read(".github/workflows/scholyn-development-preview.yml");
   assert.match(workflow, /branches: \[development\]/);
-  assert.equal(workflow.match(/if: github.ref == 'refs\/heads\/development'/g)?.length, 2);
+  // A pull request may build the preview, but cannot upload or deploy it.
+  const branch = "github.ref == 'refs/heads/development'";
+  const guard = label => workflow.split(label + "\n")[1]?.split("\n")[0].trim();
+  assert.equal(guard("  build:"), `if: ${branch} || github.event_name == 'pull_request'`);
+  assert.equal(guard("      - name: Upload preview artifact"), `if: ${branch} && github.event_name != 'pull_request'`);
+  assert.equal(guard("  deploy:"), `if: ${branch}`);
   assert.match(workflow, /check-github-pages-links\.py/);
   assert.match(workflow, /\.commit == \$sha and \.branch == "development" and \.firebase == "disabled"/);
   assert.doesNotMatch(workflow, /firebase deploy|contents: write/);
