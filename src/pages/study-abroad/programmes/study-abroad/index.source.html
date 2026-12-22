@@ -2,44 +2,376 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Study Abroad Decision System | Scholyn</title>
-  <meta name="description" content="Search countries, universities, programmes, scholarships, exams and visa routes, then shortlist, compare, check readiness, model cost and plan applications.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://scholyn.in/study-abroad/">
-  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Abroad | Scholyn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Plan study abroad with a university finder, country comparison, estimated costs, scholarships, readiness checklists and parent decision brief.">
+  <link rel="canonical" href="https://scholyn.in/study-abroad/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does my 3-year Indian degree (B.Com, BBA, B.Sc, BA) qualify for a Master's abroad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Acceptance depends on the exact university, programme and credential. Request written confirmation of whether your three-year degree is accepted or requires additional study or evaluation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do backlogs (active vs. cleared) and gap years affect admissions and visas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Disclose all backlogs and gaps honestly. Check the programme's entry rules and the relevant visa authority's documentary requirements; there is no universal backlog cutoff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I switch fields (e.g., Mechanical to CS/Data Science, or Non-Tech to Management)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some programmes accept students from different fields if prerequisites are met. Check required credits, portfolio, experience and the official course description before applying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I actually need SAT, GRE, or GMAT in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Test requirements vary by programme and application cycle. Check the university's current admissions page and any scholarship conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which English test (IELTS vs. PTE vs. TOEFL vs. Duolingo) is safest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the official test-provider information and the exact university and immigration requirements. Fees, accepted test versions and scores may change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a Research University and a University of Applied Sciences?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Research institutions often emphasize theory and research; applied-sciences institutions often emphasize practical projects. Check the actual curriculum, accreditation and career outcomes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the true all-in ₹ cost—not just headline tuition?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add tuition, mandatory fees, housing, food, insurance, travel, visa costs and a buffer. The calculator uses editable planning assumptions, not a university invoice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much cash must be ready upfront before the visa interview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Confirm the current funds amount, acceptable evidence and holding period with the destination's immigration authority. The cost tool models first-year spending, not mandatory visa funds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the 2026 TCS rule under LRS work on education transfers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For eligible education remittances under LRS, the Income Tax Department lists 2% TCS on the amount above ₹10 lakh from April 2026. A qualifying education-loan exception may apply. Confirm aggregate financial-year remittances, classification and exemptions with your bank or tax adviser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Secured vs. unsecured education loan: what do parents need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare written loan terms, eligible costs, collateral, rate, processing fees, foreign exchange risk, repayment and moratorium. The EMI calculator is illustrative, not a loan offer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do major scholarships actually close?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check each provider's current deadline, eligibility, application sequence and award terms. Do not assume funding before receiving a written award."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my tuition deposit if my visa is refused?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Refundability depends on the written deposit conditions and applicable law. Obtain the university's specific refusal and withdrawal policy before paying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Conditional Offer vs. Unconditional Offer vs. I-20 / CAS / CoE / LOA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An admission offer may have academic or language conditions. Visa-support documents vary by destination and do not guarantee immigration approval. Follow official university and immigration instructions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can copy-pasted or agent-written SOPs cause visa refusals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write an accurate account of your own academic history, course choice and funding. Never submit invented achievements, documents or explanations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the biggest study-abroad consultant red flags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid claims of guaranteed results, payments to personal accounts and fabricated documents. Keep direct access to your university application and verify the institution and payment instructions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Fall (Sep/Oct) vs. Spring (Jan/Feb) intake: which is better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Intake availability, deadlines and funding vary by institution and programme. Compare the specific cohort dates with your readiness and budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do sudden large bank deposits trigger visa refusals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An unexplained deposit can require further documentation. Check the official acceptable evidence rules and preserve genuine funding records; never fabricate or misrepresent funds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I prepare for US 214(b), UK Credibility, or Australia GS checks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Review the authority's interview instructions. Explain your real course choice, funding and plans clearly and truthfully; never memorize fabricated answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the social media vetting rules for student visas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check current official visa and application-form instructions on digital identifiers and disclosure. Answer accurately; do not omit required information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If a visa is refused, can I reapply right away?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read the refusal decision and official reapplication or review procedure. Waiting periods and appeal rights vary; address the documented issues before paying again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What extra rules apply if the student is under 18 (UG intake)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the university and immigration authority's current rules for parental consent, welfare, guardianship and housing for minors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I avoid rental scams in tight housing markets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verify ownership or agency identity and written rental terms before sending money. Prefer university housing or verified local providers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does student health insurance cover—and what doesn't it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read the actual policy and official health-cover requirements, including exclusions, limits, claims and coverage dates; do not assume treatment is covered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can part-time work pay my tuition fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Budget without relying on employment. Work rights and hours depend on your visa and course, and employment is not guaranteed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What banking, forex, and tax IDs do I need on arrival?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check local bank requirements, fees and exchange rates and official tax/work-identifier instructions. Keep emergency funds and records securely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should families plan for safety, emergencies & Indian food?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Save campus emergency contacts and local emergency numbers. Check official Indian consular support and university student services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the latest 2026–2027 Post-Study Work (PSW) rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Post-study options depend on eligibility, course and application date. The UK Graduate route is normally two years for eligible applications before 1 Jan 2027 and 18 months thereafter; doctorates have a separate duration. For every other destination check current government guidance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does studying in a country guarantee Permanent Residency (PR)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Study and post-study permissions are distinct from permanent residence. Consult the immigration authority for current routes and eligibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my foreign degree be valid in India if I return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UGC's 2025 equivalence regulations cover eligible foreign academic qualifications. They exclude regulated professional qualifications such as medicine, law, pharmacy, nursing and architecture; confirm licensing and recognition with the relevant Indian council before paying."
+      }
+    }
+  ]
+}
+</script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="icon" href="../assets/images/logo.png">
   <link rel="stylesheet" href="../assets/css/variables.css">
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/study-abroad.css">
-  <link rel="stylesheet" href="../assets/css/study-abroad-decision-system.css">
-<link rel="stylesheet" href="../assets/css/scholyn-luxe.css">
+  <link rel="stylesheet" href="../assets/css/study-abroad-v4-utilities.css">
+  <link rel="stylesheet" href="../assets/css/study-abroad-v4.css">
 </head>
-<body class="study-abroad-page" data-study-abroad-page="home">
-  <header class="sa-header">
-    <div class="sa-shell sa-nav">
-      <a class="sa-logo" href="../"><img src="../assets/images/logo.png" alt="Scholyn logo"><span><strong>Scholyn</strong><small>Study Abroad Library</small></span></a>
-      <nav class="sa-links" aria-label="Study Abroad navigation">
-        <a href="../">Home</a>
-        <a href="../study-abroad/">Study Abroad</a>
-        <a href="../study-abroad/countries/">Countries</a>
-        <a href="../study-abroad/courses/">Courses</a>
-        <a href="../study-abroad/universities/">Universities</a>
-        <a href="../study-abroad/scholarships/">Scholarships</a>
-        <a href="../study-abroad/cost-calculator/">Cost</a>
+<body class="min-h-screen flex flex-col pb-20">
+  <!-- Unified Editorial Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#d7e3f2]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 flex flex-wrap items-center justify-between gap-2 py-2">
+      <button type="button" data-view="home" class="flex items-center gap-2.5 text-left shrink-0">
+        <img src="../assets/images/logo.png" alt="" class="w-9 h-9 object-contain">
+        <span class="leading-tight">
+          <span class="block font-bold text-[#10244a] text-base">Scholyn</span>
+          <span class="block text-[11px] font-medium text-[#526581]">Study Abroad</span>
+        </span>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-[#344663]" aria-label="Study Abroad views">
+        <button type="button" data-view="home" class="nav-tab px-3 py-2 rounded-lg hover:bg-[#f3f7fc]" aria-current="page">Overview</button>
+        <button type="button" data-view="universities" class="nav-tab px-3 py-2 rounded-lg hover:bg-[#f3f7fc]">Universities</button>
+        <button type="button" data-view="cost" class="nav-tab px-3 py-2 rounded-lg hover:bg-[#f3f7fc]">Cost &amp; Funding</button>
+        <button type="button" data-view="readiness" class="nav-tab px-3 py-2 rounded-lg hover:bg-[#f3f7fc]">Visa &amp; Tools</button>
+        <button type="button" data-view="faq" class="nav-tab px-3 py-2 rounded-lg hover:bg-[#f3f7fc]">Guides &amp; FAQ</button>
       </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openParentBriefBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold border border-[#d7e3f2] bg-white text-[#10244a] hover:bg-[#f3f7fc]">
+          <span class="hidden sm:inline">Parent Brief</span>
+          <span class="sm:hidden">Parents</span>
+        </button>
+        <button id="openDrawerBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-[#e5efff] text-[#184398] hover:bg-[#d5e6ff]">
+          <span>Shortlist</span>
+          <span id="shortlistBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#2154bf] text-white text-xs font-bold">0</span>
+        </button>
+        <button id="mobileMenuBtn" aria-controls="mobileMenu" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-[#d7e3f2] text-xs font-semibold text-[#10244a]" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#eef3fa] bg-white px-4 py-2.5 flex flex-wrap gap-1.5 text-xs font-semibold">
+      <button type="button" data-view="home" class="nav-tab px-3 py-1.5 rounded-lg bg-[#f3f7fc]">Overview</button>
+      <button type="button" data-view="universities" class="nav-tab px-3 py-1.5 rounded-lg bg-[#f3f7fc]">Universities</button>
+      <button type="button" data-view="cost" class="nav-tab px-3 py-1.5 rounded-lg bg-[#f3f7fc]">Cost &amp; Funding</button>
+      <button type="button" data-view="readiness" class="nav-tab px-3 py-1.5 rounded-lg bg-[#f3f7fc]">Visa &amp; Tools</button>
+      <button type="button" data-view="faq" class="nav-tab px-3 py-1.5 rounded-lg bg-[#f3f7fc]">Guides &amp; FAQ</button>
     </div>
   </header>
-  <main id="studyAbroadApp"><section class="sa-section"><div class="sa-shell"><div class="sa-loading">Loading Study Abroad Decision System...</div></div></section></main>
-  <footer class="sa-footer"><div class="sa-shell">Scholyn separates official-source evidence from planning assumptions. Admission, scholarship, visa and post-study outcomes must be confirmed by the responsible university, provider or government authority.</div></footer>
-  <script src="../assets/js/firebase-config.js"></script>
-  <script type="module" src="../assets/js/firebase-service.js"></script>
-  <script src="../assets/js/study-abroad-library.js"></script>
-  <script src="../assets/js/study-abroad-decision-system.js"></script>
-  <script src="../assets/js/study-abroad-cloud-sync.js"></script>
+
+  <main id="appRoot" class="flex-1"><section class="card m-6 p-6"><h1>Study Abroad</h1><p>Loading the university and country directory…</p></section></main>
+  <footer class="max-w-6xl mx-auto w-full px-4 py-6 text-xs text-[#526581] border-t border-[#d7e3f2]">
+    <p class="font-semibold">Explore Scholyn's complete Study Abroad library</p>
+    <nav aria-label="More study abroad resources" class="flex flex-wrap gap-3 mt-2">
+      <a href="../">Scholyn home</a><a href="./countries/">Country guides</a><a href="./courses/">Programme finder</a>
+      <a href="./universities/">University evidence</a><a href="./fees/">Official fee evidence</a><a href="./scholarships/">Scholarship sources</a>
+      <a href="./exams/">Exam sources</a><a href="./visas/">Visa sources</a><a href="./cost-calculator/">Detailed cost calculator</a>
+      <a href="./application-planner/">Application planner &amp; account-synced shortlist</a><a href="./application-resources/">Application resources</a>
+      <a href="../about/">About Scholyn</a><a href="../auth/student-guide-privacy.html">Privacy</a>
+    </nav><p class="mt-3">This workspace stores your selections in this browser. Official eligibility, fee, immigration and financial rules must be verified before payment or filing.</p>
+  </footer>
+
+  <!-- Sticky Bottom Compare Tray -->
+  <div id="compareTray" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[min(94vw,760px)] bg-[#10244a] text-white rounded-2xl shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-white/15">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="font-bold text-[#93c5fd] uppercase tracking-wider">Compare Tray:</span>
+      <div id="compareTrayChips" class="flex flex-wrap gap-1.5"></div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="clearCompareBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:text-white">Clear</button>
+      <button id="openCompareModalBtn" type="button" class="px-4 py-2 rounded-xl bg-[#2154bf] hover:bg-[#356de8] text-white text-xs font-bold">Compare Side by Side &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-[#10244a]/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="bg-white rounded-3xl border border-[#d7e3f2] shadow-2xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-[#eef3fa]">
+        <h2 id="compareModalTitle" class="text-xl font-bold text-[#10244a]">Side-by-Side Comparison</h2>
+        <button id="closeCompareModalBtn" aria-label="Close" type="button" class="px-3 py-1 rounded-lg bg-[#f3f7fc] font-bold text-[#10244a]">&times;</button>
+      </div>
+      <div id="compareModalBody" class="mt-4 overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- Shortlist Drawer -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 z-50 bg-[#10244a]/45 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-[#d7e3f2] flex items-center justify-between">
+        <div>
+          <h2 id="drawerTitle" class="text-lg font-bold text-[#10244a]">My Study Abroad Shortlist</h2>
+          <p id="drawerSub" class="text-xs text-[#526581]"></p>
+        </div>
+        <button id="closeDrawerBtn" aria-label="Close" type="button" class="px-2.5 py-1 rounded-lg bg-[#f3f7fc] font-bold">&times;</button>
+      </div>
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-[#d7e3f2] bg-[#f8fafc] space-y-2.5">
+        <a id="drawerWaBtn" href="tel:+918791062303" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold">Contact Scholyn</a>
+        <button id="clearShortlistBtn" type="button" class="w-full py-2 rounded-xl border border-[#d7e3f2] bg-white text-xs font-semibold text-[#526581]">Clear Shortlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Outdated Info Modal -->
+  <div id="parentBriefModal" class="hidden fixed inset-0 z-50 bg-[#10244a]/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="parentBriefTitle">
+    <div class="bg-white rounded-2xl border border-[#d7e3f2] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#eef3fa] flex items-center justify-between gap-3 bg-[#f3f7fc] no-print">
+        <div>
+          <h2 id="parentBriefTitle" class="text-lg font-bold text-[#10244a]">Parent Decision Brief</h2>
+          <p class="text-xs text-[#526581]">Calm 1-page summary of costs, 2026 TCS rules, visa safety &amp; degree validity</p>
+        </div>
+        <button id="closeParentBriefBtn" type="button" class="text-xs font-semibold text-[#526581] px-2.5 py-1.5 rounded-lg hover:bg-white">Close</button>
+      </div>
+      <div id="parentBriefBody" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-[#eef3fa] bg-[#f8fbff] flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button id="copyParentBriefBtn" type="button" class="px-4 py-2 rounded-xl bg-[#2154bf] hover:bg-[#184398] text-white text-xs font-bold">Copy Text Summary</button>
+          <button id="printParentBriefBtn" type="button" class="px-4 py-2 rounded-xl border border-[#d7e3f2] bg-white hover:bg-[#f3f7fc] text-xs font-bold text-[#10244a]">Print / Save PDF</button>
+        </div>
+        <a id="parentBriefWaBtn" href="tel:+918791062303" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs font-bold">Contact Scholyn &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastEl" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#10244a] text-white text-xs font-semibold shadow-lg" role="status" aria-live="polite"></div>
+
+  <script defer src="../assets/js/study-abroad-v4.js"></script>
 </body>
 </html>
