@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/shared/core-tool-ownership.mjs'
+      - 'tools/shared/application-mirror-policy.mjs'
+      - 'tools/validation/repository/validate-r9-application-code-inventory.mjs'
+      - 'tools/application/write-r9-source-mirror.mjs'
       - 'tools/validation/repository/capture-public-surface.mjs'
       - 'tools/validation/repository/validate-r3-script-inventory.mjs'
       - 'tools/validation/repository/validate-r4-test-inventory.mjs'
@@ -39,6 +42,9 @@ jobs:
           npm run repo:r3:write
           npm run repo:r4
           npm run repo:r4:write
+          npm run repo:r9
+          npm run repo:r9:write
+          npm run repo:r9:write-fixture
           node --test tests/site/performance/site-validator-scalability.test.mjs tests/data/careers/career-library-completion.test.mjs
       - name: Build and validate both exact revisions without deployment
         run: |

@@ -4,6 +4,7 @@ import { fromRoot } from '../../shared/paths.mjs';
 import { exists, fileSize, readText, walkFiles } from '../../shared/filesystem.mjs';
 import { readJson, sortObject, writeJson } from '../../shared/json.mjs';
 import { error, errorList, info } from '../../shared/logger.mjs';
+import { RETAINED_APPLICATION_MIRRORS, RETIRED_APPLICATION_ASSET_MIRRORS, isRetiredApplicationMirror } from '../../shared/application-mirror-policy.mjs';
 
 const root = path.resolve(process.env.SCHOLYN_R9_ROOT || fromRoot());
 
@@ -134,8 +135,9 @@ if (migrationPlan.summary.targetCollisionCount) {
   errors.push(`R9 planned target paths are not unique: ${migrationPlan.summary.targetCollisions.map(item => item.targetPath).join(', ')}`);
 }
 if (targetState.presentTargetCount && targetState.missingTargetCount) {
-  warnings.push(`R9 source mirror is partially materialized: ${targetState.presentTargetCount}/${targetState.plannedTargetCount} planned target file(s) are present.`);
+  warnings.push(`R9 migration remains staged: ${targetState.presentTargetCount} retained copies, ${targetState.retiredTargetCount} deliberately retired paths, ${targetState.missingTargetCount} future targets not materialized.`);
 }
+if (targetState.unexpectedRetiredMirrors.length) errors.push(`Retired application mirrors were recreated: ${targetState.unexpectedRetiredMirrors.slice(0, 20).join(', ')}`);
 if (targetState.hashMismatchCount) {
   errors.push(`R9 source mirror target hash mismatch(es): ${targetState.hashMismatches.slice(0, 20).map(item => item.targetPath).join(', ')}`);
 }
@@ -145,7 +147,7 @@ const report = {
   status: errors.length ? 'failed' : 'passed',
   generatedAt: new Date().toISOString(),
   phase: 'R9 application code migration inventory',
-  policy: 'R9 inventories current source-root HTML, JS and CSS and maps them to target src/ ownership lanes without moving files, changing public URLs, changing asset URLs or altering generated output.',
+  policy: 'R9 inventories active source-root HTML, JS and CSS, checks referenced parity copies, and prevents retired non-runtime mirrors from being regenerated. Public paths and canonical source files remain unchanged.',
   publicUrlPolicy: {
     sourceRoutesRemainInPlace: true,
     assetUrlsRemainInPlace: true,
@@ -328,7 +330,7 @@ function buildMigrationPlan(htmlFiles, assetFiles) {
       targetPath: targetPathForHtml(item.file),
       targetLane: item.targetLane,
       routeGroup: item.routeGroup,
-      action: 'plan-only'
+      action: isRetiredApplicationMirror(targetPathForHtml(item.file)) ? 'retired-copy' : 'plan-only'
     })),
     ...assetFiles.map(item => ({
       sourceFile: item.file,
@@ -336,7 +338,7 @@ function buildMigrationPlan(htmlFiles, assetFiles) {
       targetPath: targetPathForAsset(item.file),
       targetLane: item.targetLane,
       moveRisk: item.moveRisk,
-      action: 'plan-only'
+      action: isRetiredApplicationMirror(targetPathForAsset(item.file)) ? 'retired-copy' : 'plan-only'
     }))
   ];
 
@@ -365,34 +367,56 @@ async function inspectSourceMirrorState(migrationPlan) {
   const presentTargets = [];
   const missingTargets = [];
   const hashMismatches = [];
+  const retiredTargets = [];
+  const unexpectedRetiredMirrors = new Set();
+  const plannedByTarget = new Map(migrationPlan.plannedTargets.map(row => [row.targetPath, row]));
 
   for (const target of migrationPlan.plannedTargets) {
-    const sourcePath = rootPath(target.sourceFile);
-    const targetPath = rootPath(target.targetPath);
-    if (!(await exists(targetPath))) {
-      missingTargets.push(target.targetPath);
+    if (isRetiredApplicationMirror(target.targetPath)) {
+      retiredTargets.push(target.targetPath);
+      if (await exists(rootPath(target.targetPath))) unexpectedRetiredMirrors.add(target.targetPath);
+    } else if (!Object.hasOwn(RETAINED_APPLICATION_MIRRORS, target.targetPath)) {
+      // No unreviewed second implementation should be materialized.
+      if (await exists(rootPath(target.targetPath))) unexpectedRetiredMirrors.add(target.targetPath);
+      else missingTargets.push(target.targetPath);
+    }
+  }
+
+  // Check explicit retained contracts, including older alternate category paths.
+  for (const [targetPath, sourceFile] of Object.entries(RETAINED_APPLICATION_MIRRORS)) {
+    const source = rootPath(sourceFile);
+    const target = rootPath(targetPath);
+    const sourceExists = await exists(source);
+    const targetExists = await exists(target);
+    // Fixture roots contain only their own small representative source set.
+    if (root !== fromRoot() && !sourceExists && !targetExists) continue;
+    if (!sourceExists || !targetExists) {
+      hashMismatches.push({ sourceFile, targetPath, reason: 'required parity source or copy missing' });
       continue;
     }
-
-    const sourceHash = await hashFile(sourcePath);
-    const targetHash = await hashFile(targetPath);
+    const sourceHash = await hashFile(source);
+    const targetHash = await hashFile(target);
     const hashMatches = sourceHash === targetHash;
-    if (!hashMatches) {
-      hashMismatches.push({
-        sourceFile: target.sourceFile,
-        targetPath: target.targetPath,
-        sourceHash,
-        targetHash
-      });
-    }
+    if (!hashMatches) hashMismatches.push({ sourceFile, targetPath, sourceHash, targetHash });
     presentTargets.push({
-      sourceFile: target.sourceFile,
-      targetPath: target.targetPath,
-      sourceKind: target.sourceKind,
-      targetLane: target.targetLane,
-      sha1: targetHash,
-      hashMatches
+      sourceFile, targetPath,
+      sourceKind: targetPath.endsWith('.html') ? 'html' : targetPath.endsWith('.css') ? 'css' : 'javascript',
+      targetLane: plannedByTarget.get(targetPath)?.targetLane || 'retained-compatibility',
+      sha1: targetHash, hashMatches
     });
+  }
+
+  // Detect orphaned generated snapshots with no current root route as well.
+  const sourceFiles = await walkFiles(rootPath('src'), {
+    relativePath: file => path.relative(root, file).split(path.sep).join('/'),
+    includeFile: file => file.endsWith('.source.html')
+  });
+  for (const file of sourceFiles) {
+    const relative = path.relative(root, file).split(path.sep).join('/');
+    if (isRetiredApplicationMirror(relative)) unexpectedRetiredMirrors.add(relative);
+  }
+  for (const file of RETIRED_APPLICATION_ASSET_MIRRORS) {
+    if (await exists(rootPath(file))) unexpectedRetiredMirrors.add(file);
   }
 
   return {
@@ -400,12 +424,11 @@ async function inspectSourceMirrorState(migrationPlan) {
     presentTargetCount: presentTargets.length,
     missingTargetCount: missingTargets.length,
     hashMismatchCount: hashMismatches.length,
-    sourceMirrorComplete: migrationPlan.plannedTargets.length > 0 &&
-      missingTargets.length === 0 &&
-      hashMismatches.length === 0,
-    presentTargets,
-    missingTargets,
-    hashMismatches
+    retiredTargetCount: retiredTargets.length,
+    sourceMirrorComplete: false, // The genuine src/ migration remains a future phase.
+    sourceOwnershipVerified: hashMismatches.length === 0 && unexpectedRetiredMirrors.size === 0,
+    presentTargets, missingTargets, retiredTargets, hashMismatches,
+    unexpectedRetiredMirrors: [...unexpectedRetiredMirrors].sort()
   };
 }
 

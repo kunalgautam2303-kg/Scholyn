@@ -41,6 +41,27 @@ import their authoritative root suite; the current runner executes root tests
 once and continues to exclude browser-only suites. The historic mirror-writing
 commands now verify ownership instead of regenerating duplicate implementations.
 
+## Application mirror retirement
+
+The audited main tree at `b93e8b36139926b5a0534f43bab32882ecb7c78b` held 1,027
+legacy HTML snapshots and 104 mapped JS/CSS mirror files. We identified
+exactly 46 copies referenced by tests/workflows and preserved them. Eight
+referenced stale copies were synchronized from their current authoritative
+runtime files, never the reverse.
+
+Removed 1,004 unused HTML snapshots (including 526 orphan snapshots of
+routes no longer present in the source web root) and 81 unused mapped JS/CSS
+copies. The removed bytes are recoverable from the immutable baseline Git
+revision; no original runtime page, asset, content record, archive or
+Firebase file was removed. The Hosting whitelist already excluded the
+entire source-mirror tree before this change.
+
+The explicit retained/retired ownership policy is
+`tools/shared/application-mirror-policy.mjs`. The R9 inventory rejects
+recreated snapshots or stale retained copies; the historical mirror write
+command is now a verification-only compatibility check. New source
+authoring lanes still require a reviewed materialization plan.
+
 ## Safety gates
 
 - `npm run repo:r3` and `npm run repo:r4` validate compatibility routes and detect divergent code.
@@ -54,8 +75,9 @@ commands now verify ownership instead of regenerating duplicate implementations.
 1. Move domain-specific tools only as coherent modules with correct relative
    imports, then switch callers to the canonical target and retire the alias
    only after compatibility has been proven.
-2. Consolidate the application mirrors under `src/` with a materializer and
-   strict public-path/byte parity. Do not assume `.source.html` is currently deployed.
+2. Migrate the remaining actual runtime application modules into `src/` only
+   with a deterministic materializer and public path/byte parity. The unused
+   snapshots have been removed; referenced compatibility copies remain until their callers move.
 3. Consolidate content and assets by identity and verified source ownership.
    Archive evidence is not dead data. A generated page may still be necessary
    for GitHub Pages or a bookmarked link; no bulk removals until source,

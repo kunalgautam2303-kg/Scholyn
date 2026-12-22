@@ -6,6 +6,7 @@ import { fromRoot } from '../../shared/paths.mjs';
 import { writeJson } from '../../shared/json.mjs';
 import { writeText } from '../../shared/filesystem.mjs';
 import { error, errorList, info } from '../../shared/logger.mjs';
+import { RETAINED_APPLICATION_MIRRORS } from '../../shared/application-mirror-policy.mjs';
 
 const fixtureRoot = fromRoot('.artifacts', 'validation', 'r9-application-code-fixture');
 const validatorPath = fromRoot('tools', 'validation', 'repository', 'validate-r9-application-code-inventory.mjs');
@@ -18,6 +19,12 @@ await runValidatorAgainstFixture();
 
 const validatorReportPath = path.join(fixtureRoot, '.artifacts', 'validation', 'r9-application-code-inventory.json');
 const report = JSON.parse(await fs.readFile(validatorReportPath, 'utf8'));
+const retired = path.join(fixtureRoot, 'src/pages/institutions/detail/universities/retired-example/index.source.html');
+await writeText(retired, '<!doctype html><title>Retired copy</title>');
+const negative = await runNode([validatorPath], { ...process.env, SCHOLYN_R9_ROOT: fixtureRoot });
+checks.push(assertCheck('recreated retired mirror is rejected', negative.code !== 0 && /Retired application mirrors were recreated/.test(negative.stderr + negative.stdout)));
+await fs.rm(retired);
+await runValidatorAgainstFixture();
 
 checks.push(assertCheck('fixture R9 validator status passed', report.status === 'passed'));
 checks.push(assertCheck('fixture application scaffold is complete', report.scaffoldState.present === report.scaffoldState.total));
@@ -71,6 +78,10 @@ async function createFixtureRepository(root) {
   await writeFixtureScaffold(root);
   await writeFixturePages(root);
   await writeFixtureAssets(root);
+  for (const [target, source] of Object.entries(RETAINED_APPLICATION_MIRRORS)) {
+    const data = await fs.readFile(path.join(root, source)).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
+    if (data) { await fs.mkdir(path.dirname(path.join(root, target)), {recursive:true}); await fs.writeFile(path.join(root, target), data); }
+  }
 }
 
 async function writeFixturePackage(root) {

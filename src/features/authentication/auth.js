@@ -3,7 +3,94 @@
 const SCHOLYN_ROLE_ROUTES = { admin: "../dashboard/dashboard.html", school: "../school/dashboard.html", counselor: "../counselor/dashboard.html", student: "../student/dashboard.html" };
 const SCHOLYN_REGISTRATION_LOG_KEY = "scholynRegistrationLog.v1";
 
-window.addEventListener("DOMContentLoaded", () => { captureAttribution(); setupPasswordToggles(); setupClassStreamToggle(); setupAuthForms(); setupGoogleButtons(); });
+window.addEventListener("DOMContentLoaded", () => { captureAttribution(); setupPasswordToggles(); setupClassStreamToggle(); setupSchoolCodeValidation(); setupAuthForms(); setupGoogleButtons(); });
+
+function setupSchoolCodeValidation() {
+  const codeInput = document.getElementById("schoolCode");
+  const schoolNameInput = document.getElementById("associatedSchoolName");
+  const status = document.getElementById("schoolCodeStatus");
+  if (!codeInput || !schoolNameInput) return;
+
+  let timer = null;
+  let requestSerial = 0;
+  const clearState = () => {
+    codeInput.dataset.validatedCode = "";
+    schoolNameInput.value = "";
+    if (status) {
+      status.textContent = "";
+      status.style.color = "#64748b";
+    }
+  };
+
+  const validate = async () => {
+    const code = String(codeInput.value || "").trim().toUpperCase();
+    codeInput.value = code;
+    clearState();
+    if (!code) return;
+    if (!/^SCH-[A-Z0-9]{8}$/.test(code)) {
+      if (status) {
+        status.textContent = "Enter the complete school code, for example SCH-AB12CD34.";
+        status.style.color = "#b91c1c";
+      }
+      return;
+    }
+
+    const serial = ++requestSerial;
+    if (status) {
+      status.textContent = "Checking school subscription…";
+      status.style.color = "#475569";
+    }
+
+    try {
+      const backend = await getBackend();
+      if (typeof backend.validateSchoolCode !== "function") throw new Error("Secure School Code validation is unavailable.");
+      const school = await backend.validateSchoolCode(code);
+      if (serial !== requestSerial) return;
+      schoolNameInput.value = school.schoolName || "";
+      codeInput.dataset.validatedCode = code;
+      if (status) {
+        status.textContent = `Verified: ${school.schoolName}. Your account will still require email verification and school approval.`;
+        status.style.color = "#166534";
+      }
+    }
+    catch (error) {
+      if (serial !== requestSerial) return;
+      clearState();
+      if (status) {
+        status.textContent = error.message || "This School Code is not available for enrolment.";
+        status.style.color = "#b91c1c";
+      }
+    }
+  };
+
+  codeInput.addEventListener("input", () => {
+    clearTimeout(timer);
+    clearState();
+    timer = setTimeout(validate, 450);
+  });
+  codeInput.addEventListener("blur", () => {
+    clearTimeout(timer);
+    validate();
+  });
+}
+
+async function validateStudentSchoolCodeForSubmit(backend) {
+  const codeInput = document.getElementById("schoolCode");
+  const schoolNameInput = document.getElementById("associatedSchoolName");
+  if (!codeInput || !schoolNameInput) return;
+  const code = String(codeInput.value || "").trim().toUpperCase();
+  if (!/^SCH-[A-Z0-9]{8}$/.test(code)) throw new Error("Enter the complete Scholyn School Code provided by your school.");
+  if (typeof backend.validateSchoolCode !== "function") throw new Error("Secure School Code validation is unavailable.");
+  const school = await backend.validateSchoolCode(code);
+  codeInput.value = code;
+  codeInput.dataset.validatedCode = code;
+  schoolNameInput.value = school.schoolName || "";
+  const status = document.getElementById("schoolCodeStatus");
+  if (status) {
+    status.textContent = `Verified: ${school.schoolName}. Your account will still require email verification and school approval.`;
+    status.style.color = "#166534";
+  }
+}
 
 function setupAuthForms() { ["loginForm", "schoolRegisterForm", "studentRegisterForm", "counselorRegisterForm", "counsellorRegisterForm"].forEach(id => { const form = document.getElementById(id); if (form) form.addEventListener("submit", event => handleSubmit(event, form)); }); }
 async function handleSubmit(event, form) {
@@ -28,13 +115,9 @@ async function handleSubmit(event, form) {
     } else {
       requireMatchingPasswords();
       role = getRoleForForm(form.id);
+      if (role === "student") await validateStudentSchoolCodeForSubmit(backend);
       profile = buildProfile(role);
-      const requestedSchoolCode = profile.schoolCode || "";
-      const requestedSchoolName = profile.associatedSchoolName || profile.schoolName || "";
       session = await backend.registerUser({ role, email: getPrimaryEmail(role), password: field("password"), profile });
-      if (role === "student" && requestedSchoolCode && typeof backend.linkSchool === "function") {
-        session = await backend.linkSchool({ schoolCode: requestedSchoolCode, schoolName: requestedSchoolName });
-      }
       profile = session?.profile || profile;
       saveRegistrationLog(role, profile, session);
       sendRegistrationCopy(role, profile, session);
@@ -52,18 +135,80 @@ async function handleSubmit(event, form) {
 function getRoleForForm(formId) { const map = { schoolRegisterForm: "school", studentRegisterForm: "student", counselorRegisterForm: "counselor", counsellorRegisterForm: "counselor" }; const role = map[formId]; if (!role) throw new Error("This account type is not available."); return role; }
 
 function buildProfile(role) {
-    if (role === "school") { return { role, displayName: field("schoolName"), schoolName: field("schoolName"), principalName: field("principalName"), careerCounselorName: field("careerCounselorName") || field("counselorName"), email: field("email") || field("schoolEmail"), mobile: field("mobile"), website: field("website"), address: field("address"), city: field("city"), state: field("state"), board: field("board"), numberOfStudents: field("numberOfStudents") || field("studentCount"), schoolCode: "", approvalStatus: "pending_approval", accountStatus: "pending_approval", subscriptionStatus: "free_after_career_fair" }; }
+    if (role === "school") {
+      return {
+        role,
+        displayName: field("schoolName"),
+        schoolName: field("schoolName"),
+        contactPerson: field("contactPerson"),
+        principalName: field("principalName"),
+        careerCounselorName: field("careerCounselorName") || field("counselorName"),
+        email: field("email") || field("schoolEmail"),
+        mobile: field("mobile"),
+        website: field("website"),
+        address: field("address"),
+        city: field("city"),
+        state: field("state"),
+        board: field("board"),
+        numberOfStudents: field("numberOfStudents") || field("studentCount"),
+        schoolCode: "",
+        approvalStatus: "pending_approval",
+        accountStatus: "pending_approval",
+        subscriptionStatus: "inactive"
+      };
+    }
+
+    if (role === "counselor") {
+      const staffInviteCode = field("staffInviteCode").toUpperCase();
+      if (!/^STF-[A-Z0-9]{12}$/.test(staffInviteCode)) {
+        throw new Error("Enter the named counselor invitation code sent by your school.");
+      }
+      return {
+        role,
+        displayName: field("fullname") || field("name"),
+        name: field("fullname") || field("name"),
+        designation: field("designation"),
+        email: field("email"),
+        mobile: field("mobile"),
+        staffInviteCode,
+        schoolCode: "",
+        associatedSchoolName: "",
+        schoolLinkStatus: "pending_school_approval",
+        status: "active",
+        accountStatus: "active",
+        subscriptionStatus: "school-pending"
+      };
+    }
+
     const schoolCode = field("schoolCode").toUpperCase();
-    const associatedSchoolName = field("associatedSchoolName") || field("schoolName");
-    if (!associatedSchoolName) throw new Error("Associated School Name is required.");
-    if (role === "counselor" && !schoolCode) throw new Error("An approved Scholyn School Code is required for counselor accounts.");
-    if (role === "counselor") { return { role, displayName: field("fullname") || field("name"), name: field("fullname") || field("name"), designation: field("designation"), email: field("email"), mobile: field("mobile"), principalName: field("principalName"), schoolCode, associatedSchoolName, schoolLinkStatus: "pending_school_verification", status: "pending_school_verification", accountStatus: "pending_school_verification" }; }
-    return { role, displayName: field("fullname") || field("name"), name: field("fullname") || field("name"), email: field("email"), mobile: field("mobile"), mobileVerified: false, classLevel: field("studentClass") || field("classLevel"), stream: getStudentStream(), subjects: field("subjects"), principalName: field("principalName"), schoolCode, associatedSchoolName, schoolLinkStatus: schoolCode ? "pending_school_verification" : "not_linked", status: "pending_email_verification", accountStatus: "pending_email_verification" };
+    const associatedSchoolName = field("associatedSchoolName");
+    if (!/^SCH-[A-Z0-9]{8}$/.test(schoolCode)) throw new Error("Enter the Scholyn School Code provided by your school.");
+    if (!associatedSchoolName) throw new Error("Validate the School Code so Scholyn can confirm your school name.");
+    if (document.getElementById("schoolCode")?.dataset.validatedCode !== schoolCode) {
+      throw new Error("Please wait for Scholyn to validate this School Code before creating the student account.");
+    }
+    return {
+      role,
+      displayName: field("fullname") || field("name"),
+      name: field("fullname") || field("name"),
+      email: field("email"),
+      mobile: field("mobile"),
+      mobileVerified: false,
+      classLevel: field("studentClass") || field("classLevel"),
+      stream: getStudentStream(),
+      subjects: field("subjects"),
+      schoolCode,
+      associatedSchoolName,
+      schoolLinkStatus: "pending_school_approval",
+      status: "pending_email_verification",
+      accountStatus: "pending_email_verification",
+      subscriptionStatus: "school-pending"
+    };
 }
 function getStudentStream() { const classLevel = field("studentClass") || field("classLevel"); const needsStream = ["11", "12", "Class 11", "Class 12"].includes(classLevel); return needsStream ? field("stream") : "Not Applicable"; }
 function getPrimaryEmail(role) { return role === "school" ? (field("email") || field("schoolEmail")) : field("email"); }
 function getRedirectUrl(session = {}) { const next = new URLSearchParams(location.search).get("next"); if (next && isAccountActive(session)) { try { const url = new URL(next, location.href); if (url.origin === location.origin) return url.href; } catch (error) {} } return SCHOLYN_ROLE_ROUTES[normalizeRole(session.role)] || SCHOLYN_ROLE_ROUTES.student; }
-function isAccountActive(session = {}) { const role = normalizeRole(session.role); const profile = session.profile || {}; if (role === "student") return (profile.emailVerified === true || profile.mobileVerified === true) && profile.accountStatus === "active"; if (role === "counselor") return profile.schoolLinkStatus === "verified" && profile.accountStatus === "active"; if (role === "school") return profile.accountStatus === "active"; return role === "admin"; }
+function isAccountActive(session = {}) { const role = normalizeRole(session.role); const profile = session.profile || {}; if (role === "student") return (profile.emailVerified === true || profile.mobileVerified === true) && profile.accountStatus === "active" && profile.entitlementActive === true; if (role === "counselor") return profile.schoolLinkStatus === "verified" && profile.accountStatus === "active" && profile.entitlementActive === true; if (role === "school") return profile.accountStatus === "active" && profile.entitlementActive === true; return role === "admin"; }
 function normalizeRole(role) { const value = String(role || "").toLowerCase(); return value === "schoolcounselor" || value === "school-counselor" ? "counselor" : value; }
 async function getBackend() { if (window.ScholynFirebase) return window.ScholynFirebase; const backend = await new Promise(resolve => { const timeout = setTimeout(() => resolve(window.ScholynFirebase), 6000); window.addEventListener("scholyn-firebase-ready", () => { clearTimeout(timeout); resolve(window.ScholynFirebase); }, { once: true }); }); if (backend) return backend; if (isLocalDevelopment()) return createLocalBackend(); throw new Error("Secure sign-in is temporarily unavailable. Please try again later."); }
 function createLocalBackend() {
