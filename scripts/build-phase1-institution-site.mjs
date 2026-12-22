@@ -80,6 +80,15 @@ async function prepareOutputDirectory() {
     if (!entry.isFile() || !isPublicRootFile(entry.name)) continue;
     await fs.copyFile(source, destination);
   }
+
+  // Hosting excludes docs/**. Publish only the public download next to its page.
+  const courseSources = path.join(OUTPUT_DIR, 'course-sources');
+  const page = path.join(courseSources, 'index.html');
+  const html = await fs.readFile(page, 'utf8');
+  const link = 'href="../docs/course-review-queue.csv"';
+  assert(html.includes(link), 'Course review download link is missing');
+  await fs.copyFile(path.join(ROOT, 'docs/course-review-queue.csv'), path.join(courseSources, 'course-review-queue.csv'));
+  await fs.writeFile(page, html.replace(link, 'href="./course-review-queue.csv"'));
 }
 
 function isPublicRootFile(name) {
