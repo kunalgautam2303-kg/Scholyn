@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
+import { includeHostingInput } from '../tools/build/hosting-inputs.mjs';
 import path from 'node:path';
 import { filterGovernmentExamLabels, isGovernmentAisheInstitution } from './public-education-policy.mjs';
 
@@ -61,23 +62,33 @@ async function prepareOutputDirectory() {
   await fs.rm(OUTPUT_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
 
-  const excludedDirectories = new Set(['.git', '.github', '.seo', '.codex-qa', '_site', 'node_modules', 'scripts', 'tests', 'docs', 'tmp']);
   const entries = await fs.readdir(ROOT, { withFileTypes: true });
 
   for (const entry of entries) {
-    if (entry.name === path.basename(OUTPUT_DIR)) continue;
+    if (entry.name === path.basename(OUTPUT_DIR) || !includeHostingInput(entry.name)) continue;
     const source = path.join(ROOT, entry.name);
     const destination = path.join(OUTPUT_DIR, entry.name);
 
     if (entry.isDirectory()) {
-      if (entry.name.startsWith('.') || excludedDirectories.has(entry.name)) continue;
-      await fs.cp(source, destination, { recursive: true, force: true });
+      await fs.cp(source, destination, {
+        recursive: true,
+        filter: file => includeHostingInput(path.relative(ROOT, file).split(path.sep).join('/'))
+      });
       continue;
     }
 
     if (!entry.isFile() || !isPublicRootFile(entry.name)) continue;
     await fs.copyFile(source, destination);
   }
+
+  // Hosting excludes docs/**. Publish only the public download next to its page.
+  const courseSources = path.join(OUTPUT_DIR, 'course-sources');
+  const page = path.join(courseSources, 'index.html');
+  const html = await fs.readFile(page, 'utf8');
+  const link = 'href="../docs/course-review-queue.csv"';
+  assert(html.includes(link), 'Course review download link is missing');
+  await fs.copyFile(path.join(ROOT, 'docs/course-review-queue.csv'), path.join(courseSources, 'course-review-queue.csv'));
+  await fs.writeFile(page, html.replace(link, 'href="./course-review-queue.csv"'));
 }
 
 function isPublicRootFile(name) {
@@ -539,7 +550,7 @@ function renderLibraryDocument({ title, description, canonicalPath, body, script
 }
 
 function renderHeader(active = '') {
-  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/institutions/"${active === 'directory' ? ' class="active"' : ''}>College Library</a><a href="/assessment/">Career Assessment</a><a href="/university-connect/">University Connect</a></nav></div></header>`;
+  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/universities/"${active === 'directory' ? ' class="active"' : ''}>Colleges and universities</a><a href="/career-assessment/">Career Assessment</a></nav></div></header>`;
 }
 
 function renderFooter() {

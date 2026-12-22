@@ -239,24 +239,24 @@ try {
       await card.press('Enter');
       await page.waitForURL(guidance);
       assert.equal(await page.locator('h1').innerText(),'Make your next decision with confidence.');
-      assert.deepEqual(await page.locator('.resource-item').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),
-        ['../assessment/index.html','../pathways/','../faq/']);
-      assert.deepEqual(await page.locator('.resource-item').evaluateAll(els=>els.map(e=>getComputedStyle(e).animationDelay)),['0s','0.1s','0.2s']);
-      for(const [i,target] of ['../pathways/#subjects','../discover/?type=Career','../discover/?type=Course','../skills/?stage=18'].entries()){
-        await page.selectOption('#student-stage',{index:i+1});
-        assert.equal(await page.locator('#stage-advice a').getAttribute('href'),target);
+      for (const [stage,target] of [
+        ['senior','../discover/?type=Exam'], ['graduate','../universities/'],
+        ['college','../skills/'], ['secondary','../pathways/#subjects']
+      ]) {
+        await page.locator(`button[data-stage="${stage}"]`).click();
+        assert.equal(await page.locator('button[data-stage][aria-pressed="true"]').getAttribute('data-stage'),stage);
+        assert.equal(await page.locator('#sec1-primary-cta').getAttribute('href'),target);
+        assert.equal(new URL(page.url()).hash,'#stage='+stage);
       }
-      await page.selectOption('#student-stage',{index:0});
-      assert.equal(await page.locator('#stage-advice a').count(),0);
       for(const width of [320,375,768,1024,1440]){
         await page.setViewportSize({width,height:900});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         if(width===375 || width===1440) await page.screenshot({path:path.join(OUT,'guidance-'+width+'.png'),fullPage:true});
       }
       await page.emulateMedia({reducedMotion:'reduce'});
-      assert.equal(await page.locator('.resource-item').first().evaluate(el=>getComputedStyle(el).animationName),'none');
-      await page.locator('.back').click();
-      await page.waitForURL(new URL('#questions',BASE).href);
+      assert.ok(await page.locator("button[data-stage]").evaluateAll(buttons => buttons.every(button => getComputedStyle(button).transitionDuration === "0s")));
+      await page.locator('header a[href="../"]').click();
+      await page.waitForURL(BASE);
       await page.locator('header .scholyn-public-links a[href="./career-guidance/"]').click();
       await page.waitForURL(guidance);
       await page.goto(new URL('#next-steps',BASE).href,{waitUntil:'commit'});
@@ -472,7 +472,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     } finally { await page.close(); }
   });
-  await check('Student and school preview: search, verification fallback, brief and withdrawal',async()=>{
+  await check('Student search, verification fallback, family brief and school role selection',async()=>{
     const page=await browser.newPage({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
     await page.goto(BASE,{waitUntil:'domcontentloaded'});
     await page.fill('#journey-query','architecture');
@@ -488,19 +488,22 @@ try {
     await page.selectOption('#language','hi');
     assert.match(await page.innerText('#brief'),/85,000/);
     assert.match(await page.innerText('#brief'),/खर्च/);
-    await page.goto(new URL('schools/',BASE).href);
-    assert.ok(await page.isDisabled('#attendance'));
-    await page.check('#permission');
-    await page.selectOption('#attendance','Attended');
-    await page.check('#briefReady');
-    await page.click('#session button[type=submit]');
-    assert.match(await page.innerText('#saved'),/Review/);
-    await page.check('#source');
-    await page.click('#session button[type=submit]');
-    assert.match(await page.innerText('#saved'),/recorded/);
-    await page.uncheck('#permission');
-    assert.ok(await page.isDisabled('#attendance'));
-    assert.match(await page.innerText('#saved'),/withdrawn/);
+    await page.route('**/*', route => new URL(route.request().url()).origin === new URL(BASE).origin ? route.continue() : route.abort());
+    await page.goto(new URL('schools/?from=assessment',BASE).href);
+    for (const [role, application] of [['counsellor','counselor'],['principal','school'],['student','student']]) {
+      const tab = page.locator('#role-'+role);
+      await tab.press('Enter');
+      assert.equal(await tab.getAttribute('aria-selected'), 'true');
+      const panel = page.locator('#panel-'+role);
+      assert.ok(await panel.isVisible());
+      assert.equal(await page.locator('[role="tabpanel"]:visible').count(),1);
+      const frame = new URL(await panel.locator('iframe').getAttribute('src'),BASE);
+      assert.equal(frame.pathname,new URL('auth/register-'+application+'.html',BASE).pathname);
+      const login = new URL(await panel.locator('a[href*="login.html"]').first().getAttribute('href'),page.url());
+      assert.equal(login.searchParams.get('mode'),'school');
+      assert.equal(login.searchParams.get('next'),new URL('assessment/',BASE).href);
+    }
+    assert.equal(await page.locator('#attendance, #session').count(),0);
     await page.close();
   });
   await check('School Dashboard branding, school questions and isolated role entry', async () => {
