@@ -6,12 +6,17 @@ on:
       - 'schools/**'
       - 'assets/css/school-gateway.css'
       - 'assets/js/school-gateway.js'
+      - 'assets/js/admin-school-demo.js'
+      - 'school-dashboard/**'
+      - 'scripts/package-private-school-demo.mjs'
+      - 'scripts/verify-private-school-demo-output.mjs'
       - 'auth/**'
       - 'assets/js/auth.js'
       - 'dashboard/**'
       - 'scripts/prepare-production-school-surface.mjs'
       - 'firestore.rules'
       - 'tools/qa/firebase-emulators.mjs'
+      - 'tools/qa/private-demo-launcher.cjs'
       - '.github/workflows/scholyn-school-browser.yml'
 
 permissions:
@@ -32,8 +37,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Test that private demo loading requires the signed-in admin
+        run: |
+          cmp assets/js/admin-school-demo.js src/pages/dashboards/admin-school-demo.js
+          cmp dashboard/school-demo.html src/pages/dashboards/admin/dashboard/school-demo.source.html
+          node --experimental-vm-modules tools/qa/private-demo-launcher.cjs
       - name: Build and validate the production artifact
         run: npm ci && npm run production:build
+      - name: Verify the GitHub Pages review artifact also omits the private payload
+        run: node tools/build/build-github-pages-preview.mjs
       - name: Run desktop and mobile checks without submitting real accounts
         run: |
           qa="$(mktemp -d)"
@@ -43,9 +55,11 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --fail --retry 5 --retry-connrefused --silent http://127.0.0.1:8174/schools/ > /dev/null
+          node scripts/package-private-school-demo.mjs > "$qa/private-school-demo.fixture.json"
           cat > "$qa/verify.cjs" <<'JS'
           const { chromium } = require('playwright');
           const assert = require('node:assert/strict');
+          const packed = require('./private-school-demo.fixture.json').fields.document.stringValue;
           async function verify() {
             const browser = await chromium.launch();
             const base = 'http://127.0.0.1:8174';
@@ -95,20 +109,27 @@ jobs:
               }
               const noDemo = await browser.newPage();
               assert.equal((await noDemo.request.get(base+'/school-dashboard/')).status(),404);
-              assert((await noDemo.request.get(base+'/admin-school-demo/')).ok());
+              for (const route of ['/admin-school-demo/', '/admin-school-demo/school-dashboard.js', '/school-dashboard/school-dashboard.js']) {
+                assert.equal((await noDemo.request.get(base + route)).status(), 404);
+              }
               const launcher = await noDemo.request.get(base+'/dashboard/school-demo.html');
               assert((await launcher.text()).includes('data-auth-gate="protected"'));
               const launchCode = await (await noDemo.request.get(base+'/assets/js/admin-school-demo.js')).text();
               const sandbox = launchCode.match(/setAttribute\('sandbox', '([^']+)'\)/)?.[1];
               assert.equal(sandbox, 'allow-scripts allow-modals allow-forms');
-              const demo = await (await noDemo.request.get(base+'/admin-school-demo/')).text();
+              const demo = packed;
+              assert(launchCode.includes('getDocFromServer') && !launchCode.includes('frame.src ='));
+              assert(launchCode.includes('frame.srcdoc = demo.document'));
               assert(demo.includes("connect-src 'none'") && demo.includes("form-action 'none'"));
               const workspace = {counsellor:'8-Milestone Counsellor Mastery Path',principal:'Class-Wise Counselling & Scholyn.in Coverage',student:'My Career Profile'};
               for (const [role, label] of Object.entries({counsellor:'Counsellor',principal:'Principal',student:'Student'})) {
                 const fixture = base + '/__fictional-demo-test/' + role;
                 await noDemo.route(fixture, route => route.fulfill({contentType:'text/html', body:
-                  '<iframe style="display:block;width:100%;height:80vh" sandbox="' + sandbox + '" src="/admin-school-demo/?quick=1&amp;role=' + role + '"></iframe>'}));
+                  '<iframe style="display:block;width:100%;height:80vh" sandbox="' + sandbox + '"></iframe>'}));
                 await noDemo.goto(fixture);
+                await noDemo.locator('iframe').evaluate((frame, privateHtml) => {
+                  frame.srcdoc = privateHtml;
+                }, demo.replace('data-demo-role="counsellor"', 'data-demo-role="' + role + '"'));
                 const frame = noDemo.frameLocator('iframe');
                 const badge = frame.locator('#activeRoleBadge');
                 await frame.getByText(workspace[role], {exact:true}).waitFor({state:'visible', timeout:10000});
@@ -144,14 +165,14 @@ jobs:
                 assert.equal(await polish.locator('header, #demo-role-controls').count(), 0);
                 const workspace = polish.locator('#admin-school-demo');
                 if (!(await workspace.locator('iframe').count())) {
-                  await workspace.evaluate(root => {
+                  await workspace.evaluate((root, documentBody) => {
                     const frame = document.createElement('iframe');
                     frame.className = 'admin-demo-frame';
                     frame.title = 'Fictional Scholyn school dashboards';
                     frame.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms');
-                    frame.src = '/admin-school-demo/?quick=1&role=counsellor';
+                    frame.srcdoc = documentBody;
                     root.replaceChildren(frame);
-                  });
+                  }, packed);
                 }
                 const frame = workspace.locator('iframe');
                 await polish.frameLocator('iframe').getByRole('button',{name:'Switch role'}).waitFor({state:'visible'});
