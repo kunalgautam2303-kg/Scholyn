@@ -10,8 +10,11 @@ This directory is the target home for engineering automation:
 - release and deployment checks;
 - shared filesystem, JSON, path, and logging helpers.
 
-Existing scripts under `scripts/` remain active until each subsystem is moved
-with `git mv` and validated.
+The active ownership map is in [docs/core-structure.md](../docs/core-structure.md).
+Five core validators/test tools now live here; their old script entry points
+forward to them. For unmigrated tools, the original `scripts/` implementation
+remains authoritative; existing tool aliases forward to it instead of carrying
+a second implementation. Do not restore duplicate mirrors.
 
 Shared helpers:
 

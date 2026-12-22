@@ -7,6 +7,7 @@ import { fromRoot } from '../shared/paths.mjs';
 import { ensureDir, exists, readText } from '../shared/filesystem.mjs';
 import { readJson, writeJson } from '../shared/json.mjs';
 import { error, errorList, info } from '../shared/logger.mjs';
+import { categorizedTestEntryPoint } from '../shared/core-tool-ownership.mjs';
 
 const root = path.resolve(process.env.SCHOLYN_R4_ROOT || fromRoot());
 const inventoryPath = rootPath('.artifacts', 'validation', 'r4-test-inventory.json');
@@ -40,11 +41,10 @@ if (!errors.length) {
 
     const sourceText = await readText(sourcePath);
     const expectedText = rewriteTestContent(sourceText, item);
-    await ensureDir(path.dirname(targetPath));
-    await fs.writeFile(targetPath, expectedText, 'utf8');
-
+    // Existing category entries are verified; never generate another suite copy.
+    if (!(await exists(targetPath))) continue;
     const targetText = await readText(targetPath);
-    if (targetText !== expectedText) {
+    if (targetText !== expectedText && targetText !== categorizedTestEntryPoint(item.targetPath, item.sourcePath)) {
       contentMismatches.push(item.targetPath);
     }
 
@@ -67,7 +67,7 @@ const report = {
   status: errors.length ? 'failed' : 'passed',
   generatedAt: new Date().toISOString(),
   phase: 'R4 categorized test mirror',
-  policy: 'Writes categorized test mirror files under tests/* while preserving root-level test files and npm test behavior. Relative ../scripts imports are rewritten for the new test location.',
+  policy: 'Verifies existing category aliases and legacy mirrors without writing duplicate suites. Root suite behavior and npm test remain unchanged.',
   sourceReport: '.artifacts/validation/r4-test-inventory.json',
   plannedTargetCount: testMovePlan.length,
   copiedTargetCount: copiedTargets.length,
@@ -80,7 +80,8 @@ const report = {
     rootTestsRemoved: false,
     npmTestCommandChanged: false,
     sourceTestsPreserved: true,
-    relativeScriptReferencesRewritten: true
+    categoryOwnershipChecked: true,
+    testSuitesOverwritten: false
   },
   errors
 };
@@ -94,7 +95,7 @@ if (errors.length) {
 }
 
 info('R4 categorized test mirror completed.');
-info(`Copied categorized test targets: ${copiedTargets.length}/${testMovePlan.length}; content mismatches: ${contentMismatches.length}.`);
+info(`Verified categorized test targets: ${copiedTargets.length}/${testMovePlan.length}; content mismatches: ${contentMismatches.length}.`);
 info('Report: .artifacts/validation/r4-test-mirror-copy.json');
 
 function rootPath(...segments) {

@@ -2,9 +2,9 @@
 import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fromRoot } from '../../shared/paths.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = fromRoot();
 const ignored = new Set(['.git', '.seo', 'node_modules']);
 const files = walk(root).filter((file) => /\.(?:js|mjs|cjs)$/.test(file));
 const failures = [];

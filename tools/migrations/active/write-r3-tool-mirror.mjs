@@ -7,6 +7,7 @@ import { fromRoot } from '../../shared/paths.mjs';
 import { ensureDir, exists, readText } from '../../shared/filesystem.mjs';
 import { readJson, writeJson } from '../../shared/json.mjs';
 import { error, errorList, info } from '../../shared/logger.mjs';
+import { CANONICAL_TOOL_MOVES, compatibilityEntryPoint } from '../../shared/core-tool-ownership.mjs';
 
 const root = path.resolve(process.env.SCHOLYN_R3_ROOT || fromRoot());
 const inventoryPath = rootPath('.artifacts', 'validation', 'r3-script-inventory.json');
@@ -39,11 +40,16 @@ if (!errors.length) {
     }
 
     const sourceText = await readText(sourcePath);
-    await ensureDir(path.dirname(targetPath));
-    await fs.writeFile(targetPath, sourceText, 'utf8');
-
+    const moved = CANONICAL_TOOL_MOVES[item.sourcePath] === item.targetPath;
+    const expected = compatibilityEntryPoint(item.targetPath, item.sourcePath);
+    if (!(await exists(targetPath))) {
+      if (moved) { contentMismatches.push(item.targetPath); continue; }
+      // Missing target entries are intentionally left unmaterialized; no new duplicate files.
+      continue;
+    }
+    // This command now verifies ownership only. Never overwrite either implementation.
     const targetText = await readText(targetPath);
-    if (targetText !== sourceText) {
+    if (moved ? sourceText !== compatibilityEntryPoint(item.sourcePath,item.targetPath) : targetText !== expected && targetText !== sourceText) {
       contentMismatches.push(item.targetPath);
     }
 
@@ -67,7 +73,7 @@ const report = {
   status: errors.length ? 'failed' : 'passed',
   generatedAt: new Date().toISOString(),
   phase: 'R3 scripts/tools mirror',
-  policy: 'Writes byte-identical tool mirror files under tools/* while preserving scripts/* entry points, package commands, workflows and public behavior.',
+  policy: 'Verifies existing aliases and canonical tool ownership; never writes duplicate implementations or overwrites source.',
   sourceReport: '.artifacts/validation/r3-script-inventory.json',
   plannedTargetCount: movePlan.length,
   copiedTargetCount: copiedTargets.length,
@@ -82,7 +88,8 @@ const report = {
     packageCommandsChanged: false,
     workflowCommandsChanged: false,
     npmCommandNamesPreserved: true,
-    targetToolsMirrorIsByteIdentical: true
+    targetOwnershipChecked: true,
+    implementationsOverwritten: false
   },
   errors
 };
@@ -96,7 +103,7 @@ if (errors.length) {
 }
 
 info('R3 scripts/tools mirror completed.');
-info(`Copied tool mirror targets: ${copiedTargets.length}/${movePlan.length}; content mismatches: ${contentMismatches.length}.`);
+info(`Verified existing tool targets: ${copiedTargets.length}/${movePlan.length}; content mismatches: ${contentMismatches.length}.`);
 info('Report: .artifacts/validation/r3-tool-mirror-copy.json');
 
 function rootPath(...segments) {

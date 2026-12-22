@@ -8,7 +8,7 @@ const student = read('student/dashboard.html');
 const notifications = read('assets/js/phase4-notifications.js');
 const discovery = read('assets/js/phase4-discovery.js');
 const analytics = read('assets/js/privacy-analytics.js');
-const validator = read('scripts/validate-phase4-product-scale.mjs');
+const validator = read('tools/validation/content/validate-phase4-product-scale.mjs');
 
 test('Phase 4 student workspace loads private notifications and discovery flow', () => {
   assert.match(student, /phase4-notifications\.js/);

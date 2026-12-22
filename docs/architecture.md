@@ -19,6 +19,8 @@ Production build       -> _site/
 GitHub automation      -> .github/
 ```
 
+See [the current ownership map](core-structure.md) for the actual canonical implementation and compatibility entries.
+
 The current production layout remains authoritative until each subsystem has
 been migrated and proven equivalent. Legacy roots such as `assets/`, `data/`,
 `scripts/`, top-level HTML pages, and generated SEO outputs must not be removed
