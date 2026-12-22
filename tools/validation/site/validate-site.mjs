@@ -6,7 +6,8 @@ import { fromRoot } from '../../shared/paths.mjs';
 const root = fromRoot();
 const generatedSite = path.join(root, '_site');
 const validationRoot = await isDirectory(generatedSite) ? generatedSite : root;
-const ignoredDirs = new Set(['.git', '.seo', '_site', 'node_modules', 'tmp']);
+// Ignored local QA fixtures are not public website routes; Hosting excludes them.
+const ignoredDirs = new Set(['.git', '.seo', '.artifacts', '.codex-qa', '.deployment', '_site', 'node_modules', 'tmp']);
 const externalPrefixes = ['http:', 'https:', 'mailto:', 'tel:', 'javascript:', 'data:', '#'];
 const fileConcurrency = positiveInteger(process.env.SCHOLYN_SITE_VALIDATE_FILE_CONCURRENCY, 12);
 const maxExistenceCacheEntries = positiveInteger(process.env.SCHOLYN_SITE_VALIDATE_EXISTENCE_CACHE_MAX, 50_000);
