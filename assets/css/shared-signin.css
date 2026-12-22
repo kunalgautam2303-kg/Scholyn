@@ -1,9 +1,4 @@
-@font-face {
-  font-family: Inter;
-  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
+@import "./variables.css";
 
 .shared-login {
   --login-ink: #10244a;

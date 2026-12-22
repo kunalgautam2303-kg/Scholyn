@@ -28,7 +28,7 @@ const staticCourses = [
     fullName: "Bachelor of Design",
     summary: "B.Des is an undergraduate design degree for students interested in product, communication, UX, fashion, interior, animation or design innovation careers.",
     eligibility: "Class 12 from a recognised board. Many institutes use design aptitude tests, portfolio, situation test or interview rounds.",
-    links: ["/careers/index.html?domain=design", "/careers/exams.html", "/questions/how-to-choose-college/"]
+    links: ["/careers/index.html?domain=design", "/careers/exams.html", "/questions/what-to-check-before-college-admission/"]
   }
 ];
 
@@ -219,7 +219,7 @@ function universityPage(item) {
     ctaLinks: [
       { href: `/universities/details.html?id=${encodeURIComponent(id)}`, label: "Detailed institution page" },
       { href: "/universities/index.html", label: "University library" },
-      { href: "/questions/how-to-choose-college/", label: "How to choose college" }
+      { href: "/questions/what-to-check-before-college-admission/", label: "How to choose college" }
     ]
   }));
 }

@@ -4,6 +4,103 @@
   },
   "hosting": {
     "public": "_site",
+    "redirects": [
+      {
+        "regex": "^/questions/(career-in-ai-data-science|career-in-design-after-12|career-options-after-class-12-commerce|career-options-after-class-12-humanities|career-options-after-class-12-science|career-with-pcb-without-neet|career-without-maths|cat-exam-for-mba|central-vs-state-vs-private-university|choose-career-after-class-10)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(choose-stream-after-class-10|clat-law-entrance|college-ranking-important|college-vs-university|course-with-better-scope|cuet-ug-explained|decide-if-aiapget-is-right-exam|decide-if-aiims-m-sc-nursing-is-right-exam|decide-if-bank-exams-is-right-exam|decide-if-bitsat-is-right-exam)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(decide-if-ca-foundation-is-right-exam|decide-if-cds-is-right-exam|decide-if-cept-admissions-is-right-exam|decide-if-cma-final-is-right-exam|decide-if-cmat-is-right-exam|decide-if-cpa-is-right-exam|decide-if-cs-executive-entrance-is-right-exam|decide-if-ctet-is-right-exam|decide-if-fmge-is-right-exam|decide-if-ibps-csa-is-right-exam)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(decide-if-ibps-rrb-office-assistants-is-right-exam|decide-if-ibps-specialist-officers-is-right-exam|decide-if-icar-aieea-is-right-exam|decide-if-institute-entrance-is-right-exam|decide-if-institute-specific-admissions-is-right-exam|decide-if-ipmat-is-right-exam|decide-if-jest-is-right-exam|decide-if-manipal-met-is-right-exam|decide-if-mat-is-right-exam|decide-if-navy-agniveer-mr-is-right-exam)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(decide-if-nchm-jee-is-right-exam|decide-if-neet-ug-is-right-exam|decide-if-nid-dat-is-right-exam|decide-if-nmat-is-right-exam|decide-if-rbi-assistant-is-right-exam|decide-if-rrb-junior-engineer-is-right-exam|decide-if-sbi-po-is-right-exam|decide-if-slat-is-right-exam|decide-if-srmjeee-is-right-exam|decide-if-ssc-exams-is-right-exam)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(decide-if-ssc-mts-havaldar-is-right-exam|decide-if-state-pharmacy-entrance-is-right-exam|decide-if-university-entrance-tests-is-right-exam|decide-if-upsc-ies-iss-is-right-exam|decide-if-xic-oet-is-right-exam|degree-vs-diploma|difference-between-career-and-course|evaluate-b-sc-community-health-before-applying|evaluate-b-sc-hons-agriculture-before-applying|evaluate-b-sc-neuroscience-technology-before-applying)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(evaluate-b-sc-operation-theatre-and-anaesthesia-technology-before-applying|evaluate-b-sc-radiotherapy-technology-before-applying|evaluate-b-sc-sericulture-before-applying|evaluate-b-tech-dairy-technology-before-applying|evaluate-bachelor-of-fisheries-science-b-f-sc-before-applying|evaluate-bachelor-of-occupational-therapy-bot-before-applying|evaluate-bachelor-of-physiotherapy-bpt-before-applying|evaluate-bachelor-of-unani-medicine-and-surgery-bums-before-applying|evaluate-bed-before-applying|evaluate-bpharm-before-applying)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(evaluate-btech-in-biomedical-engineering-before-applying|evaluate-btech-in-computer-engineering-before-applying|evaluate-btech-in-computer-science-and-design-before-applying|evaluate-btech-in-computer-science-and-technology-before-applying|evaluate-btech-in-electrical-engineering-before-applying|evaluate-btech-in-industrial-engineering-before-applying|evaluate-btech-in-instrumentation-engineering-before-applying|evaluate-btech-in-mechatronics-engineering-before-applying|evaluate-btech-in-mining-engineering-before-applying|evaluate-btech-in-production-engineering-before-applying)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(evaluate-diploma-in-front-office-operation-before-applying|evaluate-diploma-in-physical-education-d-p-ed-before-applying|evaluate-doctor-of-pharmacy-pharm-d-before-applying|evaluate-m-pharm-industrial-pharmacy-before-applying|evaluate-m-pharm-pharmaceutical-biotechnology-before-applying|evaluate-m-pharm-pharmaceutical-technology-before-applying|evaluate-m-pharm-pharmacognosy-before-applying|evaluate-master-of-physical-education-m-p-ed-before-applying|evaluate-md-anatomy-before-applying|evaluate-md-ayurveda-ayurveda-biology-before-applying)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(evaluate-md-ayurveda-panchakarma-before-applying|evaluate-md-biophysics-before-applying|evaluate-md-forensic-medicine-and-toxicology-before-applying|evaluate-md-geriatrics-before-applying|evaluate-md-homoeopathy-homoeopathic-pharmacy-before-applying|evaluate-md-paediatrics-before-applying|evaluate-md-pathology-before-applying|evaluate-md-physiology-before-applying|evaluate-md-respiratory-medicine-before-applying|evaluate-mds-orthodontics-and-dentofacial-orthopedics-before-applying)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(evaluate-mds-periodontology-before-applying|evaluate-ms-ayurveda-shalakya-tantra-netra-before-applying|evaluate-ms-ayurveda-stree-roga-prasuti-tantra-before-applying|evaluate-ms-ophthalmology-before-applying|evaluate-mvsc-poultry-science-before-applying|evaluate-mvsc-veterinary-medicine-before-applying|evaluate-mvsc-veterinary-parasitology-before-applying|evaluate-mvsc-veterinary-physiology-before-applying|evaluate-phd-animal-nutrition-before-applying|evaluate-phd-veterinary-physiology-before-applying)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(exam-preparation-with-school|how-scholyn-helps-students|how-to-check-college-recognition|how-to-choose-college|how-to-compare-two-careers|how-to-select-university-course|jee-main-vs-jee-advanced|neet-ug-for-medical-admission|nid-dat-vs-uceed|nift-entrance-explained)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-actuarial-analyst-career-after-class-12|prepare-for-air-traffic-controller-career-after-class-12|prepare-for-application-security-engineer-career-after-class-12|prepare-for-architectural-technologist-career-after-class-12|prepare-for-asset-manager-career-after-class-12|prepare-for-automobile-engineer-career-after-class-12|prepare-for-biologist-career-after-class-12|prepare-for-biostatistician-career-after-class-12|prepare-for-building-information-modeling-specialist-career-after-class-12|prepare-for-cabin-crew-member-career-after-class-12)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-ceramic-engineer-career-after-class-12|prepare-for-cinematographer-career-after-class-12|prepare-for-company-law-specialist-career-after-class-12|prepare-for-corporate-lawyer-career-after-class-12|prepare-for-credit-analyst-career-after-class-12|prepare-for-dialysis-technologist-career-after-class-12|prepare-for-entrepreneur-career-after-class-12|prepare-for-ethical-hacker-career-after-class-12|prepare-for-film-maker-career-after-class-12|prepare-for-financial-manager-career-after-class-12)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-fisheries-scientist-career-after-class-12|prepare-for-food-entrepreneur-career-after-class-12|prepare-for-front-office-manager-career-after-class-12|prepare-for-genetic-counselor-career-after-class-12|prepare-for-global-affairs-researcher-career-after-class-12|prepare-for-healthcare-manager-career-after-class-12|prepare-for-hotel-manager-career-after-class-12|prepare-for-human-rights-lawyer-career-after-class-12|prepare-for-illustrator-career-after-class-12|prepare-for-industrial-planner-career-after-class-12)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-instrumentation-engineer-career-after-class-12|prepare-for-interaction-designer-career-after-class-12|prepare-for-international-development-professional-career-after-class-12|prepare-for-international-relations-specialist-career-after-class-12|prepare-for-ips-officer-career-after-class-12|prepare-for-judge-career-after-class-12|prepare-for-language-researcher-career-after-class-12|prepare-for-legal-advisor-career-after-class-12|prepare-for-location-intelligence-analyst-career-after-class-12|prepare-for-malware-analyst-career-after-class-12)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-marine-engineer-career-after-class-12|prepare-for-mathematical-modeller-career-after-class-12|prepare-for-media-planner-career-after-class-12|prepare-for-naval-officer-career-after-class-12|prepare-for-performance-marketing-specialist-career-after-class-12|prepare-for-physiotherapist-career-after-class-12|prepare-for-portfolio-manager-career-after-class-12|prepare-for-production-designer-career-after-class-12|prepare-for-quantitative-analyst-career-after-class-12|prepare-for-remote-sensing-analyst-career-after-class-12)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-revenue-manager-career-after-class-12|prepare-for-sales-manager-career-after-class-12|prepare-for-security-architect-career-after-class-12|prepare-for-startup-founder-career-after-class-12|prepare-for-structural-engineer-career-after-class-12|prepare-for-surveying-specialist-career-after-class-12|prepare-for-tax-consultant-career-after-class-12|prepare-for-textile-designer-career-after-class-12|prepare-for-toy-designer-career-after-class-12|prepare-for-transportation-planner-career-after-class-12)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      },
+      {
+        "regex": "^/questions/(prepare-for-urban-designer-career-after-class-12|prepare-for-ux-designer-career-after-class-12|prepare-for-warehouse-manager-career-after-class-12|prepare-for-wildlife-biologist-career-after-class-12|private-college-or-government-college|should-i-take-drop-year|university-admission-through-entrance-or-merit|what-is-career-counselling)(/|/index[.]html)?$",
+        "destination": "/questions/",
+        "type": 301
+      }
+    ],
     "ignore": [
       "firebase.json",
       ".firebaserc",

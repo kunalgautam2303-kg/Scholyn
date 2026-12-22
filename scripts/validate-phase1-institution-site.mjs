@@ -9,6 +9,13 @@ const OUTPUT_DIR = path.resolve(process.env.SCHOLYN_PHASE1_OUTPUT || '_site');
 const EXPECTED_SOURCE_TOTAL = Number(process.env.SCHOLYN_PHASE1_EXPECTED_TOTAL || 71841);
 const CATEGORY_SEGMENTS = { universities: 'universities', colleges: 'colleges', standalone: 'standalone-institutions' };
 
+for (const relative of ['src', 'tools', 'content', 'config', 'schemas', 'public', 'data/archive', 'data/staging', 'package.json', 'package-lock.json']) {
+  assert(!(await fs.stat(path.join(OUTPUT_DIR, relative)).then(() => true, error => {
+    if (error.code !== 'ENOENT') throw error;
+    return false;
+  })), 'Build-only input in Hosting output: ' + relative);
+}
+
 const [registryRows, publicationIndex, coverage, policy, homepage] = await Promise.all([
   readJson(path.join(ROOT, 'data/registry/aishe/search-index.json')),
   readJson(path.join(ROOT, 'data/generated/institutions/publication-index.json')),
