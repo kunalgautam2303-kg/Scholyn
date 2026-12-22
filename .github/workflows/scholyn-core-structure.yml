@@ -1,0 +1,67 @@
+name: Scholyn core structure parity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/shared/core-tool-ownership.mjs'
+      - 'tools/validation/repository/capture-public-surface.mjs'
+      - 'tools/validation/repository/validate-r3-script-inventory.mjs'
+      - 'tools/validation/repository/validate-r4-test-inventory.mjs'
+      - '.github/workflows/scholyn-core-structure.yml'
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify architecture, tool and test ownership and source parity
+        run: |
+          cp candidate/tools/validation/repository/capture-public-surface.mjs baseline/tools/validation/repository/capture-public-surface.mjs
+          (cd baseline && npm run repo:surface -- --output "$RUNNER_TEMP/base-source.json")
+          cd candidate
+          npm run repo:surface -- --strict-content --compare "$RUNNER_TEMP/base-source.json"
+          npm run repo:architecture
+          npm run repo:r3
+          npm run repo:r3:write
+          npm run repo:r4
+          npm run repo:r4:write
+          node --test tests/site/performance/site-validator-scalability.test.mjs tests/data/careers/career-library-completion.test.mjs
+      - name: Build and validate both exact revisions without deployment
+        run: |
+          (cd baseline && npm ci && npm run production:build > "$RUNNER_TEMP/core-base-build.log" 2>&1) || { tail -100 "$RUNNER_TEMP/core-base-build.log"; exit 1; }
+          tail -25 "$RUNNER_TEMP/core-base-build.log"
+          (cd candidate && npm ci && npm run production:build > "$RUNNER_TEMP/core-candidate-build.log" 2>&1) || { tail -100 "$RUNNER_TEMP/core-candidate-build.log"; exit 1; }
+          tail -25 "$RUNNER_TEMP/core-candidate-build.log"
+      - name: Compare complete public paths, canonical content and key runtime bytes
+        run: |
+          (cd baseline && npm run repo:surface -- --site --output "$RUNNER_TEMP/base-site.json")
+          (cd candidate && npm run repo:surface -- --site --compare "$RUNNER_TEMP/base-site.json")
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          a,b = Path('baseline/_site'),Path('candidate/_site')
+          def paths(root):
+              return {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
+          left,right=paths(a),paths(b)
+          assert left==right, (sorted(left-right)[:30], sorted(right-left)[:30])
+          core=['index.html','schools/index.html','career-guidance/index.html','auth/login.html','auth/student-guide-signup.html','student/dashboard.html','school/dashboard.html','dashboard/dashboard.html','universities/index.html','courses-after-12th/index.html']
+          core += sorted(p for p in left if p.startswith('assets/') and p.endswith(('.js','.css','.svg','.png','.webp','.woff2')))
+          for f in core:
+              assert f in left, f
+              assert hashlib.sha256((a/f).read_bytes()).digest()==hashlib.sha256((b/f).read_bytes()).digest(), f
+          print(f'Exact path parity: {len(left)} files; identical core entry pages and runtime assets: {len(core)}.')
+          PY

@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fromRoot } from '../../shared/paths.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, '..');
+const root = fromRoot();
 const generatedSite = path.join(root, '_site');
 const validationRoot = await isDirectory(generatedSite) ? generatedSite : root;
 const ignoredDirs = new Set(['.git', '.seo', '_site', 'node_modules', 'tmp']);
 const externalPrefixes = ['http:', 'https:', 'mailto:', 'tel:', 'javascript:', 'data:', '#'];
 const fileConcurrency = positiveInteger(process.env.SCHOLYN_SITE_VALIDATE_FILE_CONCURRENCY, 12);
 const maxExistenceCacheEntries = positiveInteger(process.env.SCHOLYN_SITE_VALIDATE_EXISTENCE_CACHE_MAX, 50_000);
-const htmlFiles = (await walk(validationRoot, (file) => file.endsWith('.html'))).sort();
+// Repository-architecture *.source.html files are non-deployable parity mirrors. Validate
+// runtime HTML at the repository root, or every HTML file when _site exists.
+const htmlFiles = (await walk(validationRoot, (file) => file.endsWith('.html') && !file.endsWith('.source.html'))).sort();
 const jsonFiles = (await walk(validationRoot, (file) => file.endsWith('.json'))).sort();
 const missingLinks = [];
 const jsonErrors = [];
@@ -152,7 +153,6 @@ async function existsAsPublicPath(value) {
 async function existsAsPublicPathCached(value) {
   const key = path.normalize(value);
   if (existenceCache.has(key)) return existenceCache.get(key);
-
   const pending = existsAsPublicPath(value);
   if (existenceCache.size < maxExistenceCacheEntries) existenceCache.set(key, pending);
   return pending;

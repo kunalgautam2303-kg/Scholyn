@@ -5,6 +5,7 @@ import { PATHS, fromRoot, relativeToRoot } from '../../shared/paths.mjs';
 import { exists, fileSize, readText, walkFiles } from '../../shared/filesystem.mjs';
 import { readJson, sortObject, writeJson } from '../../shared/json.mjs';
 import { error, errorList, info } from '../../shared/logger.mjs';
+import { CANONICAL_TOOL_MOVES, compatibilityEntryPoint } from '../../shared/core-tool-ownership.mjs';
 
 const scriptReferenceRoots = [
   'package.json',
@@ -98,7 +99,7 @@ if (targetState.contentMismatchCount) {
   errors.push(`R3 tool mirror content mismatch(es): ${targetState.contentMismatches.slice(0, 20).map(item => item.targetPath).join(', ')}`);
 }
 if (scriptFiles.length) {
-  warnings.push(`${scriptFiles.length} scripts/ implementation file(s) remain active alongside tool mirrors until owner-approved compatibility cleanup.`);
+  warnings.push(`${scriptFiles.length - Object.keys(CANONICAL_TOOL_MOVES).length} scripts/ implementation file(s) remain canonical until migrated; ${Object.keys(CANONICAL_TOOL_MOVES).length} entry points forward to tools/.`);
 }
 if (targetState.presentTargetCount && targetState.missingTargetCount) {
   warnings.push(`R3 tool mirror is partially materialized: ${targetState.presentTargetCount}/${targetState.plannedTargetCount} planned target file(s) are present.`);
@@ -225,6 +226,7 @@ function extractScriptReferences(text) {
 
 function classifyScript(scriptPath) {
   const name = path.basename(scriptPath).toLowerCase();
+  if (Object.hasOwn(CANONICAL_TOOL_MOVES, scriptPath)) return path.posix.dirname(CANONICAL_TOOL_MOVES[scriptPath]);
   if (scriptPath.startsWith('scripts/scholyn-seo/')) return 'tools/seo';
   if (name.includes('stage-generated') || name.includes('generated-output') || name.includes('phase3-seo-health')) return 'tools/release';
   if (name.includes('sitemap') || name.includes('seo') || name.includes('crawl') || name.includes('semantic-publication') || name.includes('library-depth')) return 'tools/seo';
@@ -333,13 +335,17 @@ async function inspectToolMirrorState(movePlan) {
   for (const item of movePlan) {
     const targetPath = fromRoot(item.targetPath);
     if (!(await exists(targetPath))) {
+      if (Object.hasOwn(CANONICAL_TOOL_MOVES, item.sourcePath)) contentMismatches.push({sourcePath: item.sourcePath, targetPath: item.targetPath, reason: 'missing canonical implementation'});
       missingTargets.push(item.targetPath);
       continue;
     }
 
     const sourceText = await readText(fromRoot(item.sourcePath));
     const targetText = await readText(targetPath);
-    const contentMatches = sourceText === targetText;
+    const moved = CANONICAL_TOOL_MOVES[item.sourcePath] === item.targetPath;
+    const expectedForwarder = moved ? compatibilityEntryPoint(item.sourcePath, item.targetPath) : compatibilityEntryPoint(item.targetPath, item.sourcePath);
+    const mode = moved ? 'canonical-tool' : targetText === expectedForwarder ? 'legacy-forwarder' : 'byte-mirror';
+    const contentMatches = moved ? sourceText === expectedForwarder && Boolean(targetText.trim()) && targetText !== compatibilityEntryPoint(item.targetPath, item.sourcePath) : targetText === expectedForwarder || sourceText === targetText;
     if (!contentMatches) {
       contentMismatches.push({
         sourcePath: item.sourcePath,
@@ -354,7 +360,8 @@ async function inspectToolMirrorState(movePlan) {
       targetPath: item.targetPath,
       targetCategory: item.targetCategory,
       sha1: hashText(targetText),
-      contentMatches
+      contentMatches,
+      mode
     });
   }
 

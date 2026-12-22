@@ -5,6 +5,7 @@ import { PATHS, fromRoot, relativeToRoot } from '../../shared/paths.mjs';
 import { exists, fileSize, readText, walkFiles } from '../../shared/filesystem.mjs';
 import { readJson, sortObject, writeJson } from '../../shared/json.mjs';
 import { error, errorList, info } from '../../shared/logger.mjs';
+import { categorizedTestEntryPoint } from '../../shared/core-tool-ownership.mjs';
 
 const targetTestReadmes = [
   'tests/README.md',
@@ -252,7 +253,8 @@ async function inspectTestMirrorState(testMovePlan, targetSubdirTests) {
     const sourceText = await readText(fromRoot(item.sourcePath));
     const expectedText = rewriteTestContent(sourceText, item);
     const targetText = await readText(targetPath);
-    const contentMatches = targetText === expectedText;
+    const alias = categorizedTestEntryPoint(item.targetPath, item.sourcePath);
+    const contentMatches = targetText === expectedText || targetText === alias;
     if (!contentMatches) {
       contentMismatches.push({
         sourcePath: item.sourcePath,
@@ -266,8 +268,16 @@ async function inspectTestMirrorState(testMovePlan, targetSubdirTests) {
       targetPath: item.targetPath,
       targetCategory: item.targetCategory,
       sha1: hashText(targetText),
-      contentMatches
+      contentMatches,
+      mode: targetText === alias ? 'canonical-test-alias' : 'legacy-rewritten-mirror'
     });
+  }
+
+  for (const targetPath of unplannedTargetTests) {
+    const sourcePath = 'tests/' + path.posix.basename(targetPath);
+    if (await exists(fromRoot(sourcePath)) && await readText(fromRoot(targetPath)) !== categorizedTestEntryPoint(targetPath, sourcePath)) {
+      contentMismatches.push({sourcePath, targetPath, reason: 'alternate category must forward to canonical root suite'});
+    }
   }
 
   return {
@@ -287,10 +297,16 @@ async function inspectTestMirrorState(testMovePlan, targetSubdirTests) {
 }
 
 function buildPackageTestCommandMigrationPlan(command) {
-  const plannedCommand = command.replace(/node\s+--test\s+tests\/\*\.test\.mjs/g, 'node --test tests/**/*.test.mjs');
+  // The fixture models a future, fully moved tree with no root suites or aliases.
+  // The production runner must stay root-only until that migration is complete.
+  const plannedCommand = command
+    .replace(/node\s+--test\s+tests\/\*\.test\.mjs/g, 'node --test tests/**/*.test.mjs')
+    .replace(/node\s+(?:scripts|tools\/tests)\/run-node-tests\.mjs\b/g, 'node --test tests/**/*.test.mjs');
   return {
     currentCommand: command,
     plannedCommand,
+    futureFixtureOnly: true,
+    safeToApplyNow: false,
     recursiveTestDiscovery: plannedCommand.includes('node --test tests/**/*.test.mjs'),
     rootOnlyGlobRemoved: !plannedCommand.includes('tests/*.test.mjs')
   };

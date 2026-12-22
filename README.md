@@ -22,7 +22,9 @@ pull request
 
 Firebase Hosting is the only canonical production host. GitHub Pages is not a production deployment target and no repository `CNAME` is maintained.
 
-Firebase deployment is intentionally kept outside GitHub Actions. GitHub Actions is reserved for repository CI/build/test/validation work. Production deployment runs from an authenticated local deployment machine using the exact reviewed `main` commit.
+The protected `main` branch automatically publishes the exact validated artifact via GitHub Actions to Firebase Hosting when publishing is enabled. The authenticated local deployment command is a manual fallback. See [deployment](docs/deployment.md) for details.
+
+**Repository ownership:** [Core structure and safe migration map](docs/core-structure.md) identifies the canonical edit locations, compatibility entry points, and remaining migration gates.
 
 Every Firebase production artifact receives `/deployment-manifest.json` containing the exact Git commit and an artifact hash. Post-deploy QA must retrieve the same manifest from `scholyn.in` before a deployment is considered successful.
 

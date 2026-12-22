@@ -9,39 +9,26 @@ import { error as logError, errorList, info } from '../../shared/logger.mjs';
 
 const SITE_ORIGIN = 'https://scholyn.in';
 
-const PUBLIC_ROUTE_ROOTS = [
-  'admin',
-  'assessment',
-  'auth',
-  'campus',
-  'careers',
-  'compare',
-  'counselor',
-  'counselor-academy',
-  'counselor-library',
-  'courses',
-  'dashboard',
-  'exams',
-  'experts',
-  'explore',
-  'faq',
-  'institutions',
-  'ops',
-  'questions',
-  'saved',
-  'school',
-  'school-connect',
-  'student',
-  'study-abroad',
-  'universities',
-  'university',
-  'university-connect'
-];
+// Source ownership lanes are not deployed routes. Everything else is discovered
+// dynamically so newly added public hubs cannot silently escape migration QA.
+const NON_ROUTE_SOURCE_ROOTS = new Set([
+  'src', 'content', 'public', 'tools', 'tests', 'docs', 'config', 'scripts',
+  'data', 'assets', 'schemas', 'reports', 'coverage', 'artifacts'
+]);
 
 const CORE_PUBLIC_FILES = [
   'index.html',
   'careers/index.html',
   'careers/exams.html',
+  'schools/index.html',
+  'career-guidance/index.html',
+  'discover/index.html',
+  'skills/index.html',
+  'courses-after-12th/index.html',
+  'for-parents/index.html',
+  'science-stream/index.html',
+  'commerce-stream/index.html',
+  'humanities-stream/index.html',
   'universities/index.html',
   'institutions/index.html',
   'study-abroad/index.html',
@@ -111,6 +98,7 @@ const pages = await summarizeHtmlFiles(snapshotRoot, htmlFiles);
 const html = summarizePages(pages);
 const sitemaps = await summarizeSitemaps(snapshotRoot);
 const data = await summarizeDataSources(snapshotRoot);
+const sourceConfiguration = options.site ? {} : Object.fromEntries(await Promise.all(CORE_SOURCE_FILES.map(async file => [file, sha256(await readText(path.join(snapshotRoot, file)))])));
 
 const report = {
   schemaVersion: 1,
@@ -126,6 +114,7 @@ const report = {
   html,
   sitemaps,
   data,
+  sourceConfiguration,
   warnings,
   errors
 };
@@ -165,14 +154,15 @@ async function collectHtmlFiles(root) {
   const entries = await fs.readdir(root, { withFileTypes: true });
 
   for (const entry of entries) {
-    if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+    if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && !entry.name.toLowerCase().endsWith('.source.html')) {
       files.push(path.join(root, entry.name));
     }
   }
 
-  for (const routeRoot of PUBLIC_ROUTE_ROOTS) {
-    const routePath = path.join(root, routeRoot);
-    if (await isDirectory(routePath)) await walkHtml(routePath, files);
+  for (const entry of entries) {
+    if (!entry.isDirectory() || shouldSkipRouteDirectory(entry.name)) continue;
+    if (!options.site && NON_ROUTE_SOURCE_ROOTS.has(entry.name)) continue;
+    await walkHtml(path.join(root, entry.name), files);
   }
 
   return Array.from(new Set(files)).sort((first, second) => relativeToSnapshot(root, first).localeCompare(relativeToSnapshot(root, second)));
@@ -191,7 +181,7 @@ async function walkHtml(dir, output) {
     if (entry.isDirectory()) {
       if (shouldSkipRouteDirectory(entry.name)) continue;
       await walkHtml(full, output);
-    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && !entry.name.toLowerCase().endsWith('.source.html')) {
       output.push(full);
     }
   }
@@ -420,12 +410,13 @@ function compareSnapshots(previous, next) {
   compareValue(errors, previous.sitemaps?.locHash, next.sitemaps.locHash, 'sitemap loc set');
   compareValue(errors, previous.sitemaps?.filesHash, next.sitemaps.filesHash, 'sitemap file fingerprints');
   compareValue(errors, previous.data?.countHash, next.data.countHash, 'public data counts');
+  if (previous.sourceConfiguration || options.strictContent) compareValue(errors, JSON.stringify(previous.sourceConfiguration), JSON.stringify(next.sourceConfiguration), 'Firebase configuration and rules fingerprints');
 
   if (previous.html?.contentHash !== next.html.contentHash) {
-    warnings.push('HTML content fingerprints differ. This may be expected only after a deliberate public-output change.');
+    (options.strictContent ? errors : warnings).push('HTML content fingerprints differ. This requires a deliberate public-output change.');
   }
   if (previous.data?.contentHash !== next.data.contentHash) {
-    warnings.push('Public data content fingerprints differ. Confirm this was not caused by a file move.');
+    (options.strictContent ? errors : warnings).push('Public data content fingerprints differ. Confirm this was not caused by a file move.');
   }
 
   return {
@@ -445,6 +436,7 @@ function parseOptions(args) {
     output: '',
     compare: '',
     allowDrift: false,
+    strictContent: false,
     includePages: false,
     help: false
   };
@@ -453,6 +445,7 @@ function parseOptions(args) {
     const arg = args[index];
     if (arg === '--site') parsed.site = true;
     else if (arg === '--allow-drift') parsed.allowDrift = true;
+    else if (arg === '--strict-content') parsed.strictContent = true;
     else if (arg === '--include-pages') parsed.includePages = true;
     else if (arg === '--help' || arg === '-h') parsed.help = true;
     else if (arg === '--output') parsed.output = args[++index] || '';
@@ -467,13 +460,14 @@ function printHelp() {
   console.log(`Capture Scholyn public-surface metadata.
 
 Usage:
-  node tools/validation/repository/capture-public-surface.mjs [--site] [--output PATH] [--compare PATH] [--allow-drift] [--include-pages]
+  node tools/validation/repository/capture-public-surface.mjs [--site] [--output PATH] [--compare PATH] [--allow-drift] [--strict-content] [--include-pages]
 
 Options:
   --site         Snapshot _site/ instead of the source root.
   --output PATH  Write the report to PATH. Defaults to .artifacts/validation/public-surface.json.
   --compare PATH Compare this snapshot with a prior report and fail on public-surface drift.
   --allow-drift  Record comparison differences without failing.
+  --strict-content Fail on HTML and public data byte drift in a pure refactor.
   --include-pages Include every page record in the report. Omit for compact hash-based reports.
 `);
 }
@@ -527,7 +521,7 @@ function originOf(value) {
 }
 
 function shouldSkipRouteDirectory(name) {
-  return name === 'node_modules'
+  return name.startsWith('.') || name === 'node_modules'
     || name === '_site'
     || name === 'tmp'
     || name === '.artifacts'

@@ -5,7 +5,7 @@ import test from 'node:test';
 const read = relative => fs.readFile(new URL(`../${relative}`, import.meta.url), 'utf8');
 
 test('site validator uses bounded concurrency and cache limits for large generated sites', async () => {
-  const source = await read('scripts/validate-site.mjs');
+  const source = await read('tools/validation/site/validate-site.mjs');
 
   assert.match(source, /SCHOLYN_SITE_VALIDATE_FILE_CONCURRENCY, 12/);
   assert.match(source, /SCHOLYN_SITE_VALIDATE_EXISTENCE_CACHE_MAX/);
@@ -16,7 +16,7 @@ test('site validator uses bounded concurrency and cache limits for large generat
 });
 
 test('site validator aggregates metadata instead of retaining every page result', async () => {
-  const source = await read('scripts/validate-site.mjs');
+  const source = await read('tools/validation/site/validate-site.mjs');
 
   assert.match(source, /seenIndexableTitles/);
   assert.match(source, /duplicateTitleFiles/);

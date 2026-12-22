@@ -135,6 +135,6 @@ test('canonical career publication requires the researched salary benchmark', as
     readText('scripts/scholyn-seo/config.mjs'),
     readText('tools/seo/publication/config.mjs')
   ]);
-  assert.equal(sourceConfig, mirrorConfig, 'SEO config R3 mirror must be byte-identical');
+  assert.equal(mirrorConfig, "#!/usr/bin/env node\n// Compatibility entry point; edit the canonical implementation instead.\nexport * from \"../../../scripts/scholyn-seo/config.mjs\";\n", 'SEO config alias must resolve to the canonical source');
   assert.match(sourceConfig, /'salaryBenchmark'/, 'career publication gate must require salaryBenchmark');
 });

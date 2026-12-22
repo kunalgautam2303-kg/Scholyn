@@ -54,7 +54,8 @@ test('subscription tool onboarding starts at Schools without changing the protec
   assert.match(assessment, /href="\/auth\/login\.html\?next=%2Fassessment%2F">Sign in to start/);
   assert.match(assessment, /href="\/schools\/\?from=assessment">Join through your school/);
   assert.doesNotMatch(assessment, /href="[^"]*register-student\.html/);
-  for (const path of ['scripts/scholyn-seo/renderers.mjs', 'tools/seo/publication/renderers.mjs']) {
+  assert.equal(await read('tools/seo/publication/renderers.mjs'), "#!/usr/bin/env node\n// Compatibility entry point; edit the canonical implementation instead.\nexport * from \"../../../scripts/scholyn-seo/renderers.mjs\";\n");
+  for (const path of ['scripts/scholyn-seo/renderers.mjs']) {
     const source = await read(path);
     assert.match(source, new RegExp('/schools/\\?\\$\\{params\\.toString\\(\\)\\}'));
     assert.match(source, /Join through your school/);
