@@ -1,0 +1,56 @@
+name: Scholyn Study Abroad v4.1
+on:
+  pull_request:
+    branches: [main, development]
+    paths:
+      - 'study-abroad/index.html'
+      - 'assets/css/study-abroad-v4*.css'
+      - 'assets/js/study-abroad-v4.js'
+      - 'tools/build/study-abroad-v4-tailwind.*'
+      - 'tools/qa/study-abroad-v4.mjs'
+      - 'tests/study-abroad-decision-system.test.mjs'
+      - 'tools/data/study-abroad/validate-study-abroad-library.mjs'
+      - '.github/workflows/scholyn-study-abroad-v4.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Validate the exact production build without deployment
+        run: |
+          npm ci
+          npm run repo:r9
+          npm run production:build
+      - name: Install test-only tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1 tailwindcss@3.4.17
+          npx playwright install --with-deps chromium
+      - name: Check reproducible CSS
+        run: |
+          npx tailwindcss -c tools/build/study-abroad-v4-tailwind.cjs -i tools/build/study-abroad-v4-tailwind.css -o /tmp/study-abroad-v4.css --minify
+          diff -q assets/css/study-abroad-v4-utilities.css /tmp/study-abroad-v4.css
+      - name: Verify production artifact and relative-path preview
+        run: |
+          node tools/build/build-github-pages-preview.mjs
+          ln -s artifacts/github-pages _study_preview
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/study-abroad-qa.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/_site/study-abroad/; then break; fi
+            sleep 1
+          done
+          SCHOLYN_QA_PREFIX=/_site node tools/qa/study-abroad-v4.mjs
+          SCHOLYN_QA_PREFIX=/_study_preview node tools/qa/study-abroad-v4.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: study-abroad-v4-screenshots
+          path: artifacts/study-abroad-v4-qa/
+          if-no-files-found: ignore
