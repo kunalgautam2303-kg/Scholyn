@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import test from 'node:test';
-import { universityFee, universityFeeText } from '../assets/js/university-fee-evidence.js';
+import { universityFee, universityFeeText, hasReviewedProgrammeFee } from '../assets/js/university-fee-evidence.js';
 
 const today = '2026-12-21';
 const base = new URL('../', import.meta.url);
@@ -34,4 +34,13 @@ test('unknown, stale and not-yet-reviewed fees fall back to the official site', 
   assert.equal(universityFeeText(known, '2027-03-21'), 'Check official site');
   assert.equal(universityFeeText(known, '2026-12-20'), 'Check official site');
   assert.equal(universityFee({ ...unknown, officialWebsite: '' }, today).source, '');
+});
+
+
+test('reviewed-only filter uses exact unexpired programme evidence, never an estimate or a website alone', () => {
+  assert.equal(hasReviewedProgrammeFee({ id: 'noida-international-university' }, today), true);
+  assert.equal(hasReviewedProgrammeFee({ id: 'iim-nagpur' }, today), true);
+  assert.equal(hasReviewedProgrammeFee({ id: 'unknown', officialWebsite: 'https://example.edu/', feeVerification: {status: 'official_pdf'} }, today), false);
+  assert.equal(hasReviewedProgrammeFee({ id: 'iim-nagpur' }, '2027-03-21'), false);
+  assert.equal(hasReviewedProgrammeFee({ id: 'iim-nagpur' }, '2026-12-20'), false);
 });

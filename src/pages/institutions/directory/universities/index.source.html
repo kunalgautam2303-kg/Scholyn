@@ -29,7 +29,7 @@
     })();
     </script>
 <script defer src="../assets/js/campus-icons.js"></script>
-<script type="module" src="../assets/js/campus.js?v=fee-evidence-1"></script>
+<script type="module" src="../assets/js/campus.js?v=fee-filter-2"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -188,6 +188,13 @@
             <button type="button" data-fee="10l-plus" class="fee-pill px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50">₹10L+</button>
           </div>
         </div>
+
+        <label class="flex items-start gap-2 text-xs font-semibold text-slate-700">
+          <input type="checkbox" id="reviewedFeeToggle" aria-describedby="reviewedFeeHelp" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600">
+          <span>Reviewed programme fees only
+            <span id="reviewedFeeHelp" class="block font-normal text-slate-600">Shows institutions with at least one recently checked official programme fee. Coverage is limited; other institutions may still publish fees.</span>
+          </span>
+        </label>
 
         <!-- 4. Entrance Exam & State -->
         <div class="space-y-4">

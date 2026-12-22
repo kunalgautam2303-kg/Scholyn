@@ -1,4 +1,4 @@
-name: Scholyn university fee evidence
+name: Scholyn university fee evidence and field guidance
 on:
   pull_request:
     branches: [main]
@@ -6,6 +6,8 @@ on:
       - 'assets/js/campus.js'
       - 'assets/js/university-fee-evidence.js'
       - 'universities/index.html'
+      - 'src/pages/institutions/directory/universities/index.source.html'
+      - 'courses-after-12th/index.html'
       - 'tests/university-fee-evidence.test.mjs'
       - 'tools/qa/university-fee-evidence.mjs'
       - '.github/workflows/scholyn-university-fee-evidence.yml'
@@ -30,7 +32,7 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Check college cards and comparison at five viewport widths
+      - name: Check college cards, reviewed-fee filter and field guidance at five viewport widths
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/scholyn-university-fee-qa.log 2>&1 &
           for attempt in $(seq 1 30); do
@@ -38,3 +40,15 @@ jobs:
             sleep 1
           done
           node tools/qa/university-fee-evidence.mjs
+  production-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Build and validate production artifact without deploying
+        run: npm ci && npm run production:build
