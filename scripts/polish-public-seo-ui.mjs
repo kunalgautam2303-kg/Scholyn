@@ -6,6 +6,7 @@ import path from 'node:path';
 // Presentation-only post-processing: source evidence and publication gates remain unchanged.
 const root = process.cwd();
 const manifestPath = path.join(root, '.seo', 'seo-manifest.json');
+const footerPhone = '<a href="tel:+918791062303">Contact Scholyn: +91 8791062303</a>';
 const publicTypes = new Set(['careers', 'courses', 'exams', 'questions', 'compare', 'guides']);
 
 const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
@@ -71,6 +72,9 @@ function polishPage(input, page) {
   if (!html.includes('data-scholyn-public-shell="footer"')) {
     html = html.replace(/<\/body>/i, `${publicFooter(type)}\n</body>`);
   }
+
+  html = html.replace(/(<div class="scholyn-public-footer-bottom">)([\s\S]*?)(<\/div>)/g,
+    (section, open, copy, close) => copy.includes('href="tel:+918791062303"') ? section : open + copy + '<br>' + footerPhone + close);
 
   // Public hubs also run under a project subdirectory on GitHub Pages.
   if (['courses/index.html', 'exams/index.html'].includes(page.outputFile)) {

@@ -239,24 +239,24 @@ try {
       await card.press('Enter');
       await page.waitForURL(guidance);
       assert.equal(await page.locator('h1').innerText(),'Make your next decision with confidence.');
-      assert.deepEqual(await page.locator('.resource-item').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),
-        ['../assessment/index.html','../pathways/','../faq/']);
-      assert.deepEqual(await page.locator('.resource-item').evaluateAll(els=>els.map(e=>getComputedStyle(e).animationDelay)),['0s','0.1s','0.2s']);
-      for(const [i,target] of ['../pathways/#subjects','../discover/?type=Career','../discover/?type=Course','../skills/?stage=18'].entries()){
-        await page.selectOption('#student-stage',{index:i+1});
-        assert.equal(await page.locator('#stage-advice a').getAttribute('href'),target);
+      for (const [stage,target] of [
+        ['senior','../discover/?type=Exam'], ['graduate','../universities/'],
+        ['college','../skills/'], ['secondary','../pathways/#subjects']
+      ]) {
+        await page.locator(`button[data-stage="${stage}"]`).click();
+        assert.equal(await page.locator('button[data-stage][aria-pressed="true"]').getAttribute('data-stage'),stage);
+        assert.equal(await page.locator('#sec1-primary-cta').getAttribute('href'),target);
+        assert.equal(new URL(page.url()).hash,'#stage='+stage);
       }
-      await page.selectOption('#student-stage',{index:0});
-      assert.equal(await page.locator('#stage-advice a').count(),0);
       for(const width of [320,375,768,1024,1440]){
         await page.setViewportSize({width,height:900});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         if(width===375 || width===1440) await page.screenshot({path:path.join(OUT,'guidance-'+width+'.png'),fullPage:true});
       }
       await page.emulateMedia({reducedMotion:'reduce'});
-      assert.equal(await page.locator('.resource-item').first().evaluate(el=>getComputedStyle(el).animationName),'none');
-      await page.locator('.back').click();
-      await page.waitForURL(new URL('#questions',BASE).href);
+      assert.ok(await page.locator("button[data-stage]").evaluateAll(buttons => buttons.every(button => getComputedStyle(button).transitionDuration === "0s")));
+      await page.locator('header a[href="../"]').click();
+      await page.waitForURL(BASE);
       await page.locator('header .scholyn-public-links a[href="./career-guidance/"]').click();
       await page.waitForURL(guidance);
       await page.goto(new URL('#next-steps',BASE).href,{waitUntil:'commit'});

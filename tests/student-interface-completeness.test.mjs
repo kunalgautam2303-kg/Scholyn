@@ -18,10 +18,14 @@ test('homepage keeps student-first design while restoring core discovery tools',
   assert.match(html, /What are you trying to decide\?/i);
   const guidance = await fs.readFile('career-guidance/index.html', 'utf8');
   assert.doesNotMatch(html, /id="student-stage"|Make your next decision with confidence/i);
-  assert.match(guidance, /Make your next decision with confidence/i);
-  assert.match(guidance, /Not sure where to start\?/i);
-  assert.match(guidance, /Career Planning Tools/);
-  assert.match(guidance, /Student FAQ Hub/);
+  const title = guidance.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '';
+  assert.equal(title.replace(/<[^>]*>/g, '').trim(), 'Make your next decision with confidence.');
+  for (const path of ['assessment', 'pathways', 'faq']) {
+    assert.ok(guidance.includes(`href="../${path}/"`), path);
+  }
+  for (const stage of ['secondary', 'senior', 'graduate', 'college']) {
+    assert.ok(guidance.includes(`data-stage="${stage}"`), stage);
+  }
   assert.match(html, /Your future has no borders/i);
   assert.doesNotMatch(html, /Common starting points|starting-points|pathway-section|home-library-preview|home-resources/i);
   assert.doesNotMatch(html, /Scholyn Access Model|DISCOVERY READY|persistent login on this device/i);
