@@ -1,4 +1,4 @@
-import { universityFee, universityFeeText } from './university-fee-evidence.js';
+import { universityFee, universityFeeText, hasReviewedProgrammeFee } from './university-fee-evidence.js?v=fee-filter-2';
 
 const NATIONAL_EXAMS_CALENDAR = [
   { exam: 'JEE Main (Session 1 & 2)', reg: 'Nov – Dec & Feb', examWindow: 'Jan & April (Annual)', counselling: 'JoSAA / CSAB (Jun – Aug)', portal: 'https://jeemain.nta.nic.in/' },
@@ -51,6 +51,7 @@ const state = {
   ownership: 'all',
   stateName: 'all',
   feeBand: 'all',
+  reviewedFeesOnly: false,
   exam: 'all',
   nirfTop10: false,
   waiverOnly: false,
@@ -169,6 +170,7 @@ async function initStorageAndHash() {
   state.sort=$('sortSelect').value=choose('sort',Array.from($('sortSelect').options,o=>o.value),'nirf');
   state.nirfTop10=$('nirfTop10Toggle').checked=params.get('top')==='1';
   state.waiverOnly=$('waiverToggle').checked=params.get('waiver')==='1';
+  state.reviewedFeesOnly=$('reviewedFeeToggle').checked=params.get('reviewedFees')==='1';
   state.page=Math.max(1,parseInt(params.get('page'),10)||1);
   const fragment = location.hash.slice(1), shares = new URLSearchParams(fragment);
   const slug = location.hash.startsWith('#/universities/') ? fragment.split('/')[2] :
@@ -232,6 +234,7 @@ function getFiltered() {
     if (state.ownership !== 'all' && inst.ownership !== state.ownership) return false;
     if (state.stateName !== 'all' && inst.state !== state.stateName) return false;
     if (state.feeBand !== 'all' && (inst.v3?.feeBand || 'check-portal') !== state.feeBand) return false;
+    if (state.reviewedFeesOnly && !hasReviewedProgrammeFee(inst)) return false;
     if (state.exam !== 'all' && !(inst.v3?.normalizedExams || []).includes(state.exam)) return false;
     if (state.nirfTop10 && !(inst.rankings?.nirfPrimaryRank && inst.rankings.nirfPrimaryRank <= 10)) return false;
     if (state.waiverOnly && !inst.v3?.waiverEligible) return false;
@@ -277,6 +280,7 @@ function saveFilters(){
     if(value && value!=='all' && value!=='All Streams')query.set(key,value);
   }
   if(state.waiverOnly)query.set('waiver','1');
+  if(state.reviewedFeesOnly)query.set('reviewedFees','1');
   if(state.nirfTop10)query.set('top','1');
   if(state.sort!=='nirf')query.set('sort',state.sort);
   if(state.page>1)query.set('page',state.page);
@@ -311,6 +315,7 @@ function renderDirectory() {
   if (state.feeBand !== 'all') chips.push(['fee', state.feeBand]);
   if (state.nirfTop10) chips.push(['nirf', 'NIRF Top 10']);
   if (state.waiverOnly) chips.push(['waiver', 'Waiver to check']);
+  if (state.reviewedFeesOnly) chips.push(['reviewedFees', 'Reviewed programme fee']);
   const chipsWrap = document.getElementById('activeFilterChips');
   if (chipsWrap) {
     chipsWrap.innerHTML = chips.map(([k, lbl]) => `<button type="button" data-clear-chip="${k}" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800 text-[11px] font-semibold hover:bg-brand-100">${esc(lbl)} &times;</button>`).join('');
@@ -325,6 +330,7 @@ function renderDirectory() {
       if (k === 'fee') { state.feeBand = 'all'; if (window.__syncFilterPills) window.__syncFilterPills(); }
       if (k === 'nirf') { state.nirfTop10 = false; document.getElementById('nirfTop10Toggle').checked = false; }
       if (k === 'waiver') { state.waiverOnly = false; document.getElementById('waiverToggle').checked = false; }
+      if (k === 'reviewedFees') { state.reviewedFeesOnly = false; $('reviewedFeeToggle').checked = false; }
       state.page = 1;
       renderDirectory();
     }));
@@ -481,6 +487,7 @@ function resetFilters() {
   state.exam = 'all';
   state.nirfTop10 = false;
   state.waiverOnly = false;
+  state.reviewedFeesOnly = false;
   state.sort = 'nirf';
   state.page = 1;
   document.getElementById('searchInput').value = '';
@@ -492,6 +499,7 @@ function resetFilters() {
   document.getElementById('sortSelect').value = 'nirf';
   document.getElementById('nirfTop10Toggle').checked = false;
   document.getElementById('waiverToggle').checked = false;
+  $('reviewedFeeToggle').checked = false;
   renderStreamPills();
   renderDirectory();
 }
@@ -1286,6 +1294,7 @@ async function start() {
   document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; state.page = 1; renderDirectory(); });
   document.getElementById('nirfTop10Toggle').addEventListener('change', e => { state.nirfTop10 = e.target.checked; state.page = 1; renderDirectory(); });
   document.getElementById('waiverToggle').addEventListener('change', e => { state.waiverOnly = e.target.checked; state.page = 1; renderDirectory(); });
+  $('reviewedFeeToggle').addEventListener('change', e => { state.reviewedFeesOnly = e.target.checked; state.page = 1; renderDirectory(); });
   document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
 
   document.getElementById('streamPills').addEventListener('click', e => {

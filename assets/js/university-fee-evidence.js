@@ -41,3 +41,8 @@ export function universityFeeText(inst, today) {
   const fee = universityFee(inst, today);
   return fee.detail ? fee.label + ' (' + fee.detail + ')' : fee.label;
 }
+
+// A reviewed programme fee is not evidence of every course fee at the institution.
+export function hasReviewedProgrammeFee(inst, today) {
+  return Boolean(universityFee(inst, today).detail);
+}
