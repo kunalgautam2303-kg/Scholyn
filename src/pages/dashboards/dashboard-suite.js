@@ -1514,7 +1514,7 @@ function renderUniversityDashboard(store) {
 
     return `
         ${heroBlock("Premium University Dashboard", "Admissions and outreach workspace", "Manage university profile, programs, admissions details, fair applications, workshop proposals, webinars, broadcasts and proposal tracking.", [
-            ["Open University Connect", "../university-connect/index.html", "bi-send-check-fill"],
+            ["Open University Directory", "../universities/", "bi-send-check-fill"],
             ["Premium Active", "#premium", "bi-gem"]
         ], true)}
         ${statsBlock([

@@ -34,6 +34,17 @@ const mobileSearch = document.getElementById("mobileSearch");
 let homeSearchIndex = [];
 // Set by the production artifact optimizer to match the exact published index bytes.
 const homeSearchIndexVersion = document.currentScript?.dataset?.publicIndexVersion || "";
+// GitHub Pages adds a repository prefix; the production origin does not.
+const homepageSearchBasePath = document.currentScript?.src
+    ? new URL("../../", document.currentScript.src).pathname : "/";
+
+function normalizePublicSearchHref(href) {
+    const value = typeof href === "string" ? href : "";
+    const candidate = homepageSearchBasePath !== "/" && value.startsWith(homepageSearchBasePath)
+        ? "/" + value.slice(homepageSearchBasePath.length) : value;
+    return /^\/(?:careers|courses|exams)\/[a-z0-9-]+\/$/.test(candidate)
+        ? homepageSearchBasePath + candidate.slice(1) : "";
+}
 
 /* ==========================================================
    PAGE LOADER
@@ -243,9 +254,9 @@ async function loadHomeSearchIndex() {
                 if (payload.schemaVersion === 1 && payload.source === "published-seo-collections") {
                     publicItems = (Array.isArray(payload.records) ? payload.records : [])
                         .filter(item => /^(Career|Course|Exam)$/.test(item.kind) &&
-                            /^\/(?:careers|courses|exams)\/[a-z0-9-]+\/$/.test(item.href))
+                            normalizePublicSearchHref(item.href))
                         .map(item => ({
-                            ...item, name: String(item.name || ""),
+                            ...item, href: normalizePublicSearchHref(item.href), name: String(item.name || ""),
                             domainName: String(item.domainName || item.kind),
                             aliases: Array.isArray(item.aliases) ? item.aliases : [],
                             searchableText: [item.name, item.domainName, ...(item.aliases || [])].join(" ")

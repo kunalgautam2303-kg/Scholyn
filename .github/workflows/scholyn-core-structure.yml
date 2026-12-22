@@ -57,13 +57,10 @@ jobs:
           def paths(root):
               return {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
           left,right=paths(a),paths(b)
-          # The old artifact incorrectly contained internal engineering tooling.
-          # Allow exactly that intentional removal; any other path drift fails.
-          removed_tools = {p for p in left if p.startswith('tools/')}
-          assert removed_tools, 'Expected baseline internal-tool exposure'
-          assert not any(p.startswith('tools/') for p in right), 'Internal tooling must not ship'
-          assert left - removed_tools == right, (sorted((left-removed_tools)-right)[:30], sorted(right-(left-removed_tools))[:30])
-          print(f'Internal-only tool files excluded: {len(removed_tools)}.')
+          # The updated base already excludes internal engineering tooling.
+          # Preserve that safety property and require every public path to match.
+          assert not any(p.startswith('tools/') for p in left | right), 'Internal tooling must not ship'
+          assert left == right, (sorted(left-right)[:30], sorted(right-left)[:30])
           core=['index.html','schools/index.html','career-guidance/index.html','auth/login.html','auth/student-guide-signup.html','student/dashboard.html','school/dashboard.html','dashboard/dashboard.html','universities/index.html','courses-after-12th/index.html']
           core += sorted(p for p in left if p.startswith('assets/') and p.endswith(('.js','.css','.svg','.png','.webp','.woff2')))
           for f in core:

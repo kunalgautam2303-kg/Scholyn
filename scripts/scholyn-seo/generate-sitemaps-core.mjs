@@ -15,6 +15,11 @@ const studyAreaPages = (studyAreaManifest.pages || []).filter(page => page.index
 const generatedPages = dedupeCanonicalPages([...seoPages, ...studyAreaPages]);
 // Public editorial guides only. The signed-in Class 10 workspace stays off the sitemap.
 const editorialGuides = [
+  ['career-guidance', 'Career guidance'],
+  ['career-assessment', 'About the career assessment'],
+  ['planning', 'Planning guides'],
+  ['pathways', 'Subject and cost planner'],
+  ['discover', 'Explore your options'],
   ['courses-after-12th', 'Courses after Class 12'],
   ['for-parents', 'For parents'],
   ['science-stream', 'Science stream'],

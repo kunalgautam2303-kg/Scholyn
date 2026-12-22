@@ -27,9 +27,10 @@ This pass promotes the site validator, JavaScript syntax validator,
 Study Abroad validator, Phase 4 validator, and Node test runner into their
 canonical `tools/` lanes. The original `scripts/` entry points forward
 unchanged arguments/exit behavior. The five npm command names remain stable.
-Production now excludes the internal `tools/` tree just like scripts/tests/docs.
-The before/after build permits only that deliberate removal, verifies no tool
-files remain in the candidate artifact, and compares every other public path.
+The updated base (PR #42) already excludes the internal `tools/` tree and other
+build-only inputs. This pass preserves its Hosting whitelist unchanged and
+adds a guard that verifies no tool files are present in either artifact and
+thoroughly compares the complete public path set.
 The ownership registry is `tools/shared/core-tool-ownership.mjs`.
 
 81 existing duplicate/stale tool implementations now forward to their active

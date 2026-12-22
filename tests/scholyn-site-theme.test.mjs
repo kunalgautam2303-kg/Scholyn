@@ -25,11 +25,15 @@ for(const file of publicHtml){
   const html=read(file);
   if(/http-equiv=["']refresh["']/i.test(html)&&!/<main\b/i.test(html)){report.redirects.push(file);continue;}
   const css=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)].map(m=>m[1].split('?')[0]).filter(u=>!/^https?:|^\/\//.test(u));
-  if(css.some(u=>hasTheme(resolve(file,u))))report.themed++;
+  // The standalone, network-isolated school walkthrough ships its own theme.
+  const standalone = file === 'school-dashboard/index.html' && html.includes("connect-src 'none'")
+    && css.includes('./school-dashboard.css')
+    && ['--scholyn-bg:', '--scholyn-ink:', '--scholyn-accent:', "font-family: 'Inter'"].every(token => read('school-dashboard/school-dashboard.css').includes(token));
+  if(standalone || css.some(u=>hasTheme(resolve(file,u))))report.themed++;
   else report.missingTheme.push(file);
   if(css.some(u=>u.startsWith('/')))report.rootRelativeAssets.push(file);
 }
-const routes=['skills/index.html','index.html','careers/index.html','careers/actor/index.html','courses/index.html','courses/b-a-hons-economics/index.html','universities/index.html','universities/acsr-government-medical-college-nellore/index.html','exams/index.html','exams/afcat/index.html','questions/career-in-ai-data-science/index.html','compare/index.html','compare/afcat-vs-cds/index.html','study-abroad/index.html','study-abroad/application-planner/index.html','assessment/index.html','career-assessment/index.html','discover/index.html','pathways/index.html','planning/index.html','schools/index.html','faq/index.html','counselor-academy/index.html','counselor-library/index.html','experts/index.html','explore/index.html','auth/login.html','auth/register-student.html','auth/register-school.html','auth/register-counselor.html','auth/forgot-password.html','auth/role-selection.html','auth/welcome.html','auth/account.html','dashboard/dashboard.html','dashboard/profile.html','dashboard/settings.html','admin/dashboard.html','student/dashboard.html','school/dashboard.html','counselor/dashboard.html','university/dashboard.html','campus/index.html','saved/index.html','school-connect/index.html','university-connect/index.html'];
+const routes=['skills/index.html','index.html','careers/index.html','careers/actor/index.html','courses/index.html','courses/b-a-hons-economics/index.html','universities/index.html','universities/acsr-government-medical-college-nellore/index.html','exams/index.html','exams/afcat/index.html','questions/what-to-check-before-college-admission/index.html','compare/index.html','compare/afcat-vs-cds/index.html','study-abroad/index.html','study-abroad/application-planner/index.html','assessment/index.html','career-assessment/index.html','discover/index.html','pathways/index.html','planning/index.html','schools/index.html','faq/index.html','counselor-academy/index.html','counselor-library/index.html','experts/index.html','explore/index.html','auth/login.html','auth/register-student.html','auth/register-school.html','auth/register-counselor.html','auth/forgot-password.html','auth/role-selection.html','auth/welcome.html','auth/account.html','dashboard/dashboard.html','dashboard/profile.html','dashboard/settings.html','admin/dashboard.html','student/dashboard.html','school/dashboard.html','counselor/dashboard.html','university/dashboard.html','campus/index.html','saved/index.html','school-connect/index.html','university-connect/index.html'];
 const BASE=process.env.SCHOLYN_TEST_URL||'http://127.0.0.1:4173/';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try {
@@ -47,10 +51,10 @@ try {
       'admin/dashboard.html':'dashboard/dashboard.html', 'dashboard/profile.html':'dashboard/dashboard.html',
       'dashboard/settings.html':'dashboard/dashboard.html', 'saved/index.html':'student/dashboard.html',
       'university/dashboard.html':'index.html', 'school-connect/index.html':'index.html',
-      'campus/index.html':'university-connect/index.html'
+      'campus/index.html':'universities/', 'university-connect/index.html':'index.html'
     };
     const target=legacy[file] || file;
-    const protectedRoute=/data-auth-gate=["']protected["']/.test(read(target)) || target==='university-connect/index.html';
+    const protectedRoute=/data-auth-gate=["']protected["']/.test(read(target.endsWith('/') ? target + 'index.html' : target));
     const expected=new URL(protectedRoute ? 'auth/login.html' : target,BASE);
     const responses=[];
     page.on('response',r=>{if(r.request().resourceType()==='document') responses.push(r);});
@@ -67,7 +71,8 @@ try {
     report.samples.push(sample);
     if(!response?.ok())report.errors.push({...sample,reason:'HTTP failure'});
     if(!/Inter/i.test(metrics.font))report.errors.push({...sample,reason:'body does not use Inter'});
-    if(metrics.heading&&!/Inter/i.test(metrics.heading))report.errors.push({...sample,reason:'heading does not use Inter'});
+    const headingFont = file==='schools/index.html' ? 'Newsreader' : 'Inter';
+    if(metrics.heading&&!metrics.heading.includes(headingFont))report.errors.push({...sample,reason:'heading does not use '+headingFont});
     if(metrics.overflow)report.errors.push({...sample,reason:'horizontal document overflow'});
     await page.screenshot({path:path.join(OUT,viewport.width+'-'+file.replaceAll('/','-')+'.png'),timeout:10000});
    }catch(e){report.errors.push({file,viewport:viewport.width,reason:String(e)});}finally{await page.close();}

@@ -7,8 +7,6 @@
 
 const COUNSELOR_MESSAGE_KEY = "scholynCounselorMessages.v1";
 const COUNSELOR_BOOKING_KEY = "scholynCounselorBookings.v1";
-const EXPERTS_DASHBOARD_STORE_KEY = "scholynDashboardStore.v1";
-const EXPERTS_LOCAL_USERS_KEY = "scholynAuthUsers.v1";
 
 let counselorDirectory = [];
 let activeFilter = "All";
@@ -19,7 +17,19 @@ async function initializeCounselorDirectory() {
     try {
         renderExpertsSessionActions();
         const data = await loadCounselors();
-        counselorDirectory = mergeCounselorSources(Array.isArray(data.counselors) ? data.counselors : []);
+        // Browser demo records are not verified public profiles.
+        counselorDirectory = (Array.isArray(data.counselors) ? data.counselors : [])
+            .filter(profile => profile?.verified === true && profile.id && profile.name);
+        if (!counselorDirectory.length) {
+            document.getElementById("counselorGrid").innerHTML = `
+                <div class="experts-empty">
+                    <h2>No verified counselors are listed yet.</h2>
+                    <p>While you wait, explore subjects, compare courses or take a career assessment.</p>
+                    <a href="../career-guidance/">Explore career guidance →</a>
+                </div>`;
+            return;
+        }
+        document.querySelectorAll("[data-directory-controls]").forEach(el => { el.hidden = false; });
         renderCounselorFilters();
         renderCounselors(counselorDirectory);
         bindCounselorSearch();
@@ -81,159 +91,6 @@ async function loadCounselors() {
     }
 
     return response.json();
-}
-
-function mergeCounselorSources(staticCounselors) {
-    const merged = [...staticCounselors];
-    const seen = new Set(merged.map(item => item.id));
-
-    getOnboardedCounselorsFromStore().forEach(counselor => {
-        if (!counselor.id || seen.has(counselor.id)) return;
-        seen.add(counselor.id);
-        merged.unshift(counselor);
-    });
-
-    getOnboardedCounselorsFromUsers().forEach(counselor => {
-        if (!counselor.id || seen.has(counselor.id)) return;
-        seen.add(counselor.id);
-        merged.unshift(counselor);
-    });
-
-    const sessionCounselor = getOnboardedCounselorFromSession();
-    if (sessionCounselor && !seen.has(sessionCounselor.id)) {
-        merged.unshift(sessionCounselor);
-    }
-
-    return merged;
-}
-
-function getOnboardedCounselorsFromStore() {
-    const store = readLocalObject(EXPERTS_DASHBOARD_STORE_KEY);
-    if (!store || !Array.isArray(store.counselors)) return [];
-
-    return store.counselors
-        .filter(counselor => counselor.publicProfile === true || counselor.isOnboarded === true)
-        .map(counselor => normalizePublicCounselor({
-            id: counselor.id,
-            name: counselor.name,
-            email: counselor.email,
-            title: counselor.type,
-            organization: counselor.organization || getSchoolNameFromStore(store, counselor.schoolId),
-            specializations: counselor.specializations,
-            languages: counselor.languages,
-            experience: counselor.experience,
-            fee: counselor.sessionFee,
-            bio: counselor.bio
-        }));
-}
-
-function getOnboardedCounselorsFromUsers() {
-    return readLocalList(EXPERTS_LOCAL_USERS_KEY)
-        .filter(user => user.role === "counselor")
-        .filter(user => isOnboardedProfile(user.profile || user))
-        .map(user => normalizePublicCounselor({
-            id: user.uid,
-            name: user.profile?.fullName || user.profile?.fullname || user.displayName,
-            email: user.email || user.profile?.email,
-            title: user.profile?.counselorType === "school" ? "School Career Counselor" : "Independent Career Counselor",
-            organization: user.profile?.organization || user.profile?.schoolName,
-            specializations: user.profile?.specializations,
-            languages: user.profile?.languages,
-            experience: user.profile?.experience,
-            fee: user.profile?.sessionFee,
-            bio: user.profile?.bio
-        }));
-}
-
-function getOnboardedCounselorFromSession() {
-    const session = readSession();
-    if (session?.role !== "counselor" || !isOnboardedProfile(session.profile || session)) return null;
-
-    return normalizePublicCounselor({
-        id: session.uid,
-        name: session.profile?.fullName || session.profile?.fullname || session.displayName,
-        email: session.email || session.profile?.email,
-        title: session.profile?.counselorType === "school" ? "School Career Counselor" : "Independent Career Counselor",
-        organization: session.profile?.organization || session.profile?.schoolName,
-        specializations: session.profile?.specializations,
-        languages: session.profile?.languages,
-        experience: session.profile?.experience,
-        fee: session.profile?.sessionFee,
-        bio: session.profile?.bio
-    });
-}
-
-function normalizePublicCounselor(source) {
-    const specializations = normalizeArray(source.specializations);
-    const languages = normalizeArray(source.languages);
-
-    return {
-        id: source.id || slugifyExpertId(source.email || source.name),
-        name: source.name || "Scholyn Counselor",
-        title: source.title || "Career Counselor",
-        organization: source.organization || "Scholyn Counselor Network",
-        bio: source.bio || "Verified Scholyn counselor profile for career guidance, student planning and family counseling sessions.",
-        rating: "New",
-        sessions: source.experience || "New",
-        nextSlot: "Request slot",
-        fee: source.fee || "Scholyn session",
-        mode: "In-app / Online",
-        classes: ["IX", "X", "XI", "XII"],
-        specializations: specializations.length ? specializations : ["Career Assessment", "Stream Selection", "College Planning"],
-        exams: specializations.filter(item => /jee|neet|cuet|clat|nift|uceed/i.test(item)),
-        languages: languages.length ? languages : ["English", "Hindi"]
-    };
-}
-
-function isOnboardedProfile(profile) {
-    const status = String(profile?.subscriptionStatus || "").toLowerCase();
-    const onboarding = String(profile?.onboardingStatus || "").toLowerCase();
-    const payment = String(profile?.paymentStatus || "").toLowerCase();
-    return (status === "premium-active" || status === "active") && (
-        onboarding === "onboarded" ||
-        payment === "paid" ||
-        profile?.isOnboarded === true ||
-        profile?.publicProfile === true
-    );
-}
-
-function getSchoolNameFromStore(store, schoolId) {
-    return store.schools?.find(school => school.id === schoolId)?.name || "";
-}
-
-function normalizeArray(value) {
-    if (Array.isArray(value)) return value.filter(Boolean);
-    if (typeof value === "string" && value.trim()) {
-        return value.split(",").map(item => item.trim()).filter(Boolean);
-    }
-    return [];
-}
-
-function readLocalObject(key) {
-    try {
-        return JSON.parse(localStorage.getItem(key) || "null");
-    }
-    catch (error) {
-        return null;
-    }
-}
-
-function readLocalList(key) {
-    try {
-        const value = JSON.parse(localStorage.getItem(key) || "[]");
-        return Array.isArray(value) ? value : [];
-    }
-    catch (error) {
-        return [];
-    }
-}
-
-function slugifyExpertId(value) {
-    return String(value || "")
-        .toLowerCase()
-        .replace(/&/g, "and")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || `counselor-${Date.now()}`;
 }
 
 function renderCounselorFilters() {

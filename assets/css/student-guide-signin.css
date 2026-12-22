@@ -1,3 +1,4 @@
+@import "./variables.css";
 
     body {
       background-color: #FFFFFF;
@@ -76,12 +77,6 @@
 .student-guide-decoration :is(.anim-float,.anim-float-alt,.anim-spin-slow,.anim-needle,.anim-draw) { animation-iteration-count:1; animation-duration:4s; }
 @media (prefers-reduced-motion:reduce) { .anim-slide,.anim-pulse { animation:none !important; } }
 
-@font-face {
-  font-family: Inter;
-  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 @font-face {
   font-family: Fraunces;
   src: url("../fonts/fraunces-latin-full-normal.woff2") format("woff2");
