@@ -57,11 +57,29 @@ jobs:
           def paths(root):
               return {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
           left,right=paths(a),paths(b)
-          assert left==right, (sorted(left-right)[:30], sorted(right-left)[:30])
+          # The old artifact incorrectly contained internal engineering tooling.
+          # Allow exactly that intentional removal; any other path drift fails.
+          removed_tools = {p for p in left if p.startswith('tools/')}
+          assert removed_tools, 'Expected baseline internal-tool exposure'
+          assert not any(p.startswith('tools/') for p in right), 'Internal tooling must not ship'
+          assert left - removed_tools == right, (sorted((left-removed_tools)-right)[:30], sorted(right-(left-removed_tools))[:30])
+          print(f'Internal-only tool files excluded: {len(removed_tools)}.')
           core=['index.html','schools/index.html','career-guidance/index.html','auth/login.html','auth/student-guide-signup.html','student/dashboard.html','school/dashboard.html','dashboard/dashboard.html','universities/index.html','courses-after-12th/index.html']
           core += sorted(p for p in left if p.startswith('assets/') and p.endswith(('.js','.css','.svg','.png','.webp','.woff2')))
           for f in core:
               assert f in left, f
               assert hashlib.sha256((a/f).read_bytes()).digest()==hashlib.sha256((b/f).read_bytes()).digest(), f
-          print(f'Exact path parity: {len(left)} files; identical core entry pages and runtime assets: {len(core)}.')
+          print(f'Exact public path parity: {len(right)} files; identical core entry pages and runtime assets: {len(core)}.')
           PY
+      - name: Smoke test built account and library paths without Firebase
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/core-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 8 --retry-connrefused --silent http://127.0.0.1:4173/ > /dev/null
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 node tools/qa/shared-signin.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 node tools/qa/public-account-entry.mjs
+          node tools/qa/university-fee-evidence.mjs

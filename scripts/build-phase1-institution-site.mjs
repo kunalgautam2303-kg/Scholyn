@@ -61,7 +61,7 @@ async function prepareOutputDirectory() {
   await fs.rm(OUTPUT_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
 
-  const excludedDirectories = new Set(['.git', '.github', '.seo', '.codex-qa', '_site', 'node_modules', 'scripts', 'tests', 'docs', 'tmp']);
+  const excludedDirectories = new Set(['.git', '.github', '.seo', '.codex-qa', '_site', 'node_modules', 'scripts', 'tools', 'tests', 'docs', 'tmp']);
   const entries = await fs.readdir(ROOT, { withFileTypes: true });
 
   for (const entry of entries) {

@@ -8,6 +8,7 @@ const OUTPUT_DIR = path.resolve(process.env.SCHOLYN_PHASE1_OUTPUT || '_site');
 const errors = [];
 
 for (const relative of [
+  'tools',
   'institutions/universities',
   'institutions/colleges',
   'institutions/standalone-institutions',
