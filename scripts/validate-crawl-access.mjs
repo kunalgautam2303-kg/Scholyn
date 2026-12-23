@@ -86,7 +86,7 @@ if (existsSync(indexPath)) {
   }
 }
 
-const privateDirs = ['auth', 'admin', 'dashboard', 'student', 'school', 'counselor', 'assessment', 'saved', 'university', 'university-connect', 'counselor-academy', 'school-connect', 'experts'];
+const privateDirs = ['auth', 'admin', 'dashboard', 'student', 'school', 'counselor', 'assessment', 'saved', 'university', 'university-connect', 'counselor-academy', 'school-connect'];
 for (const dir of privateDirs) {
   for (const file of htmlFiles(path.join(rootDir, dir))) {
     const html = readFileSync(file, 'utf8');

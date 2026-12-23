@@ -139,9 +139,10 @@ try {
     await page.screenshot({path:`artifacts/student-guide-qa/counsellor-card-${width}.png`,fullPage:false});
     await counselorCard.getByRole('link',{name:'Browse counsellor directory'}).click();
     await page.waitForURL(base+'experts/');
-    await page.getByRole('heading',{name:'No verified counselors are listed yet.'}).waitFor();
-    assert.equal(await page.getByRole('link',{name:'Contact Scholyn about counsellor availability'}).getAttribute('href'),'../about/#contact');
-    assert.equal(await page.locator('.expert-card').count(),0);
+    await page.getByRole('heading',{name:'Kunal Gautam'}).waitFor();
+    assert.equal(await page.getByRole('link',{name:'Contact Scholyn'}).getAttribute('href'),'../about/#contact');
+    assert.equal(await page.locator('.adviser-profile').count(),1);
+    assert.match(await page.getByRole('link',{name:/Connect on WhatsApp/}).getAttribute('href'),/^https:\/\/wa\.me\/\d+\?/);
     assert.equal(await page.getByRole('button',{name:'Book Appointment'}).count(),0);
     await page.getByRole('link',{name:'Return to your signed-in career planner'}).click();
     await page.waitForURL(guide);
@@ -187,6 +188,11 @@ try {
   await page.goto(login);
   await page.waitForURL(guide);
   await page.locator('#streamWorkspace').waitFor({state:'visible'});
+
+  await page.route(base+'data/counselors.json', route => route.fulfill({json:{counselors:[]}}), {times:1});
+  await page.goto(base+'experts/');
+  await page.getByRole('heading',{name:'No verified counselors are listed yet.'}).waitFor();
+  assert.equal(await page.locator('.adviser-profile,.expert-card').count(),0);
 
   // Only the fictional verified profile is shown. Never submit an inquiry.
   await page.route(base+'data/counselors.json', route => route.fulfill({contentType:'application/json',body:JSON.stringify({counselors:[
