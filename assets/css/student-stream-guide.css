@@ -26,13 +26,6 @@
       border-color: #1D4ED8;
       box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
     }
-    .compass-float {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
     .fade-in {
       animation: fadeSlide 0.24s ease-out;
     }
@@ -61,9 +54,8 @@
 .stage-pill[aria-pressed="true"] { background:#10244a;color:#fff;border-color:#10244a; }
 .stage-pill[aria-pressed="true"] .stage-sub { color:#bfdbfe; }
 button[data-scholyn-logout] { min-height:44px; }
-.compass-float { animation-iteration-count:1; }
 @media (prefers-reduced-motion:reduce) {
- .compass-float,.fade-in { animation:none !important; }
+ .fade-in { animation:none !important; }
  .stage-pill,.quiz-option,.faq-content,.faq-chevron { transition:none !important; }
 }
 
@@ -78,3 +70,28 @@ button[data-scholyn-logout] { min-height:44px; }
   #mobile-menu-btn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
   #streamWorkspace button[data-scholyn-logout] { min-width: 44px; white-space: nowrap; }
 }
+
+/* One-to-one guidance occupies the original desktop hero's right column.
+   On smaller screens it stays visible after the stage choices. */
+.stream-counsellor-card {
+  width:100%; min-width:0; padding:clamp(18px,2vw,26px);
+  background:#fff; border:1px solid #d7e3f2; border-radius:24px;
+  box-shadow:0 4px 20px -4px rgba(16,36,74,.06),0 1px 3px rgba(16,36,74,.03);
+  display:flex; flex-direction:column; align-items:flex-start; gap:12px;
+}
+.stream-counsellor-icon {
+  width:50px; height:50px; border-radius:16px; color:#1d4ed8;
+  background:#e6efff; display:grid; place-items:center;
+}
+.stream-counsellor-card .stream-counsellor-eyebrow { font-size:11px; font-weight:700; letter-spacing:.08em; color:#1d4ed8; margin:0; }
+.stream-counsellor-card h2 { font-size:clamp(20px,2.05vw,26px); line-height:1.18; font-weight:700; letter-spacing:-.02em; margin:0; color:#10244a; }
+.stream-counsellor-card p { font-size:14px; line-height:1.55; margin:0; color:#475e82; }
+.stream-counsellor-primary {
+  width:100%; min-height:44px; display:flex; align-items:center; justify-content:center;
+  gap:8px; text-align:center; padding:12px 16px; background:#1d4ed8; color:#fff;
+  font-size:14px; font-weight:700; border-radius:12px; text-decoration:none;
+}
+.stream-counsellor-primary:hover { background:#1e40af; }
+.stream-counsellor-secondary { color:#1d4ed8; text-decoration:underline; text-underline-offset:3px; font-size:13px; font-weight:600; min-height:36px; display:inline-flex; align-items:center; }
+.stream-counsellor-card small { font-size:12px; line-height:1.45; color:#475e82; }
+@media (max-width: 1023px) { .stream-counsellor-card { padding:18px; gap:10px; } }
