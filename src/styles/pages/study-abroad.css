@@ -997,3 +997,83 @@ body[data-study-abroad-page="country"] .sa-detail-block,.sa-profile-panel[id] {s
 .sa-profile-fit progress::-webkit-progress-bar {background:#e5efff;border-radius:99px}
 .sa-profile-fit progress::-webkit-progress-value {background:#2154bf;border-radius:99px}
 .sa-profile-fit progress::-moz-progress-bar {background:#2154bf;border-radius:99px}
+
+/* Country profile alignment: one shared grid for hero, metric ribbon and reading area.
+   Scope these rules to the country route; directory cards and other tools are unchanged. */
+body[data-study-abroad-page="country"] {
+  --profile-gap: 20px;
+  --profile-rail: minmax(0, 1fr);
+  --profile-main: minmax(0, 1.5fr);
+}
+body[data-study-abroad-page="country"] .sa-profile-grid,
+body[data-study-abroad-page="country"] .sa-detail-layout {
+  grid-template-columns: var(--profile-main) var(--profile-rail);
+  gap: var(--profile-gap);
+}
+body[data-study-abroad-page="country"] .sa-profile-grid {align-items:stretch}
+.sa-profile-main {
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  padding:20px;border:1px solid #d7e3f2;border-radius:18px;
+  background:rgba(255,255,255,.9);
+}
+.sa-profile-title h1 {font-size:clamp(30px,3.6vw,48px);overflow-wrap:normal}
+.sa-profile-title h1 em {color:#2154bf;font-style:italic}
+.sa-profile-lead {margin:0 0 14px;line-height:1.58}
+.sa-profile-pills {margin-bottom:12px}
+.sa-profile-buttons {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.sa-profile-small {grid-template-columns:repeat(2,minmax(0,1fr))}
+.sa-profile-buttons .sa-button,.sa-profile-buttons .sa-ghost {width:100%;padding:8px 10px;text-align:center;min-height:44px;line-height:1.3}
+#countrySummaryStatus:empty {display:none}
+#countrySummaryStatus:not(:empty) {margin:6px 0 0}
+.sa-profile-fit {display:flex;flex-direction:column;padding:20px;justify-content:space-between}
+.sa-profile-fit-list {gap:6px}
+.sa-profile-fit-list label {padding:7px 10px;min-height:44px;align-items:flex-start;line-height:1.4;font-size:13px}
+.sa-profile-fit-list label span {min-width:0;overflow-wrap:break-word}
+.sa-profile-fit #countryFitNote {margin:0;line-height:1.4}
+.sa-profile-fit-head p {margin:0;line-height:1.45}
+.sa-profile-stat-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--profile-gap,20px);margin-top:var(--profile-gap,20px);align-items:stretch}
+.sa-profile-stat {padding:14px;gap:6px;box-shadow:0 3px 12px #10244a06;border-radius:14px}
+.sa-profile-stat>span {font-size:11px}
+.sa-profile-stat>strong {font-size:18px}
+.sa-profile-stat .sa-profile-budget small {display:block;line-height:1.45;margin-top:3px}
+.sa-profile-stat .sa-profile-budget strong small {display:inline}
+.sa-profile-stat .sa-profile-budget-split {gap:3px 10px}
+body[data-study-abroad-page="country"] .sa-profile-tabs {gap:8px;padding:10px 0}
+body[data-study-abroad-page="country"] .sa-profile-tabs a {flex:1 0 auto;text-align:center;min-height:44px;display:grid;place-items:center}
+body[data-study-abroad-page="country"] .sa-section {padding:16px 0 40px}
+body[data-study-abroad-page="country"] .sa-detail-main,
+body[data-study-abroad-page="country"] .sa-detail-aside {padding:0;background:transparent;border:0;box-shadow:none;min-width:0;gap:var(--profile-gap)}
+body[data-study-abroad-page="country"] .sa-profile-panel {gap:var(--profile-gap)}
+body[data-study-abroad-page="country"] .sa-detail-block,
+.sa-profile-side-card {padding:20px;border-radius:16px;border:1px solid #d7e3f2;background:#fff;box-shadow:0 3px 12px #10244a06;min-width:0}
+body[data-study-abroad-page="country"] .sa-detail-block h2,
+.sa-profile-side-card h2 {margin:0 0 12px;font-size:21px;line-height:1.3}
+body[data-study-abroad-page="country"] .sa-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-study-abroad-page="country"] .sa-facts div {padding:12px;min-width:0;overflow-wrap:break-word}
+body[data-study-abroad-page="country"] .sa-detail-grid,
+body[data-study-abroad-page="country"] .sa-columns {align-items:stretch;gap:12px}
+body[data-study-abroad-page="country"] .sa-detail-aside {display:grid;align-content:start}
+.sa-profile-side-card .sa-alert {margin:10px 0;line-height:1.5}
+.sa-profile-side-actions {display:grid;gap:10px}
+.sa-profile-side-actions .sa-button,.sa-profile-side-actions .sa-ghost {width:100%}
+.sa-profile-source-details summary {cursor:pointer;font-size:14px;font-weight:700;color:#184398;padding:8px 0}
+.sa-profile-source-details .sa-source-list {margin:0;gap:6px}
+.sa-profile-source-details .sa-source-list a {padding:10px;overflow-wrap:anywhere}
+@media(max-width:980px) {
+  body[data-study-abroad-page="country"] .sa-profile-grid,
+  body[data-study-abroad-page="country"] .sa-detail-layout {grid-template-columns:minmax(0,1fr)}
+  .sa-profile-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sa-profile-main,.sa-profile-fit {padding:18px}
+}
+@media(max-width:680px) {
+  body[data-study-abroad-page="country"] {--profile-gap:12px}
+  .sa-profile-main,.sa-profile-fit,.sa-profile-stat {padding:12px}
+  .sa-profile-title h1 {font-size:clamp(26px,6vw,34px)}
+  .sa-profile-buttons {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sa-profile-buttons:not(.sa-profile-small)>:last-child {grid-column:1/-1}
+  .sa-profile-stat>strong {font-size:15px}
+  .sa-profile-stat .sa-profile-budget>strong {font-size:20px}
+  body[data-study-abroad-page="country"] .sa-profile-tabs a {flex:none}
+  body[data-study-abroad-page="country"] .sa-detail-block,.sa-profile-side-card {padding:14px}
+  body[data-study-abroad-page="country"] .sa-facts {grid-template-columns:minmax(0,1fr)}
+}
