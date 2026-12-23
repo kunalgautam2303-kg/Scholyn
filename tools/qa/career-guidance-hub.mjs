@@ -5,7 +5,7 @@ import {chromium} from "playwright";
 const root = "http://127.0.0.1:4173/Scholyn/";
 const hub = root + "career-guidance/";
 const privateGuide = root + "careers/stream-guide.html";
-const browser = await chromium.launch();
+const browser = await chromium.launch({headless:true,args:["--no-sandbox"],...(process.env.SCHOLYN_CHROMIUM?{executablePath:process.env.SCHOLYN_CHROMIUM}:{})});
 await mkdir("artifacts/guidance-hub-qa", {recursive:true});
 try {
   for (const width of [320,375,768,1024,1440]) {
@@ -23,6 +23,9 @@ try {
     assert.equal(await page.locator('[data-stage="graduate"]').getAttribute("aria-pressed"),"true");
     assert.equal(await page.evaluate(()=>window.SCHOLYN_PAGES_PREVIEW),undefined,"Public hub must not initialize account scripts");
     assert.equal(await page.getByRole("link",{name:/open the Class 10 guide/i}).getAttribute("href"),"../careers/stream-guide.html");
+    const counsellorLink=page.getByRole("link",{name:/Connect with a certified counsellor/i});
+    assert.equal(await counsellorLink.getAttribute("href"),"../experts/");
+    assert.ok(await counsellorLink.isVisible());
     for (const [stage,re] of [
       ["college",/internship or first job/i],["senior",/engineering & technology/i],["secondary",/vocational \/ skill-based/i]
     ]) {
@@ -82,6 +85,11 @@ try {
   }
   const liveLinkTest = await browser.newPage();
   await liveLinkTest.route("**/*", route=>route.request().url().startsWith(root) ? route.continue() : route.abort());
+  await liveLinkTest.goto(hub);
+  await liveLinkTest.getByRole("link",{name:/connect with a certified counsellor/i}).click();
+  await liveLinkTest.waitForURL(root+"experts/");
+  await liveLinkTest.getByRole("heading",{name:"No verified counselors are listed yet."}).waitFor();
+  assert.equal(await liveLinkTest.locator(".expert-card").count(),0);
   await liveLinkTest.goto(hub);
   await liveLinkTest.getByRole("link",{name:/open the Class 10 guide/i}).click();
   await liveLinkTest.waitForURL(url=>url.pathname.endsWith("/auth/student-guide-login.html"));

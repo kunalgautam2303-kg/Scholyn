@@ -24,8 +24,10 @@ async function initializeCounselorDirectory() {
             document.getElementById("counselorGrid").innerHTML = `
                 <div class="experts-empty">
                     <h2>No verified counselors are listed yet.</h2>
-                    <p>While you wait, explore subjects, compare courses or take a career assessment.</p>
-                    <a href="../career-guidance/">Explore career guidance →</a>
+                    <p>Scholyn has not published any verified counsellor profiles yet. We cannot confirm or book a session until a profile is available.</p>
+                    <p><a href="../about/#contact">Contact Scholyn about counsellor availability →</a></p>
+                    <p><a href="../careers/stream-guide.html">Return to your signed-in career planner →</a></p>
+                    <a href="../career-guidance/">Explore public career guidance →</a>
                 </div>`;
             return;
         }
