@@ -11,7 +11,8 @@ on:
       - 'scripts/verify-private-school-demo-output.mjs'
       - 'tests/development-preview.test.mjs'
       - 'study-abroad/**'
-      - 'assets/css/study-abroad-v4*.css'
+      - 'assets/css/study-abroad*.css'
+      - 'assets/images/study-abroad-flags/**'
       - 'assets/js/study-abroad-*.js'
       - 'tests/study-abroad-*.test.mjs'
       - 'tools/data/study-abroad/**'
@@ -33,7 +34,7 @@ jobs:
       - name: Test preview URL rewriting
         run: node --test tests/development-preview.test.mjs
       - name: Validate Study Abroad catalogue and approved landing page
-        run: node --test tests/study-abroad-library.test.mjs tests/study-abroad-decision-system.test.mjs tests/study-abroad-planning.test.mjs tests/study-abroad-country-evidence.test.mjs
+        run: node --test tests/study-abroad-library.test.mjs tests/study-abroad-decision-system.test.mjs tests/study-abroad-planning.test.mjs tests/study-abroad-country-evidence.test.mjs tests/study-abroad-fusion.test.mjs
       - name: Generate public institution pages (no deployment)
         run: npm run phase1:build && npm run phase1:polish
       - name: Build isolated website from exact development commit

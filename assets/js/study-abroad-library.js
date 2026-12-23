@@ -129,6 +129,109 @@ function renderCountries(root) {
   initializeCountryFilters();
 }
 
+function countryFlagUrl(country) {
+  const code=String(country.flagCode || "").toLowerCase();
+  return /^[a-z]{2}$/.test(code) ? "/assets/images/study-abroad-flags/"+code+".svg" : "";
+}
+
+function countryHubUrl(country,view,focus="") {
+  const params=new URLSearchParams({view,country:country.id});
+  if(focus) params.set("focus",focus);
+  return "/study-abroad/?"+params.toString();
+}
+
+function budgetLakhs(n) {
+  return "₹"+(Number(n)/100000).toLocaleString("en-IN",{maximumFractionDigits:1})+"L";
+}
+
+function countryProfileBudget(country) {
+  const {annualTuitionInr:tuition,monthlyLivingInr:living}=country.planningDefaults;
+  const total=tuition+12*living;
+  const pct=Math.round(100*tuition/Math.max(1,total));
+  return `<div class="sa-profile-budget"><strong>${budgetLakhs(total)} <small>/ year</small></strong>
+    <div class="sa-profile-budget-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+    <div class="sa-profile-budget-split"><span>Tuition: <b>${budgetLakhs(tuition)}</b></span><span>Living: <b>${budgetLakhs(12*living)}</b></span></div>
+    <small>Editable planning example; excludes visa, insurance, travel and reserve.</small></div>`;
+}
+
+function countryProfileHero(country) {
+  const flag=countryFlagUrl(country);
+  const major=country.intakes.filter(i=>i.status==="major").map(i=>i.name+" ("+i.typicalMonths+")").join("; ");
+  return `<section class="sa-profile-hero">
+    <img class="sa-profile-watermark" src="${escapeAttribute(flag)}" alt="" aria-hidden="true" width="420" height="280">
+    <div class="sa-shell sa-profile-shell">
+      <nav class="sa-profile-breadcrumb" aria-label="Breadcrumb"><a href="/study-abroad/">Study Abroad</a><span aria-hidden="true">/</span><a href="/study-abroad/countries/">Countries</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(country.name)}</span></nav>
+      <div class="sa-profile-grid">
+        <div class="sa-profile-main">
+          <div class="sa-profile-pills"><span>${escapeHTML(country.flagCode)} destination profile · ${escapeHTML(country.currency)}</span><span class="sa-profile-source-pill">Official-source links</span></div>
+          <div class="sa-profile-title"><img src="${escapeAttribute(flag)}" width="64" height="43" alt=""><h1>Study in ${escapeHTML(country.name)}</h1></div>
+          <p class="sa-profile-lead">${escapeHTML(country.overview)}</p>
+          <div class="sa-profile-buttons">
+            <a class="sa-button" href="${escapeAttribute(countryHubUrl(country,"cost"))}">Calculate full ₹ cost →</a>
+            <a class="sa-ghost" href="#country-universities">Browse ${countryUniversities(country).length} universities</a>
+            <button class="sa-ghost" id="copyCountrySummary" type="button">Copy parent summary</button>
+          </div>
+          <p id="countrySummaryStatus" class="sa-note" role="status"></p>
+          <textarea id="countrySummaryFallback" rows="5" readonly hidden aria-label="Parent summary to copy"></textarea>
+          <div class="sa-profile-buttons sa-profile-small">
+            <a class="sa-ghost" href="${escapeAttribute(countryHubUrl(country,"overview","save"))}">♡ Shortlist in planner</a>
+            <a class="sa-ghost" href="${escapeAttribute(countryHubUrl(country,"overview","compare"))}">⇄ Compare in planner</a>
+          </div>
+          <div class="sa-profile-stat-grid">
+            <article class="sa-profile-stat"><span>Example annual budget</span>${countryProfileBudget(country)}</article>
+            <article class="sa-profile-stat"><span>Major intake</span><strong>${escapeHTML(major || "Check programme dates")}</strong><small>Dates vary by programme.</small></article>
+            <article class="sa-profile-stat"><span>Listed routes</span><strong>${countryUniversities(country).length} universities</strong><small>Official admissions links</small></article>
+            <article class="sa-profile-stat"><span>Visa &amp; work</span><strong>${escapeHTML(country.visa.name)}</strong><small>Read the official rules below.</small></article>
+          </div>
+        </div>
+        <aside class="sa-profile-fit">
+          <div class="sa-profile-fit-head"><div><h2>Is ${escapeHTML(country.shortName || country.name)} right for you?</h2><p>Tap the signals that match your goals.</p></div><output id="countryFitCount" aria-live="polite">0 / ${country.rightForYou.length}</output></div>
+          <progress id="countryFitProgress" value="0" max="${country.rightForYou.length}" aria-label="Selected fit signals"></progress>
+          <div class="sa-profile-fit-list">${country.rightForYou.map((signal,i)=>`<label><input type="checkbox" data-country-fit="${i}"><span>${escapeHTML(signal)}</span></label>`).join("")}</div>
+          <p class="sa-note" id="countryFitNote">Reflection only, not an admission or visa prediction.</p>
+        </aside>
+      </div>
+    </div>
+  </section>`;
+}
+
+function initializeCountryProfile(root,country) {
+  const choices=[...root.querySelectorAll("[data-country-fit]")];
+  const update=()=>{
+    const count=choices.filter(c=>c.checked).length;
+    root.querySelector("#countryFitCount").textContent=count+" / "+choices.length;
+    root.querySelector("#countryFitProgress").value=count;
+  };
+  choices.forEach(choice=>choice.addEventListener("change",update));
+  const status=root.querySelector("#countrySummaryStatus");
+  root.querySelector("#copyCountrySummary").addEventListener("click",async()=>{
+    const {annualTuitionInr,monthlyLivingInr}=country.planningDefaults;
+    const text=[country.name+" — Scholyn Study Abroad","Annual example tuition + living: "+budgetLakhs(annualTuitionInr+12*monthlyLivingInr)+" (not fee quote).","Typical intakes: "+country.intakes.map(i=>i.name+" ("+i.typicalMonths+")").join("; "),"Visa/work rules: check official sources on country profile.", "Guide: "+location.origin+location.pathname].join("\n");
+    try { await navigator.clipboard.writeText(text);status.textContent="Parent summary copied."; }
+    catch { const field=root.querySelector("#countrySummaryFallback");field.hidden=false;field.value=text;field.focus();field.select();status.textContent="Select and copy the summary below."; }
+  });
+  // Keep real anchor links (including old city and visa bookmarks) working across panels.
+  const panels=[...root.querySelectorAll("[data-profile-panel]")];
+  const tabs=[...root.querySelectorAll(".sa-profile-tabs a")];
+  const selectPanel=(scroll=false)=>{
+    const target=document.getElementById(location.hash.slice(1));
+    const selected=target?.closest("[data-profile-panel]") || panels[0];
+    panels.forEach(panel=>panel.hidden=panel!==selected);
+    tabs.forEach(tab=>{
+      const linked=document.getElementById(tab.hash.slice(1));
+      if(linked?.closest("[data-profile-panel]")===selected) tab.setAttribute("aria-current","location");
+      else tab.removeAttribute("aria-current");
+    });
+    if(scroll && target) requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"instant"}));
+  };
+  selectPanel(Boolean(location.hash));
+  window.addEventListener("hashchange",()=>selectPanel(true));
+  root.addEventListener("click",event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(link && link.hash===location.hash) selectPanel(true);
+  });
+}
+
 function renderCountry(root) {
   const country = countryById(document.body.dataset.countryId || slugFromPath());
   if (!country) {
@@ -137,17 +240,14 @@ function renderCountry(root) {
   }
 
   root.innerHTML = `
-    ${hero({
-      kicker: `${country.flagCode} destination profile`,
-      title: `Study in ${escapeHTML(country.name)}`,
-      lead: country.overview,
-      panelTitle: "Best-fit signals",
-      panelItems: country.rightForYou
-    })}
-    ${countryQuickLinks(country)}
+    ${countryProfileHero(country)}
+    <nav class="sa-shell sa-profile-tabs" aria-label="Country profile sections">
+      <a href="#country-basics">Overview &amp; fit</a><a href="#country-universities">Universities (${countryUniversities(country).length})</a><a href="#country-budget">Cost &amp; funding</a><a href="#visa-work-cost">Visa &amp; work rules</a><a href="#country-roadmap">Roadmap &amp; documents</a><a href="#country-faq">Student FAQs (${country.studentFaqs.length})</a>
+    </nav>
     <section class="sa-section">
       <div class="sa-shell sa-detail-layout">
         <article class="sa-detail-main">
+          <div class="sa-profile-panel" data-profile-panel="overview">
           <section class="sa-detail-block" id="country-basics">
             <h2>Country overview</h2>
             <dl class="sa-facts">
@@ -187,6 +287,25 @@ function renderCountry(root) {
               </article>
             `).join("")}</div>
           </section>
+          </div>
+          <div class="sa-profile-panel" data-profile-panel="universities">
+          <section class="sa-detail-block" id="country-universities">
+            <div class="sa-section-head sa-section-head-compact"><div><span class="sa-kicker">Official university routes</span><h2>Universities in ${escapeHTML(country.name)}</h2><p>${countryUniversities(country).length} listed institutions. This is not a ranking or a guarantee of admission.</p></div>
+              <a class="sa-button" href="${escapeAttribute(countryHubUrl(country,"universities"))}">Browse &amp; compare universities</a></div>
+            <div class="sa-profile-universities">${countryUniversities(country).map(u=>`<article><div><h3>${escapeHTML(u.officialName)}</h3><p>${escapeHTML(u.city)} · ${escapeHTML(u.type)}</p></div><a class="sa-ghost" href="${escapeAttribute(u.internationalAdmissionsUrl)}" target="_blank" rel="noopener noreferrer">Official admissions ↗</a></article>`).join("")}</div>
+          </section>
+          </div>
+          <div class="sa-profile-panel" data-profile-panel="budget">
+          <section class="sa-detail-block" id="country-budget">
+            <h2>Cost &amp; funding</h2>
+            <p>Use the calculator for tuition, living, visa, travel, inflation and reserve. It also includes Indian remittance and TCS planning. All defaults are examples; confirm with the university and bank.</p>
+            ${countryProfileBudget(country)}
+            <a class="sa-button sa-profile-cta" href="${escapeAttribute(countryHubUrl(country,"cost"))}">Calculate full ₹ cost →</a>
+          </section>
+          ${courseFeeCountrySection(country)}
+          ${detailCardSection("Budget, scholarships and affordability", country.budgetGuidance)}
+          </div>
+          <div class="sa-profile-panel" data-profile-panel="visa">
           <section class="sa-detail-block" id="visa-work-cost">
             <h2>Visa, work and cost boundaries</h2>
             <div class="sa-columns">
@@ -195,28 +314,30 @@ function renderCountry(root) {
             </div>
           </section>
           ${visaDecisionDetailSection(country)}
-          ${courseFeeCountrySection(country)}
+          ${detailCardSection("Visa and status checkpoints", country.visaStatusGuidance)}
+          ${detailCardSection("Work, internships and career planning", country.workCareerGuidance)}
+          </div>
+          <div class="sa-profile-panel" data-profile-panel="roadmap" id="country-roadmap">
           ${detailListSection("Student questions answered on this page", country.studentQueryMap)}
           ${detailCardSection("Study routes by student stage", country.studyLevelGuidance)}
           ${detailCardSection("Application plan", country.applicationPlan)}
           ${detailCardSection("Document checklist by stage", country.documentGuidance)}
-          ${detailCardSection("Budget, scholarships and affordability", country.budgetGuidance)}
-          ${detailCardSection("Visa and status checkpoints", country.visaStatusGuidance)}
-          ${detailCardSection("Work, internships and career planning", country.workCareerGuidance)}
           ${detailListSection("Common mistakes to avoid", country.commonMistakes)}
-          ${faqSection("Student FAQs", country.studentFaqs)}
+          </div>
+          <div class="sa-profile-panel" data-profile-panel="faq" id="country-faq">${faqSection("Student FAQs", country.studentFaqs)}</div>
         </article>
         <aside class="sa-detail-aside">
-          <h2>Official sources</h2>
+          <span class="sa-kicker">Source boundary</span><h2>Official sources</h2>
           ${sourceLinks(country.sourceIds)}
           <div class="sa-alert">Use these official sources for visa, financial proof, work rights and current application rules. Scholyn does not substitute third-party blog claims for government or university records.</div>
           <a class="sa-button" href="#popular-cities">Popular Cities</a>
           <a class="sa-button" href="/study-abroad/country-comparison/">Compare Countries</a>
-          <a class="sa-ghost" href="/study-abroad/cost-calculator/">Estimate Cost</a>
+          <a class="sa-ghost" href="${escapeAttribute(countryHubUrl(country,"cost"))}">Estimate cost</a>
         </aside>
       </div>
     </section>
   `;
+  initializeCountryProfile(root,country);
 }
 
 function renderUniversities(root) {
@@ -598,9 +719,11 @@ function sectionCard(section) {
 
 function countryCard(country) {
   return `
-    <article class="sa-card" data-search="${escapeAttribute(searchText([country.name, country.shortName, country.majorStudentCities, country.popularFields]))}">
-      <div class="sa-tags"><span class="sa-tag sa-blue">${escapeHTML(country.flagCode)}</span><span class="sa-tag">${escapeHTML(country.currency)}</span></div>
-      <h3>${escapeHTML(country.name)}</h3>
+    <article class="sa-card sa-country-directory-card" data-search="${escapeAttribute(searchText([country.name, country.shortName, country.majorStudentCities, country.popularFields]))}">
+      <img class="sa-country-directory-watermark" src="${escapeAttribute(countryFlagUrl(country))}" alt="" aria-hidden="true">
+      <div class="sa-tags"><span class="sa-tag sa-blue">${escapeHTML(country.flagCode)} · ${escapeHTML(country.currency)} · ${countryUniversities(country).length} universities</span></div>
+      <div class="sa-country-directory-title"><img src="${escapeAttribute(countryFlagUrl(country))}" alt="" width="44" height="29"><h3>${escapeHTML(country.name)}</h3></div>
+      ${countryProfileBudget(country)}
       <p>${escapeHTML(country.overview)}</p>
       <div class="sa-tags">${country.popularFields.slice(0, 4).map(field => `<span class="sa-tag sa-amber">${escapeHTML(field)}</span>`).join("")}</div>
       <div class="sa-card-actions">
@@ -609,20 +732,6 @@ function countryCard(country) {
         <a class="sa-ghost" href="/study-abroad/country-comparison/">Compare</a>
       </div>
     </article>
-  `;
-}
-
-function countryQuickLinks(country) {
-  const cityCount = country.majorStudentCities.length;
-  const universityCount = countryUniversities(country).length;
-  return `
-    <section class="sa-country-links" aria-label="${escapeAttribute(country.name)} study shortcuts">
-      <div class="sa-shell sa-country-link-grid">
-        <a href="#popular-cities"><strong>Popular cities in ${escapeHTML(country.name)}</strong><span>${escapeHTML(cityCount)} city options with weather, cost and campus-fit notes</span></a>
-        <a href="${escapeAttribute(universitySearchUrl(country.id))}"><strong>Official university routes</strong><span>${escapeHTML(universityCount)} routes in this country directory</span></a>
-        <a href="#visa-work-cost"><strong>Visa, work and cost</strong><span>Review official-source boundaries before shortlisting cities</span></a>
-      </div>
-    </section>
   `;
 }
 
