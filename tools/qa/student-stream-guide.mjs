@@ -148,10 +148,13 @@ try {
     assert.equal(await page.evaluate(() => JSON.stringify({...localStorage,...sessionStorage}).includes('6000000000')),false);
     await page.locator('#streamWorkspace').waitFor({state:'visible'});
     assert.equal(await page.locator('button[data-stage="secondary"]').getAttribute('aria-pressed'),'true');
-    const counselorCard=page.getByRole('complementary',{name:'Connect with a certified counsellor'});
+    const counselorCard=page.getByRole('complementary',{name:'Connect with our Certified Career Counsellor'});
     await counselorCard.waitFor({state:'visible'});
-    assert.equal(await counselorCard.getByRole('link',{name:'Connect with a counsellor'}).getAttribute('href'),'../experts/');
-    assert.equal(await counselorCard.getByRole('link',{name:'Ask Scholyn about availability'}).getAttribute('href'),'../about/#contact');
+    assert.equal(await counselorCard.getByRole('link',{name:'Browse counsellor directory'}).getAttribute('href'),'../experts/');
+    assert.equal(await counselorCard.getByRole('link',{name:'Contact Scholyn'}).getAttribute('href'),'../about/#contact');
+    assert.ok(await counselorCard.getByText('Kunal Gautam',{exact:true}).isVisible());
+    assert.ok(await counselorCard.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
+    assert.equal(new URL(await counselorCard.getByRole('link',{name:'Connect on WhatsApp'}).getAttribute('href')).pathname,'/918791062303');
     const placement=await page.evaluate(()=>{
       const c=document.querySelector('#stream-counsellor-card').getBoundingClientRect();
       const h=document.querySelector('main h1').getBoundingClientRect();
@@ -163,7 +166,7 @@ try {
     else assert.ok(placement.top>=placement.tabsBottom-2,'Card must be below stage controls on mobile');
     assert.equal(await page.locator('#compass-needle').count(),0);
     await page.screenshot({path:`artifacts/student-guide-qa/counsellor-card-${width}.png`,fullPage:false});
-    await counselorCard.getByRole('link',{name:'Connect with a counsellor'}).click();
+    await counselorCard.getByRole('link',{name:'Browse counsellor directory'}).click();
     await page.waitForURL(base+'experts/');
     await page.getByRole('heading',{name:'No verified counselors are listed yet.'}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Contact Scholyn about counsellor availability'}).getAttribute('href'),'../about/#contact');
