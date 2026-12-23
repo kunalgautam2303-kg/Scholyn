@@ -308,7 +308,7 @@
       const {hasRoute,routeGuide}=await import("./exam-guide.js");
       if(hasRoute(row))return routeGuide(row);
     }
-    const response = await fetch("../"+folder+"/"+row.id+"/");
+    const response = await fetch("../"+folder+"/"+(row.guideId || row.id)+"/");
     if (!response.ok) throw Error();
     const doc = new DOMParser().parseFromString(await response.text(),"text/html");
     const main=doc.querySelector("main");
@@ -358,6 +358,21 @@
     guide.hidden=false;
     guide.append(link("← Back to "+spec.label,"?"+state(),"dir-back"),el("h1",row.title),saveControl(row));
     document.title=row.title+" | Scholyn";
+    if (type==="Course" && row.aliases?.length) {
+      const aliases=[row.id,...row.aliases];
+      const examples=(window.scholynDirectoryData?.courseGuideExamples(row.id)||[])
+        .filter(example=>aliases.includes(example.id));
+      if(examples.length>1){
+        const programmeNav=el("nav","","dir-back");
+        programmeNav.setAttribute("aria-label","Reviewed programme examples");
+        programmeNav.append(el("p","Related reviewed programme examples:"));
+        for(const example of examples){
+          if(example.id===(row.guideId||row.id)) programmeNav.append(el("span",example.label+" · Current guide"));
+          else programmeNav.append(link(example.label,"?"+new URLSearchParams({...Object.fromEntries(state()),read:"courses/"+example.id+"/"}),"dir-back"));
+        }
+        guide.append(programmeNav);
+      }
+    }
     const pending=el("p","Loading guide…");
     pending.setAttribute("role","status");
     guide.append(pending);
@@ -410,7 +425,13 @@
     }
     if (readPath) {
       const row = rows.find(r=>[r.id,...(r.aliases || [])].some(id=>readPath===folder+"/"+id+"/"));
-      if (row) return await openGuide(row);
+      if (row) {
+        const guideId=readPath.split("/")[1];
+        const alias=(type==="Course" && guideId!==row.id)?window.scholynDirectoryData?.courseGuideExamples?.(row.id)?.find(example=>example.id===guideId):null;
+        // Resolve an alternate guide to its original evidence rather than
+        // silently displaying the canonical directory card's different guide.
+        return await openGuide(alias?{...row,guideId,title:row.title+" · "+alias.label}:row);
+      }
       $("dir-alert").textContent = "This guide is unavailable in this section.";
     }
     if (type==="Course") $("dir-note").textContent = "Programme listings identify subjects found in institution records. Availability varies by campus and admission year.";

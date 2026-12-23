@@ -186,6 +186,8 @@ function requiredSubjectState(exam, subject) {
 }
 
 function levelGroup(exam) {
+  // The Foundation examination is taken after Class 12 appearance, despite earlier registration.
+  if (exam.id === 'ca-foundation') return 'after-class-12';
   const value = `${exam.level || ''} ${exam.examType || ''}`.toLowerCase();
   if (/class 10|matric|secondary|iti|diploma/.test(value)) return 'after-class-10';
   if (/class 12|higher secondary|undergraduate|\bug\b/.test(value)) return 'after-class-12';

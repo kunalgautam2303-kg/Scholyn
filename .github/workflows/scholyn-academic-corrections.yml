@@ -1,0 +1,37 @@
+name: Scholyn verified academic corrections
+on:
+  pull_request:
+    branches: [main, development]
+    paths:
+      - 'scripts/reviewed-exam-corrections.mjs'
+      - 'scripts/build-phase1-exam-v2.mjs'
+      - 'assets/js/exam-guide.js'
+      - 'assets/js/directory*.js'
+      - 'assets/js/discover.js'
+      - 'tests/reviewed-academic-corrections.test.mjs'
+      - 'tools/qa/academic-corrections.mjs'
+      - 'tools/data/build-exam-decision-dossiers.mjs'
+      - '.github/workflows/scholyn-academic-corrections.yml'
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci && npm run repo:r9 && npm run production:build
+      - name: Verify generated exam facts and all original course guide routes
+        run: node --test tests/reviewed-academic-corrections.test.mjs tests/public-cross-library-search.test.mjs tests/guidance-pilot.test.mjs
+      - name: Check public exam and course reader entry points at five widths
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4175 --bind 127.0.0.1 --directory _site > /tmp/academic-browser.log 2>&1 &
+          n=0; until curl -fsS http://127.0.0.1:4175/ > /dev/null; do n=$((n+1)); test "$n" -lt 15; sleep 1; done
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4175 node tools/qa/academic-corrections.mjs
