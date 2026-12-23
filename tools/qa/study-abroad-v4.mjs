@@ -38,14 +38,14 @@ try {
     assert.equal(new Set(ids).size,12);
     for (const id of ids) {
       const card=page.locator(`[data-destination="${id}"]`);
-      assert.match(await card.locator('.destination-budget').innerText(),/Example annual budget[\s\S]*Tuition \/ year[\s\S]*Living \/ year[\s\S]*Published budget context/);
+      assert.match(await card.locator('.destination-budget').innerText(),/Example annual budget[\s\S]*Tuition[\s\S]*Living[\s\S]*Excludes visa/i);
       assert.equal(await card.locator('.destination-guide').getAttribute('href'),`./countries/${id}/`);
       const guide=await page.request.get(origin+root+'/study-abroad/countries/'+id+'/');
       assert.equal(guide.status(),200);
       const summary=card.locator('summary');
       await summary.focus(); await page.keyboard.press('Enter');
       assert(await card.locator('details').evaluate(d=>d.open));
-      assert.match(await card.locator('.destination-evidence-body').innerText(),/Sources reviewed 2026-12-23/);
+      assert.match(await card.locator('.destination-evidence-body').innerText(),/Published cost context[\s\S]*Sources reviewed 2026-12-23/);
       assert(await card.locator('.destination-evidence-body a[href^="https://"]').count()>=4);
       await page.keyboard.press('Enter');
       assert.equal(await card.locator('details').evaluate(d=>d.open),false);
