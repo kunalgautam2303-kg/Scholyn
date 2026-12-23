@@ -394,23 +394,22 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
             </div>
           </section>
 
-          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8" aria-labelledby="destinations-title">
+          <section class="destination-section" aria-labelledby="destinations-title">
             <div class="destination-heading">
               <div>
                 <span class="destination-eyebrow">12 STUDY DESTINATIONS</span>
                 <h2 id="destinations-title" class="text-2xl font-bold text-[#10244a]">Compare Study Destinations</h2>
                 <p>Compare the same essentials for every country. Shortlist favourites or compare up to three side by side.</p>
               </div>
-              <button id="toggleCountriesBtn" type="button" aria-expanded="${state.showAllCountries}" aria-controls="destination-grid">${state.showAllCountries ? "Show first 6" : filteredCountries.length===12 ? "Show all 12 countries" : "Show all "+filteredCountries.length+" matches"}</button>
             </div>
             <div class="destination-toolbar">
-              <div class="destination-tiers" role="group" aria-label="Filter by annual budget">
+              <div class="destination-tiers" role="group" aria-label="Filter by annual budget"><span class="destination-tier-label">Budget tier:</span>
                 ${[["all","All 12"],["low","Under ₹20L"],["mid","₹20L – under ₹35L"],["high","₹35L+"]].map(([id,label])=>`<button type="button" data-destination-tier="${id}" aria-pressed="${tier===id}">${label}</button>`).join("")}
               </div>
-              <label class="destination-search"><span>Search countries or fields</span><input id="destinationSearch" type="search" maxlength="100" value="${esc(query)}" placeholder="Country or field"></label>
-              <span class="destination-result" role="status">${filteredCountries.length} of 12 destinations</span>
+              <div class="destination-toolbar-right"><label class="destination-search"><span class="destination-sr-only">Search countries or fields</span><input id="destinationSearch" type="search" maxlength="100" value="${esc(query)}" placeholder="Filter country or field..."></label><button id="toggleCountriesBtn" type="button" aria-expanded="${state.showAllCountries}" aria-controls="destination-grid">${state.showAllCountries ? "Show 6" : filteredCountries.length===12 ? "Show all 12" : "Show all "+filteredCountries.length+" matches"}</button></div>
+              <span class="destination-result destination-sr-only" role="status">${filteredCountries.length} of 12 destinations</span>
             </div>
-            <p class="destination-disclaimer">Budgets below are editable examples in Indian rupees, not national averages, fee quotes or visa-fund requirements. Official cost and representative calendar sources are linked for every country. Start months and study fields vary by programme. Work rights depend on your visa and qualification; a job or permanent residence is never guaranteed.</p>
+            <p class="destination-disclaimer">Editable rupee planning examples, not national averages, fee quotes or visa-fund requirements. Start months and fields vary by programme; work rights depend on visa rules. Check official sources.</p>
             <div id="destination-grid" class="destination-grid">
               ${countries.map(c => {
                 const saved = isSaved("country", c.id);
@@ -421,6 +420,7 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
                 return `
                   <article class="card destination-card" data-destination="${esc(c.id)}" aria-labelledby="country-${esc(c.id)}">
                     <img class="destination-watermark" src="${flag}" alt="" aria-hidden="true" width="136" height="92" decoding="async">
+                    <div class="destination-body">
                     <div class="destination-topline">
                       <span class="destination-pill">${esc(c.code)} · ${esc(c.currency)} · ${c.universityCount} universities</span>                      <div class="destination-icon-actions">
                         <button type="button" data-save-type="country" data-save-id="${esc(c.id)}" data-save-title="${esc(c.name)}" data-save-detail="${esc(c.currency)}" aria-pressed="${saved}" aria-label="${saved ? "Remove from shortlist" : "Shortlist"} ${esc(c.name)}" title="Shortlist" class="save-btn"><span aria-hidden="true">${saved ? "♥" : "♡"}</span></button>
@@ -429,34 +429,34 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
                     </div>
                     <div class="destination-card-head">
                       <img class="destination-flag" src="${flag}" alt="" width="44" height="29" decoding="async">
-                      <div class="destination-title"><h3 id="country-${esc(c.id)}">${esc(c.name)}</h3><span>Typical start: ${esc(c.deadlines)}</span></div>
+                      <div class="destination-title"><h3 id="country-${esc(c.id)}">${esc(c.name)}</h3><span>Typical start: <strong>${esc(c.deadlines)}</strong></span></div>
                     </div>
                     <div class="destination-budget">
-                      <span class="destination-label">Example annual budget</span>
-                      <strong>${fmtLakhs(annualBaseline(c))}<small> / year</small></strong>
+                      <div class="destination-budget-heading"><span class="destination-label">Example annual budget</span>
+                      <strong>${fmtLakhs(annualBaseline(c)).replace(" L","L")}<small> / yr</small></strong></div>
                       <div class="destination-budget-bar" aria-hidden="true"><span style="width:${tuitionPct}%"></span></div>
                       <dl class="destination-budget-split">
-                        <div><dt>Tuition / year</dt><dd>${fmtLakhs(c.annualTuitionInr)}</dd></div>
-                        <div><dt>Living / year</dt><dd>${fmtLakhs(c.monthlyLivingInr*12)}</dd></div>
+                        <div><dt>Tuition</dt><dd>${fmtLakhs(c.annualTuitionInr).replace(" L","L")}</dd></div>
+                        <div><dt>Living</dt><dd>${fmtLakhs(c.monthlyLivingInr*12).replace(" L","L")}</dd></div>
                       </dl>
                       <small class="destination-exclusion">Excludes visa, insurance, travel &amp; reserve.</small>
-                      ${e ? `<p class="destination-cost-context"><strong>Published budget context</strong> ${esc(e.costSummary)}</p>` : ""}
                     </div>
-                    <div class="destination-subjects"><span class="destination-label">Study fields</span><ul>${c.fields.slice(0,4).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+                    <div class="destination-subjects" aria-label="Popular study fields"><ul>${c.fields.slice(0,3).map(f=>`<li>${esc(f)}</li>`).join("")}${c.fields.length>3?`<li class="destination-field-more" title="${esc(c.fields.slice(3).join(", "))}">+${c.fields.length-3}<span class="destination-sr-only">: ${esc(c.fields.slice(3).join(", "))}</span></li>`:""}</ul></div>
                     <dl class="destination-work">
-                      <div><dt>Work while studying</dt><dd>${esc(c.partTime)}</dd></div>
+                      <div><dt>During study</dt><dd>${esc(c.partTime)}</dd></div>
                       <div><dt>After graduation</dt><dd>${esc(c.psw)}</dd></div>
                     </dl>
-                    ${e ? `<details class="destination-evidence"><summary>Cost guidance &amp; official rules</summary><div class="destination-evidence-body">
-                      <p><strong>Published cost context</strong><br>${esc(e.cost)}</p>
+                    ${e ? `<details class="destination-evidence"><summary>Cost guidance &amp; official rules <span aria-hidden="true">▼</span></summary><div class="destination-evidence-body">
+                      <p><strong>Published cost context</strong><br>${esc(e.costSummary)} ${esc(e.cost)}</p><p><strong>Popular fields:</strong> ${esc(c.fields.join(", "))}</p>
                       <p><strong>During study</strong><br>${esc(e.duringDetail)}</p>
                       <p><strong>After graduation</strong><br>${esc(e.afterDetail)}</p>
                       <p class="destination-reviewed">Sources reviewed ${esc(COUNTRY_EVIDENCE_CHECKED)} · recheck before applying</p>
                       <ul>${e.sources.map(([label,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join("")}<li><a href="${esc(e.calendar)}" target="_blank" rel="noopener noreferrer">Calendar reference ↗</a></li></ul>
                     </div></details>` : ""}
+                    </div>
                     <div class="destination-actions">
                       <button type="button" class="destination-calculate" data-cost-country="${esc(c.id)}" aria-label="Calculate full cost for ${esc(c.name)}">Calculate full cost <span aria-hidden="true">→</span></button>
-                      <a href="${countryLink(c.id)}" class="destination-guide" aria-label="Read official-source country guide for ${esc(c.name)}">Country guide <span aria-hidden="true">→</span></a>
+                      <a href="${countryLink(c.id)}" class="destination-guide" aria-label="Read official-source country guide for ${esc(c.name)}">Guide</a>
                     </div>
                   </article>
                 `;
@@ -1291,7 +1291,7 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
       if(requestedCountry && ["cost","universities","overview"].includes(request.get("view"))){
         const view=request.get("view");
         if(view==="cost" && state.costCountry!==requestedCountry.id) Object.assign(state,{costCountry:requestedCountry.id,costTuition:-1,costLiving:-1,costOneOff:-1});
-        if(view==="universities") Object.assign(state,{uniCountry:requestedCountry.id,uniSearch:"",uniTrack:"all",uniFees:false,uniPublic:false});
+        if(view==="universities") Object.assign(state,{uniCountry:requestedCountry.id,uniSearch:"",uniTrack:"all",uniIntake:"all",uniFees:false,uniPublic:false});
         if(view==="overview") Object.assign(state,{showAllCountries:true,destinationTier:"all",destinationQuery:""});
         state.view=view==="overview"?"home":view; save();
         renderShellUI(); renderCurrentView();

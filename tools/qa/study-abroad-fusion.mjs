@@ -26,6 +26,9 @@ try {
    assert.match(await card.locator('.destination-pill').innerText(),new RegExp(catalogue.universities.filter(u=>u.countryId===c.id).length+' universities'));
    assert(await card.locator('.destination-flag').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
    assert.equal(await card.locator('.destination-watermark').count(),1);
+   assert.equal(await card.locator('.destination-body .destination-actions').count(),0);
+   assert.equal(await card.locator('.destination-budget-heading').count(),1);
+   assert((await card.locator('.destination-subjects li').count())<=4);
    assert(await card.locator('.destination-budget-bar span').evaluate(el=>parseFloat(el.style.width)>=0&&parseFloat(el.style.width)<=100));
   }
   await page.locator('[data-destination]').first().scrollIntoViewIfNeeded();await page.screenshot({path:output+'/'+width+'-cards.png'});
@@ -62,19 +65,23 @@ try {
    assert(near(stats[0].h,stats[1].h)&&near(stats[2].h,stats[3].h),id+' metric heights');
    assert(sections.every(r=>near(r.x,body.x)&&near(r.w,body.w)),id+' section alignment');
    if(width>980){
-    assert(near(main.y,fit.y)&&near(main.bottom,fit.bottom),id+' equal desktop hero panels');
-    assert(near(main.right,body.right)&&near(fit.x,rail.x)&&near(fit.right,rail.right),id+' shared desktop rails');
-    assert(stats.every(r=>near(r.y,stats[0].y)&&near(r.h,stats[0].h)),id+' equal four-card ribbon');
+    assert(near(main.y,fit.y)&&main.right<fit.x,id+' reference hero rails, no overlap');
+    assert(near(ribbon.right,main.right)&&ribbon.y<main.bottom,id+' metrics inside left panel');
+    assert(near(fit.right,rail.right)&&body.right<rail.x,id+' reference content rail');
    }else{
     assert(near(main.w,fit.w)&&near(main.x,fit.x)&&fit.y>=main.bottom,id+' stacked hero');
     assert(near(body.w,rail.w)&&near(body.x,rail.x),id+' stacked body');
-    assert(stats[2].y>=stats[0].bottom,id+' metric rows');
+
    }
+   if(width>=1280||(width>680&&width<=980)){assert(stats.every(r=>near(r.y,stats[0].y)&&near(r.h,stats[0].h)),id+' equal four-card ribbon');}
+   else {assert(stats[2].y>=stats[0].bottom,id+' equal two-by-two metric grid');}
    await check(id+' aligned profile');
    if(id!=='usa'&&id!=='canada'&&width!==1440)continue;
    assert(await page.locator('.sa-profile-title img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
    assert.equal(await page.locator('.sa-profile-universities article').count(),catalogue.universities.filter(u=>u.countryId===id).length);
    assert.equal(await page.locator('[data-country-fit]').count(),c.rightForYou.length);
+   await page.locator('[data-profile-stage=pg]').click();assert(await page.locator('[data-profile-stage-panel=pg]').isVisible());assert(!(await page.locator('[data-profile-stage-panel=ug]').isVisible()));
+   await page.locator('[data-profile-stage=ug]').click();assert(await page.locator('[data-profile-stage-panel=ug]').isVisible());
    await page.locator('[data-country-fit]').first().focus();await page.keyboard.press('Space');
    assert.equal(await page.locator('#countryFitCount').innerText(),'1 / '+c.rightForYou.length);
    await page.locator('#copyCountrySummary').click();
@@ -82,11 +89,30 @@ try {
    await page.locator('.sa-profile-tabs a[href="#country-universities"]').click();
    assert.equal(new URL(page.url()).hash,'#country-universities');
    await page.locator('#country-universities').waitFor(); assert.equal(await page.locator('[data-profile-panel]:visible').count(),1);
+   const profileRows=catalogue.universities.filter(u=>u.countryId===id);
+   await page.locator('#profileUniQuery').fill(profileRows[0].officialName);
+   assert.equal(await page.locator('.sa-profile-universities article:visible').count(),1);
+   await page.locator('#profileUniQuery').fill('no-match-xyz');assert.equal(await page.locator('.sa-profile-universities article:visible').count(),0);
+   await page.locator('#profileUniQuery').fill('');
+   await page.locator('#profileUniType').selectOption(profileRows[0].type);
+   assert.equal(await page.locator('.sa-profile-universities article:visible').count(),profileRows.filter(u=>u.type===profileRows[0].type).length);
+   await page.locator('#profileUniType').selectOption('all');
+   await page.locator('.sa-profile-tabs a[href="#country-budget"]').click();
+   await page.waitForFunction(()=>document.querySelector('#profileAnnual').textContent!=='—');
+   await page.locator('#profileCostTuition').fill('20');await page.locator('#profileCostLiving').fill('10');await page.locator('#profileCostYears').selectOption('2');
+   assert.equal(await page.locator('#profileAnnual').innerText(),'₹30L');assert.equal(await page.locator('#profileFull').innerText(),'₹60L');
+   assert.match(await page.locator('#profileTcs').innerText(),/40,000/);
+   await page.locator('#profileCostLoan').fill('30');assert.match(await page.locator('#profileTcs').innerText(),/^₹?0(?:\.00)?$/);
+   await page.locator('.sa-profile-tabs a[href="#country-roadmap"]').click();
+   await page.locator('[data-profile-doc]').first().check();
+   assert(await page.locator('#profileDocsCount').innerText().then(t=>t.startsWith('1 /')));
    for(const a of await page.locator('.sa-profile-tabs a').all()){
     const hash=await a.getAttribute('href');assert.equal(await page.locator(hash).count(),1);
    }
    await page.locator('.sa-profile-tabs a[href="#country-faq"]').click();
    assert.equal(await page.locator('#country-faq details').count(),c.studentFaqs.length);
+   await page.locator('#profileFaqSearch').fill('unmatchedxyz');assert.equal(await page.locator('#country-faq details:visible').count(),0);
+   await page.locator('#profileFaqSearch').fill('');
    await page.locator('#country-faq summary').first().click();
    assert(await page.locator('#country-faq details').first().evaluate(d=>d.open));
    await check(id+' profile');
@@ -100,6 +126,23 @@ try {
   await page.locator('[data-destination="usa"]').waitFor();
   assert.equal(await page.locator('[data-destination="usa"] [data-save-id]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('[data-destination="usa"] [data-save-id]').evaluate(el=>document.activeElement===el),true);
+  // An explicit country profile link starts a fresh university search for that
+  // country, even if the visitor previously saved an incompatible intake filter.
+  await page.goto(origin+prefix+'/study-abroad/countries/usa/#country-universities');
+  await page.getByRole('link',{name:'Browse & compare universities'}).click();
+  await page.locator('#uIntake').waitFor();
+  await page.locator('#uIntake').selectOption('fall');
+  await page.reload();
+  await page.locator('#uIntake').waitFor();
+  assert.equal(await page.locator('#uIntake').inputValue(),'fall','ordinary reload retains the chosen intake');
+  await page.goto(origin+prefix+'/study-abroad/countries/new-zealand/#country-universities');
+  await page.getByRole('link',{name:'Browse & compare universities'}).click();
+  await page.locator('#uIntake').waitFor();
+  assert.equal(await page.locator('#uCountry').inputValue(),'new-zealand');
+  assert.equal(await page.locator('#uIntake').inputValue(),'all','profile link resets stale intake');
+  const nzCount=catalogue.universities.filter(u=>u.countryId==='new-zealand').length;
+  assert.equal(await page.locator('#uGrid article').count(),nzCount);
+  assert.equal(await page.locator('#uCount').innerText(),nzCount+' universities');
   await check('profile to planner');
   console.log(width+'px: cards, filters, profiles, fit, FAQs, copy and selected-country calculator passed');
   await context.close();
