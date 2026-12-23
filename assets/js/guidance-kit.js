@@ -43,7 +43,6 @@
       const faqList = document.getElementById('faq-list');
       const faqNextStrip = document.getElementById('faq-next-strip');
       const savedCountBadge = document.getElementById('saved-count-badge');
-      const previewDialog = document.getElementById('preview-info');
       const savedDialog = document.getElementById('saved-plan-dialog');
       const savedPlanBody = document.getElementById('saved-plan-body');
       const toastEl = document.getElementById('toast');
@@ -288,7 +287,6 @@
           </div>
           <div class="pt-4 mt-4 border-t border-scholyn-border flex flex-wrap gap-2">
             <a href="${rec.url}" class="px-3.5 py-2.5 rounded-xl bg-scholyn-royal hover:bg-scholyn-royalDark text-white text-xs sm:text-sm font-semibold transition-colors">Explore Pathways ↗</a>
-            <button type="button" id="finder-full-assessment-btn" class="w-full px-3.5 py-2 rounded-xl bg-white border border-scholyn-border hover:border-scholyn-royal text-xs font-semibold text-scholyn-ink transition-colors">Open the full assessment</button>
           </div>
         `;
 
@@ -299,7 +297,6 @@
           const brief = [`Scholyn ${s.shortLabel} Family Brief`, `Plan A: ${rec.title}`, `Plan B: ${rec.planB}`, `Why it fits: ${rec.reasoning}`, `Next 30-Day Action: ${rec.next30}`, `Parent Note: ${rec.parentScript}`].join('\n');
           copyText(brief, 'Family Brief copied');
         });
-        document.getElementById('finder-full-assessment-btn').addEventListener('click', () => previewDialog.showModal());
       }
 
       /* =========================================================
@@ -527,7 +524,6 @@
             ${ns.links.map(l => l.isModal ? `<button type="button" class="strip-modal-btn hover:underline">${l.label}</button>` : `<a href="${l.url}" class="hover:underline">${l.label}</a>`).join('')}
           </div>
         `;
-        faqNextStrip.querySelectorAll('.strip-modal-btn').forEach(btn => btn.addEventListener('click', () => previewDialog.showModal()));
       }
 
       function renderSavedDialog() {
@@ -586,9 +582,6 @@
       });
 
       faqSearch.addEventListener('input', (e) => { faqQuery = e.target.value; renderFaqs(); });
-
-      document.getElementById('close-assessment-x').addEventListener('click', () => previewDialog.close());
-      document.getElementById('cancel-assessment-btn').addEventListener('click', () => previewDialog.close());
       document.getElementById('open-saved-btn').addEventListener('click', () => { renderSavedDialog(); savedDialog.showModal(); });
       document.getElementById('close-saved-x').addEventListener('click', () => savedDialog.close());
       document.getElementById('close-saved-btn').addEventListener('click', () => savedDialog.close());

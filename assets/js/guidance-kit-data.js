@@ -8,8 +8,7 @@
     courses: "../discover/?type=Course",
     exams: "../discover/?type=Exam",
     colleges: "../universities/",
-    skills: "../skills/",
-    assessment: "../assessment/"
+    skills: "../skills/"
   };
   const definitions = {
     secondary: {
@@ -183,7 +182,7 @@
       faqs:d.faq.map(([q,a])=>({q,a})),
       nextStrip:{
         text:"Keep exploring on Scholyn:",
-        links:[...d.next.map(([label,url])=>({label,url,isModal:false})),{label:"Full assessment",url:links.assessment,isModal:true}]
+        links:d.next.map(([label,url])=>({label,url,isModal:false}))
       }
     };
   }

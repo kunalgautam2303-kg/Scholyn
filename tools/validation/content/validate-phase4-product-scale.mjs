@@ -11,7 +11,7 @@ const text = Object.fromEntries(await Promise.all([
 ].map(async file => [file, await read(file)])));
 const queue = await readJson('.seo/phase4-review-queue.json', {});
 
-for (const file of ['assets/css/product-scale.css','assets/js/psychometric-cloud.js','assets/js/phase4-notifications.js','assets/js/phase4-discovery.js','scripts/build-phase4-review-queue.mjs']) {
+for (const file of ['assets/css/product-scale.css','assets/js/phase4-notifications.js','assets/js/phase4-discovery.js','scripts/build-phase4-review-queue.mjs']) {
   if (!(await exists(file))) errors.push(`Missing Phase 4 artifact: ${file}`);
 }
 for (const file of ['student/dashboard.html','school/dashboard.html','counselor/dashboard.html']) {
@@ -24,13 +24,14 @@ require('student/dashboard.html', '../assets/js/phase4-discovery.js', 'Student W
 for (const feature of ['milestones','comparisons','recommendations','latestAssessment','schoolMemberships','status === "verified"']) {
   require('assets/js/product-scale.js', feature, `missing required product-scale feature: ${feature}`);
 }
+for (const file of ['assessment/index.html','assessment/report.html']) {
+  require(file, 'url=../career-guidance/', 'retired assessment must not initialize the previous test');
+  if (/psychometric[^" ]*\.js|data-auth-gate/.test(text[file])) errors.push(`Old assessment runtime remains in ${file}`);
+}
 require('assets/js/product-scale.js', 'does not expose a student', 'must preserve the private student-planning boundary');
-require('assessment/index.html', '../assets/js/psychometric-cloud.js', 'must save a bounded assessment summary to the private workspace');
-require('assessment/index.html', '../assets/js/privacy-analytics.js', 'must use privacy-safe assessment analytics');
-require('assessment/report.html', 'My Career Plan', 'must link the report to Student Workspace planning');
 
 const notifications = text['assets/js/phase4-notifications.js'];
-for (const required of ['notificationState','readIds','dismissedIds','deriveNotifications','milestone-overdue','milestone-due','assessment:missing','Recommendations ready to review']) {
+for (const required of ['notificationState','readIds','dismissedIds','deriveNotifications','milestone-overdue','milestone-due','Recommendations ready to review']) {
   if (!notifications.includes(required)) errors.push(`Private notification capability missing: ${required}`);
 }
 for (const forbidden of ['addDoc(', 'collection(db, "notifications")', 'localStorage', 'sessionStorage']) {

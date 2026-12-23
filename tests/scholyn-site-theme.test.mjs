@@ -46,7 +46,7 @@ try {
       'admin/dashboard.html':'dashboard/dashboard.html', 'dashboard/profile.html':'dashboard/dashboard.html',
       'dashboard/settings.html':'dashboard/dashboard.html', 'saved/index.html':'student/dashboard.html',
       'university/dashboard.html':'index.html', 'school-connect/index.html':'index.html',
-      'campus/index.html':'universities/', 'university-connect/index.html':'index.html'
+      'assessment/index.html':'career-guidance/', 'career-assessment/index.html':'career-guidance/', 'campus/index.html':'universities/', 'university-connect/index.html':'index.html'
     };
     const target=legacy[file] || file;
     const protectedRoute=/data-auth-gate=["']protected["']/.test(read(target.endsWith('/') ? target + 'index.html' : target));

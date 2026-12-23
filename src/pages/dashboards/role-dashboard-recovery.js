@@ -63,7 +63,6 @@
       if (account) nav.insertBefore(link, account); else nav.appendChild(link);
     };
     if (["counselor", "school"].includes(role)) insert({ key: "academy", markup: '<a data-recovery-link="academy" href="../counselor-academy/index.html"><i class="bi bi-people"></i> Career Counselor Workspace</a>' });
-    insert({ key: "assessment", markup: '<a data-recovery-link="assessment" href="../assessment/index.html"><i class="bi bi-clipboard2-pulse"></i> Career Assessment</a>' });
     insert({ key: "planning", markup: '<a data-recovery-link="planning" href="../careers/guides.html"><i class="bi bi-signpost-split"></i> Planning Tools</a>' });
   }
 
@@ -72,7 +71,6 @@
     if (!grid) return;
     const cards = [];
     if (["counselor", "school"].includes(role)) cards.push(card("Career Counselor Workspace", "See students linked to your approved School Code and access counseling learning, STEM/non-STEM pathways, psychometrics and guidance resources.", "../counselor-academy/index.html", "academy"));
-    cards.push(card("Career Assessment", "Open the full career discovery assessment and report flow.", "../assessment/index.html", "assessment"));
     cards.push(card("Career Planning Tools", "Use Class 10, Class 12, career comparison and entrance-exam planning tools.", "../careers/guides.html", "planning"));
     for (const item of cards.reverse()) {
       if (grid.querySelector(`[data-recovery-card="${item.key}"]`)) continue;

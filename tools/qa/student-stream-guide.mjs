@@ -134,6 +134,8 @@ try {
     if(placement.wide) assert.ok(placement.left>=placement.headlineRight-2,'Card must be to the right of the headline on desktop');
     else assert.ok(placement.top>=placement.tabsBottom-2,'Card must be below stage controls on mobile');
     assert.equal(await page.locator('#compass-needle').count(),0);
+    assert.equal(await page.locator('a[href*="/assessment/"],a[href*="career-assessment"],#preview-info').count(),0);
+    assert.equal(await page.getByRole('button',{name:/full assessment/i}).count(),0);
     await page.screenshot({path:`artifacts/student-guide-qa/counsellor-card-${width}.png`,fullPage:false});
     await counselorCard.getByRole('link',{name:'Browse counsellor directory'}).click();
     await page.waitForURL(base+'experts/');
