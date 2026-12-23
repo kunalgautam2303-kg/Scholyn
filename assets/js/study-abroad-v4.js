@@ -1291,7 +1291,7 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
       if(requestedCountry && ["cost","universities","overview"].includes(request.get("view"))){
         const view=request.get("view");
         if(view==="cost" && state.costCountry!==requestedCountry.id) Object.assign(state,{costCountry:requestedCountry.id,costTuition:-1,costLiving:-1,costOneOff:-1});
-        if(view==="universities") Object.assign(state,{uniCountry:requestedCountry.id,uniSearch:"",uniTrack:"all",uniFees:false,uniPublic:false});
+        if(view==="universities") Object.assign(state,{uniCountry:requestedCountry.id,uniSearch:"",uniTrack:"all",uniIntake:"all",uniFees:false,uniPublic:false});
         if(view==="overview") Object.assign(state,{showAllCountries:true,destinationTier:"all",destinationQuery:""});
         state.view=view==="overview"?"home":view; save();
         renderShellUI(); renderCurrentView();
