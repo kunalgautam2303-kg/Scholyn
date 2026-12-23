@@ -258,5 +258,10 @@ test('Exam cycles show dated notices and fees without leaking object strings or 
   for(const value of ['First sitting','Second sitting','₹500','2026-08-23','&lt;script&gt;'])assert.ok(html.includes(value));
   assert.doesNotMatch(html,/\[object Object\]|<script>|javascript:/);
   const entries=JSON.parse(fs.readFileSync('assets/directory-exams.json','utf8'));
-  for(const entry of entries)assert.doesNotMatch(fs.readFileSync('exams/'+entry.id+'/index.html','utf8'),/\[object Object\]/,entry.id);
+  const {examGuide}=await import('../assets/js/exam-guide.js');
+  for(const entry of entries){
+    const rendered=entry.supplement ? JSON.stringify(examGuide(entry))
+      : fs.readFileSync('exams/'+entry.id+'/index.html','utf8');
+    assert.doesNotMatch(rendered,/\[object Object\]/,entry.id);
+  }
 });
