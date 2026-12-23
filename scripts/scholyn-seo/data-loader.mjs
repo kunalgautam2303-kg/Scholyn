@@ -4,7 +4,7 @@ import { SEO_CONFIG } from './config.mjs';
 import { readJsonIfExists, slugify } from './utils.mjs';
 import { getEntitySlug, getEntityTitle } from './content-quality.mjs';
 import { loadCanonicalInstitutionData } from '../load-canonical-institutions.mjs';
-const CAREER_CANONICAL_DOMAIN = new Map([
+export const CAREER_CANONICAL_DOMAIN = new Map([
   ['risk-analyst', 'finance-banking'],
   ['graphic-designer', 'design'],
   ['vfx-artist', 'design'],

@@ -10,7 +10,17 @@ test('public search covers each published library and resolves to local pages', 
   for (const kind of ['Career', 'Course', 'Exam']) {
     assert.ok(records.some(row => row.kind === kind), kind);
   }
-  for (const { href } of records) {
+  for (const { href, directory, kind } of records) {
+    if (kind === "Guide") {
+      assert.match(href, /^\/(pathways\/|counselor-library\/#module-[IVX]+)$/);
+      assert.ok(existsSync('.'+href.split('#')[0]+'index.html'));
+      continue;
+    }
+    if (directory) {
+      const [,folder,slug]=href.match(/^\/discover\/\?read=(courses|exams)\/([a-z0-9-]+)\/$/);
+      assert.ok(json('assets/directory-'+folder+'.json').some(r=>r.supplement && r.id===slug));
+      continue;
+    }
     assert.match(href, /^\/(careers|courses|exams)\/[a-z0-9-]+\/$/);
     assert.ok(existsSync('.' + href + 'index.html'), href);
   }

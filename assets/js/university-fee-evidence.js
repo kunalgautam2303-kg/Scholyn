@@ -1,6 +1,11 @@
 // A small, rechecked subset of data/institutions/fees.json. Directory estimates
 // and whole-institution “last verified” dates are not programme fee evidence.
 const evidence = {
+  'nlsiu-bengaluru': {
+    programme: 'BA LL.B. (Hons.)', amount: 451000, scope: 'domestic annual tuition, facilities, housing and meals, plus separate admission and deposit', cycle: '2026–27',
+    source: 'https://www.nls.ac.in/wp-content/uploads/2026/05/CLAT-2026-BA.LLB-fourth-round-notification.pdf#page=3',
+    reviewed: '2026-12-23', reviewBefore: '2027-03-23',
+  },
   'noida-international-university': {
     programme: 'BPT', amount: 676500, scope: 'domestic total', cycle: '2026–27',
     source: 'https://niu.edu.in/courses-fee-structure-for-2026-27/',

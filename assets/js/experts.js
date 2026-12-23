@@ -31,7 +31,7 @@ async function initializeCounselorDirectory() {
                 </div>`;
             return;
         }
-        document.querySelectorAll("[data-directory-controls]").forEach(el => { el.hidden = false; });
+        document.querySelectorAll("[data-directory-controls]").forEach(el => { el.hidden = counselorDirectory.length < 2; });
         renderCounselorFilters();
         renderCounselors(counselorDirectory);
         bindCounselorSearch();
@@ -134,7 +134,19 @@ function renderCounselors(counselors) {
         return;
     }
 
-    grid.innerHTML = counselors.map(counselor => `
+    grid.innerHTML = counselors.map(counselor => {
+        if (/^https:\/\/wa\.me\/\d+\?/.test(counselor.contact)) {
+            return `<article class="adviser-profile">
+                <img width="88" height="88" alt="" src="../assets/images/${encodeURIComponent(counselor.photo)}">
+                <div>
+                    <h2>${escapeHTML(counselor.name)}</h2>
+                    <strong>${escapeHTML(counselor.credential)}</strong>
+                    <p>${escapeHTML(counselor.focus)}</p>
+                    <a href="${escapeAttribute(counselor.contact)}" target="_blank" rel="noopener noreferrer">Connect on WhatsApp ↗</a>
+                </div>
+            </article>`;
+        }
+        return `
         <article class="expert-card"
                  data-search-text="${escapeAttribute(getCounselorSearchText(counselor))}">
             <div class="expert-card-head">
@@ -166,7 +178,8 @@ function renderCounselors(counselors) {
                 </button>
             </div>
         </article>
-    `).join("");
+    `;
+    }).join("");
 
     grid.querySelectorAll("[data-action]").forEach(button => {
         button.addEventListener("click", () => openExpertModal(button.dataset.counselorId, button.dataset.action));

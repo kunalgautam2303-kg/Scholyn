@@ -1,92 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Counselors | Scholyn</title>
-    <meta name="description" content="Check the availability of verified career counselors and explore career guidance resources for students.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../assets/css/variables.css">
-    <link rel="stylesheet" href="../assets/css/base.css">
-    <link rel="stylesheet" href="../assets/css/components.css">
-    <link rel="stylesheet" href="../assets/css/experts.css">
-  <meta name="robots" content="noindex,follow">
-  <!-- Scholyn quality gate: Private, account or workflow page; excluded from public search discovery. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career counsellors | Scholyn</title>
+<meta name="robots" content="index,follow">
+<meta name="description" content="Find personal guidance for choosing subjects, entrance exams and college programmes.">
+<link rel="canonical" href="https://scholyn.in/experts/">
+<link rel="stylesheet" href="../assets/css/experts.css">
+<link rel="stylesheet" href="../assets/css/guide-navigation.css">
+<script defer src="../assets/js/experts.js"></script>
 </head>
-
-<body>
-<header class="experts-header">
-    <div class="container experts-nav">
-        <a href="../index.html" class="logo">
-            <div class="logo-mark">
-                <img src="../assets/images/logo.png" alt="Scholyn Logo">
-            </div>
-            <div class="logo-info">
-                <h2>Scholyn</h2>
-                <span>Career Discovery & Education Network</span>
-            </div>
-        </a>
-
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="../careers/index.html">Career Library</a>
-            <a href="../careers/exams.html">Entrance Exams</a>
-            <a href="../careers/guides.html">Planning Guides</a>
-            <a href="../universities/index.html">Universities</a>
-        </nav>
-
-        <div class="experts-session-actions" id="expertsSessionActions"></div>
-    </div>
-</header>
-
+<body class="advisers">
+<header class="guide-nav"><nav aria-label="Primary">
+  <a href="../"><img src="../assets/images/logo.png" width="32" height="32" alt="">Scholyn</a>
+  <a href="../discover/?type=Career">Explore</a>
+  <a href="../pathways/">Plan</a>
+  <a href="../career-guidance/">Career guidance</a>
+  <a href="../auth/login.html">Sign in</a>
+</nav></header>
 <main>
-    <section class="experts-hero">
-        <div class="container experts-hero-grid">
-            <div>
-                <span class="experts-badge"><i class="bi bi-patch-check-fill"></i> Career guidance</span>
-                <h1>Find a Career Counselor</h1>
-                <p>
-                    Counselor profiles appear here after verification.
-                </p>
-                <div class="experts-search" data-directory-controls hidden>
-                    <i class="bi bi-search"></i>
-                    <input id="counselorSearch" type="search" placeholder="Search design, NEET, study abroad, Class 10, portfolio...">
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="experts-section">
-        <div class="container">
-            <div class="experts-section-head" data-directory-controls hidden>
-                <div>
-                    <span>Choose your expert</span>
-                    <h2>Verified counselor profiles</h2>
-                    <p>Use filters to find a counselor by domain, class, exam, language or session mode.</p>
-                </div>
-                <div class="experts-filters" id="counselorFilters"></div>
-            </div>
-
-            <div class="experts-grid" id="counselorGrid">
-                <div class="experts-loading">
-                    <i class="bi bi-arrow-repeat"></i>
-                    Loading counselors...
-                </div>
-            </div>
-        </div>
-    </section>
+  <a href="../career-guidance/">← Career guidance</a>
+  <h1>Talk to a career counsellor</h1>
+  <p>Bring a question about your subjects, an entrance exam or a college shortlist. Students and parents are welcome.</p>
+  <div data-directory-controls hidden>
+    <label>Search counsellors <input type="search" id="counselorSearch"></label>
+    <div id="counselorFilters" class="experts-filters"></div>
+  </div>
+  <section id="counselorGrid" aria-live="polite" aria-label="Counsellors">
+    <p>Find our counsellor on the <a href="../career-guidance/#whatsapp-counsellor-link">career guidance page</a>.</p>
+  </section>
+  <p><a href="../counselor-library/">Explore counsellor resources</a> · <a href="../about/#contact">Contact Scholyn</a></p>
+  <a href="../careers/stream-guide.html">Return to your signed-in career planner</a>
 </main>
-
 <div class="expert-modal" id="expertModal" hidden>
     <div class="expert-modal-card">
         <button class="expert-modal-close" id="expertModalClose" type="button" aria-label="Close">
-            <i class="bi bi-x-lg"></i>
+            <span aria-hidden="true">×</span>
         </button>
         <span id="modalEyebrow">Counselor</span>
         <h2 id="modalTitle">Connect with counselor</h2>
@@ -119,7 +69,4 @@
 
 <script src="../assets/js/firebase-config.js"></script>
 <script type="module" src="../assets/js/firebase-service.js"></script>
-<script src="../assets/js/experts.js"></script>
-</body>
-
-</html>
+</body></html>

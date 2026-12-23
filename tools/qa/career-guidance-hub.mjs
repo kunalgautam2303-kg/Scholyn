@@ -105,8 +105,8 @@ try {
   await liveLinkTest.goto(hub);
   await liveLinkTest.getByRole("link",{name:/Browse counsellor directory/i}).click();
   await liveLinkTest.waitForURL(root+"experts/");
-  await liveLinkTest.getByRole("heading",{name:"No verified counselors are listed yet."}).waitFor();
-  assert.equal(await liveLinkTest.locator(".expert-card").count(),0);
+  await liveLinkTest.getByRole("heading",{name:"Kunal Gautam"}).waitFor();
+  assert.equal(await liveLinkTest.locator(".adviser-profile").count(),1);
   await liveLinkTest.goto(hub);
   await liveLinkTest.getByRole("link",{name:/open the Class 10 guide/i}).click();
   await liveLinkTest.waitForURL(url=>url.pathname.endsWith("/auth/student-guide-login.html"));

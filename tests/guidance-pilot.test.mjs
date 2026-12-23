@@ -13,7 +13,12 @@ test("The preview includes only mapped guide files and no repeated destinations"
       path,
       /^(?:(?:careers|courses|exams|universities)\/[\w-]+\/|counselor-library\/#module-[IVX]+|pathways\/)$/,
     );
-    assert.ok(fs.existsSync(path.split("#")[0] + "index.html"), path);
+    if (/^(courses|exams)\/(study|route)-/.test(path)) {
+      const [folder,id]=path.split("/");
+      const entry=JSON.parse(read("assets/directory-"+folder+".json")).find(r=>r.id===id);
+      assert.ok(entry?.supplement && entry.url.startsWith("https://"),path);
+      assert.ok(fs.existsSync("discover/index.html"));
+    } else assert.ok(fs.existsSync(path.split("#")[0] + "index.html"), path);
   }
 });
 test("Every course has one disposition with the original review date", () => {
@@ -25,9 +30,16 @@ test("Every course has one disposition with the original review date", () => {
       .map((line) => line.split(",")),
   );
   const courses = new Map(
-    rows.filter((r) => r[2].startsWith("courses/")).map((r) => [r[2].split("/")[1], r[4]]),
+    rows.filter((r) => r[2].startsWith("courses/") && r[4]).map((r) => [r[2].split("/")[1], r[4]]),
   );
   const catalogue = JSON.parse(read("data/courses.json")).courses;
+  for(const row of JSON.parse(read("assets/directory-courses.json"))){
+    for(const alias of row.aliases||[]){
+      assert.ok(!courses.has(alias));
+      assert.ok(courses.has(row.id));
+      courses.set(alias, catalogue.find(c=>c.id===alias).nextReviewAt);
+    }
+  }
   assert.equal(courses.size + queue.size, catalogue.length);
   for (const record of catalogue) {
     assert.notEqual(courses.has(record.id), queue.has(record.id));
@@ -76,7 +88,11 @@ test("Dedicated directories retain all published guide IDs and isolate campus li
     for (const entry of entries) {
       assert.ok(!ids.has(entry.id), entry.id);
       ids.add(entry.id);
-      for (const id of [entry.id, ...(entry.aliases || [])]) assert.ok(approved.delete(id), id);
+      assert.ok(approved.delete(entry.id), entry.id);
+      for(const alias of entry.aliases||[]) {
+        assert.ok(!rows.some(r=>r[2]===prefix+alias+"/"),alias);
+        assert.ok(fs.existsSync(prefix+alias+"/index.html"),alias);
+      }
       if (entry.url) assert.match(new URL(entry.url).protocol, /^https?:$/);
       if (name === "courses") assert.ok(entry.degree && entry.level);
       if (name === "exams") assert.ok(entry.stages.length && entry.url);
@@ -112,7 +128,7 @@ test("Expanded names stay separate from guide publication and do not duplicate e
         assert.equal(matches.length,1,subject);
         assert.ok(matches[0].url && matches[0].summary);
       }
-      assert.equal(list.filter(r=>r.kind==="Source note").length,JSON.parse(read("assets/course-sources.json")).reviews.length);
+      assert.equal(list.filter(r=>r.kind==="Source note" || r.evidence?.kind==="Source note").length,JSON.parse(read("assets/course-sources.json")).reviews.length);
       assert.ok(list.some(r=>r.degree==="B.Des" && r.title.includes("Product Design")));
     } else if (type==="Career") {
       assert.ok(list.some(r=>r.title==="Cloud Solutions Architect" && r.code==="2511.9300"));

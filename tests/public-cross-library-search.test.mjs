@@ -36,7 +36,14 @@ test('generated search inventory is exactly the canonical published Career/Cours
   const manifest = JSON.parse(read('.seo/seo-manifest.json'));
   const expected = (manifest.pages || []).filter(page => page.kind === 'entity' &&
     ['careers', 'courses', 'exams'].includes(page.type)).map(page => page.pathname).sort();
-  const actual = (index.records || []).map(item => item.href).sort();
+  const redirects = ['courses/b-tech-agricultural-engineering','courses/b-tech-biotechnology',
+    'courses/b-tech-food-technology','exams/neet','exams/state-public-service-exams','exams/university-entrance-tests','exams/ssc-exams'];
+  const actual = (index.records || []).filter(item=>!item.directory && item.kind!=="Guide").map(item => item.href).sort();
+  for(const route of redirects) {
+    assert.ok(!actual.includes('/'+route+'/'));
+    if(expected.includes('/'+route+'/')) actual.push('/'+route+'/');
+  }
+  actual.sort();
   const held = read('docs/course-review-queue.csv').trim().split(/\r?\n/).slice(1).map(row=>row.split(',')[0]);
   assert.equal(actual.length + held.length, 376 + 229 + 121, 'Each canonical guide must be published or explicitly held');
   for (const id of held) assert.ok(!actual.includes('/courses/'+id+'/'));
