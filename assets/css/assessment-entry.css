@@ -1,0 +1,76 @@
+/* Persistent, separate entry for the upcoming paid assessment.
+   Keep outside the homepage sticky journey and all scrolling containers. */
+.assessment-launcher {
+  position: fixed;
+  inset-inline-start: max(18px, env(safe-area-inset-left));
+  bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 86px);
+  min-height: 52px;
+  padding: 9px 14px 9px 10px;
+  border: 1px solid #233e74;
+  border-radius: 16px;
+  background: #10244a;
+  color: #fff;
+  font: 600 13px/1.2 Inter, system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(16,36,74,.23);
+  transition: background-color .18s, box-shadow .18s;
+}
+.assessment-launcher:hover { color:#fff; background:#1a3b72; box-shadow:0 10px 28px rgba(16,36,74,.3); }
+.assessment-launcher:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.assessment-launcher-icon { width:32px; height:32px; display:grid; place-items:center; flex:none; border-radius:10px; background:#e5efff; color:#173b82; }
+.assessment-launcher-icon svg { width:19px; height:19px; }
+.assessment-launcher-copy { display:grid; gap:3px; }
+.assessment-launcher-copy strong { font-size:13px; font-weight:700; }
+.assessment-launcher-copy small { font-size:11px; color:#c5dbff; font-weight:500; }
+.assessment-launcher-arrow { font-size:18px; color:#c5dbff; line-height:1; margin-inline-start:2px; }
+@media(max-width:600px) {
+  .assessment-launcher { inset-inline-start:max(10px,env(safe-area-inset-left)); bottom:max(10px,calc(8px + env(safe-area-inset-bottom))); gap:7px; min-height:48px; padding:7px 10px 7px 8px; border-radius:13px; }
+  .assessment-launcher-icon { width:28px;height:28px; border-radius:8px; }
+  .assessment-launcher-icon svg { width:17px;height:17px; }
+  .assessment-launcher-copy strong { font-size:12px; }
+  .assessment-launcher-copy small { font-size:10px; }
+  .assessment-launcher-arrow { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) { .assessment-launcher { transition:none; } }
+@media print { .assessment-launcher { display:none !important; } }
+
+/* The public landing page deliberately contains no test items, answers or payment runtime. */
+.assessment-entry { min-height:100vh; background:#f3f7fc; color:#10244a; font-family:Inter,system-ui,sans-serif; }
+.assessment-entry-header { width:min(1120px,100% - 36px); margin:auto; min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.assessment-entry-brand { display:inline-flex; gap:10px; align-items:center; font-size:19px; font-weight:750; color:#10244a; text-decoration:none; }
+.assessment-entry-brand img { width:36px; height:36px; object-fit:contain; }
+.assessment-entry-back { font-size:13px; font-weight:650; color:#2154bf; }
+.assessment-entry-main { width:min(1120px,100% - 36px); margin:0 auto; padding:clamp(28px,5vw,70px) 0 48px; display:grid; gap:24px; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); grid-template-areas:"overview card" "details card"; align-items:start; }
+.assessment-entry-main > * { min-width:0; }
+.assessment-entry-overview { grid-area:overview; padding:0; }
+.assessment-entry-details { grid-area:details; padding:0; }
+.assessment-entry-card { grid-area:card; }
+.assessment-entry-kicker { display:inline-flex; font-size:11px; letter-spacing:.08em; font-weight:750; color:#1d4ed8; background:#e5efff; border-radius:999px; padding:6px 11px; margin:0 0 13px; }
+.assessment-entry h1 { font-size:clamp(32px,4.2vw,54px); letter-spacing:-.045em; line-height:1.08; margin:0 0 16px; max-width:750px; }
+.assessment-entry-lead { font-size:clamp(15px,1.5vw,18px); line-height:1.65; color:#475e82; margin:0; }
+.assessment-entry-features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.assessment-entry-feature,.assessment-entry-card { border:1px solid #d7e3f2; border-radius:18px; background:#fff; padding:18px; }
+.assessment-entry-feature span { font:700 11px/1.3 Inter,system-ui,sans-serif; letter-spacing:.06em; color:#2154bf; text-transform:uppercase; }
+.assessment-entry-feature h2 { font-size:16px; margin:8px 0 4px; font-weight:700; }
+.assessment-entry-feature p { font-size:13px; line-height:1.5; color:#475e82; margin:0; }
+.assessment-entry-note { font-size:13px; line-height:1.6; color:#475e82; margin:18px 0 0; }
+.assessment-entry-card { padding:clamp(18px,3vw,28px); border-radius:24px; box-shadow:0 12px 32px -14px #10244a35; }
+.assessment-entry-card h2 { font-size:22px; line-height:1.2; margin:0 0 9px; }
+.assessment-entry-card p { color:#475e82; font-size:14px; line-height:1.6; margin:0 0 16px; }
+.assessment-entry-price { display:flex; align-items:baseline; gap:9px; border-top:1px solid #d7e3f2; border-bottom:1px solid #d7e3f2; padding:18px 0; margin:18px 0; }
+.assessment-entry-price strong { font-size:40px; letter-spacing:-.04em; line-height:1; }
+.assessment-entry-price span { color:#475e82; font-size:14px; }
+.assessment-entry-availability { display:flex; align-items:flex-start; gap:8px; background:#f3f7fc; border:1px solid #d7e3f2; border-radius:12px; padding:13px; margin:0 0 14px; color:#10244a; font-size:13px; font-weight:650; }
+.assessment-entry-availability svg { width:18px;height:18px; flex:none; }
+.assessment-entry-link { min-height:44px; padding:11px 14px; display:flex; align-items:center; justify-content:center; border:1px solid #2154bf; color:#2154bf; font-size:14px; text-decoration:none; font-weight:700; border-radius:12px; text-align:center; }
+.assessment-entry-link:hover { background:#e5efff; }
+.assessment-entry-card .assessment-entry-help { margin:14px 0 0; font-size:12px; text-align:center; }
+.assessment-entry a:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.assessment-entry-footer { width:min(1120px,100% - 36px); margin:0 auto; border-top:1px solid #d7e3f2; padding:18px 0; font-size:12px; color:#475e82; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; }
+@media(max-width:760px) { .assessment-entry-main{grid-template-columns:1fr;grid-template-areas:"overview" "card" "details";gap:20px;} }
+@media(max-width:400px) { .assessment-entry-feature{padding:13px;} .assessment-entry-feature h2{font-size:14px;} .assessment-entry-feature p{font-size:12px;} .assessment-entry-main,.assessment-entry-header,.assessment-entry-footer{width:calc(100% - 24px);} }
