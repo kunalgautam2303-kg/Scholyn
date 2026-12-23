@@ -41,7 +41,7 @@ try {
   await page.locator('#destinationSearch').fill('no match xyz');assert.equal(await page.locator('[data-destination]').count(),0);assert(await page.locator('.destination-empty').isVisible());
   await page.locator('#destinationSearch').fill('');
   await check('filtered cards');
-  const profileIds=width===1440?catalogue.countries.map(c=>c.id):['usa','canada'];
+  const profileIds=catalogue.countries.map(c=>c.id);
   for(const id of profileIds){
    const c=catalogue.countries.find(c=>c.id===id);
    await page.goto(origin+prefix+'/study-abroad/countries/'+id+'/');
@@ -50,6 +50,28 @@ try {
    assert(await page.locator('[data-profile-panel="overview"]').isVisible());
    if(id==='usa'){await page.screenshot({path:output+'/'+width+'-profile.png'});}
    assert.equal(await page.locator('.sa-profile-title h1').innerText(),'Study in '+c.name);
+   const geometry=await page.evaluate(()=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
+    const one=s=>rect(document.querySelector(s));
+    return {main:one('.sa-profile-main'),fit:one('.sa-profile-fit'),ribbon:one('.sa-profile-stat-grid'),stats:[...document.querySelectorAll('.sa-profile-stat')].map(rect),body:one('.sa-detail-main'),rail:one('.sa-detail-aside'),tabs:one('.sa-profile-tabs'),sections:[...document.querySelectorAll('.sa-profile-panel:not([hidden]) > .sa-detail-block')].map(rect)};
+   });
+   const near=(a,b)=>Math.abs(a-b)<1.5;
+   const {main,fit,ribbon,stats,body,rail,tabs,sections}=geometry;
+   assert(near(main.x,ribbon.x)&&near(ribbon.x,tabs.x)&&near(tabs.x,body.x),id+' consistent left edge');
+   assert(near(stats[0].w,stats[1].w)&&near(stats[2].w,stats[3].w),id+' metric widths');
+   assert(near(stats[0].h,stats[1].h)&&near(stats[2].h,stats[3].h),id+' metric heights');
+   assert(sections.every(r=>near(r.x,body.x)&&near(r.w,body.w)),id+' section alignment');
+   if(width>980){
+    assert(near(main.y,fit.y)&&near(main.bottom,fit.bottom),id+' equal desktop hero panels');
+    assert(near(main.right,body.right)&&near(fit.x,rail.x)&&near(fit.right,rail.right),id+' shared desktop rails');
+    assert(stats.every(r=>near(r.y,stats[0].y)&&near(r.h,stats[0].h)),id+' equal four-card ribbon');
+   }else{
+    assert(near(main.w,fit.w)&&near(main.x,fit.x)&&fit.y>=main.bottom,id+' stacked hero');
+    assert(near(body.w,rail.w)&&near(body.x,rail.x),id+' stacked body');
+    assert(stats[2].y>=stats[0].bottom,id+' metric rows');
+   }
+   await check(id+' aligned profile');
+   if(id!=='usa'&&id!=='canada'&&width!==1440)continue;
    assert(await page.locator('.sa-profile-title img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
    assert.equal(await page.locator('.sa-profile-universities article').count(),catalogue.universities.filter(u=>u.countryId===id).length);
    assert.equal(await page.locator('[data-country-fit]').count(),c.rightForYou.length);
