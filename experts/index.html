@@ -7,6 +7,7 @@
 <meta name="robots" content="index,follow">
 <meta name="description" content="Find personal guidance for choosing subjects, entrance exams and college programmes.">
 <link rel="canonical" href="https://scholyn.in/experts/">
+<link rel="stylesheet" href="../assets/css/experts.css">
 <link rel="stylesheet" href="../assets/css/guide-navigation.css">
 <script defer src="../assets/js/experts.js"></script>
 </head>
@@ -22,9 +23,50 @@
   <a href="../career-guidance/">← Career guidance</a>
   <h1>Talk to a career counsellor</h1>
   <p>Bring a question about your subjects, an entrance exam or a college shortlist. Students and parents are welcome.</p>
+  <div data-directory-controls hidden>
+    <label>Search counsellors <input type="search" id="counselorSearch"></label>
+    <div id="counselorFilters" class="experts-filters"></div>
+  </div>
   <section id="counselorGrid" aria-live="polite" aria-label="Counsellors">
     <p>Find our counsellor on the <a href="../career-guidance/#whatsapp-counsellor-link">career guidance page</a>.</p>
   </section>
   <p><a href="../counselor-library/">Explore counsellor resources</a> · <a href="../about/#contact">Contact Scholyn</a></p>
+  <a href="../careers/stream-guide.html">Return to your signed-in career planner</a>
 </main>
+<div class="expert-modal" id="expertModal" hidden>
+    <div class="expert-modal-card">
+        <button class="expert-modal-close" id="expertModalClose" type="button" aria-label="Close">
+            <span aria-hidden="true">×</span>
+        </button>
+        <span id="modalEyebrow">Counselor</span>
+        <h2 id="modalTitle">Connect with counselor</h2>
+        <p id="modalText">Send your request and Scholyn will save it for follow-up.</p>
+        <form id="expertActionForm">
+            <input type="hidden" id="modalCounselorId">
+            <input type="hidden" id="modalActionType">
+            <label>
+                Student name
+                <input id="studentName" name="studentName" type="text" placeholder="Enter student name" required>
+            </label>
+            <label>
+                Email or mobile
+                <input id="studentContact" name="studentContact" type="text" placeholder="Enter contact detail" required>
+            </label>
+            <label>
+                Preferred date/time
+                <input id="preferredSlot" name="preferredSlot" type="text" placeholder="Example: Saturday, 5 PM">
+            </label>
+            <label>
+                Message
+                <textarea id="studentMessage" name="studentMessage" rows="4" placeholder="Write what guidance you need..." required></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Submit Request</button>
+        </form>
+    </div>
+</div>
+
+<div class="expert-toast" id="expertToast" hidden></div>
+
+<script src="../assets/js/firebase-config.js"></script>
+<script type="module" src="../assets/js/firebase-service.js"></script>
 </body></html>
