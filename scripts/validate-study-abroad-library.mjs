@@ -53,7 +53,9 @@ assert.ok(data.sources.length >= 20, 'Study Abroad source catalogue should inclu
 for (const source of data.sources) {
   const host = new URL(source.url).hostname.toLowerCase();
   const officialUniversitySource = /official-university/i.test(source.sourceType || '');
-  assert.ok(officialUniversitySource || officialHostPattern.test(host), `${source.id} should be an official or authoritative host/source type.`);
+  const awardProvider = source.sourceType === "award-provider" &&
+    ["www.chevening.org","usief.org.in","cscuk.fcdo.gov.uk","erasmus-plus.ec.europa.eu","inlaksfoundation.org","jntataendowment.org"].includes(host);
+  assert.ok(["india.diplo.de","www.esteri.it","studyinitaly.esteri.it"].includes(host) || awardProvider || officialUniversitySource || officialHostPattern.test(host), `${source.id} should be an official or authoritative host/source type.`);
 }
 assert.deepEqual(data.sourcePolicy.tiers.map(tier => tier.tier), [1, 2, 3, 4]);
 assert.ok(data.sourcePolicy.publicationRules.some(rule => /acceptance rates/i.test(rule)));
@@ -195,7 +197,7 @@ for (const record of data.officialProgrammeFeeRecords) {
   assert.ok(record.scholarships?.sourceBoundary, `${record.id} needs scholarship source boundary.`);
   assert.ok(record.indiaApplicantNotes.length >= 3, `${record.id} needs India applicant notes.`);
   assert.ok(record.evidenceChecklist.length >= 4, `${record.id} needs an evidence checklist.`);
-  assert.equal(record.lastVerified, data.lastVerified, `${record.id} should share the library verification date.`);
+  assert.equal(record.lastVerified, data.programmeFeeReviewDate, `${record.id} should share the programme fee verification date.`);
   assert.match(record.sourceLimitedNotice, /official|source-limited/i, `${record.id} needs a source-limited notice.`);
   assert.ok(record.sourceIds.every(id => sourceIds.has(id)), `${record.id} source id missing.`);
   for (const id of record.sourceIds) {

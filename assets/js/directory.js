@@ -1,7 +1,12 @@
 (async () => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const readPath = params.get("read") || "";
+  let readPath = params.get("read") || "";
+  if(readPath==="exams/ssc-exams/"){
+    readPath="";
+    params.set("type","Exam");
+    params.set("q","SSC");
+  }
   const institutionKinds = ["College", "University", "Institute"];
   const config = {
     Career: {
@@ -174,7 +179,8 @@
       (degreeQuery ? degreeQuery===r.degree : fieldQuery ? r.fields.includes(fieldQuery) : words.every(word => r.terms.includes(word)) || (text.length>=3 && r.name.replaceAll(" ","").includes(text.replaceAll(" ",""))))
     );
     const matches = candidates.filter(r=>selected.every(([key,control])=>filterValues(r,key).includes(control.value)));
-    const rank = r => r.name===text ? 0 : r.name.startsWith(text) ? 1 : r.name.includes(text) ? 2 : 3;
+    // Field searches should surface the main programmes before narrower variants.
+    const rank = r => r.name===text ? 0 : fieldQuery && (r.kind==="Subject overview" || !r.supplement) ? 1 : r.name.startsWith(text) ? 1 : r.name.includes(text) ? 2 : 3;
     library.refresh({matches,candidates,selected,rank,text,savedOnly,degreeQuery});
     $("reset").hidden = !(text || query.value || savedOnly || selected.length);
     const count = matches.length;
@@ -314,8 +320,13 @@
     const main=doc.querySelector("main");
     if(!main)throw Error();
     const sections=[], links=new Map();
-    if(row.url)links.set(row.url,"Official website");
-    const normalise=value=>type==="Exam" ? (window.scholynDirectoryData?.official(value) || value) : value;
+    if(row.url)links.set(row.url,row.id==="state-law-entrance-tests"?"Maharashtra CET Cell (state example)":row.id==="state-psc"?"Directory of state commissions":"Official website");
+    const normalise=value=>{
+      if(type!=="Exam")return value;
+      if(row.id==="state-psc" && value==="https://upsc.gov.in/")return row.url;
+      if(row.id==="state-law-entrance-tests" && value==="https://cbsecareerguidance.in/")return row.url;
+      return window.scholynDirectoryData?.official(value) || value;
+    };
     const scope=main.querySelector(".course-evidence-scope")?.textContent.trim();
     let lead="";
     // Only reconstruct text and safe external links. Never inject fetched markup.

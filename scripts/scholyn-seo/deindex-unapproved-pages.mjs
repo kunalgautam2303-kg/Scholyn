@@ -21,7 +21,7 @@ const dynamicTemplates = [
 const privateRoots = [
   'auth', 'admin', 'dashboard', 'student', 'school', 'counselor', 'assessment',
   'saved', 'university', 'university-connect',
-  'counselor-academy', 'school-connect', 'campus', 'explore', 'experts'
+  'counselor-academy', 'school-connect', 'campus', 'explore'
 ].map((dir) => path.join(SEO_CONFIG.outputDir, dir));
 const changed = [];
 const alreadyNoindex = [];

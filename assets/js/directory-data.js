@@ -3,6 +3,7 @@
 window.scholynDirectoryData = (() => {
   // Normalise both directory cards and the source URLs embedded in older editorial pages.
   const moved = new Map([
+    ["https://nchm.gov.in/","https://exams.nta.nic.in/nchm-jee/"],
     ["https://afcat.cdac.in/","https://afcat.edcil.co.in/"],
     ["https://agnipathvayu.cdac.in/","https://iafrecruitment.edcil.co.in/"],
     ["https://icar.nta.nic.in/","https://exams.nta.nic.in/icar/"],
@@ -18,7 +19,8 @@ window.scholynDirectoryData = (() => {
     ["https://sbi.co.in/web/careers/current-openings","https://sbi.bank.in/web/careers/Current-openings"]
   ]);
   function official(text) {
-    for(const [old,now] of moved) text=text.replaceAll(old,now);
+    for(const [old,now] of moved) text=text.replaceAll(old,(match,index)=>
+      /[a-z0-9]/i.test(text.charAt(index+match.length)) ? match : now);
     return text;
   }
   const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -140,7 +142,16 @@ window.scholynDirectoryData = (() => {
     const names=new Set(base.map(r=>term(r.title))), ids=new Set(base.map(r=>r.id));
     for (const group of result) {
       for (const row of group.value||[]) {
-        if (names.has(term(row.title)) || ids.has(row.id)) continue;
+        if (names.has(term(row.title)) || ids.has(row.id)) {
+          if(row.kind==="Source note"){
+            const primary=base.find(r=>term(r.title)===term(row.title));
+            if(primary?.supplement){
+              primary.evidence=row;
+              primary.aliases=[...(primary.aliases||[]),row.id];
+            }
+          }
+          continue;
+        }
         names.add(term(row.title));
         ids.add(row.id);
         base.push({...row,supplement:true});

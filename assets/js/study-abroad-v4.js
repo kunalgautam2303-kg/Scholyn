@@ -40,7 +40,7 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
         return [c.id, { evalReq:"Check institution and credential authority", deg3yr:"Check exact degree and programme prerequisites",
           backlogNote:"Confirm with the university", housing:"Check housing availability and budget",
           intakes:c.intakes.map(i=>i.name+" ("+i.typicalMonths+")"),
-          proofFunds:v.financialProofBoundary, visaFeeNote:v.feeBoundary,
+          workDetails:v.workBoundary, proofFunds:v.financialProofBoundary, visaFeeNote:v.feeBoundary,
           refusalTrigger:"Review the applicable official requirements", insurance:"Check insurance requirements for your course and destination",
           visaRoute:v.visaRoute, visaSources:v.sourceIds.map(id=>officialSources[id]).filter(x=>x && typeof x.url==="string" && x.url.startsWith("https://")),
           visaAndAncillaryInr:c.planningDefaults.visaInsuranceTravelInr }];
@@ -59,6 +59,14 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
         { id: "lester-pearson", name: "Lester B. Pearson International Scholarship", countries: ["canada"], countryLabel: "Canada (UG)", level: "ug", type: "Scholarship", coverage: "University of Toronto undergraduate scholarship.", deadline: "See current provider notice", elig: "Check current school nomination and application process.", url: "https://future.utoronto.ca/pearson-scholarships" },
         { id: "singapore-asean-moe", name: "Singapore MOE Tuition Grant (subsidy, not a scholarship)", countries: ["singapore"], countryLabel: "Singapore (UG)", level: "ug", type: "Tuition subsidy", coverage: "May reduce tuition; it can carry a service obligation.", deadline: "See current provider notice", elig: "Read eligibility and accept the bond terms only after understanding them.", url: "https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" }
       ];
+
+      for(const entry of catalogue.scholarships){
+        const url=officialSources[entry.officialSourceId]?.url;
+        if(!url?.startsWith("https://") || V4_SCHOLARSHIPS.some(s=>s.url===url || s.id===entry.id)) continue;
+        const countryLabel=DATA.countries.filter(c=>entry.countryIds.includes(c.id)).map(c=>c.name).join(", ");
+        V4_SCHOLARSHIPS.push({id:entry.id,name:entry.name,countries:entry.countryIds,countryLabel,level:"all",
+          type:"Varies",coverage:entry.fundingType,deadline:entry.sourceLimitedNotice,elig:entry.studentEligibility,url});
+      }
 
       const V4_PREDEP_ITEMS = [
         "Verify conditional offer conditions (final marksheet, IELTS/PTE, MOI) & deposit refund clause in writing",
@@ -877,7 +885,8 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
                   <p class="font-bold text-sm text-[#10244a]">${esc(c.name)}</p>
                   <p class="text-[#344663]"><strong>Proof of Funds:</strong> ${esc(info.proofFunds || "—")}</p>
                   <p class="text-[#344663]"><strong>Fees &amp; Health:</strong> ${esc(info.visaFeeNote || "—")}</p>
-                  <p><strong>Visa route:</strong> ${esc(info.visaRoute)}</p><a href="${countryLink(c.id)}" class="text-[#2154bf] underline">Country-specific visa guide</a> ${(info.visaSources||[]).slice(0,1).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" class="text-[#2154bf] underline">Official visa source</a>`).join("")}
+                  <p class="text-[#344663]"><strong>Work and graduation:</strong> ${esc(info.workDetails)}</p>
+                  <p><strong>Visa route:</strong> ${esc(info.visaRoute)}</p><a href="${countryLink(c.id)}" class="text-[#2154bf] underline">Country-specific visa guide</a> ${(info.visaSources||[]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" class="text-[#2154bf] underline">${esc(x.title)}</a>`).join(" · ")}
                 </div>`;
               }).join("")}
             </div>

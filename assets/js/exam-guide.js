@@ -55,7 +55,7 @@ const strategies=[
 export function examGuide(row){
   const {title,fields,stages,source,note,url}=row;
   const hiring=stages.includes("Recruitment");
-  const tip=checks[title];
+  const tip=row.check || checks[title];
   if(!tip) throw Error("Missing route notes for "+title);
   return {
     lead:note+".",
@@ -97,7 +97,7 @@ const routes={
   "nift-entrance":["NIFT selection depends on the design, technology or management programme you choose.","Check your school subjects for undergraduate entry or degree for postgraduate entry. Match the programme to its specific NIFTEE components.","Read the testing matrix first. Separate general aptitude practice from creative, situation or interview preparation where required."],
   "nism-certifications":["NISM offers separate securities market certification examinations for different professional functions.","Find the series and module specified for your intended function. Check whether the certificate must be renewed and which renewal routes apply.","Use the module workbook and sample questions for the correct series. Record the pass threshold and any negative marking from its current test page."],
   "srfti":["SRFTI offers specialist film and screen media training. Selection depends on the course and intake.","Read the discipline-specific notice for the prior qualification, any required subjects and the selection stages.","Break down a short scene into image, sound and edit decisions. Check the institute’s sample tasks for the chosen discipline."],
-  "state-law-entrance-tests":["State law examinations vary by state, institution and course length. This is a starting point for finding the appropriate authority.","Choose a state and degree length, then confirm the authority, qualifying award and state candidature rules. The guidance portal is a starting reference.","Compare legal reasoning and language sections using the official paper for your selected state and degree."],
+  "state-law-entrance-tests":["State law examinations vary by state, institution and course length. This is a starting point for finding the appropriate authority.","Choose a state and degree length, then confirm the authority, qualifying award and state candidature rules. The Maharashtra CET Cell is one state example. Consult your own state authority.","Compare legal reasoning and language sections using the official paper for your selected state and degree."],
   "tet":["Teacher eligibility tests vary by state and school level. CTET is the central example linked here.","Check which test the recruiting authority accepts and which teaching qualification matches the intended class range.","Use the appropriate level’s syllabus to prepare child development, pedagogy, language and subject questions."],
   "university-entrance-exams":["Universities may use a common entrance examination or run their own selection. CUET UG is one example.","Start from the programme page. Match the award, qualifying subjects and test papers before completing any form.","Check the accepted paper codes and language choices. Build a short practice set from the exact domain syllabus."]
 };

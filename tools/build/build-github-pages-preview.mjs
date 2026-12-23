@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { publishDirectory } from "./public-directory.mjs";
 // A review artifact, not a production build. Never alters the checked-in application.
 import { removeRetiredAssessmentLinks } from "./retired-assessment.mjs";
 import { campusProfiles, legacyCampusPage } from './campus-pages.mjs';
@@ -139,6 +140,7 @@ export async function build() {
     if (!generatedInstitutionPages) throw new Error('Institution generation produced no HTML.');
     await copy(path.join(ROOT, '_site', 'data', 'phase1-institution-coverage.json'), 'data/phase1-institution-coverage.json');
   }
+  await publishDirectory(DEST);
   await fs.writeFile(path.join(DEST, '.nojekyll'), '');
   await fs.writeFile(path.join(DEST, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   // The branch-only review link follows the exact commit that was checked out, not the production manifest.

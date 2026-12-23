@@ -202,7 +202,7 @@
         /^(?:(?:careers|courses|exams)\/[\w-]+\/|counselor-library\/#module-[IVX]+|pathways\/)$/.test(
           path,
         ) &&
-        (kind === "Guide" || due >= today),
+        (kind === "Guide" || due === null || due >= today),
     );
     if (!rows.length) throw Error();
     const campuses = await fetch("../assets/directory-institutions.json")

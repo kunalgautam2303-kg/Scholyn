@@ -34,7 +34,7 @@ const staticPages = [
 // A hub belongs in the sitemap only when its page deliberately opts into
 // indexing, has its own canonical URL, and does not require sign-in.
 for (const slug of ['schools', 'pathways', 'faq', 'skills', 'about',
-  'counselor-library', 'counselor-academy', 'discover', 'planning', 'career-guidance',
+  'experts', 'counselor-library', 'counselor-academy', 'discover', 'planning', 'career-guidance',
   'courses-after-12th', 'for-parents', 'science-stream', 'commerce-stream', 'humanities-stream']) {
   const pathname = '/' + slug + '/';
   const url = SEO_CONFIG.siteUrl + pathname;
