@@ -6,7 +6,7 @@ const base = 'http://127.0.0.1:4173/';
 const guide = base + 'careers/stream-guide.html';
 const login = base + 'auth/student-guide-login.html';
 const signup = base + 'auth/student-guide-signup.html';
-const browser = await chromium.launch();
+const browser = await chromium.launch({headless:true,args:["--no-sandbox"],...(process.env.SCHOLYN_CHROMIUM?{executablePath:process.env.SCHOLYN_CHROMIUM}:{})});
 await mkdir('artifacts/student-guide-qa', {recursive:true});
 const fakeBackend = `
   window.ScholynFirebase = {
@@ -148,6 +148,31 @@ try {
     assert.equal(await page.evaluate(() => JSON.stringify({...localStorage,...sessionStorage}).includes('6000000000')),false);
     await page.locator('#streamWorkspace').waitFor({state:'visible'});
     assert.equal(await page.locator('button[data-stage="secondary"]').getAttribute('aria-pressed'),'true');
+    const counselorCard=page.getByRole('complementary',{name:'Connect with a certified counsellor'});
+    await counselorCard.waitFor({state:'visible'});
+    assert.equal(await counselorCard.getByRole('link',{name:'Connect with a counsellor'}).getAttribute('href'),'../experts/');
+    assert.equal(await counselorCard.getByRole('link',{name:'Ask Scholyn about availability'}).getAttribute('href'),'../about/#contact');
+    const placement=await page.evaluate(()=>{
+      const c=document.querySelector('#stream-counsellor-card').getBoundingClientRect();
+      const h=document.querySelector('main h1').getBoundingClientRect();
+      const tabs=document.querySelector('[aria-label="Education stages"]').getBoundingClientRect();
+      return {left:c.left,right:c.right,top:c.top,bottom:c.bottom,headlineRight:h.right,tabsBottom:tabs.bottom,wide:innerWidth>=1024,viewport:innerWidth};
+    });
+    assert.ok(placement.left>=0 && placement.right<=placement.viewport+1, 'Counsellor card must fit viewport');
+    if(placement.wide) assert.ok(placement.left>=placement.headlineRight-2,'Card must be to the right of the headline on desktop');
+    else assert.ok(placement.top>=placement.tabsBottom-2,'Card must be below stage controls on mobile');
+    assert.equal(await page.locator('#compass-needle').count(),0);
+    await page.screenshot({path:`artifacts/student-guide-qa/counsellor-card-${width}.png`,fullPage:false});
+    await counselorCard.getByRole('link',{name:'Connect with a counsellor'}).click();
+    await page.waitForURL(base+'experts/');
+    await page.getByRole('heading',{name:'No verified counselors are listed yet.'}).waitFor();
+    assert.equal(await page.getByRole('link',{name:'Contact Scholyn about counsellor availability'}).getAttribute('href'),'../about/#contact');
+    assert.equal(await page.locator('.expert-card').count(),0);
+    assert.equal(await page.getByRole('button',{name:'Book Appointment'}).count(),0);
+    await page.getByRole('link',{name:'Return to your signed-in career planner'}).click();
+    await page.waitForURL(guide);
+    await page.locator('#streamWorkspace').waitFor({state:'visible'});
+    assert(await counselorCard.isVisible());
     await page.screenshot({path:`artifacts/student-guide-qa/stream-guide-${width}.png`,fullPage:true});
     await page.locator('button[data-stage="senior"]').click();
     assert.equal(await page.locator('button[data-stage="senior"]').getAttribute('aria-pressed'),'true');
@@ -197,6 +222,19 @@ try {
   await page.waitForURL(guide);
   await page.locator('#streamWorkspace').waitFor({state:'visible'});
 
+  // Only the fictional verified profile is shown. Never submit an inquiry.
+  await page.route(base+'data/counselors.json', route => route.fulfill({contentType:'application/json',body:JSON.stringify({counselors:[
+    {id:'qa-verified',verified:true,name:'Fictional Verified Counsellor',title:'Test profile',organization:'Fictional School',bio:'QA only',specializations:['Class 10'],languages:['English'],rating:'—',sessions:'—',nextSlot:'Confirm availability'},
+    {id:'qa-unverified',verified:false,name:'Fictional Unverified Counsellor',specializations:['Class 10'],languages:[]}
+  ]})}));
+  await page.goto(base+'experts/');
+  await page.getByRole('heading',{name:'Fictional Verified Counsellor'}).waitFor();
+  assert.equal(await page.getByRole('heading',{name:'Fictional Unverified Counsellor'}).count(),0);
+  await page.getByRole('button',{name:'Book Career Guidance Session'}).click();
+  await page.getByRole('heading',{name:'Book a career guidance session with Fictional Verified Counsellor'}).waitFor();
+  await page.getByRole('button',{name:'Close',exact:true}).click();
+  assert.equal(await page.locator('#expertModal').isVisible(),false);
+  console.log('Verified-only directory and request dialog verified without submission');
   const preview = await browser.newPage();
   await preview.goto(base+'Scholyn/auth/student-guide-login.html');
   for (const label of ['Email ID','Password']) {
