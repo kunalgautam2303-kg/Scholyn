@@ -23,7 +23,13 @@ function hasTheme(css,seen=new Set()){
 const report={pages:publicHtml.length,themed:0,redirects:[],missingTheme:[],rootRelativeAssets:[],samples:[],errors:[]};
 for(const file of publicHtml){
   const html=read(file);
-  if(/http-equiv=["']refresh["']/i.test(html)&&!/<main\b/i.test(html)){report.redirects.push(file);continue;}
+  // The three retired assessment bookmarks retain an accessible fallback <main>.
+  // Treat only their inert, noindex, exact-destination redirect as a redirect, not a full page.
+  const retiredAssessmentRedirect = ['assessment/index.html','assessment/report.html','career-assessment/index.html'].includes(file)
+    && /http-equiv=["']refresh["'][^>]*content=["']0;url=\.\.\/career-guidance\/["']/i.test(html)
+    && /name=["']robots["'][^>]*content=["']noindex,nofollow["']/i.test(html)
+    && !/<script\b/i.test(html);
+  if(retiredAssessmentRedirect || (/http-equiv=["']refresh["']/i.test(html)&&!/<main\b/i.test(html))){report.redirects.push(file);continue;}
   const css=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)].map(m=>m[1].split('?')[0]).filter(u=>!/^https?:|^\/\//.test(u));
   // The standalone, network-isolated school walkthrough ships its own theme.
   const standalone = file === 'school-dashboard/index.html' && html.includes("connect-src 'none'")
