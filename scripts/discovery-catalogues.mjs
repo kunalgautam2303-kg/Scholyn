@@ -1,5 +1,6 @@
 // The directory only gets records that passed the same publication gates as search.
 // Extra campus links are directory entries and never become indexed course guides.
+import {studentCourses,studentExams} from "./student-routes.mjs";
 import fs from "node:fs";
 import { courseStudyLevel, courseCollectionGroup } from "./scholyn-seo/renderers.mjs";
 
@@ -45,17 +46,28 @@ function examStages(level) {
 
 export function writeCatalogues(approved) {
   const published = (r) => ({id:r.slug, title:r.name || r.title, due:r.nextReviewAt});
+  const domains = new Map(), skills = new Map();
+  const read = file=>JSON.parse(fs.readFileSync("data/"+file,"utf8"));
+  for(const domain of read("careers.json").domains){
+    for(const item of read(domain.file).careers){
+      if(!domains.has(item.id)) domains.set(item.id,new Set());
+      domains.get(item.id).add(domain.name);
+      skills.set(item.id,[...(skills.get(item.id)||[]),...(item.skills||[]).slice(0,4)]);
+    }
+  }
   const careers = approved.careers.map(r => ({
-    ...published(r), fields:[...new Set([r.domain.name,
+    ...published(r), fields:[...new Set([r.domain.name,...(domains.get(r.slug)||[]),
       ...(/\bdesigner\b|\bdesign\b/i.test(r.name) ? ["Design"] : []),
-      ...(/\bengineer(?:ing)?\b/i.test(r.name) ? ["Engineering"] : [])])], note:r.focus, keywords:(r.aliases || []).join(" ")
+      ...(/\bengineer(?:ing)?\b/i.test(r.name) ? ["Engineering"] : [])])], note:r.focus,
+    keywords:[...(r.aliases||[]),r.name,r.domain.name,...(skills.get(r.slug)||[]),
+      r.name.split(/\s+/).map(s=>s[0]).join("")].join(" ")
   }));
   const courses = new Map();
   for (const r of approved.courses) {
     const key = r.name.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/^btechin/,"btech");
     const previous = courses.get(key);
     const course = {...published(r), fields:courseFields(r), degree:degree(r.name),
-      level:courseStudyLevel(r), keywords:(r.aliases || []).join(" ")};
+      level:courseStudyLevel(r), keywords:[...(r.aliases||[]),r.name,degree(r.name),...courseFields(r)].join(" ")};
     if (!previous) courses.set(key, course);
     else {
       const [chosen, alias] = /is a source-backed Indian course guide anchored to/.test(r.overview || "")
@@ -67,7 +79,19 @@ export function writeCatalogues(approved) {
   }
   const examMeta = JSON.parse(fs.readFileSync("data/exams.json","utf8"));
   const meta = new Map((examMeta.exams || examMeta).map(r=>[r.id,r]));
-  const exams = approved.exams.map(r => {
+  const portals = {
+    afcat:"https://afcat.edcil.co.in/",
+    "cuet-pg":"https://exams.nta.nic.in/cuet-pg/",
+    "nchm-jee":"https://exams.nta.nic.in/nchm-jee/",
+    "gate-for-pg":"https://gate2027.iitm.ac.in/",
+    "gate-psychology-selected-programs":"https://gate2027.iitm.ac.in/",
+    "state-psc":"https://www.upsc.gov.in/external-links/state-public-service-commissions",
+    "state-law-entrance-tests":"https://cetcell.mahacet.org/"
+  };
+  const aliases = {"neet-ug":["neet"],"state-psc":["state-public-service-exams"],
+    "university-entrance-exams":["university-entrance-tests"]};
+  const skip = new Set(["ssc-exams",...Object.values(aliases).flat()]);
+  const exams = approved.exams.filter(r=>!skip.has(r.slug)).map(r => {
     const extra = meta.get(r.id);
     // Use the published profile level. Legacy levelGroup and examType mislabel
     // several multi-level admissions as recruitment or Class 10 exams.
@@ -81,12 +105,15 @@ export function writeCatalogues(approved) {
     if (/agriculture/i.test(r.fullName)) fields.add("Agriculture & Environment");
     if (/architecture/i.test(r.fullName)) fields.add("Architecture");
     return {...published(r), fields:[...fields], note:r.fullName,
-      level:r.level, stages:examStages(r.level),
-      url:/^https:\/\//i.test(r.officialWebsite) ? r.officialWebsite : ""};
+      level:examStages(r.level).join(" / "), levelDetail:r.level, stages:examStages(r.level),
+      aliases:aliases[r.slug]||[], keywords:r.slug.startsWith("ssc-")?"SSC exams Staff Selection Commission":r.fullName,
+      url:portals[r.slug] || (/^https:\/\//i.test(r.officialWebsite) ? r.officialWebsite : "")};
   });
-  for (const [key,entries] of Object.entries({careers,courses:[...courses.values()],exams})) {
+  const catalogues={careers,courses:[...courses.values(),...studentCourses],exams:[...exams,...studentExams]};
+  for (const [key,entries] of Object.entries(catalogues)) {
     entries.sort((a,b)=>a.title.localeCompare(b.title,"en"));
     if (new Set(entries.map(r=>r.id)).size !== entries.length) throw Error("Duplicate id in "+key);
     fs.writeFileSync("assets/directory-"+key+".json",JSON.stringify(entries)+"\n");
   }
+  return catalogues;
 }

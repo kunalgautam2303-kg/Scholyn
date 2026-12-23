@@ -11,7 +11,7 @@ import { buildPublicSearchIndex } from "./scholyn-seo/public-search-index.mjs";
 
 const records = await loadCollections();
 const approved = {};
-const dates = new Map();
+
 const researchData = JSON.parse(fs.readFileSync("assets/course-sources.json", "utf8"));
 const research = new Map(researchData.reviews.map(r => [r.courseId, r]));
 const csv = value => /[,"\n\r]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
@@ -50,28 +50,37 @@ for (const type of ["careers", "courses", "exams", "universities"]) {
       if (type === "courses") throw Error("Missing published route " + route);
       return false;
     }
-    dates.set("/" + route, record.nextReviewAt);
+
     return true;
   });
 }
+const catalogues = writeCatalogues(approved);
 const publicIndex = buildPublicSearchIndex(approved);
-fs.mkdirSync("data/generated", { recursive: true });
-fs.writeFileSync("data/generated/public-search-index.json", JSON.stringify(publicIndex, null, 2) + "\n");
-for (const item of publicIndex.records) {
-  const terms = [item.domainName, ...item.aliases];
-  if (item.href === "/exams/nata/") terms.push("architecture barch");
-  if (item.href === "/careers/architect/") terms.push("architecture buildings barch");
-  rows.push([item.kind, item.name, item.href.slice(1), terms.join(" "), dates.get(item.href)]);
+const canonical = new Map(publicIndex.records.map(r=>[r.href,r]));
+publicIndex.records=[];
+for (const [folder,entries] of Object.entries(catalogues)) {
+  for(const row of entries) {
+    const route = folder+"/"+row.id+"/";
+    const kind = {careers:"Career",courses:"Course",exams:"Exam"}[folder];
+    const item = row.supplement
+      ? {name:row.title,kind,href:"/discover/?read="+route,domainName:row.fields[0],aliases:[],directory:true}
+      : canonical.get("/"+route);
+    if(!item) throw Error("Published directory entry missing from search: "+route);
+    item.aliases=[...new Set([...item.aliases,row.keywords,...row.fields].filter(Boolean))];
+    publicIndex.records.push(item);
+    rows.push([kind,item.name,route,item.aliases.join(" "),row.due||null]);
+  }
 }
-for (const { number, title, summary } of JSON.parse(fs.readFileSync("data/counselor-library.json")).modules)
-  rows.push(["Guide", title, "counselor-library/#module-" + number, summary]);
-rows.push([
-  "Course",
-  "B.Arch · subject check",
-  "pathways/",
-  "architecture buildings NATA GGSIPU 2026",
-  "2027-01-01",
-]);
+function guide(name,route,terms){
+  rows.push(["Guide",name,route,terms]);
+  publicIndex.records.push({name,kind:"Guide",href:"/"+route,domainName:"Guidance",aliases:[terms]});
+}
+for(const {number,title,summary} of JSON.parse(fs.readFileSync("data/counselor-library.json")).modules)
+  guide(title,"counselor-library/#module-"+number,summary);
+guide("B.Arch · subject check","pathways/","architecture buildings NATA GGSIPU");
+publicIndex.records.sort((a,b)=>a.name.localeCompare(b.name,"en")||a.href.localeCompare(b.href));
+fs.mkdirSync("data/generated",{recursive:true});
+fs.writeFileSync("data/generated/public-search-index.json", JSON.stringify(publicIndex,null,2)+"\n");
 rows.sort((a, b) => (a[2] < b[2] ? -1 : a[2] === b[2] ? 0 : 1));
 console.log(
   Object.fromEntries(
@@ -82,6 +91,5 @@ console.log(
 );
 fs.writeFileSync("assets/discovery.json", JSON.stringify(rows) + "\n");
 fs.writeFileSync("docs/course-review-queue.csv", queue.join("\n") + "\n");
-writeCatalogues(approved);
 writeProgrammes(JSON.parse(fs.readFileSync("assets/directory-courses.json","utf8")));
 await writeLibraryCounts();

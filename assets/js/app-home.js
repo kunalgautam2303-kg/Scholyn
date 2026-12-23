@@ -42,7 +42,7 @@ function normalizePublicSearchHref(href) {
     const value = typeof href === "string" ? href : "";
     const candidate = homepageSearchBasePath !== "/" && value.startsWith(homepageSearchBasePath)
         ? "/" + value.slice(homepageSearchBasePath.length) : value;
-    return /^\/(?:careers|courses|exams)\/[a-z0-9-]+\/$/.test(candidate)
+    return /^\/(?:(?:careers|courses|exams)\/[a-z0-9-]+\/|discover\/\?read=(?:courses|exams)\/[a-z0-9-]+\/|counselor-library\/#module-[IVX]+|pathways\/)$/.test(candidate)
         ? homepageSearchBasePath + candidate.slice(1) : "";
 }
 
@@ -253,7 +253,7 @@ async function loadHomeSearchIndex() {
                 const payload = await response.json();
                 if (payload.schemaVersion === 1 && payload.source === "published-seo-collections") {
                     publicItems = (Array.isArray(payload.records) ? payload.records : [])
-                        .filter(item => /^(Career|Course|Exam)$/.test(item.kind) &&
+                        .filter(item => /^(Career|Course|Exam|Guide)$/.test(item.kind) &&
                             normalizePublicSearchHref(item.href))
                         .map(item => ({
                             ...item, href: normalizePublicSearchHref(item.href), name: String(item.name || ""),

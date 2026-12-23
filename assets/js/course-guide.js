@@ -20,6 +20,8 @@ const design = {
   "Mobility and Vehicle Design": ["Transport, ergonomics and vehicle form","Study how passengers enter, travel and exit under different space constraints.","Map a bus journey with luggage. Sketch a boarding layout and test the turning space on a scale plan.","Transport research, vehicle interiors and mobility design","Compare modelling facilities and industry project briefs."]
 };
 const routes = [
+  [/Graduate entry/, "Complete a qualifying degree first. Check the university’s subject and marks rules before applying.", "Check the published duration, practical placements and attendance requirements."],
+  [/Professional qualifications/, "Check foundation registration and the separate direct entry rules for eligible graduates.", "Compare examination stages, compulsory training and registration validity."],
   [/PhD/, "Read the department’s research areas and recent publications. Identify a potential supervisor, then verify qualifying degrees, entrance or fellowship routes, proposal format and interview criteria.", "Compare minimum registration time, funding period, coursework and thesis milestones."],
   [/PG Diploma|Postgraduate/, "Match your bachelor’s transcript to the required subjects, credits and marks. Check accepted entrance papers and whether the department needs a separate application.", "Check semester count, practical hours, dissertation or internship time and the final award."],
   [/Diploma|Certificate/, "Find the minimum school class or prior qualification for this exact award. Check subject, age and practical experience rules with the awarding body.", "Check total training hours, supervised placement, assessment and whether credits can transfer."],
@@ -35,6 +37,7 @@ export function courseGuide(row, refs, subjects) {
   const studio=(nid || source==="IDC School of Design, IIT Bombay") && Object.hasOwn(design,name) && design[name];
   const [,entry,time]=routes.find(([re])=>re.test(level+" "+degree));
   const links=url?[[source,url]]:[];
+  if(row.evidence && row.evidence.url!==url)links.push([row.evidence.source,row.evidence.url]);
   const sections=[];
   if(studio){
     const [focus,process,activity,work,fit]=studio;
