@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-06",
+  "generatedAt": "2026-12-23",
   "policy": "Relations are created only from explicit profile fields plus exact/contained entity aliases. No semantic or probabilistic relationship is invented.",
   "summary": {
     "exams": 150,
@@ -9,7 +9,7 @@
     "careerExamLinks": 984,
     "careerCourseLinks": 139,
     "examCareerLinks": 689,
-    "examCourseLinks": 36
+    "examCourseLinks": 35
   },
   "exams": {
     "afcat": {
@@ -1015,35 +1015,12 @@
       ],
       "courses": [],
       "unresolvedCourseOrPostNames": [
-        "Professional certification route",
-        "Accounting, finance or banking careers",
-        "Intermediate/professional levels after foundation where applicable",
-        "Recruitment or licensing pathways where applicable"
+        "Progression to CA Intermediate after passing Foundation and the Class 12 qualifying examination"
       ],
       "institutions": [
         {
-          "name": "Professional bodies",
-          "href": "/universities/?search=Professional%20bodies",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Banks",
-          "href": "/universities/?search=Banks",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Financial institutions",
-          "href": "/universities/?search=Financial%20institutions",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Accounting firms",
-          "href": "/universities/?search=Accounting%20firms",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Corporate finance teams",
-          "href": "/universities/?search=Corporate%20finance%20teams",
+          "name": "Institute of Chartered Accountants of India (ICAI)",
+          "href": "/universities/?search=Institute%20of%20Chartered%20Accountants%20of%20India%20(ICAI)",
           "basis": "exam outcome institution/service name"
         }
       ]
@@ -3215,7 +3192,7 @@
     },
     "icar-aieea": {
       "id": "icar-aieea",
-      "name": "ICAR AIEEA",
+      "name": "ICAR AIEEA (PG)",
       "href": "/careers/exam.html?exam=icar-aieea",
       "careers": [
         {
@@ -3283,37 +3260,15 @@
           "basis": "exact related-career name match"
         }
       ],
-      "courses": [
-        {
-          "id": "engineering",
-          "name": "Engineering",
-          "href": "/courses/engineering/",
-          "basis": "explicit outcome/course match"
-        }
-      ],
+      "courses": [],
       "unresolvedCourseOrPostNames": [
-        "B.Tech / B.E. programs",
-        "Architecture or planning pathways where applicable"
+        "Master’s programmes in agriculture and allied sciences under the ICAR All India Quota",
+        "ICAR postgraduate scholarships subject to the current award conditions"
       ],
       "institutions": [
         {
-          "name": "Engineering colleges",
-          "href": "/universities/?search=Engineering%20colleges",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Technology institutes",
-          "href": "/universities/?search=Technology%20institutes",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Private universities",
-          "href": "/universities/?search=Private%20universities",
-          "basis": "exam outcome institution/service name"
-        },
-        {
-          "name": "Participating state and national institutions",
-          "href": "/universities/?search=Participating%20state%20and%20national%20institutions",
+          "name": "Participating agricultural universities and ICAR institutions in the current PG admission and counselling bulletin",
+          "href": "/universities/?search=Participating%20agricultural%20universities%20and%20ICAR%20institutions%20in%20the%20current%20PG%20admission%20and%20counselling%20bulletin",
           "basis": "exam outcome institution/service name"
         }
       ]
@@ -14306,7 +14261,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -14327,7 +14282,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -14363,7 +14318,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -14384,7 +14339,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -14405,7 +14360,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -14426,7 +14381,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -14455,7 +14410,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "exam related-career match"
         },
@@ -17643,7 +17598,7 @@
       "exams": [
         {
           "id": "icar-aieea",
-          "name": "ICAR AIEEA",
+          "name": "ICAR AIEEA (PG)",
           "href": "/careers/exam.html?exam=icar-aieea",
           "basis": "explicit entrance-route match"
         },

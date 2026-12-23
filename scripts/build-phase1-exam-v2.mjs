@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { writeJsonWithRetry } from './write-file-retry.mjs';
 import { buildReviewedExamExpansion } from './exam-coverage-150.mjs';
+import { reviewedInventory, reviewedBase, applyReviewedExamCorrection } from './reviewed-exam-corrections.mjs';
 
 const root = process.cwd();
 const dataDir = path.join(root, 'data');
@@ -173,7 +174,11 @@ function buildProfile(item,base,all){
   const syllabus=syllabusFor(base,item);
   const profile={schemaVersion:2,id:item.id,name:item.name,fullName:clean(base.fullName||item.fullName||item.name),authority,category:clean(item.category||base.category||'general'),level:clean(item.level||base.level||'See official notification'),scope:inferScope(item,authority),examType:unique([clean(item.category||base.category),/recruit|officer|service/i.test(`${item.name} ${item.description}`)?'recruitment':'admission/qualification']),officialWebsite:authority.officialWebsite,overview:overviewFor(item,base,authority,outcomes),eligibility:clean(base.eligibility||''),mode:clean(base.mode||item.mode||''),frequency:clean(base.frequency||item.frequency||''),syllabus:textList(base.syllabus),examPattern:clean(base.examPattern||base.pattern||''),admissionOptions:textList(base.admissionOptions||base.courses||base.posts),applicationProcess:textList(base.applicationProcess),preparationTips:textList(base.preparationTips),acceptedBy:textList(base.acceptedBy||base.institutions||base.services),relatedCareers:relatedCareerNames(base),eligibilityFramework:eligibilityFor(item,base,authority),patternFramework:patternFor(base,item),syllabusFramework:syllabus,selectionProcess:selectionFor(base,item,outcomes),admissionOrRecruitmentOutcomes:outcomes,preparation:null,relatedExams:all.filter(x=>x.id!==item.id && x.category===item.category).slice(0,6).map(x=>x.name),sources:[source(item,authority)],profileComplete:true,reviewStatus:STATUS,lastVerifiedAt:VERIFIED_AT,nextReviewAt:NEXT_REVIEW};
   profile.preparation=preparationFor(base,item,syllabus);
+  applyReviewedExamCorrection(profile);
   profile.faqs=faqList(profile);
+  if (['icar-aieea', 'ca-foundation'].includes(profile.id)) {
+    for (const faq of profile.faqs) faq.sourceRefs = profile.sources.map(source => source.id);
+  }
   return profile;
 }
 function removeCycleFields(profile){
@@ -190,7 +195,7 @@ async function main(){
   const inventory=[
     ...(inventoryDoc.exams||[]).filter(item=>!expansionIds.has(item.id)),
     ...reviewedExpansion
-  ].sort((first,second)=>String(first.id).localeCompare(String(second.id)));
+  ].map(reviewedInventory).sort((first,second)=>String(first.id).localeCompare(String(second.id)));
   if(inventory.length!==150) throw new Error(`Exam phase requires exactly 150 reviewed inventory records; found ${inventory.length}.`);
   const legacyDoc=await readOptional(path.join(dataDir,'exam-details.json'));
   const legacyById=new Map((legacyDoc.exams||[]).map(x=>[x.id,x]));
@@ -204,7 +209,7 @@ async function main(){
     const base=expansionIds.has(item.id)
       ? {...(expansionById.get(item.id)||item)}
       : {...(item||{}),...(legacyById.get(item.id)||{}),...(existing?.exam||{})};
-    const profile=removeCycleFields(buildProfile(item,base,inventory));
+    const profile=removeCycleFields(buildProfile(item,reviewedBase(item,base),inventory));
     const target=existing?.file || path.join(generatedDir,`${item.id}.json`);
     const wrapper=existing?.doc && Object.keys(existing.doc).length?{...existing.doc,exam:profile}:{schemaVersion:1,migration:{phase:'Phase-1-V2',domain:'exams',sourceFile:'data/exams.json',targetPath:path.relative(root,target),sourceAvailable:Boolean(legacyById.get(item.id)),recordCount:1},exam:profile};
     await writeJsonWithRetry(target, wrapper);

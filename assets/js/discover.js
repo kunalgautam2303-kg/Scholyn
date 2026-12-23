@@ -59,7 +59,7 @@
     if (options.childElementCount) context.append(options);
     for (const [key, label] of Object.entries(kinds)) {
       if (filter && filter !== key) continue;
-      const matches = rows.filter(
+      let matches = rows.filter(
         ([kind, title, , terms]) =>
           (kind === key || (key === "Institution" && institutions.includes(kind))) &&
           words.every((term) => norm(title + " " + terms).includes(term)),
@@ -74,6 +74,8 @@
               ? 2
               : 3;
       matches.sort((a, b) => rank(a) - rank(b) || a[1].localeCompare(b[1], "en"));
+      if (key === "Course" && window.scholynDirectoryData?.courseResultGroups)
+        matches = window.scholynDirectoryData.courseResultGroups(matches);
       count += matches.length;
       more ||= matches.length > limit;
       const grid = make("div", "", "results");
@@ -83,6 +85,11 @@
           kind === "Skill" || kind === "Guide" || path === "pathways/" ? "../" + path : address({ ...searchState(), read: path });
         const a = link("", destination);
         a.append(make("small", kind + " ↗"), make("strong", title));
+        if (kind === "Course") {
+          const pair = window.scholynDirectoryData?.courseGuideExamples(path.split("/")[1]) || [];
+          if (pair.length && pair.every(item=>rows.some(row=>row[2]==="courses/"+item.id+"/")))
+            a.append(make("span","Two reviewed programme guides"));
+        }
         if (kind === "College" || kind === "University" || kind === "Institute")
           a.append(make("span", terms.split(" · ").slice(0,3).join(" · ")));
         grid.append(a);
@@ -117,6 +124,23 @@
       link("Prepare family brief", planner + "#brief"),
     );
     guide.append(nav);
+    if (kind === "Course") {
+      const alternatives=(window.scholynDirectoryData?.courseGuideExamples(path.split("/")[1]) || [])
+        .filter(item=>rows.some(row=>row[2]==="courses/"+item.id+"/"));
+      if (alternatives.length>1) {
+        const choices=make("div","","notice");
+        choices.append(make("strong","Reviewed programme examples"),make("p","Entry requirements and curriculum can differ. Read the specific programme guide."));
+        const links=make("nav");
+        links.setAttribute("aria-label","Reviewed programme examples");
+        for(const item of alternatives) {
+          const route="courses/"+item.id+"/";
+          if (route!==path) links.append(link(item.label,address({...searchState(),read:route})));
+          else links.append(make("span",item.label+" · Current guide"));
+        }
+        choices.append(links);
+        guide.append(choices);
+      }
+    }
     const linked = skills.filter(s => s.careers.some(id => path === "careers/" + id + "/")
       || path === "courses/" + s.program + "/" || path === "exams/" + s.exam + "/");
     if (linked.length) {

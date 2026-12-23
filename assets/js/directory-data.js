@@ -167,5 +167,27 @@ window.scholynDirectoryData = (() => {
     }
     return result.some(r=>r.status==="rejected");
   }
-  return {expand,official};
+  // These are degree-name aliases, not interchangeable evidence: keep both
+  // verified programme guides and bookmark routes available.
+  const courseGuidePairs = [
+    [{id:"b-tech-agricultural-engineering",label:"TNAU Coimbatore · college evidence"}, {id:"btech-in-agricultural-engineering",label:"TNAU Coimbatore · admissions evidence"}],
+    [{id:"b-tech-biotechnology",label:"TNAU Coimbatore"}, {id:"btech-in-biotechnology",label:"NIT Warangal"}],
+    [{id:"b-tech-food-technology",label:"TANUVAS Koduveli"}, {id:"btech-in-food-technology",label:"TNAU Coimbatore"}]
+  ];
+  function courseGuideExamples(id) {
+    return courseGuidePairs.find(pair=>pair.some(example=>example.id===id)) || [];
+  }
+  function courseResultGroups(matches) {
+    const groups = new Map();
+    for(const row of matches) {
+      const id=row[2].split("/")[1];
+      const pair=row[0]==="Course"?courseGuideExamples(id):[];
+      // A matched result is never suppressed unless its exact explicitly
+      // grouped sibling is already present in the same visible result set.
+      const key=pair[0]?.id || row[2];
+      if(!groups.has(key)) groups.set(key,row);
+    }
+    return [...groups.values()];
+  }
+  return {expand,official,courseGuideExamples,courseResultGroups};
 })();
