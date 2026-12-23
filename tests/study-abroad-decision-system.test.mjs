@@ -38,6 +38,12 @@ test("Study Abroad decision-system runtime/source mirrors are identical", () => 
 test("decision system preserves the official-source renderer and adds account-aware decision layers", () => {
   for (const [runtime] of pages) {
     const html = read(runtime);
+    if (runtime === "study-abroad/index.html") {
+      assert.match(html, /study-abroad-v4\.js/);
+      assert.match(html, /href="\.\/application-planner\/"/);
+      assert.doesNotMatch(html, /googletagmanager|cdn\.tailwindcss/);
+      continue;
+    }
     assert.match(html, /firebase-config\.js/);
     assert.match(html, /firebase-service\.js/);
     assert.match(html, /study-abroad-library\.js/);

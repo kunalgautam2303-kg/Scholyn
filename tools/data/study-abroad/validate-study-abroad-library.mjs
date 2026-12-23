@@ -210,7 +210,10 @@ for (const route of expectedRoutes) {
   const html = await fs.readFile(route, 'utf8');
   assert.match(html, /Study Abroad|study-abroad/i, `${route} should be a Study Abroad page.`);
   assert.match(html, /<link rel="canonical"/i, `${route} needs canonical metadata.`);
-  assert.match(html, /study-abroad-library\.js/i, `${route} must load the shared renderer.`);
+  if (route === "study-abroad/index.html") {
+    assert.match(html, /study-abroad-v4\.js/i, "Study Abroad landing page must load the new renderer.");
+    assert.match(html, /href="\.\/application-planner\/"/, "Keep the account-aware original planner reachable.");
+  } else assert.match(html, /study-abroad-library\.js/i, `${route} must load the shared renderer.`);
 }
 
 const home = await fs.readFile('index.html', 'utf8');
