@@ -41,6 +41,10 @@ const directoryRoots = new Map([
 ]);
 
 export function prepareHtml(text, rewrite, file) {
+  // Account privacy actions belong on production, never the disconnected preview.
+  if (file === 'study-abroad/index.html') {
+    text = text.replace('href="../auth/student-guide-privacy.html">Privacy</a>', 'href="https://scholyn.in/auth/student-guide-privacy.html">Privacy (live site)</a>');
+  }
   const type = directoryRoots.get(file);
   const redirect = type ? `<script>
 (() => {
