@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [development]
     paths:
+      - 'assets/css/guidance-counsellor.css'
+      - 'assets/images/kunal-gautam.jpg'
       - 'auth/student-guide-*.html'
       - 'assets/js/auth-gate.js'
       - 'assets/js/firebase-service.js'

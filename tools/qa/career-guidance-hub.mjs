@@ -23,9 +23,24 @@ try {
     assert.equal(await page.locator('[data-stage="graduate"]').getAttribute("aria-pressed"),"true");
     assert.equal(await page.evaluate(()=>window.SCHOLYN_PAGES_PREVIEW),undefined,"Public hub must not initialize account scripts");
     assert.equal(await page.getByRole("link",{name:/open the Class 10 guide/i}).getAttribute("href"),"../careers/stream-guide.html");
-    const counsellorLink=page.getByRole("link",{name:/Connect with a certified counsellor/i});
+    const counsellorLink=page.getByRole("link",{name:/Browse counsellor directory/i});
     assert.equal(await counsellorLink.getAttribute("href"),"../experts/");
     assert.ok(await counsellorLink.isVisible());
+    const card=page.locator('#guidance-counsellor-card');
+    await card.getByRole('heading',{name:'Connect with our Certified Career Counsellor'}).waitFor();
+    assert.equal(await card.getByText('Kunal Gautam',{exact:true}).count(),1);
+    assert.ok(await card.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
+    const wa=card.getByRole('link',{name:'Connect on WhatsApp'});
+    assert.ok(await wa.isVisible());
+    const waUrl=new URL(await wa.getAttribute('href'));
+    assert.equal(waUrl.origin,'https://wa.me');
+    assert.equal(waUrl.pathname,'/918791062303');
+    assert.ok(await wa.evaluate(el=>el.getBoundingClientRect().height>=44));
+    await wa.focus();
+    assert.ok(await wa.evaluate(el=>el===document.activeElement));
+    const cardRect=await card.boundingBox(), headingRect=await page.locator('h1').boundingBox();
+    assert.ok(width>=1024?cardRect.x>headingRect.x+headingRect.width-1:cardRect.y>headingRect.y+headingRect.height,
+      'Counsellor panel occupies the right side on desktop and stacks on mobile');
     for (const [stage,re] of [
       ["college",/internship or first job/i],["senior",/engineering & technology/i],["secondary",/vocational \/ skill-based/i]
     ]) {
@@ -86,7 +101,7 @@ try {
   const liveLinkTest = await browser.newPage();
   await liveLinkTest.route("**/*", route=>route.request().url().startsWith(root) ? route.continue() : route.abort());
   await liveLinkTest.goto(hub);
-  await liveLinkTest.getByRole("link",{name:/connect with a certified counsellor/i}).click();
+  await liveLinkTest.getByRole("link",{name:/Browse counsellor directory/i}).click();
   await liveLinkTest.waitForURL(root+"experts/");
   await liveLinkTest.getByRole("heading",{name:"No verified counselors are listed yet."}).waitFor();
   assert.equal(await liveLinkTest.locator(".expert-card").count(),0);
