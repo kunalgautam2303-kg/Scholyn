@@ -8,6 +8,8 @@ on:
       - 'assets/js/firebase-service.js'
       - 'careers/stream-guide.html'
       - 'assets/js/student-*'
+      - 'assets/js/experts.js'
+      - 'tests/stream-counsellor-card.test.mjs'
       - 'assets/js/preview-login.js'
       - 'assets/css/student-*'
       - 'tools/qa/student-stream-guide.mjs'
@@ -77,3 +79,15 @@ jobs:
           npx --yes firebase-tools@13.35.1 emulators:exec
           --project demo-scholyn --config firebase.emulators.json
           --only auth,firestore "node tools/qa/firebase-emulators.mjs"
+  production-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify repository inventory and build production artifact without deploying
+        run: npm ci && npm run repo:r9 && npm run production:build

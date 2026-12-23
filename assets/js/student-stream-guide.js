@@ -17,7 +17,6 @@
         secondary: {
           id: 'secondary',
           shortLabel: 'Class 9–10',
-          angle: -35,
           jumpLabels: ['01 Counsellor Helper', '02 Compare Streams', '03 Myths vs Facts', '04 Class 9–10 Q&A'],
           sec1Eyebrow: '01 / 04 · CLASS 9–10 COUNSELLOR SESSION',
           sec1Heading: 'Find your best Class 11 stream & subjects',
@@ -201,7 +200,6 @@
         senior: {
           id: 'senior',
           shortLabel: 'Class 11–12',
-          angle: 18,
           jumpLabels: ['01 Exam Counsellor', '02 Compare Exams', '03 Myths vs Facts', '04 Class 11–12 Q&A'],
           sec1Eyebrow: '01 / 04 · CLASS 11–12 COUNSELLOR SESSION',
           sec1Heading: 'Build your 1 Primary + 2 Backup exam stack',
@@ -380,7 +378,6 @@
         graduate: {
           id: 'graduate',
           shortLabel: 'After Class 12',
-          angle: 72,
           jumpLabels: ['01 Seat Counsellor', '02 Compare Routes', '03 Myths vs Facts', '04 After-12th Q&A'],
           sec1Eyebrow: '01 / 04 · AFTER CLASS 12 COUNSELLOR SESSION',
           sec1Heading: 'Should you freeze, upgrade, or take a drop?',
@@ -557,7 +554,6 @@
         college: {
           id: 'college',
           shortLabel: 'College Student',
-          angle: 128,
           jumpLabels: ['01 Career Counsellor', '02 Compare Paths', '03 Myths vs Facts', '04 College Q&A'],
           sec1Eyebrow: '01 / 04 · COLLEGE CAREER COUNSELLOR SESSION',
           sec1Heading: 'Build your 90-day next-role plan',
@@ -727,7 +723,6 @@
       // DOM refs
       const stageTabs = document.querySelectorAll('button[data-stage]');
       const sectionJumpBar = document.getElementById('section-jump-bar');
-      const compassNeedle = document.getElementById('compass-needle');
       const sec1Eyebrow = document.getElementById('sec1-eyebrow');
       const sec1Heading = document.getElementById('sec1-heading');
       const sec1Subcopy = document.getElementById('sec1-subcopy');
@@ -826,7 +821,6 @@
 
       function renderSection1Header() {
         const s = STAGE_DATA[currentStage];
-        if (compassNeedle) compassNeedle.style.transform = `rotate(${s.angle}deg)`;
         sec1Eyebrow.textContent = s.sec1Eyebrow;
         sec1Heading.textContent = s.sec1Heading;
         sec1Subcopy.textContent = s.sec1Subcopy;
