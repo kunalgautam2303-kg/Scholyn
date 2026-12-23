@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
+import { retireAssessmentLinksInArtifact } from "../tools/build/retired-assessment.mjs";
 import { includeHostingInput } from '../tools/build/hosting-inputs.mjs';
 import path from 'node:path';
 import { filterGovernmentExamLabels, isGovernmentAisheInstitution } from './public-education-policy.mjs';
@@ -51,6 +52,7 @@ const hubPages = await generateDirectoryPages(institutions);
 const sitemapReport = await generateInstitutionSitemaps(institutions, hubPages);
 const coverage = buildCoverageReport(institutions, hubPages, sitemapReport, curatedMaster, websiteStatus, nationalEnrichmentSummary);
 await writeJson('data/phase1-institution-coverage.json', coverage);
+console.log(`Retired assessment links removed from ${await retireAssessmentLinksInArtifact(OUTPUT_DIR)} generated pages.`);
 
 console.log(`Phase 1 production site generated in ${path.relative(ROOT, OUTPUT_DIR) || OUTPUT_DIR}.`);
 console.log(`Institution identity pages: ${format(institutions.length)}.`);
@@ -550,7 +552,7 @@ function renderLibraryDocument({ title, description, canonicalPath, body, script
 }
 
 function renderHeader(active = '') {
-  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/universities/"${active === 'directory' ? ' class="active"' : ''}>Colleges and universities</a><a href="/career-assessment/">Career Assessment</a></nav></div></header>`;
+  return `<header class="uni-header"><div class="uni-shell uni-nav"><a class="uni-logo" href="/"><img src="/assets/images/logo.png" alt="Scholyn Logo"><span><strong>Scholyn</strong><small>Career Discovery &amp; Education Network</small></span></a><nav class="uni-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/careers/">Career Library</a><a href="/universities/"${active === 'directory' ? ' class="active"' : ''}>Colleges and universities</a></nav></div></header>`;
 }
 
 function renderFooter() {

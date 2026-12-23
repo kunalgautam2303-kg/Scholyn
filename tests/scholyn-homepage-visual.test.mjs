@@ -501,7 +501,7 @@ try {
       assert.equal(frame.pathname,new URL('auth/register-'+application+'.html',BASE).pathname);
       const login = new URL(await panel.locator('a[href*="login.html"]').first().getAttribute('href'),page.url());
       assert.equal(login.searchParams.get('mode'),'school');
-      assert.equal(login.searchParams.get('next'),new URL('assessment/',BASE).href);
+      assert.equal(login.searchParams.get('next'),null);
     }
     assert.equal(await page.locator('#attendance, #session').count(),0);
     await page.close();

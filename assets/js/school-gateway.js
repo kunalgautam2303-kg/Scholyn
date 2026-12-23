@@ -6,15 +6,6 @@
   const panels = tabs.map(tab => document.getElementById('panel-' + tab.dataset.schoolRole));
   if (!tabs.length || panels.some(panel => !panel)) return;
 
-  // Only this named entry carries the known protected Assessment destination.
-  // It is not supplied by the visitor and adds no authentication entitlement.
-  if (new URLSearchParams(location.search).get('from') === 'assessment') {
-    document.querySelectorAll('a[href="../auth/login.html?mode=school"]').forEach(link => {
-      const target = new URL(link.href);
-      target.searchParams.set('next', new URL('../assessment/', location.href).href);
-      link.href = target.href;
-    });
-  }
 
   function select(index, focus = false) {
     root.dataset.selectedRole = tabs[index].dataset.schoolRole;

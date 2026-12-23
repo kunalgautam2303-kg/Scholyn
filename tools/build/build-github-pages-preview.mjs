@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // A review artifact, not a production build. Never alters the checked-in application.
+import { removeRetiredAssessmentLinks } from "./retired-assessment.mjs";
 import { campusProfiles, legacyCampusPage } from './campus-pages.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -55,7 +56,7 @@ export function prepareHtml(text, rewrite, file) {
   // Include a tab icon on generated pages, while preserving the homepage's existing icons.
   const icon = /<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["']/i.test(text)
     ? '' : '<link rel="icon" type="image/png" href="/assets/images/logo.png">';
-  return rewrite(text.replace(/<head(?:\s[^>]*)?>/i, '$&' + icon))
+  return rewrite(removeRetiredAssessmentLinks(text, file).replace(/<head(?:\s[^>]*)?>/i, '$&' + icon))
     .replace(/<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*>/gi, '')
     .replace(/<head(?:\s[^>]*)?>/i, '$&\n<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow,noarchive">\n<meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; form-action \'self\'; object-src \'none\'">' + redirect);
 }

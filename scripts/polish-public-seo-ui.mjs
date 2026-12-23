@@ -178,7 +178,7 @@ function publicFooter(type) {
     <div class="scholyn-public-footer-grid">
       <div><h3>Scholyn</h3><p>Career and education guidance for students exploring what to study, where to study and how to move forward.</p></div>
       <div><h4>Explore</h4><a href="/careers/">Careers</a><a href="/courses/">Courses</a>${institutionLink}</div>
-      <div><h4>Plan</h4><a href="/careers/exams.html">Entrance exams</a><a href="/study-abroad/">Study abroad</a><a href="/assessment/">Career assessment</a></div>
+      <div><h4>Plan</h4><a href="/careers/exams.html">Entrance exams</a><a href="/study-abroad/">Study abroad</a></div>
       <div><h4>Account</h4><a href="/auth/login.html">Sign in</a><a href="/auth/student-guide-signup.html">Create student account</a><a href="/faq/">Student FAQs</a></div>
     </div>
     <div class="scholyn-public-footer-bottom">© 2026 Scholyn. Verify current admission, fee, exam and regulatory details with the responsible official authority.</div>

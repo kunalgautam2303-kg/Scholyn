@@ -28,8 +28,8 @@ test('every published question directory belongs to the current catalogue', () =
 test('one institution directory and distinct public introductions to interactive tools', () => {
   const read = file => readFileSync(file, 'utf8');
   assert.match(read('planning/index.html'), /href="\.\.\/pathways\/"/);
-  assert.ok(read('career-assessment/index.html').includes('next=%2Fassessment%2F'));
-  assert.ok(read('assessment/index.html').includes('data-auth-gate="protected"'));
+  assert.ok(read('career-assessment/index.html').includes('url=../career-guidance/'));
+  assert.ok(read('assessment/index.html').includes('url=../career-guidance/'));
   for (const file of ['assets/js/dashboard-suite.js','assets/js/phase4-discovery.js','scripts/build-phase1-institution-site.mjs']) {
     assert.ok(!read(file).includes('university-connect/index.html'), file);
     assert.ok(read(file).includes('/universities/'), file);

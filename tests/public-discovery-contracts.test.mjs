@@ -38,7 +38,7 @@ test('only verified profiles may appear in the public counselor directory', () =
 
 test('static sitemap lists canonical hubs and excludes retired and protected tools', () => {
   const xml = read('sitemap-static.xml');
-  for (const hub of ['career-guidance','career-assessment','planning','pathways','discover',
+  for (const hub of ['career-guidance','planning','pathways','discover',
     'courses-after-12th','for-parents','science-stream','commerce-stream','humanities-stream']) {
     const url = 'https://scholyn.in/' + hub + '/';
     assert.equal(xml.split('<loc>' + url + '</loc>').length, 2, hub);
@@ -46,5 +46,5 @@ test('static sitemap lists canonical hubs and excludes retired and protected too
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), hub);
     assert.doesNotMatch(html, /name="robots"[^>]+noindex/i, hub);
   }
-  assert.doesNotMatch(xml, /\/(assessment|schools|counselor-academy|university-connect|campus)\//);
+  assert.doesNotMatch(xml, /\/(assessment|career-assessment|schools|counselor-academy|university-connect|campus)\//);
 });
