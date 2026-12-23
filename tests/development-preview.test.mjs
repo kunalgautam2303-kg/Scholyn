@@ -95,3 +95,12 @@ test('The campus root stays in place and old profile URLs use the current librar
   }
   assert.match(legacyCampusPage('universities/aishe-u-0786/index.html',''),/universities\/\?id=aishe-u-0786/);
 });
+
+test('Study Abroad preview links to live privacy details without enabling account access', () => {
+  const source = readFileSync(new URL('../study-abroad/index.html', import.meta.url), 'utf8');
+  const preview = prepareHtml(source, rewrite, 'study-abroad/index.html');
+  assert.match(source, /href="\.\.\/auth\/student-guide-privacy\.html">Privacy<\/a>/);
+  assert.match(preview, /href="https:\/\/scholyn\.in\/auth\/student-guide-privacy\.html">Privacy \(live site\)<\/a>/);
+  assert.match(preview, /connect-src 'self'; form-action 'self'/);
+  assert.doesNotMatch(preview, /href="\.\.\/auth\/student-guide-privacy\.html"/);
+});
