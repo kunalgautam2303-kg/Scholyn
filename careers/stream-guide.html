@@ -68,7 +68,7 @@
 
     <!-- Calm Editorial Hero + Stage Switcher + Numbered Jump Bar -->
     <section class="space-y-7">
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8 space-y-4">
           <p class="text-xs font-bold uppercase tracking-[0.12em] text-scholyn-royal">
             CAREER GUIDANCE · CLASS 10 STREAM PLANNER
@@ -79,7 +79,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-scholyn-muted max-w-2xl leading-relaxed">
-            Pick your stage below. Everything on this page—your 5-factor career counsellor session, side-by-side comparisons, reality checks, and Q&amp;A—adapts automatically so you can decide clearly on your own.
+            Pick your stage below. Everything on this page—your 5-factor career decision helper, side-by-side comparisons, reality checks, and Q&amp;A—adapts automatically so you can decide clearly on your own.
           </p>
 
           <!-- 4 Stage Tabs -->
@@ -103,34 +103,21 @@
           </div>
         </div>
 
-        <!-- Clean Compass Illustration -->
-        <div class="hidden lg:flex lg:col-span-4 justify-center items-center">
-          <div class="compass-float w-48 h-48 flex items-center justify-center">
-            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-sm" role="img" aria-label="Scholyn career guidance compass">
-              <defs>
-                <linearGradient id="needleNorth" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#2563EB"/>
-                  <stop offset="100%" stop-color="#1D4ED8"/>
-                </linearGradient>
-              </defs>
-              <circle cx="110" cy="110" r="100" fill="#FFFFFF" stroke="#D7E3F2" stroke-width="2"/>
-              <circle cx="110" cy="110" r="85" fill="#F3F7FC" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 6"/>
-              <circle cx="110" cy="110" r="68" fill="#FFFFFF" stroke="#D7E3F2" stroke-width="1.5"/>
-              <g fill="#10244A" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
-                <text x="110" y="34">N</text>
-                <text x="110" y="194">S</text>
-                <text x="190" y="114">E</text>
-                <text x="30" y="114">W</text>
-              </g>
-              <g id="compass-needle" style="transform-origin: 110px 110px; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
-                <polygon points="110,44 122,110 110,102 98,110" fill="url(#needleNorth)"/>
-                <polygon points="110,176 122,110 110,118 98,110" fill="#CBD5E1"/>
-                <circle cx="110" cy="110" r="9" fill="#0F2147"/>
-                <circle cx="110" cy="110" r="3.5" fill="#FFFFFF"/>
-              </g>
+        <!-- Human guidance connection: beside the planner on desktop, visible below it on mobile. -->
+        <aside id="stream-counsellor-card" class="lg:col-span-4 stream-counsellor-card" aria-labelledby="stream-counsellor-title">
+          <div class="stream-counsellor-icon" aria-hidden="true">
+            <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-7a7.5 7.5 0 0 1 7.5-11H13a7.5 7.5 0 0 1 7 7.5Z"/>
+              <path d="m9 10 2 2 4-4"/>
             </svg>
           </div>
-        </div>
+          <p class="stream-counsellor-eyebrow">PERSONAL CAREER GUIDANCE</p>
+          <h2 id="stream-counsellor-title">Connect with a certified counsellor</h2>
+          <p>Want to discuss your stream, subjects or career choices with a real person? Explore Scholyn's verified counsellor directory and check who is available for a conversation.</p>
+          <a id="stream-counsellor-link" href="../experts/" class="stream-counsellor-primary">Connect with a counsellor <span aria-hidden="true">→</span></a>
+          <a href="../about/#contact" class="stream-counsellor-secondary">Ask Scholyn about availability</a>
+          <small>Only verified profiles are listed. A session is subject to counsellor availability and confirmation.</small>
+        </aside>
       </div>
 
       <!-- Numbered Section Jump Bar -->
