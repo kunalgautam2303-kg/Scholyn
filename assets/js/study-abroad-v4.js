@@ -1,4 +1,5 @@
 import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimateCost, estimateTcs, germanGrade, englishComparison } from "./study-abroad-planning.js";
+import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-country-evidence.js";
 (async function () {
       "use strict";
       let catalogue;
@@ -13,11 +14,11 @@ import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimate
       }
       const DATA = {
         countries: catalogue.countries.map(c => ({
-          id:c.id, name:c.name, currency:c.currency, fields:c.popularFields,
+          id:c.id, name:c.name, currency:c.currency, code:c.flagCode.toUpperCase(), fields:c.popularFields, evidence:countryEvidence[c.id],
           annualTuitionInr:c.planningDefaults.annualTuitionInr, monthlyLivingInr:c.planningDefaults.monthlyLivingInr,
           ancillaryInr:c.planningDefaults.visaInsuranceTravelInr,
-          threeYr:"Programme-specific; check admissions", psw:c.work.afterGraduation,
-          partTime:c.work.duringStudy, deadlines:c.intakes.filter(i=>i.status==="major").map(i=>i.typicalMonths).join("; ") || "Check programme start dates",
+          threeYr:"Programme-specific; check admissions", psw:countryEvidence[c.id]?.after || c.work.afterGraduation,
+          partTime:countryEvidence[c.id]?.during || c.work.duringStudy, deadlines:countryEvidence[c.id]?.start || c.intakes.filter(i=>i.status==="major").map(i=>i.typicalMonths).join("; ") || "Check programme start dates",
           tuitionTag:"Planning estimate", publicLow:false
         })),
         universities: catalogue.universities.map(u => ({
@@ -295,12 +296,13 @@ import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimate
           const items = state.compareCountries.map(id => DATA.countries.find(c => c.id === id)).filter(Boolean);
           document.getElementById("compareModalTitle").textContent = `Compare ${items.length} Destinations`;
           const rows = [
-            ["Estimated annual tuition + living", items.map(c => fmtLakhs(annualBaseline(c)))],
+            ["Illustrative annual tuition + living (not a quote)", items.map(c => fmtLakhs(annualBaseline(c)))],
+            ["Published budget context", items.map(c => c.evidence?.cost || "Check exact university costs")],
             ["3-Yr Indian Degree", items.map(c => (V4_COUNTRY_INTEL[c.id] || {}).deg3yr || c.threeYr)],
             ["Credential Eval", items.map(c => (V4_COUNTRY_INTEL[c.id] || {}).evalReq || "—")],
             ["Mandatory Proof of Funds", items.map(c => (V4_COUNTRY_INTEL[c.id] || {}).proofFunds || "—")],
-            ["Post-Study Work (PSW)", items.map(c => c.psw)],
-            ["Part-Time Work", items.map(c => c.partTime)],
+            ["Post-study route (conditional)", items.map(c => c.psw + " — " + (c.evidence?.afterDetail || ""))],
+            ["Work while studying (conditional)", items.map(c => c.partTime + " — " + (c.evidence?.duringDetail || ""))],
             ["Housing Pressure", items.map(c => (V4_COUNTRY_INTEL[c.id] || {}).housing || "—")],
             ["Health Insurance", items.map(c => (V4_COUNTRY_INTEL[c.id] || {}).insurance || "—")],
             ["Requirements to check", items.map(c => (V4_COUNTRY_INTEL[c.id] || {}).refusalTrigger || "—")],
@@ -315,6 +317,12 @@ import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimate
       }
 
       function renderHome(root) {
+        const openedDetails = [...root.querySelectorAll(".destination-evidence[open]")].map(el=>el.closest("[data-destination]").dataset.destination);
+        const previouslyFocused = document.activeElement;
+        const focusedCard = previouslyFocused?.closest("[data-destination]");
+        const focusKind = previouslyFocused?.matches("[data-save-id]") ? "[data-save-id]" : previouslyFocused?.matches("[data-cmp-id]") ? "[data-cmp-id]" : "";
+        const focusedId = focusedCard?.dataset.destination;
+        const toggleFocused = previouslyFocused?.id === "toggleCountriesBtn";
         const isUg = state.stage === "ug";
         const countries = state.showAllCountries ? DATA.countries : DATA.countries.slice(0, 6);
 
@@ -366,10 +374,10 @@ import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimate
                   </label>
                 </div>
                 ${!isUg ? `<label class="inline-flex items-center gap-2 mt-2.5 text-xs font-semibold text-[#184398] cursor-pointer"><input id="f3yr" type="checkbox" ${state.finder3yr ? "checked" : ""} class="accent-[#2154bf]"> I have a three-year Indian bachelor’s degree</label>` : ""}
-                <p class="text-xs text-[#526581] mt-3">${state.finder3yr && !isUg ? "Three-year degrees are considered programme by programme. Ask admissions whether your degree and credits meet their requirements. " : ""}These estimates include tuition and living expenses only; see the cost calculator for travel, insurance and reserves. ${finderMatches.length ? "Showing up to three lower-cost destinations in your selected field within your budget." : "No destination in this catalogue meets both filters. Any options shown below are above your budget, not matches. Try another field or budget."}</p><div class="grid sm:grid-cols-3 gap-3 mt-3">
+                <p class="text-xs text-[#526581] mt-3">${state.finder3yr && !isUg ? "Three-year degrees are considered programme by programme. Ask admissions whether your degree and credits meet their requirements. " : ""}These estimates include tuition and living expenses only; see the cost calculator for travel, insurance and reserves. ${finderMatches.length ? "Showing up to three destinations in your selected field whose illustrative annual budget fits your filter; actual costs may be higher." : "No illustrative budget in this catalogue meets both filters. The examples below exceed your chosen budget. Try another field or budget."}</p><div class="grid sm:grid-cols-3 gap-3 mt-3">
                   ${visibleMatches.map(m => `
                     <div class="p-3 rounded-xl bg-[#f3f7fc] border border-[#d7e3f2] min-w-0">
-                      <div class="flex justify-between items-center gap-2"><strong class="text-xs text-[#10244a] truncate">${esc(m.c.name)}</strong><span class="shrink-0 text-[11px] font-bold text-[#2154bf]">${fmtLakhs(m.annual)}/yr</span></div><p class="text-xs font-semibold ${finderMatches.length ? "text-[#047857]" : "text-amber-800"}">${finderMatches.length ? "Within selected budget" : "Above selected budget"}</p>
+                      <div class="flex justify-between items-center gap-2"><strong class="text-xs text-[#10244a] truncate">${esc(m.c.name)}</strong><span class="shrink-0 text-[11px] font-bold text-[#2154bf]">${fmtLakhs(m.annual)}/yr</span></div><p class="text-xs font-semibold ${finderMatches.length ? "text-[#047857]" : "text-amber-800"}">${finderMatches.length ? "Example within budget" : "Above selected budget"}</p>
                       <p class="text-[11px] text-[#526581] mt-1">${esc(m.c.psw)}</p><div class="flex flex-wrap gap-2 mt-2"><a href="${countryLink(m.c.id)}" class="text-xs text-[#2154bf] underline">Country guide</a><button type="button" data-cost-country="${esc(m.c.id)}" class="text-xs text-[#2154bf] underline">Estimate full cost</button></div>
                     </div>
                   `).join("")}
@@ -378,44 +386,56 @@ import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimate
             </div>
           </section>
 
-          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-            <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8" aria-labelledby="destinations-title">
+            <div class="destination-heading">
               <div>
-                <h2 class="text-2xl font-bold text-[#10244a]">Compare Study Destinations</h2>
-                <p class="text-xs text-[#526581]">See estimated tuition and living costs, typical start months and the official country guides. Save favourites or select up to three to compare.</p>
+                <span class="destination-eyebrow">12 STUDY DESTINATIONS</span>
+                <h2 id="destinations-title" class="text-2xl font-bold text-[#10244a]">Compare Study Destinations</h2>
+                <p>Compare the same essentials for every country. Shortlist favourites or compare up to three side by side.</p>
               </div>
-              <button id="toggleCountriesBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[#d7e3f2] bg-white text-xs font-semibold">${state.showAllCountries ? "Show top 6" : "Show all 12 countries"}</button>
+              <button id="toggleCountriesBtn" type="button" aria-expanded="${state.showAllCountries}" aria-controls="destination-grid">${state.showAllCountries ? "Show first 6" : "Show all 12 countries"}</button>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <p class="destination-disclaimer">Budgets below are editable examples in Indian rupees, not national averages, fee quotes or visa-fund requirements. Official cost and representative calendar sources are linked for every country. Start months and study fields vary by programme. Work rights depend on your visa and qualification; a job or permanent residence is never guaranteed.</p>
+            <div id="destination-grid" class="destination-grid">
               ${countries.map(c => {
                 const saved = isSaved("country", c.id);
                 const cmp = state.compareCountries.includes(c.id);
+                const e = c.evidence;
                 return `
-                  <article class="card p-5 flex flex-col justify-between">
-                    <div>
-                      <div class="flex justify-between items-start gap-2">
-                        <div>
-                          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${c.publicLow ? "bg-[#ecfdf5] text-[#047857]" : "bg-[#e5efff] text-[#184398]"}">${esc(c.tuitionTag)}</span>
-                          <h3 class="font-bold text-lg text-[#10244a] mt-1">${esc(c.name)}</h3>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-md bg-[#f3f7fc] border border-[#d7e3f2] text-xs font-bold">${esc(c.currency)}</span>
-                      </div>
-                      <dl class="mt-3 space-y-2 text-xs bg-[#f8fafc] p-3 rounded-xl border border-[#eef3fa]">
-                        <div><dt class="text-[#526581]">Estimated annual tuition + living:</dt><dd class="font-semibold text-[#10244a]">${fmtLakhs(annualBaseline(c))}</dd></div>
-                        <div><dt class="text-[#526581]">Popular subjects:</dt><dd class="font-semibold text-[#10244a]">${esc(c.fields.slice(0,4).join(", "))}</dd></div>
-                        <div><dt class="text-[#526581]">Work after graduation:</dt><dd class="font-semibold text-[#10244a]">${esc(c.psw)}</dd></div>
-                        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-[#eef3fa]">
-                          <div><dt class="text-[#526581]">Part-Time Work</dt><dd class="font-semibold">${esc(c.partTime)}</dd></div>
-                          <div><dt class="text-[#526581]">Typical course start</dt><dd class="font-semibold">${esc(c.deadlines)}</dd></div>
-                        </div>
-                      </dl>
+                  <article class="card destination-card" data-destination="${esc(c.id)}" aria-labelledby="country-${esc(c.id)}">
+                    <div class="destination-card-head">
+                      <span class="destination-code" aria-hidden="true">${esc(c.code)}</span>
+                      <div class="destination-title"><h3 id="country-${esc(c.id)}">${esc(c.name)}</h3><span>${esc(c.currency)} · Typical start: ${esc(c.deadlines)}</span></div>
                     </div>
-                    <div class="mt-4 space-y-2">
-                      <div class="flex gap-2">
-                        <button type="button" data-save-type="country" data-save-id="${esc(c.id)}" data-save-title="${esc(c.name)}" data-save-detail="${esc(c.currency)}" aria-pressed="${saved}" class="save-btn flex-1 py-2 rounded-xl border border-[#d7e3f2] text-xs font-semibold">${saved ? "&#10003; Saved" : "+ Shortlist"}</button>
-                        <button type="button" data-cmp-kind="country" data-cmp-id="${esc(c.id)}" data-cmp-label="${esc(c.name)}" aria-pressed="${cmp}" class="cmp-btn flex-1 py-2 rounded-xl border border-[#d7e3f2] text-xs font-semibold">${cmp ? "&#10003; In Compare" : "+ Compare"}</button>
+                    <div class="destination-budget">
+                      <span class="destination-label">Example annual budget</span>
+                      <strong>${fmtLakhs(annualBaseline(c))}<small> / year</small></strong>
+                      <dl class="destination-budget-split">
+                        <div><dt>Tuition / year</dt><dd>${fmtLakhs(c.annualTuitionInr)}</dd></div>
+                        <div><dt>Living / year</dt><dd>${fmtLakhs(c.monthlyLivingInr*12)}</dd></div>
+                      </dl>
+                      <small class="destination-exclusion">Excludes visa, insurance, travel &amp; reserve.</small>
+                      ${e ? `<p class="destination-cost-context"><strong>Published budget context</strong> ${esc(e.costSummary)}</p>` : ""}
+                    </div>
+                    <div class="destination-subjects"><span class="destination-label">Study fields</span><ul>${c.fields.slice(0,4).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+                    <dl class="destination-work">
+                      <div><dt>Work while studying</dt><dd>${esc(c.partTime)}</dd></div>
+                      <div><dt>After graduation</dt><dd>${esc(c.psw)}</dd></div>
+                    </dl>
+                    ${e ? `<details class="destination-evidence"><summary>Cost guidance &amp; official rules</summary><div class="destination-evidence-body">
+                      <p><strong>Published cost context</strong><br>${esc(e.cost)}</p>
+                      <p><strong>During study</strong><br>${esc(e.duringDetail)}</p>
+                      <p><strong>After graduation</strong><br>${esc(e.afterDetail)}</p>
+                      <p class="destination-reviewed">Sources reviewed ${esc(COUNTRY_EVIDENCE_CHECKED)} · recheck before applying</p>
+                      <ul>${e.sources.map(([label,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join("")}<li><a href="${esc(e.calendar)}" target="_blank" rel="noopener noreferrer">Calendar reference ↗</a></li></ul>
+                    </div></details>` : ""}
+                    <div class="destination-actions">
+                      <div class="destination-secondary-actions">
+                        <button type="button" data-save-type="country" data-save-id="${esc(c.id)}" data-save-title="${esc(c.name)}" data-save-detail="${esc(c.currency)}" aria-pressed="${saved}" aria-label="${saved ? "Remove from shortlist" : "Shortlist"} ${esc(c.name)}" class="save-btn">${saved ? "&#10003; Saved" : "+ Shortlist"}</button>
+                        <button type="button" data-cmp-kind="country" data-cmp-id="${esc(c.id)}" data-cmp-label="${esc(c.name)}" aria-pressed="${cmp}" aria-label="${cmp ? "Remove from comparison" : "Compare"} ${esc(c.name)}" class="cmp-btn">${cmp ? "&#10003; Comparing" : "+ Compare"}</button>
                       </div>
-                      <a href="${countryLink(c.id)}" class="block w-full text-right text-xs text-[#2154bf]">Official-source country guide &rarr;</a>
+                      <button type="button" class="destination-calculate" data-cost-country="${esc(c.id)}" aria-label="Calculate full cost for ${esc(c.name)}">Calculate full cost <span aria-hidden="true">→</span></button>
+                      <a href="${countryLink(c.id)}" class="destination-guide" aria-label="Read official-source country guide for ${esc(c.name)}">Country guide <span aria-hidden="true">→</span></a>
                     </div>
                   </article>
                 `;
@@ -435,6 +455,11 @@ import { LAKH, bounded, fieldMatches, annualBaseline, findDestinations, estimate
           openCompareModal();
         });
         root.querySelector("#toggleCountriesBtn").addEventListener("click", () => { state.showAllCountries = !state.showAllCountries; save(); renderHome(root); });
+        for (const card of root.querySelectorAll("[data-destination]")) {
+          if (openedDetails.includes(card.dataset.destination)) card.querySelector(".destination-evidence")?.setAttribute("open","");
+          if (focusedId === card.dataset.destination && focusKind) card.querySelector(focusKind)?.focus({preventScroll:true});
+        }
+        if (toggleFocused) root.querySelector("#toggleCountriesBtn").focus({preventScroll:true});
       }
 
       function renderTools(root) {
