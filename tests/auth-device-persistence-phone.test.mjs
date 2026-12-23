@@ -52,7 +52,6 @@ test('homepage keeps authenticated device state and exposes explicit logout', as
 test('protected dashboards and tools initialize persistence before Firebase service', async () => {
   for (const file of [
     'student/dashboard.html', 'school/dashboard.html', 'counselor/dashboard.html',
-    'assessment/index.html', 'assessment/report.html',
     'careers/guides.html', 'careers/guide.html',
     'counselor-academy/index.html', 'counselor-academy/topic.html'
   ]) {

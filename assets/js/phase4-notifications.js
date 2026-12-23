@@ -53,12 +53,6 @@ function deriveNotifications(phase4) {
     }
   }
 
-  if (!phase4.latestAssessment) {
-    notices.push(notification("assessment:missing", "Complete your Career Assessment", "Add an assessment summary to your workspace to strengthen recommendations and planning.", "normal", "../assessment/index.html", "Open Assessment"));
-  } else {
-    const generated = String(phase4.latestAssessment.generatedAt || "");
-    if (generated) notices.push(notification(`assessment:saved:${generated.slice(0, 10)}`, "Assessment saved", "Your latest Career Assessment summary is available in My Career Plan.", "normal", "../assessment/report.html", "Open Report"));
-  }
 
   const recommendations = Array.isArray(phase4.recommendations) ? phase4.recommendations : [];
   if (recommendations.length) {

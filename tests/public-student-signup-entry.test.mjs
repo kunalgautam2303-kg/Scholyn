@@ -51,8 +51,8 @@ test('school gateway keeps code enrolment and its required school field', async 
 
 test('subscription tool onboarding starts at Schools without changing the protected sign-in', async () => {
   const assessment = await read('career-assessment/index.html');
-  assert.match(assessment, /href="\/auth\/login\.html\?next=%2Fassessment%2F">Sign in to start/);
-  assert.match(assessment, /href="\/schools\/\?from=assessment">Join through your school/);
+  assert.match(assessment, /url=..\/career-guidance\//);
+  assert.doesNotMatch(assessment, /from=assessment/);
   assert.doesNotMatch(assessment, /href="[^"]*register-student\.html/);
   assert.equal(await read('tools/seo/publication/renderers.mjs'), "#!/usr/bin/env node\n// Compatibility entry point; edit the canonical implementation instead.\nexport * from \"../../../scripts/scholyn-seo/renderers.mjs\";\n");
   for (const path of ['scripts/scholyn-seo/renderers.mjs']) {
@@ -62,8 +62,7 @@ test('subscription tool onboarding starts at Schools without changing the protec
     assert.doesNotMatch(source, /\/auth\/register-student\.html\?/);
   }
   const gateway = await read('assets/js/school-gateway.js');
-  assert.match(gateway, /get\('from'\) === 'assessment'/);
-  assert.match(gateway, /searchParams\.set\('next', new URL\('\.\.\/assessment\/', location\.href\)\.href\)/);
+  assert.doesNotMatch(gateway, /from.*assessment|assessment\//);
 });
 
 test('public polish creates and repairs generic student footer signups without modifying school links', async () => {

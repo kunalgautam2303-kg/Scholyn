@@ -16,7 +16,6 @@ const generatedPages = dedupeCanonicalPages([...seoPages, ...studyAreaPages]);
 // Public editorial guides only. The signed-in Class 10 workspace stays off the sitemap.
 const editorialGuides = [
   ['career-guidance', 'Career guidance'],
-  ['career-assessment', 'About the career assessment'],
   ['planning', 'Planning guides'],
   ['pathways', 'Subject and cost planner'],
   ['discover', 'Explore your options'],

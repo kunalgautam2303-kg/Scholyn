@@ -78,15 +78,15 @@ try {
   const code = p.getByRole('tabpanel').frameLocator('iframe').locator('#schoolCode');
   await code.waitFor();
   assert.equal(await code.getAttribute('required'), '');
-  await p.goto(base + '/career-assessment/');
-  assert.equal(await p.getByRole('link', { name: 'Sign in to start' }).getAttribute('href'), '/auth/login.html?next=%2Fassessment%2F');
-  assert.equal(await p.locator('a[href*="register-student.html"]').count(), 0);
-  await p.getByRole('link', { name: 'Join through your school', exact: true }).click();
-  await p.waitForURL(base + '/schools/?from=assessment');
-  const assessSignIn = p.getByRole('tabpanel').getByRole('link', { name: 'Sign in to your dashboard' });
-  const assessReturn = new URL(await assessSignIn.getAttribute('href'), base);
-  assert.equal(assessReturn.searchParams.get('mode'), 'school');
-  assert.equal(assessReturn.searchParams.get('next'), base + '/assessment/');
+  for (const old of ['/career-assessment/','/assessment/','/assessment/report.html']) {
+    await p.goto(base + old);
+    await p.waitForURL(base + '/career-guidance/');
+    assert.ok(await p.locator('#guidance-counsellor-card').isVisible());
+    assert.equal(await p.getByRole('button',{name:/full assessment/i}).count(),0);
+  }
+  await p.goto(base + '/schools/?from=assessment');
+  const legacySchoolSignIn = p.getByRole('tabpanel').getByRole('link',{name:'Sign in to your dashboard'});
+  assert.equal(new URL(await legacySchoolSignIn.getAttribute('href'),base).searchParams.get('next'),null);
   await p.goto(base + school);
   await p.getByRole('heading', { name: 'School Dashboard sign-in', exact: true }).waitFor();
   await p.getByRole('link', { name: 'Back to the School Dashboard', exact: true }).waitFor();

@@ -2906,7 +2906,7 @@ function workshopRequestSelect(requests) {
 }
 
 function renderStudentRow(student) {
-    return `<div class="suite-row" data-search-item="${escapeAttribute([student.name, student.email, student.classLevel, student.stream].join(" "))}"><strong>${escapeHTML(student.name)}</strong><span>${escapeHTML(student.classLevel || "-")}</span><span>${escapeHTML(student.stream || "-")}</span><span class="suite-pill blue">${escapeHTML(student.psychometricStatus || "Not purchased")}</span></div>`;
+    return `<div class="suite-row" data-search-item="${escapeAttribute([student.name, student.email, student.classLevel, student.stream].join(" "))}"><strong>${escapeHTML(student.name)}</strong><span>${escapeHTML(student.classLevel || "-")}</span><span>${escapeHTML(student.stream || "-")}</span></div>`;
 }
 
 function renderPendingSchoolRow(school) {

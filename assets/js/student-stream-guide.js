@@ -189,7 +189,6 @@
             links: [
               { label: 'Subject Pathways ↗', url: '../pathways/#subjects', isModal: false },
               { label: 'Explore Careers ↗', url: '../discover/?type=Career', isModal: false },
-              { label: 'Full Assessment ↗', url: '../assessment/index.html', isModal: true }
             ]
           }
         },
@@ -363,11 +362,10 @@
             { q: 'When should parents start checking college fees and shortlisting backups?', a: 'Between October and January of Class 12—before exam stress peaks. Shortlist 3 dream, 3 realistic, and 2 safe colleges using official university fee pages.' }
           ],
           nextStrip: {
-            text: 'Explore verified careers, undergraduate courses, or take the full psychometric profile:',
+            text: 'Explore verified careers, undergraduate courses:',
             links: [
               { label: 'Careers Library ↗', url: '../discover/?type=Career', isModal: false },
               { label: 'Courses Library ↗', url: '../discover/?type=Course', isModal: false },
-              { label: 'Full Assessment ↗', url: '../assessment/index.html', isModal: true }
             ]
           }
         },
@@ -539,11 +537,10 @@
             { q: 'Should I take an education loan for an undergraduate private degree?', a: 'Practical thumb rule: avoid borrowing more than 1× to 1.5× of the realistic starting annual median salary of that exact course.' }
           ],
           nextStrip: {
-            text: 'Compare courses, check alternative pathways, or take the full assessment:',
+            text: 'Compare courses, check alternative pathways:',
             links: [
               { label: 'Courses Library ↗', url: '../discover/?type=Course', isModal: false },
               { label: 'Pathways & Costs ↗', url: '../pathways/', isModal: false },
-              { label: 'Full Assessment ↗', url: '../assessment/index.html', isModal: true }
             ]
           }
         },
@@ -702,11 +699,10 @@
             { q: 'How do I judge if a paid "placement guarantee" bootcamp is worth it?', a: 'Check real alumni outcomes on LinkedIn, read refund fine print carefully, and verify whether you can learn the same core stack via structured self-study + projects first.' }
           ],
           nextStrip: {
-            text: 'Explore role skill tracks, career paths, or take the full psychometric profile:',
+            text: 'Explore role skill tracks, career paths:',
             links: [
               { label: 'Scholyn Skills ↗', url: '../skills/?stage=18', isModal: false },
               { label: 'Careers Library ↗', url: '../discover/?type=Career', isModal: false },
-              { label: 'Full Assessment ↗', url: '../assessment/index.html', isModal: true }
             ]
           }
         }
@@ -745,7 +741,6 @@
       const faqList = document.getElementById('faq-list');
       const faqNextStrip = document.getElementById('faq-next-strip');
       const savedCountBadge = document.getElementById('saved-count-badge');
-      const previewDialog = document.getElementById('preview-info');
       const savedDialog = document.getElementById('saved-plan-dialog');
       const savedPlanBody = document.getElementById('saved-plan-body');
       const toastEl = document.getElementById('toast');
@@ -1020,9 +1015,6 @@
             <a href="${rec.url}" class="flex-1 inline-flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-xl bg-scholyn-royal hover:bg-scholyn-royalDark text-white text-xs sm:text-sm font-semibold transition-colors">
               Explore on Scholyn ↗
             </a>
-            <button type="button" id="finder-full-assessment-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-scholyn-border hover:border-scholyn-royal text-xs sm:text-sm font-semibold text-scholyn-ink transition-colors">
-              Full Assessment
-            </button>
           </div>
         `;
 
@@ -1046,10 +1038,6 @@
             `Parent Note: ${rec.parentScript}`
           ].join('\n');
           copyText(brief, 'Counsellor Brief copied');
-        });
-
-        document.getElementById('finder-full-assessment-btn').addEventListener('click', () => {
-          previewDialog.showModal();
         });
       }
 
@@ -1166,9 +1154,6 @@
             ).join('')}
           </div>
         `;
-        faqNextStrip.querySelectorAll('.strip-modal-btn').forEach(btn => {
-          btn.addEventListener('click', () => previewDialog.showModal());
-        });
       }
 
       function renderSavedDialog() {
@@ -1245,9 +1230,6 @@
       });
 
       // Modals
-      document.getElementById('footer-assessment-btn').addEventListener('click', () => previewDialog.showModal());
-      document.getElementById('close-assessment-x').addEventListener('click', () => previewDialog.close());
-      document.getElementById('cancel-assessment-btn').addEventListener('click', () => previewDialog.close());
 
       document.getElementById('open-saved-btn').addEventListener('click', () => {
         renderSavedDialog();

@@ -39,7 +39,7 @@ test('Student 360 includes sessions tasks recommendations private notes and cont
   for (const marker of ['caseOverviewForm', 'sessionForm', 'taskForm', 'recommendationForm', 'privateNoteForm']) {
     assert.match(source, new RegExp(marker));
   }
-  for (const route of ['assessment/index.html', 'careers/index.html', 'universities/index.html', 'careers/exams.html', 'study-abroad/']) {
+  for (const route of ['careers/index.html', 'universities/index.html', 'careers/exams.html', 'study-abroad/']) {
     assert.match(source, new RegExp(route.replace(/[./-]/g, '\\$&')));
   }
   assert.match(source, /privateNotes/);

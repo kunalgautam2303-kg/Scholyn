@@ -6,7 +6,6 @@ import { readCandidateStore } from '../scripts/course-candidate-store.mjs';
 test('homepage keeps student-first design while restoring core discovery tools', async () => {
   const html = await fs.readFile('index.html', 'utf8');
   for (const value of [
-    'assessment/index.html',
     '/study-abroad/',
     'careers/guides.html',
     'Explore career guidance',
@@ -38,18 +37,15 @@ test('the redesigned guidance tools live on the guidance page, not the homepage'
   }
   assert.match(guidance, /Copy Family Brief/);
   const links = [...guidance.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]);
-  for (const href of ['../assessment/', '../pathways/', '../faq/', '../careers/stream-guide.html']) {
+  for (const href of ['../pathways/', '../faq/', '../careers/stream-guide.html']) {
     assert.ok(links.includes(href), `guidance page missing ${href}`);
   }
 });
 
-test('assessment and counselor workspace use the compact shared product shell', async () => {
-  const [assessment, counselor] = await Promise.all([
-    fs.readFile('assessment/index.html', 'utf8'),
-    fs.readFile('counselor-academy/index.html', 'utf8')
-  ]);
+test('counselor workspace uses the compact shared product shell', async () => {
+  const counselor = await fs.readFile('counselor-academy/index.html', 'utf8');
 
-  for (const html of [assessment, counselor]) {
+  for (const html of [counselor]) {
     assert.match(html, /scholyn-public-header/);
     assert.match(html, /public-editorial\.css/);
     assert.match(html, /scholyn-public-brand/);

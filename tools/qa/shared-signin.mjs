@@ -173,12 +173,12 @@ try {
     await close(f);
   }
 
-  const target = encodeURIComponent(base + '/assessment/index.html?view=report#summary');
+  const target = encodeURIComponent(base + '/careers/guides.html?view=report#summary');
   for (const next of [login + '?next=' + target, login + '?next=https%3A%2F%2Fexample.invalid%2F']) {
     const f = await fixture({ response: signedIn('student') });
     await open(f, next);
     await submit(f);
-    await f.page.waitForURL(base + (next.includes('assessment') ? '/assessment/index.html?view=report#summary' : '/student/dashboard.html'));
+    await f.page.waitForURL(base + (next.includes('careers') ? '/careers/guides.html?view=report#summary' : '/student/dashboard.html'));
     await close(f);
   }
 
@@ -223,11 +223,11 @@ try {
 
   const roleless = { uid: 'fictional-user', role: '', provider: 'firebase', profile: {}, needsProfile: true };
   const verifiedGuide = { uid: 'fictional-user', role: 'career-guide', provider: 'firebase' };
-  const protectedNext = login + '?next=' + encodeURIComponent(base + '/assessment/');
+  const protectedNext = login + '?next=' + encodeURIComponent(base + '/careers/guides.html');
   for (const [label, opts, entry, destination] of [
     ['fresh no-code account', { response: roleless, guide: verifiedGuide }, login, '/careers/stream-guide.html'],
     ['restored no-code account', { initial: roleless, guide: verifiedGuide }, login, '/careers/stream-guide.html'],
-    ['assessment return rejected for guide', { response: roleless, guide: verifiedGuide }, protectedNext, '/careers/stream-guide.html'],
+    ['school planning return rejected for guide', { response: roleless, guide: verifiedGuide }, protectedNext, '/careers/stream-guide.html'],
     ['unverified account', { response: roleless, guide: { emailPending: true } }, login, '/auth/student-guide-login.html'],
     ['incomplete restored account', { initial: roleless }, login, '/auth/student-guide-login.html'],
     ['unmatched guide identity', { response: roleless, guide: { ...verifiedGuide, uid: 'another-fictional-user' } }, protectedNext, '/auth/student-guide-login.html'],
