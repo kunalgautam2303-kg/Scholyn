@@ -24,16 +24,14 @@
 .assessment-launcher:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
 .assessment-launcher-icon { width:32px; height:32px; display:grid; place-items:center; flex:none; border-radius:10px; background:#e5efff; color:#173b82; }
 .assessment-launcher-icon svg { width:19px; height:19px; }
-.assessment-launcher-copy { display:grid; gap:3px; }
+.assessment-launcher-copy { display:grid; }
 .assessment-launcher-copy strong { font-size:13px; font-weight:700; }
-.assessment-launcher-copy small { font-size:11px; color:#c5dbff; font-weight:500; }
 .assessment-launcher-arrow { font-size:18px; color:#c5dbff; line-height:1; margin-inline-start:2px; }
 @media(max-width:600px) {
   .assessment-launcher { inset-inline-start:max(10px,env(safe-area-inset-left)); bottom:max(10px,calc(8px + env(safe-area-inset-bottom))); gap:7px; min-height:48px; padding:7px 10px 7px 8px; border-radius:13px; }
   .assessment-launcher-icon { width:28px;height:28px; border-radius:8px; }
   .assessment-launcher-icon svg { width:17px;height:17px; }
   .assessment-launcher-copy strong { font-size:12px; }
-  .assessment-launcher-copy small { font-size:10px; }
   .assessment-launcher-arrow { font-size:16px; }
 }
 @media(prefers-reduced-motion:reduce) { .assessment-launcher { transition:none; } }
