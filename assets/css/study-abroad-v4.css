@@ -32,3 +32,26 @@ footer a { text-decoration: underline; }
   #appRoot { display:none !important; }
   #parentBriefModal.hidden { display:none !important; }
 }
+
+/* Easier reading and navigation, preserving the approved palette and layout. */
+#appRoot .card label, #appRoot .card p, #appRoot .card dd { line-height: 1.5; }
+#appRoot button:not([disabled]), #appRoot select, #appRoot input:not([type=checkbox]) { min-height: 38px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+#appRoot a { text-underline-offset: 2px; }
+#compareModalBody table { min-width: 500px; }
+body:has(#compareTray:not(.hidden)) { padding-bottom: 112px; }
+#parentBriefModal { overflow-y: auto; }
+@media (max-width: 500px) {
+  #appRoot .card { padding: 14px; }
+  #appRoot .card p, #appRoot .card label, #appRoot .card dd { font-size: 13px; }
+  #compareTray { bottom: 6px; padding: 8px 12px; }
+  body:has(#compareTray:not(.hidden)) { padding-bottom: 160px; }
+}
+@media print {
+  #parentBriefBody { overflow: visible !important; }
+  #parentBriefModal > div { overflow: visible !important; }
+}
+@media (max-width: 500px) {
+  #compareTrayChips { display: flex; flex-wrap: nowrap; max-width: 285px; overflow-x:auto; }
+  #compareTrayChips > span { flex-shrink: 0; }
+}
