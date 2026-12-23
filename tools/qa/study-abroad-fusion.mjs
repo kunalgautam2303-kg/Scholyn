@@ -100,6 +100,23 @@ try {
   await page.locator('[data-destination="usa"]').waitFor();
   assert.equal(await page.locator('[data-destination="usa"] [data-save-id]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('[data-destination="usa"] [data-save-id]').evaluate(el=>document.activeElement===el),true);
+  // An explicit country profile link starts a fresh university search for that
+  // country, even if the visitor previously saved an incompatible intake filter.
+  await page.goto(origin+prefix+'/study-abroad/countries/usa/#country-universities');
+  await page.getByRole('link',{name:'Browse & compare universities'}).click();
+  await page.locator('#uIntake').waitFor();
+  await page.locator('#uIntake').selectOption('fall');
+  await page.reload();
+  await page.locator('#uIntake').waitFor();
+  assert.equal(await page.locator('#uIntake').inputValue(),'fall','ordinary reload retains the chosen intake');
+  await page.goto(origin+prefix+'/study-abroad/countries/new-zealand/#country-universities');
+  await page.getByRole('link',{name:'Browse & compare universities'}).click();
+  await page.locator('#uIntake').waitFor();
+  assert.equal(await page.locator('#uCountry').inputValue(),'new-zealand');
+  assert.equal(await page.locator('#uIntake').inputValue(),'all','profile link resets stale intake');
+  const nzCount=catalogue.universities.filter(u=>u.countryId==='new-zealand').length;
+  assert.equal(await page.locator('#uGrid article').count(),nzCount);
+  assert.equal(await page.locator('#uCount').innerText(),nzCount+' universities');
   await check('profile to planner');
   console.log(width+'px: cards, filters, profiles, fit, FAQs, copy and selected-country calculator passed');
   await context.close();
