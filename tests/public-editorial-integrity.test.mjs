@@ -35,7 +35,7 @@ test('homepage is student-first and no longer exposes product architecture copy'
   assert.match(schoolSection, /School Dashboard<\/h2>/);
   assert.match(schoolSection, /href="\.\/school-dashboard\/">Explore the School Dashboard/);
   assert.doesNotMatch(schoolSection, /type=Guide/);
-  assert.match(homepage, /href="assessment\/index.html"/);
+  assert.doesNotMatch(homepage, /href="assessment\/index.html"/);
   assert.match(homepage, /href="\.\/study-abroad\/"/);
   assert.doesNotMatch(homepage, /Common starting points|pathway-section|home-library-preview|home-resources/i);
   assert.doesNotMatch(homepage, /Scholyn Access Model/i);

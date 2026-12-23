@@ -4,8 +4,8 @@ import test from 'node:test';
 
 const read = relative => fs.readFile(new URL(`../${relative}`, import.meta.url), 'utf8');
 
-test('assessment, planning and counselor workspace use the unified Firebase auth gate', async () => {
-  for (const file of ['assessment/index.html','assessment/report.html','careers/guides.html','careers/guide.html','counselor-academy/index.html','counselor-academy/topic.html']) {
+test('planning and counselor workspace use the unified Firebase auth gate', async () => {
+  for (const file of ['careers/guides.html','careers/guide.html','counselor-academy/index.html','counselor-academy/topic.html']) {
     const html = await read(file);
     assert.match(html, /data-auth-gate="protected"/i, `${file} must be a protected route`);
     assert.match(html, /firebase-service\.js/i, `${file} must load the Firebase service`);
@@ -70,7 +70,7 @@ test('dashboard renderer is module-scoped so auth gate globals cannot block it w
   assert.match(dashboard, /^const SESSION_KEY/m);
 });
 
-test('Career Assessment and Career Planning remain separate product surfaces', async () => {
+test('Retired assessment routes direct visitors to career guidance while planning remains available', async () => {
   const assessment = await read('assessment/index.html');
   const report = await read('assessment/report.html');
   const planning = await read('careers/guides.html');
@@ -79,13 +79,13 @@ test('Career Assessment and Career Planning remain separate product surfaces', a
   assert.doesNotMatch(report, /careers\/guides\.html/i);
   assert.doesNotMatch(planning, /assessment\/index\.html/i);
   assert.doesNotMatch(guide, /assessment\/index\.html/i);
-  assert.match(assessment, /Career Assessment/);
+  assert.match(assessment, /url=..\/career-guidance\//);
   assert.match(planning, /Career Planning Tools/);
 });
 
 test('homepage exposes direct protected tools and Career Counselor Workspace', async () => {
   const home = await read('index.html');
-  assert.match(home, /href="assessment\/index\.html"/i);
+  assert.doesNotMatch(home, /href="assessment\/index\.html"/i);
   assert.match(home, /href="careers\/guides\.html"/i);
   assert.match(home, /Career Counselor Workspace/i);
   assert.match(home, /href="counselor-academy\/index\.html"/i);
@@ -98,8 +98,8 @@ test('private tools never start as an unexplained empty screen', async () => {
   const report = await read('assessment/report.html');
   const workspace = await read('counselor-academy/index.html');
   const fallback = await read('assets/js/tool-load-fallback.js');
-  assert.match(assessment, /Loading Career Assessment/);
-  assert.match(report, /Loading your report/);
+  assert.match(assessment, /url=..\/career-guidance\//);
+  assert.match(report, /url=..\/career-guidance\//);
   assert.match(workspace, /Loading school-linked students/);
   assert.match(fallback, /Retry Tool/);
   assert.match(fallback, /unhandledrejection/);
@@ -112,7 +112,7 @@ test('career counselor learning content remains available inside counselor works
   assert.match(dashboard, /Career Counselor Workspace/);
   assert.match(dashboard, /counselor-academy\/index\.html/);
   assert.match(dashboard, /Career Planning Tools/);
-  assert.match(dashboard, /Career Assessment/);
+  assert.doesNotMatch(dashboard, /Career Assessment/);
   assert.match(workspacePage, /Counseling Knowledge & Practice/);
   assert.match(workspacePage, /Career Counselor Learning Modules/);
   assert.ok(Array.isArray(academyData.modules) && academyData.modules.length > 0);

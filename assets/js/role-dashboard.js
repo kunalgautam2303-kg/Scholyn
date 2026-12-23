@@ -128,7 +128,6 @@ function renderSchool(session, profile) {
 
     <div class="resource-grid">
       ${resource("University Directory", "Browse programme-verified universities and institutions.", "../universities/index.html")}
-      ${resource("Assessment", entitled ? "Open subscription-protected assessment tools." : "Subscription access is required for protected assessment tools.", "../assessment/index.html")}
       ${resource("Account & Privacy", "Review account status or request deletion.", "../auth/account.html")}
     </div>`;
 }
@@ -157,7 +156,6 @@ function renderCounselor(session, profile) {
     </div>
     <div class="resource-grid">
       ${resource("Career Library", "Use the public career library during counseling.", "../careers/index.html")}
-      ${resource("Assessment", entitled ? "Open protected student assessment resources." : "School subscription and counselor approval are required.", "../assessment/index.html")}
       ${resource("Account & Privacy", "Review account status or request deletion.", "../auth/account.html")}
     </div>`;
 }

@@ -39,20 +39,20 @@ test('only verified profiles may appear in the public counselor directory', () =
 test('static sitemap lists canonical hubs and excludes retired and protected tools', () => {
   const xml = read('sitemap-static.xml');
   for (const hub of ['schools','pathways','faq','skills','about','counselor-library','discover','planning','career-guidance',
-  'career-assessment', 'courses-after-12th', 'for-parents', 'science-stream', 'commerce-stream', 'humanities-stream']) {
+   'courses-after-12th', 'for-parents', 'science-stream', 'commerce-stream', 'humanities-stream']) {
     const url = 'https://scholyn.in/' + hub + '/';
     assert.equal(xml.split('<loc>' + url + '</loc>').length, 2, hub);
     const html = read(hub + '/index.html');
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), hub);
     assert.doesNotMatch(html, /name="robots"[^>]+noindex/i, hub);
   }
-  assert.doesNotMatch(xml, /\/(assessment|counselor-academy|university-connect|campus)\//);
+  assert.doesNotMatch(xml, /\/(assessment|career-assessment|counselor-academy|university-connect|campus)\//);
 });
 
 test('public planning and assessment guides lead to the appropriate tools', () => {
   assert.ok(read('planning/index.html').includes('href="../pathways/"'));
-  assert.ok(read('career-assessment/index.html').includes('href="/auth/login.html?next=%2Fassessment%2F"'));
-  assert.ok(read('assessment/index.html').includes('data-auth-gate="protected"'));
+  assert.ok(read('career-assessment/index.html').includes('url=../career-guidance/'));
+  assert.ok(read('assessment/index.html').includes('url=../career-guidance/'));
   const guidance = read('career-guidance/index.html');
   for (const guide of ['courses-after-12th', 'for-parents', 'science-stream', 'commerce-stream', 'humanities-stream']) {
     assert.ok(guidance.includes(`href="../${guide}/"`), guide);

@@ -175,8 +175,8 @@ function renderCounselorNotes(career) {
 }
 
 function renderRelatedScholyn(career, domain) {
-    const resources = career.relatedScholynResources || ["Career Library", "College Library", "Entrance Exam Planner", "Psychometric Assessment", "Career Roadmap", "Counselor Dashboard"];
-    return renderChips(resources);
+    const resources = career.relatedScholynResources || ["Career Library", "College Library", "Entrance Exam Planner", "Career Roadmap", "Counselor Dashboard"];
+    return renderChips(resources.filter(resource => !/^(?:psychometric|career) assessment$/i.test(resource)));
 }
 
 function renderListOrText(value) {

@@ -40,22 +40,17 @@ async function renderStudentScale() {
 
   content.insertAdjacentHTML("beforeend", `
     <section class="scale-section" id="phase4Workspace">
-      <div class="scale-head"><div><h2>My Career Plan</h2><p>Keep milestones, comparisons, assessment recommendations and next steps together across devices.</p></div><span class="scale-pill">Saved to Scholyn</span></div>
+      <div class="scale-head"><div><h2>My Career Plan</h2><p>Keep milestones, comparisons, recommendations and next steps together across devices.</p></div><span class="scale-pill">Saved to Scholyn</span></div>
       <div class="scale-grid">
         <article class="scale-card">
           <h3>Planning Milestones</h3><p>Turn career exploration into dated, manageable actions.</p>
           <form id="scaleMilestoneForm" class="scale-form two">
             <input class="wide" id="scaleMilestoneTitle" maxlength="120" required placeholder="Example: Shortlist 5 design colleges">
-            <select id="scaleMilestoneCategory"><option>Explore</option><option>Assessment</option><option>Course</option><option>College</option><option>Exam</option><option>Application</option></select>
+            <select id="scaleMilestoneCategory"><option>Explore</option><option>Course</option><option>College</option><option>Exam</option><option>Application</option></select>
             <input id="scaleMilestoneDue" type="date">
             <button class="scale-btn wide" type="submit">Add Milestone</button>
           </form>
           <div id="scaleMilestoneList" class="scale-list"></div>
-        </article>
-        <article class="scale-card">
-          <h3>Latest Assessment</h3><p>Your latest Career Assessment summary is saved here when you complete the assessment.</p>
-          <div id="scaleAssessmentSummary"></div>
-          <div class="scale-item-actions" style="margin-top:12px"><a class="scale-btn secondary" href="../assessment/index.html">Open Assessment</a><a class="scale-btn secondary" href="../assessment/report.html">Open Report</a></div>
         </article>
         <article class="scale-card">
           <h3>Saved Comparisons</h3><p>Capture the two options you are weighing and what you still need to verify.</p>
@@ -68,7 +63,7 @@ async function renderStudentScale() {
           <div id="scaleComparisonList" class="scale-list"></div>
         </article>
         <article class="scale-card">
-          <h3>Recommendations to Explore</h3><p>Recommendations come from your assessment or careers you explicitly saved. They are prompts for exploration, not final decisions.</p>
+          <h3>Recommendations to Explore</h3><p>Recommendations come from your saved exploration. They are prompts for exploration, not final decisions.</p>
           <div id="scaleRecommendationList" class="scale-list"></div>
           <div class="scale-notice">Use recommendations with eligibility checks, official programme information, real exposure and counselor discussion before making a final decision.</div>
         </article>
@@ -108,7 +103,7 @@ async function renderStaffScale(role) {
           <p>${role === "school" ? "Use the University Directory, Assessment and counselor learning tools to support your school guidance programme." : "Open your linked-student directory and the counselor learning curriculum from the same verified school workspace."}</p>
           <div class="scale-item-actions" style="margin-top:14px">
             ${role === "counselor" ? '<a class="scale-btn" href="../counselor-academy/index.html">Open Counselor Workspace</a>' : '<a class="scale-btn" href="../universities/index.html">University Directory</a>'}
-            <a class="scale-btn secondary" href="../assessment/index.html">Career Assessment</a>
+
           </div>
         </article>
       </div>
@@ -174,13 +169,8 @@ function renderStudentScaleLists() {
 
   const recommendations = document.getElementById("scaleRecommendationList");
   if (recommendations) recommendations.innerHTML = phase4.recommendations.length ? phase4.recommendations.map(item => `
-    <div class="scale-item"><div><strong>${escScale(item.title)}</strong><span>${escScale(item.source || "Saved exploration")}</span></div><button class="scale-btn danger" data-scale-action="remove-recommendation" data-scale-id="${escScale(item.id)}">Remove</button></div>`).join("") : '<div class="scale-empty">Complete Career Assessment or save careers to build this list.</div>';
+    <div class="scale-item"><div><strong>${escScale(item.title)}</strong><span>${escScale(item.source || "Saved exploration")}</span></div><button class="scale-btn danger" data-scale-action="remove-recommendation" data-scale-id="${escScale(item.id)}">Remove</button></div>`).join("") : '<div class="scale-empty">Save careers to build this list.</div>';
 
-  const assessment = document.getElementById("scaleAssessmentSummary");
-  if (assessment) {
-    const latest = phase4.latestAssessment;
-    assessment.innerHTML = latest ? `<div class="scale-assessment"><strong>${escScale(latest.confidence || "Assessment saved")}</strong><p>${escScale(latest.summary || "Your latest assessment is saved in this workspace.")}</p><small>${escScale(latest.generatedAt ? `Generated ${latest.generatedAt.slice(0, 10)}` : "")}</small></div>` : '<div class="scale-empty">No saved assessment yet.</div>';
-  }
 }
 
 function importSavedCareers(savedCareers) {

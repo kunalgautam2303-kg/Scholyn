@@ -50,6 +50,8 @@ try {
       assert.equal(await page.locator('[data-stage][aria-pressed="true"]').count(),1);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),`overflow ${width}, ${stage}`);
     }
+    assert.equal(await page.locator('a[href*="/assessment/"],a[href*="career-assessment"],#preview-info').count(),0);
+    assert.equal(await page.getByRole('button',{name:/full assessment/i}).count(),0);
     await page.screenshot({path:`artifacts/guidance-hub-qa/guidance-${width}.png`});
     const compare = page.locator("#compare-grid .toggle-h2h-btn");
     await compare.nth(0).click();

@@ -16,7 +16,7 @@ test('Phase 4 student workspace loads private notifications and discovery flow',
 });
 
 test('notifications remain owner-scoped, actionable and rebase onto latest workspace state', () => {
-  for (const value of ['notificationState', 'readIds', 'dismissedIds', 'milestone-overdue', 'milestone-due', 'assessment:missing']) {
+  for (const value of ['notificationState', 'readIds', 'dismissedIds', 'milestone-overdue', 'milestone-due']) {
     assert.ok(notifications.includes(value), `missing notification contract: ${value}`);
   }
   assert.match(notifications, /const latest = normalizeNotificationStore\(await backend\.getDashboardStore/);
