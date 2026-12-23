@@ -11,6 +11,9 @@ try{
   await page.goto(base.href);
   const launch=page.locator('#assessment-launcher');
   await launch.waitFor({state:'visible'});
+  assert.equal((await launch.locator('.assessment-launcher-copy').innerText()).trim(),'Career Assessment');
+  assert.doesNotMatch(await launch.getAttribute('aria-label'),/110/);
+  assert.equal(await page.getByText('₹110',{exact:false}).count(),0);
   assert.equal(await launch.getAttribute('href'),'./assessment-access/');
   const geometry=()=>launch.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,bottom:innerHeight-r.bottom,right:r.right,height:r.height,scroll:scrollY,position:getComputedStyle(el).position}});
   const first=await geometry();
