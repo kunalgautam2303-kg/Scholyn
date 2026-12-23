@@ -5,6 +5,11 @@ on:
     paths:
       - 'study-abroad/index.html'
       - 'assets/css/study-abroad-v4*.css'
+      - 'assets/css/study-abroad.css'
+      - 'assets/js/study-abroad-library.js'
+      - 'assets/images/study-abroad-flags/**'
+      - 'tests/study-abroad-fusion.test.mjs'
+      - 'tools/qa/study-abroad-fusion.mjs'
       - 'assets/js/study-abroad-v4.js'
       - 'assets/js/study-abroad-planning.js'
       - 'tests/study-abroad-planning.test.mjs'
@@ -52,9 +57,13 @@ jobs:
           done
           SCHOLYN_QA_PREFIX=/_site node tools/qa/study-abroad-v4.mjs
           SCHOLYN_QA_PREFIX=/_study_preview node tools/qa/study-abroad-v4.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 SCHOLYN_QA_PREFIX=/_site node tools/qa/study-abroad-fusion.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 SCHOLYN_QA_PREFIX=/_study_preview node tools/qa/study-abroad-fusion.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: study-abroad-v4-screenshots
-          path: artifacts/study-abroad-v4-qa/
+          path: |
+            artifacts/study-abroad-v4-qa/
+            artifacts/study-abroad-fusion-qa/
           if-no-files-found: ignore

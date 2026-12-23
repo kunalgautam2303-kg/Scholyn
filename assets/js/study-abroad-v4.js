@@ -14,7 +14,7 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
       }
       const DATA = {
         countries: catalogue.countries.map(c => ({
-          id:c.id, name:c.name, currency:c.currency, code:c.flagCode.toUpperCase(), fields:c.popularFields, evidence:countryEvidence[c.id],
+          id:c.id, name:c.name, currency:c.currency, code:c.flagCode.toUpperCase(), universityCount:catalogue.universities.filter(u=>u.countryId===c.id).length, fields:c.popularFields, evidence:countryEvidence[c.id],
           annualTuitionInr:c.planningDefaults.annualTuitionInr, monthlyLivingInr:c.planningDefaults.monthlyLivingInr,
           ancillaryInr:c.planningDefaults.visaInsuranceTravelInr,
           threeYr:"Programme-specific; check admissions", psw:countryEvidence[c.id]?.after || c.work.afterGraduation,
@@ -107,6 +107,7 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
           view: "home",
           stage: "ug",
           showAllCountries: false,
+          destinationTier: "all", destinationQuery: "",
           finderField: "Computer Science",
           finderBudget: "15-30",
           shortlist: [],
@@ -324,7 +325,14 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
         const focusedId = focusedCard?.dataset.destination;
         const toggleFocused = previouslyFocused?.id === "toggleCountriesBtn";
         const isUg = state.stage === "ug";
-        const countries = state.showAllCountries ? DATA.countries : DATA.countries.slice(0, 6);
+        const tier = ["all","low","mid","high"].includes(state.destinationTier) ? state.destinationTier : "all";
+        const query = typeof state.destinationQuery === "string" ? state.destinationQuery.slice(0,100) : "";
+        const filteredCountries = DATA.countries.filter(c => {
+          const budget = annualBaseline(c);
+          return (tier==="all" || (tier==="low" && budget<20*LAKH) || (tier==="mid" && budget>=20*LAKH && budget<35*LAKH) || (tier==="high" && budget>=35*LAKH)) &&
+            [c.name,...c.fields].join(" ").toLowerCase().includes(query.trim().toLowerCase());
+        });
+        const countries = state.showAllCountries ? filteredCountries : filteredCountries.slice(0, 6);
 
 
         const found = findDestinations(DATA.countries,state.finderField,state.finderBudget);
@@ -393,7 +401,14 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
                 <h2 id="destinations-title" class="text-2xl font-bold text-[#10244a]">Compare Study Destinations</h2>
                 <p>Compare the same essentials for every country. Shortlist favourites or compare up to three side by side.</p>
               </div>
-              <button id="toggleCountriesBtn" type="button" aria-expanded="${state.showAllCountries}" aria-controls="destination-grid">${state.showAllCountries ? "Show first 6" : "Show all 12 countries"}</button>
+              <button id="toggleCountriesBtn" type="button" aria-expanded="${state.showAllCountries}" aria-controls="destination-grid">${state.showAllCountries ? "Show first 6" : filteredCountries.length===12 ? "Show all 12 countries" : "Show all "+filteredCountries.length+" matches"}</button>
+            </div>
+            <div class="destination-toolbar">
+              <div class="destination-tiers" role="group" aria-label="Filter by annual budget">
+                ${[["all","All 12"],["low","Under ₹20L"],["mid","₹20L – under ₹35L"],["high","₹35L+"]].map(([id,label])=>`<button type="button" data-destination-tier="${id}" aria-pressed="${tier===id}">${label}</button>`).join("")}
+              </div>
+              <label class="destination-search"><span>Search countries or fields</span><input id="destinationSearch" type="search" maxlength="100" value="${esc(query)}" placeholder="Country or field"></label>
+              <span class="destination-result" role="status">${filteredCountries.length} of 12 destinations</span>
             </div>
             <p class="destination-disclaimer">Budgets below are editable examples in Indian rupees, not national averages, fee quotes or visa-fund requirements. Official cost and representative calendar sources are linked for every country. Start months and study fields vary by programme. Work rights depend on your visa and qualification; a job or permanent residence is never guaranteed.</p>
             <div id="destination-grid" class="destination-grid">
@@ -401,15 +416,25 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
                 const saved = isSaved("country", c.id);
                 const cmp = state.compareCountries.includes(c.id);
                 const e = c.evidence;
+                const flag = "../assets/images/study-abroad-flags/"+esc(c.code.toLowerCase())+".svg";
+                const tuitionPct = Math.round(100*c.annualTuitionInr/Math.max(1,annualBaseline(c)));
                 return `
                   <article class="card destination-card" data-destination="${esc(c.id)}" aria-labelledby="country-${esc(c.id)}">
+                    <img class="destination-watermark" src="${flag}" alt="" aria-hidden="true" width="136" height="92" decoding="async">
+                    <div class="destination-topline">
+                      <span class="destination-pill">${esc(c.code)} · ${esc(c.currency)} · ${c.universityCount} universities</span>                      <div class="destination-icon-actions">
+                        <button type="button" data-save-type="country" data-save-id="${esc(c.id)}" data-save-title="${esc(c.name)}" data-save-detail="${esc(c.currency)}" aria-pressed="${saved}" aria-label="${saved ? "Remove from shortlist" : "Shortlist"} ${esc(c.name)}" title="Shortlist" class="save-btn"><span aria-hidden="true">${saved ? "♥" : "♡"}</span></button>
+                        <button type="button" data-cmp-kind="country" data-cmp-id="${esc(c.id)}" data-cmp-label="${esc(c.name)}" aria-pressed="${cmp}" aria-label="${cmp ? "Remove from comparison" : "Compare"} ${esc(c.name)}" title="Compare" class="cmp-btn"><span aria-hidden="true">⇄</span></button>
+                      </div>
+                    </div>
                     <div class="destination-card-head">
-                      <span class="destination-code" aria-hidden="true">${esc(c.code)}</span>
-                      <div class="destination-title"><h3 id="country-${esc(c.id)}">${esc(c.name)}</h3><span>${esc(c.currency)} · Typical start: ${esc(c.deadlines)}</span></div>
+                      <img class="destination-flag" src="${flag}" alt="" width="44" height="29" decoding="async">
+                      <div class="destination-title"><h3 id="country-${esc(c.id)}">${esc(c.name)}</h3><span>Typical start: ${esc(c.deadlines)}</span></div>
                     </div>
                     <div class="destination-budget">
                       <span class="destination-label">Example annual budget</span>
                       <strong>${fmtLakhs(annualBaseline(c))}<small> / year</small></strong>
+                      <div class="destination-budget-bar" aria-hidden="true"><span style="width:${tuitionPct}%"></span></div>
                       <dl class="destination-budget-split">
                         <div><dt>Tuition / year</dt><dd>${fmtLakhs(c.annualTuitionInr)}</dd></div>
                         <div><dt>Living / year</dt><dd>${fmtLakhs(c.monthlyLivingInr*12)}</dd></div>
@@ -430,16 +455,12 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
                       <ul>${e.sources.map(([label,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join("")}<li><a href="${esc(e.calendar)}" target="_blank" rel="noopener noreferrer">Calendar reference ↗</a></li></ul>
                     </div></details>` : ""}
                     <div class="destination-actions">
-                      <div class="destination-secondary-actions">
-                        <button type="button" data-save-type="country" data-save-id="${esc(c.id)}" data-save-title="${esc(c.name)}" data-save-detail="${esc(c.currency)}" aria-pressed="${saved}" aria-label="${saved ? "Remove from shortlist" : "Shortlist"} ${esc(c.name)}" class="save-btn">${saved ? "&#10003; Saved" : "+ Shortlist"}</button>
-                        <button type="button" data-cmp-kind="country" data-cmp-id="${esc(c.id)}" data-cmp-label="${esc(c.name)}" aria-pressed="${cmp}" aria-label="${cmp ? "Remove from comparison" : "Compare"} ${esc(c.name)}" class="cmp-btn">${cmp ? "&#10003; Comparing" : "+ Compare"}</button>
-                      </div>
                       <button type="button" class="destination-calculate" data-cost-country="${esc(c.id)}" aria-label="Calculate full cost for ${esc(c.name)}">Calculate full cost <span aria-hidden="true">→</span></button>
                       <a href="${countryLink(c.id)}" class="destination-guide" aria-label="Read official-source country guide for ${esc(c.name)}">Country guide <span aria-hidden="true">→</span></a>
                     </div>
                   </article>
                 `;
-              }).join("")}
+              }).join("") || '<p class="destination-empty" role="status">No destinations match these filters. Try another budget or field.</p>'}
             </div>
           </section>
         `;
@@ -453,6 +474,14 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
           save();
           renderShellUI();
           openCompareModal();
+        });
+        root.querySelectorAll("[data-destination-tier]").forEach(btn=>btn.addEventListener("click",()=>{
+          state.destinationTier=btn.dataset.destinationTier; state.showAllCountries=true; save(); renderHome(root);
+          root.querySelector('[data-destination-tier="'+state.destinationTier+'"]').focus({preventScroll:true});
+        }));
+        root.querySelector("#destinationSearch").addEventListener("input",event=>{
+          const position=event.target.selectionStart; state.destinationQuery=event.target.value; state.showAllCountries=true; save(); renderHome(root);
+          const next=root.querySelector("#destinationSearch"); next.focus({preventScroll:true}); if(position!==null) next.setSelectionRange(position,position);
         });
         root.querySelector("#toggleCountriesBtn").addEventListener("click", () => { state.showAllCountries = !state.showAllCountries; save(); renderHome(root); });
         for (const card of root.querySelectorAll("[data-destination]")) {
@@ -1257,6 +1286,23 @@ import { countryEvidence, COUNTRY_EVIDENCE_CHECKED } from "./study-abroad-countr
         document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", String(!m.classList.contains("hidden")));
       });
 
-      renderShellUI();
-      renderCurrentView();
+      const request = new URLSearchParams(location.search);
+      const requestedCountry = DATA.countries.find(c=>c.id===request.get("country"));
+      if(requestedCountry && ["cost","universities","overview"].includes(request.get("view"))){
+        const view=request.get("view");
+        if(view==="cost" && state.costCountry!==requestedCountry.id) Object.assign(state,{costCountry:requestedCountry.id,costTuition:-1,costLiving:-1,costOneOff:-1});
+        if(view==="universities") Object.assign(state,{uniCountry:requestedCountry.id,uniSearch:"",uniTrack:"all",uniFees:false,uniPublic:false});
+        if(view==="overview") Object.assign(state,{showAllCountries:true,destinationTier:"all",destinationQuery:""});
+        state.view=view==="overview"?"home":view; save();
+        renderShellUI(); renderCurrentView();
+        if(view==="overview") {
+          const focus=request.get("focus");
+          if(focus==="save" && !isSaved("country",requestedCountry.id)) toggleSave("country",requestedCountry.id,requestedCountry.name,requestedCountry.currency);
+          if(focus==="compare" && !state.compareCountries.includes(requestedCountry.id)) toggleCompare("country",requestedCountry.id,requestedCountry.name);
+          const card=document.querySelector('[data-destination="'+requestedCountry.id+'"]');
+          card?.scrollIntoView({block:"center"});
+          if(request.get("focus")==="compare" || request.get("focus")==="save") card?.querySelector(request.get("focus")==="compare"?"[data-cmp-id]":"[data-save-id]")?.focus({preventScroll:true});
+        }
+        history.replaceState(null,"",location.pathname+location.hash);
+      } else { renderShellUI(); renderCurrentView(); }
     })();
