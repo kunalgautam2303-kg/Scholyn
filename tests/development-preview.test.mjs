@@ -104,3 +104,10 @@ test('Study Abroad preview links to live privacy details without enabling accoun
   assert.match(preview, /connect-src 'self'; form-action 'self'/);
   assert.doesNotMatch(preview, /href="\.\.\/auth\/student-guide-privacy\.html"/);
 });
+
+test('the development privacy fallback never collects credentials', () => {
+  const html = readFileSync(new URL('../auth/student-guide-privacy.html', import.meta.url), 'utf8');
+  assert.match(html, /noindex,nofollow/);
+  assert.match(html, /https:\/\/scholyn\.in\/auth\/student-guide-privacy\.html/);
+  assert.doesNotMatch(html, /<(?:form|input|script)\b/i);
+});
