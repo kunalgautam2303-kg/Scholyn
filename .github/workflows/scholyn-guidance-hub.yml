@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [development, main]
     paths:
+      - 'assets/css/guidance-counsellor.css'
+      - 'assets/images/kunal-gautam.jpg'
       - 'career-guidance/index.html'
       - 'assets/css/guidance-kit*.css'
       - 'assets/js/guidance-kit*.js'
