@@ -49,16 +49,17 @@ jobs:
       - name: Verify production artifact and relative-path preview
         run: |
           node tools/build/build-github-pages-preview.mjs
-          ln -s artifacts/github-pages _study_preview
-          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/study-abroad-qa.log 2>&1 &
+          ln -s artifacts/github-pages Scholyn
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/study-abroad-preview-qa.log 2>&1 &
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory _site >/tmp/study-abroad-production-qa.log 2>&1 &
           for attempt in $(seq 1 30); do
-            if curl -fsS -o /dev/null http://127.0.0.1:4173/_site/study-abroad/; then break; fi
+            if curl -fsS -o /dev/null http://127.0.0.1:4174/study-abroad/ && curl -fsS -o /dev/null http://127.0.0.1:4173/Scholyn/study-abroad/; then break; fi
             sleep 1
           done
-          SCHOLYN_QA_PREFIX=/_site node tools/qa/study-abroad-v4.mjs
-          SCHOLYN_QA_PREFIX=/_study_preview node tools/qa/study-abroad-v4.mjs
-          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 SCHOLYN_QA_PREFIX=/_site node tools/qa/study-abroad-fusion.mjs
-          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 SCHOLYN_QA_PREFIX=/_study_preview node tools/qa/study-abroad-fusion.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4174 node tools/qa/study-abroad-v4.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 SCHOLYN_QA_PREFIX=/Scholyn node tools/qa/study-abroad-v4.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4174 node tools/qa/study-abroad-fusion.mjs
+          SCHOLYN_QA_ORIGIN=http://127.0.0.1:4173 SCHOLYN_QA_PREFIX=/Scholyn node tools/qa/study-abroad-fusion.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
